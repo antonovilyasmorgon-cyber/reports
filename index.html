@@ -3,192 +3,141 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Проверка текста — самопроверка пояснительной записки</title>
-<meta name="description" content="Учебный проект: самопроверка пояснительной записки на совпадения, цитаты и текст нейросети перед сдачей.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 3h14l6 6v20H6z' fill='%23fdfdfb' stroke='%231f2328' stroke-width='2'/%3E%3Cpath d='M11 18l4 4 7-9' fill='none' stroke='%232146b0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/golos-text@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/golos-text@5/600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fira-sans-condensed@5/400-italic.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fira-sans-condensed@5/600-italic.css">
+<title>Проверка текста</title>
+<meta name="description" content="Самопроверка пояснительной записки перед сдачей: совпадения, цитаты и текст нейросети.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314213d'/%3E%3Crect x='7' y='9' width='18' height='4' rx='1' fill='%23ffe45c'/%3E%3Crect x='7' y='16' width='12' height='3' rx='1' fill='%23fff'/%3E%3Crect x='7' y='22' width='15' height='3' rx='1' fill='%23a6e8c8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/onest@5/cyrillic-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/onest@5/cyrillic-500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/onest@5/cyrillic-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/onest@5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/onest@5/latin-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/pt-serif@5/cyrillic-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/pt-serif@5/cyrillic-700.css">
 <style>
 :root{
-  --desk:#e6eae7; --sheet:#fdfdfb; --ink:#1f2328; --muted:#5f666d; --line:#1f2328; --thin:#a9b0ab;
-  --pen:#2146b0; --pen-dark:#17348a;
-  --hl-match:#fbd27a; --hl-cite:#bfe3c9;
-  --draft:'Fira Sans Condensed','Arial Narrow',sans-serif;
-  --body:'Golos Text','Segoe UI',Arial,sans-serif;
+  --ink:#14213d; --soft:#5b6478; --line:#e3e6ec; --bg:#ffffff; --tint:#f4f5f8;
+  --hl:#ffe45c; --cite:#a6e8c8; --ai:#dccfff; --on:#1f9d62;
+  --sans:'Onest','Segoe UI',Arial,sans-serif; --serif:'PT Serif',Georgia,'Times New Roman',serif;
 }
 *{box-sizing:border-box}
-html{background:var(--desk)}
-body{margin:0;font:17px/1.6 var(--body);color:var(--ink);-webkit-font-smoothing:antialiased}
-a{color:var(--pen)}
-:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
 
-/* Лист записки с рамкой: слева поле 20 мм под подшивку, остальные 5 мм */
-.sheet{max-width:1080px;margin:28px auto;background:var(--sheet);padding:14px 14px 14px 64px;
-  box-shadow:0 1px 0 #cfd5d1,0 18px 40px -24px rgba(31,35,40,.35)}
-.frame{border:2px solid var(--line);display:flex;flex-direction:column;min-height:calc(100vh - 84px)}
-.inner{padding:28px 44px 40px;flex:1}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;height:84px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;text-decoration:none;letter-spacing:-.01em}
+.brand svg{width:30px;height:30px;flex:none}
+.status{display:none;align-items:center;gap:9px;font-size:14.5px;color:var(--soft);background:var(--tint);padding:7px 14px 7px 12px;border-radius:99px}
+.status.show{display:inline-flex}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--on);flex:none}
+.status.busy i{background:#e0a100}
 
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--thin)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 italic 22px/1 var(--draft)}
-.logo svg{width:30px;height:30px;flex:none}
-.signin-small{font:600 15px var(--body);text-decoration:none;color:var(--pen);padding:8px 2px}
-.signin-small:hover{color:var(--pen-dark);text-decoration:underline}
+.hero{padding:72px 0 56px;max-width:820px}
+h1{font-weight:700;font-size:clamp(48px,8.4vw,104px);line-height:.95;letter-spacing:-.045em;margin:0 0 28px}
+.lead{font-size:20px;line-height:1.55;color:var(--soft);max-width:31em;margin:0 0 36px}
+.go{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;font-size:17px;
+  padding:16px 26px 16px 18px;border-radius:999px;transition:transform .15s ease,background .15s}
+.go:hover{background:#22325a}
+.go:active{transform:scale(.98)}
+.go span{display:grid;place-items:center;width:30px;height:30px;background:#fff;border-radius:50%}
+.go svg{width:18px;height:18px}
+.who{margin:16px 0 0 4px;font-size:14.5px;color:var(--soft)}
 
-/* Первый экран */
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding:56px 0 64px}
-h1{font:600 italic clamp(40px,5.6vw,68px)/1.02 var(--draft);letter-spacing:-.01em;margin:0 0 22px}
-.lead{font-size:19px;line-height:1.6;max-width:34em;margin:0 0 30px;color:#2c3137}
-.cta{display:inline-flex;align-items:center;gap:12px;background:var(--pen);color:#fff;text-decoration:none;
-  font:600 17px var(--body);padding:15px 24px;border-radius:4px;transition:background .15s}
-.cta:hover{background:var(--pen-dark)}
-.cta svg{width:20px;height:20px;background:#fff;border-radius:50%;padding:2px}
-.note{font-size:14.5px;color:var(--muted);margin:14px 0 0;max-width:30em}
+/* Образец записки: подсветка проявляется один раз при загрузке */
+.doc{background:var(--tint);border-radius:28px;padding:56px clamp(24px,6vw,84px) 44px;margin-bottom:88px}
+.doc h3{font:700 22px/1.3 var(--serif);margin:0 0 16px}
+.doc p{font:400 clamp(19px,2.1vw,24px)/1.75 var(--serif);margin:0;max-width:40em}
+mark{color:inherit;background-repeat:no-repeat;background-size:0% 100%;padding:.05em 0;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;animation:paint .9s cubic-bezier(.6,.1,.2,1) forwards}
+mark.m{background-image:linear-gradient(var(--hl),var(--hl));animation-delay:.5s}
+mark.c{background-image:linear-gradient(var(--cite),var(--cite));animation-delay:1.3s}
+mark.a{background-image:linear-gradient(var(--ai),var(--ai));animation-delay:2.1s}
+@keyframes paint{to{background-size:100% 100%}}
+sup{font:500 12px var(--sans);color:var(--soft);margin-left:2px}
+.nums{display:flex;flex-wrap:wrap;gap:16px 48px;margin-top:40px;padding-top:28px;border-top:1px solid #d9dde5}
+.nums div{font-size:15px;color:var(--soft)}
+.nums b{display:block;font-weight:700;font-size:34px;letter-spacing:-.03em;color:var(--ink);line-height:1.1}
+.nums i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;vertical-align:1px}
 
-/* Образец: кусок записки с подсветкой, как в отчёте */
-.specimen{margin:0;position:relative;background:#fff;border:1px solid var(--thin);padding:26px 28px 22px;transform:rotate(1.2deg);
-  box-shadow:6px 8px 0 -1px var(--desk)}
-.specimen h3{font:600 italic 19px/1.3 var(--draft);margin:0 0 10px}
-.specimen p{font-size:15px;line-height:1.75;margin:0 0 16px}
-mark{color:inherit;padding:1px 0;border-radius:2px}
-mark.m{background:var(--hl-match)}
-mark.c{background:var(--hl-cite)}
-sup{font:600 11px var(--body);color:var(--muted);margin-left:2px}
-.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 18px;border-top:1px solid var(--thin);padding-top:12px;font-size:13.5px}
-.legend b{display:block;font:600 italic 24px/1.1 var(--draft)}
-.legend .sw{display:inline-block;width:12px;height:12px;margin-right:7px;border-radius:2px;vertical-align:2px}
-.src{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.5}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:0 0 96px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:18px}
+.steps li::before{content:counter(s);font-weight:700;font-size:15px;color:var(--soft);display:block;margin-bottom:10px}
+.steps b{display:block;font-size:21px;letter-spacing:-.015em;margin-bottom:6px}
+.steps p{margin:0;color:var(--soft);font-size:16px}
 
-/* Порядок работы — это действительно последовательность */
-section{padding:44px 0 8px;border-top:1px solid var(--thin)}
-h2{font:600 italic 32px/1.15 var(--draft);margin:0 0 26px}
-.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;counter-reset:s}
-.steps li{counter-increment:s}
-.steps li::before{content:counter(s);display:block;font:600 italic 46px/1 var(--draft);color:var(--pen);margin-bottom:10px}
-.steps strong{display:block;font-weight:600;margin-bottom:6px}
-.steps p{margin:0;font-size:15.5px;color:#3a4047}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:13.5px;color:var(--soft)}
 
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px;margin:0;padding:0;list-style:none}
-.facts li{padding-left:22px;position:relative;font-size:16px;max-width:36em}
-.facts li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--ink)}
-.facts strong{font-weight:600}
-
-.again{margin:40px 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
-.again p{margin:0;font-size:16px;color:var(--muted)}
-
-/* Основная надпись по ГОСТ 2.104 (упрощённая) */
-.stamp{align-self:flex-end;width:min(100%,640px);border-top:2px solid var(--line);border-left:2px solid var(--line);
-  display:grid;grid-template-columns:72px 120px 1fr 52px 52px 60px;font-size:13px}
-.stamp>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px 8px;min-height:30px}
-.stamp .end{border-right:none}
-.stamp .k{font:400 italic 14px/1.4 var(--draft);color:var(--muted)}
-.stamp .v{font:400 italic 15px/1.4 var(--draft)}
-.stamp .title{grid-column:3;grid-row:1 / span 3;display:flex;flex-direction:column;justify-content:center;padding:10px 14px}
-.stamp .title b{font:600 italic 21px/1.2 var(--draft)}
-.stamp .title span{font-size:12.5px;line-height:1.45;color:#3a4047;margin-top:6px}
-.stamp .org{grid-column:4 / span 3;text-align:center;display:flex;align-items:center;justify-content:center;border-right:none}
-.stamp>div.last{border-bottom:none}
-
-@media (max-width:900px){
-  .hero{grid-template-columns:minmax(0,1fr);gap:44px;padding-top:40px}
-  .specimen{transform:none;max-width:560px}
-  .steps{grid-template-columns:repeat(2,1fr)}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  header{height:72px}
+  .status{font-size:13px;padding:6px 12px 6px 10px}
+  .status .long{display:none}
+  .hero{padding:40px 0 40px}
+  .lead{font-size:18px}
+  .doc{border-radius:20px;padding:30px 22px 26px;margin-bottom:56px}
+  .doc h3{font-size:19px}
+  .nums{gap:14px 28px}
+  .nums b{font-size:28px}
+  .steps{grid-template-columns:1fr;gap:26px;margin-bottom:64px}
 }
-@media (max-width:620px){
-  body{font-size:16px}
-  .sheet{margin:0;padding:8px 8px 8px 22px;box-shadow:none}
-  .frame{min-height:calc(100vh - 16px)}
-  .inner{padding:18px 18px 30px}
-  .lead{font-size:17px}
-  .steps,.facts{grid-template-columns:1fr;gap:22px}
-  .steps li{display:grid;grid-template-columns:42px 1fr}
-  .steps li::before{font-size:36px;margin:0}
-  .legend{grid-template-columns:1fr;gap:6px;font-size:14px}
-  .legend>div{display:flex;align-items:baseline;gap:10px}
-  .legend b{font-size:22px;min-width:88px}
-  .specimen{padding:20px 18px 18px}
-  .specimen p{text-align:left;hyphens:manual}
-  .stamp{display:block;width:100%}
-  .stamp>div{display:none}
-  .stamp>div.org{display:block;border-right:none}
-  .stamp>div.title{display:flex;border-right:none}
-  .stamp .org{text-align:left;font-size:14px;border-bottom:none}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{html{background:#fff}.sheet{box-shadow:none;margin:0}}
+@media (prefers-reduced-motion:reduce){mark{animation:none;background-size:100% 100%}.go{transition:none}}
 </style>
 </head>
 <body>
-<main class="sheet">
- <div class="frame">
-  <div class="inner">
-   <header>
-    <a class="logo" href="./" aria-label="Проверка текста, на главную">
-     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 3h14l6 6v20H6z" fill="#fdfdfb" stroke="#1f2328" stroke-width="2"/><path d="M20 3v6h6" fill="none" stroke="#1f2328" stroke-width="2"/><path d="M11 18l4 4 7-9" fill="none" stroke="#2146b0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-     Проверка текста
-    </a>
-    <a class="signin-small" href="https://check.antiplagiat.com.by/app">Войти</a>
-   </header>
+<div class="wrap">
+ <header>
+  <a class="brand" href="./">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#14213d"/><rect x="7" y="9" width="18" height="4" rx="1" fill="#ffe45c"/><rect x="7" y="16" width="12" height="3" rx="1" fill="#fff"/><rect x="7" y="22" width="15" height="3" rx="1" fill="#a6e8c8"/></svg>
+   Проверка текста
+  </a>
+  <div class="status" id="status" role="status"><i></i><span id="stext"></span></div>
+ </header>
 
-   <div class="hero">
-    <div>
-     <h1>Проверь записку до&nbsp;того, как сдашь её</h1>
-     <p class="lead">Загрузи пояснительную записку в&nbsp;.docx, и&nbsp;через несколько минут будет отчёт: какие фразы совпали с&nbsp;сайтами и&nbsp;другими записками, где оформлены цитаты и&nbsp;какие абзацы похожи на&nbsp;текст нейросети.</p>
-     <a class="cta" href="https://check.antiplagiat.com.by/app">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.7-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2.2 20.4 2.2 24s.8 7 2.3 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>
-      Войти через Google
-     </a>
-     <p class="note">Вход по приглашению: твоя почта должна быть в списке группы. Нет в списке — напиши Илье.</p>
-    </div>
+ <main>
+  <section class="hero">
+   <h1>Проверь записку до&nbsp;сдачи</h1>
+   <p class="lead">Загрузи .docx и получи отчёт: что совпало с сайтами и другими записками, где цитаты и какие абзацы похожи на текст нейросети.</p>
+   <a class="go" href="https://check.antiplagiat.com.by/app">
+    <span><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.7-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2.2 20.4 2.2 24s.8 7 2.3 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg></span>
+    Войти через Google
+   </a>
+   <p class="who">Вход по приглашению, только для своей группы.</p>
+  </section>
 
-    <figure class="specimen" aria-label="Пример подсветки в отчёте">
-     <h3>2.1 Выбор элементной базы</h3>
-     <p><mark class="m">Линейные стабилизаторы отличаются простотой схемы и&nbsp;низким уровнем пульсаций выходного напряжения</mark><sup>1</sup>, однако при большой разнице входного и&nbsp;выходного напряжения их&nbsp;КПД падает. Поэтому в&nbsp;устройстве применён импульсный преобразователь. Согласно стандарту, <mark class="c">«текст документа должен быть кратким, чётким и&nbsp;не допускать различных толкований»</mark><sup>2</sup>.</p>
-     <div class="legend">
-      <div><b>82,7%</b>оригинальность</div>
-      <div><b><span class="sw" style="background:var(--hl-match)"></span>14,2%</b>совпадения</div>
-      <div><b><span class="sw" style="background:var(--hl-cite)"></span>3,1%</b>цитирования</div>
-     </div>
-     <div class="src">1 — сайт с рефератами по электронике<br>2 — ГОСТ 2.105, цитата оформлена кавычками</div>
-    </figure>
+  <figure class="doc" aria-label="Пример подсветки в отчёте" style="margin-left:0;margin-right:0">
+   <h3>2.1 Выбор элементной базы</h3>
+   <p><mark class="m">Линейные стабилизаторы отличаются простотой схемы и&nbsp;низким уровнем пульсаций выходного напряжения</mark><sup>1</sup>, однако при большой разнице входного и&nbsp;выходного напряжения их&nbsp;КПД падает. Согласно стандарту, <mark class="c">«текст документа должен быть кратким, чётким и&nbsp;не допускать различных толкований»</mark><sup>2</sup>. <mark class="a">Таким образом, применение импульсного преобразователя является оптимальным решением для данной задачи.</mark></p>
+   <div class="nums">
+    <div><b>78,4%</b>оригинальность</div>
+    <div><b>14,2%</b><i style="background:var(--hl)"></i>совпадения</div>
+    <div><b>3,1%</b><i style="background:var(--cite)"></i>цитаты</div>
+    <div><b>1 абзац</b><i style="background:var(--ai)"></i>похож на нейросеть</div>
    </div>
+  </figure>
 
-   <section aria-labelledby="how">
-    <h2 id="how">Как проверить записку</h2>
-    <ol class="steps">
-     <li><div><strong>Войди через Google</strong><p>Подойдёт обычная почта Gmail из списка группы.</p></div></li>
-     <li><div><strong>Загрузи файл</strong><p>Лучше .docx: из PDF в текст попадают рамка, штамп и переносы, и совпадений становится больше, чем есть.</p></div></li>
-     <li><div><strong>Дождись отчёта</strong><p>Обычно несколько минут. Страницу можно закрыть, отчёт появится в списке.</p></div></li>
-     <li><div><strong>Распечатай с QR</strong><p>QR-код на распечатке открывает полный отчёт с телефона.</p></div></li>
-    </ol>
-   </section>
+  <ol class="steps">
+   <li><b>Загрузи файл</b><p>Лучше .docx: из PDF в текст попадают рамка и переносы.</p></li>
+   <li><b>Подожди пару минут</b><p>Если перед тобой есть проверки, сайт покажет очередь и примерное время.</p></li>
+   <li><b>Открой отчёт</b><p>Подсветка по абзацам, список источников и QR-код для распечатки.</p></li>
+  </ol>
+ </main>
 
-   <section aria-labelledby="facts">
-    <h2 id="facts">Что стоит знать</h2>
-    <ul class="facts">
-     <li><strong>Проверка идёт на компьютере автора.</strong> Если сайт не открывается, компьютер выключен — попробуй позже.</li>
-     <li><strong>Закрытых баз вузов здесь нет.</strong> Поэтому оригинальность обычно выходит выше, чем покажет официальная проверка на кафедре.</li>
-     <li><strong>Оценка текста нейросети приблизительная.</strong> Она подсказывает, какие абзацы перечитать, а не выносит приговор.</li>
-     <li><strong>Твои файлы видишь только ты.</strong> Другие участники группы не видят ни твоих записок, ни отчётов.</li>
-    </ul>
-    <div class="again">
-     <a class="cta" href="https://check.antiplagiat.com.by/app">Войти через Google</a>
-     <p>Вход занимает несколько секунд.</p>
-    </div>
-   </section>
-  </div>
-
-  <footer class="stamp" aria-label="Сведения о проекте">
-   <div class="k hide-sm">Изм.</div><div class="k hide-sm">Лист</div>
-   <div class="title"><b>Проверка текста</b><span>Учебный проект для самопроверки. Не является системой «Антиплагиат» и не связан с АО «Антиплагиат».</span></div>
-   <div class="k">Лит.</div><div class="k">Лист</div><div class="k end">Листов</div>
-   <div class="k">Разраб.</div><div class="v hide-sm">Антонов И.И.</div>
-   <div class="v">У</div><div class="v">1</div><div class="v end">1</div>
-   <div class="k last">Пров.</div><div class="v hide-sm last">&nbsp;</div>
-   <div class="v org last">БГУИР, гр. 312601</div>
-  </footer>
- </div>
-</main>
+ <footer>Учебный проект для самопроверки. Не является системой «Антиплагиат» и не связан с АО «Антиплагиат». Результат приблизительный: закрытых баз вузов здесь нет.</footer>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('status'),t=document.getElementById('stext');
+  function plural(n,a,b,c){n=Math.abs(n)%100;var m=n%10;return n>10&&n<20?c:m>1&&m<5?b:m==1?a:c}
+  fetch('https://check.antiplagiat.com.by/status',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+    var n=d.queued+(d.running?1:0);
+    if(!n){t.innerHTML='Свободно<span class="long">, проверка начнётся сразу</span>'}
+    else{box.classList.add('busy');t.innerHTML='В очереди '+n+' '+plural(n,'проверка','проверки','проверок')+
+      '<span class="long">, ждать около '+Math.max(1,d.wait_min)+' мин</span>'}
+    box.classList.add('show');
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
