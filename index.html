@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Проверка текста — самопроверка пояснительной записки</title>
+<meta name="description" content="Учебный проект: самопроверка пояснительной записки на совпадения, цитаты и текст нейросети перед сдачей.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 3h14l6 6v20H6z' fill='%23fdfdfb' stroke='%231f2328' stroke-width='2'/%3E%3Cpath d='M11 18l4 4 7-9' fill='none' stroke='%232146b0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/golos-text@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/golos-text@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fira-sans-condensed@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fira-sans-condensed@5/600-italic.css">
+<style>
+:root{
+  --desk:#e6eae7; --sheet:#fdfdfb; --ink:#1f2328; --muted:#5f666d; --line:#1f2328; --thin:#a9b0ab;
+  --pen:#2146b0; --pen-dark:#17348a;
+  --hl-match:#fbd27a; --hl-cite:#bfe3c9;
+  --draft:'Fira Sans Condensed','Arial Narrow',sans-serif;
+  --body:'Golos Text','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--desk)}
+body{margin:0;font:17px/1.6 var(--body);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--pen)}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+
+/* Лист записки с рамкой: слева поле 20 мм под подшивку, остальные 5 мм */
+.sheet{max-width:1080px;margin:28px auto;background:var(--sheet);padding:14px 14px 14px 64px;
+  box-shadow:0 1px 0 #cfd5d1,0 18px 40px -24px rgba(31,35,40,.35)}
+.frame{border:2px solid var(--line);display:flex;flex-direction:column;min-height:calc(100vh - 84px)}
+.inner{padding:28px 44px 40px;flex:1}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--thin)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 italic 22px/1 var(--draft)}
+.logo svg{width:30px;height:30px;flex:none}
+.signin-small{font:600 15px var(--body);text-decoration:none;color:var(--pen);padding:8px 2px}
+.signin-small:hover{color:var(--pen-dark);text-decoration:underline}
+
+/* Первый экран */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding:56px 0 64px}
+h1{font:600 italic clamp(40px,5.6vw,68px)/1.02 var(--draft);letter-spacing:-.01em;margin:0 0 22px}
+.lead{font-size:19px;line-height:1.6;max-width:34em;margin:0 0 30px;color:#2c3137}
+.cta{display:inline-flex;align-items:center;gap:12px;background:var(--pen);color:#fff;text-decoration:none;
+  font:600 17px var(--body);padding:15px 24px;border-radius:4px;transition:background .15s}
+.cta:hover{background:var(--pen-dark)}
+.cta svg{width:20px;height:20px;background:#fff;border-radius:50%;padding:2px}
+.note{font-size:14.5px;color:var(--muted);margin:14px 0 0;max-width:30em}
+
+/* Образец: кусок записки с подсветкой, как в отчёте */
+.specimen{margin:0;position:relative;background:#fff;border:1px solid var(--thin);padding:26px 28px 22px;transform:rotate(1.2deg);
+  box-shadow:6px 8px 0 -1px var(--desk)}
+.specimen h3{font:600 italic 19px/1.3 var(--draft);margin:0 0 10px}
+.specimen p{font-size:15px;line-height:1.75;margin:0 0 16px}
+mark{color:inherit;padding:1px 0;border-radius:2px}
+mark.m{background:var(--hl-match)}
+mark.c{background:var(--hl-cite)}
+sup{font:600 11px var(--body);color:var(--muted);margin-left:2px}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 18px;border-top:1px solid var(--thin);padding-top:12px;font-size:13.5px}
+.legend b{display:block;font:600 italic 24px/1.1 var(--draft)}
+.legend .sw{display:inline-block;width:12px;height:12px;margin-right:7px;border-radius:2px;vertical-align:2px}
+.src{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.5}
+
+/* Порядок работы — это действительно последовательность */
+section{padding:44px 0 8px;border-top:1px solid var(--thin)}
+h2{font:600 italic 32px/1.15 var(--draft);margin:0 0 26px}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;counter-reset:s}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:block;font:600 italic 46px/1 var(--draft);color:var(--pen);margin-bottom:10px}
+.steps strong{display:block;font-weight:600;margin-bottom:6px}
+.steps p{margin:0;font-size:15.5px;color:#3a4047}
+
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px;margin:0;padding:0;list-style:none}
+.facts li{padding-left:22px;position:relative;font-size:16px;max-width:36em}
+.facts li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--ink)}
+.facts strong{font-weight:600}
+
+.again{margin:40px 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
+.again p{margin:0;font-size:16px;color:var(--muted)}
+
+/* Основная надпись по ГОСТ 2.104 (упрощённая) */
+.stamp{align-self:flex-end;width:min(100%,640px);border-top:2px solid var(--line);border-left:2px solid var(--line);
+  display:grid;grid-template-columns:72px 120px 1fr 52px 52px 60px;font-size:13px}
+.stamp>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px 8px;min-height:30px}
+.stamp .end{border-right:none}
+.stamp .k{font:400 italic 14px/1.4 var(--draft);color:var(--muted)}
+.stamp .v{font:400 italic 15px/1.4 var(--draft)}
+.stamp .title{grid-column:3;grid-row:1 / span 3;display:flex;flex-direction:column;justify-content:center;padding:10px 14px}
+.stamp .title b{font:600 italic 21px/1.2 var(--draft)}
+.stamp .title span{font-size:12.5px;line-height:1.45;color:#3a4047;margin-top:6px}
+.stamp .org{grid-column:4 / span 3;text-align:center;display:flex;align-items:center;justify-content:center;border-right:none}
+.stamp>div.last{border-bottom:none}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:44px;padding-top:40px}
+  .specimen{transform:none;max-width:560px}
+  .steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .sheet{margin:0;padding:8px 8px 8px 22px;box-shadow:none}
+  .frame{min-height:calc(100vh - 16px)}
+  .inner{padding:18px 18px 30px}
+  .lead{font-size:17px}
+  .steps,.facts{grid-template-columns:1fr;gap:22px}
+  .steps li{display:grid;grid-template-columns:42px 1fr}
+  .steps li::before{font-size:36px;margin:0}
+  .legend{grid-template-columns:1fr;gap:6px;font-size:14px}
+  .legend>div{display:flex;align-items:baseline;gap:10px}
+  .legend b{font-size:22px;min-width:88px}
+  .specimen{padding:20px 18px 18px}
+  .specimen p{text-align:left;hyphens:manual}
+  .stamp{display:block;width:100%}
+  .stamp>div{display:none}
+  .stamp>div.org{display:block;border-right:none}
+  .stamp>div.title{display:flex;border-right:none}
+  .stamp .org{text-align:left;font-size:14px;border-bottom:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{html{background:#fff}.sheet{box-shadow:none;margin:0}}
+</style>
+</head>
+<body>
+<main class="sheet">
+ <div class="frame">
+  <div class="inner">
+   <header>
+    <a class="logo" href="./" aria-label="Проверка текста, на главную">
+     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 3h14l6 6v20H6z" fill="#fdfdfb" stroke="#1f2328" stroke-width="2"/><path d="M20 3v6h6" fill="none" stroke="#1f2328" stroke-width="2"/><path d="M11 18l4 4 7-9" fill="none" stroke="#2146b0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+     Проверка текста
+    </a>
+    <a class="signin-small" href="https://check.antiplagiat.com.by/app">Войти</a>
+   </header>
+
+   <div class="hero">
+    <div>
+     <h1>Проверь записку до&nbsp;того, как сдашь её</h1>
+     <p class="lead">Загрузи пояснительную записку в&nbsp;.docx, и&nbsp;через несколько минут будет отчёт: какие фразы совпали с&nbsp;сайтами и&nbsp;другими записками, где оформлены цитаты и&nbsp;какие абзацы похожи на&nbsp;текст нейросети.</p>
+     <a class="cta" href="https://check.antiplagiat.com.by/app">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.7-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2.2 20.4 2.2 24s.8 7 2.3 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>
+      Войти через Google
+     </a>
+     <p class="note">Вход по приглашению: твоя почта должна быть в списке группы. Нет в списке — напиши Илье.</p>
+    </div>
+
+    <figure class="specimen" aria-label="Пример подсветки в отчёте">
+     <h3>2.1 Выбор элементной базы</h3>
+     <p><mark class="m">Линейные стабилизаторы отличаются простотой схемы и&nbsp;низким уровнем пульсаций выходного напряжения</mark><sup>1</sup>, однако при большой разнице входного и&nbsp;выходного напряжения их&nbsp;КПД падает. Поэтому в&nbsp;устройстве применён импульсный преобразователь. Согласно стандарту, <mark class="c">«текст документа должен быть кратким, чётким и&nbsp;не допускать различных толкований»</mark><sup>2</sup>.</p>
+     <div class="legend">
+      <div><b>82,7%</b>оригинальность</div>
+      <div><b><span class="sw" style="background:var(--hl-match)"></span>14,2%</b>совпадения</div>
+      <div><b><span class="sw" style="background:var(--hl-cite)"></span>3,1%</b>цитирования</div>
+     </div>
+     <div class="src">1 — сайт с рефератами по электронике<br>2 — ГОСТ 2.105, цитата оформлена кавычками</div>
+    </figure>
+   </div>
+
+   <section aria-labelledby="how">
+    <h2 id="how">Как проверить записку</h2>
+    <ol class="steps">
+     <li><div><strong>Войди через Google</strong><p>Подойдёт обычная почта Gmail из списка группы.</p></div></li>
+     <li><div><strong>Загрузи файл</strong><p>Лучше .docx: из PDF в текст попадают рамка, штамп и переносы, и совпадений становится больше, чем есть.</p></div></li>
+     <li><div><strong>Дождись отчёта</strong><p>Обычно несколько минут. Страницу можно закрыть, отчёт появится в списке.</p></div></li>
+     <li><div><strong>Распечатай с QR</strong><p>QR-код на распечатке открывает полный отчёт с телефона.</p></div></li>
+    </ol>
+   </section>
+
+   <section aria-labelledby="facts">
+    <h2 id="facts">Что стоит знать</h2>
+    <ul class="facts">
+     <li><strong>Проверка идёт на компьютере автора.</strong> Если сайт не открывается, компьютер выключен — попробуй позже.</li>
+     <li><strong>Закрытых баз вузов здесь нет.</strong> Поэтому оригинальность обычно выходит выше, чем покажет официальная проверка на кафедре.</li>
+     <li><strong>Оценка текста нейросети приблизительная.</strong> Она подсказывает, какие абзацы перечитать, а не выносит приговор.</li>
+     <li><strong>Твои файлы видишь только ты.</strong> Другие участники группы не видят ни твоих записок, ни отчётов.</li>
+    </ul>
+    <div class="again">
+     <a class="cta" href="https://check.antiplagiat.com.by/app">Войти через Google</a>
+     <p>Вход занимает несколько секунд.</p>
+    </div>
+   </section>
+  </div>
+
+  <footer class="stamp" aria-label="Сведения о проекте">
+   <div class="k hide-sm">Изм.</div><div class="k hide-sm">Лист</div>
+   <div class="title"><b>Проверка текста</b><span>Учебный проект для самопроверки. Не является системой «Антиплагиат» и не связан с АО «Антиплагиат».</span></div>
+   <div class="k">Лит.</div><div class="k">Лист</div><div class="k end">Листов</div>
+   <div class="k">Разраб.</div><div class="v hide-sm">Антонов И.И.</div>
+   <div class="v">У</div><div class="v">1</div><div class="v end">1</div>
+   <div class="k last">Пров.</div><div class="v hide-sm last">&nbsp;</div>
+   <div class="v org last">БГУИР, гр. 312601</div>
+  </footer>
+ </div>
+</main>
+</body>
+</html>
