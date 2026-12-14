@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Проверка текста</title>
 <meta name="description" content="Самопроверка пояснительной записки перед сдачей: совпадения, цитаты и текст нейросети.">
-<meta name="theme-color" content="#ffffff">
+<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})();</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314213d'/%3E%3Crect x='7' y='9' width='18' height='4' rx='1' fill='%23ffe45c'/%3E%3Crect x='7' y='16' width='12' height='3' rx='1' fill='%23fff'/%3E%3Crect x='7' y='22' width='15' height='3' rx='1' fill='%23a6e8c8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/onest@5/cyrillic-400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/onest@5/cyrillic-500.css">
@@ -15,11 +15,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/pt-serif@5/cyrillic-400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/pt-serif@5/cyrillic-700.css">
 <style>
-:root{
-  --ink:#14213d; --soft:#5b6478; --line:#e3e6ec; --bg:#ffffff; --tint:#f4f5f8;
-  --hl:#ffe45c; --cite:#a6e8c8; --ai:#dccfff; --on:#1f9d62;
-  --sans:'Onest','Segoe UI',Arial,sans-serif; --serif:'PT Serif',Georgia,'Times New Roman',serif;
-}
+:root{--bg:#ffffff;--ink:#14213d;--soft:#5b6478;--line:#e3e6ec;--tint:#f4f5f8;--card:#ffffff;--btn:#14213d;--btn-ink:#ffffff;--btn-hover:#22325a;--disabled:#c3c8d2;--hl:#ffe45c;--cite:#a6e8c8;--ai:#dccfff;--on-mark:#14213d;--on:#1f9d62;--busy:#e0a100;--bad:#a12a2a;--warn-bg:#fff6cc;--err-bg:#fde8e8;--drop-over:#fffbe0;--st-queued:#fff1b8;--st-run:#e4e8ff;--st-done:#d3f2e2;--st-error:#fbd5d5;--st-cancel:#e9ecf1;--chip-m:#fff1b0;--chip-a:#ece4ff;--log-bg:#14213d;--log-ink:#dfe4ee;--logo:#14213d;color-scheme:light}[data-theme=dark]{--bg:#0e1320;--ink:#e8ecf5;--soft:#9aa5bb;--line:#263049;--tint:#171e30;--card:#131a2b;--btn:#e8ecf5;--btn-ink:#0e1320;--btn-hover:#ffffff;--disabled:#3a445c;--hl:#ffe45c;--cite:#a6e8c8;--ai:#dccfff;--on-mark:#14213d;--on:#3ecf8e;--busy:#f0b429;--bad:#ff9a9a;--warn-bg:#3a3212;--err-bg:#3d1b1f;--drop-over:#2b2a17;--st-queued:#4a3f12;--st-run:#252e5c;--st-done:#163d2b;--st-error:#4a1e22;--st-cancel:#2a3247;--chip-m:#4a4012;--chip-a:#32295a;--log-bg:#070a12;--log-ink:#c9d1e0;--logo:#2b3654;color-scheme:dark}.theme{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;flex:none;padding:0}.theme:hover{background:var(--tint)}.theme svg{width:18px;height:18px}.theme .moon{display:none}[data-theme=dark] .theme .sun{display:none}[data-theme=dark] .theme .moon{display:block}.brand svg rect:first-child{fill:var(--logo)}:root{--sans:'Onest','Segoe UI',Arial,sans-serif;--serif:'PT Serif',Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -27,19 +23,20 @@ a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
 
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;height:84px}
+.right{display:flex;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;text-decoration:none;letter-spacing:-.01em}
 .brand svg{width:30px;height:30px;flex:none}
 .status{display:none;align-items:center;gap:9px;font-size:14.5px;color:var(--soft);background:var(--tint);padding:7px 14px 7px 12px;border-radius:99px}
 .status.show{display:inline-flex}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--on);flex:none}
-.status.busy i{background:#e0a100}
+.status.busy i{background:var(--busy)}
 
 .hero{padding:72px 0 56px;max-width:820px}
 h1{font-weight:700;font-size:clamp(48px,8.4vw,104px);line-height:.95;letter-spacing:-.045em;margin:0 0 28px}
 .lead{font-size:20px;line-height:1.55;color:var(--soft);max-width:31em;margin:0 0 36px}
-.go{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;font-size:17px;
+.go{display:inline-flex;align-items:center;gap:12px;background:var(--btn);color:var(--btn-ink);text-decoration:none;font-weight:500;font-size:17px;
   padding:16px 26px 16px 18px;border-radius:999px;transition:transform .15s ease,background .15s}
-.go:hover{background:#22325a}
+.go:hover{background:var(--btn-hover)}
 .go:active{transform:scale(.98)}
 .go span{display:grid;place-items:center;width:30px;height:30px;background:#fff;border-radius:50%}
 .go svg{width:18px;height:18px}
@@ -49,14 +46,14 @@ h1{font-weight:700;font-size:clamp(48px,8.4vw,104px);line-height:.95;letter-spac
 .doc{background:var(--tint);border-radius:28px;padding:56px clamp(24px,6vw,84px) 44px;margin-bottom:88px}
 .doc h3{font:700 22px/1.3 var(--serif);margin:0 0 16px}
 .doc p{font:400 clamp(19px,2.1vw,24px)/1.75 var(--serif);margin:0;max-width:40em}
-mark{color:inherit;background-repeat:no-repeat;background-size:0% 100%;padding:.05em 0;
+mark{color:inherit;border-radius:2px;background-repeat:no-repeat;background-size:0% 100%;padding:.05em 0;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;animation:paint .9s cubic-bezier(.6,.1,.2,1) forwards}
 mark.m{background-image:linear-gradient(var(--hl),var(--hl));animation-delay:.5s}
 mark.c{background-image:linear-gradient(var(--cite),var(--cite));animation-delay:1.3s}
 mark.a{background-image:linear-gradient(var(--ai),var(--ai));animation-delay:2.1s}
-@keyframes paint{to{background-size:100% 100%}}
+@keyframes paint{to{background-size:100% 100%;color:var(--on-mark)}}
 sup{font:500 12px var(--sans);color:var(--soft);margin-left:2px}
-.nums{display:flex;flex-wrap:wrap;gap:16px 48px;margin-top:40px;padding-top:28px;border-top:1px solid #d9dde5}
+.nums{display:flex;flex-wrap:wrap;gap:16px 48px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
 .nums div{font-size:15px;color:var(--soft)}
 .nums b{display:block;font-weight:700;font-size:34px;letter-spacing:-.03em;color:var(--ink);line-height:1.1}
 .nums i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;vertical-align:1px}
@@ -82,7 +79,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:13.5px;col
   .nums b{font-size:28px}
   .steps{grid-template-columns:1fr;gap:26px;margin-bottom:64px}
 }
-@media (prefers-reduced-motion:reduce){mark{animation:none;background-size:100% 100%}.go{transition:none}}
+@media (prefers-reduced-motion:reduce){mark{animation:none;background-size:100% 100%;color:var(--on-mark)}.go{transition:none}}
 </style>
 </head>
 <body>
@@ -92,7 +89,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:13.5px;col
    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#14213d"/><rect x="7" y="9" width="18" height="4" rx="1" fill="#ffe45c"/><rect x="7" y="16" width="12" height="3" rx="1" fill="#fff"/><rect x="7" y="22" width="15" height="3" rx="1" fill="#a6e8c8"/></svg>
    Проверка текста
   </a>
-  <div class="status" id="status" role="status"><i></i><span id="stext"></span></div>
+  <div class="right"><div class="status" id="status" role="status"><i></i><span id="stext"></span></div><button class="theme" id="theme" type="button" aria-label="Сменить тему: светлая или тёмная" title="Светлая / тёмная тема"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div>
  </header>
 
  <main>
@@ -138,6 +135,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:13.5px;col
     box.classList.add('show');
   }).catch(function(){});
 })();
+document.getElementById('theme').onclick=function(){var r=document.documentElement,t=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}};
 </script>
 </body>
 </html>
