@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>6.9 Скрипт компоновщика, код запуска и сборка из командной строки · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?b3b30fbb">
-<link rel="stylesheet" href="../assets/web.css?b3b30fbb">
+<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
+<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
 <script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="6.9 Скрипт компоновщика, код запуска и сборка из командной строки">
@@ -25,7 +25,7 @@
 <h1>Скрипт компоновщика, код запуска и сборка из командной строки</h1><p class="lead">Модуль 06, CubeIDE и регистры</p><dl class="pass"><div><dt>Что нужно знать до этой главы</dt><dd>Глава 5: секции, Build Analyzer, стек.</dd></div><div><dt>Что у вас получится</dt><dd>Номер версии по постоянному адресу, функция в RAM, свой загрузчик, который запускает вторую программу, и сборка одной командой без окон.</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE</dd></div></dl></header>
 <details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-chto-proishodit-do-main">1. Что происходит до main</a></li><li class="l2"><a href="#kod-zapuska-po-strokam">Код запуска по строкам</a></li><li class="l2"><a href="#pochemu-eto-vazhno-na-praktike">Почему это важно на практике</a></li><li class="l1"><a href="#2-kak-chitat-fayl-ld">2. Как читать файл .ld</a></li><li class="l2"><a href="#chto-delaet-komponovschik">Что делает компоновщик</a></li><li class="l2"><a href="#kak-prochitat-imya-iz-skripta-v-c">Как прочитать имя из скрипта в C</a></li><li class="l2"><a href="#proveryaem-rezultat-po-faylu-map">Проверяем результат по файлу .map</a></li><li class="l1"><a href="#3-praktika-versiya-proshivki-po-postoyannomu-adresu">3. Практика: версия прошивки по постоянному адресу</a></li><li class="l2"><a href="#razbor-zachem-kazhdoe-slovo">Разбор: зачем каждое слово</a></li><li class="l2"><a href="#fayl-vnutri-proshivki">Файл внутри прошивки</a></li><li class="l1"><a href="#4-funkciya-v-ram">4. Функция в RAM</a></li><li class="l2"><a href="#kogda-i-zachem-vypolnyat-kod-iz-ram">Когда и зачем выполнять код из RAM</a></li><li class="l2"><a href="#dannye-kotorye-perezhivayut-sbros">Данные, которые переживают сброс</a></li><li class="l2"><a href="#svoya-sekciya-s-nachalnymi-znacheniyami">Своя секция с начальными значениями</a></li><li class="l1"><a href="#4a-praktika-zagruzchik-i-programma">4а. Практика: загрузчик и программа</a></li><li class="l2"><a href="#shag-1-dva-fayla-ld">Шаг 1. Два файла .ld</a></li><li class="l2"><a href="#shag-2-zagruzchik">Шаг 2. Загрузчик</a></li><li class="l2"><a href="#shag-3-programma">Шаг 3. Программа</a></li><li class="l2"><a href="#shag-4-zapusk">Шаг 4. Запуск</a></li><li class="l2"><a href="#esli-ne-rabotaet">Если не работает</a></li><li class="l1"><a href="#5-sborka-iz-komandnoy-stroki">5. Сборка из командной строки</a></li><li class="l2"><a href="#svoe-deystvie-posle-sborki">Своё действие после сборки</a></li><li class="l2"><a href="#kody-vozvrata-i-proverka-v-github">Коды возврата и проверка в GitHub</a></li><li class="l2"><a href="#poleznye-komandy-dlya-gotovogo-elf">Полезные команды для готового .elf</a></li><li class="l1"><a href="#6-uprazhneniya">6. Упражнения</a></li><li class="l1"><a href="#7-chastye-oshibki">7. Частые ошибки</a></li><li class="l1"><a href="#8-chto-provereno">8. Что проверено</a></li><li class="l1"><a href="#9-chto-dalshe">9. Что дальше</a></li><li class="l1"><a href="#10-istochniki">10. Источники</a></li></ol></details>
 <h2 id="1-chto-proishodit-do-main">1. Что происходит до main<a aria-label="Ссылка на раздел" class="hl" href="#1-chto-proishodit-do-main">#</a></h2>
-<figure><img alt="Рис. 1. Путь от сброса до main(). Схема автора курса по файлу startup_stm32f446xx.s." decoding="async" height="640" loading="lazy" src="../img/a8be12efdc7b65.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 1. Путь от сброса до main(). Схема автора курса по файлу startup_stm32f446xx.s.</figcaption></figure>
+<figure><img alt="Рис. 1. Путь от сброса до main(). Схема автора курса по файлу startup_stm32f446xx.s." decoding="async" height="640" loading="lazy" src="../img/f283ffe6cd4fbf.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 1. Путь от сброса до main(). Схема автора курса по файлу startup_stm32f446xx.s.</figcaption></figure>
 <p>Первые восемь байт Flash самые важные. Вот они в нашей программе из главы 4:</p>
 <div class="tw"><table><thead><tr><th>Адрес</th><th>Значение</th><th>Что это</th></tr></thead><tbody><tr><td>0x0800 0000</td><td>0x20020000</td><td>Начальный адрес стека: конец RAM</td></tr><tr><td>0x0800 0004</td><td>0x0800098D</td><td>Адрес <code>Reset_Handler</code>, плюс 1</td></tr></tbody></table></div>
 <p>Единица в конце адреса говорит процессору, что команды записаны в формате Thumb. Другого Cortex-M не умеет.</p>
@@ -76,7 +76,7 @@
 <p><code>&gt;RAM AT&gt; FLASH</code> читается так: работать будет в RAM, а храниться во Flash. Имена <code>_sdata</code> и <code>_edata</code> использует код запуска.</p>
 <p><code>KEEP(...)</code> запрещает выбрасывать секцию, даже если на неё никто не ссылается. Так защищена таблица прерываний.</p>
 <h3 id="chto-delaet-komponovschik">Что делает компоновщик<a aria-label="Ссылка на раздел" class="hl" href="#chto-delaet-komponovschik">#</a></h3>
-<figure><img alt="Рис. 2. От объектных файлов к адресам. Схема автора курса." decoding="async" height="672" loading="lazy" src="../img/2fb6ac7f1aa22a.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 2. От объектных файлов к адресам. Схема автора курса.</figcaption></figure>
+<figure><img alt="Рис. 2. От объектных файлов к адресам. Схема автора курса." decoding="async" height="672" loading="lazy" src="../img/43ede393a8ebd3.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 2. От объектных файлов к адресам. Схема автора курса.</figcaption></figure>
 <p>Компилятор кладёт каждую функцию в свою маленькую секцию: <code>.text.main</code>, <code>.text.uart_puts</code>. Компоновщик идёт по скрипту сверху вниз и для каждого правила собирает подходящие куски.</p>
 <p>Разберём правило по частям:</p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-p">.</span><span class="y-n">text</span><span class="y-w"> </span><span class="y-o">:</span>
@@ -104,7 +104,7 @@
 <p>Только у <code>.data</code> два разных адреса. Именно эту разницу и убирает цикл копирования в коде запуска.</p>
 <h2 id="3-praktika-versiya-proshivki-po-postoyannomu-adresu">3. Практика: версия прошивки по постоянному адресу<a aria-label="Ссылка на раздел" class="hl" href="#3-praktika-versiya-proshivki-po-postoyannomu-adresu">#</a></h2>
 <p><strong>Зачем.</strong> Прибор вернули из ремонта. Какая в нём прошивка? Если версия всегда лежит по одному адресу, её можно прочитать программатором, даже когда программа не запускается.</p>
-<figure><img alt="Рис. 3. Последние 2 КБ Flash отданы под сведения о прошивке. Схема автора курса." decoding="async" height="400" loading="lazy" src="../img/83227a3ab20f43.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 3. Последние 2 КБ Flash отданы под сведения о прошивке. Схема автора курса.</figcaption></figure>
+<figure><img alt="Рис. 3. Последние 2 КБ Flash отданы под сведения о прошивке. Схема автора курса." decoding="async" height="400" loading="lazy" src="../img/1c2cc6c54bdbf2.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 3. Последние 2 КБ Flash отданы под сведения о прошивке. Схема автора курса.</figcaption></figure>
 <p>Правки в файле <code>.ld</code>:</p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">Файл</span><span class="y-w"> </span><span class="y-n">STM32F446RETX_FLASH</span><span class="y-p">.</span><span class="y-n">ld</span>
 
@@ -219,7 +219,8 @@ void ram_add(uint32_t n) { x += n; }</code></pre></div>
 <p>Цикл ставят в самое начало <code>main</code>, до первого обращения. Для RAM_D2 перед ним включите такт этой памяти.</p>
 <h2 id="4a-praktika-zagruzchik-i-programma">4а. Практика: загрузчик и программа<a aria-label="Ссылка на раздел" class="hl" href="#4a-praktika-zagruzchik-i-programma">#</a></h2>
 <p><strong>Зачем.</strong> Прибор стоит у заказчика, программатора рядом нет. Нужна маленькая программа, которая всегда на месте и умеет принять и запустить большую. Здесь мы сделаем первую половину: две отдельные прошивки в одном чипе и передачу управления.</p>
-<figure><img alt="Рис. 4. Как поделить Flash. Схема автора курса по RM0390, глава 3." decoding="async" height="528" loading="lazy" src="../img/aae5e3641c5737.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 4. Как поделить Flash. Схема автора курса по RM0390, глава 3.</figcaption></figure>
+<figure id="p-12aa13e5"><img alt="Фото 1. Плата для промышленного щитка: провода датчиков и связи зажимают в клеммы. Снимать её и нести к программатору ради новой прошивки неудобно. Загрузчик примет прошивку по проводам, которые уже подключены. Фото: SparkFun Electronics, CC BY-SA 4.0, обрезано." data-kind="jpg" decoding="async" height="575" loading="lazy" src="../img/12aa13e558c95d.webp" style="max-width:min(100%,430px)" width="768"/><figcaption>Фото 1. Плата для промышленного щитка: провода датчиков и связи зажимают в клеммы. Снимать её и нести к программатору ради новой прошивки неудобно. Загрузчик примет прошивку по проводам, которые уже подключены. Фото: <a href="https://learn.sparkfun.com/tutorials/ast-can485-io-shield-24v-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>, обрезано.</figcaption></figure>
+<figure><img alt="Рис. 4. Как поделить Flash. Схема автора курса по RM0390, глава 3." decoding="async" height="528" loading="lazy" src="../img/1d443b5854f070.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 4. Как поделить Flash. Схема автора курса по RM0390, глава 3.</figcaption></figure>
 <p><strong>Почему программа начинается с 0x0801 0000.</strong> Flash стирается только целыми секторами. Если загрузчик и программа делят сектор, обновление программы сотрёт загрузчик. Сектора F446: четыре по 16 КБ, один 64 КБ, три по 128 КБ. Мы отдали загрузчику два первых, ещё два оставили для настроек, программа начинается с пятого.</p>
 <h3 id="shag-1-dva-fayla-ld">Шаг 1. Два файла .ld<a aria-label="Ссылка на раздел" class="hl" href="#shag-1-dva-fayla-ld">#</a></h3>
 <div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Файл STM32F446RETX_FLASH.ld, блок MEMORY
@@ -415,6 +416,8 @@ ST, UM2609 Rev 18: скрипт компоновщика, стр. 63–81; сб�
 ST, <code>startup_stm32f446xx.s</code>, репозиторий STMicroelectronics/cmsis_device_f4
 </li><li>
 ST, RM0390 Rev 9: организация Flash, глава 3; RM0433 Rev 9: память, раздел 2.3
+</li><li>
+Фото: SparkFun, <em>AST-CAN485 I/O Shield (24V) Hookup Guide</em>: <a href="https://learn.sparkfun.com/tutorials/ast-can485-io-shield-24v-hookup-guide" rel="noopener noreferrer" target="_blank">https://learn.sparkfun.com/tutorials/ast-can485-io-shield-24v-hookup-guide</a> (CC BY-SA 4.0)
 </li></ul>
 <footer class="lf"><button type="button" class="done" data-done="m06/9.html">Отметить пройденным</button>
 <p></p></footer>
@@ -426,6 +429,6 @@ ST, RM0390 Rev 9: организация Flash, глава 3; RM0433 Rev 9: па
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?b3b30fbb"></script>
+<script src="../assets/site.js?8f72f9eb"></script>
 </body>
 </html>

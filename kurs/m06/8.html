@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>6.8 Частота и регистры на G071RB (64 МГц) и H743ZI2 (400 МГц) · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?b3b30fbb">
-<link rel="stylesheet" href="../assets/web.css?b3b30fbb">
+<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
+<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
 <script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="6.8 Частота и регистры на G071RB (64 МГц) и H743ZI2 (400 МГц)">
@@ -42,6 +42,7 @@
 <strong>Цена и корпус.</strong> G0 дешевле и требует меньше деталей рядом.
 </li></ol>
 <p>CubeMX умеет искать по этим признакам: вкладка <strong>MCU/MPU Selector</strong>, глава 10.</p>
+<figure id="p-b4647152"><img alt="Фото 1. Экран 320 × 240 с сенсором. Точка занимает два байта, весь кадр 150 КБ. У F446 всего 128 КБ RAM, поэтому картинку выводят по частям. У H743 в памяти помещается весь кадр. Фото: Adafruit, CC BY-SA 3.0." data-kind="jpg" decoding="async" height="768" loading="lazy" src="../img/b4647152b95873.webp" style="max-width:min(100%,430px)" width="1024"/><figcaption>Фото 1. Экран 320 × 240 с сенсором. Точка занимает два байта, весь кадр 150 КБ. У F446 всего 128 КБ RAM, поэтому картинку выводят по частям. У H743 в памяти помещается весь кадр. Фото: <a href="https://learn.adafruit.com/assets/15465" rel="noopener noreferrer" target="_blank">Adafruit</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 3.0</a>.</figcaption></figure>
 <h3 id="chem-otlichayutsya-yadra-na-dele">Чем отличаются ядра на деле<a aria-label="Ссылка на раздел" class="hl" href="#chem-otlichayutsya-yadra-na-dele">#</a></h3>
 <div class="tw"><table><thead><tr><th></th><th>M0+</th><th>M4F</th><th>M7F</th></tr></thead><tbody><tr><td>Деление целых</td><td>Программой, десятки тактов</td><td>Командой, 2–12 тактов</td><td>Командой</td></tr><tr><td><code>float a * b</code></td><td>Программой</td><td>Командой</td><td>Командой</td></tr><tr><td>Атомарная работа с битом через LDREX/STREX</td><td>Нет</td><td>Есть</td><td>Есть</td></tr><tr><td>Команд за такт</td><td>До 1</td><td>До 1</td><td>До 2</td></tr><tr><td>Регистры причин HardFault</td><td>Нет</td><td>Есть</td><td>Есть</td></tr><tr><td>SWV и ITM</td><td>Нет</td><td>Есть</td><td>Есть</td></tr></tbody></table></div>
 <p>Отсюда совет: на G071 не пишите <code>float</code> в прерываниях, а деление на степень двойки заменяйте сдвигом. Компилятор сделает это сам, если число объявлено <code>uint32_t</code> и делитель известен заранее.</p>
@@ -64,7 +65,7 @@
 <h3 id="svodka-registrov-dlya-odnogo-i-togo-zhe-dela">Сводка регистров для одного и того же дела<a aria-label="Ссылка на раздел" class="hl" href="#svodka-registrov-dlya-odnogo-i-togo-zhe-dela">#</a></h3>
 <div class="tw"><table><thead><tr><th>Шаг</th><th>F446</th><th>G071</th><th>H743</th></tr></thead><tbody><tr><td>Напряжение</td><td><code>PWR-&gt;CR</code>, VOS</td><td><code>PWR-&gt;CR1</code>, VOS</td><td><code>PWR-&gt;CR3</code>, <code>PWR-&gt;D3CR</code></td></tr><tr><td>Множители PLL</td><td><code>RCC-&gt;PLLCFGR</code></td><td><code>RCC-&gt;PLLCFGR</code></td><td><code>PLLCKSELR</code>, <code>PLL1DIVR</code>, <code>PLLCFGR</code></td></tr><tr><td>Включить PLL</td><td><code>CR.PLLON</code></td><td><code>CR.PLLON</code></td><td><code>CR.PLL1ON</code></td></tr><tr><td>Открыть выход</td><td>Не нужно</td><td><code>PLLCFGR.PLLREN</code></td><td><code>PLLCFGR.DIVP1EN</code></td></tr><tr><td>Ожидание Flash</td><td><code>FLASH-&gt;ACR</code></td><td><code>FLASH-&gt;ACR</code></td><td><code>FLASH-&gt;ACR</code> и <code>WRHIGHFREQ</code></td></tr><tr><td>Переключить</td><td><code>CFGR.SW</code></td><td><code>CFGR.SW</code></td><td><code>CFGR.SW</code></td></tr><tr><td>Проверить</td><td><code>CFGR.SWS</code></td><td><code>CFGR.SWS</code></td><td><code>CFGR.SWS</code></td></tr></tbody></table></div>
 <h2 id="3-nucleo-g071rb-64-mgc">3. NUCLEO-G071RB: 64 МГц<a aria-label="Ссылка на раздел" class="hl" href="#3-nucleo-g071rb-64-mgc">#</a></h2>
-<figure><img alt="Рис. 1. Путь частоты в G071. Схема автора курса по RM0444, раздел 5.2." decoding="async" height="400" loading="lazy" src="../img/1e7dde405d9be7.webp" style="max-width:min(100%,672px)" width="1680"/><figcaption>Рис. 1. Путь частоты в G071. Схема автора курса по RM0444, раздел 5.2.</figcaption></figure>
+<figure><img alt="Рис. 1. Путь частоты в G071. Схема автора курса по RM0444, раздел 5.2." decoding="async" height="400" loading="lazy" src="../img/9cfbdb6dad5cc3.webp" style="max-width:min(100%,672px)" width="1680"/><figcaption>Рис. 1. Путь частоты в G071. Схема автора курса по RM0444, раздел 5.2.</figcaption></figure>
 <p>Проще, чем на F446: шина APB одна, напряжение после сброса уже подходит.</p>
 <p>Три отличия, на которых спотыкаются:</p>
 <ul><li>
@@ -128,7 +129,7 @@
 <p><strong>Прерываний меньше, обработчики общие.</strong> У G071 EXTI делится на три функции: линии 0–1, 2–3 и 4–15. Кнопка на PC13 приходит в <code>EXTI4_15_IRQHandler</code>.</p>
 <p><strong>Ножки питания.</strong> У многих чипов G0 всего одна пара питания, а некоторые функции ножек меняются через SYSCFG. Если ножка ведёт себя странно, посмотрите в datasheet примечания под таблицей ножек.</p>
 <h2 id="4-nucleo-h743zi2-400-mgc">4. NUCLEO-H743ZI2: 400 МГц<a aria-label="Ссылка на раздел" class="hl" href="#4-nucleo-h743zi2-400-mgc">#</a></h2>
-<figure><img alt="Рис. 2. Путь частоты в H743. Схема автора курса по RM0433, глава 8." decoding="async" height="688" loading="lazy" src="../img/ce27698276f279.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 2. Путь частоты в H743. Схема автора курса по RM0433, глава 8.</figcaption></figure>
+<figure><img alt="Рис. 2. Путь частоты в H743. Схема автора курса по RM0433, глава 8." decoding="async" height="688" loading="lazy" src="../img/92219fd7df2804.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 2. Путь частоты в H743. Схема автора курса по RM0433, глава 8.</figcaption></figure>
 <p>Здесь ядро и шины работают на <strong>разных</strong> частотах: ядро 400 МГц, шина с Flash 200, периферия 100.</p>
 <div class="tw"><table><thead><tr><th>Шаг</th><th>Что нового</th></tr></thead><tbody><tr><td>Питание</td><td>Нужно выбрать источник: на нашей плате встроенный стабилизатор LDO. Регистр <code>PWR-&gt;CR3</code> записывается <strong>один раз после включения питания</strong></td></tr><tr><td>Напряжение</td><td>VOS1 даёт до 400 МГц. Для 480 нужен VOS0 и чип ревизии V</td></tr><tr><td>PLL</td><td>Их три. Для ядра берём PLL1. Поля N и P хранят число минус 1, поле M само число</td></tr><tr><td>Flash</td><td>Кроме <code>LATENCY</code> есть <code>WRHIGHFREQ</code>. Считать надо по частоте шины AXI (200 МГц), а не ядра</td></tr><tr><td>Делители</td><td>Не в одном <code>CFGR</code>, а в <code>D1CFGR</code>, <code>D2CFGR</code>, <code>D3CFGR</code></td></tr></tbody></table></div>
 <aside class="co co-note"><p><strong>Осторожно с питанием.</strong> Если выбрать источник, которого нет на вашей плате, чип перестанет запускаться обычным способом. Для своей платы сначала проверьте схему питания. Восстановление: подтянуть BOOT0 к питанию, подключиться через CubeProgrammer в режиме <strong>Under reset</strong> и стереть Flash.</p></aside>
@@ -214,8 +215,8 @@
 <p>Наш набор: HSI 64 МГц, M = 4, N = 50, P = 2.</p>
 <div class="tw"><table><thead><tr><th>Шаг</th><th>Расчёт</th><th>Комментарий</th></tr></thead><tbody><tr><td>Вход PLL1</td><td>64 / 4 = 16 МГц</td><td>Диапазон 8–16, это <code>PLL1RGE = 3</code></td></tr><tr><td>VCO</td><td>16 × 50 = 800 МГц</td><td>Широкий диапазон</td></tr><tr><td>Выход P</td><td>800 / 2 = 400 МГц</td><td>Ядро</td></tr><tr><td>HPRE = 2</td><td>200 МГц</td><td>AXI и AHB</td></tr><tr><td>Делители APB = 2</td><td>100 МГц</td><td>UART, SPI, I2C</td></tr><tr><td>Таймеры</td><td>100 × 2 = 200 МГц</td><td>Поэтому PSC = 199</td></tr></tbody></table></div>
 <h3 id="kesh-chto-imenno-idet-ne-tak">Кэш: что именно идёт не так<a aria-label="Ссылка на раздел" class="hl" href="#kesh-chto-imenno-idet-ne-tak">#</a></h3>
-<figure><img alt="Рис. 3. Кто до какой памяти достаёт. Схема автора курса по RM0433, раздел 2." decoding="async" height="640" loading="lazy" src="../img/3371278ab6ebe4.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 3. Кто до какой памяти достаёт. Схема автора курса по RM0433, раздел 2.</figcaption></figure>
-<figure><img alt="Рис. 4. Почему ядро видит старые данные. Схема автора курса." decoding="async" height="528" loading="lazy" src="../img/2fa88e515df7b5.webp" style="max-width:min(100%,672px)" width="1680"/><figcaption>Рис. 4. Почему ядро видит старые данные. Схема автора курса.</figcaption></figure>
+<figure><img alt="Рис. 3. Кто до какой памяти достаёт. Схема автора курса по RM0433, раздел 2." decoding="async" height="640" loading="lazy" src="../img/2a4d6aaeb6de92.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 3. Кто до какой памяти достаёт. Схема автора курса по RM0433, раздел 2.</figcaption></figure>
+<figure><img alt="Рис. 4. Почему ядро видит старые данные. Схема автора курса." decoding="async" height="528" loading="lazy" src="../img/ba996f7a2fad53.webp" style="max-width:min(100%,672px)" width="1680"/><figcaption>Рис. 4. Почему ядро видит старые данные. Схема автора курса.</figcaption></figure>
 <p><strong>Приём по DMA с включённым D-Cache:</strong></p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">HAL_UART_Receive_DMA</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">huart3</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">rx_buf</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-w"> </span><span class="y-n">rx_buf</span><span class="y-p">);</span>
 <span class="y-cm">/* ... дождались конца ... */</span>
@@ -269,6 +270,7 @@
 <span class="y-w">  </span><span class="y-cp">#define BTN_PRESSED_LEVEL 1u</span>
 <span class="y-cp">#endif</span></code></pre></div>
 <p>Остальная программа пользуется только именами <code>LED_PORT</code> и <code>LED_PIN</code>.</p>
+<figure id="p-a80f8bc7"><img alt="Фото 2. На этой плате процессорный модуль можно вынуть и поставить другой, а плата с разъёмами останется той же. С программой так же: меняется board.h, остальной код вы не трогаете. Фото: SparkFun Electronics, CC BY-SA 4.0, обрезано." data-kind="jpg" decoding="async" height="331" loading="lazy" src="../img/a80f8bc77d8745.webp" style="max-width:min(100%,453px)" width="902"/><figcaption>Фото 2. На этой плате процессорный модуль можно вынуть и поставить другой, а плата с разъёмами останется той же. С программой так же: меняется <code>board.h</code>, остальной код вы не трогаете. Фото: <a href="https://learn.sparkfun.com/tutorials/micromod-stm32-processor-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>, обрезано.</figcaption></figure>
 <h2 id="7-uprazhneniya">7. Упражнения<a aria-label="Ссылка на раздел" class="hl" href="#7-uprazhneniya">#</a></h2>
 <ol><li>
 <strong>Лёгкое.</strong> Настройте G071 на 32 МГц через PLL. Сколько тактов ожидания нужно?
@@ -291,6 +293,8 @@ ST, RM0433 Rev 9: 2.3, 6.6.2, 6.8.4, 6.8.6, 8.7.8, 8.7.13
 ST, UM2324 (плата G071RB), UM2407 (плата H743ZI2)
 </li><li>
 ST, datasheet STM32G071 и STM32H743
+</li><li>
+Фото: Adafruit, <em>Adafruit 2.8" and 3.2" Color TFT Touchscreen Breakout v2</em>: <a href="https://learn.adafruit.com/assets/15465" rel="noopener noreferrer" target="_blank">https://learn.adafruit.com/assets/15465</a> (CC BY-SA 3.0); SparkFun, <em>MicroMod STM32 Processor Hookup Guide</em>: <a href="https://learn.sparkfun.com/tutorials/micromod-stm32-processor-hookup-guide" rel="noopener noreferrer" target="_blank">https://learn.sparkfun.com/tutorials/micromod-stm32-processor-hookup-guide</a> (CC BY-SA 4.0)
 </li></ul>
 <footer class="lf"><button type="button" class="done" data-done="m06/8.html">Отметить пройденным</button>
 <p></p></footer>
@@ -302,6 +306,6 @@ ST, datasheet STM32G071 и STM32H743
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?b3b30fbb"></script>
+<script src="../assets/site.js?8f72f9eb"></script>
 </body>
 </html>

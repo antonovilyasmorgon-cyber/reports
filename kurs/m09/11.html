@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>9.11 Четыре слоя, корпуса QFN и BGA, антенна Wi-Fi · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?b3b30fbb">
-<link rel="stylesheet" href="../assets/web.css?b3b30fbb">
+<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
+<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
 <script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="9.11 Четыре слоя, корпуса QFN и BGA, антенна Wi-Fi">
@@ -29,7 +29,7 @@
 <p class="tcap">Таблица 9.11.1. Пора переходить на четыре слоя, если</p>
 <div class="tw"><table><thead><tr><th>Признак</th><th>Почему</th></tr></thead><tbody><tr><td>Есть Ethernet, USB High Speed, SDRAM, QSPI на десятках МГц</td><td>Нужна целая земля прямо под дорожкой</td></tr><tr><td>Микросхема больше 64 ножек</td><td>На двух слоях не хватает места вокруг неё</td></tr><tr><td>Есть Wi-Fi или другое радио</td><td>Антенне и её питанию нужна ровная земля</td></tr><tr><td>Прибор пойдёт на испытания по помехам</td><td>С целой землёй пройти их намного легче</td></tr><tr><td>Плата должна стать меньше</td><td>Питание и земля уходят внутрь</td></tr></tbody></table></div>
 <h2 id="kak-ustroeny-chetyre-sloya"><span id="b-s2"></span>Как устроены четыре слоя<a aria-label="Ссылка на раздел" class="hl" href="#kak-ustroeny-chetyre-sloya">#</a></h2>
-<figure><img alt="Стек и смена слоя" decoding="async" height="665" loading="lazy" src="../img/ad5b51b7d48464.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 9.11.1. Стек и смена слоя</figcaption></figure>
+<figure><img alt="Стек и смена слоя" decoding="async" height="665" loading="lazy" src="../img/36d37dc0acea4a.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 9.11.1. Стек и смена слоя</figcaption></figure>
 <p>Слева разрез платы. Главное в нём не число слоёв, а <strong>расстояние</strong>: от верхней дорожки до земли 0,2 мм. На двухслойной плате было 1,5 мм. Обратный ток течёт прямо под дорожкой, петля становится в семь раз тоньше, и помех меньше.</p>
 <h3 id="kakoy-poryadok-vybrat">Какой порядок выбрать<a aria-label="Ссылка на раздел" class="hl" href="#kakoy-poryadok-vybrat">#</a></h3>
 <p class="tcap">Таблица 9.11.2. Три порядка слоёв</p>
@@ -62,7 +62,7 @@
 <p>Толщины взяты со <a href="https://jlcpcb.com/quote/pcbOrderFaq/PCB%20Stackup" rel="noopener noreferrer" target="_blank">страницы стеков JLCPCB</a>. При заказе с контролем импеданса выбирайте в форме тот же стек, по которому считали.</p>
 <h2 id="impedans-shirina-dorozhki-po-raschetu"><span id="b-s6"></span>Импеданс: ширина дорожки по расчёту<a aria-label="Ссылка на раздел" class="hl" href="#impedans-shirina-dorozhki-po-raschetu">#</a></h2>
 <p>Вспомним урок <a href="../m09/5.html">9.5</a>: импеданс похож на толщину шланга. Он зависит от ширины дорожки и расстояния до земли.</p>
-<figure><img alt="Ширина дорожки и импеданс, расчёт по формуле микрополоска" decoding="async" height="742" loading="lazy" src="../img/cd9cfced2c216f.webp" style="max-width:min(100%,612px)" width="1400"/><figcaption>Рис. 9.11.2. Ширина дорожки и импеданс, расчёт по формуле микрополоска</figcaption></figure>
+<figure><img alt="Ширина дорожки и импеданс, расчёт по формуле микрополоска" decoding="async" height="742" loading="lazy" src="../img/60a3c9757b2a4e.webp" style="max-width:min(100%,612px)" width="1400"/><figcaption>Рис. 9.11.2. Ширина дорожки и импеданс, расчёт по формуле микрополоска</figcaption></figure>
 <p>На двух слоях 50 Ом получаются при ширине 2,8 мм. Такая дорожка шире самой микросхемы. На четырёх слоях хватает 0,33 мм, а если до земли 0,1 мм, то 0,17 мм.</p>
 <p class="tcap">Таблица 9.11.3. Что нужно интерфейсам</p>
 <div class="tw"><table><thead><tr><th>Интерфейс</th><th>Импеданс</th><th>Наш расчёт для стека 7628</th><th>Насколько важно</th></tr></thead><tbody><tr><td>USB</td><td>90 Ом, пара</td><td>ширина 0,25, зазор 0,15 мм</td><td>Full Speed терпит отклонения, High Speed нет</td></tr><tr><td>Ethernet 10/100</td><td>100 Ом, пара</td><td>ширина 0,2, зазор 0,15 мм</td><td>Важно при длине больше 2-3 см</td></tr><tr><td>Антенна, 2,4 ГГц</td><td>50 Ом</td><td>ширина 0,33 мм</td><td>Критично</td></tr><tr><td>CAN</td><td>120 Ом, пара</td><td>на плате считать не нужно</td><td>До разъёма всего пара сантиметров</td></tr><tr><td>SPI, UART, I2C</td><td>не задан</td><td>не считают</td><td>-</td></tr></tbody></table></div>
@@ -84,7 +84,8 @@ Altium покажет ширину и зазор. Сохраните.
 <p>Теперь дорожка сама получает правильную ширину. Описание всех полей есть в <a href="https://altium.com/documentation/altium-designer/configuring-layer-stack-controlled-impedance-routing" rel="noopener noreferrer" target="_blank">документации</a>.</p>
 <h2 id="korpus-qfn-ploschadka-pod-bryuhom"><span id="b-s7"></span>Корпус QFN: площадка под брюхом<a aria-label="Ссылка на раздел" class="hl" href="#korpus-qfn-ploschadka-pod-bryuhom">#</a></h2>
 <p>У QFN нет ножек. Контакты лежат по краю снизу, а в середине большая площадка. Через неё уходит тепло, и почти всегда она же служит землёй. Если её не припаять, микросхема перегреется или вообще не заработает.</p>
-<figure><img alt="QFN: окна для пасты и тепловые отверстия" decoding="async" height="750" loading="lazy" src="../img/105f6be6688cbe.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 9.11.3. QFN: окна для пасты и тепловые отверстия</figcaption></figure>
+<figure id="p-2dd62f95"><img alt="Датчик MPU-6050 в корпусе QFN: сверху, снизу и сбоку. На среднем снимке видны контакты по краю и большая площадка в центре" data-kind="jpg" decoding="async" height="408" loading="lazy" src="../img/2dd62f95e8e3a5.webp" style="max-width:min(100%,544px)" width="1329"/><figcaption>Рис. 9.11.3. Датчик MPU-6050 в корпусе QFN: сверху, снизу и сбоку. На среднем снимке видны контакты по краю и большая площадка в центре<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/integrated-circuits" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: jimblom)</a>, CC BY-SA 4.0</figcaption></figure>
+<figure><img alt="QFN: окна для пасты и тепловые отверстия" decoding="async" height="750" loading="lazy" src="../img/71362390d1a7fb.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 9.11.4. QFN: окна для пасты и тепловые отверстия</figcaption></figure>
 <p><strong>Тепловые отверстия.</strong> TI советует начинать с диаметра 0,3 мм и шага около 1 мм (<a href="https://www.ti.com/document-viewer/lit/html/SLUA271C/GUID-EDDF3AA8-434E-4E96-BCD0-E0AA61AF97F3" rel="noopener noreferrer" target="_blank">SLUA271</a>). Посчитаем, зачем их несколько.</p>
 <div class="code"><div class="code-h"><span>Тепло через отверстия, плата 1,6 мм</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Стенка отверстия:   3,14 × 0,28 мм × 0,02 мм = 0,0176 мм²
 Одно отверстие:     1,6 мм / (390 Вт/(м·К) × 0,0176 мм²) = 233 °C/Вт
@@ -95,8 +96,9 @@ Altium покажет ширину и зазор. Сохраните.
 <p><strong>В Altium</strong> мастер <strong>Tools » IPC Compliant Footprint Wizard</strong> умеет QFN: на шаге с тепловой площадкой включите её, задайте размер из даташита и число окон пасты. Отверстия добавьте сами, цепь GND.</p>
 <aside class="co co-tip"><p class="co-t">Совет. Как паять QFN дома</p><p>Тонкий слой пасты через трафарет и фен или плитка. Паяльником можно припаять края, но середину он не достанет. Для ручной сборки оставьте в центре одно отверстие 1,5-2 мм: через него середину прогревают с обратной стороны. Проверяйте после пайки не только края, но и нагрев.</p></aside>
 <h2 id="korpus-bga-shariki-vmesto-nozhek"><span id="b-s8"></span>Корпус BGA: шарики вместо ножек<a aria-label="Ссылка на раздел" class="hl" href="#korpus-bga-shariki-vmesto-nozhek">#</a></h2>
-<figure><img alt="Два ряда выходят сверху, остальные через отверстия" decoding="async" height="990" loading="lazy" src="../img/1aaff6fcae1425.webp" style="max-width:min(100%,453px)" width="1254"/><figcaption>Рис. 9.11.4. Два ряда выходят сверху, остальные через отверстия</figcaption></figure>
+<figure><img alt="Два ряда выходят сверху, остальные через отверстия" decoding="async" height="990" loading="lazy" src="../img/3be347c22c3310.webp" style="max-width:min(100%,453px)" width="1254"/><figcaption>Рис. 9.11.5. Два ряда выходят сверху, остальные через отверстия</figcaption></figure>
 <p>У BGA контакты лежат сеткой под всем корпусом. Крайние ряды выводят по верхнему слою. К остальным от каждой площадки идёт короткий хвостик к отверстию между четырьмя шариками. Из-за формы этот рисунок зовут «собачья кость», dog bone.</p>
+<figure id="p-33675528"><img alt="Микросхема в корпусе BGA: сверху и снизу. Вместо ножек шарики припоя" data-kind="jpg" decoding="async" height="219" loading="lazy" src="../img/33675528b323bc.webp" style="max-width:min(100%,385px)" width="493"/><figcaption>Рис. 9.11.6. Микросхема в корпусе BGA: сверху и снизу. Вместо ножек шарики припоя<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/integrated-circuits" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: jimblom)</a>, CC BY-SA 4.0</figcaption></figure>
 <p>Проверим, поместится ли отверстие при шаге 0,8 мм. Площадка под шарик 0,4 мм, зазор 0,1 мм.</p>
 <div class="code"><div class="code-h"><span>Место для отверстия между шариками</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Диагональ между шариками:  0,8 × 1,414 = 1,13 мм
 От центра до шарика:       1,13 / 2 - 0,4 / 2 = 0,365 мм
@@ -108,7 +110,8 @@ Altium покажет ширину и зазор. Сохраните.
 <p>BGA нельзя проверить глазами: пайка спрятана. Нужен рентген, у завода он платный. Для учебных и мелкосерийных плат выбирайте LQFP, пока он есть у вашей микросхемы.</p>
 <h2 id="antenna-wi-fi-i-bluetooth"><span id="b-s9"></span>Антенна Wi-Fi и Bluetooth<a aria-label="Ссылка на раздел" class="hl" href="#antenna-wi-fi-i-bluetooth">#</a></h2>
 <p>Модуль ESP32 или похожий уже содержит антенну: это дорожка змейкой на его краю. Она излучает в пространство вокруг себя. Любая медь рядом меняет её настройку, и связь становится в разы хуже.</p>
-<figure><img alt="Место модуля на плате" decoding="async" height="609" loading="lazy" src="../img/6153228989d78f.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 9.11.5. Место модуля на плате</figcaption></figure>
+<figure id="p-c3d79e79"><img alt="Модуль ESP32-WROOM-32E. Антенна это чёрный край сверху, на нём слабо видна дорожка змейкой" data-kind="jpg" decoding="async" height="652" loading="lazy" src="../img/c3d79e79d31a09.webp" style="max-width:min(100%,272px)" width="556"/><figcaption>Рис. 9.11.7. Модуль ESP32-WROOM-32E. Антенна это чёрный край сверху, на нём слабо видна дорожка змейкой<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/esp32-thing-plus-usb-c-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: santaimpersonator, Brudnerd)</a>, CC BY-SA 4.0, обрезано</figcaption></figure>
+<figure><img alt="Место модуля на плате" decoding="async" height="609" loading="lazy" src="../img/9061e09c7acd61.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 9.11.8. Место модуля на плате</figcaption></figure>
 <p>Правила <a href="https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/pcb-layout-design.html" rel="noopener noreferrer" target="_blank">Espressif</a>:</p>
 <ul><li>
 Лучше всего антенна целиком за краем платы.
@@ -119,7 +122,10 @@ Altium покажет ширину и зазор. Сохраните.
 </li><li>
 В корпусе вокруг антенны оставьте не меньше 15 мм свободного места во все стороны.
 </li></ul>
+<figure id="p-cc0d9eef"><img alt="Модуль nRF24L01+: медь кончается у ряда отверстий, справа вокруг антенны (светлый брусок) её нет совсем" data-kind="jpg" decoding="async" height="486" loading="lazy" src="../img/cc0d9eefde6e5c.webp" style="max-width:min(100%,385px)" width="600"/><figcaption>Рис. 9.11.9. Модуль nRF24L01+: медь кончается у ряда отверстий, справа вокруг антенны (светлый брусок) её нет совсем<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/nrf24l01-transceiver-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Toni_K)</a>, CC BY-SA 4.0</figcaption></figure>
 <p>От себя добавим: металлический корпус закрывает антенну полностью. Тогда берут модуль с разъёмом под внешнюю антенну. Аккумулятор, экран и рука над антенной тоже мешают.</p>
+<figure id="p-f7fbadf0"><img alt="Модуль ESP32-WROOM-32UE: антенны на плате нет, вместо неё круглый золотистый разъём" data-kind="jpg" decoding="async" height="524" loading="lazy" src="../img/f7fbadf079424c.webp" style="max-width:min(100%,317px)" width="684"/><figcaption>Рис. 9.11.10. Модуль ESP32-WROOM-32UE: антенны на плате нет, вместо неё круглый золотистый разъём<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/esp32-thing-plus-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Ell C, jimblom, Alex the Giant)</a>, CC BY-SA 4.0, обрезано</figcaption></figure>
+<figure id="p-9a230700"><img alt="Внешняя антенна подключена к такому разъёму тонким кабелем. Её выносят за стенку металлического корпуса" data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/9a23070093118a.webp" style="max-width:min(100%,362px)" width="1000"/><figcaption>Рис. 9.11.11. Внешняя антенна подключена к такому разъёму тонким кабелем. Её выносят за стенку металлического корпуса<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/esp32-thing-plus-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Ell C, jimblom, Alex the Giant)</a>, CC BY-SA 4.0</figcaption></figure>
 <p><strong>Как запретить медь в Altium.</strong> <strong>Place » Keepout » Solid Region</strong>, обведите место под антенной на всех слоях (Layer: Keep-Out Layer). Сделайте это один раз прямо в корпусе модуля в библиотеке, тогда запрет поедет вместе с ним.</p>
 <aside class="co co-err"><p class="co-t">Частая ошибка. Своя антенна в первом проекте</p><p>Антенну на голой микросхеме настраивают приборами: подбирают конденсаторы и катушку по анализатору. Без него получится лотерея. Кроме того, радио нужно сертифицировать, а у готового модуля это уже сделано. Берите модуль.</p></aside>
 <h2 id="proverka-platy-na-chetyre-sloya"><span id="b-s10"></span>Проверка платы на четыре слоя<a aria-label="Ссылка на раздел" class="hl" href="#proverka-platy-na-chetyre-sloya">#</a></h2>
@@ -169,6 +175,8 @@ JLCPCB: <a href="https://jlcpcb.com/quote/pcbOrderFaq/PCB%20Stackup" rel="noopen
 TI <a href="https://www.ti.com/document-viewer/lit/html/SLUA271C/GUID-EDDF3AA8-434E-4E96-BCD0-E0AA61AF97F3" rel="noopener noreferrer" target="_blank">SLUA271</a>, Analog Devices <a href="https://www.analog.com/en/resources/app-notes/smt-assembly-and-pcb-design-guidelines-for-maxims-standard-wirebonded-quad-flatpack.html" rel="noopener noreferrer" target="_blank">QFN</a>, Espressif <a href="https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/pcb-layout-design.html" rel="noopener noreferrer" target="_blank">ESP32</a>.
 </li><li>
 Расчёты импеданса, тепла и места под отверстие сделаны нами. На готовой плате мы их не измеряли.
+</li><li>
+Фото: уроки <a href="https://learn.sparkfun.com" rel="noopener noreferrer" target="_blank">SparkFun</a>, CC BY-SA 4.0. Ссылка стоит под каждым снимком.
 </li></ul>
 <footer class="lf"><button type="button" class="done" data-done="m09/11.html">Отметить пройденным</button>
 <p></p></footer>
@@ -180,6 +188,6 @@ TI <a href="https://www.ti.com/document-viewer/lit/html/SLUA271C/GUID-EDDF3AA8-4
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?b3b30fbb"></script>
+<script src="../assets/site.js?8f72f9eb"></script>
 </body>
 </html>

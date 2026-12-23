@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>6.7 Прерывания и таймер на регистрах: SysTick, EXTI, PWM · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?b3b30fbb">
-<link rel="stylesheet" href="../assets/web.css?b3b30fbb">
+<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
+<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
 <script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="6.7 Прерывания и таймер на регистрах: SysTick, EXTI, PWM">
@@ -52,7 +52,7 @@
 <strong>Прерывание.</strong> Процессор узнаёт о байте сам, вход в обработчик занимает у Cortex-M4 12 тактов, при 84 МГц это 0,14 мкс. Обработчик положит байт в буфер, а main разберёт его, когда освободится.
 </li></ul>
 <h3 id="kto-kogo-preryvaet">Кто кого прерывает<a aria-label="Ссылка на раздел" class="hl" href="#kto-kogo-preryvaet">#</a></h3>
-<figure><img alt="Рис. 1. Байт UART прерывает обработчик таймера. Схема автора курса." decoding="async" height="576" loading="lazy" src="../img/59c3a3e29818ad.webp" style="max-width:min(100%,672px)" width="1680"/><figcaption>Рис. 1. Байт UART прерывает обработчик таймера. Схема автора курса.</figcaption></figure>
+<figure><img alt="Рис. 1. Байт UART прерывает обработчик таймера. Схема автора курса." decoding="async" height="576" loading="lazy" src="../img/dbc354b7daedbd.webp" style="max-width:min(100%,672px)" width="1680"/><figcaption>Рис. 1. Байт UART прерывает обработчик таймера. Схема автора курса.</figcaption></figure>
 <ol><li>
 Работает <code>main</code>.
 </li><li>
@@ -88,7 +88,7 @@ UART закончил, TIM3 продолжил, потом продолжил <c
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">ms</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">last</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-n">step_ms</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">last</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">ms</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-cm">/* сделать шаг */</span><span class="y-w"> </span><span class="y-p">}</span></code></pre></div>
 <p>Вычитание работает и тогда, когда <code>ms</code> переполнится через 49 дней и начнёт с нуля. Запись <code>ms &gt;= last + step_ms</code> в этот момент сломается.</p>
 <h2 id="4-exti-knopka-po-preryvaniyu">4. EXTI: кнопка по прерыванию<a aria-label="Ссылка на раздел" class="hl" href="#4-exti-knopka-po-preryvaniyu">#</a></h2>
-<figure><img alt="Рис. 2. Пять звеньев между кнопкой и функцией. Схема автора курса по RM0390, разделы 8.2 и 10." decoding="async" height="480" loading="lazy" src="../img/79f08421bacb51.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 2. Пять звеньев между кнопкой и функцией. Схема автора курса по RM0390, разделы 8.2 и 10.</figcaption></figure>
+<figure><img alt="Рис. 2. Пять звеньев между кнопкой и функцией. Схема автора курса по RM0390, разделы 8.2 и 10." decoding="async" height="480" loading="lazy" src="../img/6f4d288d800749.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 2. Пять звеньев между кнопкой и функцией. Схема автора курса по RM0390, разделы 8.2 и 10.</figcaption></figure>
 <ul><li>
 <strong>EXTI</strong> следит за ножками. Линий 16, номер линии равен номеру ножки. Линия 13 обслуживает PA13, PB13 или PC13, но только одну из них.
 </li><li>
@@ -103,8 +103,9 @@ UART закончил, TIM3 продолжил, потом продолжил <c
 <p>Вторая строка сначала читает регистр. Если там уже стоял флаг соседней линии, он тоже запишется единицей и пропадёт.</p>
 <p>Если флаг не сбросить совсем, функция будет вызываться снова и снова, и до <code>main</code> очередь не дойдёт.</p>
 <h3 id="drebezg-podrobno">Дребезг подробно<a aria-label="Ссылка на раздел" class="hl" href="#drebezg-podrobno">#</a></h3>
-<figure><img alt="Рис. 3. Один нажатый раз, а спадов несколько. Схема автора курса." decoding="async" height="480" loading="lazy" src="../img/61f924d0b93e0b.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 3. Один нажатый раз, а спадов несколько. Схема автора курса.</figcaption></figure>
+<figure><img alt="Рис. 3. Один нажатый раз, а спадов несколько. Схема автора курса." decoding="async" height="480" loading="lazy" src="../img/05b027a7414939.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 3. Один нажатый раз, а спадов несколько. Схема автора курса.</figcaption></figure>
 <p>Внутри кнопки пружинит металл. При нажатии и при отпускании контакт несколько раз размыкается и замыкается. Для глаза это мгновение, для EXTI это несколько отдельных событий.</p>
+<figure id="p-d2ce6d9d"><img alt="Фото 1. Тактовые кнопки разных размеров. Внутри каждой маленькая пружинящая пластинка, поэтому дребезг бывает у любой. Фото: SparkFun Electronics, CC BY-SA 4.0." data-kind="jpg" decoding="async" height="549" loading="lazy" src="../img/d2ce6d9dd1b3f2.webp" style="max-width:min(100%,385px)" width="880"/><figcaption>Фото 1. Тактовые кнопки разных размеров. Внутри каждой маленькая пружинящая пластинка, поэтому дребезг бывает у любой. Фото: <a href="https://learn.sparkfun.com/tutorials/button-and-switch-basics" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>.</figcaption></figure>
 <p><strong>Ловушка.</strong> Простая защита «не принимать новое нажатие 200 мс» не спасает от дребезга при <strong>отпускании</strong>. Если держать кнопку секунду, запрет давно закончился, а при отпускании снова бывают спады, и программа увидит лишнее нажатие.</p>
 <p><strong>Решение в нашем примере.</strong> Ловим оба направления, спад и фронт. Каждый фронт запоминает время. Действуем, только если выполнены два условия:</p>
 <ol><li>
@@ -116,8 +117,10 @@ UART закончил, TIM3 продолжил, потом продолжил <c
 <p>В симуляторе мы подали нажатие, потом отпускание с одним лишним спадом. <code>step_ms</code> изменился один раз, как и должно быть.</p>
 <h2 id="5-pwm-yarkost-bez-uchastiya-processora">5. PWM: яркость без участия процессора<a aria-label="Ссылка на раздел" class="hl" href="#5-pwm-yarkost-bez-uchastiya-processora">#</a></h2>
 <p><strong>PWM</strong> быстро включает и выключает ножку. Глаз видит среднюю яркость.</p>
-<figure><img alt="Рис. 4. Таймер сравнивает счётчик с CCR1 и сам управляет ножкой. Схема автора курса." decoding="async" height="640" loading="lazy" src="../img/efa8839b8fbaef.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 4. Таймер сравнивает счётчик с CCR1 и сам управляет ножкой. Схема автора курса.</figcaption></figure>
+<figure><img alt="Рис. 4. Таймер сравнивает счётчик с CCR1 и сам управляет ножкой. Схема автора курса." decoding="async" height="640" loading="lazy" src="../img/27e153e0277e7e.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 4. Таймер сравнивает счётчик с CCR1 и сам управляет ножкой. Схема автора курса.</figcaption></figure>
 <div class="tw"><table><thead><tr><th>Регистр</th><th>Значение</th><th>Что это даёт</th></tr></thead><tbody><tr><td><code>PSC</code></td><td>83</td><td>84 МГц / (83 + 1) = 1 МГц: один шаг счётчика 1 мкс</td></tr><tr><td><code>ARR</code></td><td>999</td><td>1 МГц / (999 + 1) = 1 кГц: 1000 вспышек в секунду</td></tr><tr><td><code>CCR1</code></td><td>0–1000</td><td>Сколько шагов из 1000 светодиод горит</td></tr></tbody></table></div>
+<p>На осциллографе такой сигнал выглядит так:</p>
+<figure id="p-70919727"><img alt="Фото 2. Прямоугольный сигнал 1 кГц на экране осциллографа. Клетка по горизонтали это 100 мкс, период занимает 10 клеток, половину этого времени уровень высокий. Наш PWM при CCR1 = 500 выглядит так же. На снимке проверочный сигнал самого прибора. Фото: SparkFun Electronics, CC BY-SA 4.0." data-kind="jpg" decoding="async" height="480" loading="lazy" src="../img/70919727133684.webp" style="max-width:min(100%,476px)" width="800"/><figcaption>Фото 2. Прямоугольный сигнал 1 кГц на экране осциллографа. Клетка по горизонтали это 100 мкс, период занимает 10 клеток, половину этого времени уровень высокий. Наш PWM при <code>CCR1</code> = 500 выглядит так же. На снимке проверочный сигнал самого прибора. Фото: <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>.</figcaption></figure>
 <p><strong>Почему минус один.</strong> Счётчик считает от 0 до ARR включительно. От 0 до 999 это 1000 шагов.</p>
 <p><strong>Откуда 84 МГц.</strong> TIM2 висит на APB1, там 42 МГц. Но если делитель шины не равен 1, таймеры получают вдвое больше.</p>
 <p><strong>Альтернативная функция.</strong> Ножкой PA5 должен управлять таймер, а не <code>ODR</code>. Поэтому в <code>MODER</code> пишем 2, а в <code>AFR</code> номер функции: AF1 для TIM2_CH1. Номера берут из <strong>datasheet</strong> (таблица Alternate function), в reference manual их нет.</p>
@@ -241,7 +244,7 @@ TIM3 16-битный, больше 65 536 не считает. Нужен пре
 <h3 id="vtoroy-proekt-komandy-iz-putty-po-preryvaniyu">Второй проект: команды из PuTTY по прерыванию<a aria-label="Ссылка на раздел" class="hl" href="#vtoroy-proekt-komandy-iz-putty-po-preryvaniyu">#</a></h3>
 <p>В этом примере, <code>07_uart_irq</code>, два прерывания работают вместе. Вы нажимаете в PuTTY цифру от 1 до 9, и меняется темп мигания. Знак <code>?</code> печатает, сколько байт потеряно.</p>
 <p><strong>Кольцевой буфер.</strong> Байт может прийти, когда main занят. Его надо где-то подержать:</p>
-<figure><img alt="Рис. 5. Как устроен кольцевой буфер. Схема автора курса." decoding="async" height="528" loading="lazy" src="../img/fc31ace7bc7c61.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 5. Как устроен кольцевой буфер. Схема автора курса.</figcaption></figure>
+<figure><img alt="Рис. 5. Как устроен кольцевой буфер. Схема автора курса." decoding="async" height="528" loading="lazy" src="../img/e1b2085f9bbb82.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 5. Как устроен кольцевой буфер. Схема автора курса.</figcaption></figure>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Команды из PuTTY по прерыванию и второй таймер. NUCLEO-F446RE, 84 МГц.</span>
 <span class="y-cm"> * 1..9 задают темп мигания (сотни мс), ? печатает состояние. */</span>
 <span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"stm32f4xx.h"</span>
@@ -394,6 +397,8 @@ ST, RM0444 Rev 6: EXTI, глава 13; RM0433 Rev 9: SYSCFG и EXTI, главы 
 ST, PM0214: исключения и NVIC, разделы 2.3 и 4.3
 </li><li>
 ST, DS10693 (F446), datasheet STM32G071 и STM32H743: таблицы альтернативных функций
+</li><li>
+Фото: SparkFun, <em>Button and Switch Basics</em>: <a href="https://learn.sparkfun.com/tutorials/button-and-switch-basics" rel="noopener noreferrer" target="_blank">https://learn.sparkfun.com/tutorials/button-and-switch-basics</a>; <em>How to Use an Oscilloscope</em>: <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope</a> (CC BY-SA 4.0)
 </li></ul>
 <footer class="lf"><button type="button" class="done" data-done="m06/7.html">Отметить пройденным</button>
 <p></p></footer>
@@ -405,6 +410,6 @@ ST, DS10693 (F446), datasheet STM32G071 и STM32H743: таблицы альте�
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?b3b30fbb"></script>
+<script src="../assets/site.js?8f72f9eb"></script>
 </body>
 </html>

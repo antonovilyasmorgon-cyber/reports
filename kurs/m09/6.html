@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>9.6 Проверка и заказ: DRC, Gerber, BOM · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?b3b30fbb">
-<link rel="stylesheet" href="../assets/web.css?b3b30fbb">
+<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
+<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
 <script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="9.6 Проверка и заказ: DRC, Gerber, BOM">
@@ -78,7 +78,7 @@ Un-Routed Net Constraint: Net GND Between
 <p><strong>Как читать строку Clearance.</strong> <code>0.142mm &lt; 0.2mm</code>: сколько вышло и сколько надо. Дальше два объекта, которые оказались слишком близко, и слой. Щёлкаете, видите место, сдвигаете дорожку.</p>
 <p><strong>Как читать Un-Routed Net.</strong> Цепь GND между C9 и ножкой 23 не соединена. У земли это почти всегда отрезанный островок полигона. Поставьте рядом переходное отверстие на другую сторону.</p>
 <p><strong>В каком порядке исправлять.</strong> Сначала Short-Circuit, потом Un-Routed, потом Clearance, Width и отверстия. Маска и надписи в конце. Одно передвинутое место часто убирает сразу несколько строк.</p>
-<figure><img alt="Шесть нарушений, которые встречаются чаще всего" decoding="async" height="924" loading="lazy" src="../img/f3fa065631d456.webp" style="max-width:min(100%,725px)" width="1680"/><figcaption>Рис. 9.6.1. Шесть нарушений, которые встречаются чаще всего</figcaption></figure>
+<figure><img alt="Шесть нарушений, которые встречаются чаще всего" decoding="async" height="924" loading="lazy" src="../img/d3ec14fd34087d.webp" style="max-width:min(100%,725px)" width="1680"/><figcaption>Рис. 9.6.1. Шесть нарушений, которые встречаются чаще всего</figcaption></figure>
 <p class="tcap">Таблица 9.6.3. Что опасно, а что нет</p>
 <div class="tw"><table><thead><tr><th>Нарушение</th><th>Чем грозит</th><th>Что делать</th></tr></thead><tbody><tr><td>Un-Routed Net</td><td>Плата не заработает</td><td>Довести дорожку или поставить отверстие. Всегда ноль</td></tr><tr><td>Short-Circuit</td><td>Замыкание</td><td>Искать причину. Всегда ноль</td></tr><tr><td>Clearance</td><td>Завод не примет или замкнёт</td><td>Раздвинуть</td></tr><tr><td>Width</td><td>Дорожка перегреется или порвётся</td><td>Расширить</td></tr><tr><td>Annular Ring, Hole Size</td><td>Сверло прорежет край площадки</td><td>Увеличить площадку</td></tr><tr><td>Silk To Solder Mask</td><td>Завод срежет часть надписи</td><td>Сдвинуть подпись, если она нужна</td></tr><tr><td>Solder Mask Sliver</td><td>Припой соединит соседние ножки</td><td>Уменьшить вырез маски: Solder Mask Expansion 0,05 мм</td></tr><tr><td>Net Antennae</td><td>Хвост дорожки ведёт в никуда</td><td>Удалить</td></tr></tbody></table></div>
 <aside class="co co-err"><p class="co-t">Частая ошибка. Ошибок стало ноль, потому что выключили правило</p><p>Галочки в окне DRC и слишком мягкие правила прячут ошибки. В CNCU-01 разрешены отверстия от 0,025 мм, и DRC такое пропустит. Нуль ошибок имеет смысл только тогда, когда правила взяты со страницы вашего завода.</p></aside>
@@ -87,7 +87,7 @@ Un-Routed Net Constraint: Net GND Between
 <p>Отчёта DRC в проекте CNCU-01 нет. Поэтому мы написали маленькую программу и проверили по его файлам то, что смогли. Это не полный DRC: зазоры вокруг заливки мы не считали.</p>
 <p class="tcap">Таблица 9.6.4. Наша проверка CNCU-01</p>
 <div class="tw"><table><thead><tr><th>Что проверили</th><th>Результат</th><th>Вывод</th></tr></thead><tbody><tr><td>Зазор между дорожками, отверстиями и площадками разных цепей</td><td>Меньше 0,2 мм нет нигде</td><td>Хорошо</td></tr><tr><td>Самое маленькое отверстие</td><td>0,6 мм</td><td>Хорошо, с большим запасом</td></tr><tr><td>Кольцо у светодиодов HL1, HL4-HL6</td><td>0,2 мм</td><td>Проходит, но меньше советуемых 0,25</td></tr><tr><td>Полоска маски между ножками МК</td><td>Её нет совсем</td><td>Риск замыкания припоем</td></tr><tr><td>Надписи на площадках</td><td>32 места сверху, 11 снизу</td><td>Завод срежет, для пайки не страшно</td></tr><tr><td>Медь у края платы</td><td>Доходит до самого края</td><td>Надо отодвинуть</td></tr></tbody></table></div>
-<figure id="p-0e2210e8"><img alt="Три находки крупно. Золотое это площадка, серое вырез маски, белое надпись" decoding="async" height="637" loading="lazy" src="../img/0e2210e806134b.webp" style="max-width:min(100%,771px)" width="1800"/><figcaption>Рис. 9.6.2. Три находки крупно. Золотое это площадка, серое вырез маски, белое надпись<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<figure id="p-c24a0217"><img alt="Три находки крупно. Золотое это площадка, серое вырез маски, белое надпись" decoding="async" height="637" loading="lazy" src="../img/c24a0217699cd7.webp" style="max-width:min(100%,771px)" width="1800"/><figcaption>Рис. 9.6.2. Три находки крупно. Золотое это площадка, серое вырез маски, белое надпись<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
 <p><strong>Медь до края.</strong> Фреза режет плату вместе с медью. На торце остаются заусенцы, и металлический корпус может их коснуться. Здесь это земля, поэтому беды не будет. Было бы питание, было бы замыкание. Исправляется правилом Board Outline Clearance 0,3 мм и повторной заливкой.</p>
 <p><strong>Нет маски между ножками.</strong> Шаг ножек STM32 0,5 мм, площадка 0,3 мм. Вырез маски больше площадки на 0,1 мм с каждой стороны: 0,3 + 0,1 + 0,1 = 0,5 мм. Соседние вырезы слились. Если сделать расширение 0,05 мм, между ними останется 0,1 мм маски: ровно предел завода для зелёного цвета. Для чёрной маски предел 0,13, и она здесь уже не подойдёт.</p>
 <h2 id="proverka-2-glazami"><span id="b-s7"></span>Проверка 2. Глазами<a aria-label="Ссылка на раздел" class="hl" href="#proverka-2-glazami">#</a></h2>
@@ -107,6 +107,7 @@ Un-Routed Net Constraint: Net GND Between
 </li><li>
 <strong>Имя платы, версия и дата.</strong> Через год у вас будет три похожие платы.
 </li></ul>
+<figure id="p-de198cf3"><img alt="Детали, которые нельзя ставить наоборот: микросхемы, диоды, светодиод, электролит, транзисторы. Для каждой проверьте метку на плате" data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/de198cf398e170.webp" style="max-width:min(100%,430px)" width="1000"/><figcaption>Рис. 9.6.3. Детали, которые нельзя ставить наоборот: микросхемы, диоды, светодиод, электролит, транзисторы. Для каждой проверьте метку на плате<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/polarity" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: jimblom)</a>, CC BY-SA 4.0</figcaption></figure>
 <aside class="co co-tip"><p class="co-t">Совет. Распечатайте плату на бумаге 1:1</p><p><strong>File » Print</strong>, масштаб 100 %, слои Top Overlay, Top Solder и контур. Измерьте линейкой длину платы: совпала, значит, масштаб верный. Положите на бумагу настоящие детали: микросхему, разъёмы, кнопки. Не тот корпус виден сразу. Это самая дешёвая проверка.</p></aside>
 <h2 id="chto-poluchaet-zavod"><span id="b-s8"></span>Что получает завод<a aria-label="Ссылка на раздел" class="hl" href="#chto-poluchaet-zavod">#</a></h2>
 <p>Завод не открывает ваш проект Altium. Он получает набор простых рисунков, по одному на слой. Формат называется Gerber. Внутри это обычный текст: «возьми круглое перо 0,25 мм, поставь сюда, веди туда».</p>
@@ -115,10 +116,10 @@ Un-Routed Net Constraint: Net GND Between
 %MOMM*%                          единицы: миллиметры
 %ADD10R,1.40X1.00*%              перо 10: прямоугольник 1,40 × 1,00 мм</code></pre></div>
 <p>Обратите внимание на вторую строку: две цифры после запятой, шаг 0,01 мм. Для этой платы хватает. Сейчас завод советует четыре.</p>
-<figure id="p-bc894451"><img alt="Один и тот же участок CNCU-01 в шести файлах" decoding="async" height="1047" loading="lazy" src="../img/bc8944519abf46.webp" style="max-width:min(100%,771px)" width="1800"/><figcaption>Рис. 9.6.3. Один и тот же участок CNCU-01 в шести файлах<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<figure id="p-c7266382"><img alt="Один и тот же участок CNCU-01 в шести файлах" decoding="async" height="1047" loading="lazy" src="../img/c72663820366a0.webp" style="max-width:min(100%,771px)" width="1800"/><figcaption>Рис. 9.6.4. Один и тот же участок CNCU-01 в шести файлах<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
 <p class="tcap">Таблица 9.6.5. Файлы и что они значат</p>
 <div class="tw"><table><thead><tr><th>Файл</th><th>Слой</th><th>На что смотреть</th><th>Если его забыли</th></tr></thead><tbody><tr><td>.GTL, .GBL</td><td>Медь сверху и снизу</td><td>Дорожки целые, полигоны залиты</td><td>Плату не сделают</td></tr><tr><td>.GTS, .GBS</td><td>Маска, нарисованы <strong>вырезы</strong></td><td>Вырез над каждой площадкой</td><td>Всё закрасят, паять нельзя</td></tr><tr><td>.GTP, .GBP</td><td>Паста для трафарета</td><td>Только площадки SMD</td><td>Не сделают трафарет</td></tr><tr><td>.GTO, .GBO</td><td>Надписи</td><td>Читаются, не лежат на площадках</td><td>Плата без подписей</td></tr><tr><td>.GM…</td><td>Контур платы</td><td>Одна замкнутая линия</td><td>Завод спросит размеры</td></tr><tr><td>.TXT</td><td>Отверстия</td><td>Все на месте</td><td>Плата без отверстий</td></tr></tbody></table></div>
-<p>Посмотрите на рис. 9.6.3 ещё раз. В .GTP нет круглых отверстий разъёма внизу слева, а в .GTS они есть. Разъём паяют паяльником, паста ему не нужна, а маску над ним надо снять. По этой разнице удобно проверять себя.</p>
+<p>Посмотрите на рис. 9.6.4 ещё раз. В .GTP нет круглых отверстий разъёма внизу слева, а в .GTS они есть. Разъём паяют паяльником, паста ему не нужна, а маску над ним надо снять. По этой разнице удобно проверять себя.</p>
 <p>Ещё в .GTS видны точки на переходных отверстиях: в этом проекте они открыты. Чаще их закрывают маской (tenting), чтобы припой не затёк под микросхему. В свойствах отверстия это галочка Tented.</p>
 <h3 id="kak-ih-sdelat-po-schelchkam">Как их сделать по щелчкам<a aria-label="Ссылка на раздел" class="hl" href="#kak-ih-sdelat-po-schelchkam">#</a></h3>
 <p>Откройте .PcbDoc.</p>
@@ -166,7 +167,7 @@ Totals             222</code></pre></div>
 </li></ul>
 <h2 id="proverka-3-gotovye-fayly-gerber"><span id="b-s11"></span>Проверка 3. Готовые файлы Gerber<a aria-label="Ссылка на раздел" class="hl" href="#proverka-3-gotovye-fayly-gerber">#</a></h2>
 <p>Самая важная и самая забытая. Откройте сами Gerber, а не проект. Вот что должно получиться, если сложить слои.</p>
-<figure id="p-c4702972"><img alt="Плата CNCU-01, собранная нами из Gerber. Примерно такую картинку рисует сайт завода" decoding="async" height="885" loading="lazy" src="../img/c4702972ab6cdb.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 9.6.4. Плата CNCU-01, собранная нами из Gerber. Примерно такую картинку рисует сайт завода<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<figure id="p-39ac4741"><img alt="Плата CNCU-01, собранная нами из Gerber. Примерно такую картинку рисует сайт завода" decoding="async" height="885" loading="lazy" src="../img/39ac4741be7a84.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 9.6.5. Плата CNCU-01, собранная нами из Gerber. Примерно такую картинку рисует сайт завода<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
 <ol><li>
 Загрузите .zip на страницу заказа. Сайт нарисует плату. Или откройте файлы в бесплатной программе, например gerbv или KiCad GerbView.
 </li><li>
@@ -184,7 +185,7 @@ Totals             222</code></pre></div>
 </li></ol>
 <h3 id="kak-vyglyadit-isporchennyy-komplekt">Как выглядит испорченный комплект<a aria-label="Ссылка на раздел" class="hl" href="#kak-vyglyadit-isporchennyy-komplekt">#</a></h3>
 <p>Мы взяли те же файлы и испортили их нарочно. Запомните эти картинки.</p>
-<figure id="p-e4745b08"><img alt="Три частые поломки и правильный вариант" decoding="async" height="1170" loading="lazy" src="../img/e4745b088e67ad.webp" style="max-width:min(100%,680px)" width="1430"/><figcaption>Рис. 9.6.5. Три частые поломки и правильный вариант<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<figure id="p-5abe515e"><img alt="Три частые поломки и правильный вариант" decoding="async" height="1170" loading="lazy" src="../img/5abe515e39df55.webp" style="max-width:min(100%,680px)" width="1430"/><figcaption>Рис. 9.6.6. Три частые поломки и правильный вариант<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
 <p class="tcap">Таблица 9.6.6. Что видите и где причина</p>
 <div class="tw"><table><thead><tr><th>На картинке</th><th>Причина</th><th>Исправление</th></tr></thead><tbody><tr><td>Чёрные точки рядом с площадками</td><td>Разное начало координат у Gerber и Drill</td><td>Выбрать одинаковое и выгрузить оба</td></tr><tr><td>Все площадки зелёные</td><td>Забыли .GTS и .GBS</td><td>Отметить Top и Bottom Solder</td></tr><tr><td>Площадки с полосами, дорожки идут поперёк</td><td>Перепутаны верх и низ</td><td>Проверить имена файлов, не переименовывать вручную</td></tr><tr><td>Плата крошечная или огромная</td><td>Дюймы вместо миллиметров</td><td>Проверить Units</td></tr><tr><td>Нет одной стороны</td><td>Не отметили слой</td><td>Сделать Output Job</td></tr></tbody></table></div>
 <aside class="co co-note"><p class="co-t">К сведению. Место для снимка 9.6-Б</p><p>Окно Gerber Setup со списком слоёв и картинка вашей платы на сайте завода. На сайте закройте адрес и имя.</p></aside>
@@ -229,7 +230,8 @@ C1,Top,104.8,85.6,90</code></pre></div>
 </li><li>
 <strong>Rotation</strong>: поворот против часовой стрелки.
 </li></ul>
-<figure><img alt="Почему автомат ставит деталь боком" decoding="async" height="476" loading="lazy" src="../img/e7f9dfc9057ae1.webp" style="max-width:min(100%,680px)" width="1540"/><figcaption>Рис. 9.6.6. Почему автомат ставит деталь боком</figcaption></figure>
+<figure id="p-f12e3211"><img alt="Автомат, для которого делают этот файл. На синих катушках намотаны ленты с деталями, он берёт детали по одной и ставит на плату" data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/f12e321145b1aa.webp" style="max-width:min(100%,453px)" width="1000"/><figcaption>Рис. 9.6.7. Автомат, для которого делают этот файл. На синих катушках намотаны ленты с деталями, он берёт детали по одной и ставит на плату<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/motors-and-selecting-the-right-one" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: CaseyTheRobot)</a>, CC BY-SA 4.0</figcaption></figure>
+<figure><img alt="Почему автомат ставит деталь боком" decoding="async" height="476" loading="lazy" src="../img/dee4b7ff664204.webp" style="max-width:min(100%,680px)" width="1540"/><figcaption>Рис. 9.6.8. Почему автомат ставит деталь боком</figcaption></figure>
 <p>Угол 0 в вашей библиотеке и угол 0 на ленте с деталями часто не совпадают. Завод показывает картинку расстановки перед оплатой. Не пропускайте её. Проверьте:</p>
 <ol><li>
 Первый вывод у <strong>каждой</strong> микросхемы. Точка на картинке должна совпасть с точкой на шелкографии.
@@ -246,6 +248,8 @@ C1,Top,104.8,85.6,90</code></pre></div>
 <p class="tcap">Таблица 9.6.9. Настройки заказа для первой платы</p>
 <div class="tw"><table><thead><tr><th>Поле</th><th>Что выбрать</th><th>Почему</th></tr></thead><tbody><tr><td>Layers</td><td>2</td><td>Для Ethernet и быстрых сигналов лучше 4</td></tr><tr><td>Thickness</td><td>1,6 мм</td><td>Стандарт, подходят почти все разъёмы</td></tr><tr><td>Copper</td><td>1 oz</td><td>35 мкм, под это посчитана таблица в уроке <a href="../m09/5.html">9.5</a></td></tr><tr><td>Surface finish</td><td>HASL lead-free</td><td>Дёшево и легко паять. ENIG ровнее, нужен для мелкого шага и корпусов без ножек</td></tr><tr><td>Solder mask</td><td>Зелёная</td><td>Меньше предел по полоске маски, и дорожки видно хорошо</td></tr><tr><td>Quantity</td><td>5</td><td>Меньше почти не дешевле, а запасные нужны</td></tr><tr><td>Stencil</td><td>Да, если паяете пастой</td><td>Для ручной пайки паяльником не нужен</td></tr><tr><td>Assembly</td><td>По желанию</td><td>Микросхемы пусть ставит завод, разъёмы проще впаять самим</td></tr></tbody></table></div>
 <p>Маску заказывайте всегда. Автор CNCU-01 сэкономил на ней в первой версии и потом сам отговаривал других: припой замыкал соседние ножки.</p>
+<figure id="p-2270ec20"><img alt="Маска закрывает медь, открытыми остаются только площадки. Припой к маске не липнет" data-kind="jpg" decoding="async" height="374" loading="lazy" src="../img/2270ec20f00050.webp" style="max-width:min(100%,317px)" width="410"/><figcaption>Рис. 9.6.9. Маска закрывает медь, открытыми остаются только площадки. Припой к маске не липнет<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/pcb-basics" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: SFUptownMaker)</a>, CC BY-SA 4.0</figcaption></figure>
+<figure id="p-bfb92a60"><img alt="Зачем нужен трафарет (Stencil): пасту протягивают шпателем, и она остаётся только на площадках" data-kind="jpg" decoding="async" height="795" loading="lazy" src="../img/bfb92a60e7045c.webp" style="max-width:min(100%,430px)" width="1200"/><figcaption>Рис. 9.6.10. Зачем нужен трафарет (Stencil): пасту протягивают шпателем, и она остаётся только на площадках<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/electronics-assembly" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Nate)</a>, CC BY-SA 4.0</figcaption></figure>
 <h3 id="posledniy-list-pered-oplatoy">Последний лист перед оплатой<a aria-label="Ссылка на раздел" class="hl" href="#posledniy-list-pered-oplatoy">#</a></h3>
 <p>Распечатайте и отмечайте ручкой.</p>
 <p class="tcap">Таблица 9.6.10. Контрольный лист</p>
@@ -266,6 +270,8 @@ C1,Top,104.8,85.6,90</code></pre></div>
 </li><li>
 <strong>Паяйте остальное</strong> по одному узлу.
 </li></ol>
+<figure id="p-4e793f05"><img alt="Прозвонка платы. Прибор пищит и показывает 2,4 Ом: эти две точки соединены. Между питанием и землёй такого быть не должно" data-kind="jpg" decoding="async" height="772" loading="lazy" src="../img/4e793f05076526.webp" style="max-width:min(100%,385px)" width="1000"/><figcaption>Рис. 9.6.11. Прозвонка платы. Прибор пищит и показывает 2,4 Ом: эти две точки соединены. Между питанием и землёй такого быть не должно<br/>Источник: <a href="https://learn.adafruit.com/assets/1014" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
+<figure id="p-3e8eed6f"><img alt="Найдите замыкание: у нижнего ряда ножек, ближе к правому краю, припой соединил две соседние. Поэтому после пайки смотрят через лупу" data-kind="jpg" decoding="async" height="795" loading="lazy" src="../img/3e8eed6f3d4904.webp" style="max-width:min(100%,453px)" width="1200"/><figcaption>Рис. 9.6.12. Найдите замыкание: у нижнего ряда ножек, ближе к правому краю, припой соединил две соседние. Поэтому после пайки смотрят через лупу<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/electronics-assembly" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Nate)</a>, CC BY-SA 4.0</figcaption></figure>
 <p>И сразу заведите файл ошибок. В нём три столбца: что нашёл, как обошёл на этой плате, что исправить в следующей.</p>
 <aside class="co co-task"><p class="co-t">Задание. Задание</p><ol><li>
 Запустите DRC своей платы. Выпишите все нарушения и разделите на «исправить» и «можно оставить». Объясните каждое второе.
@@ -294,6 +300,8 @@ Altium: <a href="https://www.altium.com/documentation/altium-designer/pcb/drc/se
 JLCPCB: <a href="https://jlcpcb.com/help/article/How-to-export-Altium-PCB-to-gerber-files" rel="noopener noreferrer" target="_blank">Gerber из Altium</a>, <a href="https://jlcpcb.com/help/article/How-to-generate-Bill-of-Materials-and-Centroid-File-from-Altium" rel="noopener noreferrer" target="_blank">BOM и координаты</a>, <a href="https://jlcpcb.com/capabilities/Capabilities" rel="noopener noreferrer" target="_blank">возможности завода</a>.
 </li><li>
 Файлы <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">CNCU-01</a> (GPL-3.0) и <a href="https://github.com/patsaoglou/stm32minidevboard" rel="noopener noreferrer" target="_blank">STM32MiniDevBoard</a> (MIT). Картинки слоёв и измерения сделаны нами из этих файлов, испорченные варианты тоже.
+</li><li>
+Фото: уроки <a href="https://learn.sparkfun.com" rel="noopener noreferrer" target="_blank">SparkFun</a> (CC BY-SA 4.0) и <a href="https://learn.adafruit.com" rel="noopener noreferrer" target="_blank">Adafruit</a> (CC BY-SA 3.0). Автор и ссылка стоят под каждым снимком.
 </li></ul>
 <footer class="lf"><button type="button" class="done" data-done="m09/6.html">Отметить пройденным</button>
 <p></p></footer>
@@ -305,6 +313,6 @@ JLCPCB: <a href="https://jlcpcb.com/help/article/How-to-export-Altium-PCB-to-ger
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?b3b30fbb"></script>
+<script src="../assets/site.js?8f72f9eb"></script>
 </body>
 </html>

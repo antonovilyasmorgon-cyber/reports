@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>6.2 Регистры и биты: как читать reference manual · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?b3b30fbb">
-<link rel="stylesheet" href="../assets/web.css?b3b30fbb">
+<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
+<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
 <script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="6.2 Регистры и биты: как читать reference manual">
@@ -32,7 +32,7 @@
 Прочитали число из регистра: узнали, что происходит в железе.
 </li></ul>
 <p>Библиотека HAL делает то же самое. <code>HAL_GPIO_WritePin()</code> внутри пишет число в <code>GPIOA-&gt;BSRR</code>. Регистры нужны, чтобы понимать, что происходит, искать ошибки и делать то, чего нет в HAL.</p>
-<figure><img alt="Рис. 1. Карта адресов STM32F446. Схема автора курса, числа из RM0390, раздел 2.2.2." decoding="async" height="688" loading="lazy" src="../img/f3f68000765707.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 1. Карта адресов STM32F446. Схема автора курса, числа из RM0390, раздел 2.2.2.</figcaption></figure>
+<figure><img alt="Рис. 1. Карта адресов STM32F446. Схема автора курса, числа из RM0390, раздел 2.2.2." decoding="async" height="688" loading="lazy" src="../img/b967904f6defd8.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 1. Карта адресов STM32F446. Схема автора курса, числа из RM0390, раздел 2.2.2.</figcaption></figure>
 <p>Регистр в STM32 обычно 32-битный. Чаще всего его биты разделены на <strong>поля</strong>: группы по 1, 2, 3 или больше битов, и каждая отвечает за своё.</p>
 <h3 id="chto-proishodit-kogda-vy-pishete-chislo-po-adresu">Что происходит, когда вы пишете число по адресу<a aria-label="Ссылка на раздел" class="hl" href="#chto-proishodit-kogda-vy-pishete-chislo-po-adresu">#</a></h3>
 <p>Возьмём строку <code>GPIOA-&gt;BSRR = 1u &lt;&lt; 5;</code> и проследим её путь.</p>
@@ -46,12 +46,13 @@
 В BSRR записана единица в бит 5. Электроника порта ставит на ножку PA5 высокий уровень.
 </li></ol>
 <p>Всё это занимает несколько тактов, доли микросекунды. Никакой «операционной системы» между вашей строкой и ножкой нет.</p>
+<figure id="p-e7d1402e"><img alt="Фото 1. Микросхема со снятой крышкой. В середине кристалл: в нём и процессор, и все регистры. От него к ножкам идут тонкие проволоки. По такой проволоке уровень и выходит из чипа наружу. На фото не STM32, но внутри он устроен так же. Фото: SparkFun Electronics, CC BY-SA 4.0, обрезано." data-kind="jpg" decoding="async" height="592" loading="lazy" src="../img/e7d1402ee3499b.webp" style="max-width:min(100%,385px)" width="916"/><figcaption>Фото 1. Микросхема со снятой крышкой. В середине кристалл: в нём и процессор, и все регистры. От него к ножкам идут тонкие проволоки. По такой проволоке уровень и выходит из чипа наружу. На фото не STM32, но внутри он устроен так же. Фото: <a href="https://learn.sparkfun.com/tutorials/integrated-circuits" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>, обрезано.</figcaption></figure>
 <h3 id="chem-registr-otlichaetsya-ot-peremennoy">Чем регистр отличается от переменной<a aria-label="Ссылка на раздел" class="hl" href="#chem-registr-otlichaetsya-ot-peremennoy">#</a></h3>
 <div class="tw"><table><thead><tr><th></th><th>Переменная в RAM</th><th>Регистр периферии</th></tr></thead><tbody><tr><td>Кто меняет значение</td><td>Только ваша программа</td><td>Программа и само железо</td></tr><tr><td>Прочитали то же, что записали?</td><td>Да</td><td>Не всегда: часть битов только для записи, часть железо меняет само</td></tr><tr><td>Два чтения подряд дают одно и то же?</td><td>Да</td><td>Не всегда: чтение может забрать принятый байт</td></tr><tr><td>Что будет без питания блока</td><td>Работает всегда</td><td>Запись пропадёт, если блок не тактируется</td></tr></tbody></table></div>
 <p>Из второй и третьей строки следует правило: <strong>не читайте регистр «просто так» и не ждите, что он запомнит всё, что вы записали.</strong></p>
 <h3 id="ustroystvo-odnoy-nozhki">Устройство одной ножки<a aria-label="Ссылка на раздел" class="hl" href="#ustroystvo-odnoy-nozhki">#</a></h3>
 <p>Разберём целиком один блок, GPIO. Он самый простой, и на нём виден общий принцип.</p>
-<figure><img alt="Рис. 2. Схема ножки GPIO и её регистров. Схема автора курса по RM0390, глава 7." decoding="async" height="672" loading="lazy" src="../img/95cad14b4f00b4.webp" style="max-width:min(100%,672px)" width="1680"/><figcaption>Рис. 2. Схема ножки GPIO и её регистров. Схема автора курса по RM0390, глава 7.</figcaption></figure>
+<figure><img alt="Рис. 2. Схема ножки GPIO и её регистров. Схема автора курса по RM0390, глава 7." decoding="async" height="672" loading="lazy" src="../img/31dad12353b7b0.webp" style="max-width:min(100%,672px)" width="1680"/><figcaption>Рис. 2. Схема ножки GPIO и её регистров. Схема автора курса по RM0390, глава 7.</figcaption></figure>
 <div class="tw"><table><thead><tr><th>Регистр</th><th>Бит на ножку</th><th>Что задаёт</th><th>Подробнее</th></tr></thead><tbody><tr><td><code>MODER</code></td><td>2</td><td>Режим</td><td>Вход, выход, альтернативная функция, аналоговый</td></tr><tr><td><code>OTYPER</code></td><td>1</td><td>Тип выхода</td><td>0: push-pull, сам даёт и 0, и 1. 1: open-drain, умеет только тянуть к земле</td></tr><tr><td><code>OSPEEDR</code></td><td>2</td><td>Крутизна фронта</td><td>Быстрее фронт, больше помех. Для светодиода нужна самая малая</td></tr><tr><td><code>PUPDR</code></td><td>2</td><td>Подтяжка</td><td>00 нет, 01 вверх, 10 вниз</td></tr><tr><td><code>IDR</code></td><td>1</td><td>Что на ножке сейчас</td><td>Только чтение</td></tr><tr><td><code>ODR</code></td><td>1</td><td>Что мы хотим на выходе</td><td>Чтение и запись</td></tr><tr><td><code>BSRR</code></td><td>1 + 1</td><td>Поставить или сбросить</td><td>Биты 0–15 ставят, 16–31 сбрасывают</td></tr><tr><td><code>AFR[0]</code>, <code>AFR[1]</code></td><td>4</td><td>Номер альтернативной функции</td><td><code>AFR[0]</code> для ножек 0–7, <code>AFR[1]</code> для 8–15</td></tr></tbody></table></div>
 <p><strong>Зачем open-drain.</strong> Представьте провод, к которому подключены несколько устройств. Если одно выдаёт 1, а другое 0, получится короткое замыкание. Open-drain решает это: каждый умеет только тянуть провод к нулю, а единицу даёт общий резистор. Так устроена шина I2C.</p>
 <p><strong>Зачем подтяжка.</strong> Вход, к которому ничего не подключено, ловит помехи и читается то как 0, то как 1. Подтяжка слабо тянет его к одному уровню. Кнопка потом легко его пересиливает.</p>
@@ -76,7 +77,7 @@
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">MODIFY_REG</span><span class="y-p">(</span><span class="y-n">GPIOA</span><span class="y-o">-&gt;</span><span class="y-n">MODER</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">что_стереть</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">что_записать</span><span class="y-p">);</span></code></pre></div>
 <h3 id="zapis-polya-po-shagam">Запись поля по шагам<a aria-label="Ссылка на раздел" class="hl" href="#zapis-polya-po-shagam">#</a></h3>
 <p>Пусть в <code>MODER</code> поле PA5 (биты 11 и 10) равно <code>11</code>, а нужно <code>01</code>.</p>
-<figure><img alt="Рис. 3. Как стирается и записывается поле. Схема автора курса." decoding="async" height="640" loading="lazy" src="../img/1b2d85006d023f.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 3. Как стирается и записывается поле. Схема автора курса.</figcaption></figure>
+<figure><img alt="Рис. 3. Как стирается и записывается поле. Схема автора курса." decoding="async" height="640" loading="lazy" src="../img/b4acd42696cfce.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 3. Как стирается и записывается поле. Схема автора курса.</figcaption></figure>
 <p>То же в коде, строка за строкой:</p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">v</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">GPIOA</span><span class="y-o">-&gt;</span><span class="y-n">MODER</span><span class="y-p">;</span><span class="y-w">      </span><span class="y-cm">/* 1. прочитали                      */</span>
 <span class="y-n">v</span><span class="y-w"> </span><span class="y-o">&amp;=</span><span class="y-w"> </span><span class="y-o">~</span><span class="y-p">(</span><span class="y-mi">3u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-mi">10</span><span class="y-p">);</span><span class="y-w">               </span><span class="y-cm">/* 2-3. стёрли оба бита поля         */</span>
@@ -150,7 +151,7 @@
 <div class="tw"><table><thead><tr><th>Слово</th><th>Значение</th></tr></thead><tbody><tr><td><em>set / cleared</em></td><td>стал 1 / стал 0</td></tr><tr><td><em>by hardware / by software</em></td><td>это делает железо / должна сделать программа</td></tr><tr><td><em>must be kept at reset value</em></td><td>не трогать</td></tr><tr><td><em>write protected when</em></td><td>в этом состоянии запись не сработает</td></tr><tr><td><em>enable, disable</em></td><td>включить, выключить</td></tr><tr><td><em>pending</em></td><td>ждёт обработки</td></tr><tr><td><em>overrun</em></td><td>новые данные пришли раньше, чем забрали старые</td></tr></tbody></table></div>
 <h2 id="7-chtenie-izmenenie-zapis-i-preryvaniya">7. Чтение, изменение, запись и прерывания<a aria-label="Ссылка на раздел" class="hl" href="#7-chtenie-izmenenie-zapis-i-preryvaniya">#</a></h2>
 <p>Строка <code>GPIOA-&gt;ODR |= (1u &lt;&lt; 5)</code> это три действия: прочитать, изменить, записать. Между ними может сработать прерывание.</p>
-<figure><img alt="Рис. 4. Потерянное изменение и как его избежать. Схема автора курса." decoding="async" height="528" loading="lazy" src="../img/649ccb5fc285ea.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 4. Потерянное изменение и как его избежать. Схема автора курса.</figcaption></figure>
+<figure><img alt="Рис. 4. Потерянное изменение и как его избежать. Схема автора курса." decoding="async" height="528" loading="lazy" src="../img/2b6769f2d69fc0.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 4. Потерянное изменение и как его избежать. Схема автора курса.</figcaption></figure>
 <p>Поэтому для ножек есть <code>BSRR</code>, где одна запись меняет только нужный бит. Для регистров, у которых такого помощника нет, настройку делают один раз до включения прерываний.</p>
 <h3 id="tri-sposoba-zaschititsya">Три способа защититься<a aria-label="Ссылка на раздел" class="hl" href="#tri-sposoba-zaschititsya">#</a></h3>
 <div class="tw"><table><thead><tr><th>Способ</th><th>Когда подходит</th></tr></thead><tbody><tr><td>Регистр с отдельной записью (<code>BSRR</code>, у таймеров и UART флаги сбрасываются записью)</td><td>Всегда, если он есть</td></tr><tr><td>Менять регистр только из одного места: либо main, либо прерывание</td><td>Почти всегда можно так построить программу</td></tr><tr><td>Ненадолго запретить прерывания</td><td>Когда иначе нельзя</td></tr></tbody></table></div>
@@ -161,6 +162,7 @@
 <span class="y-n">__set_PRIMASK</span><span class="y-p">(</span><span class="y-n">old</span><span class="y-p">);</span><span class="y-w">               </span><span class="y-cm">/* вернуть как было   */</span></code></pre></div>
 <p>Почему не просто <code>__enable_irq()</code> в конце: если функцию вызвали там, где прерывания уже были запрещены, она включила бы их раньше времени.</p>
 <h2 id="8-praktika-knopka-i-svetodiod">8. Практика: кнопка и светодиод<a aria-label="Ссылка на раздел" class="hl" href="#8-praktika-knopka-i-svetodiod">#</a></h2>
+<figure id="p-4a8349d5"><img alt="Фото 2. Кнопки и светодиоды без чипа: нажали, цепь замкнулась, светодиод горит. По-другому эта схема не умеет. В нашем примере между кнопкой и светодиодом стоит микроконтроллер, поэтому поведение задаёт программа. Фото: SparkFun Electronics, CC BY-SA 4.0, обрезано." data-kind="jpg" decoding="async" height="502" loading="lazy" src="../img/4a8349d53ac56f.webp" style="max-width:min(100%,476px)" width="936"/><figcaption>Фото 2. Кнопки и светодиоды без чипа: нажали, цепь замкнулась, светодиод горит. По-другому эта схема не умеет. В нашем примере между кнопкой и светодиодом стоит микроконтроллер, поэтому поведение задаёт программа. Фото: <a href="https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>, обрезано.</figcaption></figure>
 <h3 id="podgotovka-proekta-s-cmsis">Подготовка проекта с CMSIS<a aria-label="Ссылка на раздел" class="hl" href="#podgotovka-proekta-s-cmsis">#</a></h3>
 <ol><li>
 Создайте <strong>STM32CubeIDE Empty Project</strong> для <code>STM32F446RETx</code>, имя <code>Led_button</code>.
@@ -273,6 +275,8 @@ ST, UM1724 Rev 17, <em>STM32 Nucleo-64 boards (MB1136)</em>: <a href="https://ww
 ST, UM2609 Rev 18, разделы 2.3.2 и 3.3
 </li><li>
 Заголовочные файлы: <a href="https://github.com/STMicroelectronics/cmsis_device_f4" rel="noopener noreferrer" target="_blank">https://github.com/STMicroelectronics/cmsis_device_f4</a> и <a href="https://github.com/STMicroelectronics/cmsis_core" rel="noopener noreferrer" target="_blank">https://github.com/STMicroelectronics/cmsis_core</a>, лицензия Apache 2.0
+</li><li>
+Фото: SparkFun, <em>Integrated Circuits</em>: <a href="https://learn.sparkfun.com/tutorials/integrated-circuits" rel="noopener noreferrer" target="_blank">https://learn.sparkfun.com/tutorials/integrated-circuits</a>; <em>How to Use a Breadboard</em>: <a href="https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard" rel="noopener noreferrer" target="_blank">https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard</a> (CC BY-SA 4.0)
 </li></ul>
 <footer class="lf"><button type="button" class="done" data-done="m06/2.html">Отметить пройденным</button>
 <p></p></footer>
@@ -284,6 +288,6 @@ ST, UM2609 Rev 18, разделы 2.3.2 и 3.3
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?b3b30fbb"></script>
+<script src="../assets/site.js?8f72f9eb"></script>
 </body>
 </html>

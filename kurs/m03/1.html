@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3.1 GPIO: светодиод и кнопка · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?b3b30fbb">
-<link rel="stylesheet" href="../assets/web.css?b3b30fbb">
+<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
+<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
 <script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="3.1 GPIO: светодиод и кнопка">
@@ -19,7 +19,7 @@
 </header>
 <div class="lay">
 <aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
-<a class="mod" href="index.html">03 Периферия и связь</a><p>Уровень 1: основы</p><ol><li data-l="m03/1.html"><a href="../m03/1.html" aria-current="page"><span>3.1</span>GPIO: светодиод и кнопка</a></li><li class="soon"><div><span>3.2</span>Прерывания и NVIC</div></li><li data-l="m03/3.html"><a href="../m03/3.html"><span>3.3</span>UART и терминал PuTTY</a></li><li class="soon"><div><span>3.4</span>Таймеры</div></li><li class="soon"><div><span>3.6</span>АЦП: напряжение и температура кристалла</div></li><li class="soon"><div><span>3.7</span>I2C и датчик BME280</div></li></ol><p>Уровень 2: практика</p><ol><li class="soon"><div><span>3.5</span>ШИМ: яркость и сервопривод</div></li><li class="soon"><div><span>3.8</span>SPI</div></li><li class="soon"><div><span>3.9</span>DMA и кэш на H7</div></li><li class="soon"><div><span>3.10</span>Modbus RTU</div></li></ol></div></details></aside>
+<a class="mod" href="index.html">03 Периферия и связь</a><p>Уровень 1: основы</p><ol><li data-l="m03/1.html"><a href="../m03/1.html" aria-current="page"><span>3.1</span>GPIO: светодиод и кнопка</a></li><li class="soon"><div><span>3.2</span>Прерывания и NVIC</div></li><li data-l="m03/3.html"><a href="../m03/3.html"><span>3.3</span>UART и терминал PuTTY</a></li><li class="soon"><div><span>3.4</span>Таймеры</div></li><li class="soon"><div><span>3.6</span>АЦП: напряжение и температура кристалла</div></li><li data-l="m03/7.html"><a href="../m03/7.html"><span>3.7</span>I2C и датчик BME280</a></li></ol><p>Уровень 2: практика</p><ol><li class="soon"><div><span>3.5</span>ШИМ: яркость и сервопривод</div></li><li class="soon"><div><span>3.8</span>SPI</div></li><li class="soon"><div><span>3.9</span>DMA и кэш на H7</div></li><li class="soon"><div><span>3.10</span>Modbus RTU</div></li></ol></div></details></aside>
 <main id="main"><article>
 <header class="lh"><p class="crumb"><a href="index.html">Периферия и связь</a><span>3.1</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>45 мин чтения</span></p>
 <h1>GPIO: светодиод и кнопка</h1><p class="lead">Плата NUCLEO-F446RE. Примерно 2 часа и справочник. Нужны только плата и USB-кабель.</p><dl class="pass"><div><dt>Как читать</dt><dd>Раздел «Все режимы и настройки» – справочник, при первом чтении его можно пролистать</dd></div><div><dt>Что знать до урока</dt><dd>Модуль 01: первый проект в CubeMX и CubeIDE, переменные, <code>if</code>, <code>while</code>, функции в C</dd></div><div><dt>Что понадобится</dt><dd>NUCLEO-F446RE, USB-кабель. Для упражнения 4 ещё макетная плата, светодиод, резистор 330 Ом и кнопка</dd></div><div><dt>Что получится</dt><dd>Светодиод, который управляется кнопкой. Программа не путается от дребезга и не зависает в ожидании</dd></div></dl></header>
@@ -39,7 +39,7 @@
 <p>Внутри микроконтроллера у каждой ножки есть два электронных ключа. Верхний соединяет ножку с питанием 3,3 В, нижний – с землёй. Программа записывает 1 – открывается верхний ключ. Записывает 0 – верхний закрывается, открывается нижний. Одновременно они не открываются никогда, иначе получилось бы короткое замыкание.</p>
 <figure><img alt="Двухтактный выход: программа выбирает, какой из двух ключей открыт" decoding="async" height="720" loading="lazy" src="../img/9f39c3100eca00.webp" style="max-width:min(100%,726px)" width="1800"/><figcaption>Рис. 2. Двухтактный выход: программа выбирает, какой из двух ключей открыт</figcaption></figure>
 <p>Такой выход называется <strong>двухтактным</strong>, по-английски push-pull: «тяни-толкай». Он сам создаёт и высокий, и низкий уровень. В CubeMX этот режим называется Output Push Pull, для светодиода нужен именно он.</p>
-<p>Есть второй вариант – <strong>открытый сток</strong>, open-drain. У него работает только нижний ключ: он умеет прижать ножку к земле или отпустить её. Высокий уровень тогда создаёт внешний резистор. Этот режим понадобится в уроке 3.7 про I2C, там на одном проводе сидит несколько устройств. Рисунок есть ниже, в разделе «Все режимы и настройки».</p>
+<p>Есть второй вариант – <strong>открытый сток</strong>, open-drain. У него работает только нижний ключ: он умеет прижать ножку к земле или отпустить её. Высокий уровень тогда создаёт внешний резистор. Этот режим понадобится в уроке <a href="../m03/7.html">3.7</a> про I2C, там на одном проводе сидит несколько устройств. Рисунок есть ниже, в разделе «Все режимы и настройки».</p>
 <aside class="co co-err"><p class="co-t">Ножка – не блок питания</p><p>Один вывод STM32F446 выдерживает максимум 25 мА, и это предел, а не рабочий режим. Рассчитывайте на 5–8 мА. Светодиод подключайте только через резистор. Мотор, реле и ленту подключают через транзистор.</p></aside>
 <h3 id="kak-vhod-chitaet-napryazhenie">Как вход читает напряжение<a aria-label="Ссылка на раздел" class="hl" href="#kak-vhod-chitaet-napryazhenie">#</a></h3>
 <p>Вход сравнивает напряжение на ножке с порогами и выдаёт программе 0 или 1.</p>
@@ -408,6 +408,6 @@ PA8 в CubeMX – GPIO_Output, метка <code>LED2</code>. PA9 – GPIO_Input,
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?b3b30fbb"></script>
+<script src="../assets/site.js?8f72f9eb"></script>
 </body>
 </html>

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>8.6 Устройства с другим характером: SHT31, INA219, память 24Cxx · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?b3b30fbb">
-<link rel="stylesheet" href="../assets/web.css?b3b30fbb">
+<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
+<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
 <script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="8.6 Устройства с другим характером: SHT31, INA219, память 24Cxx">
@@ -21,9 +21,9 @@
 <aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
 <a class="mod" href="index.html">08 Даташиты и оптимизация</a><p>Уровень 1: основы</p><ol><li data-l="m08/1.html"><a href="../m08/1.html"><span>8.1</span>Как читать даташит и где что искать</a></li><li data-l="m08/2.html"><a href="../m08/2.html"><span>8.2</span>Питание, уровни и токи: можно ли это подключить</a></li><li data-l="m08/3.html"><a href="../m08/3.html"><span>8.3</span>Карта регистров: читаем, пишем, меняем отдельные биты</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m08/4.html"><a href="../m08/4.html"><span>8.4</span>Драйвер BME280 с нуля по даташиту</a></li><li data-l="m08/5.html"><a href="../m08/5.html"><span>8.5</span>Временные диаграммы: I2C и SPI на бумаге и на деле</a></li><li data-l="m08/6.html"><a href="../m08/6.html" aria-current="page"><span>8.6</span>Устройства с другим характером: SHT31, INA219, память 24Cxx</a></li><li data-l="m08/7.html"><a href="../m08/7.html"><span>8.7</span>Незнакомое устройство: порядок работы, errata и поиск причины молчания</a></li><li data-l="m08/8.html"><a href="../m08/8.html"><span>8.8</span>Измеряем код: размер и такты</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m08/9.html"><a href="../m08/9.html"><span>8.9</span>Уменьшаем код: с 37 КБ до 2,5 КБ</a></li><li data-l="m08/10.html"><a href="../m08/10.html"><span>8.10</span>Ускоряем код: таблицы, целые числа, DMA</a></li><li data-l="m08/11.html"><a href="../m08/11.html"><span>8.11</span>Прибор целиком на регистрах, без HAL</a></li></ol><p>Дополнительно</p><ol><li data-l="m08/kartochka-ustroystva-blank.html"><a href="../m08/kartochka-ustroystva-blank.html"><span>+</span>Карточка устройства</a></li><li data-l="m08/chek-list-ustroystvo-molchit.html"><a href="../m08/chek-list-ustroystvo-molchit.html"><span>+</span>Чек-лист «Устройство молчит»</a></li></ol></div></details></aside>
 <main id="main"><article>
-<header class="lh"><p class="crumb"><a href="index.html">Даташиты и оптимизация</a><span>8.6</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>20 мин чтения</span></p>
+<header class="lh"><p class="crumb"><a href="index.html">Даташиты и оптимизация</a><span>8.6</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>25 мин чтения</span></p>
 <h1>Устройства с другим характером: SHT31, INA219, память 24Cxx</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Модуль 08, уроки 4 и 5</dd></div><div><dt>Что у вас будет в конце</dt><dd>Три маленьких драйвера по даташитам и счётчик включений, который не сбрасывается без питания</dd></div><div><dt>Детали</dt><dd>SHT31, INA219, AT24C32. Хватит и одного: программа напишет, чего нет на шине</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE. В разделе 7 сказано, что меняется для G071RB и H743ZI2</dd></div><div><dt>Что проверено</dt><dd>Код собран для трёх плат и запущен в симуляторе с моделями устройств. Расчёт SHT31 проверен на записи с настоящего датчика. На настоящей плате код не проверялся</dd></div></dl></header>
-<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-ne-vse-ustroeny-kak-bme280">1. Не все устроены как BME280</a></li><li class="l1"><a href="#2-sht31-komandy-i-kontrolnaya-summa">2. SHT31: команды и контрольная сумма</a></li><li class="l2"><a href="#zachem-kontrolnaya-summa">Зачем контрольная сумма</a></li><li class="l2"><a href="#sam-obmen">Сам обмен</a></li><li class="l1"><a href="#3-ina219-chisla-po-16-bit-i-nastroyka-masshtaba">3. INA219: числа по 16 бит и настройка масштаба</a></li><li class="l1"><a href="#4-pamyat-24cxx-stranicy-i-ozhidanie">4. Память 24Cxx: страницы и ожидание</a></li><li class="l2"><a href="#lovushka-so-stranicami">Ловушка со страницами</a></li><li class="l2"><a href="#ozhidanie">Ожидание</a></li><li class="l1"><a href="#5-podklyuchenie">5. Подключение</a></li><li class="l1"><a href="#6-praktika">6. Практика</a></li><li class="l1"><a href="#7-drugie-platy-g071rb-i-h743zi2">7. Другие платы: G071RB и H743ZI2</a></li><li class="l1"><a href="#8-chastye-oshibki">8. Частые ошибки</a></li><li class="l1"><a href="#9-zadaniya">9. Задания</a></li><li class="l1"><a href="#10-otvety">10. Ответы</a></li><li class="l1"><a href="#11-proverte-sebya">11. Проверьте себя</a></li><li class="l1"><a href="#12-istochniki">12. Источники</a></li></ol></details>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-ne-vse-ustroeny-kak-bme280">1. Не все устроены как BME280</a></li><li class="l1"><a href="#2-sht31-komandy-i-kontrolnaya-summa">2. SHT31: команды и контрольная сумма</a></li><li class="l2"><a href="#zachem-kontrolnaya-summa">Зачем контрольная сумма</a></li><li class="l2"><a href="#sam-obmen">Сам обмен</a></li><li class="l1"><a href="#3-ina219-chisla-po-16-bit-i-nastroyka-masshtaba">3. INA219: числа по 16 бит и настройка масштаба</a></li><li class="l1"><a href="#4-pamyat-24cxx-stranicy-i-ozhidanie">4. Память 24Cxx: страницы и ожидание</a></li><li class="l2"><a href="#lovushka-so-stranicami">Ловушка со страницами</a></li><li class="l2"><a href="#ozhidanie">Ожидание</a></li><li class="l1"><a href="#5-podklyuchenie">5. Подключение</a></li><li class="l2"><a href="#esli-adresa-sovpali">Если адреса совпали</a></li><li class="l1"><a href="#6-praktika">6. Практика</a></li><li class="l1"><a href="#7-drugie-platy-g071rb-i-h743zi2">7. Другие платы: G071RB и H743ZI2</a></li><li class="l1"><a href="#8-chastye-oshibki">8. Частые ошибки</a></li><li class="l1"><a href="#9-zadaniya">9. Задания</a></li><li class="l1"><a href="#10-otvety">10. Ответы</a></li><li class="l1"><a href="#11-proverte-sebya">11. Проверьте себя</a></li><li class="l1"><a href="#12-istochniki">12. Источники</a></li></ol></details>
 <h2 id="1-ne-vse-ustroeny-kak-bme280"><span id="b-s1"></span>1. Не все устроены как BME280<a aria-label="Ссылка на раздел" class="hl" href="#1-ne-vse-ustroeny-kak-bme280">#</a></h2>
 <p>У BME280 всё просто: байт с номером регистра, потом байт данных. Если считать, что так везде, на первом же другом чипе вы застрянете.</p>
 <p class="tcap">Таблица 6.1. Четыре характера на одной шине I2C</p>
@@ -31,8 +31,12 @@
 <aside class="co co-tip"><p class="co-t">Совет. Первый вопрос к любому даташиту</p><p>Найдите рисунок с обменом по шине и посмотрите, что идёт сразу после адреса чипа. Сколько там байтов и что они значат? От ответа зависит, какую функцию HAL брать.</p></aside>
 <h2 id="2-sht31-komandy-i-kontrolnaya-summa"><span id="b-s2"></span>2. SHT31: команды и контрольная сумма<a aria-label="Ссылка на раздел" class="hl" href="#2-sht31-komandy-i-kontrolnaya-summa">#</a></h2>
 <p>Здесь все страницы по [1]. Регистров с результатом нет. Микроконтроллер посылает команду из 16 бит, например 0x2400: «сделай один точный замер» (табл. 8, с. 10). Датчик считает до 15 мс (с. 5) и всё это время не отвечает. Потом у него забирают 6 байт.</p>
-<p>Вот как это выглядит на настоящем датчике:</p>
-<figure id="p-6a559e8a"><img alt="Ответ настоящего SHT31" decoding="async" height="491" loading="lazy" src="../img/6a559e8acde241.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 6.1. Ответ настоящего SHT31<br/>Источник: <a href="https://github.com/sigrokproject/sigrok-dumps/tree/master/i2c/sensirion_sht3x" rel="noopener noreferrer" target="_blank">запись из набора sigrok-dumps, общественное достояние; график автора курса</a></figcaption></figure>
+<p>Сначала посмотрим на сам датчик. SHT31 это чёрный квадрат 2,5 × 2,5 мм. Через отверстие в корпусе внутрь попадает воздух:</p>
+<figure id="p-530cf07f"><img alt="Датчик SHT31 на модуле" data-kind="jpg" decoding="async" height="582" loading="lazy" src="../img/530cf07f6fd7be.webp" style="max-width:min(100%,317px)" width="792"/><figcaption>Рис. 6.1. Датчик SHT31 на модуле<br/>Источник: <a href="https://learn.adafruit.com/assets/28974" rel="noopener noreferrer" target="_blank">lady ada, Adafruit, фото обрезано</a>, CC BY-SA 3.0</figcaption></figure>
+<p>Четыре детали с надписью 1002 это резисторы. Надпись читается так: 100 и ещё два нуля, то есть 10 000 Ом. Два резистора подтягивают SCL и SDA к питанию, третий держит вверху сброс RST, четвёртый тянет вниз вывод адреса ADR [5]. Поэтому у такого модуля адрес 0x44, а если соединить ADR с VIN, будет 0x45.</p>
+<p>Есть ли такой резистор на вашем модуле, сразу не видно. Соедините вывод адреса с GND проводом, и гадать не придётся. Оставлять его ни к чему не подключённым нельзя (с. 7).</p>
+<p>А вот ответ настоящего датчика на команду:</p>
+<figure id="p-6a559e8a"><img alt="Ответ настоящего SHT31" decoding="async" height="491" loading="lazy" src="../img/6a559e8acde241.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 6.2. Ответ настоящего SHT31<br/>Источник: <a href="https://github.com/sigrokproject/sigrok-dumps/tree/master/i2c/sensirion_sht3x" rel="noopener noreferrer" target="_blank">запись из набора sigrok-dumps, общественное достояние; график автора курса</a></figcaption></figure>
 <p>Два байта температуры, сумма, два байта влажности, сумма. Старший байт идёт первым. Считаем по формулам со с. 14:</p>
 <ul><li>
 0x67A2 = 26530. T = −45 + 175 × 26530 / 65535 = <strong>25,84 °C</strong>
@@ -66,8 +70,12 @@
 <p>Здесь нет <code>HAL_I2C_Mem_Read</code>. Ей нужен номер регистра, а тут команда и ответ это два отдельных разговора с паузой между ними.</p>
 <h2 id="3-ina219-chisla-po-16-bit-i-nastroyka-masshtaba"><span id="b-s5"></span>3. INA219: числа по 16 бит и настройка масштаба<a aria-label="Ссылка на раздел" class="hl" href="#3-ina219-chisla-po-16-bit-i-nastroyka-masshtaba">#</a></h2>
 <p>INA219 измеряет ток. Он делает это не прямо, а через маленькое сопротивление, <strong>шунт</strong>:</p>
-<figure><img alt="Как INA219 измеряет ток" decoding="async" height="840" loading="lazy" src="../img/95237d09638a49.webp" style="max-width:min(100%,612px)" width="1800"/><figcaption>Рис. 6.2. Как INA219 измеряет ток<br/>Источник: схема автора курса</figcaption></figure>
+<figure><img alt="Как INA219 измеряет ток" decoding="async" height="840" loading="lazy" src="../img/95237d09638a49.webp" style="max-width:min(100%,612px)" width="1800"/><figcaption>Рис. 6.3. Как INA219 измеряет ток<br/>Источник: схема автора курса</figcaption></figure>
 <p>По закону Ома I = U / R. На шунте 0,1 Ом ток 1 А даёт 0,1 В. Чип измеряет это напряжение с шагом 10 мкВ [2, с. 12].</p>
+<p>На модуле шунт найти легко, это самая крупная чёрная деталь:</p>
+<figure id="p-15397024"><img alt="Модуль INA219. Деталь с надписью R100 это шунт" data-kind="jpg" decoding="async" height="554" loading="lazy" src="../img/153970244332ff.webp" style="max-width:min(100%,317px)" width="676"/><figcaption>Рис. 6.4. Модуль INA219. Деталь с надписью R100 это шунт<br/>Источник: <a href="https://learn.adafruit.com/assets/104308" rel="noopener noreferrer" target="_blank">Kattni Rembor, Adafruit, фото обрезано</a>, CC BY-SA 3.0</figcaption></figure>
+<p>В надписи R100 буква R стоит на месте запятой: 0,100 Ом. Маленькая микросхема под шунтом это сам INA219. Провод, в котором измеряют ток, подключают к Vin+ и Vin− вверху, туда можно припаять клеммы. Эти же две линии повторены в нижнем ряду.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. VIN и VIN+ это разные выводы</p><p>VIN на этом модуле питает сам чип, сюда идут 3,3 В с платы. На других модулях он подписан VCC. А на VIN+ и VIN− может быть до 26 В. Если по ошибке подать 12 В на VIN, чип сгорит: он выдерживает не больше 6 В [2, с. 4].</p></aside>
 <p>Регистр Current чип считает сам, но ему надо сказать, какой у вас шунт и в каких единицах отвечать. Для этого есть регистр Calibration. До записи в него ток всегда равен нулю, и это самая частая жалоба на INA219.</p>
 <p>Выбираем шаг 100 мкА и считаем по формуле 1 на с. 12:</p>
 <p>Cal = 0,04096 / (0,0001 × 0,1) = <strong>4096</strong></p>
@@ -82,11 +90,22 @@
 <aside class="co co-warn"><p class="co-t">Осторожно. Модуль перезагрузился, а программа не заметила</p><p>Если у модуля на миг пропало питание, Calibration снова станет нулём. Ток будет 0, и ошибки не будет. Поэтому <code>ina219_read</code> каждый раз читает этот регистр и, если надо, настраивает чип заново.</p></aside>
 <h2 id="4-pamyat-24cxx-stranicy-i-ozhidanie"><span id="b-s6"></span>4. Память 24Cxx: страницы и ожидание<a aria-label="Ссылка на раздел" class="hl" href="#4-pamyat-24cxx-stranicy-i-ozhidanie">#</a></h2>
 <p>EEPROM хранит данные без питания. В AT24C32 4096 байт. Адрес ячейки не помещается в один байт, поэтому их два: <code>I2C_MEMADD_SIZE_16BIT</code>. У маленьких 24C01 и 24C02 адрес однобайтный.</p>
-<p>Такая память часто уже стоит на модуле часов DS3231, её адрес там обычно 0x57.</p>
+<p>Такая память часто уже стоит на модуле часов DS3231, её адрес там обычно 0x57. А это та же память на отдельном модуле:</p>
+<figure id="p-dddea3ce"><img alt="Память EEPROM 24LC32. Вверху выводы адреса A2, A1 и A0" data-kind="jpg" decoding="async" height="480" loading="lazy" src="../img/dddea3ce00db64.webp" style="max-width:min(100%,317px)" width="651"/><figcaption>Рис. 6.5. Память EEPROM 24LC32. Вверху выводы адреса A2, A1 и A0<br/>Источник: <a href="https://learn.adafruit.com/assets/123033" rel="noopener noreferrer" target="_blank">Liz Clark, Adafruit, фото обрезано</a>, CC BY-SA 3.0</figcaption></figure>
+<p>Адрес на шине вы выбираете сами. Первые четыре бита у всех таких чипов одинаковые, 1010. Последние три берутся с выводов A2, A1 и A0 [3, с. 9]:</p>
+<ul><li>
+все три на GND: 1010000, это 0x50. Так настроен модуль на фото [7];
+</li><li>
+A0 на питании, остальные на GND: 1010001, это 0x51;
+</li><li>
+все три на питании: 1010111, это 0x57.
+</li></ul>
+<p>Всего получается восемь адресов, поэтому на одной шине уживаются восемь таких микросхем.</p>
+<aside class="co co-tip"><p class="co-t">Совет. Память читается, но не пишется</p><p>Проверьте вывод WP. Когда на нём питание, запись запрещена: у AT24C32 в верхней четверти памяти [3, с. 3], у 24LC32A во всей [8, с. 8]. Соедините WP с GND.</p></aside>
 <h3 id="lovushka-so-stranicami">Ловушка со страницами<a aria-label="Ссылка на раздел" class="hl" href="#lovushka-so-stranicami">#</a></h3>
 <p>Память пишет страницами. У AT24C32 страница 32 байта [3, с. 1]. Если начать у конца страницы, данные не перейдут на следующую, а вернутся в начало той же и затрут, что там было [3, с. 9].</p>
 <p>Так было с настоящей микросхемой 24AA025UID, у неё страница 16 байт. С адреса 0x08 записали 16 байт подряд:</p>
-<figure><img alt="Запись через границу страницы" decoding="async" height="940" loading="lazy" src="../img/626b3f3d5fc98a.webp" style="max-width:min(100%,680px)" width="1800"/><figcaption>Рис. 6.3. Запись через границу страницы<br/>Источник: <a href="https://github.com/sigrokproject/sigrok-dumps/tree/master/i2c/eeprom_24xx/microchip_24aa025uid" rel="noopener noreferrer" target="_blank">данные из записи sigrok-dumps, файл 24aa025uid_seqrndread32_pagewrite16crosspageboundary_seqrndread32.sr; рисунок автора курса</a></figcaption></figure>
+<figure><img alt="Запись через границу страницы" decoding="async" height="940" loading="lazy" src="../img/626b3f3d5fc98a.webp" style="max-width:min(100%,680px)" width="1800"/><figcaption>Рис. 6.6. Запись через границу страницы<br/>Источник: <a href="https://github.com/sigrokproject/sigrok-dumps/tree/master/i2c/eeprom_24xx/microchip_24aa025uid" rel="noopener noreferrer" target="_blank">данные из записи sigrok-dumps, файл 24aa025uid_seqrndread32_pagewrite16crosspageboundary_seqrndread32.sr; рисунок автора курса</a></figcaption></figure>
 <p>Чип не сообщил об ошибке, все байты он подтвердил. Поэтому длинную запись делит на куски программа:</p>
 <div class="code"><div class="code-h"><span>Core/Src/at24c32.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">len</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-mi">0u</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
 <span class="y-w">    </span><span class="y-kt">uint16_t</span><span class="y-w"> </span><span class="y-n">room</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint16_t</span><span class="y-p">)(</span><span class="y-n">AT24C32_PAGE</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">mem</span><span class="y-w"> </span><span class="y-o">%</span><span class="y-w"> </span><span class="y-n">AT24C32_PAGE</span><span class="y-p">);</span><span class="y-w">  </span><span class="y-cm">/* до конца страницы */</span>
@@ -110,12 +129,23 @@
 <aside class="co co-note"><p class="co-t">К сведению. Как проверена запись</p><p>На компьютере мы сделали модель памяти с такой же страницей и ожиданием и выполнили 20 000 случайных записей длиной до 299 байт. После каждой сравнили всю память с образцом. Расхождений не было.</p></aside>
 <h2 id="5-podklyuchenie"><span id="b-s9"></span>5. Подключение<a aria-label="Ссылка на раздел" class="hl" href="#5-podklyuchenie">#</a></h2>
 <p>Все три устройства сидят на одних и тех же двух проводах. Собирайте при вынутом USB.</p>
-<figure><img alt="Три устройства на одной шине" decoding="async" height="880" loading="lazy" src="../img/e49574602bcb4d.webp" style="max-width:min(100%,657px)" width="1800"/><figcaption>Рис. 6.4. Три устройства на одной шине<br/>Источник: схема автора курса</figcaption></figure>
+<figure><img alt="Три устройства на одной шине" decoding="async" height="880" loading="lazy" src="../img/e49574602bcb4d.webp" style="max-width:min(100%,657px)" width="1800"/><figcaption>Рис. 6.7. Три устройства на одной шине<br/>Источник: схема автора курса</figcaption></figure>
 <p class="tcap">Таблица 6.3. Подключение к NUCLEO-F446RE</p>
-<div class="tw"><table><thead><tr><th>Nucleo</th><th>SHT31</th><th>INA219</th><th>AT24C32</th></tr></thead><tbody><tr><td>3V3</td><td>VIN</td><td>VCC</td><td>VCC</td></tr><tr><td>GND</td><td>GND</td><td>GND</td><td>GND</td></tr><tr><td>D15 (PB8)</td><td>SCL</td><td>SCL</td><td>SCL</td></tr><tr><td>D14 (PB9)</td><td>SDA</td><td>SDA</td><td>SDA</td></tr><tr><td>Адрес</td><td>ADDR на GND: 0x44</td><td>A0, A1 на GND: 0x40</td><td>A0, A1, A2 на VCC: 0x57</td></tr></tbody></table></div>
-<p>Нагрузку включают в разрыв плюсового провода: плюс источника на VIN+, плюс нагрузки на VIN−.</p>
+<div class="tw"><table><thead><tr><th>Nucleo</th><th>SHT31</th><th>INA219</th><th>AT24C32</th></tr></thead><tbody><tr><td>3V3</td><td>VIN</td><td>VCC или VIN</td><td>VCC</td></tr><tr><td>GND</td><td>GND</td><td>GND</td><td>GND</td></tr><tr><td>D15 (PB8)</td><td>SCL</td><td>SCL</td><td>SCL</td></tr><tr><td>D14 (PB9)</td><td>SDA</td><td>SDA</td><td>SDA</td></tr><tr><td>Адрес</td><td>ADDR на GND: 0x44</td><td>A0, A1 на GND: 0x40</td><td>A0, A1, A2 на VCC: 0x57</td></tr></tbody></table></div>
+<p>Нагрузку включают в разрыв плюсового провода: плюс источника на VIN+, плюс нагрузки на VIN−. На макетной плате это выглядит так, провода от блока питания приходят справа:</p>
+<figure id="p-dd5d7b65"><img alt="INA219 стоит в разрыве красного провода" data-kind="jpg" decoding="async" height="690" loading="lazy" src="../img/dd5d7b659b39d7.webp" style="max-width:min(100%,340px)" width="682"/><figcaption>Рис. 6.8. INA219 стоит в разрыве красного провода<br/>Источник: <a href="https://learn.adafruit.com/assets/2459" rel="noopener noreferrer" target="_blank">lady ada, Adafruit, фото обрезано</a>, CC BY-SA 3.0</figcaption></figure>
+<p>Проведите пальцем по красному проводу. От блока питания он приходит на Vin+, выходит из Vin− и по большой дуге идёт к плюсу платы моторов. Чёрный провод идёт к её минусу напрямую, мимо модуля. Ещё один провод соединяет этот минус с GND, без него модуль не измерит напряжение на нагрузке [6].</p>
+<p>Мотор берёт ток резкими толчками, и INA219 от них может сброситься, об этом предупреждают авторы модуля [6]. Для такого случая <code>ina219_read</code> и проверяет Calibration.</p>
 <aside class="co co-warn"><p class="co-t">Осторожно. Не больше 26 В и общий GND</p><p>На VIN+ и VIN− можно подавать до 26 В [2, с. 4]. Сеть 230 В этим модулем измерять нельзя. Минус источника соедините с GND платы.</p></aside>
-<h2 id="6-praktika"><span id="b-s10"></span>6. Практика<a aria-label="Ссылка на раздел" class="hl" href="#6-praktika">#</a></h2>
+<h3 id="esli-adresa-sovpali">Если адреса совпали<a aria-label="Ссылка на раздел" class="hl" href="#esli-adresa-sovpali">#</a></h3>
+<p>У SHT31 всего два адреса. Третий такой датчик на ту же шину не повесить: два чипа с одним адресом будут отвечать вместе. Выручает переключатель шины TCA9548A:</p>
+<figure id="p-e376aa1b"><img alt="Переключатель шины TCA9548A" data-kind="jpg" decoding="async" height="787" loading="lazy" src="../img/e376aa1b7311d5.webp" style="max-width:min(100%,317px)" width="1024"/><figcaption>Рис. 6.9. Переключатель шины TCA9548A<br/>Источник: <a href="https://learn.adafruit.com/assets/27663" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
+<p>Слева вверху у него обычные SDA и SCL, их соединяют с платой. Остальные пары, от SD0 и SC0 до SD7 и SC7, это восемь отдельных шин. На каждую можно повесить датчик с одним и тем же адресом.</p>
+<p>У этой микросхемы тоже свой характер. Адрес у неё от 0x70 до 0x77, его задают те же A0, A1 и A2 [9, с. 15]. Без проводов на этих выводах модуль отвечает на 0x70 [10]. А номера регистра нет совсем: после адреса идёт один байт, в нём по биту на каждую шину [9, с. 18]:</p>
+<div class="code"><div class="code-h"><span>Соединить плату с шиной 3, выводы SD3 и SC3</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>uint8_t ch = 1u &lt;&lt; 3;
+HAL_I2C_Master_Transmit(&amp;hi2c1, 0x70u &lt;&lt; 1, &amp;ch, 1, 100);</code></pre></div>
+<p>После включения питания все восемь шин отключены. Этот отрывок мы только собрали, в файлы урока он не входит. Приборам, где модулей много, отведён урок 29 модуля 07.</p>
+<h2 id="6-praktika"><span id="b-s11"></span>6. Практика<a aria-label="Ссылка на раздел" class="hl" href="#6-praktika">#</a></h2>
 <p>Возьмите проект из урока 3 с I2C1 на PB8 и PB9. Уберите старые файлы датчика и скопируйте файлы из <code>Урок_06_three_devices</code>.</p>
 <div class="code"><div class="code-h"><span>Core/Src/main.c, добавить в свои метки</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* USER CODE BEGIN Includes */</span>
 <span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"three.h"</span>
@@ -137,23 +167,23 @@ SHT31:  T = 25.84 C  H = 28.32 %
 INA219: U = 5.020 V  I = 123.400 mA  P = 618 mW</code></pre></div>
 <p>Выньте USB и вставьте снова: будет <code>start number 2</code>. Это и есть память без питания.</p>
 <aside class="co co-note"><p class="co-t">К сведению. Чего симулятор не умеет</p><p>В моделях I2C у Renode не хватает двух мелочей. На F446 не заканчивается <code>HAL_I2C_Master_Transmit</code>, на G071 и H743 <code>HAL_I2C_IsDeviceReady</code>. Для запуска в симуляторе мы заменили эти вызовы на соседние функции HAL. В файлах урока стоят обычные вызовы. Поэтому на плате проверьте их в первую очередь.</p></aside>
-<h2 id="7-drugie-platy-g071rb-i-h743zi2"><span id="b-s11"></span>7. Другие платы: G071RB и H743ZI2<a aria-label="Ссылка на раздел" class="hl" href="#7-drugie-platy-g071rb-i-h743zi2">#</a></h2>
+<h2 id="7-drugie-platy-g071rb-i-h743zi2"><span id="b-s12"></span>7. Другие платы: G071RB и H743ZI2<a aria-label="Ссылка на раздел" class="hl" href="#7-drugie-platy-g071rb-i-h743zi2">#</a></h2>
 <p>Код не меняется. D15 и D14 на всех трёх платах это PB8 и PB9. На H743ZI2 передайте <code>&amp;huart3</code>.</p>
 <p>У G071 нет аппаратного деления, но для <code>% 32</code> оно и не нужно: 32 это степень двойки, и компилятор обойдётся одной простой командой. А деление на 65535 в SHT31 превратится в вызов функции и займёт больше тактов. При одном замере в секунду это незаметно.</p>
-<h2 id="8-chastye-oshibki"><span id="b-s12"></span>8. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#8-chastye-oshibki">#</a></h2>
+<h2 id="8-chastye-oshibki"><span id="b-s13"></span>8. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#8-chastye-oshibki">#</a></h2>
 <aside class="co co-err"><p class="co-t">Частая ошибка. INA219 показывает напряжение, а ток 0</p><p>Не записан Calibration. Или нагрузка подключена мимо шунта.</p></aside>
-<aside class="co co-err"><p class="co-t">Частая ошибка. INA219 показывает ток в 10 раз больше или меньше</p><p>На модуле другой шунт. Прочитайте надпись: R100 это 0,1 Ом, R010 это 0,01 Ом. Пересчитайте Cal.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. INA219 показывает ток в 10 раз больше или меньше</p><p>На модуле другой шунт. Прочитайте надпись на нём (рис. 6.4): R100 это 0,1 Ом, R010 это 0,01 Ом. Пересчитайте Cal.</p></aside>
 <aside class="co co-err"><p class="co-t">Частая ошибка. EEPROM запоминает только первые байты</p><p>Запись перешла границу страницы, или следующая команда ушла раньше, чем память закончила.</p></aside>
 <aside class="co co-err"><p class="co-t">Частая ошибка. SHT31 отвечает ошибкой на чтение</p><p>Мало ждали. Высокой точности нужно до 15 мс. <code>HAL_Delay(1)</code> не хватит.</p></aside>
-<h2 id="9-zadaniya"><span id="b-s13"></span>9. Задания<a aria-label="Ссылка на раздел" class="hl" href="#9-zadaniya">#</a></h2>
+<h2 id="9-zadaniya"><span id="b-s14"></span>9. Задания<a aria-label="Ссылка на раздел" class="hl" href="#9-zadaniya">#</a></h2>
 <aside class="co co-task"><p class="co-t">Задание. Задание 1. Страницы</p><p>Надо записать 50 байт с адреса 20 в AT24C32. На какие куски разделит запись наша функция?</p></aside>
 <aside class="co co-task"><p class="co-t">Задание. Задание 2. Другой шунт</p><p>На модуле INA219 стоит R010, то есть 0,01 Ом. Шаг тока нужен 1 мА. Чему равен Cal и какой наибольший ток можно измерить?</p></aside>
 <aside class="co co-task"><p class="co-t">Задание. Задание 3. Испорченный ответ</p><p>SHT31 прислал 0x67 0xA3 0xE4. Как вы узнаете, что здесь ошибка? Можно ли по CRC понять, какой байт испорчен?</p></aside>
-<h2 id="10-otvety"><span id="b-s14"></span>10. Ответы<a aria-label="Ссылка на раздел" class="hl" href="#10-otvety">#</a></h2>
+<h2 id="10-otvety"><span id="b-s15"></span>10. Ответы<a aria-label="Ссылка на раздел" class="hl" href="#10-otvety">#</a></h2>
 <details class="answer"><summary>Ответ. Задание 1</summary><div><p>12 байт с адреса 20 (до конца страницы 0), 32 байта с адреса 32, 6 байт с адреса 64. Вместе 50.</p></div></details>
 <details class="answer"><summary>Ответ. Задание 2</summary><div><p>Cal = 0,04096 / (0,001 × 0,01) = 4096, то же число. Наибольший ток по шунту: 0,32 / 0,01 = 32 А. Дорожки и клеммы модуля столько не выдержат, ограничение будет в них.</p></div></details>
 <details class="answer"><summary>Ответ. Задание 3</summary><div><p>Сумма от 0x67 0xA3 не равна 0xE4: эта сумма была у 0x67 0xA2. Найти испорченный байт нельзя, испортиться могла и сама CRC. Правильное действие одно: выбросить ответ и измерить ещё раз.</p></div></details>
-<h2 id="11-proverte-sebya"><span id="b-s15"></span>11. Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#11-proverte-sebya">#</a></h2>
+<h2 id="11-proverte-sebya"><span id="b-s16"></span>11. Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#11-proverte-sebya">#</a></h2>
 <aside class="co co-check"><p class="co-t">Проверьте себя. Вы готовы дальше, если можете объяснить</p><ul><li>
 когда нужна <code>HAL_I2C_Mem_Read</code>, а когда <code>Master_Transmit</code> и <code>Master_Receive</code>;
 </li><li>
@@ -164,7 +194,7 @@ INA219: U = 5.020 V  I = 123.400 mA  P = 618 mW</code></pre></div>
 что случится при записи через границу страницы.
 </li></ul></aside>
 <p>Следующий урок: что делать с чипом, который вы видите впервые, и как искать причину, если он молчит.</p>
-<h2 id="12-istochniki"><span id="b-s16"></span>12. Источники<a aria-label="Ссылка на раздел" class="hl" href="#12-istochniki">#</a></h2>
+<h2 id="12-istochniki"><span id="b-s17"></span>12. Источники<a aria-label="Ссылка на раздел" class="hl" href="#12-istochniki">#</a></h2>
 <ol><li>
 Sensirion. <a href="https://cdn-shop.adafruit.com/product-files/2857/Sensirion_Humidity_SHT3x_Datasheet_digital-767294.pdf" rel="noopener noreferrer" target="_blank">SHT3x-DIS Datasheet</a>, версия 0.93, 2015: номера страниц по ней. Свежую версию ищите на <a href="https://sensirion.com" rel="noopener noreferrer" target="_blank">sensirion.com</a>.
 </li><li>
@@ -173,17 +203,29 @@ Texas Instruments. <a href="https://www.ti.com/lit/ds/symlink/ina219.pdf" rel="n
 Atmel, сейчас Microchip. <a href="https://ww1.microchip.com/downloads/en/DeviceDoc/doc0336.pdf" rel="noopener noreferrer" target="_blank">AT24C32/64</a>, Rev. 0336K.
 </li><li>
 sigrok. <a href="https://github.com/sigrokproject/sigrok-dumps" rel="noopener noreferrer" target="_blank">sigrok-dumps</a>: настоящие записи сигналов, общественное достояние.
+</li><li>
+Adafruit. <a href="https://learn.adafruit.com/adafruit-sht31-d-temperature-and-humidity-sensor-breakout" rel="noopener noreferrer" target="_blank">SHT31-D Breakout</a>: выводы модуля и фото, лицензия CC BY-SA 3.0.
+</li><li>
+Adafruit. <a href="https://learn.adafruit.com/adafruit-ina219-current-sensor-breakout" rel="noopener noreferrer" target="_blank">INA219 Breakout</a>: включение в разрыв провода и фото, лицензия CC BY-SA 3.0.
+</li><li>
+Adafruit. <a href="https://learn.adafruit.com/adafruit-24lc32-i2c-eeprom-breakout-32kbit-4-kb" rel="noopener noreferrer" target="_blank">24LC32 EEPROM Breakout</a>: выбор адреса и фото, лицензия CC BY-SA 3.0.
+</li><li>
+Microchip. <a href="https://ww1.microchip.com/downloads/en/DeviceDoc/21713M.pdf" rel="noopener noreferrer" target="_blank">24AA32A/24LC32A</a>, DS21713M.
+</li><li>
+Texas Instruments. <a href="https://www.ti.com/lit/ds/symlink/tca9548a.pdf" rel="noopener noreferrer" target="_blank">TCA9548A</a>, SCPS207H.
+</li><li>
+Adafruit. <a href="https://learn.adafruit.com/adafruit-tca9548a-1-to-8-i2c-multiplexer-breakout" rel="noopener noreferrer" target="_blank">TCA9548A Breakout</a>: адрес модуля и фото, лицензия CC BY-SA 3.0.
 </li></ol>
 <footer class="lf"><button type="button" class="done" data-done="m08/6.html">Отметить пройденным</button>
 <p></p></footer>
 <nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m08/5.html"><small>Назад</small>Временные диаграммы: I2C и SPI на бумаге и на деле</a><a class="next" href="../m08/7.html"><small>Дальше</small>Незнакомое устройство: порядок работы, errata и поиск причины молчания</a></nav>
 </article></main>
-<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-ne-vse-ustroeny-kak-bme280">1. Не все устроены как BME280</a></li><li class="l1"><a href="#2-sht31-komandy-i-kontrolnaya-summa">2. SHT31: команды и контрольная сумма</a></li><li class="l2"><a href="#zachem-kontrolnaya-summa">Зачем контрольная сумма</a></li><li class="l2"><a href="#sam-obmen">Сам обмен</a></li><li class="l1"><a href="#3-ina219-chisla-po-16-bit-i-nastroyka-masshtaba">3. INA219: числа по 16 бит и настройка масштаба</a></li><li class="l1"><a href="#4-pamyat-24cxx-stranicy-i-ozhidanie">4. Память 24Cxx: страницы и ожидание</a></li><li class="l2"><a href="#lovushka-so-stranicami">Ловушка со страницами</a></li><li class="l2"><a href="#ozhidanie">Ожидание</a></li><li class="l1"><a href="#5-podklyuchenie">5. Подключение</a></li><li class="l1"><a href="#6-praktika">6. Практика</a></li><li class="l1"><a href="#7-drugie-platy-g071rb-i-h743zi2">7. Другие платы: G071RB и H743ZI2</a></li><li class="l1"><a href="#8-chastye-oshibki">8. Частые ошибки</a></li><li class="l1"><a href="#9-zadaniya">9. Задания</a></li><li class="l1"><a href="#10-otvety">10. Ответы</a></li><li class="l1"><a href="#11-proverte-sebya">11. Проверьте себя</a></li><li class="l1"><a href="#12-istochniki">12. Источники</a></li></ol></aside>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-ne-vse-ustroeny-kak-bme280">1. Не все устроены как BME280</a></li><li class="l1"><a href="#2-sht31-komandy-i-kontrolnaya-summa">2. SHT31: команды и контрольная сумма</a></li><li class="l2"><a href="#zachem-kontrolnaya-summa">Зачем контрольная сумма</a></li><li class="l2"><a href="#sam-obmen">Сам обмен</a></li><li class="l1"><a href="#3-ina219-chisla-po-16-bit-i-nastroyka-masshtaba">3. INA219: числа по 16 бит и настройка масштаба</a></li><li class="l1"><a href="#4-pamyat-24cxx-stranicy-i-ozhidanie">4. Память 24Cxx: страницы и ожидание</a></li><li class="l2"><a href="#lovushka-so-stranicami">Ловушка со страницами</a></li><li class="l2"><a href="#ozhidanie">Ожидание</a></li><li class="l1"><a href="#5-podklyuchenie">5. Подключение</a></li><li class="l2"><a href="#esli-adresa-sovpali">Если адреса совпали</a></li><li class="l1"><a href="#6-praktika">6. Практика</a></li><li class="l1"><a href="#7-drugie-platy-g071rb-i-h743zi2">7. Другие платы: G071RB и H743ZI2</a></li><li class="l1"><a href="#8-chastye-oshibki">8. Частые ошибки</a></li><li class="l1"><a href="#9-zadaniya">9. Задания</a></li><li class="l1"><a href="#10-otvety">10. Ответы</a></li><li class="l1"><a href="#11-proverte-sebya">11. Проверьте себя</a></li><li class="l1"><a href="#12-istochniki">12. Источники</a></li></ol></aside>
 </div>
 <dialog class="sd" aria-label="Поиск">
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?b3b30fbb"></script>
+<script src="../assets/site.js?8f72f9eb"></script>
 </body>
 </html>

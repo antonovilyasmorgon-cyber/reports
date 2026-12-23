@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>9.3 Altium с нуля: проект, библиотеки, схема · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?b3b30fbb">
-<link rel="stylesheet" href="../assets/web.css?b3b30fbb">
+<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
+<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
 <script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="9.3 Altium с нуля: проект, библиотеки, схема">
@@ -26,12 +26,12 @@
 <details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#chto-my-budem-delat">Что мы будем делать</a></li><li class="l1"><a href="#shag-1-okno-altium">Шаг 1. Окно Altium</a></li><li class="l1"><a href="#shag-2-sozdat-proekt">Шаг 2. Создать проект</a></li><li class="l2"><a href="#iz-kakih-faylov-on-sostoit">Из каких файлов он состоит</a></li><li class="l2"><a href="#po-schelchkam">По щелчкам</a></li><li class="l2"><a href="#nastroit-list">Настроить лист</a></li><li class="l1"><a href="#shag-3-narisovat-simvol">Шаг 3. Нарисовать символ</a></li><li class="l1"><a href="#shag-4-narisovat-posadochnoe-mesto">Шаг 4. Нарисовать посадочное место</a></li><li class="l2"><a href="#prochitat-chertezh-korpusa">Прочитать чертёж корпуса</a></li><li class="l2"><a href="#po-schelchkam-2">По щелчкам</a></li><li class="l2"><a href="#svyazat-simvol-s-mestom">Связать символ с местом</a></li><li class="l1"><a href="#shag-5-nayti-ostalnye-detali">Шаг 5. Найти остальные детали</a></li><li class="l1"><a href="#shag-6-narisovat-shemu">Шаг 6. Нарисовать схему</a></li><li class="l2"><a href="#tri-instrumenta">Три инструмента</a></li><li class="l2"><a href="#uzel-1-pitanie">Узел 1. Питание</a></li><li class="l2"><a href="#uzel-2-mikrokontroller">Узел 2. Микроконтроллер</a></li><li class="l2"><a href="#uzly-3-7-melkie-uzly">Узлы 3-7. Мелкие узлы</a></li><li class="l2"><a href="#sverit-s-tablicey">Сверить с таблицей</a></li><li class="l1"><a href="#shag-7-pronumerovat-i-proverit">Шаг 7. Пронумеровать и проверить</a></li><li class="l2"><a href="#nomera">Номера</a></li><li class="l2"><a href="#proverka-programmoy">Проверка программой</a></li><li class="l2"><a href="#proverka-glazami">Проверка глазами</a></li><li class="l1"><a href="#shag-8-perenesti-v-platu">Шаг 8. Перенести в плату</a></li><li class="l2"><a href="#podgotovit-kontur">Подготовить контур</a></li><li class="l2"><a href="#obnovit-platu-iz-shemy">Обновить плату из схемы</a></li><li class="l2"><a href="#chto-vy-uvidite">Что вы увидите</a></li><li class="l1"><a href="#esli-chto-to-ne-rabotaet">Если что-то не работает</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
 <h2 id="chto-my-budem-delat"><span id="b-s1"></span>Что мы будем делать<a aria-label="Ссылка на раздел" class="hl" href="#chto-my-budem-delat">#</a></h2>
 <p>Вы уже умеете читать схему. Теперь нарисуем свою: плату с STM32F103C8, питанием от USB, кварцем, кнопкой сброса, разъёмом SWD и двумя светодиодами. За образец берём открытую плату из урока <a href="../m09/1.html">9.1</a>, но сразу без её ошибок.</p>
-<figure id="p-a362ae23"><img alt="Образец: схема STM32MiniDevBoard" decoding="async" height="1190" loading="lazy" src="../img/a362ae2340cb22.webp" style="max-width:min(100%,680px)" width="1800"/><figcaption>Рис. 9.3.1. Образец: схема STM32MiniDevBoard<br/>Источник: <a href="https://github.com/patsaoglou/stm32minidevboard" rel="noopener noreferrer" target="_blank">patsaoglou/stm32minidevboard</a>, MIT</figcaption></figure>
+<figure id="p-cfe340c1"><img alt="Образец: схема STM32MiniDevBoard" decoding="async" height="1190" loading="lazy" src="../img/cfe340c1b21275.webp" style="max-width:min(100%,680px)" width="1800"/><figcaption>Рис. 9.3.1. Образец: схема STM32MiniDevBoard<br/>Источник: <a href="https://github.com/patsaoglou/stm32minidevboard" rel="noopener noreferrer" target="_blank">patsaoglou/stm32minidevboard</a>, MIT</figcaption></figure>
 <p class="tcap">Таблица 9.3.1. Путь по уроку</p>
 <div class="tw"><table><thead><tr><th>Шаг</th><th>Что делаем</th><th>Как понять, что шаг удался</th></tr></thead><tbody><tr><td>1</td><td>Знакомимся с окном</td><td>Знаете, где Projects, Properties и Messages</td></tr><tr><td>2</td><td>Создаём проект</td><td>В Projects видны схема и плата внутри проекта</td></tr><tr><td>3</td><td>Рисуем символ</td><td>У AMS1117 четыре вывода, крестики наружу</td></tr><tr><td>4</td><td>Рисуем посадочное место</td><td>Номера площадок совпадают с символом</td></tr><tr><td>5</td><td>Ищем остальные детали</td><td>У каждой есть символ и посадочное место</td></tr><tr><td>6</td><td>Рисуем схему, семь узлов</td><td>Все цепи из таблицы соединены</td></tr><tr><td>7</td><td>Нумеруем и проверяем</td><td>Панель Messages без ошибок</td></tr><tr><td>8</td><td>Переносим в плату</td><td>Детали лежат рядом с контуром</td></tr></tbody></table></div>
 <aside class="co co-note"><p class="co-t">К сведению. Что проверено и где снимки экрана</p><p>Названия меню взяты из документации Altium. В новых версиях часть пунктов переезжает, поэтому рядом указаны горячие клавиши. Окна в этом уроке <strong>нарисованы нами</strong>, это не снимки. Места, куда нужен настоящий снимок, помечены словами «Место для снимка».</p></aside>
 <h2 id="shag-1-okno-altium"><span id="b-s2"></span>Шаг 1. Окно Altium<a aria-label="Ссылка на раздел" class="hl" href="#shag-1-okno-altium">#</a></h2>
-<figure><img alt="Рисунок окна: шесть мест, которые понадобятся" decoding="async" height="707" loading="lazy" src="../img/c719ab74b6d0dc.webp" style="max-width:min(100%,725px)" width="1321"/><figcaption>Рис. 9.3.2. Рисунок окна: шесть мест, которые понадобятся</figcaption></figure>
+<figure><img alt="Рисунок окна: шесть мест, которые понадобятся" decoding="async" height="707" loading="lazy" src="../img/3625bc91672c57.webp" style="max-width:min(100%,725px)" width="1321"/><figcaption>Рис. 9.3.2. Рисунок окна: шесть мест, которые понадобятся</figcaption></figure>
 <ol><li>
 <strong>Projects.</strong> Дерево файлов. Отсюда открывают схему и плату.
 </li><li>
@@ -50,7 +50,7 @@
 <aside class="co co-note"><p class="co-t">К сведению. Место для снимка 9.3-А</p><p>Окно Altium после первого запуска, видны Projects и кнопка Panels.</p></aside>
 <h2 id="shag-2-sozdat-proekt"><span id="b-s3"></span>Шаг 2. Создать проект<a aria-label="Ссылка на раздел" class="hl" href="#shag-2-sozdat-proekt">#</a></h2>
 <h3 id="iz-kakih-faylov-on-sostoit">Из каких файлов он состоит<a aria-label="Ссылка на раздел" class="hl" href="#iz-kakih-faylov-on-sostoit">#</a></h3>
-<figure><img alt="Файлы проекта и связь между ними" decoding="async" height="399" loading="lazy" src="../img/0fa97129992e57.webp" style="max-width:min(100%,680px)" width="1308"/><figcaption>Рис. 9.3.3. Файлы проекта и связь между ними</figcaption></figure>
+<figure><img alt="Файлы проекта и связь между ними" decoding="async" height="399" loading="lazy" src="../img/7af08f1d7396e8.webp" style="max-width:min(100%,680px)" width="1308"/><figcaption>Рис. 9.3.3. Файлы проекта и связь между ними</figcaption></figure>
 <ul><li>
 <strong>.PrjPcb</strong> это не сама схема, а список файлов и настройки проверок. Открывать надо всегда его.
 </li><li>
@@ -94,9 +94,9 @@ Folder: <code>D:\STM32\Altium</code>. Без русских букв, так м�
 <aside class="co co-note"><p class="co-t">К сведению. Место для снимка 9.3-Б</p><p>Окно Create Project с заполненными полями. Рядом панель Projects после пункта 10.</p></aside>
 <h2 id="shag-3-narisovat-simvol"><span id="b-s7"></span>Шаг 3. Нарисовать символ<a aria-label="Ссылка на раздел" class="hl" href="#shag-3-narisovat-simvol">#</a></h2>
 <p>Каждая деталь в Altium состоит из трёх частей: символ для схемы, посадочное место для платы и сведения для заказа.</p>
-<figure><img alt="Символ и посадочное место связаны номерами выводов" decoding="async" height="468" loading="lazy" src="../img/940d67278fcb1f.webp" style="max-width:min(100%,725px)" width="1308"/><figcaption>Рис. 9.3.4. Символ и посадочное место связаны номерами выводов</figcaption></figure>
+<figure><img alt="Символ и посадочное место связаны номерами выводов" decoding="async" height="468" loading="lazy" src="../img/87dc2b25bfa998.webp" style="max-width:min(100%,725px)" width="1308"/><figcaption>Рис. 9.3.4. Символ и посадочное место связаны номерами выводов</figcaption></figure>
 <p>Готовых деталей много, но одну сделаем сами. После этого вы будете понимать, что проверять в чужих. Возьмём AMS1117-3.3: выводов мало, а приёмы все.</p>
-<figure><img alt="Символ за четыре хода. Красный крестик это место, куда подключают провод" decoding="async" height="498" loading="lazy" src="../img/971ee79f54620c.webp" style="max-width:min(100%,771px)" width="1800"/><figcaption>Рис. 9.3.5. Символ за четыре хода. Красный крестик это место, куда подключают провод</figcaption></figure>
+<figure><img alt="Символ за четыре хода. Красный крестик это место, куда подключают провод" decoding="async" height="498" loading="lazy" src="../img/d55a68754d8988.webp" style="max-width:min(100%,771px)" width="1800"/><figcaption>Рис. 9.3.5. Символ за четыре хода. Красный крестик это место, куда подключают провод</figcaption></figure>
 <ol><li>
 <strong>File » New » Library</strong>. Выберите файл библиотеки схемы, Schematic Library. Сохраните как <code>My.SchLib</code> в папку проекта.
 </li><li>
@@ -127,11 +127,12 @@ Folder: <code>D:\STM32\Altium</code>. Без русских букв, так м�
 <h2 id="shag-4-narisovat-posadochnoe-mesto"><span id="b-s8"></span>Шаг 4. Нарисовать посадочное место<a aria-label="Ссылка на раздел" class="hl" href="#shag-4-narisovat-posadochnoe-mesto">#</a></h2>
 <h3 id="prochitat-chertezh-korpusa">Прочитать чертёж корпуса<a aria-label="Ссылка на раздел" class="hl" href="#prochitat-chertezh-korpusa">#</a></h3>
 <p>Найдите в даташите раздел Package. Нас интересуют не все размеры, а только эти.</p>
-<figure><img alt="Слева размеры корпуса из даташита, справа площадки, которые из них получаются" decoding="async" height="672" loading="lazy" src="../img/99b1955640e1d4.webp" style="max-width:min(100%,725px)" width="1610"/><figcaption>Рис. 9.3.6. Слева размеры корпуса из даташита, справа площадки, которые из них получаются</figcaption></figure>
+<figure><img alt="Слева размеры корпуса из даташита, справа площадки, которые из них получаются" decoding="async" height="672" loading="lazy" src="../img/15e57e7db9a173.webp" style="max-width:min(100%,725px)" width="1610"/><figcaption>Рис. 9.3.6. Слева размеры корпуса из даташита, справа площадки, которые из них получаются</figcaption></figure>
 <p class="tcap">Таблица 9.3.4. Какой размер куда вписать</p>
 <div class="tw"><table><thead><tr><th>Буква</th><th>SOT-223, мм</th><th>Что это</th></tr></thead><tbody><tr><td>E</td><td>6,8-7,2</td><td>Полный размах вместе с ножками. По нему считают, где стоят площадки</td></tr><tr><td>D</td><td>6,5</td><td>Длина корпуса</td></tr><tr><td>E1</td><td>3,3-3,5</td><td>Ширина корпуса без ножек</td></tr><tr><td>e</td><td>2,3</td><td>Шаг ножек. Ошибка здесь самая опасная</td></tr><tr><td>b</td><td>0,67-0,80</td><td>Ширина ножки</td></tr><tr><td>L</td><td>0,8-1,2</td><td>Длина части, которая лежит на плате</td></tr></tbody></table></div>
 <p>Размеры взяты из <a href="https://aosmd.com/sites/default/files/res/packaging_information/SOT223_4.pdf" rel="noopener noreferrer" target="_blank">чертежа SOT-223 одного из производителей</a>. Для своей детали открывайте её даташит.</p>
 <p><strong>Почему площадка больше ножки.</strong> Припою нужно место, чтобы образовать наклонную каплю сбоку. По ней видно, что пайка хорошая, и она держит деталь. Ещё запас нужен, потому что сама деталь бывает чуть больше или меньше.</p>
+<figure id="p-a8c1bf1d"><img alt="Площадки на готовой плате, детали ещё не припаяны. Слева ряды площадок под микросхему, справа под разъём" data-kind="jpg" decoding="async" height="272" loading="lazy" src="../img/a8c1bf1db9d92b.webp" style="max-width:min(100%,249px)" width="250"/><figcaption>Рис. 9.3.7. Площадки на готовой плате, детали ещё не припаяны. Слева ряды площадок под микросхему, справа под разъём<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/pcb-basics" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: SFUptownMaker)</a>, CC BY-SA 4.0</figcaption></figure>
 <h3 id="po-schelchkam-2">По щелчкам<a aria-label="Ссылка на раздел" class="hl" href="#po-schelchkam-2">#</a></h3>
 <ol><li>
 <strong>File » New » Library</strong>, выберите PCB Library. Сохраните как <code>My.PcbLib</code> и добавьте в проект.
@@ -184,9 +185,11 @@ OK, сохраните.
 </li></ol>
 <p>Резисторы и конденсаторы не нужно искать для каждого номинала. Возьмите один символ с корпусом 0603 и меняйте Comment: <code>10k</code>, <code>100nF</code>.</p>
 <aside class="co co-err"><p class="co-t">Частая ошибка. Поверили чужой библиотеке</p><p>Перед первым применением сравните с даташитом три вещи: номера выводов, размер площадок, где стоит первый вывод. На это уходит пять минут. Ошибка в корпусе означает новую плату. Особенно часто путают выводы у транзисторов SOT-23 и стабилизаторов SOT-223.</p></aside>
+<figure id="p-143a2adf"><img alt="Где стоит первый вывод, показывают две метки: белая точка на плате и кружок на корпусе. Их и сверяйте с даташитом" data-kind="jpg" decoding="async" height="524" loading="lazy" src="../img/143a2adfd1c747.webp" style="max-width:min(100%,408px)" width="820"/><figcaption>Рис. 9.3.8. Где стоит первый вывод, показывают две метки: белая точка на плате и кружок на корпусе. Их и сверяйте с даташитом<br/>Источник: <a href="https://learn.adafruit.com/assets/28974" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0, обрезано</figcaption></figure>
 <p class="tcap">Таблица 9.3.6. Список деталей</p>
 <div class="tw"><table><thead><tr><th>Обозначение</th><th>Деталь</th><th>Корпус</th><th>Зачем</th></tr></thead><tbody><tr><td>J1</td><td>Micro-USB</td><td>-</td><td>Вход 5 В</td></tr><tr><td>F1</td><td>Предохранитель 500 мА, самовосстанавливающийся</td><td>1206</td><td>Защита порта ПК</td></tr><tr><td>U2</td><td>AMS1117-3.3</td><td>SOT-223</td><td>5 В в 3,3 В</td></tr><tr><td>C1, C2</td><td>10 мкФ 16 В и 22 мкФ 10 В</td><td>1206</td><td>Вход и выход стабилизатора</td></tr><tr><td>U1</td><td>STM32F103C8T6</td><td>LQFP-48</td><td>Микроконтроллер</td></tr><tr><td>C3-C6</td><td>100 нФ</td><td>0603</td><td>По одному на VDD и на VBAT</td></tr><tr><td>C7</td><td>4,7 мкФ 10 В</td><td>0805</td><td>Общий запас рядом с МК</td></tr><tr><td>FB1, C8, C9</td><td>Бусина 600 Ом, 1 мкФ и 10 нФ</td><td>0603</td><td>Чистое питание VDDA</td></tr><tr><td>Y1, C10, C11</td><td>Кварц 8 МГц, два конденсатора</td><td>3225, 0603</td><td>Часы. Конденсаторы по CL кварца</td></tr><tr><td>R1, C12, S1</td><td>10 кОм, 100 нФ, кнопка</td><td>0603</td><td>Сброс</td></tr><tr><td>R2, R3</td><td>10 кОм</td><td>0603</td><td>BOOT0 и BOOT1 на землю</td></tr><tr><td>R4, D1</td><td>1 кОм и светодиод</td><td>0603</td><td>Индикатор на PC13</td></tr><tr><td>R5, D2</td><td>1 кОм и светодиод</td><td>0603</td><td>Горит, когда есть питание</td></tr><tr><td>J2</td><td>Разъём 1×5</td><td>2,54 мм</td><td>SWD: 3V3, SWDIO, SWCLK, NRST, GND</td></tr></tbody></table></div>
 <p>Корпус 0603 выбран потому, что его ещё можно паять руками. 0402 намного мельче, для первой платы это лишняя трудность.</p>
+<figure id="p-06332be8"><img alt="Резистор 0603 на монете в 25 центов, её диаметр 24 мм. Надпись 331 это 33 и один нуль, то есть 330 Ом" data-kind="jpg" decoding="async" height="300" loading="lazy" src="../img/06332be8113cb6.webp" style="max-width:min(100%,249px)" width="300"/><figcaption>Рис. 9.3.9. Резистор 0603 на монете в 25 центов, её диаметр 24 мм. Надпись 331 это 33 и один нуль, то есть 330 Ом<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/resistors" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: jimblom)</a>, CC BY-SA 4.0</figcaption></figure>
 <p>У AMS1117 для устойчивости на выходе просят танталовый конденсатор 22 мкФ. Если ставите керамику, проверьте даташит вашего производителя, под этим названием их выпускают многие.</p>
 <h2 id="shag-6-narisovat-shemu"><span id="b-s13"></span>Шаг 6. Нарисовать схему<a aria-label="Ссылка на раздел" class="hl" href="#shag-6-narisovat-shemu">#</a></h2>
 <h3 id="tri-instrumenta">Три инструмента<a aria-label="Ссылка на раздел" class="hl" href="#tri-instrumenta">#</a></h3>
@@ -197,10 +200,10 @@ OK, сохраните.
 </li><li>
 <strong>Метка: Place » Net Label.</strong> Два провода с одинаковой меткой это одна цепь. Так к МК ведут короткие хвостики с именами и не тянут линии через весь лист.
 </li></ul>
-<figure><img alt="Четыре ошибки, которые почти не видно на экране" decoding="async" height="437" loading="lazy" src="../img/0de1481b607642.webp" style="max-width:min(100%,771px)" width="1800"/><figcaption>Рис. 9.3.7. Четыре ошибки, которые почти не видно на экране</figcaption></figure>
+<figure><img alt="Четыре ошибки, которые почти не видно на экране" decoding="async" height="437" loading="lazy" src="../img/a5603a7da41854.webp" style="max-width:min(100%,771px)" width="1800"/><figcaption>Рис. 9.3.10. Четыре ошибки, которые почти не видно на экране</figcaption></figure>
 <p>Рисуем по узлам. Каждый узел сначала ставим, потом соединяем, потом проверяем. Не раскладывайте все детали сразу: запутаетесь.</p>
 <h3 id="uzel-1-pitanie">Узел 1. Питание<a aria-label="Ссылка на раздел" class="hl" href="#uzel-1-pitanie">#</a></h3>
-<figure><img alt="Что должно получиться в узле питания" decoding="async" height="553" loading="lazy" src="../img/0bebdcae5f12bf.webp" style="max-width:min(100%,771px)" width="1541"/><figcaption>Рис. 9.3.8. Что должно получиться в узле питания</figcaption></figure>
+<figure><img alt="Что должно получиться в узле питания" decoding="async" height="553" loading="lazy" src="../img/3aa76ec2b72f9b.webp" style="max-width:min(100%,771px)" width="1541"/><figcaption>Рис. 9.3.11. Что должно получиться в узле питания</figcaption></figure>
 <ol><li>
 Поставьте слева J1, правее F1, C1, U2, C2, C7, R5, D2. Между деталями оставляйте 300-500 mil.
 </li><li>
@@ -222,7 +225,7 @@ OK, сохраните.
 </li></ol>
 <p><strong>Проверьте узел.</strong> Зажмите <strong>Alt</strong> и щёлкните по проводу 3V3. Подсветится вся цепь: U2.2, U2.4, C2, C7, R5. Если что-то не подсветилось, там разрыв.</p>
 <h3 id="uzel-2-mikrokontroller">Узел 2. Микроконтроллер<a aria-label="Ссылка на раздел" class="hl" href="#uzel-2-mikrokontroller">#</a></h3>
-<figure><img alt="МК: питание сверху, метки сигналов по бокам" decoding="async" height="977" loading="lazy" src="../img/482155866f8944.webp" style="max-width:min(100%,771px)" width="1525"/><figcaption>Рис. 9.3.9. МК: питание сверху, метки сигналов по бокам</figcaption></figure>
+<figure><img alt="МК: питание сверху, метки сигналов по бокам" decoding="async" height="977" loading="lazy" src="../img/3efd90025107fa.webp" style="max-width:min(100%,771px)" width="1525"/><figcaption>Рис. 9.3.12. МК: питание сверху, метки сигналов по бокам</figcaption></figure>
 <ol><li>
 Поставьте U1 в середину листа. Не отражайте его: сверять с даташитом станет трудно. В вашей библиотеке выводы могут стоять в другом порядке, смотрите на номера.
 </li><li>
@@ -242,7 +245,7 @@ VSSA и три VSS соедините с GND. Все четыре, ни одну
 <div class="tw"><table><thead><tr><th>Вывод</th><th>Номер</th><th>Куда</th></tr></thead><tbody><tr><td>VBAT</td><td>1</td><td>3V3, батарейки нет</td></tr><tr><td>VDD</td><td>24, 36, 48</td><td>3V3</td></tr><tr><td>VDDA, VSSA</td><td>9, 8</td><td>VDDA через бусину, GND</td></tr><tr><td>VSS</td><td>23, 35, 47</td><td>GND</td></tr><tr><td>NRST</td><td>7</td><td>Сброс</td></tr><tr><td>BOOT0, PB2</td><td>44, 20</td><td>Через 10 кОм на GND</td></tr><tr><td>OSC_IN, OSC_OUT</td><td>5, 6</td><td>Кварц</td></tr><tr><td>PA13, PA14</td><td>34, 37</td><td>SWDIO, SWCLK</td></tr><tr><td>PC13</td><td>2</td><td>Светодиод</td></tr></tbody></table></div>
 <aside class="co co-err"><p class="co-t">Частая ошибка. Метка похожа, но не та</p><p><code>SWDIO</code> и <code>SWDI0</code> с нулём для Altium разные цепи. <code>3V3</code> и <code>3.3V</code> тоже. Не набирайте имена заново, копируйте метку: щёлкните по ней с <strong>Shift</strong> и перетащите.</p></aside>
 <h3 id="uzly-3-7-melkie-uzly">Узлы 3-7. Мелкие узлы<a aria-label="Ссылка на раздел" class="hl" href="#uzly-3-7-melkie-uzly">#</a></h3>
-<figure><img alt="Сброс, загрузка, кварц, SWD и светодиод" decoding="async" height="582" loading="lazy" src="../img/c093b4e61ea461.webp" style="max-width:min(100%,771px)" width="1657"/><figcaption>Рис. 9.3.10. Сброс, загрузка, кварц, SWD и светодиод</figcaption></figure>
+<figure><img alt="Сброс, загрузка, кварц, SWD и светодиод" decoding="async" height="582" loading="lazy" src="../img/535a24890a497d.webp" style="max-width:min(100%,771px)" width="1657"/><figcaption>Рис. 9.3.13. Сброс, загрузка, кварц, SWD и светодиод</figcaption></figure>
 <ul><li>
 <strong>Сброс.</strong> R1 держит NRST на 3,3 В, C12 глотает помехи, S1 замыкает на землю.
 </li><li>
@@ -301,7 +304,7 @@ VSSA и три VSS соедините с GND. Все четыре, ни одну
 </li><li>
 Перейдите на схему: <strong>Design » Update PCB Document STM32_Mini.PcbDoc</strong>.
 </li><li>
-Откроется список изменений, как на рис. 9.3.11.
+Откроется список изменений, как на рис. 9.3.14.
 </li><li>
 Нажмите <strong>Validate Changes</strong>. В столбце Check появятся галочки и кресты.
 </li><li>
@@ -311,12 +314,12 @@ VSSA и три VSS соедините с GND. Все четыре, ни одну
 </li><li>
 Закройте окно.
 </li></ol>
-<figure><img alt="Рисунок окна ECO. Красная строка показывает деталь без посадочного места" decoding="async" height="502" loading="lazy" src="../img/c017704f376577.webp" style="max-width:min(100%,680px)" width="1321"/><figcaption>Рис. 9.3.11. Рисунок окна ECO. Красная строка показывает деталь без посадочного места</figcaption></figure>
+<figure><img alt="Рисунок окна ECO. Красная строка показывает деталь без посадочного места" decoding="async" height="502" loading="lazy" src="../img/63f53a4b2ec7fa.webp" style="max-width:min(100%,680px)" width="1321"/><figcaption>Рис. 9.3.14. Рисунок окна ECO. Красная строка показывает деталь без посадочного места</figcaption></figure>
 <p class="tcap">Таблица 9.3.10. Кресты в списке изменений</p>
 <div class="tw"><table><thead><tr><th>Сообщение</th><th>Причина</th><th>Что делать</th></tr></thead><tbody><tr><td>Footprint Not Found</td><td>У детали нет посадочного места или библиотека не подключена</td><td>Добавить место в свойствах детали, подключить .PcbLib</td></tr><tr><td>Unknown Pin при первом переносе</td><td>Детали ещё не стоят на плате, цеплять цепь не к чему</td><td>Выполнить изменения и повторить Update. Со второго раза пройдёт</td></tr><tr><td>Unknown Pin остаётся после второго раза</td><td>Номер вывода не совпал с номером площадки</td><td>Сравнить Designator в символе и на площадке</td></tr></tbody></table></div>
 <p>Про второй случай есть <a href="https://www.altium.com/ru/documentation/knowledge-base/altium-designer/resolving-unknown-pin-validation-error-during-pcb-import-in-altium-designer" rel="noopener noreferrer" target="_blank">отдельная страница Altium</a> на русском.</p>
 <h3 id="chto-vy-uvidite">Что вы увидите<a aria-label="Ссылка на раздел" class="hl" href="#chto-vy-uvidite">#</a></h3>
-<figure><img alt="Рисунок платы сразу после переноса" decoding="async" height="480" loading="lazy" src="../img/153b922a2eb824.webp" style="max-width:min(100%,634px)" width="1205"/><figcaption>Рис. 9.3.12. Рисунок платы сразу после переноса</figcaption></figure>
+<figure><img alt="Рисунок платы сразу после переноса" decoding="async" height="480" loading="lazy" src="../img/b85b324a8f2185.webp" style="max-width:min(100%,634px)" width="1205"/><figcaption>Рис. 9.3.15. Рисунок платы сразу после переноса</figcaption></figure>
 <p>Детали лежат справа от контура. Между ними тонкие линии, их называют ratsnest: это соединения из схемы, которые ещё не стали дорожками. Цветной прямоугольник под деталями это Room. Для маленькой платы он только мешает, щёлкните по нему и удалите.</p>
 <p>Проверка: повторите <strong>Design » Update PCB Document</strong>. Altium должен ответить, что различий нет. Значит, схема и плата совпадают.</p>
 <p>С этого момента схема главная. Номинал, новую деталь, другое соединение меняют в ней и снова делают Update. Если править плату вручную, она разойдётся со схемой.</p>
@@ -353,6 +356,8 @@ VSSA и три VSS соедините с GND. Все четыре, ни одну
 <a href="https://github.com/patsaoglou/stm32minidevboard" rel="noopener noreferrer" target="_blank">STM32MiniDevBoard</a>, MIT.
 </li><li>
 Все остальные рисунки сделаны нами.
+</li><li>
+Фото: уроки <a href="https://learn.sparkfun.com" rel="noopener noreferrer" target="_blank">SparkFun</a> (CC BY-SA 4.0) и <a href="https://learn.adafruit.com" rel="noopener noreferrer" target="_blank">Adafruit</a> (CC BY-SA 3.0). Автор и ссылка стоят под каждым снимком.
 </li></ul>
 <footer class="lf"><button type="button" class="done" data-done="m09/3.html">Отметить пройденным</button>
 <p></p></footer>
@@ -364,6 +369,6 @@ VSSA и три VSS соедините с GND. Все четыре, ни одну
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?b3b30fbb"></script>
+<script src="../assets/site.js?8f72f9eb"></script>
 </body>
 </html>

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>6.5 Сборка: настройки, Debug и Release, Build Analyzer, стек · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?b3b30fbb">
-<link rel="stylesheet" href="../assets/web.css?b3b30fbb">
+<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
+<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
 <script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="6.5 Сборка: настройки, Debug и Release, Build Analyzer, стек">
@@ -26,7 +26,7 @@
 <details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-chto-delaet-molotok">1. Что делает молоток</a></li><li class="l2"><a href="#chetyre-shaga-podrobno">Четыре шага подробно</a></li><li class="l2"><a href="#chto-esche-lezhit-v-papke-debug">Что ещё лежит в папке Debug</a></li><li class="l1"><a href="#2-debug-i-release">2. Debug и Release</a></li><li class="l2"><a href="#svoya-konfiguraciya">Своя конфигурация</a></li><li class="l2"><a href="#chto-delaet-optimizator-primer">Что делает оптимизатор: пример</a></li><li class="l2"><a href="#primer-s-volatile-po-shagam">Пример с volatile по шагам</a></li><li class="l1"><a href="#3-gde-lezhat-nastroyki">3. Где лежат настройки</a></li><li class="l2"><a href="#nastroyka-na-kotoroy-spotykayutsya-vse-f">Настройка, на которой спотыкаются все: %f</a></li><li class="l2"><a href="#vse-gruppy-nastroek-i-kogda-oni-nuzhny">Все группы настроек и когда они нужны</a></li><li class="l2"><a href="#podklyuchit-chuzhuyu-biblioteku-po-shagam">Подключить чужую библиотеку: по шагам</a></li><li class="l1"><a href="#4-gde-lezhit-programma">4. Где лежит программа</a></li><li class="l2"><a href="#gde-okazhetsya-peremennaya">Где окажется переменная</a></li><li class="l1"><a href="#5-build-analyzer">5. Build Analyzer</a></li><li class="l2"><a href="#ischem-chto-selo-pamyat-po-shagam">Ищем, что съело память: по шагам</a></li><li class="l1"><a href="#6-stek-skolko-ego-nuzhno">6. Стек: сколько его нужно</a></li><li class="l2"><a href="#chto-proishodit-kogda-steka-ne-hvatilo">Что происходит, когда стека не хватило</a></li><li class="l2"><a href="#izmeryaem-nastoyaschiy-rashod">Измеряем настоящий расход</a></li><li class="l1"><a href="#7-oshibki-sborki-kak-chitat">7. Ошибки сборки: как читать</a></li><li class="l2"><a href="#razbor-treh-oshibok">Разбор трёх ошибок</a></li><li class="l1"><a href="#8-poleznye-melochi">8. Полезные мелочи</a></li><li class="l2"><a href="#svoi-deystviya-do-i-posle-sborki">Свои действия до и после сборки</a></li><li class="l1"><a href="#9-uprazhneniya">9. Упражнения</a></li><li class="l1"><a href="#10-chastye-oshibki">10. Частые ошибки</a></li><li class="l1"><a href="#11-chto-provereno">11. Что проверено</a></li><li class="l1"><a href="#12-istochniki">12. Источники</a></li></ol></details>
 <h2 id="1-chto-delaet-molotok">1. Что делает молоток<a aria-label="Ссылка на раздел" class="hl" href="#1-chto-delaet-molotok">#</a></h2>
 <p>Кнопка <strong>Build</strong> (молоток) запускает не одну программу, а несколько по очереди.</p>
-<figure><img alt="Рис. 1. От текста программы до прошивки. Схема автора курса." decoding="async" height="528" loading="lazy" src="../img/72d260b2005709.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 1. От текста программы до прошивки. Схема автора курса.</figcaption></figure>
+<figure><img alt="Рис. 1. От текста программы до прошивки. Схема автора курса." decoding="async" height="528" loading="lazy" src="../img/27abdee4d1ff9f.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 1. От текста программы до прошивки. Схема автора курса.</figcaption></figure>
 <ul><li>
 <strong>Компилятор</strong> переводит каждый файл <code>.c</code> отдельно. Поэтому ошибка в <code>uart.c</code> не мешает ему проверить <code>main.c</code>.
 </li><li>
@@ -111,7 +111,7 @@
 </li></ol>
 <p>Если вам дали готовый <code>libsensor.a</code>, в <strong>Linker &gt; Libraries</strong> впишите имя <code>sensor</code>, без <code>lib</code> и <code>.a</code>, а ниже путь к папке. Имя, которое не начинается с <code>lib</code>, пишут с двоеточием: <code>:sensor_v2.a</code>.</p>
 <h2 id="4-gde-lezhit-programma">4. Где лежит программа<a aria-label="Ссылка на раздел" class="hl" href="#4-gde-lezhit-programma">#</a></h2>
-<figure><img alt="Рис. 2. Секции программы во Flash и RAM. Схема автора курса, числа из отчёта сборки." decoding="async" height="688" loading="lazy" src="../img/9f7fc6442e5eef.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 2. Секции программы во Flash и RAM. Схема автора курса, числа из отчёта сборки.</figcaption></figure>
+<figure><img alt="Рис. 2. Секции программы во Flash и RAM. Схема автора курса, числа из отчёта сборки." decoding="async" height="688" loading="lazy" src="../img/ab11060d53e5c3.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 2. Секции программы во Flash и RAM. Схема автора курса, числа из отчёта сборки.</figcaption></figure>
 <p>В консоли после сборки видна строка:</p>
 <div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>   text    data     bss     dec     hex filename
    2648      12    1572    4232    1088 03_clock_uart.elf</code></pre></div>
@@ -139,6 +139,7 @@
 <span class="y-w">    </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">p</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">malloc</span><span class="y-p">(</span><span class="y-mi">100</span><span class="y-p">);</span><span class="y-w">              </span><span class="y-cm">/* куча                              */</span>
 <span class="y-p">}</span></code></pre></div>
 <p><strong>Почему </strong><code><strong>const</strong></code><strong> экономит RAM.</strong> Шрифт на 1000 байт без <code>const</code> лежит и во Flash, и в RAM. С <code>const</code> только во Flash. На G071, где RAM всего 36 КБ, это первое, что стоит проверить.</p>
+<figure id="p-f2881dae"><img alt="Фото 1. Надпись на экране собирают из точек по таблице шрифта. Эта таблица никогда не меняется, поэтому ей место во Flash: объявляйте её с const. Фото: Adafruit, CC BY-SA 3.0." data-kind="jpg" decoding="async" height="768" loading="lazy" src="../img/f2881daeab9827.webp" style="max-width:min(100%,385px)" width="1024"/><figcaption>Фото 1. Надпись на экране собирают из точек по таблице шрифта. Эта таблица никогда не меняется, поэтому ей место во Flash: объявляйте её с <code>const</code>. Фото: <a href="https://learn.adafruit.com/assets/81214" rel="noopener noreferrer" target="_blank">Adafruit</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 3.0</a>.</figcaption></figure>
 <p><strong>Почему в маленьких устройствах избегают </strong><code><strong>malloc</strong></code><strong>.</strong> Память можно брать и возвращать кусками разного размера. Со временем между занятыми кусками остаются мелкие дыры. Свободного места в сумме хватает, но одного большого куска нет, и <code>malloc</code> возвращает <code>NULL</code>. На компьютере программу перезапустят, а прибор должен работать годами. Поэтому массивы объявляют заранее.</p>
 <h2 id="5-build-analyzer">5. Build Analyzer<a aria-label="Ссылка на раздел" class="hl" href="#5-build-analyzer">#</a></h2>
 <p>Открыть: <strong>Window &gt; Show View &gt; Build Analyzer</strong>. Выберите проект слева, и окно заполнится.</p>
@@ -179,7 +180,7 @@
 <p><strong>Чего анализатор не видит:</strong> вызовы через указатель на функцию, рекурсию, массивы переменной длины и глубину вложенных прерываний. Поэтому берите запас, обычно вдвое.</p>
 <aside class="co co-note"><p>Опасная строка: <code>uint8_t buffer[2000];</code> внутри функции. Стандартный запас стека 1024 байта. Сделайте такой массив <code>static</code> или вынесите из функции.</p></aside>
 <h3 id="chto-proishodit-kogda-steka-ne-hvatilo">Что происходит, когда стека не хватило<a aria-label="Ссылка на раздел" class="hl" href="#chto-proishodit-kogda-steka-ne-hvatilo">#</a></h3>
-<figure><img alt="Рис. 3. Слева всё в порядке, справа стек дошёл до переменных. Схема автора курса." decoding="async" height="640" loading="lazy" src="../img/96de11ac052538.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 3. Слева всё в порядке, справа стек дошёл до переменных. Схема автора курса.</figcaption></figure>
+<figure><img alt="Рис. 3. Слева всё в порядке, справа стек дошёл до переменных. Схема автора курса." decoding="async" height="640" loading="lazy" src="../img/54b00cc300e52a.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 3. Слева всё в порядке, справа стек дошёл до переменных. Схема автора курса.</figcaption></figure>
 <p>Признаки: переменная меняется сама, программа падает в HardFault после добавления одного массива, ошибка исчезает, если добавить строку <code>printf</code>. Все они похожи на мистику, и причина у них одна.</p>
 <h3 id="izmeryaem-nastoyaschiy-rashod">Измеряем настоящий расход<a aria-label="Ссылка на раздел" class="hl" href="#izmeryaem-nastoyaschiy-rashod">#</a></h3>
 <p>Анализатор считает по тексту программы. Можно измерить и в деле: закрасить свободную память числом <code>0xDEADBEEF</code> и посмотреть, докуда краску стёрли. Это пример <code>08_stack_check</code>:</p>
@@ -294,6 +295,8 @@ ST, UM2609 Rev 18: конфигурации сборки, стр. 108–113; н�
 ST, RN0114 Rev 39: версия компилятора в CubeIDE 2.2.0
 </li><li>
 ST, PM0214: что процессор кладёт в стек при входе в прерывание, раздел 2.3.7
+</li><li>
+Фото: Adafruit, <em>Monochrome OLED Breakouts</em>: <a href="https://learn.adafruit.com/assets/81214" rel="noopener noreferrer" target="_blank">https://learn.adafruit.com/assets/81214</a> (CC BY-SA 3.0)
 </li></ul>
 <footer class="lf"><button type="button" class="done" data-done="m06/5.html">Отметить пройденным</button>
 <p></p></footer>
@@ -305,6 +308,6 @@ ST, PM0214: что процессор кладёт в стек при входе
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?b3b30fbb"></script>
+<script src="../assets/site.js?8f72f9eb"></script>
 </body>
 </html>

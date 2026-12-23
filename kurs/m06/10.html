@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>6.10 CubeMX целиком: каждая вкладка и каждая функция · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?b3b30fbb">
-<link rel="stylesheet" href="../assets/web.css?b3b30fbb">
+<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
+<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
 <script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="6.10 CubeMX целиком: каждая вкладка и каждая функция">
@@ -28,7 +28,7 @@
 <p>CubeMX это программа-настройщик. Вы отмечаете мышью, что нужно от чипа, а она пишет код запуска на C.</p>
 <div class="tw"><table><thead><tr><th>Делает</th><th>Не делает</th></tr></thead><tbody><tr><td>Выбирает ножки и следит, чтобы они не столкнулись</td><td>Не пишет логику вашей программы</td></tr><tr><td>Считает частоты</td><td>Не знает, что подключено к ножкам</td></tr><tr><td>Создаёт проект для CubeIDE и других сред</td><td>Не собирает и не прошивает</td></tr><tr><td>Пишет функции <code>MX_..._Init()</code></td><td>Не проверяет, что датчик ответил</td></tr></tbody></table></div>
 <p>Начиная с версии 2 CubeIDE не содержит CubeMX внутри. Это две отдельные программы. Связывает их файл с расширением <code>.ioc</code>: в нём хранятся все ваши настройки. Потеряли <code>.ioc</code>, и менять настройки мышью больше нельзя. Храните его в git вместе с кодом.</p>
-<figure><img alt="Рис. 1. Что CubeMX превращает в код. Схема автора курса." decoding="async" height="608" loading="lazy" src="../img/c83926029739d7.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 1. Что CubeMX превращает в код. Схема автора курса.</figcaption></figure>
+<figure><img alt="Рис. 1. Что CubeMX превращает в код. Схема автора курса." decoding="async" height="608" loading="lazy" src="../img/594508e2d094f2.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 1. Что CubeMX превращает в код. Схема автора курса.</figcaption></figure>
 <h2 id="2-nachalo-kakoy-proekt-sozdat">2. Начало: какой проект создать<a aria-label="Ссылка на раздел" class="hl" href="#2-nachalo-kakoy-proekt-sozdat">#</a></h2>
 <p>На стартовой странице три кнопки, внутри окна четыре вкладки.</p>
 <div class="tw"><table><thead><tr><th>Вкладка</th><th>Когда выбирать</th></tr></thead><tbody><tr><td><strong>MCU/MPU Selector</strong></td><td>У вас своя плата. Выбираете сам чип</td></tr><tr><td><strong>Board Selector</strong></td><td>У вас готовая плата ST. Светодиод, кнопка и UART уже подписаны</td></tr><tr><td><strong>Example Selector</strong></td><td>Готовый пример ST для похожей платы</td></tr><tr><td><strong>Cross Selector</strong></td><td>Нужно заменить чип другой марки или серии: программа предлагает похожие</td></tr></tbody></table></div>
@@ -46,10 +46,11 @@
 Звёздочка добавляет чип в избранное, кнопка сравнения ставит несколько рядом, экспорт сохраняет таблицу в Excel.
 </li></ol>
 <p>Там же кнопки открывают документы на выбранный чип: datasheet, reference manual, errata.</p>
+<figure id="p-aa5d6eea"><img alt="Фото 1. Корпус LQFP64: по 16 ножек с каждой стороны. На нём написано STM32F405RGT6. R это 64 ножки, G это 1 МБ Flash, T это корпус LQFP, 6 это температура от −40 до +85 °C. У STM32F446RET6 с платы NUCLEO-F446RE вместо G стоит E: 512 КБ. Фото: SparkFun Electronics, CC BY-SA 4.0." data-kind="jpg" decoding="async" height="1062" loading="lazy" src="../img/aa5d6eea98c67c.webp" style="max-width:min(100%,340px)" width="1074"/><figcaption>Фото 1. Корпус LQFP64: по 16 ножек с каждой стороны. На нём написано STM32F405RGT6. R это 64 ножки, G это 1 МБ Flash, T это корпус LQFP, 6 это температура от −40 до +85 °C. У STM32F446RET6 с платы NUCLEO-F446RE вместо G стоит E: 512 КБ. Фото: <a href="https://learn.sparkfun.com/tutorials/micromod-stm32-processor-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>.</figcaption></figure>
 <h3 id="vopros-posle-vybora-platy">Вопрос после выбора платы<a aria-label="Ссылка на раздел" class="hl" href="#vopros-posle-vybora-platy">#</a></h3>
 <p><strong>Initialize all peripherals with their default Mode?</strong> Ответ <strong>Yes</strong> включит всё, что есть на плате: UART к компьютеру, кнопку, светодиод, а на некоторых платах USB и Ethernet. Для учёбы удобнее <strong>Yes</strong> на F446RE и G071RB. Для H743ZI2 лучше <strong>No</strong>: иначе в проекте появятся сеть и USB, которые вам пока не нужны.</p>
 <h2 id="3-glavnoe-okno">3. Главное окно<a aria-label="Ссылка на раздел" class="hl" href="#3-glavnoe-okno">#</a></h2>
-<figure><img alt="Рис. 2. Расположение частей окна. Схема автора курса." decoding="async" height="752" loading="lazy" src="../img/b9fe54934f1d1d.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 2. Расположение частей окна. Схема автора курса.</figcaption></figure>
+<figure><img alt="Рис. 2. Расположение частей окна. Схема автора курса." decoding="async" height="752" loading="lazy" src="../img/77fa4eb43dfca7.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 2. Расположение частей окна. Схема автора курса.</figcaption></figure>
 <aside class="co co-note"><p>Место для снимка: главное окно CubeMX с проектом для NUCLEO-F446RE.</p></aside>
 <h3 id="menyu">Меню<a aria-label="Ссылка на раздел" class="hl" href="#menyu">#</a></h3>
 <div class="tw"><table><thead><tr><th>Меню</th><th>Команда</th><th>Клавиши</th><th>Зачем</th></tr></thead><tbody><tr><td>File</td><td>New Project</td><td>Ctrl+N</td><td>Новый проект</td></tr><tr><td>File</td><td>Load Project</td><td>Ctrl+L</td><td>Открыть <code>.ioc</code></td></tr><tr><td>File</td><td>Import Project</td><td>Ctrl+I</td><td>Перенести настройки в другой чип, раздел 13</td></tr><tr><td>File</td><td>Save, Save As</td><td>Ctrl+S</td><td>Сохранить <code>.ioc</code></td></tr><tr><td>File</td><td>Generate Report</td><td>Ctrl+R</td><td>Отчёт в PDF и TXT: ножки, частоты, блоки</td></tr><tr><td>Window</td><td>Outputs, Font size</td><td></td><td>Показать журнал снизу, увеличить шрифт</td></tr><tr><td>Help</td><td>Docs &amp; Resources</td><td>Alt+D</td><td>Документы на ваш чип</td></tr><tr><td>Help</td><td>Refresh Data</td><td>Alt+R</td><td>Обновить список чипов</td></tr><tr><td>Help</td><td>Check for Updates</td><td>Alt+C</td><td>Новая версия CubeMX</td></tr><tr><td>Help</td><td>Manage embedded software packages</td><td>Alt+U</td><td>Пакеты HAL для серий, раздел 12</td></tr><tr><td>Help</td><td>Updater Settings</td><td>Alt+S</td><td>Папка пакетов, прокси, частота проверки</td></tr></tbody></table></div>
@@ -79,6 +80,8 @@
 <h3 id="okno-gpio">Окно GPIO<a aria-label="Ссылка на раздел" class="hl" href="#okno-gpio">#</a></h3>
 <p>В <strong>System Core &gt; GPIO</strong> таблица всех ножек. Выберите строку:</p>
 <div class="tw"><table><thead><tr><th>Поле</th><th>Варианты</th><th>Как выбрать</th></tr></thead><tbody><tr><td>GPIO output level</td><td>Low, High</td><td>Каким будет выход сразу после настройки. Для реле важно: иначе щёлкнет при старте</td></tr><tr><td>GPIO mode</td><td>Push Pull, Open Drain; для входа с прерыванием: фронт, спад, оба</td><td>Глава 2</td></tr><tr><td>Pull-up/Pull-down</td><td>None, Up, Down</td><td>Кнопке на землю нужен Up, если на плате нет резистора</td></tr><tr><td>Maximum output speed</td><td>Low … Very High</td><td>Самый низкий, при котором всё работает</td></tr><tr><td>User Label</td><td>Имя</td><td>Только латиница</td></tr></tbody></table></div>
+<p>Начальный уровень важен, когда на ножке висит нагрузка:</p>
+<figure id="p-217ba0db"><img alt="Фото 2. Реле подключено тремя проводами: питание, земля и управление. Жёлтый провод идёт на ножку чипа. Какой уровень на ней будет сразу после запуска, решает поле GPIO output level. Фото: SparkFun Electronics, CC BY-SA 4.0." data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/217ba0db8f6d0a.webp" style="max-width:min(100%,476px)" width="1000"/><figcaption>Фото 2. Реле подключено тремя проводами: питание, земля и управление. Жёлтый провод идёт на ножку чипа. Какой уровень на ней будет сразу после запуска, решает поле <em>GPIO output level</em>. Фото: <a href="https://learn.sparkfun.com/tutorials/beefcake-relay-control-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>.</figcaption></figure>
 <h3 id="system-view">System view<a aria-label="Ссылка на раздел" class="hl" href="#system-view">#</a></h3>
 <p>Кнопка рядом с <strong>Pinout view</strong>. Вместо чипа видны включённые блоки, по группам. Удобно, когда проект вырос: щелчок по блоку открывает его настройки.</p>
 <h2 id="6-nastroyka-bloka-razbiraem-usart2">6. Настройка блока: разбираем USART2<a aria-label="Ссылка на раздел" class="hl" href="#6-nastroyka-bloka-razbiraem-usart2">#</a></h2>
@@ -216,6 +219,7 @@ PC13 уже <code>GPIO_EXTI13</code>. <strong>NVIC</strong>: включить <s
 Внизу: средний ток, время жизни, график.
 </li></ol>
 <p>Числа взяты из datasheet и не знают о ваших датчиках и стабилизаторе. Ток внешних деталей можно добавить в шаг вручную (Additional consumption).</p>
+<figure id="p-6f345d19"><img alt="Фото 3. Батарейки для сравнения. Слева литий-полимерный аккумулятор на 2000 мА·ч, рядом маленькая круглая CR2032. В ней около 220 мА·ч: при среднем токе 100 мкА прибор проживёт примерно три месяца. Фото: SparkFun Electronics, CC BY-SA 4.0, обрезано." data-kind="jpg" decoding="async" height="373" loading="lazy" src="../img/6f345d19d533ed.webp" style="max-width:min(100%,521px)" width="998"/><figcaption>Фото 3. Батарейки для сравнения. Слева литий-полимерный аккумулятор на 2000 мА·ч, рядом маленькая круглая CR2032. В ней около 220 мА·ч: при среднем токе 100 мкА прибор проживёт примерно три месяца. Фото: <a href="https://learn.sparkfun.com/tutorials/polarity" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>, обрезано.</figcaption></figure>
 <h3 id="cad-resources">CAD Resources<a aria-label="Ссылка на раздел" class="hl" href="#cad-resources">#</a></h3>
 <p><strong>Tools &gt; CAD</strong>: готовый рисунок чипа и посадочное место для Altium и других программ. Пригодится в модуле 09_Altium.</p>
 <h3 id="pamyat-i-zaschita-u-bolshih-chipov">Память и защита у больших чипов<a aria-label="Ссылка на раздел" class="hl" href="#pamyat-i-zaschita-u-bolshih-chipov">#</a></h3>
@@ -255,6 +259,8 @@ Define=USE_SENSOR</code></pre></div>
 ST, UM1718 Rev 51: меню, стр. 66; новый проект, стр. 69–78; список блоков, стр. 87–89; ножки, стр. 91–98; настройка блока, стр. 99–108; NVIC, стр. 110–115; Timebase, стр. 122; частота, стр. 179–188; Project Manager, стр. 191–198; импорт, стр. 200; дополнения, стр. 213–220; сравнение, стр. 307; потребление, стр. 319–332; файлы, стр. 440; <code>.extSettings</code>, стр. 451; командная строка, стр. 47–50
 </li><li>
 ST, RN0114 Rev 39: CubeIDE 2.x без встроенного CubeMX
+</li><li>
+Фото: SparkFun, <em>MicroMod STM32 Processor Hookup Guide</em>: <a href="https://learn.sparkfun.com/tutorials/micromod-stm32-processor-hookup-guide" rel="noopener noreferrer" target="_blank">https://learn.sparkfun.com/tutorials/micromod-stm32-processor-hookup-guide</a>; <em>Beefcake Relay Control Hookup Guide</em>: <a href="https://learn.sparkfun.com/tutorials/beefcake-relay-control-hookup-guide" rel="noopener noreferrer" target="_blank">https://learn.sparkfun.com/tutorials/beefcake-relay-control-hookup-guide</a>; <em>Polarity</em>: <a href="https://learn.sparkfun.com/tutorials/polarity" rel="noopener noreferrer" target="_blank">https://learn.sparkfun.com/tutorials/polarity</a> (CC BY-SA 4.0)
 </li></ul>
 <footer class="lf"><button type="button" class="done" data-done="m06/10.html">Отметить пройденным</button>
 <p></p></footer>
@@ -266,6 +272,6 @@ ST, RN0114 Rev 39: CubeIDE 2.x без встроенного CubeMX
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?b3b30fbb"></script>
+<script src="../assets/site.js?8f72f9eb"></script>
 </body>
 </html>

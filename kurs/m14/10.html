@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14.10 Сообщения компилятора, компоновщика и Git · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
+<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
+<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="14.10 Сообщения компилятора, компоновщика и Git">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../road.html">Маршрут</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">14 Инженерный английский</a><p>Уровень 1: основы</p><ol><li data-l="m14/1.html"><a href="../m14/1.html"><span>14.1</span>С чего начать: тест, маршрут, инструменты</a></li><li data-l="m14/2.html"><a href="../m14/2.html"><span>14.2</span>Произношение: буквы, сокращения, трудные термины</a></li><li data-l="m14/3.html"><a href="../m14/3.html"><span>14.3</span>Числа, единицы, формулы и код вслух</a></li><li data-l="m14/4.html"><a href="../m14/4.html"><span>14.4</span>Грамматика 1: как собрано простое техническое предложение</a></li><li data-l="m14/5.html"><a href="../m14/5.html"><span>14.5</span>Словарь 1: детали, схемы, измерения, платы, питание</a></li><li data-l="m14/6.html"><a href="../m14/6.html"><span>14.6</span>Словарь 2: микроконтроллер, программа, интерфейсы, RTOS, производство</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m14/7.html"><a href="../m14/7.html"><span>14.7</span>Грамматика 2: длинные предложения из документации</a></li><li data-l="m14/8.html"><a href="../m14/8.html"><span>14.8</span>Слова с точным смыслом: must, shall, should, typical, absolute maximum</a></li><li data-l="m14/9.html"><a href="../m14/9.html"><span>14.9</span>Читаем документы: даташит, reference manual, errata, application note</a></li><li data-l="m14/10.html"><a href="../m14/10.html" aria-current="page"><span>14.10</span>Сообщения компилятора, компоновщика и Git</a></li><li data-l="m14/11.html"><a href="../m14/11.html"><span>14.11</span>Ложные друзья и ошибки русскоговорящих</a></li><li data-l="m14/12.html"><a href="../m14/12.html"><span>14.12</span>Имена, комментарии, коммиты, README, issue и pull request</a></li><li data-l="m14/13.html"><a href="../m14/13.html"><span>14.13</span>Письма, вопросы на форуме и отчёты</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m14/14.html"><a href="../m14/14.html"><span>14.14</span>Созвоны, совещания и показ прибора</a></li><li data-l="m14/15.html"><a href="../m14/15.html"><span>14.15</span>Резюме и собеседование на английском</a></li><li data-l="m14/16.html"><a href="../m14/16.html"><span>14.16</span>Большая практика: одна ошибка от письма до отчёта</a></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">Инженерный английский</a><span>14.10</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>15 мин чтения</span></p>
+<h1>Сообщения компилятора, компоновщика и Git</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Урок <a href="../m14/4.html">14.4</a></dd></div><div><dt>Что получится</dt><dd>Вы читаете сообщение об ошибке, понимаете причину и знаете, что исправить</dd></div><div><dt>Проверено</dt><dd>Все сообщения GCC, make, Git и Python получены настоящим запуском: arm-none-eabi-gcc 13.2.1, декабрь 2026. Сообщения других программ взяты из их исходного кода или с форума ST</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#kak-ustroeno-soobschenie">Как устроено сообщение</a></li><li class="l1"><a href="#slova-iz-kotoryh-sobrany-soobscheniya">Слова, из которых собраны сообщения</a></li><li class="l1"><a href="#oshibki-kompilyatora">Ошибки компилятора</a></li><li class="l1"><a href="#preduprezhdeniya-kompilyatora">Предупреждения компилятора</a></li><li class="l1"><a href="#oshibki-komponovschika">Ошибки компоновщика</a></li><li class="l1"><a href="#programmator-i-otladchik">Программатор и отладчик</a></li><li class="l1"><a href="#slova-iz-otladki-zavisaniy">Слова из отладки зависаний</a></li><li class="l1"><a href="#git">Git</a></li><li class="l1"><a href="#make-komandnaya-stroka-i-python">make, командная строка и Python</a></li><li class="l1"><a href="#kak-iskat-oshibku-v-internete">Как искать ошибку в интернете</a></li><li class="l1"><a href="#uprazhneniya">Упражнения</a></li><li class="l1"><a href="#otvety">Ответы</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
+<h2 id="kak-ustroeno-soobschenie"><span id="b-s1"></span>Как устроено сообщение<a aria-label="Ссылка на раздел" class="hl" href="#kak-ustroeno-soobschenie">#</a></h2>
+<p>Компилятор пишет коротко, без артиклей и часто без глагола. Но порядок всегда один.</p>
+<div class="code out"><div class="code-h"><span>Одна ошибка по частям</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>main.c:13:13: error: expected ';' before '}' token
+   13 |     return y
+      |             ^
+      |             ;</code></pre></div>
+<ul><li>
+<strong>main.c:13:13</strong> – файл, строка 13, символ 13;
+</li><li>
+<strong>error</strong> – насколько серьёзно;
+</li><li>
+<strong>expected ';' before '}' token</strong> – что случилось: ожидалась точка с запятой перед скобкой;
+</li><li>
+стрелка <strong>^</strong> показывает место, строка под ней – подсказка, что вставить.
+</li></ul>
+<p class="tcap">Таблица 14.10.1. Насколько это серьёзно</p>
+<div class="tw"><table><thead><tr><th>Слово</th><th>Что значит</th></tr></thead><tbody><tr><td>fatal error</td><td>дальше собирать невозможно, компилятор остановился</td></tr><tr><td>error</td><td>этот файл не собран, прошивки не будет</td></tr><tr><td>warning</td><td>собрано, но здесь, вероятно, ошибка. Не пропускайте</td></tr><tr><td>note</td><td>пояснение к сообщению <strong>выше</strong>: где объявлено, что ожидалось</td></tr><tr><td>hint</td><td>подсказка (так пишет Git)</td></tr><tr><td>undefined reference</td><td>сообщение компоновщика: слово error может и не стоять</td></tr></tbody></table></div>
+<aside class="co co-tip"><p class="co-t">Совет. Правило первой ошибки</p><p>Исправляйте <strong>первую</strong> ошибку сверху и собирайте снова. Одна забытая скобка даёт десять сообщений ниже, и все они исчезнут сами.</p></aside>
+<h2 id="slova-iz-kotoryh-sobrany-soobscheniya"><span id="b-s2"></span>Слова, из которых собраны сообщения<a aria-label="Ссылка на раздел" class="hl" href="#slova-iz-kotoryh-sobrany-soobscheniya">#</a></h2>
+<p class="tcap">Таблица 14.10.2. Словарь сообщений</p>
+<div class="tw"><table><thead><tr><th>Слово</th><th>Перевод</th></tr></thead><tbody><tr><td>expected X before Y</td><td>перед Y ожидалось X. Ищите <strong>перед</strong> указанным местом, часто в предыдущей строке</td></tr><tr><td>undeclared</td><td>не объявлено: имя написано с ошибкой или нет #include</td></tr><tr><td>implicit declaration</td><td>неявное объявление: функцию вызвали, а компилятор о ней не знает</td></tr><tr><td>undefined</td><td>не определено: объявление есть, тела нет</td></tr><tr><td>incompatible</td><td>несовместимый (тип)</td></tr><tr><td>conflicting types</td><td>типы противоречат друг другу</td></tr><tr><td>redefinition, multiple definition</td><td>определено повторно</td></tr><tr><td>too few / too many arguments</td><td>аргументов меньше / больше, чем нужно</td></tr><tr><td>unused</td><td>не используется</td></tr><tr><td>uninitialized</td><td>не получила начального значения</td></tr><tr><td>overflow</td><td>не помещается</td></tr><tr><td>discards qualifiers</td><td>теряется const или volatile</td></tr><tr><td>cast</td><td>приведение типа</td></tr><tr><td>scope</td><td>область видимости</td></tr><tr><td>truncated</td><td>обрезано</td></tr><tr><td>token</td><td>кусочек текста: слово, знак, скобка</td></tr><tr><td>at top level</td><td>вне функций</td></tr><tr><td>aka (also known as)</td><td>он же, другое имя того же типа</td></tr></tbody></table></div>
+<h2 id="oshibki-kompilyatora"><span id="b-s3"></span>Ошибки компилятора<a aria-label="Ссылка на раздел" class="hl" href="#oshibki-kompilyatora">#</a></h2>
+<p class="tcap">Таблица 14.10.3. Ошибки и что делать</p>
+<div class="tw"><table><thead><tr><th>Сообщение</th><th>Перевод и действие</th></tr></thead><tbody><tr><td><code>fatal error: bme280.h: No such file or directory</code></td><td>Нет такого файла. Проверьте имя и папку в Include paths</td></tr><tr><td><code>'cnt' undeclared (first use in this function)</code></td><td>Имя cnt не объявлено (первое использование в этой функции). Опечатка или забыли объявить</td></tr><tr><td><code>too few arguments to function 'g'</code></td><td>Функции g передали мало аргументов. Строка note покажет объявление</td></tr><tr><td><code>assignment of read-only variable 'k'</code></td><td>Запись в переменную только для чтения: она const</td></tr><tr><td><code>invalid application of 'sizeof' to incomplete type 'struct S'</code></td><td>Структура объявлена, но не описана: не подключён файл с её описанием</td></tr><tr><td><code>expected ';' before '}' token</code></td><td>Перед } не хватает точки с запятой</td></tr></tbody></table></div>
+<h2 id="preduprezhdeniya-kompilyatora"><span id="b-s4"></span>Предупреждения компилятора<a aria-label="Ссылка на раздел" class="hl" href="#preduprezhdeniya-kompilyatora">#</a></h2>
+<p class="tcap">Таблица 14.10.4. Предупреждения и что они значат</p>
+<div class="tw"><table><thead><tr><th>Сообщение</th><th>Перевод и действие</th></tr></thead><tbody><tr><td><code>implicit declaration of function 'LedOn'</code></td><td>Функция LedOn вызвана без объявления. Подключите её .h</td></tr><tr><td><code>suggest parentheses around assignment used as truth value</code></td><td>«Предлагаю скобки вокруг присваивания, которое используется как условие». Почти всегда вы написали = вместо ==</td></tr><tr><td><code>format '%d' expects argument of type 'int', but argument 2 has type 'double'</code></td><td>Формат %d ждёт int, а второй аргумент double. Нужен %f</td></tr><tr><td><code>passing argument 1 of 'f' from incompatible pointer type</code></td><td>Первый аргумент f – указатель не того типа</td></tr><tr><td><code>passing argument 1 of 'f' makes pointer from integer without a cast</code></td><td>Передали число туда, где нужен указатель. Забыт &amp; или перепутан порядок</td></tr><tr><td><code>comparison of integer expressions of different signedness</code></td><td>Сравниваются знаковое и беззнаковое. Отрицательное число станет огромным</td></tr><tr><td><code>unsigned conversion from 'int' to 'uint8_t' changes value from '300' to '44'</code></td><td>300 не помещается в байт, останется 44</td></tr><tr><td><code>this statement may fall through</code></td><td>После case нет break, программа «провалится» в следующий</td></tr><tr><td><code>control reaches end of non-void function</code></td><td>Функция обещала вернуть значение, но дошла до конца без return</td></tr><tr><td><code>'return' with a value, in function returning void</code></td><td>return со значением в функции void</td></tr><tr><td><code>variable 'y' set but not used</code></td><td>В y записали, но ни разу не прочитали</td></tr><tr><td><code>unused variable 'unused'</code></td><td>Переменная не используется</td></tr><tr><td><code>'helper' defined but not used</code></td><td>Функция static написана, но её никто не вызывает</td></tr></tbody></table></div>
+<p>В конце строки в скобках стоит имя проверки, например [-Wparentheses]. По нему легко найти объяснение в документации GCC или на форуме.</p>
+<h2 id="oshibki-komponovschika"><span id="b-s5"></span>Ошибки компоновщика<a aria-label="Ссылка на раздел" class="hl" href="#oshibki-komponovschika">#</a></h2>
+<p>Компоновщик (linker, ld) собирает файлы вместе. Он не знает номеров строк, зато называет функцию.</p>
+<p class="tcap">Таблица 14.10.5. Сообщения компоновщика</p>
+<div class="tw"><table><thead><tr><th>Сообщение</th><th>Перевод и действие</th></tr></thead><tbody><tr><td><code>undefined reference to `Led_Init'</code></td><td>Функцию вызвали, но её тела нигде нет. Файл .c не добавлен в проект или опечатка в имени</td></tr><tr><td><code>multiple definition of `counter'; … first defined here</code></td><td>Переменная определена в двух файлах. В .h оставьте extern, определение – в одном .c</td></tr><tr><td><code>region 'RAM' overflowed by 68936 bytes</code></td><td>Не хватило 68 936 байт оперативной памяти</td></tr><tr><td><code>section `.bss' will not fit in region `RAM'</code></td><td>Раздел .bss (обнулённые переменные) не помещается</td></tr><tr><td><code>ld returned 1 exit status</code></td><td>Компоновщик завершился с ошибкой. Причина написана <strong>выше</strong></td></tr></tbody></table></div>
+<h2 id="programmator-i-otladchik"><span id="b-s6"></span>Программатор и отладчик<a aria-label="Ссылка на раздел" class="hl" href="#programmator-i-otladchik">#</a></h2>
+<p>Точные слова зависят от версии программы, но смысл тот же.</p>
+<p class="tcap">Таблица 14.10.6. Плата не отвечает</p>
+<div class="tw"><table><thead><tr><th>Сообщение</th><th>Перевод и действие</th></tr></thead><tbody><tr><td><code>No ST-LINK detected</code></td><td>Отладчик не найден. Кабель (бывает кабель только для зарядки), порт, драйвер</td></tr><tr><td><code>Error: No STM32 target found!</code></td><td>ST-LINK есть, а сам чип не отвечает. Питание, провода SWD, режим connect under reset</td></tr><tr><td><code>Error: Unable to get core ID</code></td><td>Не удалось прочитать номер ядра. Причины те же</td></tr><tr><td><code>Target is not responding, retrying...</code></td><td>Чип не отвечает, повторяю попытку. Часто программа заняла выводы SWDIO и SWCLK</td></tr><tr><td><code>Error in final launch sequence</code></td><td>Ошибка на последнем шаге запуска отладки. Общая фраза, причина ниже в окне</td></tr><tr><td><code>init mode failed (unable to connect to the target)</code></td><td>OpenOCD: не удалось подключиться к чипу</td></tr><tr><td><code>target voltage may be too low for reliable debugging</code></td><td>OpenOCD: напряжение чипа, возможно, слишком низкое</td></tr></tbody></table></div>
+<p><strong>Target</strong> здесь – ваш микроконтроллер, <strong>host</strong> – компьютер, <strong>probe</strong> – отладчик ST-LINK. <strong>Connect under reset</strong> – подключаться, удерживая чип в сбросе.</p>
+<p>PuTTY при открытии порта пишет <em>Unable to open connection to COM3</em> и ниже причину. <strong>Access is denied</strong> – доступ запрещён: порт уже открыт другой программой. <strong>The system cannot find the file specified</strong> – такого порта нет: проверьте номер в диспетчере устройств.</p>
+<h2 id="slova-iz-otladki-zavisaniy"><span id="b-s7"></span>Слова из отладки зависаний<a aria-label="Ссылка на раздел" class="hl" href="#slova-iz-otladki-zavisaniy">#</a></h2>
+<p>Когда программа падает в HardFault, отладчик показывает причину. Эти слова – имена битов ядра Cortex-M:</p>
+<ul><li>
+<strong>imprecise / precise data bus error</strong> – ошибка доступа к памяти; precise – адрес известен точно;
+</li><li>
+<strong>undefined instruction</strong> – неизвестная команда: процессор попал не в код;
+</li><li>
+<strong>invalid state</strong> – неверное состояние: часто вызов функции по испорченному указателю;
+</li><li>
+<strong>divide by zero</strong> – деление на ноль;
+</li><li>
+<strong>unaligned access</strong> – обращение по адресу, не кратному размеру;
+</li><li>
+<strong>stacking error</strong> – не удалось сохранить регистры в стек: стек переполнен;
+</li><li>
+<strong>forced</strong> – ошибка меньшего уровня стала HardFault, потому что её обработчик выключен.
+</li></ul>
+<p>Функции HAL возвращают одно из четырёх слов: <strong>HAL_OK</strong>, <strong>HAL_ERROR</strong> – ошибка, <strong>HAL_BUSY</strong> – занято, попробуйте позже, <strong>HAL_TIMEOUT</strong> – время ожидания вышло.</p>
+<h2 id="git"><span id="b-s8"></span>Git<a aria-label="Ссылка на раздел" class="hl" href="#git">#</a></h2>
+<p class="tcap">Таблица 14.10.7. Что пишет Git</p>
+<div class="tw"><table><thead><tr><th>Сообщение</th><th>Перевод и действие</th></tr></thead><tbody><tr><td><code>nothing to commit, working tree clean</code></td><td>Фиксировать нечего, изменений нет</td></tr><tr><td><code>no changes added to commit</code></td><td>Изменения есть, но не выбраны. Нужен git add</td></tr><tr><td><code>Your branch and 'origin/main' have diverged</code></td><td>Ваша ветка и ветка на сервере разошлись: у каждой свои коммиты</td></tr><tr><td><code>! [rejected] main -&gt; main (fetch first)</code></td><td>Push отклонён: сначала заберите чужие изменения</td></tr><tr><td><code>Updates were rejected because the remote contains work that you do not have locally.</code></td><td>На сервере есть коммиты, которых нет у вас. Сделайте git pull</td></tr><tr><td><code>Need to specify how to reconcile divergent branches.</code></td><td>Укажите, как соединять разошедшиеся ветки: merge или rebase</td></tr><tr><td><code>CONFLICT (content): Merge conflict in f</code></td><td>Конфликт: одну строку изменили в обеих ветках</td></tr><tr><td><code>Automatic merge failed; fix conflicts and then commit the result.</code></td><td>Слить само не вышло. Исправьте конфликты и сделайте коммит</td></tr><tr><td><code>Your local changes to the following files would be overwritten by checkout</code></td><td>Переключение ветки затрёт ваши правки. Сделайте commit или stash</td></tr><tr><td><code>fatal: not a git repository</code></td><td>Вы не в папке репозитория</td></tr><tr><td><code>Author identity unknown</code> … <code>Please tell me who you are.</code></td><td>Git не знает ваше имя. Выполните две команды git config, которые он показал</td></tr><tr><td><code>pathspec 'nofile' did not match any files</code></td><td>Нет файла с таким именем</td></tr><tr><td><code>No configured push destination.</code></td><td>Не указано, куда отправлять. Добавьте remote</td></tr><tr><td><code>You are in 'detached HEAD' state.</code></td><td>Вы стоите на коммите, а не на ветке. Чтобы сохранить работу, создайте ветку</td></tr></tbody></table></div>
+<p>Слова Git: <strong>ahead / behind</strong> – впереди / позади по числу коммитов; <strong>staged</strong> – выбран для коммита; <strong>untracked</strong> – Git за этим файлом не следит; <strong>unmerged paths</strong> – файлы с конфликтом; <strong>fast-forward</strong> – простое продвижение ветки вперёд; <strong>abort</strong> – отменить; <strong>discard</strong> – выбросить изменения.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Discard и abort</p><p><strong>Discard changes</strong> – выбросить правки навсегда, вернуть нельзя. <strong>Abort</strong> отменяет начатую операцию и возвращает как было. Перед discard прочитайте вопрос дважды.</p></aside>
+<h2 id="make-komandnaya-stroka-i-python"><span id="b-s9"></span>make, командная строка и Python<a aria-label="Ссылка на раздел" class="hl" href="#make-komandnaya-stroka-i-python">#</a></h2>
+<p class="tcap">Таблица 14.10.8. Другие частые сообщения</p>
+<div class="tw"><table><thead><tr><th>Сообщение</th><th>Перевод и действие</th></tr></thead><tbody><tr><td><code>No rule to make target 'a.o', needed by 'all'. Stop.</code></td><td>Нет правила, как сделать a.o, а он нужен для all. Нет исходного файла или неверный путь</td></tr><tr><td><code>missing separator. Stop.</code></td><td>В Makefile строка команды начинается с пробелов, а нужен Tab</td></tr><tr><td><code>command not found</code></td><td>Нет такой команды: программа не установлена или не в PATH</td></tr><tr><td><code>Permission denied</code></td><td>Нет прав</td></tr><tr><td><code>No such file or directory</code></td><td>Нет такого файла или папки</td></tr><tr><td><code>ModuleNotFoundError: No module named 'serial'</code></td><td>Python не нашёл библиотеку. Установите: pip install pyserial</td></tr><tr><td><code>IndexError: list index out of range</code></td><td>Номер элемента больше длины списка</td></tr><tr><td><code>ValueError: invalid literal for int() with base 10: 'abc'</code></td><td>Текст abc нельзя превратить в десятичное число</td></tr><tr><td><code>TypeError: unsupported operand type(s) for +: 'int' and 'str'</code></td><td>Нельзя сложить число и строку</td></tr></tbody></table></div>
+<p>В Python самое важное – <strong>последняя</strong> строка: там причина. <strong>Traceback (most recent call last)</strong> значит, что последний вызов стоит внизу. В C наоборот: важна первая ошибка сверху.</p>
+<h2 id="kak-iskat-oshibku-v-internete"><span id="b-s10"></span>Как искать ошибку в интернете<a aria-label="Ссылка на раздел" class="hl" href="#kak-iskat-oshibku-v-internete">#</a></h2>
+<ol><li>
+Скопируйте текст без своих имён и путей: не <code>D:\STM32\blink\main.c:13</code>, а <code>expected ';' before '}' token</code>.
+</li><li>
+Своё имя замените: undefined reference to HAL_UART_Init, если имя общее; undefined reference to, если имя ваше.
+</li><li>
+Добавьте программу: arm-none-eabi-gcc, STM32CubeIDE, OpenOCD.
+</li><li>
+Возьмите фразу в кавычки, если обычный поиск не помог.
+</li><li>
+Смотрите дату ответа и версию программы.
+</li></ol>
+<p>Слова в ответах на форуме: <strong>solved, accepted answer</strong> – решено; <strong>works for me</strong> – у меня работает; <strong>same here, +1</strong> – у меня то же самое; <strong>bump</strong> – поднимаю тему; <strong>OP</strong> – автор вопроса; <strong>RTFM</strong> – грубое «читай инструкцию».</p>
+<h2 id="uprazhneniya"><span id="b-s11"></span>Упражнения<a aria-label="Ссылка на раздел" class="hl" href="#uprazhneniya">#</a></h2>
+<aside class="co co-task"><p class="co-t">Задание. 1. Переведите и назовите причину</p><ol><li>
+error: 'led_state' undeclared (first use in this function).
+</li><li>
+warning: unused variable 'i'.
+</li><li>
+<code>undefined reference to `BME280_Init'</code>.
+</li><li>
+region 'FLASH' overflowed by 1204 bytes.
+</li><li>
+error: too many arguments to function 'HAL_Delay'.
+</li></ol></aside>
+<aside class="co co-task"><p class="co-t">Задание. 2. Что исправить</p><div class="code out"><div class="code-h"><span>Сообщение</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>main.c:42:9: warning: suggest parentheses around assignment used as truth value
+   42 |     if (state = READY) {
+      |         ^~~~~</code></pre></div>
+<p>Что не так в строке 42?</p></aside>
+<aside class="co co-task"><p class="co-t">Задание. 3. Кто пишет</p><p>Компилятор, компоновщик, Git или Python?</p>
+<ol><li>
+multiple definition of
+</li><li>
+No module named
+</li><li>
+have diverged
+</li><li>
+expected ')' before
+</li><li>
+will not fit in region
+</li></ol></aside>
+<aside class="co co-task"><p class="co-t">Задание. 4. Поисковый запрос</p><p>Сообщение: <code>C:\work\kurs\src\my_sensor.c:88: undefined reference to 'HAL_I2C_Mem_Read'</code>. Напишите запрос для поиска.</p></aside>
+<aside class="co co-task"><p class="co-t">Задание. 5. Свой журнал</p><p>Заведите файл errors.md. На каждую ошибку этой недели запишите: сообщение, перевод, причину, исправление. Через месяц это будет ваш лучший справочник.</p></aside>
+<h2 id="otvety"><span id="b-s12"></span>Ответы<a aria-label="Ссылка на раздел" class="hl" href="#otvety">#</a></h2>
+<details class="answer"><summary>Ответ. Задание 1</summary><div><ol><li>
+Имя led_state не объявлено (первое использование в этой функции): опечатка или нет объявления.
+</li><li>
+Переменная i не используется.
+</li><li>
+Нет тела функции BME280_Init: файл .c не добавлен в проект.
+</li><li>
+Программа больше flash-памяти на 1204 байта.
+</li><li>
+В HAL_Delay передали лишний аргумент.
+</li></ol></div></details>
+<details class="answer"><summary>Ответ. Задание 2</summary><div><p>Вместо сравнения == написано присваивание =. Условие станет равно READY, а state изменится.</p></div></details>
+<details class="answer"><summary>Ответ. Задание 3</summary><div><ol><li>
+компоновщик
+</li><li>
+Python
+</li><li>
+Git
+</li><li>
+компилятор
+</li><li>
+компоновщик
+</li></ol></div></details>
+<details class="answer"><summary>Ответ. Задание 4</summary><div><p>Например: undefined reference to HAL_I2C_Mem_Read STM32CubeIDE. Причина обычно в том, что в проект не включён модуль HAL I2C.</p></div></details>
+<h2 id="istochniki"><span id="b-s13"></span>Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
+<ul><li>
+<a href="https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html" rel="noopener noreferrer" target="_blank">GCC, Warning Options</a> – все предупреждения с объяснением
+</li><li>
+<a href="https://git-scm.com/docs" rel="noopener noreferrer" target="_blank">Git, справочник команд</a> и <a href="https://git-scm.com/docs/gitglossary" rel="noopener noreferrer" target="_blank">словарь</a>
+</li><li>
+<a href="https://community.st.com/stm32cubeprogrammer-mcus-30/no-stm32-target-found-160501" rel="noopener noreferrer" target="_blank">ST Community: No STM32 target found</a> и <a href="https://community.st.com/s/article/how-to-solve-debugger-connection-issues" rel="noopener noreferrer" target="_blank">How to solve debugger connection issues</a>
+</li><li>
+<a href="https://github.com/openocd-org/openocd/blob/master/src/jtag/drivers/stlink_usb.c" rel="noopener noreferrer" target="_blank">Исходный код OpenOCD, драйвер ST-LINK</a>
+</li></ul>
+<footer class="lf"><button type="button" class="done" data-done="m14/10.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m14/9.html"><small>Назад</small>Читаем документы: даташит, reference manual, errata, application note</a><a class="next" href="../m14/11.html"><small>Дальше</small>Ложные друзья и ошибки русскоговорящих</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#kak-ustroeno-soobschenie">Как устроено сообщение</a></li><li class="l1"><a href="#slova-iz-kotoryh-sobrany-soobscheniya">Слова, из которых собраны сообщения</a></li><li class="l1"><a href="#oshibki-kompilyatora">Ошибки компилятора</a></li><li class="l1"><a href="#preduprezhdeniya-kompilyatora">Предупреждения компилятора</a></li><li class="l1"><a href="#oshibki-komponovschika">Ошибки компоновщика</a></li><li class="l1"><a href="#programmator-i-otladchik">Программатор и отладчик</a></li><li class="l1"><a href="#slova-iz-otladki-zavisaniy">Слова из отладки зависаний</a></li><li class="l1"><a href="#git">Git</a></li><li class="l1"><a href="#make-komandnaya-stroka-i-python">make, командная строка и Python</a></li><li class="l1"><a href="#kak-iskat-oshibku-v-internete">Как искать ошибку в интернете</a></li><li class="l1"><a href="#uprazhneniya">Упражнения</a></li><li class="l1"><a href="#otvety">Ответы</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?8f72f9eb"></script>
+</body>
+</html>

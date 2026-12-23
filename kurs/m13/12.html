@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13.12 Трёхфазная цепь: треугольник, мощность, подключение двигателя · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
+<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
+<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="13.12 Трёхфазная цепь: треугольник, мощность, подключение двигателя">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../road.html">Маршрут</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">13 Теория цепей</a><p>Уровень 1: основы</p><ol><li data-l="m13/1.html"><a href="../m13/1.html"><span>13.1</span>Ток, напряжение, сопротивление, закон Ома и мощность</a></li><li data-l="m13/2.html"><a href="../m13/2.html"><span>13.2</span>Последовательное и параллельное соединение</a></li><li data-l="m13/3.html"><a href="../m13/3.html"><span>13.3</span>Звезда и треугольник: преобразование резисторов</a></li><li data-l="m13/4.html"><a href="../m13/4.html"><span>13.4</span>Законы Кирхгофа и баланс мощностей</a></li><li data-l="m13/5.html"><a href="../m13/5.html"><span>13.5</span>Контурные токи и узловые потенциалы</a></li><li data-l="m13/6.html"><a href="../m13/6.html"><span>13.6</span>Наложение и эквивалентный источник</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m13/7.html"><a href="../m13/7.html"><span>13.7</span>Переменный ток: синус, действующее значение, R, L и C</a></li><li data-l="m13/8.html"><a href="../m13/8.html"><span>13.8</span>Комплексные числа: расчёт переменного тока как постоянного</a></li><li data-l="m13/9.html"><a href="../m13/9.html"><span>13.9</span>Активная, реактивная и полная мощность, cos φ</a></li><li data-l="m13/10.html"><a href="../m13/10.html"><span>13.10</span>Резонанс</a></li><li data-l="m13/11.html"><a href="../m13/11.html"><span>13.11</span>Трёхфазная цепь: соединение звездой</a></li><li data-l="m13/12.html"><a href="../m13/12.html" aria-current="page"><span>13.12</span>Трёхфазная цепь: треугольник, мощность, подключение двигателя</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m13/13.html"><a href="../m13/13.html"><span>13.13</span>Переходные процессы в RC и RL</a></li><li data-l="m13/14.html"><a href="../m13/14.html"><span>13.14</span>Переходные процессы в RLC</a></li><li class="soon"><div><span>13.15</span>Связанные катушки и трансформатор</div></li><li class="soon"><div><span>13.16</span>Четырёхполюсники и частотные характеристики</div></li><li class="soon"><div><span>13.17</span>Несинусоидальные токи и гармоники</div></li><li class="soon"><div><span>13.18</span>Итоговая задача и карта методов</div></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">Теория цепей</a><span>13.12</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>25 мин чтения</span></p>
+<h1>Трёхфазная цепь: треугольник, мощность, подключение двигателя</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Урок <a href="../m13/11.html">13.11</a> (звезда), полезен <a href="../m13/3.html">13.3</a> (замена треугольника звездой)</dd></div><div><dt>Что вы сможете сделать</dt><dd>Рассчитать треугольник, по шильдику выбрать схему обмоток, найти ток двигателя, объяснить пуск «звезда-треугольник»</dd></div><div><dt>Что понадобится</dt><dd>Калькулятор</dd></div><div><dt>Что проверено</dt><dd>Числа сверены программой и ngspice, данные двигателей взяты из каталога и протокола испытаний ABB. Опытов с сетью в уроке нет</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-treugolnik">1. Треугольник</a></li><li class="l1"><a href="#2-moschnost-odna-formula-na-obe-shemy">2. Мощность: одна формула на обе схемы</a></li><li class="l1"><a href="#3-raznye-nagruzki">3. Разные нагрузки</a></li><li class="l1"><a href="#4-obryvy">4. Обрывы</a></li><li class="l1"><a href="#5-kak-tri-fazy-krutyat-dvigatel">5. Как три фазы крутят двигатель</a></li><li class="l1"><a href="#6-shildik-i-shema-obmotok">6. Шильдик и схема обмоток</a></li><li class="l2"><a href="#klemmnaya-korobka">Клеммная коробка</a></li><li class="l1"><a href="#7-skolko-amper-beret-dvigatel">7. Сколько ампер берёт двигатель</a></li><li class="l1"><a href="#8-pusk-zvezda-potom-treugolnik">8. Пуск: звезда, потом треугольник</a></li><li class="l1"><a href="#9-obryv-fazy-u-dvigatelya">9. Обрыв фазы у двигателя</a></li><li class="l1"><a href="#10-trehfaznyy-dvigatel-ot-odnoy-fazy">10. Трёхфазный двигатель от одной фазы</a></li><li class="l1"><a href="#11-esche-dva-priema">11. Ещё два приёма</a></li><li class="l2"><a href="#kondensatory-kompensacii-treugolnik-vygodnee">Конденсаторы компенсации: треугольник выгоднее</a></li><li class="l2"><a href="#dva-vattmetra-vmesto-treh">Два ваттметра вместо трёх</a></li><li class="l1"><a href="#12-zadachi">12. Задачи</a></li><li class="l1"><a href="#13-chastye-oshibki">13. Частые ошибки</a></li><li class="l1"><a href="#14-istochniki">14. Источники</a></li></ol></details>
+<aside class="co co-warn"><p class="co-t">Осторожно. Здесь мы только считаем</p><p>400 В между фазами могут убить, а двигатель может оторвать пальцы. Клеммную коробку открывает электрик, когда питание отключено, заперто и проверено прибором. Пять правил есть в начале урока <a href="../m13/11.html">13.11</a>. Схемы ниже нужны, чтобы понимать и рассчитывать, а не чтобы повторить их в гараже.</p></aside><h2 id="1-treugolnik"><span id="b-s1"></span>1. Треугольник<a aria-label="Ссылка на раздел" class="hl" href="#1-treugolnik">#</a></h2>
+<p>В звезде у трёх нагрузок общий конец. В <strong>треугольнике</strong> они соединены по кругу: конец первой с началом второй, конец второй с началом третьей. К трём вершинам подходят три фазы. Общей точки нет, и нулевой провод подключать некуда.</p>
+<figure><img alt="Слева схема, справа сложение токов в вершине A" decoding="async" height="722" loading="lazy" src="../img/630a592d0be64f.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 13.12.1. Слева схема, справа сложение токов в вершине A<br/>Источник: схема и расчёт автора курса</figcaption></figure>
+<p>Каждая нагрузка стоит прямо между двумя фазами. Значит, на ней всё линейное напряжение:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>U</mi><mi>ф</mi></msub><mo>=</mo><msub><mi>U</mi><mi>л</mi></msub></mrow></math></span></p>
+<p>А вот ток в проводе и ток в нагрузке теперь разные: в вершине провод расходится на две стороны. Первый закон Кирхгофа для вершины A:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mover accent="true"><mi>I</mi><mo stretchy="false">˙</mo></mover><mi>A</mi></msub><mo>=</mo><msub><mover accent="true"><mi>I</mi><mo stretchy="false">˙</mo></mover><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>−</mo><msub><mover accent="true"><mi>I</mi><mo stretchy="false">˙</mo></mover><mrow><mi>C</mi><mi>A</mi></mrow></msub></mrow></math></span></p>
+<p>Минус потому, что ток <math><msub><mi>I</mi><mrow><mi>C</mi><mi>A</mi></mrow></msub></math> в вершину приходит, а не уходит из неё.</p>
+<p><strong>Пример 1.</strong> Три нагревателя по 40 Ом, треугольник, 400 В. Угол напряжения <math><msub><mi>U</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></math> примем за ноль.</p>
+<ol><li>
+Ток каждой нагрузки <math><mrow><msub><mi>I</mi><mi>ф</mi></msub><mo>=</mo><mn>400</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>40</mn><mo>=</mo><mn>10</mn></mrow></math> А.
+</li><li>
+<math><mrow><msub><mover accent="true"><mi>I</mi><mo stretchy="false">˙</mo></mover><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mn>10</mn><mtext>,</mtext></mrow></math> <math><msub><mover accent="true"><mi>I</mi><mo stretchy="false">˙</mo></mover><mrow><mi>C</mi><mi>A</mi></mrow></msub></math><wbr/><math><mo form="infix">=</mo><mn>10</mn><mo lspace="0" rspace="0" stretchy="false">∠</mo><mn>120</mn><mo>°</mo></math><wbr/><math><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>5</mn><mo>+</mo><mi>j</mi><mn>8,66</mn></math> А.
+</li><li>
+<math><msub><mover accent="true"><mi>I</mi><mo stretchy="false">˙</mo></mover><mi>A</mi></msub></math><wbr/><math><mo form="infix">=</mo><mn>10</mn><mo>−</mo><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>5</mn><mo>+</mo><mi>j</mi><mn>8,66</mn></mrow><mo form="postfix" stretchy="true">)</mo></mrow></math><wbr/><math><mo form="infix">=</mo><mn>15</mn><mo>−</mo><mi>j</mi><mn>8,66</mn></math><wbr/><math><mo form="infix">=</mo><mn>17,3</mn><mo lspace="0" rspace="0" stretchy="false">∠</mo><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>30</mn><mo>°</mo></mrow><mo form="postfix" stretchy="true">)</mo></mrow></math> А.
+</li></ol>
+<p>Получилось <math><mrow><mn>10</mn><mo lspace=".17em" rspace=".17em">⋅</mo><msqrt><mn>3</mn></msqrt><mtext>.</mtext></mrow></math> Геометрия та же, что у напряжений в уроке <a href="../m13/11.html">13.11</a>, только вместо напряжений токи:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>I</mi><mi>л</mi></msub><mo>=</mo><msqrt><mn>3</mn></msqrt><mspace width="0.20em"></mspace><msub><mi>I</mi><mi>ф</mi></msub></mrow></math></span></p>
+<p class="tcap">Таблица 13.12.1. Звезда и треугольник при одинаковых нагрузках</p>
+<div class="tw"><table><thead><tr><th></th><th>Звезда</th><th>Треугольник</th></tr></thead><tbody><tr><td>Напряжение на нагрузке</td><td><math><mrow><msub><mi>U</mi><mi>л</mi></msub><mo lspace="0" rspace="0" stretchy="false">/</mo><msqrt><mn>3</mn></msqrt><mtext>,</mtext></mrow></math> то есть 231 В</td><td><math><mrow><msub><mi>U</mi><mi>л</mi></msub><mtext>,</mtext></mrow></math> то есть 400 В</td></tr><tr><td>Ток в проводе</td><td><math><msub><mi>I</mi><mi>ф</mi></msub></math></td><td><math><mrow><msqrt><mn>3</mn></msqrt><mspace width="0.20em"></mspace><msub><mi>I</mi><mi>ф</mi></msub></mrow></math></td></tr><tr><td>Нулевой провод</td><td>Можно подключить</td><td>Некуда</td></tr><tr><td>Нагрузки разные</td><td>Без нуля напряжения разойдутся</td><td>На каждой всё равно 400 В</td></tr></tbody></table></div>
+<aside class="co co-tip"><p class="co-t">Совет. Как запомнить</p><p>Корень из трёх есть в обеих схемах, но в разных местах. В <strong>звезде</strong> он у напряжения, в <strong>треугольнике</strong> у тока.</p></aside>
+<h2 id="2-moschnost-odna-formula-na-obe-shemy"><span id="b-s2"></span>2. Мощность: одна формула на обе схемы<a aria-label="Ссылка на раздел" class="hl" href="#2-moschnost-odna-formula-na-obe-shemy">#</a></h2>
+<p>В каждой нагрузке <math><mrow><msub><mi>U</mi><mi>ф</mi></msub><msub><mi>I</mi><mi>ф</mi></msub><mi mathvariant="normal">cos</mi><mspace width="0.20em"></mspace><mi>φ</mi><mtext>,</mtext></mrow></math> нагрузок три. Перейдём к линейным величинам. В звезде напряжение делится на <math><mrow><msqrt><mn>3</mn></msqrt><mtext>,</mtext></mrow></math> в треугольнике ток. Результат один:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>=</mo><mn>3</mn><mspace width="0.20em"></mspace><msub><mi>U</mi><mi>ф</mi></msub><msub><mi>I</mi><mi>ф</mi></msub><mi mathvariant="normal">cos</mi><mspace width="0.20em"></mspace><mi>φ</mi><mo>=</mo><msqrt><mn>3</mn></msqrt><mspace width="0.20em"></mspace><msub><mi>U</mi><mi>л</mi></msub><msub><mi>I</mi><mi>л</mi></msub><mi mathvariant="normal">cos</mi><mspace width="0.20em"></mspace><mi>φ</mi></mrow></math></span></p>
+<p>Поэтому по проводам видно мощность, но не видно, как соединена нагрузка.</p>
+<p><strong>Пример 2.</strong> Мощность в примере 1: <math><mrow><mn>3</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>400</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>10</mn><mo>=</mo><mn>12</mn><mspace width="0.20em"></mspace><mn>000</mn></mrow></math> Вт. По проводам: <math><mn>1,732</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>400</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>17,32</mn></math><wbr/><math><mo form="infix">=</mo><mn>12</mn><mspace width="0.20em"></mspace><mn>000</mn></math> Вт.</p>
+<p><strong>Пример 3. Те же нагреватели звездой.</strong> На каждом <math><mrow><mn>400</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>1,732</mn><mo>=</mo><mn>231</mn></mrow></math> В, ток <math><mrow><mn>231</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>40</mn><mo>=</mo><mn>5,77</mn></mrow></math> А, мощность <math><mrow><mn>3</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>231</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>5,77</mn><mo>=</mo><mn>4000</mn></mrow></math> Вт.</p>
+<figure><img alt="Одни и те же резисторы по 40 Ом в сети 400 В" decoding="async" height="735" loading="lazy" src="../img/a88cb18d57c5fc.webp" style="max-width:min(100%,634px)" width="1448"/><figcaption>Рис. 13.12.2. Одни и те же резисторы по 40 Ом в сети 400 В<br/>Источник: схема и расчёт автора курса</figcaption></figure>
+<p><strong>Ровно в три раза меньше.</strong> Напряжение на нагрузке упало в <math><mrow><msqrt><mn>3</mn></msqrt><mtext>,</mtext></mrow></math> вместе с ним в <math><msqrt><mn>3</mn></msqrt></math> упал ток, а <math><mrow><msqrt><mn>3</mn></msqrt><mo lspace=".17em" rspace=".17em">⋅</mo><msqrt><mn>3</mn></msqrt><mo>=</mo><mn>3</mn><mtext>.</mtext></mrow></math> Ток в проводе тоже втрое меньше: 5,77 против 17,3 А. Этим пользуются в печах с двумя ступенями нагрева и при пуске двигателей.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Замена треугольника звездой</p><p>Из урока <a href="../m13/3.html">13.3</a>: <math><mrow><msub><mi>Z</mi><mi>Y</mi></msub><mo>=</mo><msub><mi>Z</mi><mi>Δ</mi></msub><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>3</mn><mtext>.</mtext></mrow></math> Для примера 1 это <math><mrow><mn>40</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>3</mn><mo>=</mo><mn>13,33</mn></mrow></math> Ом. Ток звезды <math><mrow><mn>231</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>13,33</mn><mo>=</mo><mn>17,3</mn></mrow></math> А, как и в проводах треугольника. Если в сети есть и звёзды, и треугольники, переведите всё в звезду и считайте одну фазу.</p></aside>
+<h2 id="3-raznye-nagruzki"><span id="b-s3"></span>3. Разные нагрузки<a aria-label="Ссылка на раздел" class="hl" href="#3-raznye-nagruzki">#</a></h2>
+<p>Сеть держит на каждой стороне свои 400 В, поэтому стороны считают отдельно. Потом складывают токи в вершинах.</p>
+<p><strong>Пример 4.</strong> <math><mrow><msub><mi>R</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mn>40</mn><mtext>,</mtext></mrow></math> <math><mrow><msub><mi>R</mi><mrow><mi>B</mi><mi>C</mi></mrow></msub><mo>=</mo><mn>80</mn><mtext>,</mtext></mrow></math> <math><mrow><msub><mi>R</mi><mrow><mi>C</mi><mi>A</mi></mrow></msub><mo>=</mo><mn>100</mn></mrow></math> Ом.</p>
+<ol><li>
+Токи сторон: <math><mrow><mn>400</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>40</mn><mo>=</mo><mn>10</mn><mtext>,</mtext></mrow></math> <math><mrow><mn>400</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>80</mn><mo>=</mo><mn>5</mn><mtext>,</mtext></mrow></math> <math><mrow><mn>400</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>100</mn><mo>=</mo><mn>4</mn></mrow></math> А.
+</li><li>
+Комплексно: <math><mrow><msub><mover accent="true"><mi>I</mi><mo stretchy="false">˙</mo></mover><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mn>10</mn><mtext>,</mtext></mrow></math> <math><msub><mover accent="true"><mi>I</mi><mo stretchy="false">˙</mo></mover><mrow><mi>B</mi><mi>C</mi></mrow></msub></math><wbr/><math><mo form="infix">=</mo><mn>5</mn><mo lspace="0" rspace="0" stretchy="false">∠</mo><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>120</mn><mo>°</mo></mrow><mo form="postfix" stretchy="true">)</mo></mrow></math><wbr/><math><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2,5</mn><mo>−</mo><mi>j</mi><mn>4,33</mn><mtext>,</mtext></math> <math><msub><mover accent="true"><mi>I</mi><mo stretchy="false">˙</mo></mover><mrow><mi>C</mi><mi>A</mi></mrow></msub></math><wbr/><math><mo form="infix">=</mo><mn>4</mn><mo lspace="0" rspace="0" stretchy="false">∠</mo><mn>120</mn><mo>°</mo></math><wbr/><math><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mo>+</mo><mi>j</mi><mn>3,46</mn></math> А.
+</li><li>
+<math><msub><mover accent="true"><mi>I</mi><mo stretchy="false">˙</mo></mover><mi>A</mi></msub></math><wbr/><math><mo form="infix">=</mo><msub><mover accent="true"><mi>I</mi><mo stretchy="false">˙</mo></mover><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>−</mo><msub><mover accent="true"><mi>I</mi><mo stretchy="false">˙</mo></mover><mrow><mi>C</mi><mi>A</mi></mrow></msub></math><wbr/><math><mo form="infix">=</mo><mn>12</mn><mo>−</mo><mi>j</mi><mn>3,46</mn><mtext>,</mtext></math> длина 12,5 А.
+</li><li>
+<math><msub><mover accent="true"><mi>I</mi><mo stretchy="false">˙</mo></mover><mi>B</mi></msub></math><wbr/><math><mo form="infix">=</mo><msub><mover accent="true"><mi>I</mi><mo stretchy="false">˙</mo></mover><mrow><mi>B</mi><mi>C</mi></mrow></msub><mo>−</mo><msub><mover accent="true"><mi>I</mi><mo stretchy="false">˙</mo></mover><mrow><mi>A</mi><mi>B</mi></mrow></msub></math><wbr/><math><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>12,5</mn><mo>−</mo><mi>j</mi><mn>4,33</mn><mtext>,</mtext></math> длина 13,2 А.
+</li><li>
+<math><msub><mover accent="true"><mi>I</mi><mo stretchy="false">˙</mo></mover><mi>C</mi></msub></math><wbr/><math><mo form="infix">=</mo><msub><mover accent="true"><mi>I</mi><mo stretchy="false">˙</mo></mover><mrow><mi>C</mi><mi>A</mi></mrow></msub><mo>−</mo><msub><mover accent="true"><mi>I</mi><mo stretchy="false">˙</mo></mover><mrow><mi>B</mi><mi>C</mi></mrow></msub></math><wbr/><math><mo form="infix">=</mo><mn>0,5</mn><mo>+</mo><mi>j</mi><mn>7,79</mn><mtext>,</mtext></math> длина 7,8 А.
+</li><li>
+Проверка: <math><mrow><msub><mover accent="true"><mi>I</mi><mo stretchy="false">˙</mo></mover><mi>A</mi></msub><mo>+</mo><msub><mover accent="true"><mi>I</mi><mo stretchy="false">˙</mo></mover><mi>B</mi></msub><mo>+</mo><msub><mover accent="true"><mi>I</mi><mo stretchy="false">˙</mo></mover><mi>C</mi></msub><mo>=</mo><mn>0</mn><mtext>.</mtext></mrow></math> Сошлось.
+</li><li>
+Мощность <math><mn>400</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mn>10</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>4</mn></mrow><mo form="postfix" stretchy="true">)</mo></mrow></math><wbr/><math><mo form="infix">=</mo><mn>7600</mn></math> Вт.
+</li></ol>
+<p>Опасного сдвига средней точки, как в звезде без нуля, здесь не бывает: средней точки просто нет. Свои числа можно проверить программой <code>Модели/three_phase_delta.py</code>.</p>
+<h2 id="4-obryvy"><span id="b-s4"></span>4. Обрывы<a aria-label="Ссылка на раздел" class="hl" href="#4-obryvy">#</a></h2>
+<figure><img alt="Две аварии треугольника 3 × 40 Ом. Исправный берёт 12 кВт" decoding="async" height="804" loading="lazy" src="../img/3c7d193404b423.webp" style="max-width:min(100%,657px)" width="1767"/><figcaption>Рис. 13.12.3. Две аварии треугольника 3 × 40 Ом. Исправный берёт 12 кВт<br/>Источник: схема и расчёт автора курса</figcaption></figure>
+<p><strong>Сгорел один нагреватель.</strong> Два других работают как прежде, каждый под 400 В. Осталось две трети мощности, 8 кВт. В двух проводах по 10 А, в третьем 17,3 А. По этой разнице неисправность и находят.</p>
+<p><strong>Пропала фаза.</strong> Две стороны оказались последовательно: по 200 В и 5 А. Третья осталась под 400 В. Ток в двух живых проводах <math><mrow><mn>10</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>15</mn></mrow></math> А, мощность 6 кВт, половина.</p>
+<h2 id="5-kak-tri-fazy-krutyat-dvigatel"><span id="b-s5"></span>5. Как три фазы крутят двигатель<a aria-label="Ссылка на раздел" class="hl" href="#5-kak-tri-fazy-krutyat-dvigatel">#</a></h2>
+<p>Внутри двигателя по кругу стоят три обмотки, через 120°. Каждая тянет поле вдоль своей оси, и сила её тока меняется по синусу. Сложим три поля в три момента времени:</p>
+<figure><img alt="Цветные стрелки: поле каждой обмотки. Чёрная: их сумма" decoding="async" height="637" loading="lazy" src="../img/32241713c9bc7b.webp" style="max-width:min(100%,725px)" width="1666"/><figcaption>Рис. 13.12.4. Цветные стрелки: поле каждой обмотки. Чёрная: их сумма<br/>Источник: расчёт автора курса</figcaption></figure>
+<p>Длина суммы не меняется, она всегда в 1,5 раза больше поля одной обмотки. А направление поворачивается ровно вместе с фазой. Получилось <strong>вращающееся поле</strong>, хотя ни одна обмотка не движется. Ротор тянется за ним.</p>
+<figure id="p-0a23f108"><img alt="Слева ротор, справа статор с тремя обмотками" data-kind="jpg" decoding="async" height="680" loading="lazy" src="../img/0a23f1082f5b95.webp" style="max-width:min(100%,385px)" width="960"/><figcaption>Рис. 13.12.5. Слева ротор, справа статор с тремя обмотками<br/>Источник: <a href="https://commons.wikimedia.org/wiki/File:Stator_and_rotor_by_Zureks.JPG" rel="noopener noreferrer" target="_blank">Zureks, Wikimedia Commons</a>, CC BY-SA 3.0</figcaption></figure>
+<p>Скорость поля зависит от частоты и от числа пар полюсов <math><mi>p</mi></math> (сколько раз три обмотки повторены по кругу):</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>n</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mn>60</mn><mi>f</mi></mrow><mi>p</mi></mfrac></mrow></math></span></p>
+<p>При 50 Гц это 3000, 1500, 1000 и 750 об/мин для <math><mrow><mi>p</mi><mo>=</mo><mn>1,2</mn><mo>,</mo><mn>3,4</mn><mtext>.</mtext></mrow></math> Ротор немного отстаёт, это <strong>скольжение</strong>. На шильдике 1440 об/мин. Значит, поле вращается с ближайшей большей скоростью 1500, а скольжение <math><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mn>1500</mn><mo>−</mo><mn>1440</mn></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>1500</mn></math><wbr/><math><mo form="infix">=</mo><mn>4</mn></math> %.</p>
+<p><strong>Куда крутится.</strong> Поле идёт в том порядке, в каком фазы достигают максимума. Поменяйте местами <strong>любые две</strong> фазы, порядок станет обратным, и двигатель закрутится в другую сторону. По стандартной маркировке L1, L2, L3 на U1, V1, W1 дают вращение по часовой стрелке, если смотреть на вал.</p>
+<h2 id="6-shildik-i-shema-obmotok"><span id="b-s6"></span>6. Шильдик и схема обмоток<a aria-label="Ссылка на раздел" class="hl" href="#6-shildik-i-shema-obmotok">#</a></h2>
+<p>У двигателя три обмотки, у каждой начало и конец: U1-U2, V1-V2, W1-W2. Всего шесть клемм. На старых моторах это C1-C4, C2-C5, C3-C6.</p>
+<figure id="p-44c26a76"><img alt="Учебный двигатель: слева начала U1, V1, W1, справа концы W2, U2, V2" data-kind="jpg" decoding="async" height="530" loading="lazy" src="../img/44c26a769cea4b.webp" style="max-width:min(100%,362px)" width="840"/><figcaption>Рис. 13.12.6. Учебный двигатель: слева начала U1, V1, W1, справа концы W2, U2, V2<br/>Источник: <a href="https://commons.wikimedia.org/wiki/File:Electric_motor_3-phase.JPG" rel="noopener noreferrer" target="_blank">S.J. de Waard, Wikimedia Commons</a>, CC BY 2.5, обрезано</figcaption></figure>
+<p>Главная мысль: <strong>обмотка рассчитана на одно напряжение.</strong> Звезда или треугольник нужны, чтобы она его получила.</p>
+<p>На шильдике пишут два числа, например 230/400 В Δ/Y. <strong>Меньшее число это напряжение самой обмотки.</strong></p>
+<ul><li>
+Сеть 400 В между фазами: нужна <strong>звезда</strong>. На обмотке <math><mrow><mn>400</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><msqrt><mn>3</mn></msqrt><mo>=</mo><mn>231</mn></mrow></math> В. Подходит.
+</li><li>
+Сеть 230 В между фазами: нужен <strong>треугольник</strong>. На обмотке сразу 230 В. Такую сеть даёт маленький преобразователь частоты, включённый в обычную розетку.
+</li></ul>
+<p class="tcap">Таблица 13.12.2. Какую схему выбрать</p>
+<div class="tw"><table><thead><tr><th>На шильдике</th><th>Между фазами 400 В</th><th>Между фазами 230 В</th></tr></thead><tbody><tr><td>230/400 В Δ/Y</td><td>Звезда</td><td>Треугольник</td></tr><tr><td>400/690 В Δ/Y</td><td>Треугольник</td><td>Не подходит: мало даже в треугольнике</td></tr></tbody></table></div>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Перепутали схему</p><p><strong>230/400 В включили треугольником в 400 В.</strong> Обмотка получила 400 вместо 230. Железо намагнитилось до предела, и ток вырос в разы. Двигатель сгорит за минуты.</p>
+<p><strong>400/690 В включили звездой в 400 В.</strong> На обмотке 231 вместо 400. Момент втрое меньше, под нагрузкой двигатель тормозит и перегревается.</p></aside>
+<h3 id="klemmnaya-korobka">Клеммная коробка<a aria-label="Ссылка на раздел" class="hl" href="#klemmnaya-korobka">#</a></h3>
+<p>Концы в коробке сдвинуты: под W2 стоит U1, под U2 стоит V1, под V2 стоит W1. Это сделано специально. Тогда обе схемы собираются прямыми перемычками.</p>
+<figure><img alt="Жёлтым показаны перемычки, пунктиром обмотки внутри двигателя" decoding="async" height="782" loading="lazy" src="../img/4cec19d8a2749c.webp" style="max-width:min(100%,680px)" width="1666"/><figcaption>Рис. 13.12.7. Жёлтым показаны перемычки, пунктиром обмотки внутри двигателя<br/>Источник: схема автора курса</figcaption></figure>
+<ul><li>
+<strong>Звезда:</strong> одна перемычка через весь верхний ряд. Три конца вместе, это средняя точка.
+</li><li>
+<strong>Треугольник:</strong> три вертикальные перемычки. Проследите по рис. 13.12.7: конец U2 соединён с началом V1, конец V2 с началом W1, конец W2 с началом U1. Круг замкнулся.
+</li></ul>
+<figure id="p-c2acfdd8"><img alt="Настоящая коробка. Три отдельные перемычки поперёк, значит, треугольник" data-kind="jpg" decoding="async" height="410" loading="lazy" src="../img/c2acfdd812590e.webp" style="max-width:min(100%,362px)" width="500"/><figcaption>Рис. 13.12.8. Настоящая коробка. Три отдельные перемычки поперёк, значит, треугольник<br/>Источник: <a href="https://commons.wikimedia.org/wiki/File:Silniki_by_Zureks.jpg" rel="noopener noreferrer" target="_blank">Zureks, Wikimedia Commons</a>, CC BY-SA 3.0, обрезано</figcaption></figure>
+<aside class="co co-tip"><p class="co-t">Совет. Проверка омметром</p><p>На отключённом двигателе измерьте сопротивление между U1-V1, V1-W1 и W1-U1. Три числа должны совпасть. В протоколе ABB на двигатель 4 кВт в треугольнике записано 2,058, 2,057 и 2,057 Ом.</p>
+<p>Это не сопротивление обмотки. Между двумя вершинами стоят одна обмотка и параллельно ей две последовательно: <math><mrow><mi>R</mi><mo lspace=".17em" rspace=".17em">⋅</mo><mn>2</mn><mi>R</mi><mo lspace="0" rspace="0" stretchy="false">/</mo><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mn>3</mn><mi>R</mi></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mi>R</mi><mtext>.</mtext></mrow></math> Значит, <math><mi>R</mi></math><wbr/><math><mo form="infix">=</mo><mn>1,5</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>2,058</mn></math><wbr/><math><mo form="infix">=</mo><mn>3,09</mn></math> Ом. В звезде между выводами две обмотки подряд, там прибор показал бы <math><mrow><mn>2</mn><mi>R</mi><mtext>.</mtext></mrow></math></p></aside>
+<h2 id="7-skolko-amper-beret-dvigatel"><span id="b-s8"></span>7. Сколько ампер берёт двигатель<a aria-label="Ссылка на раздел" class="hl" href="#7-skolko-amper-beret-dvigatel">#</a></h2>
+<p>На шильдике мощность <strong>на валу</strong>, механическая. Из сети двигатель берёт больше, часть уходит в тепло. Долю полезного показывает КПД, буква <math><mrow><mi>η</mi><mtext>:</mtext></mrow></math></p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>I</mi><mo>=</mo><mfrac><msub><mi>P</mi><mtext>вал</mtext></msub><mrow><msqrt><mn>3</mn></msqrt><mspace width="0.20em"></mspace><msub><mi>U</mi><mi>л</mi></msub><mi mathvariant="normal">cos</mi><mspace width="0.20em"></mspace><mi>φ</mi><mspace width="0.20em"></mspace><mi>η</mi></mrow></mfrac></mrow></math></span></p>
+<p><strong>Пример 5.</strong> Двигатель ABB M2AA 112 M из каталога: 4 кВт, 400 В, <math><mrow><mi mathvariant="normal">cos</mi><mspace width="0.20em"></mspace><mi>φ</mi><mo>=</mo><mn>0,80</mn><mtext>,</mtext></mrow></math> <math><mrow><mi>η</mi><mo>=</mo><mn>86,0</mn></mrow></math> %.</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>I</mi><mo>=</mo><mfrac><mn>4000</mn><mrow><mn>1,732</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>400</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>0,80</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>0,86</mn></mrow></mfrac><mo>=</mo><mn>8,4</mn><mtext> А</mtext></mrow></math></span></p>
+<p>В каталоге 8,3 А. Запомните грубую оценку: <strong>около 2 А на каждый киловатт</strong> при 400 В.</p>
+<p><strong>Пример 6. Проверяем протокол испытаний.</strong> Похожий двигатель ABB под полной нагрузкой: 400 В, 8,7 А, <math><mrow><mi mathvariant="normal">cos</mi><mspace width="0.20em"></mspace><mi>φ</mi><mo>=</mo><mn>0,80</mn><mtext>,</mtext></mrow></math> на валу 4,09 кВт.</p>
+<ol><li>
+Из сети: <math><mn>1,732</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>400</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>8,7</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>0,80</mn></math><wbr/><math><mo form="infix">=</mo><mn>4,82</mn></math> кВт. Ваттметр показал 4,79, разница из-за округления <math><mrow><mi mathvariant="normal">cos</mi><mspace width="0.20em"></mspace><mi>φ</mi><mtext>.</mtext></mrow></math>
+</li><li>
+КПД: <math><mrow><mn>4,09</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>4,79</mn><mo>=</mo><mn>85,4</mn></mrow></math> %. В протоколе то же число.
+</li><li>
+В тепло уходит <math><mrow><mn>4,79</mn><mo>−</mo><mn>4,09</mn><mo>=</mo><mn>0,70</mn></mrow></math> кВт, как у небольшого обогревателя. Поэтому у двигателя рёбра и вентилятор.
+</li></ol>
+<figure><img alt="Тот же двигатель при разной нагрузке, измерения ABB" decoding="async" height="578" loading="lazy" src="../img/103aa41556e98e.webp" style="max-width:min(100%,657px)" width="1598"/><figcaption>Рис. 13.12.9. Тот же двигатель при разной нагрузке, измерения ABB<br/>Источник: построено автором курса по протоколу ABB M3AA 112 MB</figcaption></figure>
+<p>Посмотрите на ноль нагрузки: работы нет, а ток 4,8 А, больше половины полного. Он почти весь реактивный, он только создаёт поле. Поэтому двигатель, взятый «с большим запасом», зря грузит сеть.</p>
+<figure id="p-da946e12"><img alt="Шильдик большого двигателя. Разберём его в задаче 6" data-kind="jpg" decoding="async" height="496" loading="lazy" src="../img/da946e122373f8.webp" style="max-width:min(100%,498px)" width="960"/><figcaption>Рис. 13.12.10. Шильдик большого двигателя. Разберём его в задаче 6<br/>Источник: <a href="https://commons.wikimedia.org/wiki/File:Typenschild-Drehstrom-Asynchronmaschine_apel.jpg" rel="noopener noreferrer" target="_blank">Denis Apel, Wikimedia Commons</a>, CC BY-SA 2.0 de</figcaption></figure>
+<h2 id="8-pusk-zvezda-potom-treugolnik"><span id="b-s9"></span>8. Пуск: звезда, потом треугольник<a aria-label="Ссылка на раздел" class="hl" href="#8-pusk-zvezda-potom-treugolnik">#</a></h2>
+<p>В первый момент ротор стоит, и двигатель берёт ток в 5-8 раз больше номинального. Для нашего 4 кВт в каталоге записано 6,4: <math><mrow><mn>8,3</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>6,4</mn><mo>=</mo><mn>53</mn></mrow></math> А. Свет в мастерской моргает, автомат может отключиться.</p>
+<p>Приём: разогнать двигатель звездой, а потом переключить в треугольник. По примеру 3 ток из сети в звезде втрое меньше, <math><mrow><mn>53</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>3</mn><mo>=</mo><mn>18</mn></mrow></math> А.</p>
+<figure><img alt="Силовая часть. КМ2 и КМ3 никогда не включают вместе" decoding="async" height="1049" loading="lazy" src="../img/63d321fb15dd9b.webp" style="max-width:min(100%,566px)" width="1541"/><figcaption>Рис. 13.12.11. Силовая часть. КМ2 и КМ3 никогда не включают вместе<br/>Источник: схема автора курса</figcaption></figure>
+<p class="tcap">Таблица 13.12.3. Порядок включения</p>
+<div class="tw"><table><thead><tr><th>Шаг</th><th>КМ1</th><th>КМ2, звезда</th><th>КМ3, треугольник</th><th>На обмотке</th></tr></thead><tbody><tr><td>Разгон</td><td>вкл</td><td>вкл</td><td>выкл</td><td>231 В</td></tr><tr><td>Пауза около 50 мс</td><td>вкл</td><td>выкл</td><td>выкл</td><td>0</td></tr><tr><td>Работа</td><td>вкл</td><td>выкл</td><td>вкл</td><td>400 В</td></tr></tbody></table></div>
+<p>Пауза нужна, чтобы в КМ2 погасла дуга. Если КМ3 замкнётся раньше, получится короткое замыкание трёх фаз.</p>
+<p>Два ограничения:</p>
+<ol><li>
+<strong>Двигатель должен быть на 400 В в треугольнике</strong>, то есть 400/690 В. Двигатель 230/400 В так пускать нельзя: он сгорит в последнем шаге.
+</li><li>
+<strong>Момент тоже втрое меньше.</strong> В каталоге пусковой момент 2,3 от номинального, в звезде останется <math><mrow><mn>2,3</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>3</mn><mo>=</mo><mn>0,77</mn><mtext>.</mtext></mrow></math> Вентилятор так запустится, нагруженный конвейер нет.
+</li></ol>
+<p>Сейчас вместо этой схемы часто ставят устройство плавного пуска или преобразователь частоты, урок <a href="../m12/12.html">12.12</a>.</p>
+<h2 id="9-obryv-fazy-u-dvigatelya"><span id="b-s10"></span>9. Обрыв фазы у двигателя<a aria-label="Ссылка на раздел" class="hl" href="#9-obryv-fazy-u-dvigatelya">#</a></h2>
+<p>Печь с двумя фазами просто греет слабее. Двигатель ведёт себя хуже.</p>
+<ul><li>
+<strong>Он стоял.</strong> Две фазы не создают вращения. Двигатель гудит, не трогается, берёт пусковой ток и горит.
+</li><li>
+<strong>Он работал.</strong> Он продолжит крутиться и попытается отдать ту же мощность через две фазы вместо трёх. Из <math><mrow><msqrt><mn>3</mn></msqrt><mspace width="0.20em"></mspace><mi>U</mi><mi>I</mi><mo>=</mo><mi>U</mi><msup><mi>I</mi><mo>*</mo></msup></mrow></math> следует <math><mrow><msup><mi>I</mi><mo>*</mo></msup><mo>=</mo><mn>1,73</mn><mspace width="0.20em"></mspace><mi>I</mi><mtext>.</mtext></mrow></math> Перегрузка на 73 %.
+</li></ul>
+<p>Поэтому двигатель защищают не только от короткого замыкания. Нужен автомат защиты двигателя или тепловое реле, которое чувствует обрыв фазы.</p>
+<h2 id="10-trehfaznyy-dvigatel-ot-odnoy-fazy"><span id="b-s11"></span>10. Трёхфазный двигатель от одной фазы<a aria-label="Ссылка на раздел" class="hl" href="#10-trehfaznyy-dvigatel-ot-odnoy-fazy">#</a></h2>
+<p>Известный приём из мастерских. Двигатель 230/400 В соединяют треугольником, две вершины включают в 230 В, а третью через конденсатор. Конденсатор сдвигает фазу тока, и поле кое-как вращается.</p>
+<figure><img alt="Рабочий конденсатор включён всегда, пусковой только на разгон" decoding="async" height="504" loading="lazy" src="../img/7269a1730e31e8.webp" style="max-width:min(100%,521px)" width="1593"/><figcaption>Рис. 13.12.12. Рабочий конденсатор включён всегда, пусковой только на разгон<br/>Источник: схема автора курса</figcaption></figure>
+<p>Ёмкость оценивают по опытной формуле, <math><mi>I</mi></math> это ток двигателя <strong>в треугольнике</strong>:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>C</mi><mtext>раб</mtext></msub><mo>≈</mo><mn>4800</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mfrac><mi>I</mi><mi>U</mi></mfrac><mtext> мкФ</mtext></mrow></math></span></p>
+<p>Для звезды вместо 4800 берут 2800. Ещё грубее, только для треугольника: 7 мкФ на каждые 100 Вт. Чтобы двигатель тронулся под нагрузкой, на время разгона общую ёмкость поднимают в 2-3 раза.</p>
+<p><strong>Пример 7.</strong> ABB M2AA 80 A: 0,55 кВт, 1,37 А при 400 В в звезде.</p>
+<ol><li>
+В треугольнике от 230 В ток больше в <math><mrow><msqrt><mn>3</mn></msqrt><mtext>:</mtext></mrow></math> 2,37 А.
+</li><li>
+<math><msub><mi>C</mi><mtext>раб</mtext></msub></math><wbr/><math><mo form="infix">≈</mo><mn>4800</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>2,37</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>230</mn></math><wbr/><math><mo form="infix">=</mo><mn>49</mn></math> мкФ. По второй оценке <math><mrow><mn>7</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>5,5</mn><mo>=</mo><mn>39</mn></mrow></math> мкФ.
+</li><li>
+На разгон всего 100-150 мкФ.
+</li></ol>
+<p>Оценки расходятся на пятую часть, потому что обе приблизительные. На практике ёмкость уточняют по току.</p>
+<figure id="p-e938e68d"><img alt="Пусковой конденсатор 540-648 мкФ, 330 В переменного тока. Он рассчитан на секунды работы" data-kind="jpg" decoding="async" height="585" loading="lazy" src="../img/e938e68dff82aa.webp" style="max-width:min(100%,249px)" width="960"/><figcaption>Рис. 13.12.13. Пусковой конденсатор 540-648 мкФ, 330 В переменного тока. Он рассчитан на секунды работы<br/>Источник: <a href="https://commons.wikimedia.org/wiki/File:Motor-Start-Capacitor.jpg" rel="noopener noreferrer" target="_blank">Elcap, Wikimedia Commons</a>, общественное достояние</figcaption></figure>
+<aside class="co co-warn"><p class="co-t">Осторожно. Чем это плохо</p><p>Двигатель отдаёт только 50-70 % мощности и греется. Конденсатор после отключения остаётся заряженным. Если он не рассчитан на переменное напряжение сети, он взрывается. Правильное решение сегодня: преобразователь частоты с однофазным входом. Он даёт настоящие три фазы и полную мощность.</p></aside>
+<h2 id="11-esche-dva-priema"><span id="b-s12"></span>11. Ещё два приёма<a aria-label="Ссылка на раздел" class="hl" href="#11-esche-dva-priema">#</a></h2>
+<h3 id="kondensatory-kompensacii-treugolnik-vygodnee">Конденсаторы компенсации: треугольник выгоднее<a aria-label="Ссылка на раздел" class="hl" href="#kondensatory-kompensacii-treugolnik-vygodnee">#</a></h3>
+<p>Поднимем <math><mrow><mi mathvariant="normal">cos</mi><mspace width="0.20em"></mspace><mi>φ</mi></mrow></math> двигателя из примера 6 до 0,95.</p>
+<ol><li>
+<math><mi>S</mi></math><wbr/><math><mo form="infix">=</mo><mn>1,732</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>400</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>8,7</mn></math><wbr/><math><mo form="infix">=</mo><mn>6028</mn></math> ВА, <math><mrow><mi>P</mi><mo>=</mo><mn>4790</mn></mrow></math> Вт, <math><mrow><mi>Q</mi><mo>=</mo><msqrt><mrow><msup><mi>S</mi><mn>2</mn></msup><mo>−</mo><msup><mi>P</mi><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>3659</mn></mrow></math> вар.
+</li><li>
+Нужно оставить <math><mrow><mn>4790</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>0,329</mn><mo>=</mo><mn>1574</mn></mrow></math> вар. Конденсаторы берут на себя примерно <math><mrow><msub><mi>Q</mi><mi>C</mi></msub><mo>=</mo><mn>2085</mn></mrow></math> вар.
+</li><li>
+В треугольнике на каждом 400 В: <math><mi>C</mi></math><wbr/><math><mo form="infix">=</mo><mfrac><msub><mi>Q</mi><mi>C</mi></msub><mrow><mn>3</mn><mi>ω</mi><msubsup><mi>U</mi><mi>л</mi><mn>2</mn></msubsup></mrow></mfrac></math><wbr/><math><mo form="infix">=</mo><mfrac><mn>2085</mn><mrow><mn>3</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>314,16</mn><mo lspace=".17em" rspace=".17em">⋅</mo><msup><mn>400</mn><mn>2</mn></msup></mrow></mfrac></math><wbr/><math><mo form="infix">=</mo><mn>13,8</mn></math> мкФ.
+</li><li>
+В звезде на каждом 231 В: <math><mi>C</mi></math><wbr/><math><mo form="infix">=</mo><mfrac><mn>2085</mn><mrow><mn>3</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>314,16</mn><mo lspace=".17em" rspace=".17em">⋅</mo><msup><mn>231</mn><mn>2</mn></msup></mrow></mfrac></math><wbr/><math><mo form="infix">=</mo><mn>41,5</mn></math> мкФ.
+</li></ol>
+<p>Реактивная мощность растёт с квадратом напряжения, поэтому в треугольнике ёмкость нужна втрое меньше. Батареи на 400 В так и собирают.</p>
+<h3 id="dva-vattmetra-vmesto-treh">Два ваттметра вместо трёх<a aria-label="Ссылка на раздел" class="hl" href="#dva-vattmetra-vmesto-treh">#</a></h3>
+<p>Если проводов три, хватит двух ваттметров. Третий провод служит им общей точкой.</p>
+<figure><img alt="Каждый ваттметр измеряет ток своего провода и напряжение до L2" decoding="async" height="566" loading="lazy" src="../img/b447d6732cb9fd.webp" style="max-width:min(100%,453px)" width="1130"/><figcaption>Рис. 13.12.14. Каждый ваттметр измеряет ток своего провода и напряжение до L2<br/>Источник: схема автора курса</figcaption></figure>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>=</mo><msub><mi>P</mi><mn>1</mn></msub><mo>+</mo><msub><mi>P</mi><mn>2</mn></msub><mo>,</mo><mspace width="0.2em"></mspace><mtext>tg</mtext><mspace width="0.20em"></mspace><mi>φ</mi><mo>=</mo><msqrt><mn>3</mn></msqrt><mspace width="0.20em"></mspace><mfrac><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>−</mo><msub><mi>P</mi><mn>2</mn></msub></mrow><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>+</mo><msub><mi>P</mi><mn>2</mn></msub></mrow></mfrac></mrow></math></span></p>
+<p>Первая формула верна для любой нагрузки без нуля, вторая только для одинаковых фаз. <strong>Пример 8.</strong> Показания 3000 и 1500 Вт. <math><mrow><mi>P</mi><mo>=</mo><mn>4500</mn></mrow></math> Вт, <math><mtext>tg</mtext><mspace width="0.20em"></mspace><mi>φ</mi></math><wbr/><math><mo form="infix">=</mo><mn>1,732</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>1500</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>4500</mn></math><wbr/><math><mo form="infix">=</mo><mn>0,577</mn><mtext>,</mtext></math> <math><mrow><mi>φ</mi><mo>=</mo><mn>30</mn><mo>°</mo><mtext>,</mtext></mrow></math> <math><mrow><mi mathvariant="normal">cos</mi><mspace width="0.20em"></mspace><mi>φ</mi><mo>=</mo><mn>0,87</mn><mtext>.</mtext></mrow></math></p>
+<p>При <math><mrow><mi mathvariant="normal">cos</mi><mspace width="0.20em"></mspace><mi>φ</mi></mrow></math> меньше 0,5 один ваттметр покажет минус. Это не поломка, его показание так и складывают, с минусом.</p>
+<h2 id="12-zadachi"><span id="b-s15"></span>12. Задачи<a aria-label="Ссылка на раздел" class="hl" href="#12-zadachi">#</a></h2>
+<ol><li>
+Треугольник, три резистора по 80 Ом, 400 В. Найдите ток нагрузки, ток провода и мощность.
+</li><li>
+Те же резисторы звездой. Найдите ток и мощность.
+</li><li>
+Треугольник, в каждой стороне <math><mrow><mn>30</mn><mo>+</mo><mi>j</mi><mn>40</mn></mrow></math> Ом, 400 В. Найдите <math><mrow><msub><mi>I</mi><mi>ф</mi></msub><mtext>,</mtext></mrow></math> <math><mrow><msub><mi>I</mi><mi>л</mi></msub><mtext>,</mtext></mrow></math> <math><mi>P</mi></math> и <math><mrow><mi>Q</mi><mtext>.</mtext></mrow></math>
+</li><li>
+На шильдике 230/400 В. Какая схема нужна в сети 400 В, а какая от преобразователя с выходом 230 В?
+</li><li>
+Двигатель 7,5 кВт, 400 В, <math><mrow><mi mathvariant="normal">cos</mi><mspace width="0.20em"></mspace><mi>φ</mi><mo>=</mo><mn>0,75</mn><mtext>,</mtext></mrow></math> КПД 88,6 %. Какой ток?
+</li><li>
+По шильдику на рис. 13.12.10: 5000 кВт, 10 000 В, 335 А, <math><mrow><mi mathvariant="normal">cos</mi><mspace width="0.20em"></mspace><mi>φ</mi><mo>=</mo><mn>0,89</mn><mtext>,</mtext></mrow></math> звезда, 1480 об/мин. Найдите мощность из сети, КПД, напряжение на обмотке, число пар полюсов и скольжение.
+</li><li>
+Двигатель в звезде, между U1 и V1 омметр показал 1,98 Ом. Сколько у одной обмотки?
+</li><li>
+Печь 9 кВт, треугольник. Пропала одна фаза. Какая мощность осталась?
+</li><li>
+В печи 9 кВт (треугольник) сгорел один нагреватель. Какая мощность осталась?
+</li><li>
+К сети 230/400 В подключены звезда 3 × 46 Ом и треугольник 3 × 60 Ом. Найдите общий ток провода.
+</li><li>
+Двигатель берёт при прямом пуске 60 А. Сколько он возьмёт при пуске звездой и во сколько раз упадёт момент?
+</li><li>
+Все три провода двигателя сдвинули по кругу: L1 на V1, L2 на W1, L3 на U1. Куда он закрутится?
+</li></ol>
+<details class="answer"><summary>Ответ. К задачам</summary><div><ol><li>
+5 А, 8,66 А, 6000 Вт.
+</li><li>
+2,89 А, 2000 Вт.
+</li><li>
+<math><mrow><mi>Z</mi><mo>=</mo><mn>50</mn></mrow></math> Ом, 8 А, 13,9 А, <math><mrow><mi>P</mi><mo>=</mo><mn>3</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>64</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>30</mn><mo>=</mo><mn>5760</mn></mrow></math> Вт, <math><mrow><mi>Q</mi><mo>=</mo><mn>3</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>64</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>40</mn><mo>=</mo><mn>7680</mn></mrow></math> вар.
+</li><li>
+Звезда. Треугольник.
+</li><li>
+16,3 А (в каталоге 16,2).
+</li><li>
+<math><mn>1,732</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>10</mn><mspace width="0.20em"></mspace><mn>000</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>335</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>0,89</mn></math><wbr/><math><mo form="infix">=</mo><mn>5164</mn></math> кВт, КПД 96,8 %, 5774 В, 2 пары (поле 1500 об/мин), 1,3 %.
+</li><li>
+0,99 Ом: в звезде между выводами две обмотки подряд.
+</li><li>
+4,5 кВт.
+</li><li>
+6 кВт.
+</li><li>
+Звезда: 5 А. Треугольник заменяем звездой 20 Ом: 11,5 А. Углы одинаковые, вместе 16,5 А.
+</li><li>
+20 А, момент в 3 раза меньше.
+</li><li>
+В ту же сторону. Порядок фаз остался прежним, поменялось только начало. Направление меняет лишь обмен двух проводов.
+</li></ol></div></details>
+<h2 id="13-chastye-oshibki"><span id="b-s16"></span>13. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#13-chastye-oshibki">#</a></h2>
+<ul><li>
+<strong>Поставили корень из трёх к напряжению треугольника.</strong> Там он у тока.
+</li><li>
+<strong>Подставили в формулу тока мощность с шильдика без КПД.</strong> Ток получится меньше настоящего.
+</li><li>
+<strong>Взяли с шильдика не тот ток.</strong> У двигателя 230/400 В написано два тока, больший для треугольника, меньший для звезды.
+</li><li>
+<strong>Перепутали начало и конец одной обмотки.</strong> Поле перестаёт вращаться ровно, двигатель гудит и греется.
+</li><li>
+<strong>Думают, что пуск «звезда-треугольник» подходит любому двигателю.</strong> Только 400/690 В в сети 400 В.
+</li></ul>
+<h2 id="14-istochniki"><span id="b-s17"></span>14. Источники<a aria-label="Ссылка на раздел" class="hl" href="#14-istochniki">#</a></h2>
+<ul><li>
+<a href="https://library.e.abb.com/public/db1c75af81f61e73c1257dd3004bf1a2/QT7RU2014.pdf" rel="noopener noreferrer" target="_blank">ABB, Трёхфазные асинхронные двигатели</a>, на русском. Стр. 4: клеммы и схемы, 11-13: пуск, 29: шильдик, 34-36: обрыв фазы.
+</li><li>
+<a href="https://library.e.abb.com/public/85a988659e304db3bf0454acbe24ce6e/M3AA%20112MB%204E%20400V%2050Hz%204kW%20D.pdf" rel="noopener noreferrer" target="_blank">Протокол испытаний двигателя ABB M3AA 112 MB, 4 кВт</a>. Ток, мощность и <math><mrow><mi mathvariant="normal">cos</mi><mspace width="0.20em"></mspace><mi>φ</mi></mrow></math> при разной нагрузке.
+</li><li>
+<a href="https://library.e.abb.com/public/7b37518ea1d0cb94c1257b130056f26d/General%20performance%20motors%20EN%2002_2010.pdf" rel="noopener noreferrer" target="_blank">Каталог ABB General performance motors</a>. Данные M2AA 80, 112 и 132. На английском.
+</li><li>
+<a href="https://kpfu.ru//staff_files/F218368331/Cepi_trekhfaznogo_toka.pdf" rel="noopener noreferrer" target="_blank">Тюрин В. А. Цепи трёхфазного тока</a>, Казанский университет, 2024. Звезда, треугольник, два ваттметра. На русском.
+</li><li>
+<a href="https://portal.tpu.ru/SHARED/c/CHIA/uchwork/Tab2/%D0%9F%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%82%D1%80%D0%B5%D1%85%D1%84%D0%B0%D0%B7%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B4%D0%B2%D0%B8%D0%B3%D0%B0.pdf" rel="noopener noreferrer" target="_blank">ТПУ, лабораторная работа 5</a>. Двигатель от одной фазы, выбор конденсаторов. На русском.
+</li><li>
+<a href="https://www.manualslib.com/manual/1500935/Siemens-Simotics-Sd.html?page=41" rel="noopener noreferrer" target="_blank">Siemens Simotics SD, стр. 41</a>. Порядок фаз и направление вращения. На английском.
+</li><li>
+<a href="https://elms-iitr.vlabs.ac.in/exp/three-phase-power/theory.html" rel="noopener noreferrer" target="_blank">Virtual Labs IIT Roorkee</a>. Вывод формул двух ваттметров. На английском.
+</li></ul>
+<footer class="lf"><button type="button" class="done" data-done="m13/12.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m13/11.html"><small>Назад</small>Трёхфазная цепь: соединение звездой</a><a class="next" href="../m13/13.html"><small>Дальше</small>Переходные процессы в RC и RL</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-treugolnik">1. Треугольник</a></li><li class="l1"><a href="#2-moschnost-odna-formula-na-obe-shemy">2. Мощность: одна формула на обе схемы</a></li><li class="l1"><a href="#3-raznye-nagruzki">3. Разные нагрузки</a></li><li class="l1"><a href="#4-obryvy">4. Обрывы</a></li><li class="l1"><a href="#5-kak-tri-fazy-krutyat-dvigatel">5. Как три фазы крутят двигатель</a></li><li class="l1"><a href="#6-shildik-i-shema-obmotok">6. Шильдик и схема обмоток</a></li><li class="l2"><a href="#klemmnaya-korobka">Клеммная коробка</a></li><li class="l1"><a href="#7-skolko-amper-beret-dvigatel">7. Сколько ампер берёт двигатель</a></li><li class="l1"><a href="#8-pusk-zvezda-potom-treugolnik">8. Пуск: звезда, потом треугольник</a></li><li class="l1"><a href="#9-obryv-fazy-u-dvigatelya">9. Обрыв фазы у двигателя</a></li><li class="l1"><a href="#10-trehfaznyy-dvigatel-ot-odnoy-fazy">10. Трёхфазный двигатель от одной фазы</a></li><li class="l1"><a href="#11-esche-dva-priema">11. Ещё два приёма</a></li><li class="l2"><a href="#kondensatory-kompensacii-treugolnik-vygodnee">Конденсаторы компенсации: треугольник выгоднее</a></li><li class="l2"><a href="#dva-vattmetra-vmesto-treh">Два ваттметра вместо трёх</a></li><li class="l1"><a href="#12-zadachi">12. Задачи</a></li><li class="l1"><a href="#13-chastye-oshibki">13. Частые ошибки</a></li><li class="l1"><a href="#14-istochniki">14. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?8f72f9eb"></script>
+</body>
+</html>

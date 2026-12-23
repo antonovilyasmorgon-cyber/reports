@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>5.К2 Климат-контроллер. Часть 2 · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?b3b30fbb">
-<link rel="stylesheet" href="../assets/web.css?b3b30fbb">
+<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
+<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
 <script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="5.К2 Климат-контроллер. Часть 2">
@@ -19,7 +19,7 @@
 </header>
 <div class="lay">
 <aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
-<a class="mod" href="index.html">05 Готовые проекты</a><p>Большой проект: климат-контроллер</p><ol><li data-l="m05/climate-1.html"><a href="../m05/climate-1.html"><span>5.К1</span>Климат-контроллер. Часть 1</a></li><li data-l="m05/climate-2.html"><a href="../m05/climate-2.html" aria-current="page"><span>5.К2</span>Климат-контроллер. Часть 2</a></li><li data-l="m05/climate-3.html"><a href="../m05/climate-3.html"><span>5.К3</span>Климат-контроллер. Часть 3</a></li></ol><p>Разборы, уровень 2: практика</p><ol><li data-l="m05/review-1.html"><a href="../m05/review-1.html"><span>5.Р1</span>Датчик движения, экран и FreeRTOS</a></li><li data-l="m05/review-2.html"><a href="../m05/review-2.html"><span>5.Р2</span>Modbus и FreeRTOS: один код на маленьком G0 и мощном H7</a></li></ol><p>Разборы, уровень 3: продвинутый</p><ol><li data-l="m05/review-3.html"><a href="../m05/review-3.html"><span>5.Р3</span>Паяльная станция: ШИМ, АЦП, ПИД и защита</a></li></ol></div></details></aside>
+<a class="mod" href="index.html">05 Готовые проекты</a><p>Большой проект: климат-контроллер</p><ol><li data-l="m05/climate-1.html"><a href="../m05/climate-1.html"><span>5.К1</span>Климат-контроллер. Часть 1</a></li><li data-l="m05/climate-2.html"><a href="../m05/climate-2.html" aria-current="page"><span>5.К2</span>Климат-контроллер. Часть 2</a></li><li data-l="m05/climate-3.html"><a href="../m05/climate-3.html"><span>5.К3</span>Климат-контроллер. Часть 3</a></li></ol><p>Разборы, уровень 2: практика</p><ol><li data-l="m05/review-1.html"><a href="../m05/review-1.html"><span>5.Р1</span>Датчик движения, экран и FreeRTOS</a></li><li data-l="m05/review-2.html"><a href="../m05/review-2.html"><span>5.Р2</span>Modbus и FreeRTOS: один код на маленьком G0 и мощном H7</a></li></ol><p>Разборы, уровень 3: продвинутый</p><ol><li data-l="m05/review-3.html"><a href="../m05/review-3.html"><span>5.Р3</span>Как прибор держит температуру: разбор паяльной станции</a></li></ol></div></details></aside>
 <main id="main"><article>
 <header class="lh"><p class="crumb"><a href="index.html">Готовые проекты</a><span>5.К2</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>40 мин чтения</span></p>
 <h1>Климат-контроллер. Часть 2</h1><p class="lead">Этапы 5–8: FreeRTOS, управление реле, память настроек и Modbus</p><dl class="pass"><div><dt>Что знать сначала</dt><dd>Часть 1 этого проекта. Полезно: уроки модуля 04 про задачи и очереди, модуля 03 про UART и Modbus</dd></div><div><dt>Что у вас будет в конце</dt><dd>Прибор, который сам держит температуру, помнит настройки без питания и отвечает компьютеру или контроллеру по RS-485</dd></div></dl></header>
@@ -33,7 +33,7 @@
 <p><strong>Цель:</strong> прибор умеет то же, что и раньше, но код каждого дела простой и отдельный.</p>
 <h3 id="zachem-menyat-to-chto-rabotaet">Зачем менять то, что работает<a aria-label="Ссылка на раздел" class="hl" href="#zachem-menyat-to-chto-rabotaet">#</a></h3>
 <p>На четвёртом этапе чтение датчика было разрезано на куски: запустить, запомнить время, уйти, вернуться, проверить, прочитать. Для одного датчика это терпимо. Когда таких дел шесть, никто уже не скажет, что в какой момент происходит.</p>
-<p>FreeRTOS это небольшая программа внутри вашей программы. Она даёт каждому делу собственный бесконечный цикл и сама переключает процессор между ними. Одно дело называется <strong>задачей</strong>. Пока задача ждёт, процессор достаётся другим.</p>
+<p>FreeRTOS – это небольшая программа внутри вашей программы. Она даёт каждому делу собственный бесконечный цикл и сама переключает процессор между ними. Одно дело называется <strong>задачей</strong>. Пока задача ждёт, процессор достаётся другим.</p>
 <p>Сравните. Вот весь датчик в новом виде, и он читается сверху вниз, как рассказ:</p>
 <p><code>sensor_task.c</code></p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">sensor_task</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">arg</span><span class="y-p">)</span>
@@ -146,7 +146,7 @@ sensor          3  504
 Heap free: 19856 bytes</code></pre></div>
 <p>Хорошо, когда остаётся примерно четверть стека. Смотрите на эти числа после долгой работы, а не сразу после включения.</p>
 <h3 id="chto-stalo-luchshe-i-skolko-stoilo">Что стало лучше и сколько стоило<a aria-label="Ссылка на раздел" class="hl" href="#chto-stalo-luchshe-i-skolko-stoilo">#</a></h3>
-<p>Код датчика стал короче и понятнее, а новое дело теперь добавляется, не трогая старых. Цена: flash выросла с 17 до 26 Кбайт, RAM с 3,4 до 28 Кбайт, из них 24 это общий запас, откуда FreeRTOS берёт стеки и очереди.</p>
+<p>Код датчика стал короче и понятнее, а новое дело теперь добавляется, не трогая старых. Цена: flash выросла с 17 до 26 Кбайт, RAM с 3,4 до 28 Кбайт, из них 24 – это общий запас, откуда FreeRTOS берёт стеки и очереди.</p>
 <h3 id="chastye-oshibki">Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#chastye-oshibki">#</a></h3>
 <ul><li>
 Вызвать <code>HAL_Delay</code> в <code>App_Init</code> после создания задач. FreeRTOS до запуска планировщика держит прерывания закрытыми, часы HAL стоят, и программа зависнет.
@@ -162,6 +162,7 @@ Heap free: 19856 bytes</code></pre></div>
 <p><strong>Цель:</strong> держать заданную температуру, а при неполадке выключить нагрев.</p>
 <h3 id="pochemu-odnogo-poroga-malo">Почему одного порога мало<a aria-label="Ссылка на раздел" class="hl" href="#pochemu-odnogo-poroga-malo">#</a></h3>
 <p>Простая мысль: холоднее 25 – включить, теплее – выключить. На границе датчик покажет 24,99, потом 25,01, потом снова 24,99, и реле начнёт щёлкать без остановки. Обычное реле рассчитано примерно на сотню тысяч переключений под нагрузкой и так износится за несколько месяцев или быстрее.</p>
+<figure id="p-77c6cb1d"><img alt="Реле без крышки. Ток в медной катушке притягивает якорь, и тот переключает контакты. Каждый щелчок их немного изнашивает." data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/77c6cb1d8e6eb8.webp" style="max-width:min(100%,408px)" width="1000"/><figcaption><em>Реле без крышки. Ток в медной катушке притягивает якорь, и тот переключает контакты. Каждый щелчок их немного изнашивает. Фото: </em><a href="https://learn.sparkfun.com/tutorials/beefcake-relay-control-hookup-guide" rel="noopener noreferrer" target="_blank"><em>SparkFun Electronics, урок: MTaylor</em></a><em>, CC BY-SA 4.0</em></figcaption></figure>
 <p>Поэтому порогов два: включаем при 24,5, выключаем при 25,5. Между ними ничего не меняем. Это <strong>гистерезис</strong>, так же устроен термостат в утюге.</p>
 <figure><img alt="Полчаса работы. Решения принимал настоящий control.c, а комнату заменила простая модель" decoding="async" height="731" loading="lazy" src="../img/6780a1a45bccbc.webp" style="max-width:min(100%,768px)" width="1783"/><figcaption><em>Полчаса работы. Решения принимал настоящий control.c, а комнату заменила простая модель</em></figcaption></figure>
 <p>Температура справа гуляет сильнее, это плата за тишину. Она выходит немного за границы зазора, потому что нагреватель остывает не сразу.</p>
@@ -228,7 +229,9 @@ Heap free: 19856 bytes</code></pre></div>
 <p>У каждой настройки здесь имя, границы и заводское значение. Команды <code>get</code> и <code>set</code> работают прямо по этой таблице. На восьмом этапе её же возьмёт Modbus. Добавили строку – настройка появилась везде и везде проверяется одинаково.</p>
 <p>Функция <code>Settings_Set</code> сначала меняет копию, проверяет весь набор и только потом заменяет настоящие значения. Поэтому нельзя поставить нижнюю аварию выше верхней.</p>
 <h3 id="podklyuchenie-i-cubemx">Подключение и CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#podklyuchenie-i-cubemx">#</a></h3>
-<div class="tw"><table><thead><tr><th>Ножка</th><th>Имя в CubeMX</th><th>Куда</th></tr></thead><tbody><tr><td>PB5, гнездо D4</td><td>RELAY</td><td>вход IN модуля реле</td></tr><tr><td>PB4, гнездо D5</td><td>ALARM</td><td>светодиод через резистор 330 Ом на GND</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Ножка</th><th>Имя в CubeMX</th><th>Куда</th></tr></thead><tbody><tr><td>PB5, гнездо D4</td><td>RELAY</td><td>вход IN модуля реле</td></tr><tr><td>PB4, гнездо D5</td><td>ALARM</td><td>светодиод через резистор 330 Ом на GND</td></tr><tr><td>5V</td><td>–</td><td>VCC модуля реле, если он рассчитан на 5 В</td></tr><tr><td>GND</td><td>–</td><td>GND модуля реле</td></tr></tbody></table></div>
+<div class="duo"><figure id="p-06be953d"><img alt="К модулю реле идут три провода: питание, земля и сигнал. Плата на фото чужая, свои гнёзда берите из таблицы." data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/06be953d57a8ef.webp" style="max-width:min(100%,360px)" width="1000"/><figcaption>К модулю реле идут три провода: питание, земля и сигнал. Плата на фото чужая, свои гнёзда берите из таблицы. Фото: <a href="https://learn.sparkfun.com/tutorials/beefcake-relay-control-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics, урок: MTaylor</a>, CC BY-SA 4.0</figcaption></figure><figure id="p-39544a1a"><img alt="Клеммы нагрузки подписаны NO, COM и NC." data-kind="jpg" decoding="async" height="360" loading="lazy" src="../img/39544a1a6d2a31.webp" style="max-width:min(100%,360px)" width="600"/><figcaption>Клеммы нагрузки подписаны NO, COM и NC. Фото: <a href="https://learn.sparkfun.com/tutorials/qwiic-single-relay-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics, урок: Englandsaurus</a>, CC BY-SA 4.0</figcaption></figure></div>
+<p><strong>COM</strong> – это общий контакт. С <strong>NO</strong> он соединяется, только когда реле включено. С <strong>NC</strong> наоборот: соединён, пока реле выключено. Нагреватель подключайте через COM и NO. Тогда при пропавшем питании прибора нагрев выключится сам.</p>
 <p>Обе ножки настройте как GPIO_Output и задайте им User Label. Пока программа не стартовала, ножка PB5 ни к чему не подключена. Чтобы реле в этот момент не щёлкало, поставьте резистор 10 кОм с PB5 на GND.</p>
 <p>Многие модули реле включаются нулём, а не единицей. Для них поменяйте местами <code>BOARD_RELAY_ON</code> и <code>BOARD_RELAY_OFF</code> в <code>board.h</code> и поставьте резистор не на GND, а на 3,3 В.</p>
 <h3 id="zapusk">Запуск<a aria-label="Ссылка на раздел" class="hl" href="#zapusk">#</a></h3>
@@ -273,7 +276,7 @@ Alarms: HIGH</code></pre></div>
 <span class="y-w">    </span><span class="y-kt">int32_t</span><span class="y-w">  </span><span class="y-n">v</span><span class="y-p">[</span><span class="y-n">STORE_MAX_VALUES</span><span class="y-p">];</span>
 <span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">crc</span><span class="y-p">;</span><span class="y-w">                   </span><span class="y-cm">/* контрольная сумма всего, что выше */</span>
 <span class="y-p">}</span><span class="y-w"> </span><span class="y-n">Record</span><span class="y-p">;</span></code></pre></div>
-<p><code>crc</code> это контрольная сумма: число, которое считают из всех остальных полей. Если питание пропало посередине записи, сумма не сойдётся, и прибор возьмёт предыдущую запись.</p>
+<p><code>crc</code> – это контрольная сумма: число, которое считают из всех остальных полей. Если питание пропало посередине записи, сумма не сойдётся, и прибор возьмёт предыдущую запись.</p>
 <p>Здесь же решается ещё одна задача. На восьмом этапе настроек станет больше. Поле <code>count</code> говорит, сколько их было, когда запись делали. Недостающие возьмутся из заводских, а старые сохранятся. Поэтому новые настройки добавляют только в конец списка.</p>
 <h3 id="proverka-obryvom-pitaniya">Проверка обрывом питания<a aria-label="Ссылка на раздел" class="hl" href="#proverka-obryvom-pitaniya">#</a></h3>
 <p>Вручную выдернуть кабель точно посередине записи почти невозможно. Тест делает это за вас: вместо flash у него массив, а «питание» пропадает после каждого по очереди слова.</p>
@@ -302,10 +305,10 @@ Rebooting
 &gt; get
   enable    = 1       1 = heating control on (0..1)
   setpoint  = 21.50   target temperature, C (5.00..40.00)</code></pre></div>
-<p>Почему <code>save</code> это отдельная команда, а не запись при каждом изменении? Можно спокойно пробовать значения, а если запутались, <code>load</code> вернёт сохранённые.</p>
+<p>Почему <code>save</code> – это отдельная команда, а не запись при каждом изменении? Можно спокойно пробовать значения, а если запутались, <code>load</code> вернёт сохранённые.</p>
 <h3 id="chastye-oshibki-3">Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#chastye-oshibki-3">#</a></h3>
 <ul><li>
-Писать во flash по таймеру, «на всякий случай». Раз в секунду это 86 400 записей в сутки.
+Писать во flash по таймеру, «на всякий случай». Раз в секунду – это 86 400 записей в сутки.
 </li><li>
 Забыть, что прошивка с полным стиранием чипа (Full chip erase) сотрёт и настройки.
 </li><li>
@@ -325,7 +328,7 @@ Rebooting
 Каждый кадр кончается контрольной суммой CRC.
 </li></ul>
 <figure><img alt="Вопрос прибору 1: «пришли один регистр, начиная с номера 1»" decoding="async" height="413" loading="lazy" src="../img/4f2946e1e05c5c.webp" style="max-width:min(100%,696px)" width="1417"/><figcaption><em>Вопрос прибору 1: «пришли один регистр, начиная с номера 1»</em></figcaption></figure>
-<p>Прибор ответит <code>01 03 02 08 FC BF C5</code>. Здесь <code>02</code> это два байта данных, а <code>08 FC</code> это 2300, то есть уставка 23,00.</p>
+<p>Прибор ответит <code>01 03 02 08 FC BF C5</code>. Здесь <code>02</code> – это два байта данных, а <code>08 FC</code> – это 2300, то есть уставка 23,00.</p>
 <h3 id="tablica-nashego-pribora">Таблица нашего прибора<a aria-label="Ссылка на раздел" class="hl" href="#tablica-nashego-pribora">#</a></h3>
 <div class="tw"><table><thead><tr><th>Что</th><th>Номер</th><th>Значение</th></tr></thead><tbody><tr><td>Input-регистры, функция 04, только чтение</td><td>0</td><td>температура, сотые доли градуса, со знаком</td></tr><tr><td></td><td>1</td><td>влажность, сотые доли процента</td></tr><tr><td></td><td>2</td><td>давление, десятые доли гПа</td></tr><tr><td></td><td>3</td><td>аварии: 1 датчик, 2 холодно, 4 жарко</td></tr><tr><td></td><td>4</td><td>сколько раз переключилось реле</td></tr><tr><td></td><td>5, 6</td><td>время работы в секундах, старшая и младшая половины</td></tr><tr><td>Holding-регистры, функции 03, 06, 16</td><td>0–9</td><td>настройки в том же порядке, что и в команде <code>get</code></td></tr><tr><td>Биты, функции 01 и 05</td><td>0</td><td>регулятор включён</td></tr><tr><td></td><td>1</td><td>запишите 1, чтобы сохранить настройки</td></tr><tr><td>Биты, функция 02</td><td>0, 1, 2</td><td>реле, авария, датчик исправен</td></tr></tbody></table></div>
 <p>Номера здесь с нуля, как они идут по проводу. Некоторые программы считают с единицы, и тогда регистр 0 у них называется 1, 30001 или 40001. Если читается «соседнее» значение, дело почти всегда в этом.</p>
@@ -353,7 +356,7 @@ Rebooting
 <span class="y-w">    </span><span class="y-kt">uint16_t</span><span class="y-w"> </span><span class="y-n">crc</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint16_t</span><span class="y-p">)(</span><span class="y-n">in</span><span class="y-p">[</span><span class="y-n">body</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">in</span><span class="y-p">[</span><span class="y-n">body</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-mi">1U</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-mi">8</span><span class="y-p">));</span>
 <span class="y-w">    </span><span class="y-cm">/* испорченный кадр: молчим */</span>
 <span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">crc</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">Modbus_Crc</span><span class="y-p">(</span><span class="y-n">in</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">body</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">stats</span><span class="y-o">-&gt;</span><span class="y-n">crc_errors</span><span class="y-o">++</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
-<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">in</span><span class="y-p">[</span><span class="y-mi">0</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">my_addr</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-n">in</span><span class="y-p">[</span><span class="y-mi">0</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-mi">0U</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w">                      </span><span class="y-cm">/* 0 это рассылка всем */</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">in</span><span class="y-p">[</span><span class="y-mi">0</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">my_addr</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-n">in</span><span class="y-p">[</span><span class="y-mi">0</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-mi">0U</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w">                      </span><span class="y-cm">/* 0 – рассылка всем */</span>
 <span class="y-w">    </span><span class="y-n">stats</span><span class="y-o">-&gt;</span><span class="y-n">frames</span><span class="y-o">++</span><span class="y-p">;</span></code></pre></div>
 <p>Если кадр испорчен, мы не знаем даже, кому он был адресован. Начнём отвечать – столкнёмся на линии с тем, кого на самом деле спрашивали. Поэтому ведомый молчит, а ведущий, не дождавшись, спросит снова. В «Разборе 2» есть готовая библиотека, которая на испорченный кадр отвечает, и это её ошибка.</p>
 <p>А вот на правильный кадр с невыполнимой просьбой отвечаем кодом ошибки:</p>
@@ -372,10 +375,12 @@ Rebooting
 <span class="y-p">}</span></code></pre></div>
 <p>Выключить надо именно по прерыванию «передача закончена». Если сделать это раньше, последний байт обрежется. Если позже, мы перебьём следующий вопрос.</p>
 <figure><img alt="Модуль нужен на 3,3 В, например на микросхеме MAX3485 или SP3485" decoding="async" height="479" loading="lazy" src="../img/cfe587ae8c8e4d.webp" style="max-width:min(100%,708px)" width="1417"/><figcaption><em>Модуль нужен на 3,3 В, например на микросхеме MAX3485 или SP3485</em></figcaption></figure>
+<div class="tw"><table><thead><tr><th>Модуль RS-485</th><th>Плата NUCLEO</th><th>Зачем</th></tr></thead><tbody><tr><td>DI</td><td>D8, это ножка PA9</td><td>что передать в линию</td></tr><tr><td>RO</td><td>D2, это ножка PA10</td><td>что пришло с линии</td></tr><tr><td>DE и RE вместе</td><td>D7, это ножка PA8</td><td>1 – говорим, 0 – слушаем</td></tr><tr><td>VCC, GND</td><td>3V3, GND</td><td>питание</td></tr><tr><td>A, B</td><td>A, B адаптера</td><td>сама линия</td></tr></tbody></table></div>
+<div class="duo"><figure id="p-2675cca2"><img alt="Клеммы шины на промышленной плате. Выделены A и B для RS-485, рядом клеммы другой шины, CAN." data-kind="jpg" decoding="async" height="475" loading="lazy" src="../img/2675cca23af9cb.webp" style="max-width:min(100%,204px)" width="340"/><figcaption>Клеммы шины на промышленной плате. Выделены A и B для RS-485, рядом клеммы другой шины, CAN. Фото: <a href="https://learn.sparkfun.com/tutorials/ast-can485-io-shield-24v-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics, урок: Alex the Giant, Ell C, JamesBM</a>, CC BY-SA 4.0</figcaption></figure><figure id="p-3a36b8ea"><img alt="Так провод зажимают в винтовой клемме: вставили, завернули винт, потянули и проверили. На фото клемма реле, на модуле RS-485 она такая же." data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/3a36b8ea8fc1b1.webp" style="max-width:min(100%,372px)" width="1000"/><figcaption>Так провод зажимают в винтовой клемме: вставили, завернули винт, потянули и проверили. На фото клемма реле, на модуле RS-485 она такая же. Фото: <a href="https://learn.sparkfun.com/tutorials/beefcake-relay-control-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics, урок: MTaylor</a>, CC BY-SA 4.0</figcaption></figure></div>
 <p>На длинной линии на обоих её концах ставят резистор 120 Ом между A и B. На столе с проводом в полметра всё обычно работает и без него. Если ответа нет, поменяйте местами A и B: производители называют их по-разному.</p>
 <h3 id="nastroyka-v-cubemx-2">Настройка в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#nastroyka-v-cubemx-2">#</a></h3>
 <ol><li>
-USART1, Asynchronous: 19200, Word Length 9 Bits, Parity Even, Stop Bits 1. Ножки PA9 и PA10. В STM32 бит чётности входит в длину слова, поэтому 8 бит данных с чётностью это 9.
+USART1, Asynchronous: 19200, Word Length 9 Bits, Parity Even, Stop Bits 1. Ножки PA9 и PA10. В STM32 бит чётности входит в длину слова, поэтому 8 бит данных с чётностью – это 9.
 </li><li>
 NVIC: USART1 global interrupt и TIM7 global interrupt, приоритет 5 у обоих.
 </li><li>
@@ -409,13 +414,15 @@ c.write_coil(1, True, device_id=1)          # сохранить</code></pre></d
                      &lt;- 01 86 03 02 61
 испорченная сумма    -&gt; 01 03 00 00 00 01 00 00
                      &lt;- (тишина)</code></pre></div>
-<p><code>09 29</code> это 2345, то есть 23,45 градуса. Попробуйте так же расшифровать влажность <code>16 34</code>.</p>
+<p><code>09 29</code> – это 2345, то есть 23,45 градуса. Попробуйте так же расшифровать влажность <code>16 34</code>.</p>
+<p>Ответа нет, и непонятно, кто виноват? Байты на проводе покажет <strong>логический анализатор</strong>, простой стоит недорого. Подключите его канал к PA9, потом к PA10, а землю к GND. Бесплатная программа PulseView разложит сигнал на байты: декодер UART, 19200, чётность even, а поверх него декодер Modbus.</p>
+<figure id="p-173497a2"><img alt="Логический анализатор подключён к плате. Кроме провода сигнала всегда нужна общая земля." data-kind="jpg" decoding="async" height="750" loading="lazy" src="../img/173497a25ebfd8.webp" style="max-width:min(100%,408px)" width="1000"/><figcaption><em>Логический анализатор подключён к плате. Кроме провода сигнала всегда нужна общая земля. Фото: </em><a href="https://learn.sparkfun.com/tutorials/using-the-usb-logic-analyzer-with-sigrok-pulseview" rel="noopener noreferrer" target="_blank"><em>SparkFun Electronics, урок: jimblom</em></a><em>, CC BY-SA 4.0</em></figcaption></figure>
 <h3 id="chastye-oshibki-4">Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#chastye-oshibki-4">#</a></h3>
 <div class="tw"><table><thead><tr><th>Что видно</th><th>Что проверить</th></tr></thead><tbody><tr><td>Тишина на любой запрос</td><td>адрес, скорость, чётность 8E1, провода A и B, общий GND</td></tr><tr><td>Команда <code>modbus</code> показывает рост CRC errors</td><td>скорость или чётность не совпадает, помехи</td></tr><tr><td>Счётчик Frames растёт, а ответа нет</td><td>ножка DE и вывод DI модуля</td></tr><tr><td>Первый ответ есть, потом тишина</td><td>DE не выключается после передачи</td></tr><tr><td>Температура 655,3 градуса</td><td>это минус: читайте регистр как число со знаком</td></tr></tbody></table></div>
 <aside class="co co-why"><p><strong>Задание.</strong> Добавьте input-регистр 7 с самой высокой температурой за время работы. Понадобится одна переменная и одна строка в <code>rd_input</code>.</p></aside>
 <h2 id="chto-poluchilos">Что получилось<a aria-label="Ссылка на раздел" class="hl" href="#chto-poluchilos">#</a></h2>
 <p>По функциям прибор уже закончен: измеряет, управляет, помнит и отвечает. Перед настоящей работой его нужно проверить на живой плате.</p>
-<div class="tw"><table><thead><tr><th>Этап</th><th>Flash</th><th>RAM</th><th>Задач</th></tr></thead><tbody><tr><td>4. Команды</td><td>16,9 Кбайт</td><td>3,4 Кбайт</td><td>–</td></tr><tr><td>5. FreeRTOS</td><td>25,6 Кбайт</td><td>28,2 Кбайт</td><td>3</td></tr><tr><td>6. Реле и аварии</td><td>27,6 Кбайт</td><td>28,2 Кбайт</td><td>4</td></tr><tr><td>7. Настройки во flash</td><td>29,9 Кбайт</td><td>28,3 Кбайт</td><td>4</td></tr><tr><td>8. Modbus</td><td>32,6 Кбайт</td><td>29,0 Кбайт</td><td>5</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Этап</th><th>Flash</th><th>RAM</th><th>Задач</th></tr></thead><tbody><tr><td>4. Команды</td><td>17,1 Кбайт</td><td>3,4 Кбайт</td><td>–</td></tr><tr><td>5. FreeRTOS</td><td>25,8 Кбайт</td><td>28,2 Кбайт</td><td>3</td></tr><tr><td>6. Реле и аварии</td><td>27,7 Кбайт</td><td>28,2 Кбайт</td><td>4</td></tr><tr><td>7. Настройки во flash</td><td>30,0 Кбайт</td><td>28,3 Кбайт</td><td>4</td></tr><tr><td>8. Modbus</td><td>32,7 Кбайт</td><td>29,0 Кбайт</td><td>5</td></tr></tbody></table></div>
 <p>Но представьте, что он работает год без присмотра. Помеха повесила шину I2C. Ошибка остановила задачу. Прибор перезагрузился ночью, и никто не знает почему. С этим разбирается третья часть: сторожевой таймер, восстановление датчика, журнал событий.</p>
 <h3 id="proverte-sebya">Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#proverte-sebya">#</a></h3>
 <ol><li>
@@ -438,7 +445,9 @@ c.write_coil(1, True, device_id=1)          # сохранить</code></pre></d
 </li><li>
 <a href="https://pymodbus.readthedocs.io/" rel="noopener noreferrer" target="_blank">Документация pymodbus</a>
 </li><li>
-Рисунки в уроке мои
+<a href="https://sigrok.org/wiki/Protocol_decoders" rel="noopener noreferrer" target="_blank">Декодеры PulseView</a>: UART, Modbus, I2C и другие
+</li><li>
+Рисунки в уроке мои. Автор, ссылка и лицензия каждой фотографии указаны под ней
 </li></ul>
 <footer class="lf"><button type="button" class="done" data-done="m05/climate-2.html" data-w="4">Отметить пройденным</button>
 <p></p></footer>
@@ -450,6 +459,6 @@ c.write_coil(1, True, device_id=1)          # сохранить</code></pre></d
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?b3b30fbb"></script>
+<script src="../assets/site.js?8f72f9eb"></script>
 </body>
 </html>

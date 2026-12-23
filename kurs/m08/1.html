@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>8.1 Как читать даташит и где что искать · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?b3b30fbb">
-<link rel="stylesheet" href="../assets/web.css?b3b30fbb">
+<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
+<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
 <script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="8.1 Как читать даташит и где что искать">
@@ -100,10 +100,12 @@
 <p>Здесь есть важная строка на с. 33: ножку <code>SDO</code> нельзя оставлять неподключённой, иначе адрес не определён. На многих модулях она уже соединена резистором или перемычкой, но проверить стоит.</p>
 <p>Теперь сравните это с настоящей платой, рис. 1.6. Четыре контакта слева нужны для I2C: <code>GND</code>, <code>3.3V</code>, <code>SDA</code>, <code>SCL</code>. Шесть контактов справа нужны для SPI. Питание и земля выведены два раза. А <code>SDI</code> и <code>SDA</code> это одна и та же ножка чипа, просто у неё два имени. То же самое с <code>SCK</code> и <code>SCL</code>.</p>
 <figure id="p-1accf6b6"><img alt="Модуль BME280 крупно. Назначение контактов подписано прямо на плате" data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/1accf6b6249dd8.webp" style="max-width:min(100%,498px)" width="1000"/><figcaption>Рис. 1.6. Модуль BME280 крупно. Назначение контактов подписано прямо на плате<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/sparkfun-bme280-breakout-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: MTaylor)</a>, CC BY-SA 4.0</figcaption></figure>
+<p>На плате другой фирмы подписи другие, рис. 1.7. Слов <code>SDA</code> и <code>SCL</code> на ней нет, но из табл. 35 вы уже знаете, что это <code>SDI</code> и <code>SCK</code>. <code>CS</code> это сокращённое <code>CSB</code>. <code>VIN</code> это вход питания, он принимает от 3 до 5 В, а на <code>3Vo</code> выходят готовые 3,3 В от стабилизатора на самой плате [8].</p>
+<figure id="p-0e7f851b"><img alt="Тот же BME280 на плате Adafruit" data-kind="jpg" decoding="async" height="1024" loading="lazy" src="../img/0e7f851b5fc453.webp" style="max-width:min(100%,317px)" width="1024"/><figcaption>Рис. 1.7. Тот же BME280 на плате Adafruit<br/>Источник: <a href="https://learn.adafruit.com/assets/26680" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
 <h3 id="shag-4-kakoy-adres">Шаг 4. Какой адрес?<a aria-label="Ссылка на раздел" class="hl" href="#shag-4-kakoy-adres">#</a></h3>
-<p>На с. 32 написано: <code>The 7-bit device address is 111011x</code>. Буква x зависит от ножки SDO. Соединили с GND, получился адрес 0x76. Соединили с V<sub>DDIO</sub>, получился 0x77. У модуля с рис. 1.6 завод выбрал 0x77 [6], у другого модуля может быть 0x76.</p>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Адрес из даташита не подошёл</p><p>По шине I2C едет байт из 8 бит, а адрес занимает только 7. Восьмой, младший, бит говорит, чтение это или запись. Поэтому адрес сдвигают влево на один бит. Функции HAL ждут уже сдвинутый адрес, рис. 1.7. Если написать просто <code>0x76</code>, датчик не ответит. Правильно: <code>0x76 &lt;&lt; 1</code>.</p></aside>
-<figure><img alt="Один адрес, записанный тремя способами" decoding="async" height="760" loading="lazy" src="../img/0e10b0bcce5418.webp" style="max-width:min(100%,657px)" width="1800"/><figcaption>Рис. 1.7. Один адрес, записанный тремя способами<br/>Источник: схема автора курса</figcaption></figure>
+<p>На с. 32 написано: <code>The 7-bit device address is 111011x</code>. Буква x зависит от ножки SDO. Соединили с GND, получился адрес 0x76. Соединили с V<sub>DDIO</sub>, получился 0x77. Модули с рис. 1.6 и рис. 1.7 сами по себе отвечают на 0x77 [6, 8], у другого модуля может быть 0x76.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Адрес из даташита не подошёл</p><p>По шине I2C едет байт из 8 бит, а адрес занимает только 7. Восьмой, младший, бит говорит, чтение это или запись. Поэтому адрес сдвигают влево на один бит. Функции HAL ждут уже сдвинутый адрес, рис. 1.8. Если написать просто <code>0x76</code>, датчик не ответит. Правильно: <code>0x76 &lt;&lt; 1</code>.</p></aside>
+<figure><img alt="Один адрес, записанный тремя способами" decoding="async" height="760" loading="lazy" src="../img/0e10b0bcce5418.webp" style="max-width:min(100%,657px)" width="1800"/><figcaption>Рис. 1.8. Один адрес, записанный тремя способами<br/>Источник: схема автора курса</figcaption></figure>
 <p>Некоторые заводы сразу пишут адрес в виде байта: «write 0xEC, read 0xED». Это тот же самый датчик. Если в документе два адреса и они отличаются на единицу, проверьте, не этот ли случай перед вами. У BME280 адреса 0x76 и 0x77 тоже отличаются на единицу, но это два разных 7-битных адреса. Различить помогают слова <code>7-bit address</code>.</p>
 <h3 id="shag-5-kak-ubeditsya-chto-datchik-zhivoy">Шаг 5. Как убедиться, что датчик живой?<a aria-label="Ссылка на раздел" class="hl" href="#shag-5-kak-ubeditsya-chto-datchik-zhivoy">#</a></h3>
 <p>Почти у каждого цифрового датчика есть регистр с постоянным номером. <strong>Регистр</strong> это пронумерованная ячейка внутри чипа, которую можно прочитать или записать по шине. У BME280 такой регистр называется <code>id</code>, его адрес 0xD0, и в нём всегда лежит 0x60 [1, с. 27].</p>
@@ -118,13 +120,13 @@
 <p>Проверим даташит на деле. Программа прочитает регистр 0xD0 по обоим адресам и напишет в PuTTY, кто ответил.</p>
 <h3 id="podklyuchenie">Подключение<a aria-label="Ссылка на раздел" class="hl" href="#podklyuchenie">#</a></h3>
 <aside class="co co-warn"><p class="co-t">Осторожно. Сначала отключите USB</p><p>Соединяйте провода при выключенной плате. Перед включением ещё раз проверьте 3,3 В и GND.</p></aside>
-<p>Модуль часто продают с отдельной гребёнкой контактов. Её надо припаять. Если просто вставить её в отверстия, контакт будет то появляться, то пропадать. Чтобы ножки встали ровно, гребёнки втыкают в макетную плату, а модуль кладут сверху, рис. 1.8. Как паять, показано в модуле 11, урок 4.</p>
-<figure id="p-3a9bbde1"><img alt="Гребёнки стоят в макетной плате, модуль кладут сверху и паяют" data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/3a9bbde1d1eb3b.webp" style="max-width:min(100%,476px)" width="1000"/><figcaption>Рис. 1.8. Гребёнки стоят в макетной плате, модуль кладут сверху и паяют<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/sparkfun-bme280-breakout-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: MTaylor)</a>, CC BY-SA 4.0</figcaption></figure>
-<p>Для I2C нужны четыре провода, рис. 1.9.</p>
-<figure><img alt="Подключение по I2C" decoding="async" height="800" loading="lazy" src="../img/489eaf597b7c04.webp" style="max-width:min(100%,680px)" width="1800"/><figcaption>Рис. 1.9. Подключение по I2C<br/>Источник: схема автора курса; ножки по UM1724, табл. 19</figcaption></figure>
+<p>Модуль часто продают с отдельной гребёнкой контактов. Её надо припаять. Если просто вставить её в отверстия, контакт будет то появляться, то пропадать. Чтобы ножки встали ровно, гребёнки втыкают в макетную плату, а модуль кладут сверху, рис. 1.9. Как паять, показано в модуле 11, урок 4.</p>
+<figure id="p-3a9bbde1"><img alt="Гребёнки стоят в макетной плате, модуль кладут сверху и паяют" data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/3a9bbde1d1eb3b.webp" style="max-width:min(100%,476px)" width="1000"/><figcaption>Рис. 1.9. Гребёнки стоят в макетной плате, модуль кладут сверху и паяют<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/sparkfun-bme280-breakout-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: MTaylor)</a>, CC BY-SA 4.0</figcaption></figure>
+<p>Для I2C нужны четыре провода, рис. 1.10.</p>
+<figure><img alt="Подключение по I2C" decoding="async" height="800" loading="lazy" src="../img/489eaf597b7c04.webp" style="max-width:min(100%,680px)" width="1800"/><figcaption>Рис. 1.10. Подключение по I2C<br/>Источник: схема автора курса; ножки по UM1724, табл. 19</figcaption></figure>
 <p>Если на вашем модуле есть выводы <code>CSB</code> и <code>SDO</code>, соедините <code>CSB</code> с 3,3 В, а <code>SDO</code> с GND. На модуле, где выведены только четыре контакта, это уже сделано.</p>
-<p>Провода можно припаять и прямо к плате, без гребёнки, рис. 1.10. Здесь работает I2C, поэтому контакты SPI справа остались пустыми. На этом модуле <code>CS</code> и <code>SDO</code> уже соединены на самой плате, трогать их не нужно [6].</p>
-<figure id="p-e4d8910d"><img alt="BME280 с припаянными проводами: GND, 3.3V, SDA и SCL" data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/e4d8910d8187b5.webp" style="max-width:min(100%,453px)" width="1000"/><figcaption>Рис. 1.10. BME280 с припаянными проводами: GND, 3.3V, SDA и SCL<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/sparkfun-bme280-breakout-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: MTaylor)</a>, CC BY-SA 4.0</figcaption></figure>
+<p>Провода можно припаять и прямо к плате, без гребёнки, рис. 1.11. Здесь работает I2C, поэтому контакты SPI справа остались пустыми. На этом модуле <code>CS</code> и <code>SDO</code> уже соединены на самой плате, трогать их не нужно [6].</p>
+<figure id="p-e4d8910d"><img alt="BME280 с припаянными проводами: GND, 3.3V, SDA и SCL" data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/e4d8910d8187b5.webp" style="max-width:min(100%,453px)" width="1000"/><figcaption>Рис. 1.11. BME280 с припаянными проводами: GND, 3.3V, SDA и SCL<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/sparkfun-bme280-breakout-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: MTaylor)</a>, CC BY-SA 4.0</figcaption></figure>
 <h3 id="proekt-v-cubemx">Проект в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#proekt-v-cubemx">#</a></h3>
 <p>Создайте проект для NUCLEO-F446RE так же, как в модуле 01, в папке <code>D:\STM32\sensor_id</code>. Частота 84 МГц, как во всех уроках. Затем добавьте I2C:</p>
 <ol><li>
@@ -224,7 +226,7 @@
 <aside class="co co-task"><p class="co-t">Задание. Задание 3. Карточка незнакомого чипа</p><p>Скачайте <a href="https://www.ti.com/lit/ds/symlink/ina219.pdf" rel="noopener noreferrer" target="_blank">даташит INA219</a>, это измеритель тока и напряжения. Заполните пустую карточку. Найдите питание, адрес при A0 и A1 на GND и способ проверить связь. Подсказка: регистра с номером чипа у него нет.</p></aside>
 <h2 id="13-otvety"><span id="b-s24"></span>13. Ответы<a aria-label="Ссылка на раздел" class="hl" href="#13-otvety">#</a></h2>
 <details class="answer"><summary>Ответ. Задание 1</summary><div><p>Рабочее питание до 3,6 В: табл. 16, с. 75. У PB8 в табл. 10 на с. 56 в столбце I/O structure стоит FT. На с. 45 объяснено: FT означает «5 V tolerant», то есть вход выдерживает 5 В. Сам BME280 от этого 5 В терпеть не начнёт.</p></div></details>
-<details class="answer"><summary>Ответ. Задание 2</summary><div><p>У первого датчика SDO соединить с GND, адрес будет 0x76. У второго соединить с V<sub>DDIO</sub>, адрес 0x77. Третьему адреса уже не хватит, потому что меняется только один бит. Третий датчик подключают ко второй шине I2C, по SPI или через переключатель шины.</p></div></details>
+<details class="answer"><summary>Ответ. Задание 2</summary><div><p>У первого датчика SDO соединить с GND, адрес будет 0x76. У второго соединить с V<sub>DDIO</sub>, адрес 0x77. Третьему адреса уже не хватит, потому что меняется только один бит. Третий датчик подключают ко второй шине I2C, по SPI или через переключатель шины, он показан в уроке 6.</p></div></details>
 <details class="answer"><summary>Ответ. Задание 3</summary><div><p>Питание от 3 до 5,5 В (с. 1), предел 6 В (с. 4). Адрес при A0 и A1 на GND: 1000000 в двоичном виде, это 0x40 (табл. 1, с. 14). Регистры здесь по 16 бит. Для проверки связи после включения читают регистр 0x00: в нём должно лежать 0x399F (табл. 2, с. 18). Это слабее, чем номер чипа: если программа уже меняла настройки, число будет другим.</p></div></details>
 <h2 id="14-proverte-sebya"><span id="b-s25"></span>14. Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#14-proverte-sebya">#</a></h2>
 <aside class="co co-check"><p class="co-t">Проверьте себя. Вы готовы к следующему уроку, если можете ответить</p><ul><li>
@@ -252,6 +254,8 @@ STMicroelectronics. <a href="https://www.st.com/resource/en/user_manual/um1724-s
 SparkFun. <a href="https://learn.sparkfun.com/tutorials/sparkfun-bme280-breakout-hookup-guide" rel="noopener noreferrer" target="_blank">BME280 Breakout Hookup Guide</a>, фото по лицензии CC BY-SA 4.0. Рис. 1.5 сделан из их фото и распространяется по той же лицензии.
 </li><li>
 Texas Instruments. <a href="https://www.ti.com/lit/ds/symlink/ina219.pdf" rel="noopener noreferrer" target="_blank">INA219</a>, SBOS448G, декабрь 2015.
+</li><li>
+Adafruit. <a href="https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout" rel="noopener noreferrer" target="_blank">BME280 Breakout</a>: выводы модуля и фото, лицензия CC BY-SA 3.0.
 </li></ol>
 <footer class="lf"><button type="button" class="done" data-done="m08/1.html">Отметить пройденным</button>
 <p></p></footer>
@@ -263,6 +267,6 @@ Texas Instruments. <a href="https://www.ti.com/lit/ds/symlink/ina219.pdf" rel="n
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?b3b30fbb"></script>
+<script src="../assets/site.js?8f72f9eb"></script>
 </body>
 </html>

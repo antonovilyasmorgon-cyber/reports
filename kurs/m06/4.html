@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>6.4 Частота через регистры: 84 и 180 МГц и проверка на ножке MCO · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?b3b30fbb">
-<link rel="stylesheet" href="../assets/web.css?b3b30fbb">
+<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
+<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
 <script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="6.4 Частота через регистры: 84 и 180 МГц и проверка на ножке MCO">
@@ -26,7 +26,7 @@
 <details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-poryadok-vazhnee-chisel">1. Порядок важнее чисел</a></li><li class="l2"><a href="#chto-budet-esli-pereputat-poryadok">Что будет, если перепутать порядок</a></li><li class="l1"><a href="#2-kakie-registry-nuzhny">2. Какие регистры нужны</a></li><li class="l2"><a href="#schitaem-znacheniya-rukami">Считаем значения руками</a></li><li class="l1"><a href="#3-kod-nastroyki">3. Код настройки</a></li><li class="l2"><a href="#razbor">Разбор</a></li><li class="l2"><a href="#over-drive-dopolnitelnyy-shag-dlya-180-mgc">Over-drive: дополнительный шаг для 180 МГц</a></li><li class="l2"><a href="#pochemu-taymaut-schitayut-ciklami">Почему таймаут считают циклами</a></li><li class="l1"><a href="#4-pechat-v-putty">4. Печать в PuTTY</a></li><li class="l2"><a href="#kak-rabotaet-peredacha">Как работает передача</a></li><li class="l1"><a href="#5-zapusk">5. Запуск</a></li><li class="l2"><a href="#esli-v-putty-pusto">Если в PuTTY пусто</a></li><li class="l1"><a href="#6-nastoyaschaya-proverka-nozhka-mco">6. Настоящая проверка: ножка MCO</a></li><li class="l2"><a href="#sobiraem-izmerenie">Собираем измерение</a></li><li class="l1"><a href="#7-chto-provereno">7. Что проверено</a></li><li class="l1"><a href="#8-otlichiya-g0-i-h7-korotko">8. Отличия G0 и H7 коротко</a></li><li class="l1"><a href="#9-uprazhneniya">9. Упражнения</a></li><li class="l2"><a href="#razbor-slozhnogo-uprazhneniya-smena-chastoty-na-hodu">Разбор сложного упражнения: смена частоты на ходу</a></li><li class="l1"><a href="#10-chastye-oshibki">10. Частые ошибки</a></li><li class="l1"><a href="#11-istochniki">11. Источники</a></li></ol></details>
 <h2 id="1-poryadok-vazhnee-chisel">1. Порядок важнее чисел<a aria-label="Ссылка на раздел" class="hl" href="#1-poryadok-vazhnee-chisel">#</a></h2>
 <p>Если поднять частоту раньше, чем подготовлена Flash, процессор прочитает неверную команду и программа упадёт. Поэтому порядок такой.</p>
-<figure><img alt="Рис. 1. Порядок повышения частоты. Схема автора курса по RM0390, разделы 3.4.1 и 5.1.3." decoding="async" height="480" loading="lazy" src="../img/7d401d198f7e01.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 1. Порядок повышения частоты. Схема автора курса по RM0390, разделы 3.4.1 и 5.1.3.</figcaption></figure>
+<figure><img alt="Рис. 1. Порядок повышения частоты. Схема автора курса по RM0390, разделы 3.4.1 и 5.1.3." decoding="async" height="480" loading="lazy" src="../img/c1354c45989ccb.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 1. Порядок повышения частоты. Схема автора курса по RM0390, разделы 3.4.1 и 5.1.3.</figcaption></figure>
 <p>Почему именно так:</p>
 <ol><li>
 <strong>Напряжение первым.</strong> Режим VOS можно менять, только пока PLL выключена, а процессор работает от HSI или HSE.
@@ -199,6 +199,7 @@
 <p>USART2 подключён к шине APB1. Скорость задаёт один регистр:</p>
 <aside class="co co-note"><p>BRR = частота шины / скорость = 42 000 000 / 115 200 ≈ 365</p></aside>
 <p>Настоящая скорость будет 42 000 000 / 365 = 115 068 бод. Ошибка 0,1 %, UART терпит примерно до 2 %.</p>
+<figure id="p-5e3f1c55"><img alt="Фото 1. На NUCLEO переходник USB-UART уже есть внутри ST-LINK, поэтому провода не нужны. Если на плате его нет, переходник подключают отдельно, как здесь: TX одной стороны идёт на RX другой. Землю тоже надо соединить. На фото она общая через компьютер. Фото: SparkFun Electronics, CC BY-SA 4.0, обрезано." data-kind="jpg" decoding="async" height="629" loading="lazy" src="../img/5e3f1c55f8fc27.webp" style="max-width:min(100%,521px)" width="1000"/><figcaption>Фото 1. На NUCLEO переходник USB-UART уже есть внутри ST-LINK, поэтому провода не нужны. Если на плате его нет, переходник подключают отдельно, как здесь: TX одной стороны идёт на RX другой. Землю тоже надо соединить. На фото она общая через компьютер. Фото: <a href="https://learn.sparkfun.com/tutorials/micromod-stm32-processor-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>, обрезано.</figcaption></figure>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* USART2 на ножках PA2 (TX) и PA3 (RX): виртуальный COM-порт платы NUCLEO-F446RE */</span>
 <span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"stm32f4xx.h"</span>
 <span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"uart.h"</span>
@@ -327,14 +328,17 @@ PCLK2  = 90000000 Hz</code></pre></div>
 </li><li>
 Всё ещё пусто: в SFRs проверьте <code>USART2 &gt; CR1</code>: биты <code>UE</code> и <code>TE</code>. И <code>GPIOA &gt; AFRL</code>: у ножки 2 должно быть 7.
 </li></ol>
+<p>Если переходник USB-UART у вас отдельный, его можно проверить и без платы:</p>
+<figure id="p-3db86555"><img alt="Фото 2. Проверка петлёй: провод соединяет TX и RX. Откройте порт в PuTTY и нажмите несколько клавиш. Буквы вернулись на экран: кабель, драйвер и переходник исправны. Фото: SparkFun Electronics, CC BY-SA 4.0." data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/3db865553e226f.webp" style="max-width:min(100%,430px)" width="1000"/><figcaption>Фото 2. Проверка петлёй: провод соединяет TX и RX. Откройте порт в PuTTY и нажмите несколько клавиш. Буквы вернулись на экран: кабель, драйвер и переходник исправны. Фото: <a href="https://learn.sparkfun.com/tutorials/serial-basic-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>.</figcaption></figure>
 <h2 id="6-nastoyaschaya-proverka-nozhka-mco">6. Настоящая проверка: ножка MCO<a aria-label="Ссылка на раздел" class="hl" href="#6-nastoyaschaya-proverka-nozhka-mco">#</a></h2>
 <p>Печать показывает, что <strong>записано</strong> в регистрах. Увидеть, что происходит на самом деле, можно на ножке <strong>MCO</strong>: чип выводит на неё свою частоту.</p>
 <p>Функция <code>clock_mco1_pll_div4()</code> выводит частоту PLL, делённую на 4, на ножку <strong>PA8</strong> (разъём CN9, подпись D7).</p>
 <div class="tw"><table><thead><tr><th>Режим</th><th>На PA8</th></tr></thead><tbody><tr><td>84 МГц</td><td>21 МГц</td></tr><tr><td>180 МГц</td><td>45 МГц</td></tr></tbody></table></div>
-<p>Делить нужно потому, что ножка не рассчитана больше чем на 100 МГц, а недорогой логический анализатор обычно ловит до 24 МГц. Для 21 МГц нужен осциллограф с полосой от 50 МГц. Если есть только логический анализатор, выведите HSI, делённый на 5: <code>MCO1 = 00</code>, <code>MCO1PRE = 111</code>, получится 3,2 МГц.</p>
+<p>Делить нужно потому, что ножка не рассчитана больше чем на 100 МГц. Недорогой логический анализатор обычно делает 24 миллиона замеров в секунду, для сигнала 21 МГц этого мало. Нужен осциллограф с полосой от 50 МГц. Если есть только логический анализатор, выведите HSI, делённый на 5: <code>MCO1 = 00</code>, <code>MCO1PRE = 111</code>, получится 3,2 МГц.</p>
+<figure id="p-01e2827b"><img alt="Фото 3. Недорогой логический анализатор подключён к плате. На корпусе написано 24MHz: он смотрит на вход 24 миллиона раз в секунду. При сигнале 21 МГц это примерно один замер за период, и картинка будет неверной. При 3,2 МГц выходит 7 замеров за период, этого хватает. Фото: SparkFun Electronics, CC BY-SA 4.0." data-kind="jpg" decoding="async" height="750" loading="lazy" src="../img/01e2827bfc21f5.webp" style="max-width:min(100%,430px)" width="1000"/><figcaption>Фото 3. Недорогой логический анализатор подключён к плате. На корпусе написано 24MHz: он смотрит на вход 24 миллиона раз в секунду. При сигнале 21 МГц это примерно один замер за период, и картинка будет неверной. При 3,2 МГц выходит 7 замеров за период, этого хватает. Фото: <a href="https://learn.sparkfun.com/tutorials/using-the-usb-logic-analyzer-with-sigrok-pulseview" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>.</figcaption></figure>
 <p>В CubeMX то же самое включается в <strong>RCC &gt; Master Clock Output 1</strong>, а источник и делитель выбираются в Clock Configuration.</p>
 <h3 id="sobiraem-izmerenie">Собираем измерение<a aria-label="Ссылка на раздел" class="hl" href="#sobiraem-izmerenie">#</a></h3>
-<figure><img alt="Рис. 2. От PLL до осциллографа. Схема автора курса." decoding="async" height="400" loading="lazy" src="../img/aa54caf7978e11.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 2. От PLL до осциллографа. Схема автора курса.</figcaption></figure>
+<figure><img alt="Рис. 2. От PLL до осциллографа. Схема автора курса." decoding="async" height="400" loading="lazy" src="../img/384a0a39c1b6bc.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 2. От PLL до осциллографа. Схема автора курса.</figcaption></figure>
 <ol><li>
 В <code>main.c</code> после <code>clock_init_84()</code> вызовите <code>clock_mco1_pll_div4()</code>, если вызова ещё нет.
 </li><li>
@@ -344,6 +348,9 @@ PCLK2  = 90000000 Hz</code></pre></div>
 </li><li>
 Должна быть частота 21 МГц. Сигнал будет похож на скруглённую волну, а не на прямоугольник: полосы прибора не хватает на крутые фронты. Для измерения частоты это не мешает.
 </li></ol>
+<p>Щуп подключают так:</p>
+<figure id="p-265cc45e"><img alt="Фото 4. Щуп подключён к плате: крючок на сигнале, зажим на земле. На экране другой сигнал, около 430 Гц, но подключают точно так же. На щупе написано 100MHz, для 21 МГц этого хватит. Фото: SparkFun Electronics, CC BY-SA 4.0." data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/265cc45e180df6.webp" style="max-width:min(100%,498px)" width="1000"/><figcaption>Фото 4. Щуп подключён к плате: крючок на сигнале, зажим на земле. На экране другой сигнал, около 430 Гц, но подключают точно так же. На щупе написано 100MHz, для 21 МГц этого хватит. Фото: <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>.</figcaption></figure>
+<figure id="p-dddf5fa5"><img alt="Фото 5. Переключатель 1X и 10X на щупе. Ставьте 10X: так щуп меньше нагружает ножку, и фронты видны лучше. В настройках канала на осциллографе тоже должно стоять 10X, иначе напряжение покажется в десять раз меньше. Фото: SparkFun Electronics, CC BY-SA 4.0." data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/dddf5fa5502977.webp" style="max-width:min(100%,408px)" width="1000"/><figcaption>Фото 5. Переключатель 1X и 10X на щупе. Ставьте 10X: так щуп меньше нагружает ножку, и фронты видны лучше. В настройках канала на осциллографе тоже должно стоять 10X, иначе напряжение покажется в десять раз меньше. Фото: <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>.</figcaption></figure>
 <p><strong>Проверка без приборов.</strong> Напечатайте время: пусть программа выводит точку раз в секунду, а вы засеките 60 точек по телефону. Если вышло 60 секунд с точностью до одной, частота верна в пределах 2 %. Если 5 минут, чип работает на 16 МГц.</p>
 <h2 id="7-chto-provereno">7. Что проверено<a aria-label="Ссылка на раздел" class="hl" href="#7-chto-provereno">#</a></h2>
 <p>Код собран <code>arm-none-eabi-gcc</code> 13.2 без предупреждений. В симуляторе Renode оба режима вернули <code>Clock status: 0</code> и напечатали частоты, показанные выше. Симулятор повторяет поведение регистров, но не настоящие частоты и напряжение. Значит, числа и порядок записи проверены, а работа на плате и сигнал на PA8 нет.</p>
@@ -383,6 +390,8 @@ ST, RM0390 Rev 9: разделы 3.4.1, 3.8.1, 5.1.3, 5.4, 6.2.10, 6.3.1–6.3.3
 ST, UM1724 Rev 17: разделы 7.9 и 7.10
 </li><li>
 ST, UM1718 Rev 51: раздел 4.10
+</li><li>
+Фото: SparkFun, <em>MicroMod STM32 Processor Hookup Guide</em>: <a href="https://learn.sparkfun.com/tutorials/micromod-stm32-processor-hookup-guide" rel="noopener noreferrer" target="_blank">https://learn.sparkfun.com/tutorials/micromod-stm32-processor-hookup-guide</a>; <em>Serial Basic Hookup Guide</em>: <a href="https://learn.sparkfun.com/tutorials/serial-basic-hookup-guide" rel="noopener noreferrer" target="_blank">https://learn.sparkfun.com/tutorials/serial-basic-hookup-guide</a>; <em>Using the USB Logic Analyzer with sigrok PulseView</em>: <a href="https://learn.sparkfun.com/tutorials/using-the-usb-logic-analyzer-with-sigrok-pulseview" rel="noopener noreferrer" target="_blank">https://learn.sparkfun.com/tutorials/using-the-usb-logic-analyzer-with-sigrok-pulseview</a>; <em>How to Use an Oscilloscope</em>: <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope</a> (CC BY-SA 4.0)
 </li></ul>
 <footer class="lf"><button type="button" class="done" data-done="m06/4.html">Отметить пройденным</button>
 <p></p></footer>
@@ -394,6 +403,6 @@ ST, UM1718 Rev 51: раздел 4.10
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?b3b30fbb"></script>
+<script src="../assets/site.js?8f72f9eb"></script>
 </body>
 </html>
