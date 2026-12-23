@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>10.2 Сторожевые таймеры IWDG и WWDG, причина сброса · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?66888b4e">
-<link rel="stylesheet" href="../assets/web.css?66888b4e">
-<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?b3b30fbb">
+<link rel="stylesheet" href="../assets/web.css?b3b30fbb">
+<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="10.2 Сторожевые таймеры IWDG и WWDG, причина сброса">
 <a class="skip" href="#main">К содержанию</a>
 <header class="top">
 <a class="logo" href="../index.html"><i></i>KURS</a>
-<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../road.html">Маршрут</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
 <button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
-<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
 </header>
 <div class="lay">
 <aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
@@ -308,7 +308,7 @@ NUCLEO-F446RE, пример 1
 </li></ol>
 <footer class="lf"><button type="button" class="done" data-done="m10/2.html">Отметить пройденным</button>
 <p></p></footer>
-<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m10/1.html"><small>Назад</small>Карта возможностей: что умеют F446RE, G071RB и H743ZI2</a><a class="next" href="../m10/3.html"><small>Дальше</small>RTC: часы, календарь, будильник, резервные регистры</a></nav>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m10/1.html"><small>Назад</small>Карта возможностей: что умеют F446RE, G071RB и H743ZI2</a><a class="next" href="../m10/3.html"><small>Дальше</small>RTC: часы, календарь, будильник, резервные регистры</a><a class="rn" href="../m05/climate-3.html#etap-9-pribor-kotoryy-chinit-sebya-sam"><small>Дальше по маршруту</small>5.9 Климат-контроллер, этап 9: надёжность</a></nav>
 </article></main>
 <aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-zachem-nuzhen-storozh">1. Зачем нужен сторож</a></li><li class="l1"><a href="#2-dva-storozha-v-odnom-chipe">2. Два сторожа в одном чипе</a></li><li class="l1"><a href="#3-kak-rabotaet-iwdg">3. Как работает IWDG</a></li><li class="l2"><a href="#3-1-chto-proishodit-vnutri-shag-za-shagom">3.1. Что происходит внутри, шаг за шагом</a></li><li class="l2"><a href="#3-2-schitaem-vremya">3.2. Считаем время</a></li><li class="l2"><a href="#3-3-kak-vybrat-srok-polnyy-raschet">3.3. Как выбрать срок: полный расчёт</a></li><li class="l2"><a href="#3-4-storozh-vo-sne">3.4. Сторож во сне</a></li><li class="l2"><a href="#3-5-apparatnyy-zapusk">3.5. Аппаратный запуск</a></li><li class="l2"><a href="#3-6-okno-u-iwdg-na-g071-i-h743">3.6. Окно у IWDG на G071 и H743</a></li><li class="l1"><a href="#4-kak-rabotaet-wwdg">4. Как работает WWDG</a></li><li class="l2"><a href="#4-1-chto-vnutri-wwdg">4.1. Что внутри WWDG</a></li><li class="l2"><a href="#4-2-raschet-dlya-svoey-chastoty">4.2. Расчёт для своей частоты</a></li><li class="l2"><a href="#4-3-rannee-preduprezhdenie">4.3. Раннее предупреждение</a></li><li class="l1"><a href="#5-podklyuchenie">5. Подключение</a></li><li class="l1"><a href="#6-nastroyka-v-cubemx">6. Настройка в CubeMX</a></li><li class="l1"><a href="#7-primer-1-sbros-po-zavisaniyu-i-prichina-sbrosa">7. Пример 1: сброс по зависанию и причина сброса</a></li><li class="l2"><a href="#7-1-uznaem-prichinu-sbrosa">7.1. Узнаём причину сброса</a></li><li class="l2"><a href="#7-2-zapuskaem-storozha-i-podaem-signal">7.2. Запускаем сторожа и подаём сигнал</a></li><li class="l2"><a href="#7-3-chto-dolzhno-poluchitsya">7.3. Что должно получиться</a></li><li class="l1"><a href="#8-primery-2-3-i-4">8. Примеры 2, 3 и 4</a></li><li class="l2"><a href="#8-1-primer-2-wwdg">8.1. Пример 2: WWDG</a></li><li class="l2"><a href="#8-2-primer-3-odin-storozh-na-neskolko-del">8.2. Пример 3: один сторож на несколько дел</a></li><li class="l2"><a href="#8-3-primer-4-gde-imenno-zavisla-programma">8.3. Пример 4: где именно зависла программа</a></li><li class="l1"><a href="#9-chto-menyaetsya-na-drugih-platah">9. Что меняется на других платах</a></li><li class="l1"><a href="#10-chastye-oshibki">10. Частые ошибки</a></li><li class="l1"><a href="#11-ne-rabotaet-chto-proverit">11. Не работает: что проверить</a></li><li class="l1"><a href="#12-zadaniya">12. Задания</a></li><li class="l1"><a href="#13-istochniki">13. Источники</a></li></ol></aside>
 </div>
@@ -316,6 +316,6 @@ NUCLEO-F446RE, пример 1
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?66888b4e"></script>
+<script src="../assets/site.js?b3b30fbb"></script>
 </body>
 </html>

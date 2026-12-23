@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.6 Issues, метки, доска Projects · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?b3b30fbb">
+<link rel="stylesheet" href="../assets/web.css?b3b30fbb">
+<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="2.6 Issues, метки, доска Projects">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../road.html">Маршрут</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">02 Git и GitHub</a><p>Уровень 1: основы</p><ol><li data-l="m02/1.html"><a href="../m02/1.html"><span>2.1</span>Git с нуля: установка и первый коммит</a></li><li data-l="m02/2.html"><a href="../m02/2.html"><span>2.2</span>История и отмена изменений</a></li><li data-l="m02/3.html"><a href="../m02/3.html"><span>2.3</span>GitHub: свой репозиторий, push и pull</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m02/4.html"><a href="../m02/4.html"><span>2.4</span>Ветки, слияние и конфликты</a></li><li data-l="m02/5.html"><a href="../m02/5.html"><span>2.5</span>Pull request и ревью</a></li><li data-l="m02/6.html"><a href="../m02/6.html" aria-current="page"><span>2.6</span>Issues, метки, доска Projects</a></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>2.7</span>GitHub Actions: автосборка прошивки STM32</div></li><li class="soon"><div><span>2.8</span>Версии и релизы, submodules, поиск ошибки через bisect</div></li><li class="soon"><div><span>2.9</span>Фишки GitHub и чтение чужих STM32-проектов</div></li><li class="soon"><div><span>2.10</span>Git для электроники: платы Altium и KiCad в репозитории</div></li><li class="soon"><div><span>2.11</span>Git изнутри, хуки, подпись коммитов</div></li><li class="soon"><div><span>2.12</span>Git на работе: сервер компании, два аккаунта, спасение репозитория</div></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">Git и GitHub</a><span>2.6</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>35 мин чтения</span></p>
+<h1>Issues, метки, доска Projects</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Глава 5: pull request и слияние. Глава 3: Markdown и README</dd></div><div><dt>Чему вы научитесь</dt><dd>Писать отчёт, по которому ошибку можно исправить. Вести план проекта на GitHub. Искать ответы в чужих Issues</dd></div><div><dt>Что будет готово</dt><dd>Форма для отчётов об ошибках прошивки, план до версии 1.0.0 и доска задач</dd></div><div><dt>Что понадобится</dt><dd>Проект <code>D:\STM32\blink_f446</code> из главы 5 на GitHub. Плата не обязательна</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#6-1-chto-takoe-issue">6.1 Что такое Issue</a></li><li class="l1"><a href="#6-2-kak-napisat-pro-oshibku">6.2 Как написать про ошибку</a></li><li class="l1"><a href="#6-3-sozdaem-pervuyu-zadachu">6.3 Создаём первую задачу</a></li><li class="l1"><a href="#6-4-metki-ispolnitel-tip">6.4 Метки, исполнитель, тип</a></li><li class="l1"><a href="#6-5-forma-dlya-otchetov">6.5 Форма для отчётов</a></li><li class="l2"><a href="#kak-u-st">Как у ST</a></li><li class="l1"><a href="#6-6-zakryt-zadachu-slovom-v-kommite">6.6 Закрыть задачу словом в коммите</a></li><li class="l1"><a href="#6-7-plan-milestone-i-sub-issues">6.7 План: milestone и sub-issues</a></li><li class="l1"><a href="#6-8-doska-projects">6.8 Доска Projects</a></li><li class="l1"><a href="#6-9-poisk-po-zadacham">6.9 Поиск по задачам</a></li><li class="l1"><a href="#6-10-chuzhie-issues-nayti-otvet-i-napisat-avtoru">6.10 Чужие Issues: найти ответ и написать автору</a></li><li class="l2"><a href="#do-togo-kak-vzyat-biblioteku">До того как взять библиотеку</a></li><li class="l2"><a href="#nayti-otvet">Найти ответ</a></li><li class="l2"><a href="#napisat-samim">Написать самим</a></li><li class="l1"><a href="#6-11-markdown-dlya-inzhenera">6.11 Markdown для инженера</a></li><li class="l1"><a href="#6-12-discussions-wiki-uvedomleniya">6.12 Discussions, Wiki, уведомления</a></li><li class="l2"><a href="#uvedomleniya">Уведомления</a></li><li class="l1"><a href="#6-13-to-zhe-samoe-iz-drugih-programm">6.13 То же самое из других программ</a></li><li class="l1"><a href="#6-14-zadanie">6.14 Задание</a></li><li class="l1"><a href="#6-15-chastye-oshibki">6.15 Частые ошибки</a></li><li class="l1"><a href="#6-16-proverte-sebya">6.16 Проверьте себя</a></li><li class="l1"><a href="#6-17-istochniki">6.17 Источники</a></li></ol></details>
+<aside class="co co-note"><p><strong>Нет проекта из главы 5?</strong> Возьмите готовый, с историей:</p>
+<p><code>git clone /d/KURS/02_GitHub/practice/checkpoints/glava_05.bundle /d/STM32/blink_ch6</code></p>
+<p>Создайте на GitHub пустой репозиторий и поменяйте адрес: <code>git remote set-url origin https://github.com/ваше-имя/blink_f446.git</code>, затем <code>git push -u origin main</code>. Номера задач у вас будут другими, это нормально.</p></aside><span id="b-s61"></span>
+<h2 id="6-1-chto-takoe-issue">6.1 Что такое Issue<a aria-label="Ссылка на раздел" class="hl" href="#6-1-chto-takoe-issue">#</a></h2>
+<p><strong>Issue</strong> (читается «ишью») – страница про одно дело: ошибку, идею или вопрос. У неё есть номер, обсуждение и состояние: открыта или закрыта. По-русски говорят «задача» или «тикет».</p>
+<p><strong>Зачем, если можно написать прямо в коде?</strong> Вот пометки из настоящей прошивки, это контроллер моторов ODrive:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Firmware/Board/v3/Inc/board.h:73:                  // TODO: explain why this offset
+Firmware/Board/v3/Src/main.c:249:                  // TODO: do something more useful
+Firmware/Drivers/STM32/stm32_spi_arbiter.cpp:104:  // TODO: honor timeout</code></pre></div>
+<p><code>TODO</code> значит «надо сделать». Последняя строка просит учитывать тайм-аут при обмене по SPI. Кто это сделает, когда и что будет, если не сделать? Из кода не видно. Таких пометок в проекте 74. У Issue есть исполнитель, срок и место для обсуждения, и она не потеряется.</p>
+<figure><img alt="Рис. 1. Путь одной задачи и её карточки на доске." decoding="async" height="678" loading="lazy" src="../img/cd3a9fb5b20dc8.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 1. Путь одной задачи и её карточки на доске.</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Куда писать</th><th>Что</th></tr></thead><tbody><tr><td>Комментарий в коде</td><td>Почему сделано именно так</td></tr><tr><td>Issue</td><td>Что надо сделать или исправить</td></tr><tr><td>Pull request</td><td>Готовая правка</td></tr><tr><td>README</td><td>Как пользоваться тем, что уже есть</td></tr></tbody></table></div>
+<span id="b-s62"></span>
+<h2 id="6-2-kak-napisat-pro-oshibku">6.2 Как написать про ошибку<a aria-label="Ссылка на раздел" class="hl" href="#6-2-kak-napisat-pro-oshibku">#</a></h2>
+<p>Коллега запускает нашу прошивку и пишет: «Кнопка глючит». Что с этим делать? Непонятно даже, какая кнопка: B1 или RESET.</p>
+<p>По хорошему отчёту ошибку можно повторить, не задавая вопросов. В нём пять ответов:</p>
+<div class="tw"><table><thead><tr><th>Вопрос</th><th>Зачем</th></tr></thead><tbody><tr><td>На чём запускали?</td><td>На другой плате другие выводы и тактирование</td></tr><tr><td>Какая версия?</td><td>Может быть, уже исправлено</td></tr><tr><td>Что сделать, чтобы увидеть ошибку?</td><td>Не можем повторить – не можем проверить исправление</td></tr><tr><td>Что должно быть?</td><td>Вдруг так и задумано</td></tr><tr><td>Что происходит?</td><td>Текст из терминала, фото, сигналы с анализатора</td></tr></tbody></table></div>
+<p><strong>Версия</strong> – это коммит, из которого собрана прошивка. Его называет команда:</p>
+<div class="code" data-copy="git describe --always --dirty"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git describe --always --dirty</span>
+<span class="go">e655168</span></code></pre></div>
+<p>Если в файлах есть правки без коммита, Git честно предупредит. <code>dirty</code> значит «грязный»:</p>
+<div class="code" data-copy="git describe --always --dirty"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git describe --always --dirty</span>
+<span class="go">e655168-dirty</span></code></pre></div>
+<p>Отчёт о «грязной» версии почти бесполезен: такого кода нет ни у кого, кроме вас. Сначала коммит, потом проверка.</p>
+<p><strong>Повторяем.</strong> Запускаем прошивку в симуляторе и нажимаем B1 три раза:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>LED off, period 1000 ms
+LED on, period 1000 ms
+LED off, period 1000 ms
+LED on, period 0 ms
+LED off, period 0 ms
+LED on, period 0 ms
+…</code></pre></div>
+<p>За следующую секунду пришло 940 таких строк. Симулятор не ограничивает скорость UART. На плате строк будет меньше: в каждой 22 знака, знак занимает 10 бит, и при 115200 бит/с пройдёт около 520 строк в секунду.</p>
+<p>Период стал нулевым. Причину мы пока не знаем, но отчёт уже почти готов:</p>
+<figure><img alt="Рис. 2. Хороший отчёт. Рисунок сделан по образцу GitHub, это не снимок экрана." decoding="async" height="1235" loading="lazy" src="../img/9b35575f2866cb.webp" style="max-width:min(100%,680px)" width="1770"/><figcaption>Рис. 2. Хороший отчёт. Рисунок сделан по образцу GitHub, это не снимок экрана.</figcaption></figure>
+<aside class="co co-task"><p><strong>Проверьте отчёт на себе.</strong> Представьте, что видите проект впервые. Хватит ли написанного, чтобы повторить ошибку за пять минут?</p></aside>
+<span id="b-s63"></span>
+<h2 id="6-3-sozdaem-pervuyu-zadachu">6.3 Создаём первую задачу<a aria-label="Ссылка на раздел" class="hl" href="#6-3-sozdaem-pervuyu-zadachu">#</a></h2>
+<ol><li>
+На странице репозитория откройте <strong>Issues</strong> и нажмите <strong>New issue</strong>.
+</li><li>
+<strong>Title</strong>: что сломалось и когда. «Кнопка B1: после третьего нажатия мигание ломается», а не «Баг».
+</li><li>
+<strong>Description</strong>: пять ответов. Оформление то же, что в README, это Markdown.
+</li><li>
+Нажмите <strong>Create</strong>.
+</li></ol>
+<figure id="p-3c294214"><img alt="Рис. 3. Новая задача. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="1232" loading="lazy" src="../img/3c2942144a210a.webp" style="max-width:min(100%,566px)" width="1800"/><figcaption>Рис. 3. Новая задача. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
+<p>Задача получит номер 3. Номера 1 и 2 заняли pull request из главы 5: счёт у них общий.</p>
+<p><strong>Что можно приложить.</strong> Файл перетаскивают мышью в поле текста, картинку вставляют через Ctrl+V.</p>
+<div class="tw"><table><thead><tr><th>Что</th><th>Как</th></tr></thead><tbody><tr><td>Фото, снимок экрана</td><td><code>.png</code>, <code>.jpg</code>, <code>.gif</code>, до 10 МБ</td></tr><tr><td>Видео</td><td><code>.mp4</code>, <code>.mov</code>, <code>.webm</code>, до 10 МБ</td></tr><tr><td>Лог, исходник, документ</td><td><code>.txt</code>, <code>.log</code>, <code>.csv</code>, <code>.c</code>, <code>.patch</code>, <code>.pdf</code>, до 25 МБ</td></tr><tr><td>Прошивка <code>.elf</code>, <code>.bin</code>, <code>.hex</code>, файл <code>.ioc</code>, запись логического анализатора</td><td>Таких типов в списке нет. Упакуйте в <code>.zip</code></td></tr></tbody></table></div>
+<aside class="co co-warn"><p><strong>Открытый репозиторий видят все.</strong> До отправки уберите из лога пароль Wi-Fi, ключи, серийные номера, адреса. Исправить сообщение потом мало: прежний текст остаётся в истории правок, удалять его надо отдельно.</p></aside>
+<span id="b-s64"></span>
+<h2 id="6-4-metki-ispolnitel-tip">6.4 Метки, исполнитель, тип<a aria-label="Ссылка на раздел" class="hl" href="#6-4-metki-ispolnitel-tip">#</a></h2>
+<p>Справа на странице задачи есть поля, их можно заполнить сразу или потом:</p>
+<div class="tw"><table><thead><tr><th>Поле</th><th>Что значит</th><th>У задачи 3</th></tr></thead><tbody><tr><td>Assignees</td><td>Кто делает</td><td>vash-login</td></tr><tr><td>Labels</td><td>Метки: о чём задача. Можно несколько</td><td>bug</td></tr><tr><td>Type</td><td>Вид: Bug, Feature или Task. Один</td><td>Bug</td></tr><tr><td>Projects</td><td>На какой доске лежит</td><td>blink_f446: план</td></tr><tr><td>Milestone</td><td>К какому выпуску нужна</td><td>v1.0.0</td></tr><tr><td>Development</td><td>Ветка и pull request с исправлением</td><td>пока пусто</td></tr></tbody></table></div>
+<p>В новом репозитории уже есть десять меток. Чаще других нужны эти:</p>
+<div class="tw"><table><thead><tr><th>Метка</th><th>Когда ставить</th></tr></thead><tbody><tr><td><code>bug</code></td><td>Работает не так, как должно</td></tr><tr><td><code>enhancement</code></td><td>Новая возможность</td></tr><tr><td><code>documentation</code></td><td>Поправить описание</td></tr><tr><td><code>question</code></td><td>Не хватает сведений</td></tr><tr><td><code>duplicate</code></td><td>Такая задача уже есть</td></tr><tr><td><code>wontfix</code></td><td>Исправлять не будем, в комментарии написано почему</td></tr><tr><td><code>good first issue</code></td><td>Подойдёт тому, кто видит проект впервые</td></tr></tbody></table></div>
+<p>Свои метки добавляют так: <strong>Issues &gt; Labels &gt; New label</strong>. В проекте с платой пригодятся:</p>
+<ul><li>
+<code>hardware</code> – причина в плате, а не в коде;
+</li><li>
+<code>needs-board</code> – исправлено, но нужна проверка на плате;
+</li><li>
+<code>F446</code>, <code>G071</code> – ошибка только на этой плате.
+</li></ul>
+<p>Чтобы увидеть все задачи с меткой, нажмите <strong>Label</strong> над списком:</p>
+<figure id="p-fc601273"><img alt="Рис. 4. Список задач и отбор по метке. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="427" loading="lazy" src="../img/fc6012736cfe08.webp" style="max-width:min(100%,634px)" width="1800"/><figcaption>Рис. 4. Список задач и отбор по метке. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
+<span id="b-s65"></span>
+<h2 id="6-5-forma-dlya-otchetov">6.5 Форма для отчётов<a aria-label="Ссылка на раздел" class="hl" href="#6-5-forma-dlya-otchetov">#</a></h2>
+<p>Помнить пять вопросов трудно, а посторонний человек о них и не знает. Пусть спрашивает GitHub. Для этого в проект кладут файл с описанием формы.</p>
+<p>Заведём задачу <strong>#4 «Нужна форма для отчётов об ошибках»</strong> с меткой <code>enhancement</code> и сразу сделаем её.</p>
+<p>Формат файла называется <strong>YAML</strong>. Он встретится ещё раз в главе 7, поэтому запомните правила:</p>
+<ul><li>
+запись <code>ключ: значение</code>, после двоеточия нужен пробел;
+</li><li>
+вложенность показывают отступом, только пробелами, табуляция запрещена;
+</li><li>
+<code>-</code> начинает пункт списка;
+</li><li>
+<code>|</code> значит «дальше текст на несколько строк».
+</li></ul>
+<figure><img alt="Рис. 5. Слева файл формы, справа страница. Рисунок сделан по образцу GitHub." decoding="async" height="1128" loading="lazy" src="../img/d15c977ad3a953.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 5. Слева файл формы, справа страница. Рисунок сделан по образцу GitHub.</figcaption></figure>
+<div class="tw"><table><thead><tr><th><code>type</code></th><th>Что получится</th></tr></thead><tbody><tr><td><code>input</code></td><td>Поле в одну строку</td></tr><tr><td><code>textarea</code></td><td>Большое поле. С <code>render: text</code> ответ сам оформится как код, это удобно для логов</td></tr><tr><td><code>dropdown</code></td><td>Выбор из списка</td></tr><tr><td><code>checkboxes</code></td><td>Галочки</td></tr><tr><td><code>upload</code></td><td>Поле для файла</td></tr><tr><td><code>markdown</code></td><td>Пояснение для человека, в задачу не попадёт</td></tr></tbody></table></div>
+<aside class="co co-warn"><p><strong>Русским подписям нужен </strong><code><strong>id</strong></code><strong>.</strong> Без него GitHub сделает <code>id</code> из подписи и оставит только латиницу. От «Где запускали» и «Как часто» не останется ничего, поля станут одинаковыми, и форма не откроется с ошибкой <code>labels are too similar</code>. Пишите <code>id</code> латиницей у каждого поля.</p></aside>
+<p>Готовые формы лежат в <code>practice\templates\github</code>. Копируем их в проект отдельной веткой:</p>
+<div class="code" data-copy="git switch -c issue-forms"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git switch -c issue-forms</span>
+<span class="go">Switched to a new branch 'issue-forms'</span></code></pre></div>
+<div class="code" data-copy="cp -r /d/KURS/02_GitHub/practice/templates/github/ISSUE_TEMPLATE .github/"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">cp -r /d/KURS/02_GitHub/practice/templates/github/ISSUE_TEMPLATE .github/</span></code></pre></div>
+<div class="code" data-copy='git add .github
+git status --short
+git commit -m "Формы для Issues"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git add .github</span>
+<span class="ps">$ </span><span class="cmd">git status --short</span>
+<span class="go">A  .github/ISSUE_TEMPLATE/1-bug.yml</span>
+<span class="go">A  .github/ISSUE_TEMPLATE/2-idea.yml</span>
+<span class="go">A  .github/ISSUE_TEMPLATE/config.yml</span>
+<span class="ps">$ </span><span class="cmd">git commit -m "Формы для Issues"</span>
+<span class="go">[issue-forms 0c245e7] Формы для Issues</span>
+<span class="go"> 3 files changed, 93 insertions(+)</span>
+<span class="go"> create mode 100644 .github/ISSUE_TEMPLATE/1-bug.yml</span>
+<span class="go"> create mode 100644 .github/ISSUE_TEMPLATE/2-idea.yml</span>
+<span class="go"> create mode 100644 .github/ISSUE_TEMPLATE/config.yml</span></code></pre></div>
+<p>Цифры в начале имён задают порядок в списке. В README добавляем раздел, чтобы люди знали, куда писать:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>+## Нашли ошибку?
++
++На странице проекта: **Issues &gt; New issue &gt; Ошибка в прошивке**. Форма подскажет, что написать.
++</code></pre></div>
+<div class="code" data-copy='git commit -am "README: куда писать об ошибках"
+git push -u origin issue-forms'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -am "README: куда писать об ошибках"</span>
+<span class="go">[issue-forms b4c6981] README: куда писать об ошибках</span>
+<span class="go"> 1 file changed, 4 insertions(+)</span>
+<span class="ps">$ </span><span class="cmd">git push -u origin issue-forms</span>
+<span class="go">Enumerating objects: 13, done.</span>
+<span class="go">Counting objects: 100% (13/13), done.</span>
+<span class="go">Delta compression using up to 4 threads</span>
+<span class="go">Compressing objects: 100% (10/10), done.</span>
+<span class="go">Writing objects: 100% (10/10), 2.23 KiB | 2.23 MiB/s, done.</span>
+<span class="go">Total 10 (delta 3), reused 0 (delta 0), pack-reused 0 (from 0)</span>
+<span class="go">remote:</span>
+<span class="go">remote: Create a pull request for 'issue-forms' on GitHub by visiting:</span>
+<span class="go">remote:      https://github.com/vash-login/blink_f446/pull/new/issue-forms</span>
+<span class="go">remote:</span>
+<span class="go">To https://github.com/vash-login/blink_f446.git</span>
+<span class="go"> * [new branch]      issue-forms -&gt; issue-forms</span>
+<span class="go">branch 'issue-forms' set up to track 'origin/issue-forms'.</span></code></pre></div>
+<p>Открываем pull request <strong>#5 «Формы для Issues»</strong>. Последней строкой описания пишем <code>Closes #4</code>. Вливаем через <strong>Squash and merge</strong> и забираем к себе:</p>
+<div class="code" data-copy="git switch main
+git pull --prune"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git switch main</span>
+<span class="go">Switched to branch 'main'</span>
+<span class="go">Your branch is up to date with 'origin/main'.</span>
+<span class="ps">$ </span><span class="cmd">git pull --prune</span>
+<span class="go">From https://github.com/vash-login/blink_f446</span>
+<span class="go"> - [deleted]         (none)     -&gt; origin/issue-forms</span>
+<span class="go">remote: Enumerating objects: 11, done.</span>
+<span class="go">remote: Counting objects: 100% (11/11), done.</span>
+<span class="go">remote: Compressing objects: 100% (8/8), done.</span>
+<span class="go">remote: Total 8 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)</span>
+<span class="go">   e655168..5c88165  main       -&gt; origin/main</span>
+<span class="go">Updating e655168..5c88165</span>
+<span class="go">Fast-forward</span>
+<span class="go"> .github/ISSUE_TEMPLATE/1-bug.yml  | 69 +++++++++++++++++++++++++++++++++++++++</span>
+<span class="go"> .github/ISSUE_TEMPLATE/2-idea.yml | 19 +++++++++++</span>
+<span class="go"> .github/ISSUE_TEMPLATE/config.yml |  5 +++</span>
+<span class="go"> README.md                         |  4 +++</span>
+<span class="go"> 4 files changed, 97 insertions(+)</span>
+<span class="go"> create mode 100644 .github/ISSUE_TEMPLATE/1-bug.yml</span>
+<span class="go"> create mode 100644 .github/ISSUE_TEMPLATE/2-idea.yml</span>
+<span class="go"> create mode 100644 .github/ISSUE_TEMPLATE/config.yml</span></code></pre></div>
+<p>Задача 4 закрылась сама. Как это вышло, объясняет раздел 6.6.</p>
+<p>Формы начинают работать, только когда попадут в <code>main</code>. Теперь <strong>New issue</strong> сначала спросит, что вы хотите:</p>
+<figure id="p-5158bda4"><img alt="Рис. 6. Выбор формы. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="536" loading="lazy" src="../img/5158bda4e5e4e9.webp" style="max-width:min(100%,521px)" width="1590"/><figcaption>Рис. 6. Выбор формы. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
+<p>Третий файл, <code>config.yml</code>, управляет этой страницей:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>blank_issues_enabled: true
+contact_links:
+  - name: Вопрос о плате или CubeMX
+    url: https://community.st.com
+    about: Сначала поищите ответ на форуме ST</code></pre></div>
+<p>Первая строка оставляет пустую задачу без формы. Ниже ссылки на другие места: вопрос о самой плате ваш проект не решит.</p>
+<aside class="co co-note"><p><strong>Обязательные поля</strong> (<code>required: true</code>) GitHub требует заполнить только в открытых репозиториях. В закрытом форму отправят и пустой.</p></aside>
+<h3 id="kak-u-st">Как у ST<a aria-label="Ссылка на раздел" class="hl" href="#kak-u-st">#</a></h3>
+<p>Библиотека HAL для F4 тоже встречает формой. Кусок файла <code>bug_report.yml</code> из репозитория <code>stm32f4xx-hal-driver</code>:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Describe the environment in which the bug occurs (e.g., board, compiler, IDE, version).
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: How severe is the bug?
+      options:
+        - Critical
+        - Major
+        - Normal
+        - Minor</code></pre></div>
+<p>Те же вопросы: плата, компилятор, версия. Ещё спрашивают, насколько всё серьёзно, от Critical до Minor.</p>
+<span id="b-s66"></span>
+<h2 id="6-6-zakryt-zadachu-slovom-v-kommite">6.6 Закрыть задачу словом в коммите<a aria-label="Ссылка на раздел" class="hl" href="#6-6-zakryt-zadachu-slovom-v-kommite">#</a></h2>
+<p>GitHub читает описания pull request и сообщения коммитов. Увидев особое слово и номер, он закроет задачу сам.</p>
+<p><strong>Слова:</strong> <code>close</code>, <code>fix</code>, <code>resolve</code> и их формы: <code>closes</code>, <code>closed</code>, <code>fixes</code>, <code>fixed</code>, <code>resolves</code>, <code>resolved</code>.</p>
+<div class="tw"><table><thead><tr><th>Где написать</th><th>Когда сработает</th></tr></thead><tbody><tr><td>Описание pull request</td><td>При слиянии в главную ветку. Ещё до слияния pull request виден в задаче, в поле Development</td></tr><tr><td>Сообщение коммита</td><td>Когда коммит попадёт в главную ветку</td></tr></tbody></table></div>
+<ul><li>
+Несколько задач: слово перед каждым номером. <code>Closes #4, closes #7</code>.
+</li><li>
+Задача в другом репозитории: <code>Fixes afiskon/stm32-ssd1306#16</code>.
+</li><li>
+Просто <code>#4</code>, без слова: только ссылка. Так пишут, если сделана часть работы.
+</li></ul>
+<p><strong>В настоящем проекте.</strong> Так закрывали задачи в библиотеке OLED-экрана из главы 5:</p>
+<div class="code" data-copy='git log --oneline -E --grep="(Fix|Closes) #"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --oneline -E --grep="(Fix|Closes) #"</span>
+<span class="go">04a656e Merge pull request #61 from HeatseekerXXX/master</span>
+<span class="go">e5e8fce Fix #37 reported by @lclancey</span>
+<span class="go">f8df7d2 Fix #2 reported by @CoBa31Rus</span>
+<span class="go">aa9a754 Fix #16 "Wrong comparism in ssd1306_WriteChar"</span></code></pre></div>
+<p>Откроем последнюю строку, задачу 16 «Wrong comparism in ssd1306_WriteChar», неверное сравнение в функции вывода буквы:</p>
+<div class="code" data-copy="git show aa9a754"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git show aa9a754</span>
+<span class="go">…</span>
+<span class="go">     // Check remaining space on current line</span>
+<span class="go">-    if (SSD1306_WIDTH &lt;= (SSD1306.CurrentX + Font.FontWidth) ||</span>
+<span class="go">-        SSD1306_HEIGHT &lt;= (SSD1306.CurrentY + Font.FontHeight))</span>
+<span class="go">+    if (SSD1306_WIDTH &lt; (SSD1306.CurrentX + Font.FontWidth) ||</span>
+<span class="go">+        SSD1306_HEIGHT &lt; (SSD1306.CurrentY + Font.FontHeight))</span>
+<span class="go">     {</span>
+<span class="go">         // Not enough space on current line</span>
+<span class="go">         return 0;</span></code></pre></div>
+<p>Экран шириной 128 точек, крупная буква – 16. Поместится ровно 8 букв. Перед восьмой занято 112 точек, 112 + 16 = 128. Со знаком <code>&lt;=</code> функция решала, что места нет, и восьмую букву не рисовала.</p>
+<p>Заголовок задачи назвал точное место, и правка свелась к двум знакам. А через семь лет по номеру в коммите всё ещё можно найти обсуждение.</p>
+<p>В большом проекте так же: в ветке <code>v4.4-branch</code> системы Zephyr строка <code>Fixes #…</code> есть в 34 из 400 последних коммитов.</p>
+<p><strong>Закрыть без правки.</strong> Не каждую задачу нужно делать. Рядом с кнопкой <strong>Close issue</strong> есть стрелка, там выбирают причину: сделано, делать не будем (<code>not planned</code>) или такая задача уже есть (<code>duplicate</code>). В комментарии напишите почему: через год это спросят снова.</p>
+<aside class="co co-note"><p><strong>На работе вместо Issues</strong> может быть Jira, YouTrack, Redmine или Issues в GitLab. Правило одно: номер задачи пишут в ветке и в коммите, например <code>KLIMAT-42: исправлен расчёт влажности</code>.</p></aside>
+<span id="b-s67"></span>
+<h2 id="6-7-plan-milestone-i-sub-issues">6.7 План: milestone и sub-issues<a aria-label="Ссылка на раздел" class="hl" href="#6-7-plan-milestone-i-sub-issues">#</a></h2>
+<p>Запишем всё, чего не хватает до версии 1.0.0. Каждая строка – отдельная задача:</p>
+<div class="tw"><table><thead><tr><th>№</th><th>Задача</th><th>Метка</th><th>Когда сделаем</th></tr></thead><tbody><tr><td>3</td><td>Кнопка B1: после третьего нажатия мигание ломается</td><td>bug</td><td>глава 8</td></tr><tr><td>6</td><td>Собирать прошивку на GitHub после каждого push</td><td>enhancement</td><td>глава 7</td></tr><tr><td>7</td><td>Показывать версию прошивки в терминале</td><td>enhancement</td><td>глава 8</td></tr><tr><td>8</td><td>Поддержать ещё две платы: G071RB и H743ZI2</td><td>enhancement</td><td>глава 7</td></tr></tbody></table></div>
+<p><strong>Milestone</strong> (веха) – список задач к одному сроку. <strong>Issues &gt; Milestones &gt; New milestone</strong>: название <code>v1.0.0</code>, дата в <strong>Due date</strong>. Затем в задачах 3, 6 и 7 выберите его справа. Полоса готовности считается сама.</p>
+<figure id="p-21f3671f"><img alt="Рис. 7. Поля справа от задачи, внизу Milestone. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="960" loading="lazy" src="../img/21f3671f77ee48.webp" style="max-width:min(100%,208px)" width="640"/><figcaption>Рис. 7. Поля справа от задачи, внизу Milestone. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
+<p><strong>Sub-issues</strong> – части одной большой задачи. Откройте задачу 8, под описанием нажмите <strong>Create sub-issue</strong> и заведите две:</p>
+<ul><li>
+#9 «G071RB: тактирование 64 МГц и выводы»;
+</li><li>
+#10 «H743ZI2: тактирование 400 МГц и выводы».
+</li></ul>
+<figure id="p-41c9ab2e"><img alt="Рис. 8. Большая задача и её части. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="510" loading="lazy" src="../img/41c9ab2e41315e.webp" style="max-width:min(100%,566px)" width="1780"/><figcaption>Рис. 8. Большая задача и её части. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Что взять</th><th>Когда</th></tr></thead><tbody><tr><td>Список <code>- [ ]</code> в описании</td><td>Мелкие шаги, обсуждать нечего</td></tr><tr><td>Sub-issues</td><td>Каждая часть – отдельная работа, её можно отдать другому человеку</td></tr><tr><td>Milestone</td><td>Всё, что должно войти в выпуск</td></tr></tbody></table></div>
+<aside class="co co-task"><p><strong>Хороший размер задачи</strong> – от часа до двух дней. «Сделать прошивку» никогда не закроется. «Читать температуру из BME280 раз в секунду» закроется в среду.</p></aside>
+<span id="b-s68"></span>
+<h2 id="6-8-doska-projects">6.8 Доска Projects<a aria-label="Ссылка на раздел" class="hl" href="#6-8-doska-projects">#</a></h2>
+<p>Список отвечает на вопрос «что надо сделать». Доска показывает, что происходит сейчас.</p>
+<ol><li>
+Откройте свой профиль, вкладку <strong>Projects</strong>, нажмите <strong>New project</strong>.
+</li><li>
+В разделе <strong>Start from scratch</strong> выберите <strong>Board</strong>, назовите «blink_f446: план», нажмите <strong>Create project</strong>.
+</li><li>
+Внизу колонки нажмите <strong>+</strong>, наберите <code>#</code>, выберите репозиторий и задачу.
+</li><li>
+В репозитории откройте вкладку <strong>Projects</strong> и нажмите <strong>Link a project</strong>: доска появится рядом с кодом.
+</li></ol>
+<figure><img alt="Рис. 9. Доска нашего проекта. Рисунок сделан по образцу GitHub." decoding="async" height="891" loading="lazy" src="../img/4b7ef9dce79812.webp" style="max-width:min(100%,702px)" width="1770"/><figcaption>Рис. 9. Доска нашего проекта. Рисунок сделан по образцу GitHub.</figcaption></figure>
+<p>Карточки перетаскивают мышью. Три правила, чтобы доска не врала:</p>
+<ul><li>
+в <strong>In Progress</strong> не больше двух карточек. Три начатых дела не приносят пользы, одно законченное приносит;
+</li><li>
+карточку двигают тогда, когда что-то изменилось на самом деле;
+</li><li>
+раз в неделю просматривают <strong>Todo</strong> и закрывают то, что уже не нужно.
+</li></ul>
+<p><strong>Что делается само.</strong> Закрыли задачу или влили pull request – карточка уедет в <strong>Done</strong>, это включено сразу. Чтобы новые задачи попадали на доску без вас: <strong>⋯ &gt; Workflows &gt; Auto-add to project &gt; Edit</strong>, выберите репозиторий, в фильтре напишите <code>is:issue</code>, нажмите <strong>Save and turn on workflow</strong>. В бесплатном аккаунте такое правило может быть одно.</p>
+<p><strong>Другие виды.</strong> Те же задачи можно показать таблицей или на шкале времени: <strong>New view</strong>, потом <strong>View &gt; Layout</strong>. В таблице удобно заполнять свои поля, например Priority (срочность) или оценку в часах.</p>
+<figure id="p-ccc1dcf1"><img alt="Рис. 10. Таблица. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="849" loading="lazy" src="../img/ccc1dcf1a6d7cd.webp" style="max-width:min(100%,680px)" width="1800"/><figcaption>Рис. 10. Таблица. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
+<figure id="p-41f17c4c"><img alt="Рис. 11. Шкала времени, Roadmap. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="688" loading="lazy" src="../img/41f17c4ce5a0a8.webp" style="max-width:min(100%,680px)" width="1800"/><figcaption>Рис. 11. Шкала времени, Roadmap. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
+<aside class="co co-note"><p><strong>Доска попроще.</strong> В ноябре 2026 года доска появилась и прямо на вкладке Issues: новый вид (view), затем <strong>View options &gt; Board</strong>. Вместе с ней у задач появились статусы: Backlog, Todo, In progress, In review, Done. Пока это пробная версия, она может измениться.</p></aside>
+<span id="b-s69"></span>
+<h2 id="6-9-poisk-po-zadacham">6.9 Поиск по задачам<a aria-label="Ссылка на раздел" class="hl" href="#6-9-poisk-po-zadacham">#</a></h2>
+<p>Строка над списком понимает условия. Пробел значит «и».</p>
+<div class="tw"><table><thead><tr><th>Запрос</th><th>Что найдёт</th></tr></thead><tbody><tr><td><code>is:open label:bug</code></td><td>Открытые ошибки</td></tr><tr><td><code>is:open no:assignee</code></td><td>Никто не взял</td></tr><tr><td><code>is:open milestone:v1.0.0</code></td><td>Что осталось до выпуска</td></tr><tr><td><code>is:open -label:hardware</code></td><td>Всё, кроме проблем с платой</td></tr><tr><td><code>is:open linked:pr</code></td><td>Исправление уже в пути</td></tr><tr><td><code>is:closed reason:"not planned"</code></td><td>Решили не делать</td></tr><tr><td><code>(label:bug OR label:question) no:assignee</code></td><td>Два условия на выбор</td></tr><tr><td><code>sort:updated-desc</code></td><td>Сначала то, где было движение</td></tr></tbody></table></div>
+<p>Запрос попадает в адрес страницы. Его можно сохранить в закладках или отправить коллеге.</p>
+<span id="b-s610"></span>
+<h2 id="6-10-chuzhie-issues-nayti-otvet-i-napisat-avtoru">6.10 Чужие Issues: найти ответ и написать автору<a aria-label="Ссылка на раздел" class="hl" href="#6-10-chuzhie-issues-nayti-otvet-i-napisat-avtoru">#</a></h2>
+<h3 id="do-togo-kak-vzyat-biblioteku">До того как взять библиотеку<a aria-label="Ссылка на раздел" class="hl" href="#do-togo-kak-vzyat-biblioteku">#</a></h3>
+<p>Загляните в её Issues. Сколько там открытых ошибок? Отвечает ли автор? Когда был последний ответ? Пять минут чтения иногда экономят неделю.</p>
+<h3 id="nayti-otvet">Найти ответ<a aria-label="Ссылка на раздел" class="hl" href="#nayti-otvet">#</a></h3>
+<ul><li>
+Уберите из строки поиска <code>is:open</code>: решённые вопросы лежат в закрытых задачах.
+</li><li>
+Ищите имя функции (<code>HAL_I2C_Master_Transmit</code>), код ошибки или кусок сообщения в кавычках, а не «не работает I2C».
+</li><li>
+Добавьте серию чипа. Блок I2C у F4 старый, у G0 и H7 новый, и ошибки у них разные.
+</li></ul>
+<p>Где искать: <a href="https://github.com/STMicroelectronics/STM32CubeF4/issues" rel="noopener noreferrer" target="_blank">STM32CubeF4</a>, <a href="https://github.com/STMicroelectronics/stm32f4xx-hal-driver/issues" rel="noopener noreferrer" target="_blank">stm32f4xx-hal-driver</a>, <a href="https://github.com/zephyrproject-rtos/zephyr/issues" rel="noopener noreferrer" target="_blank">Zephyr</a>, <a href="https://github.com/FreeRTOS/FreeRTOS-Kernel/issues" rel="noopener noreferrer" target="_blank">FreeRTOS-Kernel</a>.</p>
+<h3 id="napisat-samim">Написать самим<a aria-label="Ссылка на раздел" class="hl" href="#napisat-samim">#</a></h3>
+<p>Нашли свою ошибку в чужих задачах? Поставьте 👍 первому сообщению. Комментарий пишите, если есть новое: другая плата, другая версия.</p>
+<p>Не нашли – создайте задачу. Пишут по-английски, коротко. Наш отчёт выглядел бы так:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Button B1: blinking breaks after the third press
+
+Board: NUCLEO-F446RE
+Firmware: e655168, arm-none-eabi-gcc 13.2
+
+Steps to reproduce:
+1. Flash the board, open a terminal at 115200 baud.
+2. Press B1 three times, one second apart.
+
+Expected: the period goes 500, 200, 1000 and back to 500 ms.
+Actual: the period becomes 0 ms, the terminal is flooded with lines.
+Reproducible: always.</code></pre></div>
+<div class="tw"><table><thead><tr><th>Слова из чужих задач</th><th>Что значат</th></tr></thead><tbody><tr><td>steps to reproduce</td><td>как повторить</td></tr><tr><td>expected / actual behavior</td><td>что должно быть / что вышло</td></tr><tr><td>it hangs</td><td>зависает</td></tr><tr><td>cannot reproduce</td><td>повторить не получается</td></tr><tr><td>minimal example</td><td>самая короткая программа с этой ошибкой</td></tr><tr><td>workaround</td><td>обходной путь, пока не исправили</td></tr><tr><td>regression</td><td>раньше работало, в новой версии сломалось</td></tr><tr><td>stale</td><td>давно без движения, скоро закроют</td></tr></tbody></table></div>
+<aside class="co co-task"><p><strong>Минимальный пример</strong> сначала нужен вам. Уберите из программы всё, без чего ошибка остаётся. Часто причина находится раньше, чем вы допишете отчёт.</p></aside>
+<span id="b-s611"></span>
+<h2 id="6-11-markdown-dlya-inzhenera">6.11 Markdown для инженера<a aria-label="Ссылка на раздел" class="hl" href="#6-11-markdown-dlya-inzhenera">#</a></h2>
+<p>Основы были в главе 3. Здесь то, что пригодится в задачах и README. Всё это обычный текст: изменения видны в diff, рисовать в отдельной программе не нужно.</p>
+<p><strong>Схемы.</strong> GitHub рисует их сам из текста на языке Mermaid:</p>
+<figure><img alt="Рис. 12. Состояния кнопки и обмен по I2C. Нарисовано библиотекой Mermaid из текста слева." decoding="async" height="1133" loading="lazy" src="../img/c6d4ae9899e1b4.webp" style="max-width:min(100%,702px)" width="1770"/><figcaption>Рис. 12. Состояния кнопки и обмен по I2C. Нарисовано библиотекой Mermaid из текста слева.</figcaption></figure>
+<p><strong>Предупреждения, формулы, сворачиваемый текст:</strong></p>
+<figure><img alt="Рис. 13. Слева текст, справа результат. Рисунок сделан по образцу GitHub." decoding="async" height="1130" loading="lazy" src="../img/f717d1cb5d3060.webp" style="max-width:min(100%,702px)" width="1770"/><figcaption>Рис. 13. Слева текст, справа результат. Рисунок сделан по образцу GitHub.</figcaption></figure>
+<p>Предупреждений пять видов: <code>NOTE</code>, <code>TIP</code>, <code>IMPORTANT</code>, <code>WARNING</code>, <code>CAUTION</code>. Последнее для случаев, когда можно сжечь плату.</p>
+<div class="tw"><table><thead><tr><th>Что</th><th>Как написать</th></tr></thead><tbody><tr><td>Код с подсветкой</td><td>три обратные кавычки и <code>c</code></td></tr><tr><td>Позвать человека</td><td><code>@vash-kollega</code>, ему придёт уведомление</td></tr><tr><td>Ссылка на задачу или коммит</td><td><code>#3</code>, <code>e655168</code>. Работает в задачах и комментариях, в README нет</td></tr><tr><td>Сноска</td><td><code>[^1]</code> в тексте, <code>[^1]: пояснение</code> внизу</td></tr><tr><td>Корпус прибора в 3D</td><td>блок <code>stl</code> с текстовой моделью, её можно вращать мышью</td></tr></tbody></table></div>
+<span id="b-s612"></span>
+<h2 id="6-12-discussions-wiki-uvedomleniya">6.12 Discussions, Wiki, уведомления<a aria-label="Ссылка на раздел" class="hl" href="#6-12-discussions-wiki-uvedomleniya">#</a></h2>
+<div class="tw"><table><thead><tr><th>Место</th><th>Для чего</th><th>Как включить</th></tr></thead><tbody><tr><td>Issues</td><td>Дело, которое можно закончить</td><td>Уже есть</td></tr><tr><td>Discussions</td><td>Вопросы и разговоры, как на форуме</td><td>Settings &gt; General &gt; Features</td></tr><tr><td>Wiki</td><td>Длинные описания: методика проверки, журнал измерений</td><td>Вкладка Wiki. В бесплатном аккаунте только для открытых репозиториев</td></tr></tbody></table></div>
+<p>Wiki – это второй репозиторий Git рядом с основным. Его можно скачать и править у себя:</p>
+<div blink_f446.wiki.git"="" class="code" data-copy="git clone &lt;a href=" github.com="" https:="" rel="noopener noreferrer" target="_blank" vash-login="">github.com/vash-login/blink_f446.wiki.git
+ls blink_f446.wiki"&gt;<div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git clone https://github.com/vash-login/blink_f446.wiki.git</span>
+<span class="go">Cloning into 'blink_f446.wiki'...</span>
+<span class="go">Receiving objects: 100% (3/3), done.</span>
+<span class="ps">$ </span><span class="cmd">ls blink_f446.wiki</span>
+<span class="go">Home.md</span></code></pre></div>
+<aside class="co co-task"><p><strong>Для прошивки удобнее папка </strong><code><strong>docs</strong></code><strong> в самом проекте.</strong> Описание меняется тем же коммитом, что и код, и всегда ему соответствует.</p></aside>
+<h3 id="uvedomleniya">Уведомления<a aria-label="Ссылка на раздел" class="hl" href="#uvedomleniya">#</a></h3>
+<p>Они приходят в колокольчик на сайте и на почту. Что именно приходит, решает кнопка <strong>Watch</strong> на странице проекта:</p>
+<div class="tw"><table><thead><tr><th>Вариант</th><th>О чём сообщит</th></tr></thead><tbody><tr><td>Participating and @mentions</td><td>Только о том, где вы участвуете</td></tr><tr><td>All Activity</td><td>Обо всём</td></tr><tr><td>Ignore</td><td>Ни о чём</td></tr><tr><td>Custom</td><td>О том, что выберете: Issues, Pull requests, Releases</td></tr></tbody></table></div>
+<p><strong>Полезный приём.</strong> Откройте <a href="https://github.com/STMicroelectronics/STM32CubeF4" rel="noopener noreferrer" target="_blank">STM32CubeF4</a> и выберите <strong>Watch &gt; Custom &gt; Releases</strong>. GitHub напишет, когда ST выпустит новую версию библиотеки.</p>
+<p><strong>С телефона.</strong> В приложении GitHub Mobile можно читать задачи, отвечать и одобрять pull request. Русского языка в нём нет.</p>
+<p><strong>Готовые ответы.</strong> Если одно и то же приходится писать часто, сохраните: <strong>Settings &gt; Saved replies</strong>. Например: «Спасибо! Какая версия? Её покажет команда <code>git describe --always --dirty</code>».</p>
+<span id="b-s613"></span>
+<h2 id="6-13-to-zhe-samoe-iz-drugih-programm">6.13 То же самое из других программ<a aria-label="Ссылка на раздел" class="hl" href="#6-13-to-zhe-samoe-iz-drugih-programm">#</a></h2>
+<div class="tw"><table><thead><tr><th>Действие</th><th>GitHub Desktop</th><th>Команда gh</th></tr></thead><tbody><tr><td>Создать задачу</td><td>Repository &gt; Create Issue on GitHub</td><td><code>gh issue create</code></td></tr><tr><td>Список ошибок</td><td>на сайте</td><td><code>gh issue list --label bug</code></td></tr><tr><td>Прочитать</td><td>на сайте</td><td><code>gh issue view 3</code></td></tr><tr><td>Ветка для задачи</td><td>на сайте</td><td><code>gh issue develop 3 --name 3-button-period --checkout</code></td></tr><tr><td>Закрыть как ненужную</td><td>на сайте</td><td><code>gh issue close 3 --reason "not planned"</code></td></tr></tbody></table></div>
+<p>Ветку для задачи можно сделать и на сайте, ссылкой <strong>Create a branch</strong>. Имя впишите сами латиницей, начните его с номера задачи.</p>
+<figure id="p-a17aa953"><img alt="Рис. 14. Ветка прямо из задачи. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="220" loading="lazy" src="../img/a17aa95331ab89.webp" style="max-width:min(100%,362px)" width="706"/><figcaption>Рис. 14. Ветка прямо из задачи. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
+<span id="b-s614"></span>
+<h2 id="6-14-zadanie">6.14 Задание<a aria-label="Ссылка на раздел" class="hl" href="#6-14-zadanie">#</a></h2>
+<ol><li>
+Заведите задачу про кнопку B1. Повторите ошибку на плате: после третьего нажатия светодиод должен гореть тускло.
+</li><li>
+Заведите задачу про формы. Сделайте ветку, скопируйте файлы, откройте pull request со словом <code>Closes</code> и влейте его.
+</li><li>
+Создайте ещё одну задачу, уже через форму.
+</li><li>
+Заведите задачи из плана, milestone <code>v1.0.0</code> и две части для задачи о платах.
+</li><li>
+Сделайте доску, добавьте на неё задачи, включите Auto-add.
+</li><li>
+Найдите в Issues проекта, который используете, задачу со словом из вашей последней ошибки.
+</li><li>
+Подпишитесь на выпуски STM32CubeF4.
+</li></ol>
+<p><strong>Как понять, что получилось</strong></p>
+<ul><li>
+Задача про формы закрыта, хотя кнопку Close вы не нажимали. Справа в ней виден pull request.
+</li><li>
+<strong>New issue</strong> предлагает «Ошибка в прошивке» и «Идея».
+</li><li>
+У milestone написано, что готово 0 %.
+</li><li>
+Новая задача сама появляется на доске.
+</li></ul>
+<p>Ошибку с кнопкой пока не исправляйте. В главе 8 на ней научимся искать виновный коммит.</p>
+<span id="b-s615"></span>
+<h2 id="6-15-chastye-oshibki">6.15 Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#6-15-chastye-oshibki">#</a></h2>
+<div class="tw"><table><thead><tr><th>Что вы видите</th><th>Почему</th><th>Что делать</th></tr></thead><tbody><tr><td>Новой формы нет в списке</td><td>Файл ещё в ветке, не в <code>main</code></td><td>Влить pull request</td></tr><tr><td><code>labels are too similar</code></td><td>Русские подписи без <code>id</code></td><td>Добавить <code>id</code> латиницей</td></tr><tr><td><code>options must not include booleans</code></td><td>В списке ответов <code>yes</code> или <code>no</code> без кавычек</td><td>Взять в кавычки: <code>"yes"</code></td></tr><tr><td>Форму отправили пустой</td><td>Репозиторий закрытый, <code>required</code> не действует</td><td>Спросить в комментарии</td></tr><tr><td>Форма не поставила метку</td><td>Такой метки в репозитории нет</td><td>Создать её: Issues &gt; Labels</td></tr><tr><td>Задача не закрылась после слияния</td><td>Слили не в главную ветку, или между словом и номером есть лишнее: <code>Closes задачу #4</code></td><td>Закрыть вручную, дальше писать <code>Closes #4</code></td></tr><tr><td>Закрылась чужая задача</td><td>Перепутан номер</td><td>Кнопка Reopen issue</td></tr><tr><td><code>.elf</code> не прикрепляется</td><td>Такого типа нет в списке</td><td>Упаковать в <code>.zip</code></td></tr><tr><td>Старые задачи не попали на доску</td><td>Auto-add видит только новые и изменённые</td><td>Добавить вручную через <code>#</code></td></tr><tr><td>Нет вкладки Issues</td><td>Выключена</td><td>Settings &gt; General &gt; Features &gt; Issues</td></tr></tbody></table></div>
+<span id="b-s616"></span>
+<h2 id="6-16-proverte-sebya">6.16 Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#6-16-proverte-sebya">#</a></h2>
+<ol><li>
+Чем Issue отличается от pull request?
+</li><li>
+Какие пять ответов нужны в отчёте об ошибке?
+</li><li>
+Что значит <code>-dirty</code> в конце версии?
+</li><li>
+Почему первая задача в проекте получила номер 3?
+</li><li>
+Зачем полям формы <code>id</code>?
+</li><li>
+Чем <code>Closes #4</code> отличается от <code>#4</code>?
+</li><li>
+Когда брать milestone, а когда sub-issues?
+</li><li>
+Экран 128 точек, буква 8 точек. Сколько букв поместится и сколько нарисует функция со знаком <code>&lt;=</code>?
+</li></ol>
+<aside class="co co-task"><p><strong>Ответы.</strong> 1. Issue говорит, что сделать, pull request приносит готовую правку. 2. На чём, какая версия, как повторить, что должно быть, что происходит. 3. В файлах есть правки без коммита. 4. Номера общие с pull request, первые два заняты. 5. Чтобы поля различались: из русской подписи <code>id</code> не получается. 6. Первое закроет задачу, второе только поставит ссылку. 7. Milestone собирает всё к выпуску, sub-issues делят одну большую задачу. 8. Поместится 16, нарисует 15.</p></aside>
+<p><strong>Что дальше.</strong> Уровень 2 закончен: ветки, pull request и задачи есть, можно работать вдвоём. В главе 7 GitHub начнёт работать за нас: соберёт прошивку после каждого push и проверит её.</p>
+<span id="b-s617"></span>
+<h2 id="6-17-istochniki">6.17 Источники<a aria-label="Ссылка на раздел" class="hl" href="#6-17-istochniki">#</a></h2>
+<ul><li>
+Документация GitHub на русском: <a href="https://docs.github.com/ru/issues/tracking-your-work-with-issues/learning-about-issues/about-issues" rel="noopener noreferrer" target="_blank">об Issues</a>, <a href="https://docs.github.com/ru/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue" rel="noopener noreferrer" target="_blank">как связать pull request с задачей</a>, <a href="https://docs.github.com/ru/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms" rel="noopener noreferrer" target="_blank">устройство форм</a>, <a href="https://docs.github.com/ru/issues/using-labels-and-milestones-to-track-work/managing-labels" rel="noopener noreferrer" target="_blank">метки</a>, <a href="https://docs.github.com/ru/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests" rel="noopener noreferrer" target="_blank">поиск</a>, <a href="https://docs.github.com/ru/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects" rel="noopener noreferrer" target="_blank">о Projects</a>, <a href="https://docs.github.com/ru/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax" rel="noopener noreferrer" target="_blank">разметка текста</a>.
+</li><li>
+Новости GitHub, на английском: <a href="https://github.blog/changelog/2026-11-23-issue-statuses-and-repository-boards-are-in-public-preview" rel="noopener noreferrer" target="_blank">статусы задач и доска в репозитории</a>, <a href="https://github.blog/changelog/2026-11-11-issue-types-and-fields-are-available-for-personal-accounts/" rel="noopener noreferrer" target="_blank">виды задач в личных репозиториях</a>.
+</li><li>
+Язык схем: <a href="https://mermaid.js.org/intro/" rel="noopener noreferrer" target="_blank">Mermaid</a>, на английском.
+</li><li>
+Интерактивные упражнения GitHub, на английском: <a href="https://github.com/skills/communicate-using-markdown" rel="noopener noreferrer" target="_blank">Communicate using Markdown</a>, <a href="https://github.com/skills/introduction-to-repository-management" rel="noopener noreferrer" target="_blank">Introduction to repository management</a>.
+</li><li>
+Проекты: <a href="https://github.com/afiskon/stm32-ssd1306" rel="noopener noreferrer" target="_blank">stm32-ssd1306</a> (MIT), <a href="https://github.com/STMicroelectronics/stm32f4xx-hal-driver/tree/master/.github/ISSUE_TEMPLATE" rel="noopener noreferrer" target="_blank">формы ST</a>, <a href="https://github.com/odriverobotics/ODrive" rel="noopener noreferrer" target="_blank">ODrive</a> (MIT), <a href="https://github.com/zephyrproject-rtos/zephyr" rel="noopener noreferrer" target="_blank">Zephyr</a>.
+</li></ul>
+<p><em>Команды выполнены по-настоящему, Git 2.56.1. Вместо сайта GitHub отвечал локальный репозиторий, поэтому страницы сайта описаны по документации от декабря 2026 года, а рисунки «по образцу» сделаны нами. Формы проверены по схеме SchemaStore и по списку ошибок из документации, на сайт не загружались. Ошибка кнопки повторена в симуляторе Renode, на плате не проверялась. Команды gh сверены со справкой программы, но не запускались.</em></p>
+<footer class="lf"><button type="button" class="done" data-done="m02/6.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m02/5.html"><small>Назад</small>Pull request и ревью</a><a class="rn" href="../m10/2.html"><small>Дальше по маршруту</small>10.2 Сторожевые таймеры IWDG и WWDG, причина сброса</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#6-1-chto-takoe-issue">6.1 Что такое Issue</a></li><li class="l1"><a href="#6-2-kak-napisat-pro-oshibku">6.2 Как написать про ошибку</a></li><li class="l1"><a href="#6-3-sozdaem-pervuyu-zadachu">6.3 Создаём первую задачу</a></li><li class="l1"><a href="#6-4-metki-ispolnitel-tip">6.4 Метки, исполнитель, тип</a></li><li class="l1"><a href="#6-5-forma-dlya-otchetov">6.5 Форма для отчётов</a></li><li class="l2"><a href="#kak-u-st">Как у ST</a></li><li class="l1"><a href="#6-6-zakryt-zadachu-slovom-v-kommite">6.6 Закрыть задачу словом в коммите</a></li><li class="l1"><a href="#6-7-plan-milestone-i-sub-issues">6.7 План: milestone и sub-issues</a></li><li class="l1"><a href="#6-8-doska-projects">6.8 Доска Projects</a></li><li class="l1"><a href="#6-9-poisk-po-zadacham">6.9 Поиск по задачам</a></li><li class="l1"><a href="#6-10-chuzhie-issues-nayti-otvet-i-napisat-avtoru">6.10 Чужие Issues: найти ответ и написать автору</a></li><li class="l2"><a href="#do-togo-kak-vzyat-biblioteku">До того как взять библиотеку</a></li><li class="l2"><a href="#nayti-otvet">Найти ответ</a></li><li class="l2"><a href="#napisat-samim">Написать самим</a></li><li class="l1"><a href="#6-11-markdown-dlya-inzhenera">6.11 Markdown для инженера</a></li><li class="l1"><a href="#6-12-discussions-wiki-uvedomleniya">6.12 Discussions, Wiki, уведомления</a></li><li class="l2"><a href="#uvedomleniya">Уведомления</a></li><li class="l1"><a href="#6-13-to-zhe-samoe-iz-drugih-programm">6.13 То же самое из других программ</a></li><li class="l1"><a href="#6-14-zadanie">6.14 Задание</a></li><li class="l1"><a href="#6-15-chastye-oshibki">6.15 Частые ошибки</a></li><li class="l1"><a href="#6-16-proverte-sebya">6.16 Проверьте себя</a></li><li class="l1"><a href="#6-17-istochniki">6.17 Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?b3b30fbb"></script>
+</body>
+</html>

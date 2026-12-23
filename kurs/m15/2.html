@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15.2 Установка ESP-IDF и первая программа · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?b3b30fbb">
+<link rel="stylesheet" href="../assets/web.css?b3b30fbb">
+<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="15.2 Установка ESP-IDF и первая программа">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../road.html">Маршрут</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">15 ESP32</a><p>Уровень 1: основы</p><ol><li data-l="m15/1.html"><a href="../m15/1.html"><span>15.1</span>Что такое ESP32: чип, модуль, плата, запуск</a></li><li data-l="m15/2.html"><a href="../m15/2.html" aria-current="page"><span>15.2</span>Установка ESP-IDF и первая программа</a></li><li data-l="m15/3.html"><a href="../m15/3.html"><span>15.3</span>Выводы, кнопка, прерывания и таймер</a></li><li data-l="m15/4.html"><a href="../m15/4.html"><span>15.4</span>UART и свои команды</a></li><li data-l="m15/5.html"><a href="../m15/5.html"><span>15.5</span>Измеряем напряжение и управляем яркостью: АЦП и ШИМ</a></li></ol><p>Уровень 2: практика</p><ol><li class="soon"><div><span>15.6</span>I2C и SPI: датчик BME280</div></li><li class="soon"><div><span>15.7</span>FreeRTOS на двух ядрах</div></li><li class="soon"><div><span>15.8</span>Память: разделы flash, NVS, файлы</div></li><li class="soon"><div><span>15.9</span>Wi-Fi</div></li><li class="soon"><div><span>15.10</span>HTTP: страница на плате и запросы наружу</div></li><li class="soon"><div><span>15.11</span>MQTT</div></li><li class="soon"><div><span>15.12</span>Bluetooth LE</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>15.13</span>Обновление по воздуху (OTA)</div></li><li class="soon"><div><span>15.14</span>Глубокий сон и питание от батареи</div></li><li class="soon"><div><span>15.15</span>Безопасность: TLS, подпись, шифрование flash</div></li><li class="soon"><div><span>15.16</span>Поиск ошибок: Guru Meditation, дамп, JTAG</div></li><li class="soon"><div><span>15.17</span>ESP32 вместе с STM32</div></li><li class="soon"><div><span>15.18</span>Другие чипы: S3, C3, C6 и перенос программы</div></li></ol><p>Большой проект: климатическая станция</p><ol><li class="soon"><div><span>15.Э1</span>Каркас: светодиод состояния и кнопка</div></li><li class="soon"><div><span>15.Э2</span>Датчик BME280</div></li><li class="soon"><div><span>15.Э3</span>Логика: порог, гистерезис, реле</div></li><li class="soon"><div><span>15.Э4</span>Задачи FreeRTOS</div></li><li class="soon"><div><span>15.Э5</span>Настройки в NVS и команды</div></li><li class="soon"><div><span>15.Э6</span>Wi-Fi и первая настройка с телефона</div></li><li class="soon"><div><span>15.Э7</span>Веб-страница и JSON</div></li><li class="soon"><div><span>15.Э8</span>MQTT</div></li><li class="soon"><div><span>15.Э9</span>Обновление по воздуху</div></li><li class="soon"><div><span>15.Э10</span>Связь с STM32 по Modbus</div></li><li class="soon"><div><span>15.Э11</span>Надёжность</div></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">ESP32</a><span>15.2</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>30 мин чтения</span></p>
+<h1>Установка ESP-IDF и первая программа</h1><dl class="pass"><div><dt>Что знать до урока</dt><dd>Урок 15.1. Урок 3 модуля 01: переменные, условия, циклы и функции на C</dd></div><div><dt>Что понадобится</dt><dd>Плата ESP32, USB-кабель с проводами данных, компьютер с Windows 10 или 11, около 5 ГБ на диске. Для ESP32-DevKitC ещё светодиод и резистор 330 Ом</dd></div><div><dt>Что получится</dt><dd>Своя программа мигает светодиодом и пишет о себе на экран компьютера</dd></div><div><dt>Как проверено</dt><dd>Обе программы собраны в ESP-IDF 6.1.1 без предупреждений и запущены в эмуляторе QEMU от Espressif. На настоящей плате не проверялись. Шаги установки в Windows описаны по документации Espressif, на вашем компьютере мы их не выполняли</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#o-chem-etot-urok">О чём этот урок</a></li><li class="l1"><a href="#chto-my-stavim-i-zachem">Что мы ставим и зачем</a></li><li class="l1"><a href="#ustanovka-v-windows">Установка в Windows</a></li><li class="l2"><a href="#shag-1-ustanovschik-eim">Шаг 1. Установщик EIM</a></li><li class="l2"><a href="#shag-2-esp-idf">Шаг 2. ESP-IDF</a></li><li class="l2"><a href="#shag-3-drayver-mosta-usb-uart">Шаг 3. Драйвер моста USB–UART</a></li><li class="l2"><a href="#shag-4-terminal-esp-idf">Шаг 4. Терминал ESP-IDF</a></li><li class="l2"><a href="#shag-5-papka-dlya-proektov">Шаг 5. Папка для проектов</a></li><li class="l2"><a href="#shag-6-redaktor-koda">Шаг 6. Редактор кода</a></li><li class="l1"><a href="#pervaya-sborka-gotovyy-primer">Первая сборка: готовый пример</a></li><li class="l1"><a href="#podklyuchaem-svetodiod">Подключаем светодиод</a></li><li class="l1"><a href="#svoya-programma">Своя программа</a></li><li class="l2"><a href="#iz-chego-sostoit-proekt">Из чего состоит проект</a></li><li class="l2"><a href="#programma-celikom">Программа целиком</a></li><li class="l2"><a href="#kazhdaya-stroka">Каждая строка</a></li><li class="l2"><a href="#sobiraem-i-zapuskaem">Собираем и запускаем</a></li><li class="l2"><a href="#kak-chitat-etot-vyvod">Как читать этот вывод</a></li><li class="l1"><a href="#lomaem-narochno">Ломаем нарочно</a></li><li class="l2"><a href="#polomka-1-vyvod-kotoryy-ne-umeet-byt-vyhodom">Поломка 1: вывод, который не умеет быть выходом</a></li><li class="l2"><a href="#polomka-2-cikl-bez-pauzy">Поломка 2: цикл без паузы</a></li><li class="l1"><a href="#nastroyki-bez-pravki-koda">Настройки без правки кода</a></li><li class="l1"><a href="#to-zhe-samoe-v-arduino">То же самое в Arduino</a></li><li class="l1"><a href="#bez-platy-zapusk-v-emulyatore">Без платы: запуск в эмуляторе</a></li><li class="l1"><a href="#uprazhneniya">Упражнения</a></li><li class="l1"><a href="#chastye-oshibki">Частые ошибки</a></li><li class="l1"><a href="#chto-zapomnit">Что запомнить</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
+<h2 id="o-chem-etot-urok"><span id="b-s1"></span>О чём этот урок<a aria-label="Ссылка на раздел" class="hl" href="#o-chem-etot-urok">#</a></h2>
+<p>Поставим инструменты, соберём готовый пример, затем напишем свою программу и разберём в ней каждую строку. Потом нарочно сломаем её двумя способами. Так вы узнаете, как выглядят самые частые ошибки, пока причина ещё известна.</p>
+<h2 id="chto-my-stavim-i-zachem"><span id="b-s2"></span>Что мы ставим и зачем<a aria-label="Ссылка на раздел" class="hl" href="#chto-my-stavim-i-zachem">#</a></h2>
+<p><strong>ESP-IDF</strong> – официальный набор от Espressif: компилятор, библиотеки для всех блоков чипа, FreeRTOS, программа записи, примеры. Он бесплатный. Буквы IDF значат IoT Development Framework.</p>
+<p class="tcap">Таблица 15.2.1. На чём ещё пишут для ESP32</p>
+<div class="tw"><table><thead><tr><th>Среда</th><th>Чем хороша</th><th>Чем плоха</th></tr></thead><tbody><tr><td><strong>ESP-IDF</strong></td><td>всё от производителя, видно каждую мелочь, так делают серийные приборы</td><td>нужно больше кода, сложнее начать</td></tr><tr><td>Arduino</td><td>первая программа за 10 минут, тысячи готовых библиотек</td><td>много скрыто: труднее понять, почему сломалось</td></tr><tr><td>MicroPython</td><td>пишешь на Python, без сборки</td><td>медленнее, меньше памяти остаётся</td></tr><tr><td>ESPHome</td><td>прибор для умного дома без программирования</td><td>только то, что предусмотрели авторы</td></tr></tbody></table></div>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему здесь ESP-IDF</p><p>Arduino для ESP32 построен поверх ESP-IDF. Кто понял ESP-IDF, легко прочитает и скетч Arduino. Наоборот не получается: в большом проекте всё равно придётся разбираться с задачами, памятью и разделами flash. Как та же мигалка выглядит в Arduino, посмотрим в конце урока.</p></aside>
+<h2 id="ustanovka-v-windows"><span id="b-s3"></span>Установка в Windows<a aria-label="Ссылка на раздел" class="hl" href="#ustanovka-v-windows">#</a></h2>
+<h3 id="shag-1-ustanovschik-eim">Шаг 1. Установщик EIM<a aria-label="Ссылка на раздел" class="hl" href="#shag-1-ustanovschik-eim">#</a></h3>
+<p>Программа установки называется <strong>EIM</strong>, ESP-IDF Installation Manager. Откройте «Терминал» или PowerShell и выполните:</p>
+<div class="code"><div class="code-h"><span>PowerShell</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>winget install Espressif.EIM</code></pre></div>
+<p><code>winget</code> – встроенный в Windows установщик программ. Если он не сработал, скачайте EIM со страницы <a href="https://dl.espressif.com/dl/eim/" rel="noopener noreferrer" target="_blank">dl.espressif.com/dl/eim</a>.</p>
+<h3 id="shag-2-esp-idf">Шаг 2. ESP-IDF<a aria-label="Ссылка на раздел" class="hl" href="#shag-2-esp-idf">#</a></h3>
+<ol><li>
+Запустите EIM из меню «Пуск». В окне выберите <strong>New Installation → Start Installation</strong>.
+</li></ol>
+<figure id="p-ed401909"><img alt="Первое окно EIM. При первой установке левой половины не будет" decoding="async" height="843" loading="lazy" src="../img/ed401909baf0fa.webp" style="max-width:min(100%,544px)" width="1187"/><figcaption>Рис. 15.2.1. Первое окно EIM. При первой установке левой половины не будет<br/>Источник: <a href="https://github.com/espressif/esp-idf/tree/v6.1.1/docs/_static" rel="noopener noreferrer" target="_blank">Espressif Systems, ESP-IDF</a>, Apache-2.0</figcaption></figure>
+<ol start="2"><li>
+Выберите <strong>Easy Installation</strong>. Это последняя стабильная версия с обычными настройками.
+</li></ol>
+<figure id="p-8757659a"><img alt="Выбор способа установки" decoding="async" height="1224" loading="lazy" src="../img/8757659a0be379.webp" style="max-width:min(100%,544px)" width="1800"/><figcaption>Рис. 15.2.2. Выбор способа установки<br/>Источник: <a href="https://github.com/espressif/esp-idf/tree/v6.1.1/docs/_static" rel="noopener noreferrer" target="_blank">Espressif Systems, ESP-IDF</a>, Apache-2.0</figcaption></figure>
+<ol start="3"><li>
+EIM проверит, есть ли Git и Python, и предложит поставить недостающее. Соглашайтесь.
+</li><li>
+Нажмите <strong>Start Installation</strong> и подождите. На снимке из документации EIM обещает от 10 до 45 минут и 3,5 ГБ.
+</li></ol>
+<figure id="p-bf911a1f"><img alt="Последняя проверка перед установкой. Номер версии у вас будет новее" decoding="async" height="930" loading="lazy" src="../img/bf911a1f80c9b9.webp" style="max-width:min(100%,544px)" width="1367"/><figcaption>Рис. 15.2.3. Последняя проверка перед установкой. Номер версии у вас будет новее<br/>Источник: <a href="https://github.com/espressif/esp-idf/tree/v6.1.1/docs/_static" rel="noopener noreferrer" target="_blank">Espressif Systems, ESP-IDF</a>, Apache-2.0</figcaption></figure>
+<aside class="co co-note"><p class="co-t">К сведению. Про версию</p><p>Уроки написаны для <strong>ESP-IDF 6.1.1</strong>, стабильной на декабрь 2026 года. Если EIM предложит более новую 6.x, скорее всего, всё соберётся. Если что-то не собирается, поставьте точно 6.1.1 через <strong>Custom Installation</strong>: разные версии могут стоять рядом. Примеры для версий 4.x и 5.x из интернета здесь часто не собираются: в 6.0 убрали старые драйверы.</p></aside>
+<h3 id="shag-3-drayver-mosta-usb-uart">Шаг 3. Драйвер моста USB–UART<a aria-label="Ссылка на раздел" class="hl" href="#shag-3-drayver-mosta-usb-uart">#</a></h3>
+<p>Подключите плату и откройте «Диспетчер устройств», раздел «Порты (COM и LPT)».</p>
+<figure id="p-1cbfe145"><img alt="Так выглядит плата с мостом CP2102 на порту COM3" decoding="async" height="438" loading="lazy" src="../img/1cbfe1456bed9d.webp" style="max-width:min(100%,362px)" width="456"/><figcaption>Рис. 15.2.4. Так выглядит плата с мостом CP2102 на порту COM3<br/>Источник: <a href="https://github.com/espressif/esp-idf/tree/v6.1.1/docs/_static" rel="noopener noreferrer" target="_blank">Espressif Systems, ESP-IDF</a>, Apache-2.0</figcaption></figure>
+<ul><li>
+Появился новый порт, например COM5. Запомните номер, он понадобится.
+</li><li>
+Появилось «неизвестное устройство». Нужен драйвер: для CP2102 с сайта Silicon Labs, для CH340 и CH9102 с сайта WCH. Берите драйверы только у производителя микросхемы.
+</li><li>
+Не появилось ничего. Почти всегда виноват кабель без проводов данных. Проверьте его телефоном: видит ли компьютер файлы.
+</li></ul>
+<h3 id="shag-4-terminal-esp-idf">Шаг 4. Терминал ESP-IDF<a aria-label="Ссылка на раздел" class="hl" href="#shag-4-terminal-esp-idf">#</a></h3>
+<p>Обычный PowerShell не знает, где лежит ESP-IDF. Нужное окно открывает EIM: <strong>Manage Installations → Open Dashboard</strong>, затем кнопка <strong>Open IDF Terminal</strong> у вашей версии.</p>
+<figure id="p-06e9ae02"><img alt="Кнопка, которая открывает терминал ESP-IDF" decoding="async" height="843" loading="lazy" src="../img/06e9ae0202b283.webp" style="max-width:min(100%,544px)" width="1205"/><figcaption>Рис. 15.2.5. Кнопка, которая открывает терминал ESP-IDF<br/>Источник: <a href="https://github.com/espressif/esp-idf/tree/v6.1.1/docs/_static" rel="noopener noreferrer" target="_blank">Espressif Systems, ESP-IDF</a>, Apache-2.0</figcaption></figure>
+<p>Проверьте в этом окне:</p>
+<div class="code"><div class="code-h"><span>Терминал ESP-IDF</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>idf.py --version</code></pre></div>
+<p>В ответ должна прийти строка с версией, например <code>ESP-IDF v6.1.1</code>.</p>
+<h3 id="shag-5-papka-dlya-proektov">Шаг 5. Папка для проектов<a aria-label="Ссылка на раздел" class="hl" href="#shag-5-papka-dlya-proektov">#</a></h3>
+<p>Рабочие проекты держим в <code>D:\ESP32</code>. Уроки и копии кода остаются в папке курса.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Русские буквы и пробелы в пути</p><p>Не собирайте проекты прямо в папке курса <code>15_ESP32\...\Код</code>. Компилятор и другие программы внутри ESP-IDF не всегда справляются с русскими буквами в пути. Ошибка при этом выглядит непонятно: «файл не найден», хотя он на месте. Скопируйте папку проекта в <code>D:\ESP32</code> и работайте там.</p></aside>
+<h3 id="shag-6-redaktor-koda">Шаг 6. Редактор кода<a aria-label="Ссылка на раздел" class="hl" href="#shag-6-redaktor-koda">#</a></h3>
+<p>Править код можно хоть в Блокноте, но удобнее в <strong>Visual Studio Code</strong>: он подсвечивает слова, находит опечатки и умеет переходить к описанию функции. Программа бесплатная.</p>
+<ol><li>
+Поставьте VS Code с сайта <a href="https://code.visualstudio.com/" rel="noopener noreferrer" target="_blank">code.visualstudio.com</a>.
+</li><li>
+Откройте вкладку расширений (<strong>Ctrl+Shift+X</strong>), найдите <strong>ESP-IDF</strong> от Espressif Systems и установите.
+</li><li>
+Нажмите <strong>Ctrl+Shift+P</strong>, наберите <code>ESP-IDF: Select Current ESP-IDF Version</code> и выберите свою версию. Расширение само находит то, что поставил EIM.
+</li><li>
+Откройте папку проекта через <strong>File → Open Folder</strong>.
+</li></ol>
+<p>Внизу окна появятся кнопки: выбрать порт, собрать, записать, открыть монитор. Они выполняют те же команды <code>idf.py</code>, что и в уроке. Сначала пройдите урок в терминале: так видно, что происходит, и ошибки читать проще. Потом пользуйтесь тем, что удобнее.</p>
+<h2 id="pervaya-sborka-gotovyy-primer"><span id="b-s10"></span>Первая сборка: готовый пример<a aria-label="Ссылка на раздел" class="hl" href="#pervaya-sborka-gotovyy-primer">#</a></h2>
+<p>Начнём с чужого примера. Если он не заработает, значит, дело в установке или в плате, а не в вашем коде.</p>
+<div class="code"><div class="code-h"><span>Терминал ESP-IDF</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>mkdir D:\ESP32
+cd D:\ESP32
+Copy-Item -Recurse $env:IDF_PATH\examples\get-started\hello_world .
+cd hello_world
+idf.py set-target esp32
+idf.py build
+idf.py -p COM5 flash monitor</code></pre></div>
+<p>Вместо COM5 поставьте свой номер порта. Команды написаны для PowerShell: строка приглашения начинается с <code>PS</code>. Если открылось старое окно <code>cmd</code>, вместо <code>$env:IDF_PATH</code> пишите <code>%IDF_PATH%</code>, а вместо <code>Copy-Item -Recurse</code> команду <code>xcopy /e /i</code> и имя новой папки в конце.</p>
+<figure><img alt="Что делают команды" decoding="async" height="665" loading="lazy" src="../img/865bc2a309a47d.webp" style="max-width:min(100%,748px)" width="1786"/><figcaption>Рис. 15.2.6. Что делают команды</figcaption></figure>
+<p class="tcap">Таблица 15.2.2. Команды, которые нужны каждый день</p>
+<div class="tw"><table><thead><tr><th>Команда</th><th>Что делает</th></tr></thead><tbody><tr><td><code>idf.py set-target esp32</code></td><td>выбирает чип. Один раз для нового проекта</td></tr><tr><td><code>idf.py build</code></td><td>собирает прошивку. Первый раз долго: компилируется вся ESP-IDF. Потом только то, что изменилось</td></tr><tr><td><code>idf.py -p COM5 flash</code></td><td>собирает, если нужно, и записывает в плату</td></tr><tr><td><code>idf.py -p COM5 monitor</code></td><td>показывает, что пишет плата. Выход: <strong>Ctrl+]</strong></td></tr><tr><td><code>idf.py -p COM5 flash monitor</code></td><td>записать и сразу смотреть. Самая частая команда</td></tr><tr><td><code>idf.py menuconfig</code></td><td>настройки проекта</td></tr><tr><td><code>idf.py size</code></td><td>сколько памяти занято</td></tr><tr><td><code>idf.py fullclean</code></td><td>удалить всё собранное, если сборка ведёт себя странно</td></tr></tbody></table></div>
+<p>В мониторе в конце должно появиться <code>Hello world!</code>, а через 10 секунд плата перезапустится. Значит, вся цепочка работает.</p>
+<aside class="co co-tip"><p class="co-t">Совет. Плата не прошивается</p><p>Сообщение <code>Failed to connect ... Wrong boot mode detected</code> значит, что чип не вошёл в режим записи. Запустите команду ещё раз и держите кнопку BOOT, пока не пойдут проценты. Сообщение <code>Could not open COM5, the port is busy or doesn't exist</code> значит, что порт занят или номер не тот: закройте другой монитор, PuTTY или Arduino IDE.</p></aside>
+<h2 id="podklyuchaem-svetodiod"><span id="b-s11"></span>Подключаем светодиод<a aria-label="Ссылка на раздел" class="hl" href="#podklyuchaem-svetodiod">#</a></h2>
+<p>На плате <strong>DevKit V1</strong> обычно есть свой светодиод на GPIO2. Ничего подключать не нужно, переходите дальше.</p>
+<p>На <strong>ESP32-DevKitC</strong> своего светодиода нет. Отключите USB и соберите цепь:</p>
+<figure><img alt="Схема для ESP32-DevKitC" decoding="async" height="570" loading="lazy" src="../img/1392c4d2ce5e6e.webp" style="max-width:min(100%,612px)" width="1634"/><figcaption>Рис. 15.2.7. Схема для ESP32-DevKitC</figcaption></figure>
+<figure id="p-263e4eec"><img alt="Макетная плата спереди и сзади. Пять отверстий в ряду соединены полоской металла, а длинные линии по краям соединены вдоль. Поэтому ножки одной детали ставят в разные ряды" data-kind="jpg" decoding="async" height="669" loading="lazy" src="../img/263e4eecf1a74f.webp" style="max-width:min(100%,453px)" width="1000"/><figcaption>Рис. 15.2.8. Макетная плата спереди и сзади. Пять отверстий в ряду соединены полоской металла, а длинные линии по краям соединены вдоль. Поэтому ножки одной детали ставят в разные ряды<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: M-Short, Joel_E_B)</a>, CC BY-SA 4.0</figcaption></figure>
+<figure id="p-7a7aa26a"><img alt="Светодиод вставлен правильно: ножки в разных рядах" data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/7a7aa26a330edc.webp" style="max-width:min(100%,408px)" width="1000"/><figcaption>Рис. 15.2.9. Светодиод вставлен правильно: ножки в разных рядах<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: M-Short, Joel_E_B)</a>, CC BY-SA 4.0</figcaption></figure>
+<p class="tcap">Таблица 15.2.3. Подключение светодиода</p>
+<div class="tw"><table><thead><tr><th>Откуда</th><th>Куда</th><th>Зачем</th></tr></thead><tbody><tr><td>GPIO2</td><td>резистор 330 Ом</td><td>ограничивает ток</td></tr><tr><td>резистор</td><td>длинная ножка светодиода (анод)</td><td>ток входит здесь</td></tr><tr><td>короткая ножка (катод)</td><td>GND</td><td>ток возвращается в плату</td></tr></tbody></table></div>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Откуда взялись 330 Ом</p><p>На красном светодиоде падает около 2 В. Остаётся 3,3 − 2 = 1,3 В, их забирает резистор. Ток: 1,3 В / 330 Ом ≈ 0,004 А, то есть 4 мА. Светодиоду хватает, выводу легко. Подойдёт любой резистор от 220 до 1000 Ом. Без резистора ток ограничит только сам вывод, и он может сгореть.</p></aside>
+<h2 id="svoya-programma"><span id="b-s12"></span>Своя программа<a aria-label="Ссылка на раздел" class="hl" href="#svoya-programma">#</a></h2>
+<h3 id="iz-chego-sostoit-proekt">Из чего состоит проект<a aria-label="Ссылка на раздел" class="hl" href="#iz-chego-sostoit-proekt">#</a></h3>
+<p>Скопируйте папку <code>15.2_blink</code> в <code>D:\ESP32\blink</code>. Внутри четыре файла:</p>
+<div class="code"><div class="code-h"><span>D:\ESP32\blink</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>blink
+├── CMakeLists.txt          описание проекта
+├── sdkconfig.defaults      наши настройки поверх стандартных
+└── main
+    ├── CMakeLists.txt      описание компонента main
+    └── main.c              программа</code></pre></div>
+<p>После сборки появятся ещё папка <code>build</code> (всё собранное) и файл <code>sdkconfig</code> (полный список настроек). В Git их не кладут: оба создаются заново.</p>
+<p><strong>CMake</strong> – программа, которая по описанию понимает, какие файлы и в каком порядке собирать. Описаний два.</p>
+<div class="code"><div class="code-h"><span>CMakeLists.txt в корне</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>cmake_minimum_required(VERSION 3.22)
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+project(blink)</code></pre></div>
+<p class="tcap">Таблица 15.2.4. Корневой CMakeLists.txt по строкам</p>
+<div class="tw"><table><thead><tr><th>Строка</th><th>Что значит</th></tr></thead><tbody><tr><td><code>cmake_minimum_required(VERSION 3.22)</code></td><td>старше какой версии CMake не брать. Обязана быть первой</td></tr><tr><td><code>include(.../project.cmake)</code></td><td>подключить правила ESP-IDF. <code>$ENV{IDF_PATH}</code> – путь к ней, его знает терминал ESP-IDF</td></tr><tr><td><code>project(blink)</code></td><td>имя проекта. Из него получится <code>blink.bin</code></td></tr></tbody></table></div>
+<div class="code"><div class="code-h"><span>main/CMakeLists.txt</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>idf_component_register(SRCS "main.c"
+                       INCLUDE_DIRS "."
+                       PRIV_REQUIRES esp_driver_gpio)</code></pre></div>
+<p class="tcap">Таблица 15.2.5. Описание компонента main</p>
+<div class="tw"><table><thead><tr><th>Часть</th><th>Что значит</th></tr></thead><tbody><tr><td><code>SRCS "main.c"</code></td><td>какие файлы компилировать. Добавили новый <code>.c</code> – допишите сюда</td></tr><tr><td><code>INCLUDE_DIRS "."</code></td><td>где искать свои <code>.h</code>. Точка – в этой же папке</td></tr><tr><td><code>PRIV_REQUIRES esp_driver_gpio</code></td><td>какие части ESP-IDF нужны. Без этой строки компилятор не найдёт <code>driver/gpio.h</code></td></tr></tbody></table></div>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Зачем перечислять компоненты</p><p>ESP-IDF состоит примерно из сотни частей: отдельно GPIO, отдельно Wi-Fi, отдельно Bluetooth. Проект берёт только нужные. Так видно, от чего он зависит. В старых примерах вместо этого писали один общий <code>driver</code>. В версии 6 так делать не советуют.</p></aside>
+<p>В <code>sdkconfig.defaults</code> одна строка: <code>CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y</code>. Она говорит, что flash на модуле 4 МБ. По умолчанию ESP-IDF считает, что 2 МБ, и вторая половина осталась бы недоступной.</p>
+<h3 id="programma-celikom">Программа целиком<a aria-label="Ссылка на раздел" class="hl" href="#programma-celikom">#</a></h3>
+<div class="code"><div class="code-h"><span>main/main.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;stdbool.h&gt;</span><span class="y-w">            </span><span class="y-c1">// тип bool: true и false</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"freertos/FreeRTOS.h"</span><span class="y-w">  </span><span class="y-c1">// FreeRTOS, всегда первым из его файлов</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"freertos/task.h"</span><span class="y-w">      </span><span class="y-c1">// vTaskDelay</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"driver/gpio.h"</span><span class="y-w">        </span><span class="y-c1">// управление выводами</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_err.h"</span><span class="y-w">            </span><span class="y-c1">// ESP_ERROR_CHECK</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_log.h"</span><span class="y-w">            </span><span class="y-c1">// ESP_LOGI</span>
+
+<span class="y-cp">#define LED_GPIO    GPIO_NUM_2  </span><span class="y-c1">// светодиод на DevKit V1; на DevKitC свой</span>
+<span class="y-cp">#define BLINK_MS    500         </span><span class="y-c1">// сколько миллисекунд длится одно состояние</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">TAG</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"blink"</span><span class="y-p">;</span><span class="y-w">   </span><span class="y-c1">// имя, под которым программа пишет в журнал</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">app_main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">gpio_config_t</span><span class="y-w"> </span><span class="y-n">led</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">pin_bit_mask</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1ULL</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">LED_GPIO</span><span class="y-p">,</span><span class="y-w">      </span><span class="y-c1">// какие выводы настраиваем</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">mode</span><span class="y-w">         </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">GPIO_MODE_OUTPUT</span><span class="y-p">,</span><span class="y-w">      </span><span class="y-c1">// выход</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">pull_up_en</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">GPIO_PULLUP_DISABLE</span><span class="y-p">,</span><span class="y-w">   </span><span class="y-c1">// подтяжки выходу не нужны</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">pull_down_en</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">GPIO_PULLDOWN_DISABLE</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">intr_type</span><span class="y-w">    </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">GPIO_INTR_DISABLE</span><span class="y-p">,</span><span class="y-w">     </span><span class="y-c1">// прерывания не нужны</span>
+<span class="y-w">    </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">gpio_config</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">led</span><span class="y-p">));</span>
+
+<span class="y-w">    </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Светодиод на GPIO%d, шаг %d мс"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LED_GPIO</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">BLINK_MS</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-kt">bool</span><span class="y-w"> </span><span class="y-n">on</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">false</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-nb">true</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">on</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">!</span><span class="y-n">on</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">gpio_set_level</span><span class="y-p">(</span><span class="y-n">LED_GPIO</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">on</span><span class="y-p">));</span>
+<span class="y-w">        </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"%s"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">on</span><span class="y-w"> </span><span class="y-o">?</span><span class="y-w"> </span><span class="y-s">"горит"</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"не горит"</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-n">BLINK_MS</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<h3 id="kazhdaya-stroka">Каждая строка<a aria-label="Ссылка на раздел" class="hl" href="#kazhdaya-stroka">#</a></h3>
+<p><strong>Подключения.</strong> <code>#include</code> вставляет описания функций из другого файла. Без них компилятор не знает, что такое <code>gpio_config</code>.</p>
+<p class="tcap">Таблица 15.2.6. Зачем каждый файл</p>
+<div class="tw"><table><thead><tr><th>Строка</th><th>Что даёт</th></tr></thead><tbody><tr><td><code>&lt;stdbool.h&gt;</code></td><td>слова <code>bool</code>, <code>true</code>, <code>false</code></td></tr><tr><td><code>"freertos/FreeRTOS.h"</code></td><td>основа FreeRTOS. Обязан стоять раньше других её файлов</td></tr><tr><td><code>"freertos/task.h"</code></td><td>функция <code>vTaskDelay</code></td></tr><tr><td><code>"driver/gpio.h"</code></td><td>функции и типы для выводов</td></tr><tr><td><code>"esp_err.h"</code></td><td>коды ошибок и <code>ESP_ERROR_CHECK</code></td></tr><tr><td><code>"esp_log.h"</code></td><td>сообщения <code>ESP_LOGI</code></td></tr></tbody></table></div>
+<p><strong>Имена вместо чисел.</strong> <code>#define LED_GPIO GPIO_NUM_2</code> – это замена текста перед компиляцией. Пишем номер один раз наверху. Перенесёте светодиод на другой вывод – исправите одну строку, а не ищете двойки по всей программе.</p>
+<p><strong>Имя для журнала.</strong> <code>static const char *TAG = "blink";</code> Это имя появится в каждом сообщении. Когда частей в программе станет десять, по имени будет видно, кто пишет. <code>static</code> значит «видно только в этом файле», <code>const</code> – «не менять».</p>
+<p><code><strong>void app_main(void)</strong></code> – место, откуда начинается ваша программа. В обычном C это <code>main</code>. Здесь <code>main</code> нет, потому что до вас уже запустилась FreeRTOS, и <code>app_main</code> – одна из её задач. <code>void</code> слева значит «ничего не возвращает», <code>void</code> в скобках – «ничего не принимает».</p>
+<p><strong>Настройка вывода.</strong> <code>gpio_config_t</code> – структура, то есть набор полей под одним именем. Мы заполняем её и отдаём функции <code>gpio_config</code>.</p>
+<p class="tcap">Таблица 15.2.7. Поля настройки вывода</p>
+<div class="tw"><table><thead><tr><th>Поле</th><th>Смысл</th></tr></thead><tbody><tr><td><code>.pin_bit_mask = 1ULL &lt;&lt; LED_GPIO</code></td><td>какие выводы настроить. Каждый бит – один вывод</td></tr><tr><td><code>.mode = GPIO_MODE_OUTPUT</code></td><td>вывод будет выходом</td></tr><tr><td><code>.pull_up_en</code>, <code>.pull_down_en</code></td><td>подтягивающие резисторы. Выход сам держит уровень, они ему не нужны</td></tr><tr><td><code>.intr_type = GPIO_INTR_DISABLE</code></td><td>прерываний от этого вывода не будет</td></tr></tbody></table></div>
+<p>Разберём <code>1ULL &lt;&lt; LED_GPIO</code>. Единицу сдвигаем влево на 2 места: было <code>...0001</code>, стало <code>...0100</code>. Включён бит номер 2, значит, речь о выводе 2. Так одним вызовом можно настроить сразу несколько выводов: <code>(1ULL &lt;&lt; 2) | (1ULL &lt;&lt; 4)</code>.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Зачем ULL</p><p>Обычная единица занимает 32 бита, а выводов у ESP32 больше: номера доходят до 39. Сдвинуть 32-битную единицу на 34 места нельзя, результат будет неправильным. <code>ULL</code> значит unsigned long long, 64 бита. Для GPIO2 хватило бы и обычной единицы, но с <code>ULL</code> строка верна для любого вывода.</p></aside>
+<p><code><strong>ESP_ERROR_CHECK(...)</strong></code><strong>.</strong> Почти все функции ESP-IDF возвращают код: <code>ESP_OK</code> или номер ошибки. Эта обёртка смотрит на код. Если всё хорошо, программа идёт дальше. Если нет, печатает, что, где и почему сломалось, и перезапускает чип.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему останавливаться, а не продолжать</p><p>Если вывод не настроился, мигать всё равно нечем. Без проверки вы бы долго смотрели на тёмный светодиод и искали причину. С проверкой видно номер строки. При запуске так и нужно. Для того, что бывает в обычной работе (датчик не ответил один раз), прибор падать не должен, там код ошибки разбирают сами. Это начнётся в уроке 15.6.</p></aside>
+<p><strong>Сообщение.</strong> <code>ESP_LOGI(TAG, "Светодиод на GPIO%d, шаг %d мс", LED_GPIO, BLINK_MS);</code> Вместо <code>%d</code> подставляются числа по порядку. Буква в конце имени – важность.</p>
+<p class="tcap">Таблица 15.2.8. Важность сообщений</p>
+<div class="tw"><table><thead><tr><th>Функция</th><th>Буква</th><th>Когда писать</th></tr></thead><tbody><tr><td><code>ESP_LOGE</code></td><td>E, красный</td><td>ошибка: что-то не работает</td></tr><tr><td><code>ESP_LOGW</code></td><td>W, жёлтый</td><td>предупреждение: справились, но это странно</td></tr><tr><td><code>ESP_LOGI</code></td><td>I, зелёный</td><td>обычные события</td></tr><tr><td><code>ESP_LOGD</code>, <code>ESP_LOGV</code></td><td>D, V</td><td>подробности для поиска ошибок. По умолчанию выключены</td></tr></tbody></table></div>
+<p><code><strong>bool on = false;</strong></code> Переменная помнит, горит ли светодиод. Начинаем с «не горит».</p>
+<p><code><strong>while (true) { ... }</strong></code> Бесконечный цикл. Прибор работает, пока есть питание.</p>
+<p><code><strong>on = !on;</strong></code> Восклицательный знак значит «не». Было <code>false</code>, стало <code>true</code>, и наоборот.</p>
+<p><code><strong>gpio_set_level(LED_GPIO, on)</strong></code> ставит на выводе 1 (около 3,3 В) или 0.</p>
+<p><code><strong>on ? "горит" : "не горит"</strong></code> Короткая запись условия: если <code>on</code> истинно, берём первое, иначе второе.</p>
+<p><code><strong>vTaskDelay(pdMS_TO_TICKS(BLINK_MS));</strong></code> Ждать полсекунды. Но ждать не как попало.</p>
+<figure><img alt="Во время vTaskDelay процессор свободен для других задач" decoding="async" height="551" loading="lazy" src="../img/26394ed8bb268a.webp" style="max-width:min(100%,702px)" width="1786"/><figcaption>Рис. 15.2.10. Во время vTaskDelay процессор свободен для других задач</figcaption></figure>
+<p><code>vTaskDelay</code> говорит FreeRTOS: «эта задача спит, займись другими». Пустой цикл-считалка тоже дал бы паузу, но держал бы ядро занятым.</p>
+<p>Время FreeRTOS считает в <strong>тиках</strong>. По умолчанию тик длится 10 мс (100 раз в секунду). <code>pdMS_TO_TICKS(500)</code> переводит 500 мс в 50 тиков.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Пауза меньше 10 мс превращается в ноль</p><p><code>pdMS_TO_TICKS(5)</code> даёт 0, потому что 5 мс меньше одного тика, а дробей здесь нет. Паузы не будет совсем. Нужна точность в миллисекунды или меньше – берите таймер из урока <a href="../m15/3.html">15.3</a>.</p></aside>
+<h3 id="sobiraem-i-zapuskaem">Собираем и запускаем<a aria-label="Ссылка на раздел" class="hl" href="#sobiraem-i-zapuskaem">#</a></h3>
+<div class="code"><div class="code-h"><span>Терминал ESP-IDF</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>cd D:\ESP32\blink
+idf.py set-target esp32
+idf.py -p COM5 flash monitor</code></pre></div>
+<p>Светодиод мигает раз в секунду, а в мониторе идёт журнал. Ниже вывод из эмулятора. На плате числа времени будут меньше: эмулятор запускается медленнее.</p>
+<div class="code out"><div class="code-h"><span>Монитор (сокращено)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+I (744) boot: ESP-IDF v6.1.1 2nd stage bootloader
+I (873) boot.esp32: SPI Flash Size : 4MB
+I (916) boot: Partition Table:
+I (916) boot: ## Label            Usage          Type ST Offset   Length
+I (916) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (917) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (917) boot:  2 factory          factory app      00 00 00010000 00100000
+I (1545) boot: Loaded app from partition at offset 0x10000
+I (2829) cpu_start: cpu freq: 160000000 Hz
+I (2921) main_task: Calling app_main()
+I (2921) blink: Светодиод на GPIO2, шаг 500 мс
+I (2921) blink: горит
+I (3421) blink: не горит
+I (3921) blink: горит</code></pre></div>
+<h3 id="kak-chitat-etot-vyvod">Как читать этот вывод<a aria-label="Ссылка на раздел" class="hl" href="#kak-chitat-etot-vyvod">#</a></h3>
+<p>В уроке <a href="../m15/1.html">15.1</a> вы видели схему запуска. Теперь она перед вами в виде текста.</p>
+<p class="tcap">Таблица 15.2.9. Вывод по частям</p>
+<div class="tw"><table><thead><tr><th>Строка</th><th>О чём она</th></tr></thead><tbody><tr><td><code>ets Jul 29 2019</code></td><td>первый загрузчик из ROM и его дата. У чипов старых ревизий будет 2016 год</td></tr><tr><td><code>rst:0x1 (POWERON_RESET)</code></td><td>причина запуска: подали питание. Первое, на что смотрят, если плата перезагружается сама</td></tr><tr><td><code>boot:0x12 (SPI_FAST_FLASH_BOOT)</code></td><td>обычный запуск из flash. На плате число чаще 0x13. В режиме записи в скобках было бы <code>DOWNLOAD_BOOT</code></td></tr><tr><td><code>2nd stage bootloader</code></td><td>начал второй загрузчик</td></tr><tr><td><code>Partition Table</code></td><td>таблица разделов: что где лежит во flash</td></tr><tr><td><code>Loaded app from partition at offset 0x10000</code></td><td>программа найдена</td></tr><tr><td><code>cpu freq: 160000000 Hz</code></td><td>частота ядер</td></tr><tr><td><code>Calling app_main()</code></td><td>дальше ваш код</td></tr><tr><td><code>I (3421) blink: не горит</code></td><td>важность, время в мс от старта, имя, текст</td></tr></tbody></table></div>
+<p>Между «горит» и «не горит» ровно 500: 3421 − 2921. Так по журналу проверяют время без осциллографа.</p>
+<aside class="co co-tip"><p class="co-t">Совет. Вместо букв кракозябры</p><p>Если нечитаемо всё, скорость порта не та: нужно 115200. Если нечитаем только русский текст, терминал показывает не ту кодировку. В PuTTY поставьте <strong>Window → Translation → UTF-8</strong>. Код от этого не страдает.</p></aside>
+<h2 id="lomaem-narochno"><span id="b-s18"></span>Ломаем нарочно<a aria-label="Ссылка на раздел" class="hl" href="#lomaem-narochno">#</a></h2>
+<h3 id="polomka-1-vyvod-kotoryy-ne-umeet-byt-vyhodom">Поломка 1: вывод, который не умеет быть выходом<a aria-label="Ссылка на раздел" class="hl" href="#polomka-1-vyvod-kotoryy-ne-umeet-byt-vyhodom">#</a></h3>
+<p>Замените <code>GPIO_NUM_2</code> на <code>GPIO_NUM_34</code> и запустите. Из урока <a href="../m15/1.html">15.1</a> вы знаете, что 34 – только вход. Вот что напишет плата:</p>
+<div class="code out"><div class="code-h"><span>Монитор</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>E (20935) gpio: GPIO can only be used as input mode
+ESP_ERROR_CHECK failed: esp_err_t 0x102 (ESP_ERR_INVALID_ARG) at 0x400d5f6d
+file: "./main/main.c" line 22
+func: app_main
+expression: gpio_config(&amp;led)
+
+abort() was called at PC 0x40085d1f on core 0
+
+Backtrace: 0x40085dc5:0x3ffb4720 0x40085d8d:0x3ffb4740 ...
+
+Rebooting...</code></pre></div>
+<p>Читаем сверху вниз:</p>
+<ol><li>
+Первая строка объясняет словами: вывод может быть только входом.
+</li><li>
+<code>ESP_ERR_INVALID_ARG</code> – «неверный аргумент».
+</li><li>
+<code>main.c</code>, строка 22, внутри <code>app_main</code>, выражение <code>gpio_config(&amp;led)</code>. Точное место.
+</li><li>
+<code>Backtrace</code> – цепочка вызовов. Монитор ESP-IDF сам переведёт адреса в имена файлов и строки. PuTTY этого не умеет, поэтому для поиска ошибок берите <code>idf.py monitor</code>.
+</li><li>
+<code>Rebooting...</code> и всё сначала. Плата, которая перезагружается по кругу, обычно пишет причину прямо перед этим словом.
+</li></ol>
+<p>Верните <code>GPIO_NUM_2</code>.</p>
+<h3 id="polomka-2-cikl-bez-pauzy">Поломка 2: цикл без паузы<a aria-label="Ссылка на раздел" class="hl" href="#polomka-2-cikl-bez-pauzy">#</a></h3>
+<p>Удалите строку с <code>vTaskDelay</code> и второе сообщение <code>ESP_LOGI</code> в цикле. Через 5 секунд появится:</p>
+<div class="code out"><div class="code-h"><span>Монитор</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>E (7465) task_wdt: Task watchdog got triggered. The following tasks/users did not
+reset the watchdog in time:
+E (7465) task_wdt:  - IDLE0 (CPU 0)
+E (7465) task_wdt: Tasks currently running:
+E (7465) task_wdt: CPU 0: main
+E (7465) task_wdt: CPU 1: IDLE1</code></pre></div>
+<p>Это <strong>сторожевой таймер задач</strong>. На каждом ядре есть задача <code>IDLE</code>: она работает, когда больше никому не нужно, и сторож следит, чтобы её время хоть иногда наступало. Наш цикл не отдаёт ядро 0 никому, и сторож жалуется: «IDLE0 не отметилась, на ядре 0 всё время работает main». Имя виновника он назвал.</p>
+<p>Программа при этом продолжает работать, это только предупреждение. Но в настоящем приборе так оставлять нельзя: Wi-Fi и другие задачи этого ядра тоже не получат времени. Верните паузу.</p>
+<h2 id="nastroyki-bez-pravki-koda"><span id="b-s21"></span>Настройки без правки кода<a aria-label="Ссылка на раздел" class="hl" href="#nastroyki-bez-pravki-koda">#</a></h2>
+<p>Вывод и длительность можно вынести в меню настроек. Тогда один и тот же код подойдёт к разным платам. Готовый проект лежит в папке <code>15.2_blink_menu</code>.</p>
+<p>Меню описывает файл <code>main/Kconfig.projbuild</code>. Имя именно такое, ESP-IDF находит его сама.</p>
+<div class="code"><div class="code-h"><span>main/Kconfig.projbuild</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>menu "Мигалка"
+
+    config BLINK_GPIO
+        int "Номер вывода светодиода"
+        range 0 33
+        default 2
+
+    config BLINK_MS
+        int "Длина одного состояния, мс"
+        range 10 5000
+        default 500
+
+endmenu</code></pre></div>
+<p class="tcap">Таблица 15.2.10. Из чего состоит пункт меню</p>
+<div class="tw"><table><thead><tr><th>Строка</th><th>Что значит</th></tr></thead><tbody><tr><td><code>menu "Мигалка"</code> ... <code>endmenu</code></td><td>раздел меню и его конец</td></tr><tr><td><code>config BLINK_GPIO</code></td><td>имя настройки. В коде появится <code>CONFIG_BLINK_GPIO</code></td></tr><tr><td><code>int "Номер вывода светодиода"</code></td><td>целое число и подпись, которую увидит человек</td></tr><tr><td><code>range 0 33</code></td><td>какие значения разрешены. 34 и выше ввести не получится: они только входы</td></tr><tr><td><code>default 2</code></td><td>значение, если ничего не выбрали</td></tr></tbody></table></div>
+<p>В программе меняются две строки:</p>
+<div class="code"><div class="code-h"><span>main/main.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#define LED_GPIO    CONFIG_BLINK_GPIO   </span><span class="y-c1">// оба числа берём из menuconfig</span>
+<span class="y-cp">#define BLINK_MS    CONFIG_BLINK_MS</span></code></pre></div>
+<p>Выполните <code>idf.py menuconfig</code>, стрелками найдите «Мигалка», измените число, нажмите <strong>S</strong> (сохранить) и <strong>Q</strong> (выйти). Затем снова <code>flash monitor</code>.</p>
+<figure id="p-13ac664c"><img alt="Так выглядит menuconfig. Вверху разделы, внизу подсказки по клавишам" decoding="async" height="543" loading="lazy" src="../img/13ac664c947395.webp" style="max-width:min(100%,634px)" width="1205"/><figcaption>Рис. 15.2.11. Так выглядит menuconfig. Вверху разделы, внизу подсказки по клавишам<br/>Источник: <a href="https://github.com/espressif/esp-idf/tree/v6.1.1/docs/_static" rel="noopener noreferrer" target="_blank">Espressif Systems, ESP-IDF</a>, Apache-2.0</figcaption></figure>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Когда настройка в меню, а когда #define</p><p>В меню выносят то, что зависит от платы или от заказчика: выводы, адрес сервера, имя сети. Число, которое менять не нужно никому, пусть остаётся в коде. Меню из сотни пунктов никто не прочитает.</p></aside>
+<h2 id="to-zhe-samoe-v-arduino"><span id="b-s22"></span>То же самое в Arduino<a aria-label="Ссылка на раздел" class="hl" href="#to-zhe-samoe-v-arduino">#</a></h2>
+<div class="code"><div class="code-h"><span>Скетч Arduino, для сравнения</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">setup</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-n">Serial</span><span class="y-p">.</span><span class="y-n">begin</span><span class="y-p">(</span><span class="y-mi">115200</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">pinMode</span><span class="y-p">(</span><span class="y-mi">2</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">OUTPUT</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">loop</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-n">digitalWrite</span><span class="y-p">(</span><span class="y-mi">2</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">HIGH</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">Serial</span><span class="y-p">.</span><span class="y-n">println</span><span class="y-p">(</span><span class="y-s">"on"</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">delay</span><span class="y-p">(</span><span class="y-mi">500</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">digitalWrite</span><span class="y-p">(</span><span class="y-mi">2</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LOW</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">Serial</span><span class="y-p">.</span><span class="y-n">println</span><span class="y-p">(</span><span class="y-s">"off"</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">delay</span><span class="y-p">(</span><span class="y-mi">500</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Этот скетч мы не собирали, он здесь только для чтения.</p>
+<p class="tcap">Таблица 15.2.11. Одно и то же в двух средах</p>
+<div class="tw"><table><thead><tr><th>Действие</th><th>ESP-IDF</th><th>Arduino</th></tr></thead><tbody><tr><td>Начало программы</td><td><code>app_main</code></td><td><code>setup</code>, потом <code>loop</code> по кругу</td></tr><tr><td>Настроить вывод</td><td><code>gpio_config</code></td><td><code>pinMode</code></td></tr><tr><td>Поставить уровень</td><td><code>gpio_set_level</code></td><td><code>digitalWrite</code></td></tr><tr><td>Пауза</td><td><code>vTaskDelay</code></td><td><code>delay</code>, внутри та же <code>vTaskDelay</code></td></tr><tr><td>Сообщение</td><td><code>ESP_LOGI</code></td><td><code>Serial.println</code></td></tr><tr><td>Если вывод неверный</td><td>остановка и номер строки</td><td>в лучшем случае сообщение в журнале, программа идёт дальше</td></tr></tbody></table></div>
+<p>В Arduino короче. Плата за это видна в последней строке: ошибку легко не заметить.</p>
+<h2 id="bez-platy-zapusk-v-emulyatore"><span id="b-s23"></span>Без платы: запуск в эмуляторе<a aria-label="Ссылка на раздел" class="hl" href="#bez-platy-zapusk-v-emulyatore">#</a></h2>
+<p>Плата ещё не приехала? Программу можно запустить на компьютере. <strong>QEMU</strong> – программа, которая изображает чип.</p>
+<div class="code"><div class="code-h"><span>Терминал ESP-IDF</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>python $env:IDF_PATH\tools\idf_tools.py install qemu-xtensa</code></pre></div>
+<p>Закройте терминал и откройте его снова через EIM, чтобы он узнал про новую программу. Затем в папке проекта:</p>
+<div class="code"><div class="code-h"><span>Терминал ESP-IDF</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>idf.py qemu monitor</code></pre></div>
+<p>Выход тот же: <strong>Ctrl+]</strong>. Эмулятор покажет журнал, но не всё умеет: нет Wi-Fi, Bluetooth и АЦП, а светодиода не видно. Для логики программы и поиска ошибок этого достаточно.</p>
+<h2 id="uprazhneniya"><span id="b-s24"></span>Упражнения<a aria-label="Ссылка на раздел" class="hl" href="#uprazhneniya">#</a></h2>
+<aside class="co co-task"><p class="co-t">Задание. Задания</p><ol><li>
+Сделайте короткую вспышку: 100 мс горит, 900 мс не горит.
+</li><li>
+Пусть светодиод передаёт SOS: три коротких, три длинных, три коротких, затем пауза 2 секунды. Напишите для вспышки отдельную функцию.
+</li><li>
+Выполните <code>idf.py size</code>. Сколько байт занимает программа во flash?
+</li><li>
+Добавьте в меню настройку «Сколько раз мигнуть», где 0 значит «бесконечно».
+</li></ol></aside>
+<details class="answer"><summary>Ответ. Подсказки</summary><div><ol><li>
+Нужны две паузы с разными числами: включить, ждать 100, выключить, ждать 900.
+</li><li>
+Функция <code>static void flash(int ms)</code> включает светодиод, ждёт <code>ms</code>, выключает и ждёт 200 мс. Вызовите её трижды с 200, трижды с 600, трижды с 200.
+</li><li>
+Смотрите строку <code>Total image size</code>. У нас вышло 149 195 байт. Почти всё это FreeRTOS и загрузочный код, ваших строк там несколько сотен байт.
+</li><li>
+<code>config BLINK_COUNT</code>, <code>int</code>, <code>range 0 1000</code>, <code>default 0</code>. В цикле считайте вспышки и выходите, когда набралось нужное число. После выхода <code>app_main</code> просто заканчивается, это разрешено: остальные задачи продолжат работать.
+</li></ol></div></details>
+<h2 id="chastye-oshibki"><span id="b-s25"></span>Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#chastye-oshibki">#</a></h2>
+<p class="tcap">Таблица 15.2.12. Что пишет компьютер и что делать</p>
+<div class="tw"><table><thead><tr><th>Сообщение или признак</th><th>Причина и лечение</th></tr></thead><tbody><tr><td><code>idf.py</code> не найден</td><td>открыт обычный терминал. Откройте его через EIM</td></tr><tr><td><code>driver/gpio.h: No such file or directory</code></td><td>в <code>main/CMakeLists.txt</code> нет <code>esp_driver_gpio</code></td></tr><tr><td><code>'GPIO_NUM_17' undeclared</code></td><td>не подключён <code>driver/gpio.h</code>. В версии 6 другие драйверы его за вас не подключают</td></tr><tr><td><code>Failed to connect</code></td><td>держите BOOT, пока не начнётся запись</td></tr><tr><td><code>Could not open COM5, the port is busy or doesn't exist</code></td><td>порт занят другой программой или номер не тот</td></tr><tr><td>Плата перезагружается по кругу</td><td>читайте строки перед <code>Rebooting...</code> и причину в <code>rst:</code></td></tr><tr><td>Светодиод не горит, журнал идёт</td><td>светодиод вставлен наоборот или на плате он на другом выводе</td></tr></tbody></table></div>
+<h2 id="chto-zapomnit"><span id="b-s26"></span>Что запомнить<a aria-label="Ссылка на раздел" class="hl" href="#chto-zapomnit">#</a></h2>
+<ul><li>
+Собрать, записать и смотреть: <code>idf.py -p COM5 flash monitor</code>. Выход: Ctrl+].
+</li><li>
+Нужные части ESP-IDF перечисляют в <code>PRIV_REQUIRES</code>.
+</li><li>
+<code>ESP_ERROR_CHECK</code> показывает место ошибки. Ставьте его на всё, без чего прибор не может работать.
+</li><li>
+В каждом бесконечном цикле должно быть ожидание.
+</li><li>
+Причина перезагрузки написана в журнале, прямо перед ней.
+</li></ul>
+<p>Дальше урок <a href="../m15/3.html">15.3</a>: кнопка, прерывания и таймер. Программа перестанет ждать.</p>
+<h2 id="istochniki"><span id="b-s27"></span>Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
+<ul><li>
+<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/windows-setup.html" rel="noopener noreferrer" target="_blank">ESP-IDF 6.1.1: установка в Windows</a>
+</li><li>
+<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html" rel="noopener noreferrer" target="_blank">ESP-IDF: GPIO</a>
+</li><li>
+<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html" rel="noopener noreferrer" target="_blank">ESP-IDF: Build System</a>
+</li><li>
+<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/tools/idf-monitor.html" rel="noopener noreferrer" target="_blank">ESP-IDF: IDF Monitor</a>
+</li><li>
+<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/tools/qemu.html" rel="noopener noreferrer" target="_blank">ESP-IDF: QEMU Emulator</a>
+</li><li>
+<a href="https://docs.espressif.com/projects/vscode-esp-idf-extension/en/latest/installation.html" rel="noopener noreferrer" target="_blank">Расширение ESP-IDF для VS Code</a>
+</li><li>
+<a href="https://github.com/espressif/arduino-esp32" rel="noopener noreferrer" target="_blank">Arduino core for ESP32</a>
+</li></ul>
+<footer class="lf"><button type="button" class="done" data-done="m15/2.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m15/1.html"><small>Назад</small>Что такое ESP32: чип, модуль, плата, запуск</a><a class="next" href="../m15/3.html"><small>Дальше</small>Выводы, кнопка, прерывания и таймер</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#o-chem-etot-urok">О чём этот урок</a></li><li class="l1"><a href="#chto-my-stavim-i-zachem">Что мы ставим и зачем</a></li><li class="l1"><a href="#ustanovka-v-windows">Установка в Windows</a></li><li class="l2"><a href="#shag-1-ustanovschik-eim">Шаг 1. Установщик EIM</a></li><li class="l2"><a href="#shag-2-esp-idf">Шаг 2. ESP-IDF</a></li><li class="l2"><a href="#shag-3-drayver-mosta-usb-uart">Шаг 3. Драйвер моста USB–UART</a></li><li class="l2"><a href="#shag-4-terminal-esp-idf">Шаг 4. Терминал ESP-IDF</a></li><li class="l2"><a href="#shag-5-papka-dlya-proektov">Шаг 5. Папка для проектов</a></li><li class="l2"><a href="#shag-6-redaktor-koda">Шаг 6. Редактор кода</a></li><li class="l1"><a href="#pervaya-sborka-gotovyy-primer">Первая сборка: готовый пример</a></li><li class="l1"><a href="#podklyuchaem-svetodiod">Подключаем светодиод</a></li><li class="l1"><a href="#svoya-programma">Своя программа</a></li><li class="l2"><a href="#iz-chego-sostoit-proekt">Из чего состоит проект</a></li><li class="l2"><a href="#programma-celikom">Программа целиком</a></li><li class="l2"><a href="#kazhdaya-stroka">Каждая строка</a></li><li class="l2"><a href="#sobiraem-i-zapuskaem">Собираем и запускаем</a></li><li class="l2"><a href="#kak-chitat-etot-vyvod">Как читать этот вывод</a></li><li class="l1"><a href="#lomaem-narochno">Ломаем нарочно</a></li><li class="l2"><a href="#polomka-1-vyvod-kotoryy-ne-umeet-byt-vyhodom">Поломка 1: вывод, который не умеет быть выходом</a></li><li class="l2"><a href="#polomka-2-cikl-bez-pauzy">Поломка 2: цикл без паузы</a></li><li class="l1"><a href="#nastroyki-bez-pravki-koda">Настройки без правки кода</a></li><li class="l1"><a href="#to-zhe-samoe-v-arduino">То же самое в Arduino</a></li><li class="l1"><a href="#bez-platy-zapusk-v-emulyatore">Без платы: запуск в эмуляторе</a></li><li class="l1"><a href="#uprazhneniya">Упражнения</a></li><li class="l1"><a href="#chastye-oshibki">Частые ошибки</a></li><li class="l1"><a href="#chto-zapomnit">Что запомнить</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?b3b30fbb"></script>
+</body>
+</html>

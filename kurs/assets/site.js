@@ -6,11 +6,19 @@
     set: function (k, v) { try { localStorage.setItem('kurs:' + k, JSON.stringify(v)); } catch (e) { } }
   };
 
-  // тема
+  // тема: цвета перетекают плавно, выбор общий с основным сайтом (ключ theme)
+  var html = d.documentElement, timer;
   $('[data-theme-toggle]').addEventListener('click', function () {
-    var h = d.documentElement, dark = h.dataset.theme ? h.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    h.dataset.theme = dark ? 'light' : 'dark';
-    try { localStorage.setItem('kurs:theme', h.dataset.theme); } catch (e) { }
+    var dark = html.dataset.theme ? html.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    html.classList.add('theming');
+    html.dataset.theme = dark ? 'light' : 'dark';
+    clearTimeout(timer); timer = setTimeout(function () { html.classList.remove('theming'); }, 520);
+    try { localStorage.setItem('theme', html.dataset.theme); } catch (e) { }
+  });
+  // страница, открытая кнопкой «Назад», берёт тему, выбранную позже
+  addEventListener('pageshow', function (e) {
+    var t; try { t = localStorage.getItem('theme'); } catch (x) { }
+    if (e.persisted && t) html.dataset.theme = t;
   });
 
   // копирование
@@ -36,7 +44,7 @@
   function paint() {
     $$('[data-l]').forEach(function (e) { e.classList.toggle('is-done', !!done[e.dataset.l]); });
     $$('[data-count]').forEach(function (e) {
-      var n = Object.keys(done).filter(function (k) { return k.indexOf(e.dataset.count) === 0; }).length;
+      var n = Object.keys(done).reduce(function (a, k) { return a + (k.indexOf(e.dataset.count) === 0 ? +done[k] || 1 : 0); }, 0);
       e.textContent = n ? ', пройдено ' + n : '';
     });
     var b = $('[data-done]');
@@ -44,12 +52,23 @@
   }
   var db = $('[data-done]');
   if (db) {
-    db.addEventListener('click', function () { var k = db.dataset.done; if (done[k]) delete done[k]; else done[k] = 1; store.set('done', done); paint(); });
+    db.addEventListener('click', function () { var k = db.dataset.done; if (done[k]) delete done[k]; else done[k] = +db.dataset.w || 1; store.set('done', done); paint(); });
     store.set('last', { u: db.dataset.done, t: d.body.dataset.title });
   }
   paint();
-  var cont = $('.cont'), last = store.get('last', null);
+  var cont = $('.cont:not([data-next])'), last = store.get('last', null);
   if (cont && last && /^m\d\d\/[\w-]+\.html$/.test(last.u)) { cont.href = last.u; $('b', cont).textContent = last.t; cont.hidden = false; }
+
+  // маршрут: сколько пройдено и что дальше
+  var road = $('.road');
+  if (road) {
+    var way = $$('.blk li', road), got = way.filter(function (e) { return done[e.dataset.l]; }).length,
+      nxt = way.filter(function (e) { return e.dataset.l && !done[e.dataset.l]; })[0], bx = $('[data-next]', road), ps = $('[data-road]', road);
+    if (got) { ps.textContent = 'Пройдено ' + got + ' из ' + way.length + (nxt ? '' : '. Остальные уроки готовятся'); ps.hidden = false; }
+    if (nxt) { bx.href = $('a', nxt).getAttribute('href'); $('small', bx).textContent = got ? 'Дальше по маршруту' : 'Начните отсюда'; $('b', bx).textContent = $('.n', nxt).textContent + ' ' + $('b', nxt).textContent; bx.hidden = false; }
+    var unfold = function () { var e = location.hash && d.getElementById(location.hash.slice(1)); if (e && e.tagName === 'DETAILS') { e.open = true; e.scrollIntoView({ behavior: 'instant' }); } };
+    addEventListener('hashchange', unfold); unfold();
+  }
 
   // боковое меню на узком экране закрыто
   var sd = $('.side details'); if (sd && innerWidth <= 860) sd.open = false;

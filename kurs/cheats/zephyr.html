@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zephyr · Шпаргалки · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?b3b30fbb">
+<link rel="stylesheet" href="../assets/web.css?b3b30fbb">
+<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson cheats" data-root="../">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../road.html">Маршрут</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html" aria-current="page">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
+</header>
+<div class="lay"><aside class="side" aria-label="Все шпаргалки"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Все шпаргалки</summary><div><a class="mod" href="index.html">Шпаргалки</a><p>Команды</p><ol><li><a href="git.html">Git и GitHub</a></li><li><a href="linux.html">Linux и bash</a></li><li><a href="docker.html">Docker</a></li><li><a href="windows-terminal.html">Терминал Windows</a></li><li><a href="ssh-putty.html">SSH, PuTTY и порт из Python</a></li><li><a href="gdb-flash.html">Прошивка и отладка из терминала</a></li><li><a href="cmake-gcc.html">CMake, Ninja и компилятор ARM</a></li><li><a href="zephyr-west.html">Zephyr и west</a></li></ol><p>STM32</p><ol><li><a href="c-syntax.html">Язык C для микроконтроллера</a></li><li><a href="stm32-start.html">STM32: каркас программы</a></li><li><a href="stm32-gpio.html">STM32: светодиод и кнопка</a></li><li><a href="stm32-uart.html">STM32: UART и printf</a></li><li><a href="stm32-timers-pwm.html">STM32: таймеры и ШИМ</a></li><li><a href="stm32-adc-dac.html">STM32: АЦП и ЦАП</a></li><li><a href="stm32-i2c-spi.html">STM32: I2C и SPI</a></li><li><a href="stm32-system.html">STM32: сброс, сон, часы, настройки</a></li><li><a href="stm32-patterns.html">Готовые алгоритмы</a></li><li><a href="registers-bits.html">Регистры STM32</a></li><li><a href="stm32-boards.html">Три платы Nucleo</a></li><li><a href="cubemx.html">CubeMX и CubeIDE</a></li></ol><p>Модули</p><ol><li><a href="modules-sensors.html">Датчики</a></li><li><a href="modules-wifi-ble.html">Wi-Fi и Bluetooth</a></li><li><a href="modules-displays-motors.html">Экраны, лента, реле и моторы</a></li></ol><p>RTOS</p><ol><li><a href="freertos.html">FreeRTOS</a></li><li><a href="zephyr.html" aria-current="page">Zephyr</a></li></ol><p>Связь</p><ol><li><a href="modbus.html">Modbus RTU</a></li><li><a href="buses.html">Какую шину выбрать</a></li></ol><p>Электроника</p><ol><li><a href="formulas.html">Формулы</a></li><li><a href="components-marking.html">Маркировка и корпуса</a></li><li><a href="measuring.html">Мультиметр и осциллограф</a></li><li><a href="soldering.html">Пайка</a></li></ol><p>Altium</p><ol><li><a href="altium.html">Altium Designer</a></li></ol><p>Если не работает</p><ol><li><a href="not-working.html">Не работает</a></li></ol></div></details></aside>
+<main id="main"><article class="cheat"><header class="lh"><p class="crumb"><a href="index.html">Шпаргалки</a><span>RTOS</span></p><h1>Zephyr</h1><p class="lead">Devicetree, Kconfig, ножки, датчик, задачи, очереди, свои команды</p>
+<label class="flt"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" data-filter placeholder="Найти на этой странице" aria-label="Найти на этой странице"></label></header>
+<p class="none" hidden>На этой странице такого нет. Попробуйте <button type="button" data-search>поиск по всему курсу</button>.</p>
+<p>Команды west и сборка на странице <a href="zephyr-west.html">Zephyr и west</a>. Все блоки ниже это один проект. Проверено: проект собран для nucleo_f446re на Zephyr main (4.5.99), 81 КБ flash и 15 КБ RAM, запущен в симуляторе. Кнопка, терминал и команда <code>led on</code> работают, без датчика программа пишет, что его нет. Чтение BME280 на Zephyr не проверено.</p>
+
+
+<section class="sec" id="fayly-proekta"><h2>Файлы проекта</h2>
+
+
+</section>
+<section class="card" id="cmakelists-txt"><h3>CMakeLists.txt</h3>
+
+
+<div class="code"><div class="code-h"><span>CMake</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-nb">cmake_minimum_required</span><span class="y-p">(</span><span class="y-s">VERSION</span><span class="y-w"> </span><span class="y-s">3.20.0</span><span class="y-p">)</span>
+<span class="y-nb">find_package</span><span class="y-p">(</span><span class="y-s">Zephyr</span><span class="y-w"> </span><span class="y-s">REQUIRED</span><span class="y-w"> </span><span class="y-s">HINTS</span><span class="y-w"> </span><span class="y-o">$ENV{</span><span class="y-nv">ZEPHYR_BASE</span><span class="y-o">}</span><span class="y-p">)</span>
+<span class="y-nb">project</span><span class="y-p">(</span><span class="y-s">app</span><span class="y-p">)</span>
+<span class="y-nb">target_sources</span><span class="y-p">(</span><span class="y-s">app</span><span class="y-w"> </span><span class="y-s">PRIVATE</span><span class="y-w"> </span><span class="y-s">src/main.c</span><span class="y-p">)</span></code></pre></div>
+
+
+</section>
+<section class="card" id="prj-conf-chto-vklyuchit"><h3>prj.conf: что включить</h3>
+
+
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>CONFIG_GPIO=y
+CONFIG_I2C=y
+CONFIG_SENSOR=y
+CONFIG_LOG=y
+CONFIG_SHELL=y</code></pre></div>
+
+
+</section>
+<section class="card" id="app-overlay-chto-podklyucheno-k-plate"><h3>app.overlay: что подключено к плате</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> добавить датчик, не меняя файлы самой платы.</p>
+
+
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>&amp;i2c1 {
+    status = "okay";
+    bme280@76 {
+        compatible = "bosch,bme280";
+        reg = &lt;0x76&gt;;
+    };
+};</code></pre></div>
+
+
+</section>
+<section class="sec" id="kod"><h2>Код</h2>
+
+
+</section>
+<section class="card" id="zagolovki-i-zhurnal"><h3>Заголовки и журнал</h3>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;zephyr/kernel.h&gt;</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;zephyr/device.h&gt;</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;zephyr/drivers/gpio.h&gt;</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;zephyr/drivers/sensor.h&gt;</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;zephyr/shell/shell.h&gt;</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;zephyr/logging/log.h&gt;</span>
+
+<span class="y-n">LOG_MODULE_REGISTER</span><span class="y-p">(</span><span class="y-n">app</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LOG_LEVEL_INF</span><span class="y-p">);</span></code></pre></div>
+
+
+</section>
+<section class="card" id="svetodiod-i-knopka"><h3>Светодиод и кнопка</h3>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-nc">gpio_dt_spec</span><span class="y-w"> </span><span class="y-n">led</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">GPIO_DT_SPEC_GET</span><span class="y-p">(</span><span class="y-n">DT_ALIAS</span><span class="y-p">(</span><span class="y-n">led0</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-n">gpios</span><span class="y-p">);</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-nc">gpio_dt_spec</span><span class="y-w"> </span><span class="y-n">btn</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">GPIO_DT_SPEC_GET</span><span class="y-p">(</span><span class="y-n">DT_ALIAS</span><span class="y-p">(</span><span class="y-n">sw0</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-n">gpios</span><span class="y-p">);</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-nc">gpio_callback</span><span class="y-w"> </span><span class="y-n">btn_cb</span><span class="y-p">;</span>
+<span class="y-n">K_SEM_DEFINE</span><span class="y-p">(</span><span class="y-n">btn_sem</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">);</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">btn_pressed</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-nc">device</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">port</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-nc">gpio_callback</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">cb</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">pins</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">k_sem_give</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">btn_sem</span><span class="y-p">);</span><span class="y-w">           </span><span class="y-cm">/* в прерывании только сигнал */</span>
+<span class="y-p">}</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">gpio_start</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-o">!</span><span class="y-n">gpio_is_ready_dt</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">led</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-o">!</span><span class="y-n">gpio_is_ready_dt</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">btn</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-n">ENODEV</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">gpio_pin_configure_dt</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">led</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_OUTPUT_INACTIVE</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">gpio_pin_configure_dt</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">btn</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_INPUT</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">gpio_pin_interrupt_configure_dt</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">btn</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_INT_EDGE_TO_ACTIVE</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">gpio_init_callback</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">btn_cb</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">btn_pressed</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">BIT</span><span class="y-p">(</span><span class="y-n">btn</span><span class="y-p">.</span><span class="y-n">pin</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">gpio_add_callback</span><span class="y-p">(</span><span class="y-n">btn</span><span class="y-p">.</span><span class="y-n">port</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">btn_cb</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+
+
+</section>
+<section class="card" id="ochered"><h3>Очередь</h3>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">struct</span><span class="y-w"> </span><span class="y-nc">sample</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">int32_t</span><span class="y-w"> </span><span class="y-n">temp_x100</span><span class="y-p">;</span>
+<span class="y-p">};</span>
+<span class="y-n">K_MSGQ_DEFINE</span><span class="y-p">(</span><span class="y-n">samples</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-nc">sample</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-mi">8</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">4</span><span class="y-p">);</span></code></pre></div>
+
+
+</section>
+<section class="card" id="zadacha-s-datchikom-bme280"><h3>Задача с датчиком BME280</h3>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">sensor_thread</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">a</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">b</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">c</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-nc">device</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">bme</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">DEVICE_DT_GET_ANY</span><span class="y-p">(</span><span class="y-n">bosch_bme280</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-nc">sensor_value</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-p">;</span>
+
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">bme</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-o">!</span><span class="y-n">device_is_ready</span><span class="y-p">(</span><span class="y-n">bme</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">LOG_ERR</span><span class="y-p">(</span><span class="y-s">"BME280 не найден"</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(;;)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">sensor_sample_fetch</span><span class="y-p">(</span><span class="y-n">bme</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span>
+<span class="y-w">            </span><span class="y-n">sensor_channel_get</span><span class="y-p">(</span><span class="y-n">bme</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">SENSOR_CHAN_AMBIENT_TEMP</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">t</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-nc">sample</span><span class="y-w"> </span><span class="y-n">s</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">temp_x100</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-p">.</span><span class="y-n">val1</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-mi">100</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-p">.</span><span class="y-n">val2</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">10000</span><span class="y-w"> </span><span class="y-p">};</span>
+<span class="y-w">            </span><span class="y-n">k_msgq_put</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">samples</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">s</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">K_NO_WAIT</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-n">k_msleep</span><span class="y-p">(</span><span class="y-mi">1000</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span>
+<span class="y-cm">/* имя, стек, функция, три аргумента, приоритет, флаги, задержка старта в мс */</span>
+<span class="y-n">K_THREAD_DEFINE</span><span class="y-p">(</span><span class="y-n">sensor_id</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1024</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">sensor_thread</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">7</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">);</span></code></pre></div>
+
+
+</section>
+<section class="card" id="povtoryat-bez-svoey-zadachi"><h3>Повторять без своей задачи</h3>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Повторять раз в 500 мс без своей задачи */</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">blink_fn</span><span class="y-p">(</span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-nc">k_work</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">work</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">gpio_pin_toggle_dt</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">led</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">k_work_schedule</span><span class="y-p">(</span><span class="y-n">k_work_delayable_from_work</span><span class="y-p">(</span><span class="y-n">work</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-n">K_MSEC</span><span class="y-p">(</span><span class="y-mi">500</span><span class="y-p">));</span>
+<span class="y-p">}</span>
+<span class="y-n">K_WORK_DELAYABLE_DEFINE</span><span class="y-p">(</span><span class="y-n">blink_work</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">blink_fn</span><span class="y-p">);</span></code></pre></div>
+
+
+</section>
+<section class="card" id="svoya-komanda-v-terminale"><h3>Своя команда в терминале</h3>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">cmd_led</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-nc">shell</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">sh</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">size_t</span><span class="y-w"> </span><span class="y-n">argc</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">**</span><span class="y-n">argv</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">gpio_pin_set_dt</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">led</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">strcmp</span><span class="y-p">(</span><span class="y-n">argv</span><span class="y-p">[</span><span class="y-mi">1</span><span class="y-p">],</span><span class="y-w"> </span><span class="y-s">"on"</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">shell_print</span><span class="y-p">(</span><span class="y-n">sh</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"led %s"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">argv</span><span class="y-p">[</span><span class="y-mi">1</span><span class="y-p">]);</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-p">}</span>
+<span class="y-n">SHELL_CMD_ARG_REGISTER</span><span class="y-p">(</span><span class="y-n">led</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"led on|off"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">cmd_led</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">2</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">);</span></code></pre></div>
+
+
+</section>
+<section class="card" id="main-2"><h3>main</h3>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">gpio_start</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">LOG_ERR</span><span class="y-p">(</span><span class="y-s">"GPIO"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-p">}</span>
+<span class="y-n">k_work_schedule</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">blink_work</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">K_NO_WAIT</span><span class="y-p">);</span>
+
+<span class="y-k">struct</span><span class="y-w"> </span><span class="y-nc">sample</span><span class="y-w"> </span><span class="y-n">s</span><span class="y-p">;</span>
+<span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(;;)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">k_msgq_get</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">samples</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">s</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">K_MSEC</span><span class="y-p">(</span><span class="y-mi">100</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">LOG_INF</span><span class="y-p">(</span><span class="y-s">"T = %d.%02d"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">s</span><span class="y-p">.</span><span class="y-n">temp_x100</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">100</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">abs</span><span class="y-p">(</span><span class="y-n">s</span><span class="y-p">.</span><span class="y-n">temp_x100</span><span class="y-w"> </span><span class="y-o">%</span><span class="y-w"> </span><span class="y-mi">100</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">k_sem_take</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">btn_sem</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">K_NO_WAIT</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">LOG_INF</span><span class="y-p">(</span><span class="y-s">"Кнопка"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+
+
+</section>
+<section class="sec" id="funkcii"><h2>Функции</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Нужно</th>
+<th>Zephyr</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Подождать</td>
+<td><code>k_msleep(100)</code></td>
+</tr>
+<tr class="even">
+<td>Время с запуска, мс</td>
+<td><code>k_uptime_get()</code></td>
+</tr>
+<tr class="odd">
+<td>Задача</td>
+<td><code>K_THREAD_DEFINE(...)</code></td>
+</tr>
+<tr class="even">
+<td>Семафор</td>
+<td><code>K_SEM_DEFINE</code>, <code>k_sem_give</code>, <code>k_sem_take</code></td>
+</tr>
+<tr class="odd">
+<td>Мьютекс</td>
+<td><code>K_MUTEX_DEFINE</code>, <code>k_mutex_lock</code>, <code>k_mutex_unlock</code></td>
+</tr>
+<tr class="even">
+<td>Очередь</td>
+<td><code>K_MSGQ_DEFINE</code>, <code>k_msgq_put</code>, <code>k_msgq_get</code></td>
+</tr>
+<tr class="odd">
+<td>Таймер</td>
+<td><code>K_TIMER_DEFINE</code>, <code>k_timer_start</code></td>
+</tr>
+<tr class="even">
+<td>Отложенная работа</td>
+<td><code>K_WORK_DELAYABLE_DEFINE</code>, <code>k_work_schedule</code></td>
+</tr>
+<tr class="odd">
+<td>Регистр по I2C</td>
+<td><code>i2c_reg_read_byte_dt</code>, <code>i2c_burst_read_dt</code></td>
+</tr>
+<tr class="even">
+<td>Печать</td>
+<td><code>printk</code>, лучше <code>LOG_INF</code>, <code>LOG_ERR</code></td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p>Меньше число приоритета, важнее задача. Отрицательный приоритет: задачу нельзя прервать другой задачей.</p>
+
+
+</section>
+<section class="sec" id="ne-rabotaet"><h2>Не работает</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Что видно</th>
+<th>Причина</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>undefined reference to __device_dts_ord_...</code></td>
+<td>Устройство выключено в devicetree или драйвер не включён в <code>prj.conf</code></td>
+</tr>
+<tr class="even">
+<td><code>DT_ALIAS(led0)</code> не собирается</td>
+<td>У платы нет такого псевдонима, добавьте в overlay</td>
+</tr>
+<tr class="odd">
+<td>Датчик не найден</td>
+<td>Адрес в overlay, подтяжка, провода</td>
+</tr>
+<tr class="even">
+<td>Правка overlay не действует</td>
+<td>Соберите заново: <code>west build -p</code></td>
+</tr>
+<tr class="odd">
+<td>Что в итоге включилось</td>
+<td>Откройте <code>build/zephyr/zephyr.dts</code> и <code>build/zephyr/.config</code></td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section></article></main><aside class="toc" aria-label="Содержание"><p>На странице</p><ol><li class="l1"><a href="#fayly-proekta">Файлы проекта</a></li><li class="l2"><a href="#cmakelists-txt">CMakeLists.txt</a></li><li class="l2"><a href="#prj-conf-chto-vklyuchit">prj.conf: что включить</a></li><li class="l2"><a href="#app-overlay-chto-podklyucheno-k-plate">app.overlay: что подключено к плате</a></li><li class="l1"><a href="#kod">Код</a></li><li class="l2"><a href="#zagolovki-i-zhurnal">Заголовки и журнал</a></li><li class="l2"><a href="#svetodiod-i-knopka">Светодиод и кнопка</a></li><li class="l2"><a href="#ochered">Очередь</a></li><li class="l2"><a href="#zadacha-s-datchikom-bme280">Задача с датчиком BME280</a></li><li class="l2"><a href="#povtoryat-bez-svoey-zadachi">Повторять без своей задачи</a></li><li class="l2"><a href="#svoya-komanda-v-terminale">Своя команда в терминале</a></li><li class="l2"><a href="#main-2">main</a></li><li class="l1"><a href="#funkcii">Функции</a></li><li class="l1"><a href="#ne-rabotaet">Не работает</a></li></ol></aside></div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?b3b30fbb"></script>
+</body>
+</html>

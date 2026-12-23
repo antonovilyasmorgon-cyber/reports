@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15.1 Что такое ESP32: чип, модуль, плата, запуск · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?b3b30fbb">
+<link rel="stylesheet" href="../assets/web.css?b3b30fbb">
+<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="15.1 Что такое ESP32: чип, модуль, плата, запуск">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../road.html">Маршрут</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">15 ESP32</a><p>Уровень 1: основы</p><ol><li data-l="m15/1.html"><a href="../m15/1.html" aria-current="page"><span>15.1</span>Что такое ESP32: чип, модуль, плата, запуск</a></li><li data-l="m15/2.html"><a href="../m15/2.html"><span>15.2</span>Установка ESP-IDF и первая программа</a></li><li data-l="m15/3.html"><a href="../m15/3.html"><span>15.3</span>Выводы, кнопка, прерывания и таймер</a></li><li data-l="m15/4.html"><a href="../m15/4.html"><span>15.4</span>UART и свои команды</a></li><li data-l="m15/5.html"><a href="../m15/5.html"><span>15.5</span>Измеряем напряжение и управляем яркостью: АЦП и ШИМ</a></li></ol><p>Уровень 2: практика</p><ol><li class="soon"><div><span>15.6</span>I2C и SPI: датчик BME280</div></li><li class="soon"><div><span>15.7</span>FreeRTOS на двух ядрах</div></li><li class="soon"><div><span>15.8</span>Память: разделы flash, NVS, файлы</div></li><li class="soon"><div><span>15.9</span>Wi-Fi</div></li><li class="soon"><div><span>15.10</span>HTTP: страница на плате и запросы наружу</div></li><li class="soon"><div><span>15.11</span>MQTT</div></li><li class="soon"><div><span>15.12</span>Bluetooth LE</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>15.13</span>Обновление по воздуху (OTA)</div></li><li class="soon"><div><span>15.14</span>Глубокий сон и питание от батареи</div></li><li class="soon"><div><span>15.15</span>Безопасность: TLS, подпись, шифрование flash</div></li><li class="soon"><div><span>15.16</span>Поиск ошибок: Guru Meditation, дамп, JTAG</div></li><li class="soon"><div><span>15.17</span>ESP32 вместе с STM32</div></li><li class="soon"><div><span>15.18</span>Другие чипы: S3, C3, C6 и перенос программы</div></li></ol><p>Большой проект: климатическая станция</p><ol><li class="soon"><div><span>15.Э1</span>Каркас: светодиод состояния и кнопка</div></li><li class="soon"><div><span>15.Э2</span>Датчик BME280</div></li><li class="soon"><div><span>15.Э3</span>Логика: порог, гистерезис, реле</div></li><li class="soon"><div><span>15.Э4</span>Задачи FreeRTOS</div></li><li class="soon"><div><span>15.Э5</span>Настройки в NVS и команды</div></li><li class="soon"><div><span>15.Э6</span>Wi-Fi и первая настройка с телефона</div></li><li class="soon"><div><span>15.Э7</span>Веб-страница и JSON</div></li><li class="soon"><div><span>15.Э8</span>MQTT</div></li><li class="soon"><div><span>15.Э9</span>Обновление по воздуху</div></li><li class="soon"><div><span>15.Э10</span>Связь с STM32 по Modbus</div></li><li class="soon"><div><span>15.Э11</span>Надёжность</div></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">ESP32</a><span>15.1</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>25 мин чтения</span></p>
+<h1>Что такое ESP32: чип, модуль, плата, запуск</h1><dl class="pass"><div><dt>Что знать до урока</dt><dd>Ничего. Если вы уже прошли урок 2 модуля 01 «Как устроен микроконтроллер», будет легче</dd></div><div><dt>Что понадобится</dt><dd>Для чтения ничего. Для практики: плата ESP32-DevKitC V4 или ESP32 DevKit V1, USB-кабель с проводами данных</dd></div><div><dt>Что получится</dt><dd>Вы поймёте, что стоит на плате, какие выводы можно трогать, а какие нет, и что происходит от подачи питания до вашей программы</dd></div><div><dt>Источники чисел</dt><dd>ESP32 Series Datasheet v5.3, ESP32-WROOM-32E Datasheet v2.1, документация ESP-IDF 6.1.1</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#o-chem-etot-urok">О чём этот урок</a></li><li class="l1"><a href="#zachem-nuzhen-esp32">Зачем нужен ESP32</a></li><li class="l1"><a href="#chip-modul-plata-tri-raznye-veschi">Чип, модуль, плата: три разные вещи</a></li><li class="l1"><a href="#chto-est-na-plate">Что есть на плате</a></li><li class="l1"><a href="#chto-vnutri-chipa">Что внутри чипа</a></li><li class="l2"><a href="#dva-yadra">Два ядра</a></li><li class="l2"><a href="#pamyat">Память</a></li><li class="l2"><a href="#bloki-dlya-vneshnego-mira">Блоки для внешнего мира</a></li><li class="l1"><a href="#vyvody-chto-mozhno-i-chto-nelzya">Выводы: что можно и что нельзя</a></li><li class="l2"><a href="#vyvody-kotorye-reshayut-sudbu-zapuska">Выводы, которые решают судьбу запуска</a></li><li class="l1"><a href="#napryazhenie-tok-pitanie">Напряжение, ток, питание</a></li><li class="l2"><a href="#vse-zhivet-na-3-3-v">Всё живёт на 3,3 В</a></li><li class="l2"><a href="#skolko-toka-daet-vyvod">Сколько тока даёт вывод</a></li><li class="l2"><a href="#pochemu-plata-perezagruzhaetsya-pri-vklyuchenii-wi-fi">Почему плата перезагружается при включении Wi-Fi</a></li><li class="l1"><a href="#chto-proishodit-posle-podachi-pitaniya">Что происходит после подачи питания</a></li><li class="l1"><a href="#drugie-chipy-s-imenem-esp32">Другие чипы с именем ESP32</a></li><li class="l1"><a href="#praktika-znakomstvo-s-platoy">Практика: знакомство с платой</a></li><li class="l1"><a href="#proverte-sebya">Проверьте себя</a></li><li class="l1"><a href="#chto-zapomnit">Что запомнить</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
+<h2 id="o-chem-etot-urok"><span id="b-s1"></span>О чём этот урок<a aria-label="Ссылка на раздел" class="hl" href="#o-chem-etot-urok">#</a></h2>
+<p>Кода в этом уроке нет. Сначала разберёмся, что за плата лежит на столе. Это сбережёт время: большая часть первых неудач с ESP32 случается не из-за ошибок в программе. Человек подключил датчик к выводу, который занят памятью, взял кабель без проводов данных или не знал, что один из выводов решает, запустится ли плата вообще.</p>
+<p>Все непонятные слова объясняем по ходу. В конце есть вопросы с ответами.</p>
+<h2 id="zachem-nuzhen-esp32"><span id="b-s2"></span>Зачем нужен ESP32<a aria-label="Ссылка на раздел" class="hl" href="#zachem-nuzhen-esp32">#</a></h2>
+<p><strong>Микроконтроллер</strong> – это маленький компьютер в одной микросхеме: процессор, память и блоки для связи с внешним миром. Он выполняет одну программу, которую в него записали, и начинает её сразу после подачи питания. Такие стоят в стиральной машине, пульте, зарядке.</p>
+<p><strong>ESP32</strong> – микроконтроллер китайской компании Espressif. От большинства других он отличается тем, что радио для Wi-Fi и Bluetooth уже находится внутри. Прибор на нём сам выходит в сеть: показывает страницу в браузере, шлёт температуру на сервер, получает новую прошивку без провода.</p>
+<p class="tcap">Таблица 15.1.1. ESP32 и плата из остального курса</p>
+<div class="tw"><table><thead><tr><th>Что сравниваем</th><th>ESP32</th><th>STM32F446RE</th></tr></thead><tbody><tr><td>Процессор</td><td>два ядра Xtensa LX6, до 240 МГц</td><td>одно ядро Cortex-M4, до 180 МГц</td></tr><tr><td>Память для данных</td><td>520 КБ внутри</td><td>128 КБ внутри</td></tr><tr><td>Память для программы</td><td>отдельная микросхема рядом, обычно 4 МБ</td><td>512 КБ внутри</td></tr><tr><td>Wi-Fi и Bluetooth</td><td>есть</td><td>нет, нужен внешний модуль</td></tr><tr><td>Выводы и 5 В</td><td>5 В нельзя ни на один вывод</td><td>часть выводов терпит 5 В</td></tr><tr><td>Точность АЦП</td><td>невысокая, нужна калибровка</td><td>заметно лучше</td></tr><tr><td>Операционная система</td><td>FreeRTOS работает всегда</td><td>по желанию</td></tr><tr><td>Сильная сторона</td><td>сеть, дешёвые умные приборы</td><td>точное управление, измерения, промышленность</td></tr></tbody></table></div>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему не взять ESP32 для всего</p><p>Радио требует внимания процессора. Пока идёт обмен по Wi-Fi, другой код может подождать. Для лампы это незаметно, для управления мотором 20 000 раз в секунду уже важно. Поэтому в серьёзных приборах часто стоят двое: STM32 управляет, ESP32 отвечает за сеть. Такой прибор мы соберём в уроке 15.17 и в большом проекте.</p></aside>
+<h2 id="chip-modul-plata-tri-raznye-veschi"><span id="b-s3"></span>Чип, модуль, плата: три разные вещи<a aria-label="Ссылка на раздел" class="hl" href="#chip-modul-plata-tri-raznye-veschi">#</a></h2>
+<p>Слово «ESP32» говорят про три разные вещи, и из-за этого новички путаются в магазине и в документации.</p>
+<figure><img alt="Плата содержит модуль, модуль содержит чип" decoding="async" height="893" loading="lazy" src="../img/6361e36aedefa3.webp" style="max-width:min(100%,748px)" width="1786"/><figcaption>Рис. 15.1.1. Плата содержит модуль, модуль содержит чип</figcaption></figure>
+<p><strong>Чип</strong> – сама микросхема, квадрат 5 × 5 или 6 × 6 мм. Без внешних деталей она не работает: программу хранить негде, антенны нет.</p>
+<p><strong>Модуль</strong> – маленькая плата с чипом, памятью flash, кварцем и антенной под металлическим экраном. Самый известный называется ESP32-WROOM-32, его новая версия – ESP32-WROOM-32E. Радиочасть модуля уже проверена и сертифицирована, поэтому в готовых приборах ставят модуль, а не голый чип.</p>
+<p><strong>Плата для разработки</strong> (DevKit) – модуль плюс всё для удобства: гнездо USB, стабилизатор питания, кнопки, штыри для проводов. Мы работаем с ней.</p>
+<figure id="p-400c70d8"><img alt="Кристалл чипа ESP32 под микроскопом. Сторона около 3 мм. Слева вверху видны восьмиугольные катушки: это и есть радиочасть" data-kind="jpg" decoding="async" height="925" loading="lazy" src="../img/400c70d869b624.webp" style="max-width:min(100%,385px)" width="960"/><figcaption>Рис. 15.1.2. Кристалл чипа ESP32 под микроскопом. Сторона около 3 мм. Слева вверху видны восьмиугольные катушки: это и есть радиочасть<br/>Источник: <a href="https://commons.wikimedia.org/wiki/File:ESP32-Dieshot.jpg" rel="noopener noreferrer" target="_blank">Mikhail Svarichevsky, Zeptobars, Wikimedia Commons</a>, CC BY 3.0</figcaption></figure>
+<p>На рис. 15.1.2 сам кристалл, который спрятан внутри чипа. Ровное поле справа и снизу – верхний слой металла, под ним память и процессор.</p>
+<h2 id="chto-est-na-plate"><span id="b-s4"></span>Что есть на плате<a aria-label="Ссылка на раздел" class="hl" href="#chto-est-na-plate">#</a></h2>
+<figure id="p-66d8f35f"><img alt="Плата ESP32 DevKit V1, частая и недорогая" data-kind="jpg" decoding="async" height="1280" loading="lazy" src="../img/66d8f35f608674.webp" style="max-width:min(100%,344px)" width="960"/><figcaption>Рис. 15.1.3. Плата ESP32 DevKit V1, частая и недорогая<br/>Источник: <a href="https://commons.wikimedia.org/wiki/File:ESP32.jpg" rel="noopener noreferrer" target="_blank">Edwiyanto, Wikimedia Commons</a>, CC BY-SA 4.0</figcaption></figure>
+<p>Найдите на рис. 15.1.3 и на своей плате:</p>
+<ol><li>
+<strong>Металлический экран.</strong> Под ним чип и flash. Экран не даёт радио мешать остальным деталям, и наоборот.
+</li><li>
+<strong>Антенна.</strong> Дорожка-змейка на чёрном выступе у верхнего края. Около неё не должно быть металла, проводов и батареек, иначе связь станет хуже.
+</li><li>
+<strong>Гнездо USB.</strong> Питание и связь с компьютером.
+</li><li>
+<strong>Мост USB–UART.</strong> Небольшая квадратная микросхема, чаще всего CP2102 или CH340. Чип ESP32 не умеет USB, он умеет UART. Мост переводит одно в другое, а компьютер видит его как COM-порт.
+</li><li>
+<strong>Стабилизатор.</strong> Делает 3,3 В из 5 В.
+</li><li>
+<strong>Кнопка EN.</strong> Сброс: программа начинается сначала. На некоторых платах подписана RST.
+</li><li>
+<strong>Кнопка BOOT.</strong> Подключена к выводу GPIO0. При запуске она выбирает режим записи, а потом работает как обычная кнопка.
+</li><li>
+<strong>Светодиоды.</strong> Один показывает питание. На DevKit V1 обычно есть второй, на выводе GPIO2. На фирменной ESP32-DevKitC его нет, там подключим свой.
+</li></ol>
+<aside class="co co-note"><p class="co-t">К сведению. Какую плату купить</p><p>Подойдут обе: фирменная <strong>ESP32-DevKitC V4</strong> и копия <strong>ESP32 DevKit V1</strong> (бывает с 30 и с 38 штырями). Весь модуль рассчитан на них. Для уроков с датчиком нужен ещё BME280, тот же, что в остальном курсе, макетная плата и провода. Кабель USB берите от телефона, который умеет передавать файлы: кабели «только для зарядки» не подойдут.</p></aside>
+<figure id="p-698c3ffd"><img alt="Плата на штырях рядом с макетной платой. Широкая плата закрывает почти все отверстия, поэтому её часто ставят рядом или на две макетки" data-kind="jpg" decoding="async" height="1280" loading="lazy" src="../img/698c3ffd4512d4.webp" style="max-width:min(100%,317px)" width="960"/><figcaption>Рис. 15.1.4. Плата на штырях рядом с макетной платой. Широкая плата закрывает почти все отверстия, поэтому её часто ставят рядом или на две макетки<br/>Источник: <a href="https://commons.wikimedia.org/wiki/File:ESP32_Dev_Board.jpg" rel="noopener noreferrer" target="_blank">Edwiyanto, Wikimedia Commons</a>, CC BY-SA 4.0</figcaption></figure>
+<h2 id="chto-vnutri-chipa"><span id="b-s5"></span>Что внутри чипа<a aria-label="Ссылка на раздел" class="hl" href="#chto-vnutri-chipa">#</a></h2>
+<h3 id="dva-yadra">Два ядра<a aria-label="Ссылка на раздел" class="hl" href="#dva-yadra">#</a></h3>
+<p>Ядро выполняет команды программы. В ESP32 их два, и они работают одновременно. Обычно ядро 0 занято Wi-Fi и Bluetooth, а на ядре 1 удобно держать свою работу. Кто на каком ядре работает, решает FreeRTOS, и вы можете это указать (урок 15.7).</p>
+<p>Частоту можно выбрать: 80, 160 или 240 МГц. По умолчанию ESP-IDF ставит 160 МГц. Быстрее – значит горячее и больше тока.</p>
+<h3 id="pamyat">Память<a aria-label="Ссылка на раздел" class="hl" href="#pamyat">#</a></h3>
+<p>Здесь ESP32 устроен иначе, чем STM32. У STM32 программа лежит внутри чипа. У ESP32 она лежит <strong>снаружи</strong>, в отдельной микросхеме flash, соединённой с чипом шестью проводами.</p>
+<figure><img alt="Что где лежит. Адреса показаны для стандартной разметки ESP-IDF" decoding="async" height="836" loading="lazy" src="../img/f5258aaecd0a27.webp" style="max-width:min(100%,748px)" width="1786"/><figcaption>Рис. 15.1.5. Что где лежит. Адреса показаны для стандартной разметки ESP-IDF</figcaption></figure>
+<p>Процессор не читает внешнюю flash напрямую: это слишком медленно. Между ними стоит <strong>кэш</strong>, быстрая память, в которую автоматически попадают куски программы, нужные сейчас. Большая часть кода так и выполняется, «из flash через кэш».</p>
+<p>Но есть моменты, когда flash занята, например в неё пишут настройки. Тогда код из неё недоступен. Всё, что обязано работать и в этот момент, заранее копируют внутрь чипа, в <strong>IRAM</strong>. В уроке <a href="../m15/3.html">15.3</a> вы увидите пометку <code>IRAM_ATTR</code> перед функцией, это как раз просьба положить её туда.</p>
+<p class="tcap">Таблица 15.1.2. Виды памяти простыми словами</p>
+<div class="tw"><table><thead><tr><th>Память</th><th>Размер</th><th>Что хранит</th><th>Что будет без питания</th></tr></thead><tbody><tr><td>ROM</td><td>448 КБ</td><td>первый загрузчик, записан на заводе</td><td>останется, изменить нельзя</td></tr><tr><td>SRAM</td><td>520 КБ</td><td>переменные, стеки, часть кода</td><td>сотрётся</td></tr><tr><td>Память RTC</td><td>16 КБ</td><td>то, что нужно сохранить на время сна</td><td>сотрётся, но сон переживёт</td></tr><tr><td>Flash</td><td>обычно 4 МБ</td><td>программа, настройки, файлы</td><td>останется</td></tr><tr><td>eFuse</td><td>1024 бита</td><td>ключи и заводские данные</td><td>останется, бит ставится один раз и навсегда</td></tr></tbody></table></div>
+<aside class="co co-warn"><p class="co-t">Осторожно. Про eFuse</p><p>Это не память для опытов. Каждый бит можно перевести из 0 в 1 только один раз. Команды, в названии которых есть <code>burn</code> или <code>efuse</code>, не запускайте, пока не дойдёте до урока 15.15.</p></aside>
+<h3 id="bloki-dlya-vneshnego-mira">Блоки для внешнего мира<a aria-label="Ссылка на раздел" class="hl" href="#bloki-dlya-vneshnego-mira">#</a></h3>
+<figure id="p-96997e7a"><img alt="Состав чипа ESP32" decoding="async" height="394" loading="lazy" src="../img/96997e7a01e365.webp" style="max-width:min(100%,748px)" width="960"/><figcaption>Рис. 15.1.6. Состав чипа ESP32<br/>Источник: <a href="https://commons.wikimedia.org/wiki/File:Espressif_ESP32_Chip_Function_Block_Diagram.svg" rel="noopener noreferrer" target="_blank">Brian Krent, Wikimedia Commons</a>, CC0</figcaption></figure>
+<p class="tcap">Таблица 15.1.3. Главные блоки ESP32</p>
+<div class="tw"><table><thead><tr><th>Блок</th><th>Сколько</th><th>Зачем нужен</th><th>Где разбираем</th></tr></thead><tbody><tr><td>GPIO</td><td>34 вывода</td><td>включить светодиод, прочитать кнопку</td><td>15.3</td></tr><tr><td>UART</td><td>3</td><td>текст и команды, связь с другой платой</td><td>15.4</td></tr><tr><td>АЦП</td><td>до 18 каналов, 12 бит</td><td>измерить напряжение</td><td>15.5</td></tr><tr><td>ШИМ (LEDC)</td><td>16 каналов</td><td>яркость, скорость мотора</td><td>15.5</td></tr><tr><td>I2C</td><td>2</td><td>датчики и экраны по двум проводам</td><td>15.6</td></tr><tr><td>SPI</td><td>4, из них 2 свободны</td><td>быстрые экраны, карты памяти</td><td>15.6</td></tr><tr><td>Wi-Fi 802.11 b/g/n</td><td>1</td><td>сеть, только 2,4 ГГц</td><td>15.9</td></tr><tr><td>Bluetooth 4.2 и LE</td><td>1</td><td>связь с телефоном</td><td>15.12</td></tr><tr><td>ЦАП</td><td>2, по 8 бит</td><td>выдать напряжение</td><td>в справке ESP-IDF</td></tr><tr><td>CAN (здесь зовётся TWAI)</td><td>1</td><td>автомобильная и заводская сеть</td><td>модуль 07, урок 7.26</td></tr><tr><td>Сенсорные выводы</td><td>10</td><td>кнопка-касание</td><td>в справке ESP-IDF</td></tr></tbody></table></div>
+<aside class="co co-err"><p class="co-t">Частая ошибка. «Плата не видит мой Wi-Fi»</p><p>Частая причина: роутер раздаёт сеть 5 ГГц, а ESP32 умеет только 2,4 ГГц. Включите в роутере сеть 2,4 ГГц.</p></aside>
+<h2 id="vyvody-chto-mozhno-i-chto-nelzya"><span id="b-s9"></span>Выводы: что можно и что нельзя<a aria-label="Ссылка на раздел" class="hl" href="#vyvody-chto-mozhno-i-chto-nelzya">#</a></h2>
+<p>Это главная часть урока. Выводы ESP32 неравноправны, и на самой плате это никак не помечено.</p>
+<figure><img alt="Выводы ESP32-DevKitC по правам. На копиях с 30 штырями порядок другой, а номера значат то же самое. Надпись «у нас» показывает, что занято в уроках этого модуля" decoding="async" height="950" loading="lazy" src="../img/9d5aa70c80bef4.webp" style="max-width:min(100%,748px)" width="1786"/><figcaption>Рис. 15.1.7. Выводы ESP32-DevKitC по правам. На копиях с 30 штырями порядок другой, а номера значат то же самое. Надпись «у нас» показывает, что занято в уроках этого модуля</figcaption></figure>
+<p class="tcap">Таблица 15.1.4. Почему выводы разные</p>
+<div class="tw"><table><thead><tr><th>Выводы</th><th>Правило</th><th>Причина</th></tr></thead><tbody><tr><td>6, 7, 8, 9, 10, 11</td><td>не подключать ничего</td><td>по ним чип читает программу из flash. Тронете – плата зависнет</td></tr><tr><td>34, 35, 36, 39</td><td>только вход</td><td>внутри нет ни усилителя для выхода, ни подтягивающих резисторов</td></tr><tr><td>0, 2, 5, 12, 15</td><td>осторожно</td><td>чип смотрит на них в момент запуска, подробно ниже</td></tr><tr><td>1, 3</td><td>лучше не занимать</td><td>это UART к компьютеру: прошивка и сообщения программы</td></tr><tr><td>16, 17</td><td>можно на WROOM</td><td>на модулях с дополнительной памятью PSRAM (WROVER) заняты ею</td></tr><tr><td>4, 13, 14, 18, 19, 21, 22, 23, 25, 26, 27, 32, 33</td><td>свободны</td><td>берите их первыми</td></tr></tbody></table></div>
+<figure id="p-1ecd57b3"><img alt="Официальная карта выводов ESP32-DevKitC. Пригодится как справочник, сейчас разбираться в ней не нужно" decoding="async" height="1091" loading="lazy" src="../img/1ecd57b300da6d.webp" style="max-width:min(100%,771px)" width="1600"/><figcaption>Рис. 15.1.8. Официальная карта выводов ESP32-DevKitC. Пригодится как справочник, сейчас разбираться в ней не нужно<br/>Источник: <a href="https://github.com/espressif/esp-idf/tree/v6.1.1/docs/_static" rel="noopener noreferrer" target="_blank">Espressif Systems, ESP-IDF</a>, Apache-2.0</figcaption></figure>
+<h3 id="vyvody-kotorye-reshayut-sudbu-zapuska">Выводы, которые решают судьбу запуска<a aria-label="Ссылка на раздел" class="hl" href="#vyvody-kotorye-reshayut-sudbu-zapuska">#</a></h3>
+<p>В момент запуска чип один раз читает уровень на пяти выводах и запоминает его. По этим уровням он понимает, что делать дальше. Такие выводы называются <strong>strapping pins</strong>. После запуска они снова обычные.</p>
+<p class="tcap">Таблица 15.1.5. Пять выводов запуска</p>
+<div class="tw"><table><thead><tr><th>Вывод</th><th>Уровень, если ничего не подключено</th><th>На что влияет</th></tr></thead><tbody><tr><td>GPIO0</td><td>1</td><td>1 – запустить программу. 0 – ждать новую прошивку. На нём кнопка BOOT</td></tr><tr><td>GPIO2</td><td>0</td><td>для режима записи должен быть 0</td></tr><tr><td>GPIO12 (MTDI)</td><td>0</td><td>напряжение питания flash: 0 – 3,3 В, 1 – 1,8 В</td></tr><tr><td>GPIO15 (MTDO)</td><td>1</td><td>1 – первый загрузчик печатает сообщения, 0 – молчит</td></tr><tr><td>GPIO5</td><td>1</td><td>настройка SDIO, вместе с GPIO15. В наших уроках не важна</td></tr></tbody></table></div>
+<p>Откуда берётся «уровень, если ничего не подключено»? Внутри чипа к выводу присоединён резистор примерно 45 кОм: либо к питанию, либо к земле. Он слабый, поэтому внешняя деталь легко его пересилит. В этом и опасность.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Классическая поломка с GPIO12</p><p>К GPIO12 подключили модуль, который тянет вывод к питанию. Плата включается и сразу падает. Чип увидел единицу и подал на flash 1,8 В вместо 3,3 В. Flash не отвечает, программа не читается. Отсоедините провод от GPIO12, и плата оживёт.</p></aside>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему тогда наш светодиод на GPIO2</p><p>Светодиод с резистором соединяет вывод с землёй, а GPIO2 при запуске и так должен быть нулём. Они не спорят. А модуль, который тянет вывод вверх, туда подключать нельзя.</p></aside>
+<h2 id="napryazhenie-tok-pitanie"><span id="b-s11"></span>Напряжение, ток, питание<a aria-label="Ссылка на раздел" class="hl" href="#napryazhenie-tok-pitanie">#</a></h2>
+<h3 id="vse-zhivet-na-3-3-v">Всё живёт на 3,3 В<a aria-label="Ссылка на раздел" class="hl" href="#vse-zhivet-na-3-3-v">#</a></h3>
+<p>Единица на выводе ESP32 – это около 3,3 В. На вход можно подать не больше, чем питание плюс 0,3 В, то есть 3,6 В. <strong>Пять вольт ломают вывод</strong>, и таких выводов, которые терпят 5 В, как у STM32, здесь нет.</p>
+<p>Если датчик выдаёт 5 В, между ним и платой ставят делитель из двух резисторов или преобразователь уровня. Как посчитать делитель, рассказано в модуле 13.</p>
+<h3 id="skolko-toka-daet-vyvod">Сколько тока даёт вывод<a aria-label="Ссылка на раздел" class="hl" href="#skolko-toka-daet-vyvod">#</a></h3>
+<p>В документации указано 40 мА на выход из вывода и 28 мА на вход в него, при самой сильной настройке. Это границы, у которых напряжение уже заметно просело, а не рабочие числа. Для светодиода хватает 3–10 мА. Моторы, реле и ленты напрямую к выводу не подключают, им нужен транзистор или готовый модуль (урок <a href="../m07/1.html">7.1</a>).</p>
+<h3 id="pochemu-plata-perezagruzhaetsya-pri-vklyuchenii-wi-fi">Почему плата перезагружается при включении Wi-Fi<a aria-label="Ссылка на раздел" class="hl" href="#pochemu-plata-perezagruzhaetsya-pri-vklyuchenii-wi-fi">#</a></h3>
+<figure><img alt="Путь питания на плате" decoding="async" height="551" loading="lazy" src="../img/eb4b25f75b9595.webp" style="max-width:min(100%,748px)" width="1786"/><figcaption>Рис. 15.1.9. Путь питания на плате</figcaption></figure>
+<p>Когда передатчик работает, модуль берёт в среднем до 240 мА, а в пике почти 380 мА. Espressif советует источник, который способен отдать не меньше 500 мА.</p>
+<p>Если кабель тонкий и длинный или порт USB слабый, в момент передачи напряжение проседает. Чип замечает это и сбрасывается. В мониторе появляется слово <code>Brownout</code>, по-русски «просадка питания». Со стороны похоже на ошибку в программе: всё работает, пока не включится Wi-Fi. Лечится другим кабелем, другим портом или отдельным блоком питания.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Три способа питания, но только один за раз</p><p>Плату питают через USB, <strong>или</strong> через вывод 5V (VIN), <strong>или</strong> через вывод 3V3. Одновременно два источника не подключают: ток может пойти из одного в другой. Особенно опасно подать 5 В на вывод 3V3, это почти всегда смерть модуля.</p></aside>
+<h2 id="chto-proishodit-posle-podachi-pitaniya"><span id="b-s15"></span>Что происходит после подачи питания<a aria-label="Ссылка на раздел" class="hl" href="#chto-proishodit-posle-podachi-pitaniya">#</a></h2>
+<figure><img alt="Путь от питания до вашей программы" decoding="async" height="988" loading="lazy" src="../img/4ea0ec28b0bcd9.webp" style="max-width:min(100%,725px)" width="1786"/><figcaption>Рис. 15.1.10. Путь от питания до вашей программы</figcaption></figure>
+<ol><li>
+<strong>Первый загрузчик</strong> записан на заводе в ROM. Его нельзя стереть. Поэтому ESP32 почти невозможно «убить» плохой прошивкой: войти в режим записи можно всегда.
+</li><li>
+Он смотрит на GPIO0. Если там 0, он не запускает программу, а ждёт новую по UART. Если 1, идёт дальше.
+</li><li>
+<strong>Второй загрузчик</strong> лежит во flash по адресу 0x1000. Он читает таблицу разделов, то есть список «что где лежит», находит программу и проверяет её контрольную сумму.
+</li><li>
+<strong>ESP-IDF</strong> готовит память и часы, запускает второе ядро и FreeRTOS.
+</li><li>
+FreeRTOS вызывает функцию <code>app_main</code>. С этого места работает ваш код.
+</li></ol>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Зачем два загрузчика</p><p>Первый менять нельзя, значит, он должен быть простым и без ошибок. Всё сложное вынесено во второй: выбор между старой и новой программой при обновлении по воздуху, проверка подписи, шифрование. Второй можно обновлять вместе с ESP-IDF.</p></aside>
+<p>Кнопку BOOT обычно держать не нужно. Программа записи управляет двумя линиями моста USB–UART и сама опускает GPIO0 и дёргает сброс. Но на некоторых копиях эта схема срабатывает не всегда. Тогда помогает рука: зажмите BOOT, коротко нажмите EN, отпустите BOOT.</p>
+<h2 id="drugie-chipy-s-imenem-esp32"><span id="b-s16"></span>Другие чипы с именем ESP32<a aria-label="Ссылка на раздел" class="hl" href="#drugie-chipy-s-imenem-esp32">#</a></h2>
+<p>Имя «ESP32» носит целая семья, и чипы в ней сильно отличаются. Программа на ESP-IDF переносится между ними почти без правок, а вот номера выводов меняются.</p>
+<p class="tcap">Таблица 15.1.6. Самые частые чипы семьи</p>
+<div class="tw"><table><thead><tr><th>Чип</th><th>Процессор</th><th>Bluetooth</th><th>Когда выбирать</th></tr></thead><tbody><tr><td>ESP32</td><td>2 ядра LX6, 240 МГц</td><td>классический и LE 4.2</td><td>учиться; нужен звук по Bluetooth, ЦАП или Ethernet</td></tr><tr><td>ESP32-S3</td><td>2 ядра LX7, 240 МГц</td><td>LE 5</td><td>экран, камера, свой USB, много выводов (45)</td></tr><tr><td>ESP32-C3</td><td>1 ядро RISC-V, 160 МГц</td><td>LE 5</td><td>маленький и дешёвый прибор, 22 вывода</td></tr><tr><td>ESP32-C6</td><td>1 ядро RISC-V, 160 МГц</td><td>LE 5.3</td><td>умный дом: ещё Zigbee, Thread и Wi-Fi 6</td></tr></tbody></table></div>
+<figure id="p-b52dd549"><img alt="Плата с ESP32-S3. Второе гнездо USB идёт прямо в чип, без моста" data-kind="jpg" decoding="async" height="960" loading="lazy" src="../img/b52dd549d028d1.webp" style="max-width:min(100%,385px)" width="960"/><figcaption>Рис. 15.1.11. Плата с ESP32-S3. Второе гнездо USB идёт прямо в чип, без моста<br/>Источник: <a href="https://commons.wikimedia.org/wiki/File:ESP32-S3_on_paper.jpg" rel="noopener noreferrer" target="_blank">VectorVoyager, Wikimedia Commons</a>, CC BY-SA 4.0</figcaption></figure>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему курс на обычном ESP32, а не на S3</p><p>Плат с ним больше всего, они дешёвые, и к ним найдётся любой пример. У него есть всё, что нужно в модуле. Есть и эмулятор: программы модуля можно запускать на компьютере без платы. В уроке 15.18 соберём одну программу для четырёх чипов.</p></aside>
+<h2 id="praktika-znakomstvo-s-platoy"><span id="b-s17"></span>Практика: знакомство с платой<a aria-label="Ссылка на раздел" class="hl" href="#praktika-znakomstvo-s-platoy">#</a></h2>
+<p>Программы для этого не нужны.</p>
+<ol><li>
+Прочитайте надпись на металлическом экране. Там имя модуля: ESP32-WROOM-32, 32D, 32E или другое.
+</li><li>
+Найдите мост USB–UART и прочитайте маркировку: CP2102, CH340, CH9102. По ней в следующем уроке выберем драйвер.
+</li><li>
+Найдите кнопки EN и BOOT.
+</li><li>
+Осмотрите пайку штырей. Соседние штыри не должны соединяться каплей припоя.
+</li><li>
+Подключите USB. Должен загореться светодиод питания. Если плата новая, второй светодиод может мигать: продавцы часто оставляют проверочную программу.
+</li><li>
+Потрогайте экран через минуту. Чуть тёплый – нормально. Если палец терпит с трудом, отключите плату и ищите замыкание.
+</li></ol>
+<aside class="co co-tip"><p class="co-t">Совет. Если есть мультиметр</p><p>Измерьте напряжение между 3V3 и GND: должно быть 3,2–3,4 В. Между 5V и GND: около 4,6–5,1 В. Как мерить и не замкнуть соседние штыри, показано в модуле 11.</p></aside>
+<h2 id="proverte-sebya"><span id="b-s18"></span>Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#proverte-sebya">#</a></h2>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Вопросы</p><ol><li>
+Чем модуль отличается от платы?
+</li><li>
+Датчик движения выдаёт 3,3 В. На какой вывод его лучше подключить: 34, 12 или 27?
+</li><li>
+Программа работает, но, как только включается Wi-Fi, плата перезагружается. С чего начать проверку?
+</li><li>
+Вы записали программу с ошибкой, и она падает при старте. Плата испорчена?
+</li><li>
+Можно ли подать на GPIO4 сигнал 5 В от Arduino Uno?
+</li></ol></aside>
+<details class="answer"><summary>Ответ. Ответы</summary><div><ol><li>
+Модуль – это чип с flash, кварцем и антенной под экраном. Плата добавляет к нему USB, питание, кнопки и штыри.
+</li><li>
+На 27, он свободен. Вывод 34 тоже подойдёт, ведь датчик – это вход. А 12 брать нельзя: если датчик выдаст единицу во время запуска, плата не стартует.
+</li><li>
+С питания: другой кабель и другой порт USB. В мониторе ищите слово <code>Brownout</code>.
+</li><li>
+Нет. Первый загрузчик в ROM цел. Войдите в режим записи и запишите исправленную программу.
+</li><li>
+Нельзя, предел 3,6 В. Нужен делитель напряжения или преобразователь уровня.
+</li></ol></div></details>
+<h2 id="chto-zapomnit"><span id="b-s19"></span>Что запомнить<a aria-label="Ссылка на раздел" class="hl" href="#chto-zapomnit">#</a></h2>
+<ul><li>
+Чип внутри модуля, модуль на плате. Программа хранится в отдельной flash.
+</li><li>
+Выводы 6–11 не трогаем. Выводы 34, 35, 36 и 39 только принимают.
+</li><li>
+GPIO0, 2, 5, 12 и 15 влияют на запуск. Опаснее всего GPIO12.
+</li><li>
+Пять вольт на вывод подавать нельзя.
+</li><li>
+Wi-Fi требует хорошего питания, источник от 500 мА.
+</li><li>
+Испортить плату программой почти невозможно, а неправильным проводом легко.
+</li></ul>
+<p>Дальше урок <a href="../m15/2.html">15.2</a>: ставим программы и запускаем первую свою.</p>
+<h2 id="istochniki"><span id="b-s20"></span>Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
+<ul><li>
+<a href="https://documentation.espressif.com/esp32_datasheet_en.pdf" rel="noopener noreferrer" target="_blank">ESP32 Series Datasheet, v5.3</a>: разделы 2 (выводы), 3 (запуск), 4 (память и режимы питания), 5 (напряжения и токи)
+</li><li>
+<a href="https://documentation.espressif.com/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf" rel="noopener noreferrer" target="_blank">ESP32-WROOM-32E Datasheet, v2.1</a>: таблица 16, ток при передаче
+</li><li>
+<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/startup.html" rel="noopener noreferrer" target="_blank">ESP-IDF 6.1.1: Application Startup Flow</a>
+</li><li>
+<a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html" rel="noopener noreferrer" target="_blank">ESP32-DevKitC V4 User Guide</a>
+</li></ul>
+<footer class="lf"><button type="button" class="done" data-done="m15/1.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="next" href="../m15/2.html"><small>Дальше</small>Установка ESP-IDF и первая программа</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#o-chem-etot-urok">О чём этот урок</a></li><li class="l1"><a href="#zachem-nuzhen-esp32">Зачем нужен ESP32</a></li><li class="l1"><a href="#chip-modul-plata-tri-raznye-veschi">Чип, модуль, плата: три разные вещи</a></li><li class="l1"><a href="#chto-est-na-plate">Что есть на плате</a></li><li class="l1"><a href="#chto-vnutri-chipa">Что внутри чипа</a></li><li class="l2"><a href="#dva-yadra">Два ядра</a></li><li class="l2"><a href="#pamyat">Память</a></li><li class="l2"><a href="#bloki-dlya-vneshnego-mira">Блоки для внешнего мира</a></li><li class="l1"><a href="#vyvody-chto-mozhno-i-chto-nelzya">Выводы: что можно и что нельзя</a></li><li class="l2"><a href="#vyvody-kotorye-reshayut-sudbu-zapuska">Выводы, которые решают судьбу запуска</a></li><li class="l1"><a href="#napryazhenie-tok-pitanie">Напряжение, ток, питание</a></li><li class="l2"><a href="#vse-zhivet-na-3-3-v">Всё живёт на 3,3 В</a></li><li class="l2"><a href="#skolko-toka-daet-vyvod">Сколько тока даёт вывод</a></li><li class="l2"><a href="#pochemu-plata-perezagruzhaetsya-pri-vklyuchenii-wi-fi">Почему плата перезагружается при включении Wi-Fi</a></li><li class="l1"><a href="#chto-proishodit-posle-podachi-pitaniya">Что происходит после подачи питания</a></li><li class="l1"><a href="#drugie-chipy-s-imenem-esp32">Другие чипы с именем ESP32</a></li><li class="l1"><a href="#praktika-znakomstvo-s-platoy">Практика: знакомство с платой</a></li><li class="l1"><a href="#proverte-sebya">Проверьте себя</a></li><li class="l1"><a href="#chto-zapomnit">Что запомнить</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?b3b30fbb"></script>
+</body>
+</html>

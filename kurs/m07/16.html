@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>7.16 Bluetooth: управляем платой с телефона через HC-05 · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?66888b4e">
-<link rel="stylesheet" href="../assets/web.css?66888b4e">
-<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?b3b30fbb">
+<link rel="stylesheet" href="../assets/web.css?b3b30fbb">
+<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="7.16 Bluetooth: управляем платой с телефона через HC-05">
 <a class="skip" href="#main">К содержанию</a>
 <header class="top">
 <a class="logo" href="../index.html"><i></i>KURS</a>
-<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../road.html">Маршрут</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
 <button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
-<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
 </header>
 <div class="lay">
 <aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
@@ -56,6 +56,7 @@
 <p class="tcap">Таблица 7.16.2. Подключение по контактам</p>
 <div class="tw"><table><thead><tr><th>HC-05</th><th>F446RE и G071RB</th><th>H743ZI2</th><th>Зачем</th></tr></thead><tbody><tr><td>VCC</td><td>5V</td><td>5V</td><td>Питание</td></tr><tr><td>GND</td><td>GND</td><td>GND</td><td>Общая земля</td></tr><tr><td>TXD</td><td>D2 (PA10, RX)</td><td>D0 (PB7, RX)</td><td>Модуль говорит, плата слушает</td></tr><tr><td>RXD</td><td>D8 (PA9, TX)</td><td>D1 (PB6, TX)</td><td>Плата говорит, модуль слушает</td></tr><tr><td>STATE</td><td>D4 (PB5)</td><td>D4 (PE14)</td><td>1, когда телефон подключён</td></tr><tr><td>EN или KEY</td><td>не подключать</td><td>не подключать</td><td>Вход режима AT. Мы используем кнопку на модуле</td></tr></tbody></table></div>
 <p>Провода TX и RX идут <strong>крест-накрест</strong>: выход одного на вход другого. Собирайте при отключённом USB.</p>
+<figure id="p-4bc20c61"><img alt="Другой модуль Bluetooth, RN-42, в другой плате. Суть та же: питание, земля, TX и RX" data-kind="jpg" decoding="async" height="427" loading="lazy" src="../img/4bc20c61f0b293.webp" style="max-width:min(100%,385px)" width="600"/><figcaption>Рис. 7.16.5. Другой модуль Bluetooth, RN-42, в другой плате. Суть та же: питание, земля, TX и RX<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/using-the-bluesmirf" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: jimblom)</a>, CC BY-SA 4.0</figcaption></figure>
 <aside class="co co-note"><p class="co-t">К сведению. Почему в схемах для Arduino стоят резисторы</p><p>У Arduino Uno на выходе 5 В, а вход RXD модуля рассчитан на 3,3 В. Поэтому там ставят делитель, как в уроке <a href="../m07/2.html">7.2</a>. У STM32 на выходе уже 3,3 В, делитель не нужен.</p></aside>
 <h2 id="nastroyka-v-cubemx"><span id="b-s4"></span>Настройка в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#nastroyka-v-cubemx">#</a></h2>
 <p>Проект для STM32F446RET6, имя <code>L716_BT</code>, папка <code>D:\STM32\</code>. SYS → Debug: Serial Wire. Частота 84 МГц.</p>
@@ -395,6 +396,6 @@ TX – выход, RXD – вход. Два выхода вместе будут
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?66888b4e"></script>
+<script src="../assets/site.js?b3b30fbb"></script>
 </body>
 </html>

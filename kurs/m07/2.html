@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>7.2 Расстояние: ультразвуковой дальномер HC-SR04 · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?66888b4e">
-<link rel="stylesheet" href="../assets/web.css?66888b4e">
-<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?b3b30fbb">
+<link rel="stylesheet" href="../assets/web.css?b3b30fbb">
+<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="7.2 Расстояние: ультразвуковой дальномер HC-SR04">
 <a class="skip" href="#main">К содержанию</a>
 <header class="top">
 <a class="logo" href="../index.html"><i></i>KURS</a>
-<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../road.html">Маршрут</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
 <button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
-<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
 </header>
 <div class="lay">
 <aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
@@ -62,6 +62,8 @@
 <p>Собирайте при отключённом USB. Перед включением проверьте прозвонкой, что <code>5V</code> и <code>GND</code> не замкнуты.</p>
 <aside class="co co-err"><p class="co-t">Частая ошибка. Резисторы наоборот</p><p>Если поменять их местами, на D9 придёт только 5 × 1 / 3 = 1,7 В. Это между нулём и единицей, и замеры будут появляться через раз.</p></aside>
 <aside class="co co-tip"><p class="co-t">Совет. Датчики на 3,3 В</p><p>Есть версии HC-SR04, которые работают от 3,3–5 В, например HC-SR04-33. Их можно питать от <code>3V3</code>, тогда и на Echo будет 3,3 В, делитель не нужен. Снаружи они почти не отличаются, смотрите описание у продавца.</p></aside>
+<p>Когда таких сигналов несколько или они идут в обе стороны, вместо резисторов берут готовый преобразователь уровней. К контактам HV подводят 5 В, к LV – 3,3 В, и каждая линия переводится сама. Для одного Echo хватает двух резисторов.</p>
+<figure id="p-e81e6922"><img alt="Преобразователь уровней: слева сторона с деталями, справа та же плата снизу" data-kind="jpg" decoding="async" height="746" loading="lazy" src="../img/e81e69222846a8.webp" style="max-width:min(100%,385px)" width="1000"/><figcaption>Рис. 7.2.6. Преобразователь уровней: слева сторона с деталями, справа та же плата снизу<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/bi-directional-logic-level-converter-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: jimblom)</a>, CC BY-SA 4.0</figcaption></figure>
 <h2 id="nastroyka-v-cubemx"><span id="b-s4"></span>Настройка в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#nastroyka-v-cubemx">#</a></h2>
 <p>Проект для STM32F446RET6, имя <code>L72_SONAR</code>, папка <code>D:\STM32\</code>. SYS → Debug: Serial Wire. Частота 84 МГц, как раньше.</p>
 <p class="tcap">Таблица 7.2.3. Настройка выводов на NUCLEO-F446RE</p>
@@ -277,6 +279,6 @@ Echo выдаёт 5 В на вход STM32. По Trig сигнал идёт от
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?66888b4e"></script>
+<script src="../assets/site.js?b3b30fbb"></script>
 </body>
 </html>
