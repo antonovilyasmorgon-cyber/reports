@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10.9 Компаратор, опорное напряжение и операционный усилитель · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="10.9 Компаратор, опорное напряжение и операционный усилитель">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">10 Все блоки STM32</a><p>Уровень 1: основы</p><ol><li data-l="m10/1.html"><a href="../m10/1.html"><span>10.1</span>Карта возможностей: что умеют F446RE, G071RB и H743ZI2</a></li><li data-l="m10/2.html"><a href="../m10/2.html"><span>10.2</span>Сторожевые таймеры IWDG и WWDG, причина сброса</a></li><li data-l="m10/3.html"><a href="../m10/3.html"><span>10.3</span>RTC: часы, календарь, будильник, резервные регистры</a></li><li data-l="m10/5.html"><a href="../m10/5.html"><span>10.5</span>CRC, случайные числа и номер чипа</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m10/4.html"><a href="../m10/4.html"><span>10.4</span>ЦАП: напряжение и синус</a></li><li data-l="m10/6.html"><a href="../m10/6.html"><span>10.6</span>Захват таймера: частота и длительность импульса</a></li><li data-l="m10/7.html"><a href="../m10/7.html"><span>10.7</span>Таймер в режиме энкодера</a></li><li data-l="m10/8.html"><a href="../m10/8.html"><span>10.8</span>Режимы сна и работа от батареи</a></li><li data-l="m10/9.html"><a href="../m10/9.html" aria-current="page"><span>10.9</span>Компаратор, опорное напряжение и операционный усилитель</a></li><li class="soon"><div><span>10.10</span>Своя запись во flash: настройки без внешней памяти</div></li><li class="soon"><div><span>10.11</span>Таймеры TIM1 и TIM8: пары выходов, мёртвое время, аварийный вход</div></li><li class="soon"><div><span>10.12</span>CAN и CAN FD: контроллер, скорость, фильтры</div></li><li class="soon"><div><span>10.13</span>USB: виртуальный COM-порт</div></li><li class="soon"><div><span>10.14</span>SDIO и SDMMC: карта памяти на четырёх линиях</div></li><li class="soon"><div><span>10.15</span>FPU и DSP: фильтр и спектр</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>10.16</span>I2S и SAI: цифровой звук</div></li><li class="soon"><div><span>10.17</span>Quad-SPI: внешняя flash как своя память</div></li><li class="soon"><div><span>10.18</span>Встроенный загрузчик ST: прошивка по UART</div></li><li class="soon"><div><span>10.19</span>MPU: защита памяти</div></li><li class="soon"><div><span>10.20</span>Option bytes, защита от чтения, BOR и PVD</div></li><li class="soon"><div><span>10.21</span>Ethernet на NUCLEO-H743ZI2</div></li><li class="soon"><div><span>10.22</span>Особые блоки: DMA2D, LTDC, JPEG, DCMI, FMC, HRTIM, DFSDM, MDMA, HSEM, UCPD, CEC, SPDIF</div></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">Все блоки STM32</a><span>10.9</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>30 мин чтения</span></p>
+<h1>Компаратор, опорное напряжение и операционный усилитель</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Урок 3.6 (АЦП), урок <a href="../m10/4.html">10.4</a> (ЦАП), урок 3.5 (ШИМ)</dd></div><div><dt>Что у вас будет в конце</dt><dd>Защита, которая выключает ШИМ за доли микросекунды без процессора, измеритель питания чипа и усилитель слабого сигнала</dd></div><div><dt>Плата</dt><dd>Примеры 1 и 5 идут на всех платах, 2 и 3 на G071RB и H743ZI2, 4 на H743ZI2. У NUCLEO-F446RE нет ни компаратора, ни усилителя: раздел 5 показывает, чем их заменить</dd></div><div><dt>Что купить</dt><dd>Потенциометр 10 кОм и 3 провода. Для примера 3 ещё светодиод и резистор 330 Ом</dd></div><div><dt>Что проверено</dt><dd>Код собран для трёх плат. Все примеры запущены в симуляторе Renode. Аналоговых блоков в нём нет, поэтому компаратор, ЦАП, АЦП, усилитель и защиту таймера заменяли модели автора курса, написанные по руководствам ST. Они проверяют логику программы, но не точность. На настоящей плате ничего не проверялось</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-chto-takoe-komparator">1. Что такое компаратор</a></li><li class="l2"><a href="#1-1-chto-vnutri">1.1. Что внутри</a></li><li class="l1"><a href="#2-gisterezis-pochemu-odnogo-poroga-malo">2. Гистерезис: почему одного порога мало</a></li><li class="l2"><a href="#2-1-naskolko-tochen-porog">2.1. Насколько точен порог</a></li><li class="l1"><a href="#3-ostalnye-nastroyki">3. Остальные настройки</a></li><li class="l1"><a href="#4-podklyuchenie">4. Подключение</a></li><li class="l2"><a href="#4-1-potenciometr-primery-1-i-3">4.1. Потенциометр, примеры 1 и 3</a></li><li class="l2"><a href="#4-2-bez-detaley-primery-2-i-4">4.2. Без деталей, примеры 2 и 4</a></li><li class="l1"><a href="#5-primer-1-porog-1-21-v">5. Пример 1: порог 1,21 В</a></li><li class="l2"><a href="#5-1-g071rb-i-h743zi2-komparator">5.1. G071RB и H743ZI2: компаратор</a></li><li class="l2"><a href="#5-2-f446re-analogovyy-storozh-acp">5.2. F446RE: аналоговый сторож АЦП</a></li><li class="l2"><a href="#5-3-oshibka-kotoruyu-nashel-simulyator">5.3. Ошибка, которую нашёл симулятор</a></li><li class="l1"><a href="#6-primer-2-izmeryaem-gisterezis">6. Пример 2: измеряем гистерезис</a></li><li class="l1"><a href="#7-primer-3-zaschita-bez-processora">7. Пример 3: защита без процессора</a></li><li class="l2"><a href="#7-1-kak-izmerit-tok-motora">7.1. Как измерить ток мотора</a></li><li class="l2"><a href="#7-2-kak-sledit-za-batareey-12-v">7.2. Как следить за батареей 12 В</a></li><li class="l1"><a href="#8-opornoe-napryazhenie">8. Опорное напряжение</a></li><li class="l2"><a href="#8-1-primer-5-uznat-svoe-pitanie">8.1. Пример 5: узнать своё питание</a></li><li class="l2"><a href="#8-2-vrefbuf-svoe-opornoe-napryazhenie">8.2. VREFBUF: своё опорное напряжение</a></li><li class="l1"><a href="#9-primer-4-operacionnyy-usilitel-na-h743zi2">9. Пример 4: операционный усилитель на H743ZI2</a></li><li class="l2"><a href="#9-1-chego-zhdat-na-nastoyaschey-plate">9.1. Чего ждать на настоящей плате</a></li><li class="l1"><a href="#10-nastroyka-v-cubemx">10. Настройка в CubeMX</a></li><li class="l1"><a href="#11-chto-menyaetsya-na-drugih-platah">11. Что меняется на других платах</a></li><li class="l1"><a href="#12-funkcii-hal">12. Функции HAL</a></li><li class="l1"><a href="#13-chastye-oshibki">13. Частые ошибки</a></li><li class="l1"><a href="#14-ne-rabotaet-chto-proverit">14. Не работает: что проверить</a></li><li class="l1"><a href="#15-zadaniya">15. Задания</a></li><li class="l1"><a href="#16-istochniki">16. Источники</a></li></ol></details>
+<h2 id="1-chto-takoe-komparator"><span id="b-s1"></span>1. Что такое компаратор<a aria-label="Ссылка на раздел" class="hl" href="#1-chto-takoe-komparator">#</a></h2>
+<p><strong>Компаратор</strong> сравнивает два напряжения. У него два входа, «плюс» и «минус», и один выход.</p>
+<ul><li>
+На «плюсе» больше: выход 1.
+</li><li>
+На «плюсе» меньше: выход 0.
+</li></ul>
+<p>Больше он ничего не умеет. Не говорит, сколько вольт на входе, а только «больше» или «меньше». Зато отвечает почти мгновенно: у G071RB за 30–70 наносекунд. И работает сам, без процессора.</p>
+<p class="tcap">Таблица 10.9.1. Компаратор и АЦП</p>
+<div class="tw"><table><thead><tr><th></th><th>АЦП</th><th>Компаратор</th></tr></thead><tbody><tr><td>Ответ</td><td>Число, например 1502</td><td>Да или нет</td></tr><tr><td>Время</td><td>Единицы или десятки микросекунд</td><td>Десятки наносекунд</td></tr><tr><td>Когда смотрит</td><td>Когда запустили измерение</td><td>Всё время</td></tr><tr><td>Участие процессора</td><td>Прочитать и сравнить</td><td>Не нужно</td></tr><tr><td>Работа в режиме Stop</td><td>Обычно нет</td><td>Да, может разбудить чип</td></tr></tbody></table></div>
+<p>Где он нужен: защита мотора и блока питания от большого тока, сигнал «батарея села», переход сети через ноль, сенсорная кнопка, превращение плавного сигнала в прямоугольный.</p>
+<h3 id="1-1-chto-vnutri">1.1. Что внутри<a aria-label="Ссылка на раздел" class="hl" href="#1-1-chto-vnutri">#</a></h3>
+<figure><img alt="Устройство COMP1" decoding="async" height="609" loading="lazy" src="../img/90ac24d8969432.webp" style="max-width:min(100%,748px)" width="1549"/><figcaption>Рис. 10.9.1. Устройство COMP1<br/>Источник: схема автора курса по RM0444, глава 18</figcaption></figure>
+<p>Вход «минус» обычно не выводят наружу, а берут внутри чипа. Есть три источника:</p>
+<ul><li>
+<strong>VREFINT</strong>, внутреннее опорное напряжение около 1,21 В, или его часть: 3/4, 1/2, 1/4. Это 0,91 В, 0,61 В и 0,30 В;
+</li><li>
+<strong>ЦАП</strong>: порог любой, и его можно менять на ходу;
+</li><li>
+<strong>ножка</strong>: порог задаёт внешняя схема, например делитель.
+</li></ul>
+<p>Выход можно перевернуть (полярность), вывести на ножку, отправить таймеру или в EXTI, чтобы получить прерывание.</p>
+<h2 id="2-gisterezis-pochemu-odnogo-poroga-malo"><span id="b-s3"></span>2. Гистерезис: почему одного порога мало<a aria-label="Ссылка на раздел" class="hl" href="#2-gisterezis-pochemu-odnogo-poroga-malo">#</a></h2>
+<p>Настоящий сигнал всегда немного дрожит. Пока он далеко от порога, это неважно. Но возле порога дрожь в несколько милливольт переключает выход туда и обратно. Вместо одного события получаются десятки.</p>
+<figure><img alt="Один и тот же сигнал без гистерезиса и с ним" decoding="async" height="806" loading="lazy" src="../img/c56d5545d21857.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 10.9.2. Один и тот же сигнал без гистерезиса и с ним<br/>Источник: расчёт автора курса: сигнал с шумом и два варианта порога</figcaption></figure>
+<p><strong>Гистерезис</strong> делает два порога. Вверх компаратор переключается при 1,212 В, а обратно только при 1,182 В. Дрожь меньше 30 мВ уже ничего не меняет.</p>
+<p>Обратите внимание: у STM32 сдвигается только нижний порог. Верхний остаётся равен напряжению на входе «минус».</p>
+<p class="tcap">Таблица 10.9.2. Настройка гистерезиса</p>
+<div class="tw"><table><thead><tr><th>Константа HAL</th><th>G071RB, типично</th><th>H743ZI2, типично</th><th>H743ZI2, от и до</th></tr></thead><tbody><tr><td><code>COMP_HYSTERESIS_NONE</code></td><td>0</td><td>0</td><td>0</td></tr><tr><td><code>COMP_HYSTERESIS_LOW</code></td><td>10 мВ</td><td>10 мВ</td><td>5–22 мВ</td></tr><tr><td><code>COMP_HYSTERESIS_MEDIUM</code></td><td>20 мВ</td><td>20 мВ</td><td>8–37 мВ</td></tr><tr><td><code>COMP_HYSTERESIS_HIGH</code></td><td>30 мВ</td><td>30 мВ</td><td>16–52 мВ</td></tr></tbody></table></div>
+<p>Как выбрать: гистерезис должен быть больше размаха шума. Если шум 15 мВ, берите средний или большой.</p>
+<h3 id="2-1-naskolko-tochen-porog">2.1. Насколько точен порог<a aria-label="Ссылка на раздел" class="hl" href="#2-1-naskolko-tochen-porog">#</a></h3>
+<p>Порог 1,212 В тоже неточный. Складываем худшие случаи для G071RB:</p>
+<ul><li>
+VREFINT бывает от 1,182 до 1,232 В;
+</li><li>
+сам компаратор ошибается до 20 мВ, это называется <strong>смещение</strong>.
+</li></ul>
+<p>Получаем от 1,162 до 1,252 В, то есть примерно ±4 %. Для защиты этого хватает, для точного вольтметра нет. Там нужен АЦП.</p>
+<h2 id="3-ostalnye-nastroyki"><span id="b-s5"></span>3. Остальные настройки<a aria-label="Ссылка на раздел" class="hl" href="#3-ostalnye-nastroyki">#</a></h2>
+<p class="tcap">Таблица 10.9.3. Режимы компаратора</p>
+<div class="tw"><table><thead><tr><th>Настройка</th><th>Варианты</th><th>Когда что брать</th></tr></thead><tbody><tr><td>Скорость, <code>Mode</code></td><td>Быстрый: 30–70 нс, 250 мкА. Средний: 0,3–1,2 мкс, 5 мкА. На H743 есть ещё экономный: 2,5 мкс, 0,4 мкА</td><td>Быстрый для защиты. Средний и экономный для батарейки</td></tr><tr><td>Полярность, <code>OutputPol</code></td><td>Прямая или перевёрнутая</td><td>Когда событие это «меньше порога»</td></tr><tr><td>Окно, <code>WindowMode</code></td><td>Два компаратора, общий вход, два порога</td><td>Напряжение должно быть между двумя границами</td></tr><tr><td>Заглушка, <code>BlankingSrce</code></td><td>Не смотреть на вход, пока таймер держит сигнал</td><td>Мотор: в момент включения транзистора бывает короткий бросок тока, это не авария</td></tr><tr><td>Прерывание, <code>TriggerMode</code></td><td>Фронт, спад, оба или нет</td><td>Сообщить программе</td></tr><tr><td>Блокировка, <code>HAL_COMP_Lock()</code></td><td>До сброса чипа настройки не поменять</td><td>Защита не выключится, даже если программа сошла с ума</td></tr></tbody></table></div>
+<p>Токи и время в первой строке указаны для G071RB, экономный режим для H743.</p>
+<p><strong>Окно.</strong> Один компаратор сравнивает с верхней границей, второй с нижней. Выходы соединены операцией «исключающее ИЛИ». На выходе 1, пока напряжение внутри окна.</p>
+<h2 id="4-podklyuchenie"><span id="b-s6"></span>4. Подключение<a aria-label="Ссылка на раздел" class="hl" href="#4-podklyuchenie">#</a></h2>
+<h3 id="4-1-potenciometr-primery-1-i-3">4.1. Потенциометр, примеры 1 и 3<a aria-label="Ссылка на раздел" class="hl" href="#4-1-potenciometr-primery-1-i-3">#</a></h3>
+<figure><img alt="Потенциометр даёт на вход от 0 до 3,3 В" decoding="async" height="505" loading="lazy" src="../img/e71f2ada275c44.webp" style="max-width:min(100%,657px)" width="1351"/><figcaption>Рис. 10.9.3. Потенциометр даёт на вход от 0 до 3,3 В<br/>Источник: схема автора курса</figcaption></figure>
+<p class="tcap">Таблица 10.9.4. Провода потенциометра</p>
+<div class="tw"><table><thead><tr><th>Потенциометр</th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Крайний контакт</td><td>GND</td><td>GND</td><td>GND</td></tr><tr><td>Средний контакт, движок</td><td>A0 (PA0)</td><td>A1 (PA1)</td><td>D27 (PB2), CN10, контакт 15</td></tr><tr><td>Другой крайний</td><td>3V3</td><td>3V3</td><td>3V3</td></tr></tbody></table></div>
+<p>Для примера 3 добавьте светодиод: ножка ШИМ, затем резистор 330 Ом, затем длинная ножка светодиода, а короткая на GND. Ножка ШИМ на G071RB это <strong>D7</strong> (PA8), на H743ZI2 <strong>D6</strong> (PE9).</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Крайние контакты не перепутать со средним</p><p>Если движок попадёт на 3V3, а крайний контакт на GND, то в одном конце поворота получится короткое замыкание питания. Средний контакт всегда идёт на вход.</p></aside>
+<aside class="co co-note"><p class="co-t">К сведению. D27 или D72</p><p>На H743ZI2 гнездо D72 подписано COMP1_INP, но с завода оно не соединено с чипом. Ножка PB2 выведена на D27: так стоит заводская перемычка SB63. Это написано в UM2407, таблица перемычек.</p></aside>
+<h3 id="4-2-bez-detaley-primery-2-i-4">4.2. Без деталей, примеры 2 и 4<a aria-label="Ссылка на раздел" class="hl" href="#4-2-bez-detaley-primery-2-i-4">#</a></h3>
+<figure><img alt="Соединения для примеров 2 и 4" decoding="async" height="452" loading="lazy" src="../img/b0edd20339b20a.webp" style="max-width:min(100%,748px)" width="1483"/><figcaption>Рис. 10.9.4. Соединения для примеров 2 и 4<br/>Источник: схема автора курса</figcaption></figure>
+<p class="tcap">Таблица 10.9.5. Провода для примеров 2 и 4</p>
+<div class="tw"><table><thead><tr><th>Пример и плата</th><th>Откуда</th><th>Куда</th><th>Зачем</th></tr></thead><tbody><tr><td>2, G071RB</td><td>A2 (PA4), ЦАП</td><td>A1 (PA1), компаратор</td><td>Точное напряжение на вход</td></tr><tr><td>2, H743ZI2</td><td>D24 (PA4), CN7, контакт 17</td><td>D27 (PB2), CN10, контакт 15</td><td>То же</td></tr><tr><td>4, H743ZI2</td><td>D24 (PA4), CN7, контакт 17</td><td>D6 (PE9), CN10, контакт 4</td><td>Сигнал на усилитель</td></tr><tr><td>4, H743ZI2</td><td>D41 (PE7), CN10, контакт 20</td><td>D32 (PA0), CN10, контакт 29</td><td>Измерить выход</td></tr></tbody></table></div>
+<figure id="p-c6d439bc"><img alt="NUCLEO-G071RB" data-kind="jpg" decoding="async" height="367" loading="lazy" src="../img/c6d439bc6eccee.webp" style="max-width:min(100%,294px)" width="500"/><figcaption>Рис. 10.9.5. NUCLEO-G071RB<br/>Источник: <a href="https://docs.zephyrproject.org/latest/boards/st/nucleo_g071rb/doc/index.html" rel="noopener noreferrer" target="_blank">документация Zephyr Project</a>, Apache-2.0</figcaption></figure>
+<figure id="p-a7682729"><img alt="NUCLEO-H743ZI2" data-kind="jpg" decoding="async" height="424" loading="lazy" src="../img/a7682729d10680.webp" style="max-width:min(100%,294px)" width="600"/><figcaption>Рис. 10.9.6. NUCLEO-H743ZI2<br/>Источник: <a href="https://docs.zephyrproject.org/latest/boards/st/nucleo_h743zi/doc/index.html" rel="noopener noreferrer" target="_blank">документация Zephyr Project</a>, Apache-2.0</figcaption></figure>
+<h2 id="5-primer-1-porog-1-21-v"><span id="b-s9"></span>5. Пример 1: порог 1,21 В<a aria-label="Ссылка на раздел" class="hl" href="#5-primer-1-porog-1-21-v">#</a></h2>
+<p>Крутите потенциометр. Выше порога светодиод горит, ниже гаснет. В PuTTY появляется строка при каждом переключении.</p>
+<h3 id="5-1-g071rb-i-h743zi2-komparator">5.1. G071RB и H743ZI2: компаратор<a aria-label="Ссылка на раздел" class="hl" href="#5-1-g071rb-i-h743zi2-komparator">#</a></h3>
+<div class="code"><div class="code-h"><span>comp.c: настройка, строки для G071RB</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-n">hcomp</span><span class="y-p">.</span><span class="y-n">Init</span><span class="y-p">.</span><span class="y-n">InputPlus</span><span class="y-w">         </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">COMP_INPUT_PLUS_IO3</span><span class="y-p">;</span><span class="y-w">          </span><span class="y-cm">/* PA1 */</span>
+<span class="y-w">  </span><span class="y-n">hcomp</span><span class="y-p">.</span><span class="y-n">Init</span><span class="y-p">.</span><span class="y-n">InputMinus</span><span class="y-w">        </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">COMP_INPUT_MINUS_VREFINT</span><span class="y-p">;</span><span class="y-w">     </span><span class="y-cm">/* 1,21 В внутри чипа */</span>
+<span class="y-w">  </span><span class="y-n">hcomp</span><span class="y-p">.</span><span class="y-n">Init</span><span class="y-p">.</span><span class="y-n">WindowOutput</span><span class="y-w">      </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">COMP_WINDOWOUTPUT_EACH_COMP</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-p">...</span>
+<span class="y-w">  </span><span class="y-n">hcomp</span><span class="y-p">.</span><span class="y-n">Init</span><span class="y-p">.</span><span class="y-n">WindowMode</span><span class="y-w">    </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">COMP_WINDOWMODE_DISABLE</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">hcomp</span><span class="y-p">.</span><span class="y-n">Init</span><span class="y-p">.</span><span class="y-n">Mode</span><span class="y-w">          </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">COMP_POWERMODE_HIGHSPEED</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">hcomp</span><span class="y-p">.</span><span class="y-n">Init</span><span class="y-p">.</span><span class="y-n">Hysteresis</span><span class="y-w">    </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">hysteresis</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">hcomp</span><span class="y-p">.</span><span class="y-n">Init</span><span class="y-p">.</span><span class="y-n">OutputPol</span><span class="y-w">     </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">COMP_OUTPUTPOL_NONINVERTED</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">hcomp</span><span class="y-p">.</span><span class="y-n">Init</span><span class="y-p">.</span><span class="y-n">BlankingSrce</span><span class="y-w">  </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">COMP_BLANKINGSRC_NONE</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">hcomp</span><span class="y-p">.</span><span class="y-n">Init</span><span class="y-p">.</span><span class="y-n">TriggerMode</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">trigger</span><span class="y-p">;</span></code></pre></div>
+<p>Название <code>IO3</code> ничего не говорит о ножке. Таблица есть в комментариях файла <code>stm32g0xx_hal_comp.h</code>: для COMP1 вариант IO1 это PC5, IO2 это PB2, IO3 это PA1.</p>
+<h3 id="5-2-f446re-analogovyy-storozh-acp">5.2. F446RE: аналоговый сторож АЦП<a aria-label="Ссылка на раздел" class="hl" href="#5-2-f446re-analogovyy-storozh-acp">#</a></h3>
+<p>У F446RE компаратора нет, но у АЦП есть <strong>аналоговый сторож</strong>. АЦП измеряет без остановки, а сторож сам сравнивает каждый результат с двумя границами: HTR сверху и LTR снизу. Вышли за границу, будет прерывание. Процессор в это время свободен.</p>
+<p>Гистерезис делаем сами. Пока напряжение ниже порога, ждём 1,21 В сверху. Когда дождались, ждём 1,18 В снизу.</p>
+<div class="code"><div class="code-h"><span>main.c, F446RE</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">HAL_ADC_LevelOutOfWindowCallback</span><span class="y-p">(</span><span class="y-n">ADC_HandleTypeDef</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">hadc</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-n">hadc</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">is_high</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">!</span><span class="y-n">is_high</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">events</span><span class="y-o">++</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-cm">/* теперь ждём обратного перехода */</span>
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">is_high</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">Adc_WatchBelow</span><span class="y-p">(</span><span class="y-n">THRESHOLD_MV</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">HYSTERESIS_MV</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">  </span><span class="y-k">else</span><span class="y-w">         </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">Adc_WatchAbove</span><span class="y-p">(</span><span class="y-n">THRESHOLD_MV</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Без смены границ прерывание приходило бы после каждого измерения, пока напряжение выше порога. Это 40 тысяч раз в секунду.</p>
+<p>Второй способ для F446RE: внешняя микросхема LM393. В ней два компаратора, она стоит копейки. Её выход может только притянуть линию к земле, поэтому нужен резистор 10 кОм к 3V3.</p>
+<h3 id="5-3-oshibka-kotoruyu-nashel-simulyator">5.3. Ошибка, которую нашёл симулятор<a aria-label="Ссылка на раздел" class="hl" href="#5-3-oshibka-kotoruyu-nashel-simulyator">#</a></h3>
+<p>В первой версии главного цикла было так:</p>
+<div class="code"><div class="code-h"><span>Неправильно</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">high</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">Threshold_IsHigh</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-p">...</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">events</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">shown</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">...</span><span class="y-w"> </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-n">high</span><span class="y-w"> </span><span class="y-o">?</span><span class="y-w"> </span><span class="y-s">"Выше"</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"Ниже"</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-p">}</span></code></pre></div>
+<p>Программа печатала «Ниже», когда напряжение уже было выше. Почему? Прерывание пришло между двумя строками. Состояние <code>high</code> прочитано до него, а счётчик <code>events</code> после. Лечится порядком чтения: сначала счётчик, потом состояние.</p>
+<div class="code"><div class="code-h"><span>main.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-w">  </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">events</span><span class="y-p">;</span><span class="y-w">                    </span><span class="y-cm">/* сначала счётчик, потом состояние: */</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">high</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">Threshold_IsHigh</span><span class="y-p">();</span><span class="y-w">        </span><span class="y-cm">/* наоборот можно напечатать старое */</span></code></pre></div>
+<p>Теперь состояние всегда не старше счётчика. Такие ошибки называются <strong>гонками</strong>. На плате они появляются редко и случайно, поэтому искать их очень трудно.</p>
+<div class="code out"><div class="code-h"><span>Вывод в терминале (симулятор, F446RE)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>NUCLEO-F446RE, урок 10.9, пример 1
+Крутите резистор, порог около 1,21 В
+Выше порога, переключений 1
+Ниже порога, переключений 2
+Выше порога, переключений 3</code></pre></div>
+<p>Между этими строками на вход подавали 1,300, затем 1,195, 1,170, 1,205 и 2,000 В. При 1,195 и 1,205 В строк нет: сработал гистерезис. На G071RB и H743ZI2 вывод такой же.</p>
+<h2 id="6-primer-2-izmeryaem-gisterezis"><span id="b-s13"></span>6. Пример 2: измеряем гистерезис<a aria-label="Ссылка на раздел" class="hl" href="#6-primer-2-izmeryaem-gisterezis">#</a></h2>
+<p>Как проверить настройку, если нет точного источника напряжения? Он есть внутри: ЦАП. Программа медленно поднимает напряжение от 0,97 до 1,45 В шагами по 0,8 мВ и запоминает, на каком шаге компаратор переключился. Потом так же опускает.</p>
+<div class="code out"><div class="code-h"><span>Вывод в терминале (симулятор, G071RB)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>NUCLEO-G071RB, урок 10.9, пример 2
+Гистерезис нет: вверх 1212 мВ, вниз 1211 мВ
+Гистерезис малый: вверх 1212 мВ, вниз 1201 мВ
+Гистерезис средний: вверх 1212 мВ, вниз 1191 мВ
+Гистерезис большой: вверх 1212 мВ, вниз 1181 мВ
+Готово</code></pre></div>
+<p>В симуляторе модель взяла типичные числа из документации. На вашей плате числа будут другими: сдвинутся на смещение и на погрешность VREFINT. Разница «вверх минус вниз» и есть настоящий гистерезис вашего чипа.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Перед новой настройкой выключите блок</p><p>HAL не даёт запустить компаратор второй раз, пока он не остановлен: <code>HAL_COMP_Start()</code> вернёт ошибку. Поэтому <code>Comp_Init()</code> сначала вызывает <code>HAL_COMP_Stop()</code>.</p></aside>
+<h2 id="7-primer-3-zaschita-bez-processora"><span id="b-s14"></span>7. Пример 3: защита без процессора<a aria-label="Ссылка на раздел" class="hl" href="#7-primer-3-zaschita-bez-processora">#</a></h2>
+<p>Представьте мотор. Вал заклинило, ток вырос в десять раз, транзистор сгорит за десятки микросекунд. Программа может в это время печатать строку или обрабатывать другое прерывание. Поэтому защиту делают в железе.</p>
+<p>У таймера TIM1 есть аварийный вход <strong>Break</strong>. Как только на нём появляется сигнал, таймер сам снимает ШИМ с ножек. Выход компаратора можно подключить к этому входу внутри чипа, без проводов.</p>
+<figure><img alt="Сколько проходит от превышения тока до отключения" decoding="async" height="566" loading="lazy" src="../img/2827c4b57fb1dd.webp" style="max-width:min(100%,725px)" width="1661"/><figcaption>Рис. 10.9.7. Сколько проходит от превышения тока до отключения<br/>Источник: расчёт автора курса: DS12232, таблица 64; настройки примеров 1 и 3</figcaption></figure>
+<p>Считаем для G071RB: компаратор отвечает не дольше 70 нс, фильтр таймера ждёт 8 тактов по 64 МГц, это 125 нс. Вместе около 0,2 мкс. Путь через АЦП с настройками примера 1 занимает 25 мкс. Его можно ускорить короткой выборкой, но до компаратора всё равно далеко.</p>
+<div class="code"><div class="code-h"><span>main.c: соединяем компаратор и таймер</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-n">src</span><span class="y-p">.</span><span class="y-n">Source</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">TIM_BREAKINPUTSOURCE_COMP1</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">src</span><span class="y-p">.</span><span class="y-n">Enable</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">TIM_BREAKINPUTSOURCE_ENABLE</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">src</span><span class="y-p">.</span><span class="y-n">Polarity</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">TIM_BREAKINPUTSOURCE_POLARITY_HIGH</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">HAL_TIMEx_ConfigBreakInput</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">htim1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">TIM_BREAKINPUT_BRK</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">src</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">HAL_OK</span><span class="y-p">)</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">Error_Handler</span><span class="y-p">();</span>
+<span class="y-w">  </span><span class="y-p">}</span></code></pre></div>
+<p>Ещё важны две настройки структуры <code>TIM_BreakDeadTimeConfigTypeDef</code>:</p>
+<ul><li>
+<code>OffStateIDLEMode = TIM_OSSI_ENABLE</code>: после аварии таймер держит на ножке 0. Иначе ножка «висит в воздухе», и транзистор может остаться открытым;
+</li><li>
+<code>AutomaticOutput = TIM_AUTOMATICOUTPUT_DISABLE</code>: ШИМ не включится сам, когда ток упадёт. Решение принимает программа.
+</li></ul>
+<p>Включён ли выход, показывает бит <strong>MOE</strong> в регистре BDTR. При аварии его сбрасывает железо. Пока авария не прошла, программа не сможет поставить его обратно.</p>
+<div class="code out"><div class="code-h"><span>Вывод в терминале (симулятор, G071RB)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>NUCLEO-G071RB, урок 10.9, пример 3
+ШИМ работает. Больше 1,21 В на входе - авария. Клавиша 1 - включить снова
+Авария: таймер выключил ШИМ сам
+Не включается: авария ещё есть
+ШИМ снова работает</code></pre></div>
+<h3 id="7-1-kak-izmerit-tok-motora">7.1. Как измерить ток мотора<a aria-label="Ссылка на раздел" class="hl" href="#7-1-kak-izmerit-tok-motora">#</a></h3>
+<p>Ток превращают в напряжение маленьким резистором в цепи мотора. Он называется <strong>шунт</strong>. По закону Ома U = I × R.</p>
+<p>Нужно отключать при 3 А. Порог берём 1/4 VREFINT, это 0,303 В. Тогда R = 0,303 / 3 = 0,1 Ом. На резисторе выделится P = I² × R = 9 × 0,1 = 0,9 Вт. Нужен резистор на 2 Вт, и он будет горячим.</p>
+<p>Есть путь лучше: шунт 0,01 Ом и усилитель. Напряжение 3 × 0,01 = 30 мВ, после усиления в 16 раз 480 мВ. На шунте только 0,09 Вт. Поэтому в чипах для моторов рядом стоят усилитель и компаратор.</p>
+<h3 id="7-2-kak-sledit-za-batareey-12-v">7.2. Как следить за батареей 12 В<a aria-label="Ссылка на раздел" class="hl" href="#7-2-kak-sledit-za-batareey-12-v">#</a></h3>
+<p>Напряжение выше 3,3 В подавать на ножку нельзя, нужен делитель. Хотим сигнал при 10,5 В. Берём верхний резистор 100 кОм и нижний 13 кОм:</p>
+<p>10,5 × 13 / (100 + 13) = 1,208 В. Это почти точно VREFINT. С большим гистерезисом нижний порог 1,182 В, и сигнал придёт при 1,182 × 113 / 13 = 10,3 В. Если важны десятые доли, считайте делитель по нижнему порогу.</p>
+<p>При 14,4 В на ножке будет 1,66 В, это безопасно.</p>
+<h2 id="8-opornoe-napryazhenie"><span id="b-s17"></span>8. Опорное напряжение<a aria-label="Ссылка на раздел" class="hl" href="#8-opornoe-napryazhenie">#</a></h2>
+<p>АЦП не измеряет вольты. Он говорит, какую часть от опорного напряжения составляет вход. На платах NUCLEO опорное напряжение это питание 3,3 В.</p>
+<p>А если питание не 3,3 В? При работе от батареи оно падает, и программа начинает врать.</p>
+<figure><img alt="Что покажет программа, если на входе всегда 1,5 В" decoding="async" height="579" loading="lazy" src="../img/bc38e84c161bc8.webp" style="max-width:min(100%,680px)" width="1466"/><figcaption>Рис. 10.9.8. Что покажет программа, если на входе всегда 1,5 В<br/>Источник: расчёт автора курса</figcaption></figure>
+<p>При питании 3,0 В ошибка уже 10 %.</p>
+<h3 id="8-1-primer-5-uznat-svoe-pitanie">8.1. Пример 5: узнать своё питание<a aria-label="Ссылка на раздел" class="hl" href="#8-1-primer-5-uznat-svoe-pitanie">#</a></h3>
+<p>Внутри чипа есть VREFINT, около 1,21 В. Оно почти не зависит от питания, и его можно измерить тем же АЦП. Чем ниже питание, тем больше получится код.</p>
+<p>На заводе ST измеряет VREFINT у каждого чипа при питании 3,3 В и записывает код в память. Он называется <strong>VREFINT_CAL</strong>. Отсюда формула:</p>
+<p>Питание = 3300 мВ × VREFINT_CAL / код VREFINT</p>
+<p>Пример: в памяти 1502, сейчас АЦП показал 1652. Питание = 3300 × 1502 / 1652 = 3000 мВ.</p>
+<p>У G071RB на заводе питание было 3,0 В, поэтому в формуле 3000. Чтобы не помнить об этом, берём готовый макрос из LL-библиотеки:</p>
+<div class="code"><div class="code-h"><span>adc.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-cm">/* заводской код VREFINT_CAL записан в чипе, макрос делит его на наш */</span>
+<span class="y-w">  </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">__LL_ADC_CALC_VREFANALOG_VOLTAGE</span><span class="y-p">(</span><span class="y-n">Adc_ReadCode</span><span class="y-p">(),</span><span class="y-w"> </span><span class="y-n">LL_ADC_RESOLUTION_12B</span><span class="y-p">);</span></code></pre></div>
+<div class="code out"><div class="code-h"><span>Вывод в терминале (симулятор, F446RE: питание модели меняли на ходу)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>NUCLEO-F446RE, урок 10.9, пример 5
+Питание чипа 3300 мВ
+Питание чипа 3300 мВ
+Питание чипа 3000 мВ</code></pre></div>
+<p>Зная питание, любое напряжение считают так: мВ = код × питание / 4095. Время выборки для VREFINT должно быть не меньше 10 мкс на F446RE. В примере стоит 480 тактов, это 23 мкс.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Проверка без вольтметра</p><p>Измерьте мультиметром напряжение между 3V3 и GND и сравните с числом в PuTTY. Отличие в 1 % это нормально.</p></aside>
+<h3 id="8-2-vrefbuf-svoe-opornoe-napryazhenie">8.2. VREFBUF: своё опорное напряжение<a aria-label="Ссылка на раздел" class="hl" href="#8-2-vrefbuf-svoe-opornoe-napryazhenie">#</a></h3>
+<p>У G071RB и H743ZI2 есть блок <strong>VREFBUF</strong>. Он выдаёт на ножку VREF+ ровное напряжение, и АЦП с ЦАП считают уже от него.</p>
+<p class="tcap">Таблица 10.9.6. Напряжения VREFBUF</p>
+<div class="tw"><table><thead><tr><th>Напряжение</th><th>G071RB</th><th>H743ZI2</th><th>Нужно питание не ниже</th></tr></thead><tbody><tr><td>2,5 В</td><td>Есть</td><td>Есть</td><td>2,8 В</td></tr><tr><td>2,048 В</td><td>Есть</td><td>Есть</td><td>2,4 В</td></tr><tr><td>1,8 В</td><td>Нет</td><td>Есть</td><td>2,1 В</td></tr><tr><td>1,5 В</td><td>Нет</td><td>Есть, но не для АЦП и ЦАП</td><td>1,8 В</td></tr></tbody></table></div>
+<p>Почему 2,048 В удобно? 4096 шагов по 0,5 мВ. Код 3000 это ровно 1500 мВ, делить не надо.</p>
+<p>Нужен конденсатор 1 мкФ с ножки VREF+ на землю. Отдавать наружу можно не больше 4 мА. Запуск занимает около 0,5 мс.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Не включайте VREFBUF на платах NUCLEO</p><p>На них ножка VREF+ уже соединена с питанием 3,3 В. Если включить VREFBUF, два источника будут спорить: появится лишний ток, а опорное напряжение станет неверным. Блок нужен для своей платы, где эта ножка свободна. Функция <code>Vref_Start()</code> лежит в файле <code>vref.c</code>, но ни один пример её не вызывает.</p></aside>
+<h2 id="9-primer-4-operacionnyy-usilitel-na-h743zi2"><span id="b-s20"></span>9. Пример 4: операционный усилитель на H743ZI2<a aria-label="Ссылка на раздел" class="hl" href="#9-primer-4-operacionnyy-usilitel-na-h743zi2">#</a></h2>
+<p>Датчики часто дают милливольты: термопара, тензодатчик, шунт. Один шаг 12-битного АЦП это 0,8 мВ, и сигнал в 5 мВ превратится всего в 6 шагов. Сначала сигнал надо усилить.</p>
+<p><strong>Операционный усилитель</strong> сильно умножает разность напряжений на входах «плюс» и «минус». Сам по себе он бесполезен: умножение около 30 000, и выход сразу упирается в питание. Поэтому часть выхода возвращают на «минус». Это <strong>обратная связь</strong>. Усилитель подбирает выход так, чтобы напряжения на входах сравнялись. Тогда усиление зависит только от двух резисторов.</p>
+<figure><img alt="Усилитель с резисторами внутри чипа" decoding="async" height="557" loading="lazy" src="../img/0f6b0de60161a7.webp" style="max-width:min(100%,725px)" width="1483"/><figcaption>Рис. 10.9.9. Усилитель с резисторами внутри чипа<br/>Источник: схема автора курса по RM0433, раздел 29.3.4</figcaption></figure>
+<p>В H743 резисторы уже внутри. Такой режим называется <strong>PGA</strong>, усилитель с выбором усиления.</p>
+<p class="tcap">Таблица 10.9.7. Режимы усилителя H743</p>
+<div class="tw"><table><thead><tr><th>Режим</th><th>Что делает</th><th>Зачем</th></tr></thead><tbody><tr><td><code>OPAMP_FOLLOWER_MODE</code></td><td>Повторяет вход, усиление 1</td><td>Источник слабый: делитель на больших резисторах, датчик</td></tr><tr><td><code>OPAMP_PGA_MODE</code></td><td>Усиление 2, 4, 8 или 16</td><td>Слабый сигнал, без внешних деталей</td></tr><tr><td>PGA с входом «минус»</td><td>Усиление -1, -3, -7, -15 или сдвиг</td><td>Сигнал вокруг середины питания, звук</td></tr><tr><td><code>OPAMP_STANDALONE_MODE</code></td><td>Все три вывода на ножках</td><td>Своя схема с внешними резисторами, фильтр</td></tr></tbody></table></div>
+<p>Пример 4 подаёт с ЦАП 100 мВ и перебирает усиления.</p>
+<div class="code out"><div class="code-h"><span>Вывод в терминале (симулятор, H743ZI2)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>NUCLEO-H743ZI2, урок 10.9, пример 4
+На входе усилителя 100 мВ
+Усиление  2: на выходе 200 мВ
+Усиление  4: на выходе 400 мВ
+Усиление  8: на выходе 799 мВ
+Усиление 16: на выходе 1599 мВ
+Готово</code></pre></div>
+<h3 id="9-1-chego-zhdat-na-nastoyaschey-plate">9.1. Чего ждать на настоящей плате<a aria-label="Ссылка на раздел" class="hl" href="#9-1-chego-zhdat-na-nastoyaschey-plate">#</a></h3>
+<p>Усилитель усиливает и свою ошибку. Если его смещение 1,5 мВ, при усилении 16 на выходе будет лишних 24 мВ. Для точной работы вызовите <code>HAL_OPAMP_SelfCalibrate()</code>: чип сам подберёт поправку. Или подайте на вход 0 и запомните, что получилось на выходе.</p>
+<p>Выход не доходит до краёв питания примерно на 0,1 В. При усилении 16 вход не должен быть больше 3,2 / 16 = 0,2 В.</p>
+<p>Полоса тоже делится на усиление. У H743 произведение около 7 МГц. При усилении 16 остаётся 7,3 / 16 = 0,46 МГц. Для звука с запасом, для быстрых импульсов уже нет.</p>
+<h2 id="10-nastroyka-v-cubemx"><span id="b-s22"></span>10. Настройка в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#10-nastroyka-v-cubemx">#</a></h2>
+<ol><li>
+<strong>Analog → COMP1</strong>: Input [+] выберите ножку PA1 (на H743 PB2), Input [-] выберите <code>VREFINT</code>.
+</li><li>
+Ниже задайте Speed, Hysteresis, Trigger Mode <code>Interrupt … both edges</code>. Во вкладке NVIC включите ADC1 and COMP (на H743 COMP).
+</li><li>
+<strong>Timers → TIM1</strong>: Channel 1 <code>PWM Generation CH1</code>. В параметрах Break найдите <code>BRK Sources Configuration</code> и включите COMP1.
+</li><li>
+<strong>Analog → OPAMP2</strong> (H743): режим PGA Not Connected, PGA Gain 2.
+</li><li>
+<strong>Analog → ADC1</strong>: для примера 5 отметьте <code>Vrefint Channel</code>, на H743 он есть только у ADC3.
+</li><li>
+Для F446RE: ADC1, Continuous Conversion, Analog Watchdog. В NVIC включите ADC.
+</li></ol>
+<p>Запуск CubeMX не пишет. Добавьте <code>HAL_COMP_Start()</code>, <code>HAL_TIM_PWM_Start()</code>, <code>HAL_OPAMP_Start()</code> или <code>HAL_ADC_Start()</code>.</p>
+<h2 id="11-chto-menyaetsya-na-drugih-platah"><span id="b-s23"></span>11. Что меняется на других платах<a aria-label="Ссылка на раздел" class="hl" href="#11-chto-menyaetsya-na-drugih-platah">#</a></h2>
+<p class="tcap">Таблица 10.9.8. Аналоговые блоки трёх плат</p>
+<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Компараторы</td><td>Нет</td><td>2</td><td>2</td></tr><tr><td>Усилители</td><td>Нет</td><td>Нет</td><td>2</td></tr><tr><td>VREFBUF</td><td>Нет</td><td>2,048 и 2,5 В</td><td>1,5–2,5 В</td></tr><tr><td>VREFINT_CAL при</td><td>3,3 В</td><td>3,0 В</td><td>3,3 В</td></tr><tr><td>VREFINT измеряет</td><td>ADC1</td><td>ADC1</td><td>ADC3</td></tr><tr><td>Прерывание компаратора</td><td>Нет</td><td>Общее с АЦП</td><td>Своё</td></tr><tr><td>Замена</td><td>Сторож АЦП, LM393, MCP6002</td><td>Внешний усилитель</td><td>Не нужна</td></tr></tbody></table></div>
+<p>Если компаратор и усилитель нужны в каждом проекте, смотрите серию <strong>STM32G4</strong>. Её сделали для моторов и источников питания: до 7 компараторов и до 6 усилителей в одном чипе.</p>
+<h2 id="12-funkcii-hal"><span id="b-s24"></span>12. Функции HAL<a aria-label="Ссылка на раздел" class="hl" href="#12-funkcii-hal">#</a></h2>
+<p class="tcap">Таблица 10.9.9. Функции</p>
+<div class="tw"><table><thead><tr><th>Функция</th><th>Что делает</th></tr></thead><tbody><tr><td><code>HAL_COMP_Init()</code>, <code>HAL_COMP_Start()</code>, <code>HAL_COMP_Stop()</code></td><td>Настроить, включить, выключить</td></tr><tr><td><code>HAL_COMP_GetOutputLevel()</code></td><td>Что на выходе: <code>COMP_OUTPUT_LEVEL_HIGH</code> или <code>LOW</code></td></tr><tr><td><code>HAL_COMP_IRQHandler()</code>, <code>HAL_COMP_TriggerCallback()</code></td><td>Прерывание и ваша функция</td></tr><tr><td><code>HAL_COMP_Lock()</code></td><td>Заблокировать настройки до сброса</td></tr><tr><td><code>HAL_OPAMP_Init()</code>, <code>HAL_OPAMP_Start()</code>, <code>HAL_OPAMP_Stop()</code></td><td>То же для усилителя</td></tr><tr><td><code>HAL_OPAMP_SelfCalibrate()</code></td><td>Подобрать поправку смещения</td></tr><tr><td><code>HAL_SYSCFG_VREFBUF_VoltageScalingConfig()</code></td><td>Выбрать напряжение VREFBUF</td></tr><tr><td><code>HAL_SYSCFG_EnableVREFBUF()</code></td><td>Включить и дождаться готовности</td></tr><tr><td><code>HAL_ADC_AnalogWDGConfig()</code></td><td>Аналоговый сторож АЦП</td></tr><tr><td><code>HAL_TIMEx_ConfigBreakInput()</code></td><td>Подключить компаратор к аварийному входу таймера</td></tr></tbody></table></div>
+<h2 id="13-chastye-oshibki"><span id="b-s25"></span>13. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#13-chastye-oshibki">#</a></h2>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Нет HAL_COMP_Start()</p><p>Настройка прошла, а выход всегда 0. CubeMX не вызывает запуск.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Ножка настроена как цифровой вход</p><p>Нужен режим <code>GPIO_MODE_ANALOG</code>. Иначе цифровой вход мешает и потребляет лишний ток, когда напряжение посередине между 0 и 1.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. HAL_COMP_Start_IT() на H743</p><p>Название подсказывает, что для прерывания нужна именно она. Но у H743 два пути прерывания: через EXTI и напрямую. <code>HAL_COMP_Init()</code> уже включает путь через EXTI. Если добавить <code>_IT</code>, первое событие придёт дважды. Достаточно обычной <code>HAL_COMP_Start()</code>.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Сторож АЦП и потеря данных</p><p>При <code>EOCSelection = ADC_EOC_SINGLE_CONV</code> АЦП на F446 следит, успели ли вы прочитать результат. Если не читать, он остановится с флагом OVR, и сторож замолчит. Для сторожа ставьте <code>ADC_EOC_SEQ_CONV</code>.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Напряжение выше питания</p><p>Компаратор не защищает ножку. На вход нельзя подавать больше 3,3 В, даже если порог 1,2 В. Ставьте делитель.</p></aside>
+<h2 id="14-ne-rabotaet-chto-proverit"><span id="b-s26"></span>14. Не работает: что проверить<a aria-label="Ссылка на раздел" class="hl" href="#14-ne-rabotaet-chto-proverit">#</a></h2>
+<p class="tcap">Таблица 10.9.10. Поиск причины</p>
+<div class="tw"><table><thead><tr><th>Что видно</th><th>Вероятная причина</th><th>Как проверить</th></tr></thead><tbody><tr><td>Выход не меняется</td><td>Не та ножка</td><td>Измерьте мультиметром напряжение прямо на гнезде входа</td></tr><tr><td>На H743 вход «мёртвый»</td><td>Провод в D72</td><td>Переставьте в D27</td></tr><tr><td>Сотни переключений на пороге</td><td>Нет гистерезиса, шум</td><td>Поставьте HIGH, добавьте 100 нФ с входа на GND</td></tr><tr><td>Прерывания нет, а состояние верное</td><td>NVIC или имя обработчика</td><td>G071: <code>ADC1_COMP_IRQHandler</code>, H743: <code>COMP1_IRQHandler</code></td></tr><tr><td>ШИМ не запускается</td><td>Авария уже есть</td><td>Напряжение на входе ниже порога? Проверьте MOE</td></tr><tr><td>ШИМ не выключается</td><td>Break не разрешён</td><td><code>BreakState = TIM_BREAK_ENABLE</code>? Источник COMP1 включён?</td></tr><tr><td>Усилитель даёт 3,2 В всегда</td><td>Вход слишком большой</td><td>Вход × усиление должно быть меньше 3,2 В</td></tr><tr><td>Питание 1,1 В или 9 В</td><td>Не та выборка или канал</td><td>Увеличьте время выборки, проверьте канал VREFINT</td></tr></tbody></table></div>
+<h2 id="15-zadaniya"><span id="b-s27"></span>15. Задания<a aria-label="Ссылка на раздел" class="hl" href="#15-zadaniya">#</a></h2>
+<aside class="co co-task"><p class="co-t">Задание. Задание 1</p><p>Сделайте порог, который меняется с клавиатуры: клавиши 1–9 задают от 0,3 до 2,7 В. Подсказка: <code>COMP_INPUT_MINUS_DAC1_CH1</code>.</p></aside>
+<aside class="co co-task"><p class="co-t">Задание. Задание 2</p><p>Рассчитайте делитель, чтобы компаратор с большим гистерезисом сообщал, что напряжение литиевого аккумулятора упало ниже 3,3 В. Верхний резистор 100 кОм.</p></aside>
+<details class="answer"><summary>Ответ. Подсказки</summary><div><ol><li>
+Подключите <code>dac.c</code>, вызовите <code>Dac_Init()</code> и <code>Dac_SetMv(300 * цифра)</code>. В <code>comp.c</code> замените вход «минус». Потенциометр остаётся на входе «плюс». Провод от PA4 не нужен, соединение внутри чипа. Но ЦАП надо разрешить отдавать сигнал внутрь: в <code>dac.c</code> поставьте <code>DAC_CHIPCONNECT_ENABLE</code> на G071RB или <code>DAC_CHIPCONNECT_BOTH</code> на H743ZI2.
+</li><li>
+Напряжение падает, значит, важен нижний порог: 1,212 - 0,030 = 1,182 В. Нижний резистор R = 100 × 1,182 / (3,3 - 1,182) = 55,8 кОм. Ближайший стандартный 56 кОм.
+</li></ol></div></details>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Проверьте себя</p><ol><li>
+Зачем нужен гистерезис и какой порог он сдвигает у STM32?
+</li><li>
+Почему защиту мотора не делают через АЦП и прерывание?
+</li><li>
+АЦП F446 показал для VREFINT код 1600, а VREFINT_CAL = 1500. Какое питание?
+</li><li>
+Почему нельзя включать VREFBUF на NUCLEO?
+</li></ol></aside>
+<details class="answer"><summary>Ответ. Ответы на вопросы</summary><div><ol><li>
+Чтобы шум возле порога не давал лишних переключений. Сдвигает нижний порог, при котором выход возвращается в 0.
+</li><li>
+Слишком долго, десятки микросекунд вместо долей. И процессор может быть занят или зависнуть.
+</li><li>
+3300 × 1500 / 1600 = 3094 мВ.
+</li><li>
+Ножка VREF+ уже соединена с 3,3 В, два источника будут спорить.
+</li></ol></div></details>
+<h2 id="16-istochniki"><span id="b-s28"></span>16. Источники<a aria-label="Ссылка на раздел" class="hl" href="#16-istochniki">#</a></h2>
+<ol><li>
+ST, RM0444, справочное руководство STM32G0x1: главы 17 (VREFBUF) и 18 (COMP). <a href="https://www.st.com/resource/en/reference_manual/rm0444-stm32g0x1-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">st.com</a>
+</li><li>
+ST, RM0433, справочное руководство STM32H743: главы 27–29. <a href="https://www.st.com/resource/en/reference_manual/rm0433-stm32h742-stm32h743753-and-stm32h750-value-line-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">st.com</a>
+</li><li>
+ST, RM0390, справочное руководство STM32F446: глава об АЦП, раздел «Analog watchdog». <a href="https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">st.com</a>
+</li><li>
+ST, DS12232, таблицы 24, 63, 64, и DS12110, таблицы 179, 186, 187. <a href="https://www.st.com/resource/en/datasheet/stm32g071rb.pdf" rel="noopener noreferrer" target="_blank">st.com</a>
+</li><li>
+ST, UM2407, плата NUCLEO-H743ZI2, таблица перемычек. <a href="https://www.st.com/resource/en/user_manual/um2407-stm32h7-nucleo144-boards-mb1364-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">st.com</a>
+</li></ol>
+<footer class="lf"><button type="button" class="done" data-done="m10/9.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m10/8.html"><small>Назад</small>Режимы сна и работа от батареи</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-chto-takoe-komparator">1. Что такое компаратор</a></li><li class="l2"><a href="#1-1-chto-vnutri">1.1. Что внутри</a></li><li class="l1"><a href="#2-gisterezis-pochemu-odnogo-poroga-malo">2. Гистерезис: почему одного порога мало</a></li><li class="l2"><a href="#2-1-naskolko-tochen-porog">2.1. Насколько точен порог</a></li><li class="l1"><a href="#3-ostalnye-nastroyki">3. Остальные настройки</a></li><li class="l1"><a href="#4-podklyuchenie">4. Подключение</a></li><li class="l2"><a href="#4-1-potenciometr-primery-1-i-3">4.1. Потенциометр, примеры 1 и 3</a></li><li class="l2"><a href="#4-2-bez-detaley-primery-2-i-4">4.2. Без деталей, примеры 2 и 4</a></li><li class="l1"><a href="#5-primer-1-porog-1-21-v">5. Пример 1: порог 1,21 В</a></li><li class="l2"><a href="#5-1-g071rb-i-h743zi2-komparator">5.1. G071RB и H743ZI2: компаратор</a></li><li class="l2"><a href="#5-2-f446re-analogovyy-storozh-acp">5.2. F446RE: аналоговый сторож АЦП</a></li><li class="l2"><a href="#5-3-oshibka-kotoruyu-nashel-simulyator">5.3. Ошибка, которую нашёл симулятор</a></li><li class="l1"><a href="#6-primer-2-izmeryaem-gisterezis">6. Пример 2: измеряем гистерезис</a></li><li class="l1"><a href="#7-primer-3-zaschita-bez-processora">7. Пример 3: защита без процессора</a></li><li class="l2"><a href="#7-1-kak-izmerit-tok-motora">7.1. Как измерить ток мотора</a></li><li class="l2"><a href="#7-2-kak-sledit-za-batareey-12-v">7.2. Как следить за батареей 12 В</a></li><li class="l1"><a href="#8-opornoe-napryazhenie">8. Опорное напряжение</a></li><li class="l2"><a href="#8-1-primer-5-uznat-svoe-pitanie">8.1. Пример 5: узнать своё питание</a></li><li class="l2"><a href="#8-2-vrefbuf-svoe-opornoe-napryazhenie">8.2. VREFBUF: своё опорное напряжение</a></li><li class="l1"><a href="#9-primer-4-operacionnyy-usilitel-na-h743zi2">9. Пример 4: операционный усилитель на H743ZI2</a></li><li class="l2"><a href="#9-1-chego-zhdat-na-nastoyaschey-plate">9.1. Чего ждать на настоящей плате</a></li><li class="l1"><a href="#10-nastroyka-v-cubemx">10. Настройка в CubeMX</a></li><li class="l1"><a href="#11-chto-menyaetsya-na-drugih-platah">11. Что меняется на других платах</a></li><li class="l1"><a href="#12-funkcii-hal">12. Функции HAL</a></li><li class="l1"><a href="#13-chastye-oshibki">13. Частые ошибки</a></li><li class="l1"><a href="#14-ne-rabotaet-chto-proverit">14. Не работает: что проверить</a></li><li class="l1"><a href="#15-zadaniya">15. Задания</a></li><li class="l1"><a href="#16-istochniki">16. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

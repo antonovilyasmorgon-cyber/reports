@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.5 Таймеры, группы событий, память и сторож · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="4.5 Таймеры, группы событий, память и сторож">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">04 FreeRTOS и Zephyr</a><p>Уровень 1: основы</p><ol><li data-l="m04/1.html"><a href="../m04/1.html"><span>4.1</span>Зачем нужна RTOS и первые две задачи FreeRTOS</a></li><li data-l="m04/2.html"><a href="../m04/2.html"><span>4.2</span>Планировщик, приоритеты и стек задачи</a></li><li data-l="m04/3.html"><a href="../m04/3.html"><span>4.3</span>Очереди: как задачи передают друг другу данные</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m04/4.html"><a href="../m04/4.html"><span>4.4</span>Прерывания, семафоры и мьютексы</a></li><li data-l="m04/5.html"><a href="../m04/5.html" aria-current="page"><span>4.5</span>Таймеры, группы событий, память и сторож</a></li><li class="soon"><div><span>4.6</span>Прибор на FreeRTOS: BME280 и команды с терминала</div></li><li class="soon"><div><span>4.7</span>FreeRTOS на NUCLEO-G071RB и NUCLEO-H743ZI2</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>4.8</span>Ошибки FreeRTOS и как их искать</div></li><li class="soon"><div><span>4.9</span>Zephyr с нуля</div></li><li class="soon"><div><span>4.10</span>Тот же прибор на Zephyr и перенос между платами</div></li><li class="soon"><div><span>4.11</span>Какие ещё бывают RTOS и как выбрать</div></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">FreeRTOS и Zephyr</a><span>4.5</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>35 мин чтения</span></p>
+<h1>Таймеры, группы событий, память и сторож</h1><dl class="pass"><div><dt>Перед уроком</dt><dd>Уроки 1–4 этого раздела. Сам сторожевой таймер подробно разобран в уроке <a href="../m10/2.html">10.2</a></dd></div><div><dt>После урока</dt><dd>Прибор перезапускается, если зависла любая из задач, и после запуска пишет в PuTTY, какая именно</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#chemu-vy-nauchites">Чему вы научитесь</a></li><li class="l1"><a href="#chast-1-taymery">Часть 1. Таймеры</a></li><li class="l1"><a href="#1-zachem-nuzhen-programmnyy-taymer">1. Зачем нужен программный таймер</a></li><li class="l1"><a href="#2-proekt-podsvetka-gasnet-sama">2. Проект: подсветка гаснет сама</a></li><li class="l2"><a href="#chto-nastroit-v-cubemx">Что настроить в CubeMX</a></li><li class="l1"><a href="#3-pochemu-taymer-opazdyvaet">3. Почему таймер опаздывает</a></li><li class="l1"><a href="#chast-2-gruppy-sobytiy">Часть 2. Группы событий</a></li><li class="l1"><a href="#4-dozhdatsya-vseh-srazu">4. Дождаться всех сразу</a></li><li class="l2"><a href="#chto-nastroit-v-cubemx-2">Что настроить в CubeMX</a></li><li class="l1"><a href="#chast-3-pamyat">Часть 3. Память</a></li><li class="l1"><a href="#5-kuda-uhodit-kucha">5. Куда уходит куча</a></li><li class="l2"><a href="#schitaem-kuchu-dlya-svoego-pribora">Считаем кучу для своего прибора</a></li><li class="l1"><a href="#6-kogda-pamyati-ne-hvatilo">6. Когда памяти не хватило</a></li><li class="l2"><a href="#pamyat-drobitsya-na-kuski">Память дробится на куски</a></li><li class="l1"><a href="#chast-4-storozh">Часть 4. Сторож</a></li><li class="l1"><a href="#7-odnogo-signala-malo">7. Одного сигнала мало</a></li><li class="l2"><a href="#chto-nastroit-v-cubemx-3">Что настроить в CubeMX</a></li><li class="l2"><a href="#pereklichka">Перекличка</a></li><li class="l2"><a href="#kto-vinovat">Кто виноват</a></li><li class="l1"><a href="#8-kak-eto-sdelano-v-nastoyaschem-drone">8. Как это сделано в настоящем дроне</a></li><li class="l1"><a href="#9-shpargalka-po-funkciyam">9. Шпаргалка по функциям</a></li><li class="l1"><a href="#10-drugie-mikroshemy-g0-i-h7">10. Другие микросхемы: G0 и H7</a></li><li class="l1"><a href="#11-zadaniya">11. Задания</a></li><li class="l2"><a href="#otvety">Ответы</a></li><li class="l1"><a href="#12-chastye-oshibki">12. Частые ошибки</a></li><li class="l1"><a href="#13-chto-vy-teper-znaete">13. Что вы теперь знаете</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
+<h2 id="chemu-vy-nauchites">Чему вы научитесь<a aria-label="Ссылка на раздел" class="hl" href="#chemu-vy-nauchites">#</a></h2>
+<ul><li>
+Заводить одноразовые и периодические таймеры FreeRTOS.
+</li><li>
+Находить две причины, по которым таймер опаздывает.
+</li><li>
+Ждать сразу несколько событий и узнавать, какое из них не пришло.
+</li><li>
+Считать, сколько памяти нужно программе, и замечать, что её не хватило.
+</li><li>
+Делать сторожа, который следит за всеми задачами сразу.
+</li></ul>
+<aside class="co co-tip"><p><strong>Что проверено. </strong>Пять проектов урока и ответы на все задания собраны arm-none-eabi-gcc 13.2 и запущены в симуляторе Renode. Там же проверены сброс от сторожевого таймера и память, которая переживает сброс.</p>
+<p><strong>Что не проверено.</strong> На настоящей плате и в самом CubeMX проекты не запускались. Генератор, от которого работает сторож, неточный, поэтому на плате сброс придёт раньше или позже, чем на графике.</p></aside>
+<h2 class="part" id="chast-1-taymery">Часть 1. Таймеры<a aria-label="Ссылка на раздел" class="hl" href="#chast-1-taymery">#</a></h2>
+<h2 id="1-zachem-nuzhen-programmnyy-taymer">1. Зачем нужен программный таймер<a aria-label="Ссылка на раздел" class="hl" href="#1-zachem-nuzhen-programmnyy-taymer">#</a></h2>
+<p>Представьте подсветку экрана. Она загорается от кнопки и гаснет через 3 секунды после последнего нажатия. Для этого можно завести задачу, которая спит и проверяет время. Но у каждой задачи свой стек, а это около 700 байт памяти. Таких мелких дел в приборе бывает десяток: погасить подсветку, пикнуть, повторить запрос, проверить батарею раз в минуту.</p>
+<p><strong>Программный таймер</strong> обходится дешевле. Вы говорите FreeRTOS: «вызови эту функцию через 3000 мс» и занимаетесь своими делами. Один таймер занимает 72 байта, а стек у всех таймеров общий.</p>
+<p>Таймеры бывают двух видов:</p>
+<ul><li>
+<strong>Одноразовый</strong> (<code>osTimerOnce</code>) срабатывает один раз и останавливается.
+</li><li>
+<strong>Периодический</strong> (<code>osTimerPeriodic</code>) срабатывает снова и снова, пока его не остановят.
+</li></ul>
+<p>Функция, которую вызывает таймер, называется <strong>обработчик</strong> (по-английски callback).</p>
+<figure><img alt="Как устроены программные таймеры" decoding="async" height="594" loading="lazy" src="../img/7be028abd92f01.webp" style="max-width:min(100%,771px)" width="1800"/><figcaption><em>Как устроены программные таймеры</em></figcaption></figure>
+<p>Обработчики всех таймеров выполняет одна служебная задача. FreeRTOS создаёт её сама. В списке задач из урока 2 вы уже видели её под именем <code>Tmr Svc</code>. Команды вроде «запусти таймер» приходят к ней через очередь.</p>
+<div class="tw"><table><thead><tr><th>Что нужно</th><th>Что взять</th></tr></thead><tbody><tr><td>Короткое дело: через время или с периодом от нескольких миллисекунд</td><td>Программный таймер</td></tr><tr><td>Долгое дело по расписанию: опросить датчик, напечатать отчёт</td><td>Задача с <code>osDelayUntil</code>, урок 2</td></tr><tr><td>Точность лучше 1 мс, ШИМ, измерение импульсов</td><td>Аппаратный таймер чипа, раздел 03</td></tr></tbody></table></div>
+<h2 id="2-proekt-podsvetka-gasnet-sama">2. Проект: подсветка гаснет сама<a aria-label="Ссылка на раздел" class="hl" href="#2-proekt-podsvetka-gasnet-sama">#</a></h2>
+<h3 id="chto-nastroit-v-cubemx">Что настроить в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#chto-nastroit-v-cubemx">#</a></h3>
+<ol><li>
+Сохраните проект <code>L04a_button_irq</code> под именем <code>L05a_backlight</code>. Кнопка в нём уже настроена на прерывание.
+</li><li>
+<strong>FREERTOS → Timers and Semaphores → Timers → Add</strong>: Timer Name <code>lightTimer</code>, Callback <code>LightTimerCallback</code>, Type <code>osTimerOnce</code>.
+</li><li>
+Добавьте второй таймер: <code>secTimer</code>, <code>SecTimerCallback</code>, Type <code>osTimerPeriodic</code>.
+</li><li>
+<strong>Tasks and Queues</strong>: задача <code>lightTask</code> (стек 128, <code>osPriorityNormal</code>), задача <code>logTask</code> (стек 256, <code>osPriorityBelowNormal</code>), очередь <code>logQueue</code> на 8 мест с типом <code>LogMessage_t</code>, как в уроке 3.
+</li></ol>
+<p>Обработчики CubeMX создаст пустыми в конце <code>main.c</code>. Их нужно заполнить:</p>
+<p><em>Файл </em><code>L05a_backlight/main.c</code><em>, обработчик одноразового таймера</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">LightTimerCallback</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">argument</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-cm">/* Время вышло: гасим */</span>
+<span class="y-w">  </span><span class="y-n">HAL_GPIO_WritePin</span><span class="y-p">(</span><span class="y-n">LD2_GPIO_Port</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LD2_Pin</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_RESET</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">log_put</span><span class="y-p">(</span><span class="y-s">"light off"</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+<p><em>Файл </em><code>L05a_backlight/main.c</code><em>, обработчик периодического таймера</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">SecTimerCallback</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">argument</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-n">log_put</span><span class="y-p">(</span><span class="y-s">"one more second"</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Функция <code>log_put</code> кладёт строку в очередь журнала и ничего не ждёт. Печатает её потом задача <code>logTask</code>, как в уроке 3.</p>
+<p>А так таймеры запускает задача:</p>
+<p><em>Файл </em><code>L05a_backlight/main.c</code><em>, задача подсветки</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">StartLightTask</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">argument</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-n">osTimerStart</span><span class="y-p">(</span><span class="y-n">secTimerHandle</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1000</span><span class="y-p">);</span><span class="y-w">                    </span><span class="y-cm">/* периодический: пошёл и работает сам */</span>
+
+<span class="y-w">  </span><span class="y-k">for</span><span class="y-p">(;;)</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">osThreadFlagsWait</span><span class="y-p">(</span><span class="y-mh">0x01</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">osFlagsWaitAny</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">osWaitForever</span><span class="y-p">);</span><span class="y-w">        </span><span class="y-cm">/* ждём кнопку */</span>
+<span class="y-w">    </span><span class="y-n">HAL_GPIO_WritePin</span><span class="y-p">(</span><span class="y-n">LD2_GPIO_Port</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LD2_Pin</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_SET</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">osTimerStart</span><span class="y-p">(</span><span class="y-n">lightTimerHandle</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LIGHT_MS</span><span class="y-p">);</span><span class="y-w">            </span><span class="y-cm">/* уже идёт? начнёт отсчёт заново */</span>
+<span class="y-w">    </span><span class="y-n">log_put</span><span class="y-p">(</span><span class="y-s">"light on"</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Второй параметр <code>osTimerStart</code> это время в миллисекундах. Если таймер уже идёт, эта же функция начинает отсчёт заново. Поэтому каждое новое нажатие продлевает свет:</p>
+<figure><img alt="Одноразовый и периодический таймеры в работе" decoding="async" height="663" loading="lazy" src="../img/99014dbfa69cad.webp" style="max-width:min(100%,748px)" width="1530"/><figcaption><em>Одноразовый и периодический таймеры в работе</em></figcaption></figure>
+<figure><img alt="Вывод в PuTTY для Linux, прошивка в симуляторе" decoding="async" height="288" loading="lazy" src="../img/db9cb93ddc7463.webp" style="max-width:min(100%,521px)" width="635"/><figcaption><em>Вывод в PuTTY для Linux, прошивка в симуляторе</em></figcaption></figure>
+<p>Почему таймер запускает задача, а не само прерывание кнопки? Функцию <code>osTimerStart</code> вызывать из прерывания нельзя: она вернёт ошибку <code>osErrorISR</code> и ничего не сделает. Поэтому прерывание поднимает флаг, как в уроке 4:</p>
+<p><em>Файл </em><code>L05a_backlight/main.c</code><em>, прерывание кнопки</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Кнопка: osTimerStart из прерывания вызывать нельзя, поэтому просим задачу */</span>
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">HAL_GPIO_EXTI_Callback</span><span class="y-p">(</span><span class="y-kt">uint16_t</span><span class="y-w"> </span><span class="y-n">GPIO_Pin</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">GPIO_Pin</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">B1_Pin</span><span class="y-p">)</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">osThreadFlagsSet</span><span class="y-p">(</span><span class="y-n">lightTaskHandle</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mh">0x01</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<h2 id="3-pochemu-taymer-opazdyvaet">3. Почему таймер опаздывает<a aria-label="Ссылка на раздел" class="hl" href="#3-pochemu-taymer-opazdyvaet">#</a></h2>
+<p>В проекте <code>L05b_timer_late</code> быстрый таймер должен срабатывать каждые 10 мс. Второй таймер раз в полсекунды запускает долгий расчёт. Задача <code>reportTask</code> раз в секунду печатает самый большой промежуток между срабатываниями быстрого таймера.</p>
+<div class="tw"><table><thead><tr><th>Шаг</th><th>Где идёт расчёт</th><th>Приоритет таймеров</th><th>Самый большой промежуток</th></tr></thead><tbody><tr><td>1</td><td>В обработчике таймера</td><td>2</td><td>69 мс</td></tr><tr><td>2</td><td>В задаче с <code>osPriorityLow</code></td><td>2</td><td>69 мс</td></tr><tr><td>3</td><td>В задаче с <code>osPriorityLow</code></td><td>40</td><td>10 мс</td></tr></tbody></table></div>
+<figure><img alt="Срабатывания быстрого таймера в трёх вариантах" decoding="async" height="697" loading="lazy" src="../img/f82281c476bf19.webp" style="max-width:min(100%,748px)" width="1530"/><figcaption><em>Срабатывания быстрого таймера в трёх вариантах</em></figcaption></figure>
+<p><strong>Причина первая: долгий обработчик.</strong> Служебная задача одна. Пока она занята расчётом, остальные таймеры ждут. Правило здесь такое же, как у прерываний: сделать быстро и выйти. Нельзя вызывать <code>osDelay</code>, ждать очередь или мьютекс, печатать длинные строки. Если дело долгое, обработчик поднимает флаг, а работает отдельная задача:</p>
+<p><em>Файл </em><code>L05b_timer_late/main.c</code><em>, обработчик медленного таймера</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">SlowTimerCallback</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">argument</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-cp">#if LONG_CALLBACK</span>
+<span class="y-w">  </span><span class="y-n">count_primes</span><span class="y-p">(</span><span class="y-mi">30000</span><span class="y-p">);</span><span class="y-w">                              </span><span class="y-cm">/* долго, и все таймеры ждут */</span>
+<span class="y-cp">#else</span>
+<span class="y-w">  </span><span class="y-n">osThreadFlagsSet</span><span class="y-p">(</span><span class="y-n">workTaskHandle</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mh">0x01</span><span class="y-p">);</span><span class="y-w">          </span><span class="y-cm">/* только попросили задачу и ушли */</span>
+<span class="y-cp">#endif</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Поставьте <code>LONG_CALLBACK</code> в 0 и посмотрите на второй шаг таблицы. Лучше не стало.</p>
+<p><strong>Причина вторая: низкий приоритет служебной задачи.</strong> CubeMX даёт ей приоритет 2. Самый низкий приоритет обычной задачи, <code>osPriorityLow</code>, имеет номер 8. Выходит, что любая ваша задача важнее всех таймеров. Исправляется это в CubeMX: <strong>FREERTOS → Config parameters → Software timer definitions → TIMER_TASK_PRIORITY</strong>, поставьте <code>40</code>. Это номер <code>osPriorityHigh</code>.</p>
+<aside class="co co-why"><p><strong>Таймер догоняет пропущенное. </strong>После паузы черта на графике толще остальных. Это шесть срабатываний подряд. FreeRTOS видит, что прошло несколько периодов, и вызывает обработчик столько раз, сколько пропустила.</p></aside>
+<h2 class="part" id="chast-2-gruppy-sobytiy">Часть 2. Группы событий<a aria-label="Ссылка на раздел" class="hl" href="#chast-2-gruppy-sobytiy">#</a></h2>
+<h2 id="4-dozhdatsya-vseh-srazu">4. Дождаться всех сразу<a aria-label="Ссылка на раздел" class="hl" href="#4-dozhdatsya-vseh-srazu">#</a></h2>
+<p>Флаг задачи из урока 4 будит одну известную задачу. А если ждать надо сразу трёх событий или одно событие нужно нескольким задачам? Для этого есть <strong>группа событий</strong> (event flags). Это отдельный объект с 24 битами. Каждый бит отвечает за своё событие: 1 случилось, 0 ещё нет.</p>
+<p>Любая задача может поднять бит. Любая задача может ждать, и ждать можно по-разному:</p>
+<ul><li>
+<code>osFlagsWaitAny</code>: случилось хотя бы одно событие из списка;
+</li><li>
+<code>osFlagsWaitAll</code>: случились все события из списка.
+</li></ul>
+<div class="tw"><table><thead><tr><th></th><th>Флаги задачи, урок 4</th><th>Группа событий</th></tr></thead><tbody><tr><td>Кто может ждать</td><td>Только сама задача</td><td>Любые задачи, даже несколько сразу</td></tr><tr><td>Сколько событий</td><td>31</td><td>24</td></tr><tr><td>Память</td><td>0 байт</td><td>40 байт</td></tr></tbody></table></div>
+<p>Пример из жизни. Прибор включили. Настройки читаются 300 мс, датчик прогревается 700 мс, модуль связи подключается 1200 мс. Работать можно, когда готовы все трое.</p>
+<h3 id="chto-nastroit-v-cubemx-2">Что настроить в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#chto-nastroit-v-cubemx-2">#</a></h3>
+<ol><li>
+Сохраните проект из урока 1 под именем <code>L05c_startup</code>.
+</li><li>
+<strong>FREERTOS → Events → Add</strong>: имя <code>readyFlags</code>.
+</li><li>
+<strong>Tasks and Queues</strong>: <code>mainTask</code> с приоритетом <code>osPriorityBelowNormal</code>, а <code>settingsTask</code>, <code>sensorTask</code> и <code>radioTask</code> с приоритетом <code>osPriorityNormal</code>. Стек у всех 256.
+</li></ol>
+<p>Каждому событию даём имя и свой бит:</p>
+<p><em>Файл </em><code>L05c_startup/main.c</code><em>, блок USER CODE BEGIN PD</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#define READY_SETTINGS  (1u &lt;&lt; 0)        </span><span class="y-cm">/* каждому своё событие: один бит */</span>
+<span class="y-cp">#define READY_SENSOR    (1u &lt;&lt; 1)</span>
+<span class="y-cp">#define READY_RADIO     (1u &lt;&lt; 2)</span>
+<span class="y-cp">#define READY_ALL       (READY_SETTINGS | READY_SENSOR | READY_RADIO)</span></code></pre></div>
+<p>Запись <code>1u &lt;&lt; 2</code> это число, в котором единица стоит только в бите номер 2. Знак <code>|</code> складывает биты вместе.</p>
+<p>Тот, кто подготовился, поднимает свой бит:</p>
+<p><em>Файл </em><code>L05c_startup/main.c</code><em>, задача датчика</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">StartSensorTask</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">argument</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-n">osDelay</span><span class="y-p">(</span><span class="y-mi">700</span><span class="y-p">);</span><span class="y-w">                                   </span><span class="y-cm">/* датчик прогревается */</span>
+<span class="y-w">  </span><span class="y-n">say</span><span class="y-p">(</span><span class="y-s">"sensor ok"</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">osEventFlagsSet</span><span class="y-p">(</span><span class="y-n">readyFlagsHandle</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">READY_SENSOR</span><span class="y-p">);</span>
+
+<span class="y-w">  </span><span class="y-k">for</span><span class="y-p">(;;)</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">osDelay</span><span class="y-p">(</span><span class="y-mi">1000</span><span class="y-p">);</span><span class="y-w">                                </span><span class="y-cm">/* здесь были бы измерения */</span>
+<span class="y-w">  </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Главная задача ждёт всех:</p>
+<p><em>Файл </em><code>L05c_startup/main.c</code><em>, главная задача</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">StartMainTask</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">argument</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">flags</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">osEventFlagsWait</span><span class="y-p">(</span><span class="y-n">readyFlagsHandle</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">READY_ALL</span><span class="y-p">,</span>
+<span class="y-w">                                    </span><span class="y-n">osFlagsWaitAll</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">osFlagsNoClear</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">2000</span><span class="y-p">);</span>
+
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">flags</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">osFlagsError</span><span class="y-p">)</span><span class="y-w">                       </span><span class="y-cm">/* прошло 2 с, а готовы не все */</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">missing</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">READY_ALL</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-o">~</span><span class="y-n">osEventFlagsGet</span><span class="y-p">(</span><span class="y-n">readyFlagsHandle</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">missing</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">READY_SETTINGS</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-n">say</span><span class="y-p">(</span><span class="y-s">"no settings"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">missing</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">READY_SENSOR</span><span class="y-p">)</span><span class="y-w">   </span><span class="y-n">say</span><span class="y-p">(</span><span class="y-s">"no sensor"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">missing</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">READY_RADIO</span><span class="y-p">)</span><span class="y-w">    </span><span class="y-n">say</span><span class="y-p">(</span><span class="y-s">"no radio, working without it"</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-p">}</span>
+<span class="y-w">  </span><span class="y-k">else</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">say</span><span class="y-p">(</span><span class="y-s">"everyone is ready"</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-p">}</span>
+
+<span class="y-w">  </span><span class="y-k">for</span><span class="y-p">(;;)</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">HAL_GPIO_TogglePin</span><span class="y-p">(</span><span class="y-n">LD2_GPIO_Port</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LD2_Pin</span><span class="y-p">);</span><span class="y-w">   </span><span class="y-cm">/* прибор работает */</span>
+<span class="y-w">    </span><span class="y-n">osDelay</span><span class="y-p">(</span><span class="y-mi">250</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<figure><img alt="Запуск прибора: всё исправно и связь молчит" decoding="async" height="782" loading="lazy" src="../img/c70389398675d5.webp" style="max-width:min(100%,748px)" width="1530"/><figcaption><em>Запуск прибора: всё исправно и связь молчит</em></figcaption></figure>
+<p>Разберём главную задачу:</p>
+<ul><li>
+<strong>2000</strong> это предел ожидания. Без него прибор с неисправным модулем связи не запустился бы никогда.
+</li><li>
+Если время вышло, <code>osEventFlagsWait</code> возвращает ошибку. У любой ошибки поднят старший бит, его и проверяет <code>flags &amp; osFlagsError</code>.
+</li><li>
+<code>READY_ALL &amp; ~osEventFlagsGet(...)</code> оставляет только те биты, которых не хватает. Так прибор знает, кто не ответил.
+</li><li>
+Обычно после удачного ожидания биты опускаются сами. <code>osFlagsNoClear</code> оставляет их поднятыми.
+</li></ul>
+<p>Задача <code>settingsTask</code> в конце вызывает <code>osThreadExit()</code>. Настройки прочитаны, задача исчезает, и её память возвращается в кучу.</p>
+<aside class="co co-warn"><p><strong>Флаг из прерывания идёт через таймеры. </strong><code>osEventFlagsSet</code> можно вызывать из прерывания. Но сам бит поднимет служебная задача таймеров, та самая <code>Tmr Svc</code>. Если у неё остался приоритет 2, событие опоздает, как таймер в разделе 3.</p></aside>
+<h2 class="part" id="chast-3-pamyat">Часть 3. Память<a aria-label="Ссылка на раздел" class="hl" href="#chast-3-pamyat">#</a></h2>
+<h2 id="5-kuda-uhodit-kucha">5. Куда уходит куча<a aria-label="Ссылка на раздел" class="hl" href="#5-kuda-uhodit-kucha">#</a></h2>
+<p><strong>Куча</strong> (heap) это большой кусок ОЗУ, из которого FreeRTOS выдаёт место задачам, очередям и всему остальному. Её размер задаёт параметр <strong>TOTAL_HEAP_SIZE</strong>, по умолчанию 15360 байт.</p>
+<p>Проект <code>L05d_heap</code> создаёт по одному объекту и после каждого спрашивает у FreeRTOS, сколько кучи осталось. Для этого есть функция <code>xPortGetFreeHeapSize</code>:</p>
+<figure><img alt="Проект D сам измеряет, сколько занимает каждый объект" decoding="async" height="442" loading="lazy" src="../img/0350e735088a39.webp" style="max-width:min(100%,521px)" width="635"/><figcaption><em>Проект D сам измеряет, сколько занимает каждый объект</em></figcaption></figure>
+<figure><img alt="Сколько кучи занимает каждый объект" decoding="async" height="595" loading="lazy" src="../img/ef9bc5ef2cf219.webp" style="max-width:min(100%,725px)" width="1530"/><figcaption><em>Сколько кучи занимает каждый объект</em></figcaption></figure>
+<ul><li>
+<strong>Задача</strong> занимает свой стек и ещё 184 байта. Стек 128 слов это 512 байт, вместе 696.
+</li><li>
+<strong>Очередь</strong> занимает 88 байт и место под сообщения.
+</li><li>
+Семафоры, флаги и таймеры почти ничего не стоят. Экономить имеет смысл на стеках.
+</li></ul>
+<p>У вас вместо 184 может получиться немного другое число. Оно зависит от настроек FreeRTOS и от версии библиотеки C.</p>
+<h3 id="schitaem-kuchu-dlya-svoego-pribora">Считаем кучу для своего прибора<a aria-label="Ссылка на раздел" class="hl" href="#schitaem-kuchu-dlya-svoego-pribora">#</a></h3>
+<p>Допустим, в приборе три задачи по 256 слов, одна на 512 слов, две очереди на 16 сообщений по 8 байт и три семафора:</p>
+<div class="tw"><table><thead><tr><th>Что</th><th>Расчёт</th><th>Байт</th></tr></thead><tbody><tr><td>Три задачи по 256 слов</td><td>3 × (256 × 4 + 184)</td><td>3624</td></tr><tr><td>Задача на 512 слов</td><td>512 × 4 + 184</td><td>2232</td></tr><tr><td>Две очереди</td><td>2 × (88 + 16 × 8)</td><td>432</td></tr><tr><td>Три семафора</td><td>3 × 88</td><td>264</td></tr><tr><td><strong>Всего</strong></td><td></td><td><strong>6552</strong></td></tr></tbody></table></div>
+<p>Программа с такими объектами в симуляторе заняла ровно 6552 байта кучи. С запасом в четверть получится около 8200. На F446RE со 128 КБ памяти можно оставить стандартные 15360. На G071RB, где памяти 36 КБ, такой расчёт обязателен.</p>
+<p>CubeMX тоже умеет считать. Откройте в настройках FREERTOS вкладку <strong>FreeRTOS Heap Usage</strong>: если объекты не помещаются, она покажет это цветом (<a href="https://www.st.com/resource/en/user_manual/um1718-stm32cubemx.pdf" rel="noopener noreferrer" target="_blank">UM1718</a>, с. 121). О том, что вы создаёте в своём коде, она не знает, поэтому последнее слово всегда за самой программой.</p>
+<h2 id="6-kogda-pamyati-ne-hvatilo">6. Когда памяти не хватило<a aria-label="Ссылка на раздел" class="hl" href="#6-kogda-pamyati-ne-hvatilo">#</a></h2>
+<p>Самое неприятное: FreeRTOS об этом молчит. <code>osThreadNew</code> возвращает <code>NULL</code>, задача не появляется, а программа идёт дальше.</p>
+<p>Возьмём проект C, где связь исправна, и уменьшим кучу до 4000 байт. Прибор печатает:</p>
+<p class="fnote"><em>Проект C с кучей 4000 байт, симулятор</em></p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>[  300] settings ok
+[  700] sensor ok
+[ 2000] no radio, working without it</code></pre></div>
+<p>Прибор винит радио. На самом деле для <code>radioTask</code> не нашлось памяти, и задача не создалась. Полдня поисков пойдут не туда.</p>
+<p>Защититься просто. Включите в CubeMX <strong>FREERTOS → Config parameters → Hook function related definitions → USE_MALLOC_FAILED_HOOK</strong> и добавьте функцию:</p>
+<p class="fnote"><em>Блок USER CODE BEGIN 4. FreeRTOS вызовет её сама, когда куча кончится</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">vApplicationMallocFailedHook</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-n">uart_print</span><span class="y-p">(</span><span class="y-s">"heap is over</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(;;)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Теперь тот же прибор сразу пишет <code>heap is over</code> и останавливается. Ошибка видна в первую секунду.</p>
+<p>Ещё одна полезная функция: <code>xPortGetMinimumEverFreeHeapSize()</code>. Она возвращает самый маленький остаток кучи за всё время работы. Погоняйте прибор во всех режимах и посмотрите на это число. Если там почти ноль, кучу пора увеличить.</p>
+<h3 id="pamyat-drobitsya-na-kuski">Память дробится на куски<a aria-label="Ссылка на раздел" class="hl" href="#pamyat-drobitsya-na-kuski">#</a></h3>
+<p>Во второй части проекта D программа занимает всю кучу кусками по 512 байт, а потом отдаёт каждый второй:</p>
+<figure><img alt="Свободной памяти много, но она разбита на мелкие куски" decoding="async" height="399" loading="lazy" src="../img/e52fa7d6a312e2.webp" style="max-width:min(100%,748px)" width="1530"/><figcaption><em>Свободной памяти много, но она разбита на мелкие куски</em></figcaption></figure>
+<p>Свободно 5480 байт, а попросить 1000 подряд уже нельзя. Это <strong>фрагментация</strong>. Когда программа вернула и остальные куски, FreeRTOS склеила соседей, и снова появился один большой кусок в 10680 байт.</p>
+<p>Отсюда простое правило: <strong>создавайте всё при запуске и не удаляйте на ходу</strong>. Тогда дробиться нечему. Если память на ходу всё же нужна, берите её через <code>pvPortMalloc</code> и <code>vPortFree</code>. Обычный <code>malloc</code> из библиотеки C о куче FreeRTOS не знает.</p>
+<aside class="co co-why"><p><strong>Можно вообще без кучи. </strong>У задач и очередей в CubeMX есть поле <strong>Allocation</strong>. <code>Dynamic</code> берёт память из кучи. <code>Static</code> кладёт стек задачи в обычный массив. Тогда нехватка памяти видна ещё при сборке: программа просто не соберётся. Так создано большинство задач в прошивке дрона Crazyflie, строки <code>STATIC_MEM_TASK_ALLOC</code>.</p></aside>
+<h2 class="part" id="chast-4-storozh">Часть 4. Сторож<a aria-label="Ссылка на раздел" class="hl" href="#chast-4-storozh">#</a></h2>
+<h2 id="7-odnogo-signala-malo">7. Одного сигнала мало<a aria-label="Ссылка на раздел" class="hl" href="#7-odnogo-signala-malo">#</a></h2>
+<p>Вспомним урок <a href="../m10/2.html">10.2</a>. IWDG это счётчик, который идёт к нулю и перезапускает чип. Программа должна регулярно возвращать его в начало. Говорят «кормить сторожа». В программе без RTOS его кормит главный цикл: цикл завис, корма нет, чип перезапустился.</p>
+<p>С FreeRTOS так просто не выйдет. Пусть сторожа кормит задача, которая мигает светодиодом. Задача датчика зависла, а светодиод мигает дальше. Сторож сыт, а прибор уже не измеряет.</p>
+<p>Решение похоже на перекличку. Каждая задача регулярно поднимает свой флаг «я жива». Отдельная задача ждёт <strong>все</strong> флаги и только тогда кормит сторожа.</p>
+<h3 id="chto-nastroit-v-cubemx-3">Что настроить в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#chto-nastroit-v-cubemx-3">#</a></h3>
+<ol><li>
+Сохраните проект <code>L05a_backlight</code> под именем <code>L05e_watchdog</code>. Старые таймеры и задачи удалите.
+</li><li>
+<strong>System Core → IWDG</strong>: включите Activated, prescaler <code>64</code>, down-counter reload value <code>999</code>. Получится 2 секунды.
+</li><li>
+<strong>Timers → RTC</strong>: включите Activate Clock Source. Сами часы нам не нужны. Нужны <strong>резервные регистры</strong>: двадцать ячеек памяти, которые переживают сброс.
+</li><li>
+<strong>FREERTOS → Events</strong>: <code>aliveFlags</code>. Очередь <code>logQueue</code> на 8 мест, тип <code>LogText_t</code>.
+</li><li>
+Задачи: <code>watchdogTask</code> (128, <code>osPriorityHigh</code>), <code>blinkTask</code> (128, <code>osPriorityNormal</code>), <code>sensorTask</code> (128, <code>osPriorityBelowNormal</code>), <code>logTask</code> (256, <code>osPriorityNormal</code>).
+</li></ol>
+<h3 id="pereklichka">Перекличка<a aria-label="Ссылка на раздел" class="hl" href="#pereklichka">#</a></h3>
+<p><em>Файл </em><code>L05e_watchdog/main.c</code><em>, задача-сторож</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">StartWatchdogTask</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">argument</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-k">for</span><span class="y-p">(;;)</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">got</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">osEventFlagsWait</span><span class="y-p">(</span><span class="y-n">aliveFlagsHandle</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">ALIVE_ALL</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">osFlagsWaitAll</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">ALIVE_MS</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">got</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">osFlagsError</span><span class="y-p">)</span><span class="y-w">                                </span><span class="y-cm">/* кто-то не отметился */</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">      </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">lost</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">ALIVE_ALL</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-o">~</span><span class="y-n">osEventFlagsGet</span><span class="y-p">(</span><span class="y-n">aliveFlagsHandle</span><span class="y-p">);</span>
+<span class="y-w">      </span><span class="y-n">HAL_RTCEx_BKUPWrite</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hrtc</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">RTC_BKP_DR0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">lost</span><span class="y-p">);</span><span class="y-w">       </span><span class="y-cm">/* эта ячейка переживёт сброс */</span>
+<span class="y-w">      </span><span class="y-k">for</span><span class="y-p">(;;)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w">                                          </span><span class="y-cm">/* больше не кормим: IWDG сбросит чип */</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">HAL_IWDG_Refresh</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hiwdg</span><span class="y-p">);</span><span class="y-w">                              </span><span class="y-cm">/* все живы */</span>
+<span class="y-w">  </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p>У неё самый высокий приоритет. Иначе зависшая задача могла бы заслонить и её.</p>
+<p>Остальные задачи отмечаются в каждом проходе своего цикла. Вот задача датчика. Кнопка B1 нарочно её вешает:</p>
+<p><em>Файл </em><code>L05e_watchdog/main.c</code><em>, задача датчика</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">StartSensorTask</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">argument</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-n">LogText_t</span><span class="y-w"> </span><span class="y-n">text</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"measured"</span><span class="y-p">;</span>
+
+<span class="y-w">  </span><span class="y-k">for</span><span class="y-p">(;;)</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">sensor_is_silent</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w">                           </span><span class="y-cm">/* датчик молчит, ждём вечно */</span>
+<span class="y-w">    </span><span class="y-n">osMessageQueuePut</span><span class="y-p">(</span><span class="y-n">logQueueHandle</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">text</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">osEventFlagsSet</span><span class="y-p">(</span><span class="y-n">aliveFlagsHandle</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">ALIVE_SENSOR</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">osDelay</span><span class="y-p">(</span><span class="y-mi">400</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p>У задачи журнала есть тонкость. Если ждать очередь вечно, отметиться не получится. Поэтому она ждёт полсекунды, отмечается и ждёт дальше:</p>
+<p><em>Файл </em><code>L05e_watchdog/main.c</code><em>, задача журнала</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">StartLogTask</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">argument</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-n">LogText_t</span><span class="y-w"> </span><span class="y-n">text</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-n">line</span><span class="y-p">[</span><span class="y-mi">60</span><span class="y-p">];</span>
+
+<span class="y-w">  </span><span class="y-k">for</span><span class="y-p">(;;)</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">osMessageQueueGet</span><span class="y-p">(</span><span class="y-n">logQueueHandle</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">text</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">500</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">osOK</span><span class="y-p">)</span><span class="y-w">   </span><span class="y-cm">/* не вечно, а 500 мс */</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">      </span><span class="y-n">snprintf</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-s">"[%5lu] %s</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-w"> </span><span class="y-kt">long</span><span class="y-p">)</span><span class="y-n">osKernelGetTickCount</span><span class="y-p">(),</span><span class="y-w"> </span><span class="y-n">text</span><span class="y-p">);</span>
+<span class="y-w">      </span><span class="y-n">uart_print</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">osEventFlagsSet</span><span class="y-p">(</span><span class="y-n">aliveFlagsHandle</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">ALIVE_LOG</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<h3 id="kto-vinovat">Кто виноват<a aria-label="Ссылка на раздел" class="hl" href="#kto-vinovat">#</a></h3>
+<p>Перед сбросом сторож записывает в резервный регистр, кого не дождался. После запуска программа читает эту запись:</p>
+<p><em>Файл </em><code>L05e_watchdog/main.c</code><em>, причина сброса</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Почему мы запустились? Если нас сбросил сторож, назвать виновного */</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">print_reset_cause</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">__HAL_RCC_GET_FLAG</span><span class="y-p">(</span><span class="y-n">RCC_FLAG_IWDGRST</span><span class="y-p">))</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">lost</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">HAL_RTCEx_BKUPRead</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hrtc</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">RTC_BKP_DR0</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">uart_print</span><span class="y-p">(</span><span class="y-s">"restarted by watchdog, did not report:"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">lost</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-n">uart_print</span><span class="y-p">(</span><span class="y-s">" nobody, everything froze at once"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">watched</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">watched</span><span class="y-p">[</span><span class="y-mi">0</span><span class="y-p">]);</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-o">++</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">      </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">lost</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">watched</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">].</span><span class="y-n">flag</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">uart_print</span><span class="y-p">(</span><span class="y-s">" "</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-n">uart_print</span><span class="y-p">(</span><span class="y-n">watched</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">].</span><span class="y-n">name</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">uart_print</span><span class="y-p">(</span><span class="y-s">"</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-p">}</span>
+<span class="y-w">  </span><span class="y-n">HAL_RTCEx_BKUPWrite</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hrtc</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">RTC_BKP_DR0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">__HAL_RCC_CLEAR_RESET_FLAGS</span><span class="y-p">();</span>
+<span class="y-p">}</span></code></pre></div>
+<figure><img alt="Перекличка, зависание и сброс" decoding="async" height="799" loading="lazy" src="../img/62e793b4de026b.webp" style="max-width:min(100%,748px)" width="1530"/><figcaption><em>Перекличка, зависание и сброс</em></figcaption></figure>
+<figure><img alt="После сброса прибор сам называет виновную задачу" decoding="async" height="310" loading="lazy" src="../img/e16d6b5ce6f3b0.webp" style="max-width:min(100%,521px)" width="675"/><figcaption><em>После сброса прибор сам называет виновную задачу</em></figcaption></figure>
+<p>Что происходит на графике:</p>
+<ul><li>
+<strong>2,1 с.</strong> Нажали B1, <code>sensorTask</code> зависла. <code>blinkTask</code> мигает как ни в чём не бывало.
+</li><li>
+<strong>3,0 с.</strong> Прошла секунда, а флага датчика нет. Сторож записал виновную и остановился.
+</li><li>
+<strong>4,0 с.</strong> Счётчик IWDG дошёл до нуля, чип перезапустился. Прибор снова работает.
+</li></ul>
+<p>Если регистр пуст, а сброс всё же был, значит, замерло сразу всё, вместе со сторожем. Обычно это HardFault или закрытые прерывания. Тогда программа напишет <code>nobody, everything froze at once</code>.</p>
+<aside class="co co-warn"><p><strong>На плате 2 секунды превратятся в 1,4–3,8. </strong>Сторож работает от генератора LSI. У F446 его частота от 17 до 47 кГц, урок <a href="../m10/2.html">10.2</a>. Поэтому перекличка должна быть заметно короче самого маленького срока. У нас она длится 1 секунду.</p></aside>
+<aside class="co co-why"><p><strong>Сторож и отладчик. </strong>Вы остановили программу в отладчике, а сторож считает дальше и сбрасывает чип. Добавьте в начало <code>main</code> строку <code>__HAL_DBGMCU_FREEZE_IWDG();</code>, и он будет останавливаться вместе с процессором.</p></aside>
+<h2 id="8-kak-eto-sdelano-v-nastoyaschem-drone">8. Как это сделано в настоящем дроне<a aria-label="Ссылка на раздел" class="hl" href="#8-kak-eto-sdelano-v-nastoyaschem-drone">#</a></h2>
+<p>В прошивке <a href="https://github.com/bitcraze/crazyflie-firmware" rel="noopener noreferrer" target="_blank">Crazyflie</a> из урока 4 есть всё, что мы прошли. Код открыт по лицензии GPL-3.0, © Bitcraze AB. Русские комментарии мои.</p>
+<p><strong>Обработчик таймера только передаёт работу.</strong> Раз в заданное время дрон отправляет на компьютер показания. Таймер сам ничего не собирает и не отправляет, он кладёт задание в очередь рабочей задачи:</p>
+<p class="fnote"><em>crazyflie-firmware/src/modules/src/log.c</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* This function is called by the timer subsystem */</span>
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">logBlockTimed</span><span class="y-p">(</span><span class="y-n">xTimerHandle</span><span class="y-w"> </span><span class="y-n">timer</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-n">workerSchedule</span><span class="y-p">(</span><span class="y-n">logRunBlock</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">pvTimerGetTimerID</span><span class="y-p">(</span><span class="y-n">timer</span><span class="y-p">));</span><span class="y-w">   </span><span class="y-cm">/* положить задание в очередь и выйти */</span>
+<span class="y-p">}</span></code></pre></div>
+<p><strong>Группа событий при запуске.</strong> Две задачи-маршрутизатора сообщают, что начали работать, и только потом запуск идёт дальше:</p>
+<p class="fnote"><em>crazyflie-firmware/src/modules/src/cpx/cpx_external_router.c, сокращено</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">xEventGroupWaitBits</span><span class="y-p">(</span><span class="y-n">startUpEventGroup</span><span class="y-p">,</span>
+<span class="y-w">                    </span><span class="y-n">START_UP_UART_ROUTER_RUNNING</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">START_UP_INTERNAL_ROUTER_RUNNING</span><span class="y-p">,</span>
+<span class="y-w">                    </span><span class="y-n">pdTRUE</span><span class="y-p">,</span><span class="y-w">          </span><span class="y-c1">// Clear bits before returning</span>
+<span class="y-w">                    </span><span class="y-n">pdTRUE</span><span class="y-p">,</span><span class="y-w">          </span><span class="y-c1">// Wait for all bits</span>
+<span class="y-w">                    </span><span class="y-n">portMAX_DELAY</span><span class="y-p">);</span></code></pre></div>
+<p><strong>Сторож.</strong> Дрон кормит его из задачи IDLE:</p>
+<p class="fnote"><em>crazyflie-firmware/src/modules/src/system.c, сокращено</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">vApplicationIdleHook</span><span class="y-p">(</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-p">)</span><span class="y-w">                </span><span class="y-cm">/* FreeRTOS вызывает её, когда делать нечего */</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">tickOfLatestWatchdogReset</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">M2T</span><span class="y-p">(</span><span class="y-mi">0</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">portTickType</span><span class="y-w"> </span><span class="y-n">tickCount</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">xTaskGetTickCount</span><span class="y-p">();</span>
+
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">tickCount</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">tickOfLatestWatchdogReset</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-n">M2T</span><span class="y-p">(</span><span class="y-n">WATCHDOG_RESET_PERIOD_MS</span><span class="y-p">))</span><span class="y-w">   </span><span class="y-cm">/* 80 мс */</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">tickOfLatestWatchdogReset</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">tickCount</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">watchdogReset</span><span class="y-p">();</span><span class="y-w">                             </span><span class="y-cm">/* покормить сторожа */</span>
+<span class="y-w">  </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p>IDLE работает, только когда свободны все остальные. Если какая-то задача навсегда заняла процессор, корма нет, и дрон перезапустится через 0,1–0,35 с. Это проще нашей переклички. Но задачу, которая тихо ждёт вечно, такой сторож не заметит, а наш заметит.</p>
+<h2 id="9-shpargalka-po-funkciyam">9. Шпаргалка по функциям<a aria-label="Ссылка на раздел" class="hl" href="#9-shpargalka-po-funkciyam">#</a></h2>
+<div class="tw"><table><thead><tr><th>Что сделать</th><th>CMSIS-RTOS2 (в уроках)</th><th>Родной FreeRTOS</th></tr></thead><tbody><tr><td>Запустить таймер или начать отсчёт заново</td><td><code>osTimerStart(t, мс)</code></td><td><code>xTimerChangePeriod(t, тики, 0)</code>, <code>xTimerReset(t, 0)</code></td></tr><tr><td>Остановить таймер</td><td><code>osTimerStop(t)</code></td><td><code>xTimerStop(t, 0)</code></td></tr><tr><td>Идёт ли таймер</td><td><code>osTimerIsRunning(t)</code></td><td><code>xTimerIsTimerActive(t)</code></td></tr><tr><td>Поднять биты</td><td><code>osEventFlagsSet(g, биты)</code></td><td><code>xEventGroupSetBits(g, биты)</code></td></tr><tr><td>Ждать биты</td><td><code>osEventFlagsWait(g, биты, как, мс)</code></td><td><code>xEventGroupWaitBits(g, биты, сбросить, все, тики)</code></td></tr><tr><td>Сколько кучи свободно</td><td>нет</td><td><code>xPortGetFreeHeapSize()</code></td></tr><tr><td>Самый маленький остаток</td><td>нет</td><td><code>xPortGetMinimumEverFreeHeapSize()</code></td></tr></tbody></table></div>
+<h2 id="10-drugie-mikroshemy-g0-i-h7">10. Другие микросхемы: G0 и H7<a aria-label="Ссылка на раздел" class="hl" href="#10-drugie-mikroshemy-g0-i-h7">#</a></h2>
+<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>ОЗУ</td><td>128 КБ</td><td>36 КБ</td><td>около 1 МБ, несколькими кусками</td></tr><tr><td>Куча для начала</td><td>15360</td><td>3072, столько в примерах ST; потом по расчёту</td><td>15360</td></tr><tr><td>Две секунды IWDG на деле</td><td>1,4–3,8 с</td><td>1,9–2,2 с</td><td>1,9–2,2 с</td></tr><tr><td>Флаг сброса от сторожа</td><td><code>RCC_FLAG_IWDGRST</code></td><td><code>RCC_FLAG_IWDGRST</code></td><td><code>RCC_FLAG_IWDG1RST</code></td></tr><tr><td>Остановить сторожа в отладчике, <code>__HAL_DBGMCU…</code></td><td><code>…_FREEZE_IWDG</code></td><td><code>…_FREEZE_IWDG</code></td><td><code>…_FREEZE_IWDG1</code></td></tr></tbody></table></div>
+<p>На G0 начните с расчёта из раздела 5. Стек каждой задачи измерьте монитором из урока 2 и урежьте лишнее. На H7 памяти много, но важно, в каком именно куске она лежит. Об этом урок 7.</p>
+<h2 id="11-zadaniya">11. Задания<a aria-label="Ссылка на раздел" class="hl" href="#11-zadaniya">#</a></h2>
+<ol><li>
+<strong>Простое.</strong> В проекте A сделайте так, чтобы повторное нажатие не продлевало свет: погас через 3 секунды после первого, и всё. Подсказка: <code>osTimerIsRunning</code>.
+</li><li>
+<strong>Среднее.</strong> В проекте C поставьте <code>RADIO_WORKS</code> в 0. Пусть прибор вообще не ждёт связь, а ждёт только настройки и датчик. Через сколько миллисекунд он начнёт работать?
+</li><li>
+<strong>Среднее.</strong> Посчитайте кучу для прибора: две задачи по 128 слов, одна на 384 слова, очередь на 32 сообщения по 12 байт, мьютекс и два таймера.
+</li><li>
+<strong>Сложнее.</strong> В проекте E дайте <code>sensorTask</code> приоритет <code>osPriorityAboveNormal</code> и повесьте её кнопкой. Кого назовёт прибор после сброса и как найти настоящего виновника?
+</li></ol>
+<h3 id="otvety">Ответы<a aria-label="Ссылка на раздел" class="hl" href="#otvety">#</a></h3>
+<p><strong>1.</strong> Запускаем таймер, только если он стоит:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">osTimerIsRunning</span><span class="y-p">(</span><span class="y-n">lightTimerHandle</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-n">HAL_GPIO_WritePin</span><span class="y-p">(</span><span class="y-n">LD2_GPIO_Port</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LD2_Pin</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_SET</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">osTimerStart</span><span class="y-p">(</span><span class="y-n">lightTimerHandle</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LIGHT_MS</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">log_put</span><span class="y-p">(</span><span class="y-s">"light on"</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+<p><strong>2.</strong> В <code>osEventFlagsWait</code> вместо <code>READY_ALL</code> пишем <code>READY_SETTINGS | READY_SENSOR</code>. Прибор начнёт работать через 700 мс, как только прогреется датчик.</p>
+<p><strong>3.</strong> 2 × (512 + 184) + (1536 + 184) + (88 + 384) + 88 + 2 × 72 = 3816 байт. Программа в симуляторе насчитала столько же.</p>
+<p><strong>4.</strong> Прибор назовёт <code>sensorTask</code> и <code>logTask</code>. Зависшая задача заняла процессор и не пустила тех, кто ниже её. Виновник в таком списке один: задача с самым высоким приоритетом. А <code>blinkTask</code> в список не попала, потому что успела отметиться до нажатия.</p>
+<h2 id="12-chastye-oshibki">12. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#12-chastye-oshibki">#</a></h2>
+<div class="tw"><table><thead><tr><th>Что видно</th><th>Причина</th><th>Что сделать</th></tr></thead><tbody><tr><td>Таймер не сработал ни разу</td><td>Его создали, но не запустили</td><td>Вызвать <code>osTimerStart</code></td></tr><tr><td>Таймеры опаздывают</td><td>Долгий обработчик или приоритет таймеров 2</td><td>Работу в задачу, <code>TIMER_TASK_PRIORITY</code> 40</td></tr><tr><td>Замерли сразу все таймеры</td><td>В обработчике <code>osDelay</code> или вечное ожидание</td><td>Убрать ожидание из обработчика</td></tr><tr><td>Из прерывания таймер не запускается</td><td><code>osTimerStart</code> там запрещена</td><td>Поднять флаг, запустить таймер в задаче</td></tr><tr><td>Задача не появилась, ошибок нет</td><td>Кончилась куча</td><td><code>USE_MALLOC_FAILED_HOOK</code>, увеличить кучу</td></tr><tr><td>Память кончается через несколько часов</td><td>Программа берёт кучу и не возвращает</td><td>Создавать всё при запуске</td></tr><tr><td>Плата перезапускается каждые две секунды</td><td>Сторож включён, а кормить его некому</td><td>Проверить, кто не отмечается, и долгие паузы до запуска FreeRTOS</td></tr><tr><td>Сброс при каждой остановке отладчика</td><td>Сторож считает и на паузе</td><td><code>__HAL_DBGMCU_FREEZE_IWDG()</code></td></tr></tbody></table></div>
+<h2 id="13-chto-vy-teper-znaete">13. Что вы теперь знаете<a aria-label="Ссылка на раздел" class="hl" href="#13-chto-vy-teper-znaete">#</a></h2>
+<ul><li>
+Все программные таймеры живут в одной служебной задаче. Обработчик должен быть коротким, а приоритет этой задачи высоким.
+</li><li>
+Группа событий позволяет ждать сразу нескольких и узнать, кто не ответил.
+</li><li>
+Почти вся куча уходит на стеки. Размер кучи считают, а не угадывают.
+</li><li>
+Сторожа кормят только тогда, когда отметились все задачи.
+</li></ul>
+<p>Дальше: <strong>урок 6</strong>. Соберём из всего этого настоящий прибор: термометр на датчике BME280 с командами из PuTTY.</p>
+<h2 id="istochniki">Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
+<ul><li>
+Владимир Мединцев, FreeRTOS на русском: <a href="https://www.youtube.com/watch?v=IL85pEPO-Es" rel="noopener noreferrer" target="_blank">часть 7, таймеры</a> и <a href="https://www.youtube.com/watch?v=mJxOb9Hb454" rel="noopener noreferrer" target="_blank">часть 10, события</a>.
+</li><li>
+DigiKey, Introduction to RTOS, на английском: <a href="https://www.youtube.com/watch?v=Qske3yZRW5I" rel="noopener noreferrer" target="_blank">часть 4, память</a> и <a href="https://www.youtube.com/watch?v=b1f1Iex0Tso" rel="noopener noreferrer" target="_blank">часть 8, таймеры</a>. Пример с подсветкой взят из задания в конце части 8.
+</li><li>
+Книга <a href="https://github.com/FreeRTOS/FreeRTOS-Kernel-Book" rel="noopener noreferrer" target="_blank">Mastering the FreeRTOS Real Time Kernel</a>, главы 3, 6 и 9.
+</li><li>
+ST, <a href="https://www.st.com/resource/en/user_manual/um1718-stm32cubemx.pdf" rel="noopener noreferrer" target="_blank">UM1718</a>, руководство по CubeMX, с. 120–121.
+</li><li>
+Прошивка <a href="https://github.com/bitcraze/crazyflie-firmware" rel="noopener noreferrer" target="_blank">Crazyflie</a>, версия на 23.12.2026.
+</li></ul>
+<p>Видео разобраны по субтитрам, без картинки. Факты сверены с исходным кодом FreeRTOS 10.3.1 и HAL F4 1.8.6.</p>
+<footer class="lf"><button type="button" class="done" data-done="m04/5.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m04/4.html"><small>Назад</small>Прерывания, семафоры и мьютексы</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#chemu-vy-nauchites">Чему вы научитесь</a></li><li class="l1"><a href="#chast-1-taymery">Часть 1. Таймеры</a></li><li class="l1"><a href="#1-zachem-nuzhen-programmnyy-taymer">1. Зачем нужен программный таймер</a></li><li class="l1"><a href="#2-proekt-podsvetka-gasnet-sama">2. Проект: подсветка гаснет сама</a></li><li class="l2"><a href="#chto-nastroit-v-cubemx">Что настроить в CubeMX</a></li><li class="l1"><a href="#3-pochemu-taymer-opazdyvaet">3. Почему таймер опаздывает</a></li><li class="l1"><a href="#chast-2-gruppy-sobytiy">Часть 2. Группы событий</a></li><li class="l1"><a href="#4-dozhdatsya-vseh-srazu">4. Дождаться всех сразу</a></li><li class="l2"><a href="#chto-nastroit-v-cubemx-2">Что настроить в CubeMX</a></li><li class="l1"><a href="#chast-3-pamyat">Часть 3. Память</a></li><li class="l1"><a href="#5-kuda-uhodit-kucha">5. Куда уходит куча</a></li><li class="l2"><a href="#schitaem-kuchu-dlya-svoego-pribora">Считаем кучу для своего прибора</a></li><li class="l1"><a href="#6-kogda-pamyati-ne-hvatilo">6. Когда памяти не хватило</a></li><li class="l2"><a href="#pamyat-drobitsya-na-kuski">Память дробится на куски</a></li><li class="l1"><a href="#chast-4-storozh">Часть 4. Сторож</a></li><li class="l1"><a href="#7-odnogo-signala-malo">7. Одного сигнала мало</a></li><li class="l2"><a href="#chto-nastroit-v-cubemx-3">Что настроить в CubeMX</a></li><li class="l2"><a href="#pereklichka">Перекличка</a></li><li class="l2"><a href="#kto-vinovat">Кто виноват</a></li><li class="l1"><a href="#8-kak-eto-sdelano-v-nastoyaschem-drone">8. Как это сделано в настоящем дроне</a></li><li class="l1"><a href="#9-shpargalka-po-funkciyam">9. Шпаргалка по функциям</a></li><li class="l1"><a href="#10-drugie-mikroshemy-g0-i-h7">10. Другие микросхемы: G0 и H7</a></li><li class="l1"><a href="#11-zadaniya">11. Задания</a></li><li class="l2"><a href="#otvety">Ответы</a></li><li class="l1"><a href="#12-chastye-oshibki">12. Частые ошибки</a></li><li class="l1"><a href="#13-chto-vy-teper-znaete">13. Что вы теперь знаете</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

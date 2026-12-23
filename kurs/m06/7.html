@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.7 Прерывания и таймер на регистрах: SysTick, EXTI, PWM · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="6.7 Прерывания и таймер на регистрах: SysTick, EXTI, PWM">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">06 CubeIDE и регистры</a><p>Уровень 1: основы</p><ol><li data-l="m06/1.html"><a href="../m06/1.html"><span>6.1</span>Как устроена STM32CubeIDE 2.x: рабочее пространство, проекты, редактор</a></li><li data-l="m06/2.html"><a href="../m06/2.html"><span>6.2</span>Регистры и биты: как читать reference manual</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m06/3.html"><a href="../m06/3.html"><span>6.3</span>Частота: дерево тактирования и его настройка в CubeMX</a></li><li data-l="m06/4.html"><a href="../m06/4.html"><span>6.4</span>Частота через регистры: 84 и 180 МГц и проверка на ножке MCO</a></li><li data-l="m06/5.html"><a href="../m06/5.html"><span>6.5</span>Сборка: настройки, Debug и Release, Build Analyzer, стек</a></li><li data-l="m06/6.html"><a href="../m06/6.html"><span>6.6</span>Отладчик целиком: от точки останова до Fault Analyzer</a></li><li data-l="m06/10.html"><a href="../m06/10.html"><span>6.10</span>CubeMX целиком: каждая вкладка и каждая функция</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m06/7.html"><a href="../m06/7.html" aria-current="page"><span>6.7</span>Прерывания и таймер на регистрах: SysTick, EXTI, PWM</a></li><li data-l="m06/8.html"><a href="../m06/8.html"><span>6.8</span>Частота и регистры на G071RB (64 МГц) и H743ZI2 (400 МГц)</a></li><li data-l="m06/9.html"><a href="../m06/9.html"><span>6.9</span>Скрипт компоновщика, код запуска и сборка из командной строки</a></li><li data-l="m06/11.html"><a href="../m06/11.html"><span>6.11</span>CubeIDE целиком: каждая функция и зачем она нужна</a></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">CubeIDE и регистры</a><span>6.7</span><span class="lv" title="Уровень 3: продвинутый"><span class="vh">Уровень 3</span><i class="on"></i><i class="on"></i><i class="on"></i></span><span>30 мин чтения</span></p>
+<h1>Прерывания и таймер на регистрах: SysTick, EXTI, PWM</h1><dl class="pass"><div><dt>Что нужно знать до этой главы</dt><dd>Главы 2 и 4. Полезно пройти уроки о прерываниях и таймерах в модуле 03.</dd></div><div><dt>Что у вас получится</dt><dd>Светодиод плавно разгорается и гаснет, кнопка по прерыванию меняет скорость. Всё без HAL.</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE. В конце разобраны G071RB и H743ZI2</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-zachem-eto-esli-est-hal">1. Зачем это, если есть HAL</a></li><li class="l1"><a href="#2-chto-takoe-preryvanie">2. Что такое прерывание</a></li><li class="l2"><a href="#prioritety">Приоритеты</a></li><li class="l2"><a href="#pochemu-eto-bystree-oprosa">Почему это быстрее опроса</a></li><li class="l2"><a href="#kto-kogo-preryvaet">Кто кого прерывает</a></li><li class="l2"><a href="#pravila-horoshego-obrabotchika">Правила хорошего обработчика</a></li><li class="l1"><a href="#3-systick-chasy-programmy">3. SysTick: часы программы</a></li><li class="l1"><a href="#4-exti-knopka-po-preryvaniyu">4. EXTI: кнопка по прерыванию</a></li><li class="l2"><a href="#sbros-flaga-zdes-oshibayutsya-vse">Сброс флага: здесь ошибаются все</a></li><li class="l2"><a href="#drebezg-podrobno">Дребезг подробно</a></li><li class="l1"><a href="#5-pwm-yarkost-bez-uchastiya-processora">5. PWM: яркость без участия процессора</a></li><li class="l2"><a href="#chto-esche-umeet-taymer">Что ещё умеет таймер</a></li><li class="l2"><a href="#poschitat-taymer-pod-svoyu-zadachu">Посчитать таймер под свою задачу</a></li><li class="l1"><a href="#6-programma-celikom">6. Программа целиком</a></li><li class="l2"><a href="#razbor">Разбор</a></li><li class="l1"><a href="#7-zapusk">7. Запуск</a></li><li class="l2"><a href="#vtoroy-proekt-komandy-iz-putty-po-preryvaniyu">Второй проект: команды из PuTTY по прерыванию</a></li><li class="l1"><a href="#8-to-zhe-na-g071rb-i-h743zi2">8. То же на G071RB и H743ZI2</a></li><li class="l1"><a href="#9-uprazhneniya">9. Упражнения</a></li><li class="l1"><a href="#10-chastye-oshibki">10. Частые ошибки</a></li><li class="l1"><a href="#11-chto-provereno">11. Что проверено</a></li><li class="l1"><a href="#12-istochniki">12. Источники</a></li></ol></details>
+<h2 id="1-zachem-eto-esli-est-hal">1. Зачем это, если есть HAL<a aria-label="Ссылка на раздел" class="hl" href="#1-zachem-eto-esli-est-hal">#</a></h2>
+<p>HAL делает то же самое, но прячет шаги. Когда прерывание не приходит, нужно знать, какое звено проверить. После этой главы вы увидите в функциях HAL знакомые записи в регистры.</p>
+<h2 id="2-chto-takoe-preryvanie">2. Что такое прерывание<a aria-label="Ссылка на раздел" class="hl" href="#2-chto-takoe-preryvanie">#</a></h2>
+<p>Есть два способа узнать о нажатии кнопки. <strong>Опрос</strong>: программа постоянно спрашивает. <strong>Прерывание</strong>: железо само останавливает программу, вызывает вашу функцию и возвращает всё как было.</p>
+<p>Что делает процессор:</p>
+<ol><li>
+Дочитывает текущую команду.
+</li><li>
+Кладёт в стек восемь регистров (кадр из главы 6).
+</li><li>
+Берёт адрес функции из <strong>таблицы прерываний</strong> в начале Flash.
+</li><li>
+Выполняет её.
+</li><li>
+Достаёт регистры из стека и продолжает с того же места.
+</li></ol>
+<p><strong>Имя функции должно совпасть с именем в таблице буква в букву.</strong> Таблица лежит в <code>startup_stm32f446xx.s</code>. Каждое имя там объявлено «слабым» (<code>.weak</code>) и ведёт в бесконечный цикл <code>Default_Handler</code>. Ваша функция с таким же именем заменяет его. Ошиблись в одной букве: ошибки сборки не будет, а программа повиснет в <code>Default_Handler</code> при первом прерывании.</p>
+<h3 id="prioritety">Приоритеты<a aria-label="Ссылка на раздел" class="hl" href="#prioritety">#</a></h3>
+<p><strong>NVIC</strong> это блок ядра, который решает, кого обслужить первым. <strong>Чем меньше число, тем важнее.</strong> Прерывание с приоритетом 2 может прервать обработчик с приоритетом 5.</p>
+<div class="tw"><table><thead><tr><th>Чип</th><th>Уровней</th></tr></thead><tbody><tr><td>F446, H743</td><td>16 (0–15)</td></tr><tr><td>G071</td><td>4 (0–3)</td></tr></tbody></table></div>
+<h3 id="pochemu-eto-bystree-oprosa">Почему это быстрее опроса<a aria-label="Ссылка на раздел" class="hl" href="#pochemu-eto-bystree-oprosa">#</a></h3>
+<p>Сравним на приёме байта по UART со скоростью 115200. Байт приходит раз в 87 мкс.</p>
+<ul><li>
+<strong>Опрос.</strong> Программа должна заглядывать в регистр чаще, чем раз в 87 мкс. Любая долгая функция, и байт потерян.
+</li><li>
+<strong>Прерывание.</strong> Процессор узнаёт о байте сам, вход в обработчик занимает у Cortex-M4 12 тактов, при 84 МГц это 0,14 мкс. Обработчик положит байт в буфер, а main разберёт его, когда освободится.
+</li></ul>
+<h3 id="kto-kogo-preryvaet">Кто кого прерывает<a aria-label="Ссылка на раздел" class="hl" href="#kto-kogo-preryvaet">#</a></h3>
+<figure><img alt="Рис. 1. Байт UART прерывает обработчик таймера. Схема автора курса." decoding="async" height="576" loading="lazy" src="../img/59c3a3e29818ad.webp" style="max-width:min(100%,672px)" width="1680"/><figcaption>Рис. 1. Байт UART прерывает обработчик таймера. Схема автора курса.</figcaption></figure>
+<ol><li>
+Работает <code>main</code>.
+</li><li>
+Пришёл TIM3 с приоритетом 6. <code>main</code> остановился.
+</li><li>
+Во время обработчика пришёл байт. У UART приоритет 4, число меньше, значит, он важнее. TIM3 остановился.
+</li><li>
+UART закончил, TIM3 продолжил, потом продолжил <code>main</code>.
+</li></ol>
+<p>Если бы приоритеты были равны, UART подождал бы конца TIM3.</p>
+<p><strong>Как выбирать.</strong> Важнее тот, кто не может ждать, а не тот, кто кажется главным. Байт UART пропадёт через 87 мкс, а мигание светодиода подождёт.</p>
+<p><strong>Приоритет и подприоритет.</strong> Четыре бита на F446 можно поделить: часть решает, кто кого прерывает, часть только порядок в очереди. HAL отдаёт все четыре первой части (<code>NVIC_PRIORITYGROUP_4</code>). Так и оставьте: этого же требует FreeRTOS.</p>
+<h3 id="pravila-horoshego-obrabotchika">Правила хорошего обработчика<a aria-label="Ссылка на раздел" class="hl" href="#pravila-horoshego-obrabotchika">#</a></h3>
+<ol><li>
+Короткий: микросекунды, а не миллисекунды.
+</li><li>
+Сначала прочитать и сбросить флаг.
+</li><li>
+Не ждать, не печатать, не вызывать <code>malloc</code>.
+</li><li>
+С main общаться через <code>volatile</code>-переменную или буфер.
+</li><li>
+Если сбросить флаг последней строкой, обработчик иногда вызовется дважды: запись ещё едет по шине. Сбрасывайте в начале.
+</li></ol>
+<h2 id="3-systick-chasy-programmy">3. SysTick: часы программы<a aria-label="Ссылка на раздел" class="hl" href="#3-systick-chasy-programmy">#</a></h2>
+<p>SysTick это простой таймер внутри ядра. Он есть в каждом Cortex-M из нашего курса и работает одинаково.</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">ms</span><span class="y-p">;</span>
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">SysTick_Handler</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">ms</span><span class="y-o">++</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+
+<span class="y-n">SysTick_Config</span><span class="y-p">(</span><span class="y-mi">84000000</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">1000</span><span class="y-p">);</span><span class="y-w">   </span><span class="y-cm">/* прерывание каждую 1 мс */</span></code></pre></div>
+<p><code><strong>volatile</strong></code> говорит компилятору: переменная может измениться без его ведома, читай её из памяти каждый раз.</p>
+<p>Пауза без блокировки выглядит так:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">ms</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">last</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-n">step_ms</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">last</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">ms</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-cm">/* сделать шаг */</span><span class="y-w"> </span><span class="y-p">}</span></code></pre></div>
+<p>Вычитание работает и тогда, когда <code>ms</code> переполнится через 49 дней и начнёт с нуля. Запись <code>ms &gt;= last + step_ms</code> в этот момент сломается.</p>
+<h2 id="4-exti-knopka-po-preryvaniyu">4. EXTI: кнопка по прерыванию<a aria-label="Ссылка на раздел" class="hl" href="#4-exti-knopka-po-preryvaniyu">#</a></h2>
+<figure><img alt="Рис. 2. Пять звеньев между кнопкой и функцией. Схема автора курса по RM0390, разделы 8.2 и 10." decoding="async" height="480" loading="lazy" src="../img/79f08421bacb51.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 2. Пять звеньев между кнопкой и функцией. Схема автора курса по RM0390, разделы 8.2 и 10.</figcaption></figure>
+<ul><li>
+<strong>EXTI</strong> следит за ножками. Линий 16, номер линии равен номеру ножки. Линия 13 обслуживает PA13, PB13 или PC13, но только одну из них.
+</li><li>
+<strong>SYSCFG</strong> выбирает порт. Линия 13 лежит в четвёртом регистре <code>EXTICR4</code>, в коде это <code>EXTICR[3]</code>: счёт в массиве идёт с нуля.
+</li><li>
+<strong>Общие обработчики.</strong> Линии 10–15 приходят в одну функцию <code>EXTI15_10_IRQHandler</code>. Поэтому первым делом проверяем, какая линия сработала.
+</li></ul>
+<h3 id="sbros-flaga-zdes-oshibayutsya-vse">Сброс флага: здесь ошибаются все<a aria-label="Ссылка на раздел" class="hl" href="#sbros-flaga-zdes-oshibayutsya-vse">#</a></h3>
+<p>Флаг в <code>EXTI-&gt;PR</code> сбрасывается записью <strong>единицы</strong>, а не нуля.</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">EXTI</span><span class="y-o">-&gt;</span><span class="y-n">PR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">EXTI_PR_PR13</span><span class="y-p">;</span><span class="y-w">     </span><span class="y-cm">/* верно: сбросит только линию 13    */</span>
+<span class="y-n">EXTI</span><span class="y-o">-&gt;</span><span class="y-n">PR</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w"> </span><span class="y-n">EXTI_PR_PR13</span><span class="y-p">;</span><span class="y-w">    </span><span class="y-cm">/* неверно: сбросит ВСЕ стоящие флаги */</span></code></pre></div>
+<p>Вторая строка сначала читает регистр. Если там уже стоял флаг соседней линии, он тоже запишется единицей и пропадёт.</p>
+<p>Если флаг не сбросить совсем, функция будет вызываться снова и снова, и до <code>main</code> очередь не дойдёт.</p>
+<h3 id="drebezg-podrobno">Дребезг подробно<a aria-label="Ссылка на раздел" class="hl" href="#drebezg-podrobno">#</a></h3>
+<figure><img alt="Рис. 3. Один нажатый раз, а спадов несколько. Схема автора курса." decoding="async" height="480" loading="lazy" src="../img/61f924d0b93e0b.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 3. Один нажатый раз, а спадов несколько. Схема автора курса.</figcaption></figure>
+<p>Внутри кнопки пружинит металл. При нажатии и при отпускании контакт несколько раз размыкается и замыкается. Для глаза это мгновение, для EXTI это несколько отдельных событий.</p>
+<p><strong>Ловушка.</strong> Простая защита «не принимать новое нажатие 200 мс» не спасает от дребезга при <strong>отпускании</strong>. Если держать кнопку секунду, запрет давно закончился, а при отпускании снова бывают спады, и программа увидит лишнее нажатие.</p>
+<p><strong>Решение в нашем примере.</strong> Ловим оба направления, спад и фронт. Каждый фронт запоминает время. Действуем, только если выполнены два условия:</p>
+<ol><li>
+перед этим фронтом линия была спокойна 50 мс, то есть он первый;
+</li><li>
+ножка сейчас в состоянии «нажата».
+</li></ol>
+<p>При отпускании первый фронт приходит с ножкой в состоянии «отпущена» и ничего не делает, но запускает новые 50 мс тишины. Остальной дребезг в них и попадает.</p>
+<p>В симуляторе мы подали нажатие, потом отпускание с одним лишним спадом. <code>step_ms</code> изменился один раз, как и должно быть.</p>
+<h2 id="5-pwm-yarkost-bez-uchastiya-processora">5. PWM: яркость без участия процессора<a aria-label="Ссылка на раздел" class="hl" href="#5-pwm-yarkost-bez-uchastiya-processora">#</a></h2>
+<p><strong>PWM</strong> быстро включает и выключает ножку. Глаз видит среднюю яркость.</p>
+<figure><img alt="Рис. 4. Таймер сравнивает счётчик с CCR1 и сам управляет ножкой. Схема автора курса." decoding="async" height="640" loading="lazy" src="../img/efa8839b8fbaef.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 4. Таймер сравнивает счётчик с CCR1 и сам управляет ножкой. Схема автора курса.</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Регистр</th><th>Значение</th><th>Что это даёт</th></tr></thead><tbody><tr><td><code>PSC</code></td><td>83</td><td>84 МГц / (83 + 1) = 1 МГц: один шаг счётчика 1 мкс</td></tr><tr><td><code>ARR</code></td><td>999</td><td>1 МГц / (999 + 1) = 1 кГц: 1000 вспышек в секунду</td></tr><tr><td><code>CCR1</code></td><td>0–1000</td><td>Сколько шагов из 1000 светодиод горит</td></tr></tbody></table></div>
+<p><strong>Почему минус один.</strong> Счётчик считает от 0 до ARR включительно. От 0 до 999 это 1000 шагов.</p>
+<p><strong>Откуда 84 МГц.</strong> TIM2 висит на APB1, там 42 МГц. Но если делитель шины не равен 1, таймеры получают вдвое больше.</p>
+<p><strong>Альтернативная функция.</strong> Ножкой PA5 должен управлять таймер, а не <code>ODR</code>. Поэтому в <code>MODER</code> пишем 2, а в <code>AFR</code> номер функции: AF1 для TIM2_CH1. Номера берут из <strong>datasheet</strong> (таблица Alternate function), в reference manual их нет.</p>
+<p><strong>Preload.</strong> Биты <code>OC1PE</code> и <code>ARPE</code> откладывают новое значение до начала следующего периода. Без них яркость может мигнуть, если записать <code>CCR1</code> в середине периода.</p>
+<h3 id="chto-esche-umeet-taymer">Что ещё умеет таймер<a aria-label="Ссылка на раздел" class="hl" href="#chto-esche-umeet-taymer">#</a></h3>
+<div class="tw"><table><thead><tr><th>Режим</th><th>Что делает</th><th>Пример</th></tr></thead><tbody><tr><td>Счёт времени (Update)</td><td>Прерывание с точным периодом</td><td>Опрос датчика 100 раз в секунду</td></tr><tr><td>Output Compare, PWM</td><td>Сам управляет ножкой</td><td>Яркость, сервопривод, звук</td></tr><tr><td>Input Capture</td><td>Запоминает момент фронта</td><td>Измерить частоту или длину импульса</td></tr><tr><td>Encoder</td><td>Считает вперёд и назад по двум сигналам</td><td>Ручка-энкодер</td></tr><tr><td>One Pulse</td><td>Один импульс и стоп</td><td>Запуск силового ключа</td></tr><tr><td>Trigger для ADC и DMA</td><td>Запускает другой блок без процессора</td><td>Ровные замеры</td></tr></tbody></table></div>
+<p>Здесь мы разбираем регистры первых двух. Остальные режимы с примерами есть в модуле 03_Периферия_и_связь.</p>
+<h3 id="poschitat-taymer-pod-svoyu-zadachu">Посчитать таймер под свою задачу<a aria-label="Ссылка на раздел" class="hl" href="#poschitat-taymer-pod-svoyu-zadachu">#</a></h3>
+<p>Нужно прерывание 10 раз в секунду от 84 МГц.</p>
+<ol><li>
+Всего тактов на период: 84 000 000 / 10 = 8 400 000.
+</li><li>
+TIM3 16-битный, больше 65 536 не считает. Нужен предделитель.
+</li><li>
+Берём <code>PSC + 1</code> = 8400: таймер идёт на 10 кГц.
+</li><li>
+<code>ARR + 1</code> = 10 000 / 10 = 1000.
+</li><li>
+Проверка: 8400 × 1000 = 8 400 000. Сошлось.
+</li></ol>
+<p>Точность задаёт ARR: чем он больше, тем мельче шаг PWM. Поэтому PSC берут как можно меньше, лишь бы ARR поместился в 16 бит.</p>
+<h2 id="6-programma-celikom">6. Программа целиком<a aria-label="Ссылка на раздел" class="hl" href="#6-programma-celikom">#</a></h2>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Светодиод LD2 плавно разгорается и гаснет, кнопка B1 меняет скорость.</span>
+<span class="y-cm"> * TIM2 делает PWM на PA5, EXTI13 ловит нажатие. NUCLEO-F446RE, 84 МГц. */</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"stm32f4xx.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"clock.h"</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">ms</span><span class="y-p">;</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">step_ms</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">2</span><span class="y-p">;</span><span class="y-w">    </span><span class="y-cm">/* пауза между шагами яркости */</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">last_edge</span><span class="y-p">;</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">SysTick_Handler</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">ms</span><span class="y-o">++</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">EXTI15_10_IRQHandler</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">EXTI</span><span class="y-o">-&gt;</span><span class="y-n">PR</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">EXTI_PR_PR13</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">EXTI</span><span class="y-o">-&gt;</span><span class="y-n">PR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">EXTI_PR_PR13</span><span class="y-p">;</span><span class="y-w">          </span><span class="y-cm">/* сброс записью ЕДИНИЦЫ, через =, не |= */</span>
+<span class="y-w">        </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">ms</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-cm">/* Первый фронт после 50 мс тишины настоящий, остальные это дребезг.</span>
+<span class="y-cm">         * Ловим оба направления, иначе дребезг при отпускании сошёл бы за нажатие. */</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">now</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">last_edge</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-mi">50u</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">GPIOC</span><span class="y-o">-&gt;</span><span class="y-n">IDR</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">GPIO_IDR_ID13</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0u</span><span class="y-p">)</span>
+<span class="y-w">            </span><span class="y-n">step_ms</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">step_ms</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">2u</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">?</span><span class="y-w"> </span><span class="y-mi">6u</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-mi">2u</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-n">last_edge</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">pwm_init</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">AHB1ENR</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w"> </span><span class="y-n">RCC_AHB1ENR_GPIOAEN</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">APB1ENR</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w"> </span><span class="y-n">RCC_APB1ENR_TIM2EN</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">APB1ENR</span><span class="y-p">;</span>
+
+<span class="y-w">    </span><span class="y-n">MODIFY_REG</span><span class="y-p">(</span><span class="y-n">GPIOA</span><span class="y-o">-&gt;</span><span class="y-n">AFR</span><span class="y-p">[</span><span class="y-mi">0</span><span class="y-p">],</span><span class="y-w"> </span><span class="y-n">GPIO_AFRL_AFSEL5_Msk</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">GPIO_AFRL_AFSEL5_Pos</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-cm">/* AF1 = TIM2_CH1 */</span>
+<span class="y-w">    </span><span class="y-n">MODIFY_REG</span><span class="y-p">(</span><span class="y-n">GPIOA</span><span class="y-o">-&gt;</span><span class="y-n">MODER</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_MODER_MODER5_Msk</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">2u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">GPIO_MODER_MODER5_Pos</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-cm">/* APB1 = 42 МГц, но таймеры получают вдвое больше: 84 МГц */</span>
+<span class="y-w">    </span><span class="y-n">TIM2</span><span class="y-o">-&gt;</span><span class="y-n">PSC</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">84u</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-mi">1u</span><span class="y-p">;</span><span class="y-w">                 </span><span class="y-cm">/* 84 МГц / 84 = 1 МГц             */</span>
+<span class="y-w">    </span><span class="y-n">TIM2</span><span class="y-o">-&gt;</span><span class="y-n">ARR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1000u</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-mi">1u</span><span class="y-p">;</span><span class="y-w">               </span><span class="y-cm">/* 1 МГц / 1000 = 1 кГц            */</span>
+<span class="y-w">    </span><span class="y-n">TIM2</span><span class="y-o">-&gt;</span><span class="y-n">CCR1</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w">                       </span><span class="y-cm">/* яркость: 0..1000                */</span>
+<span class="y-w">    </span><span class="y-n">TIM2</span><span class="y-o">-&gt;</span><span class="y-n">CCMR1</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">6u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">TIM_CCMR1_OC1M_Pos</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">TIM_CCMR1_OC1PE</span><span class="y-p">;</span><span class="y-w">   </span><span class="y-cm">/* PWM mode 1 */</span>
+<span class="y-w">    </span><span class="y-n">TIM2</span><span class="y-o">-&gt;</span><span class="y-n">CCER</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">TIM_CCER_CC1E</span><span class="y-p">;</span><span class="y-w">           </span><span class="y-cm">/* подключить канал к ножке        */</span>
+<span class="y-w">    </span><span class="y-n">TIM2</span><span class="y-o">-&gt;</span><span class="y-n">EGR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">TIM_EGR_UG</span><span class="y-p">;</span><span class="y-w">               </span><span class="y-cm">/* загрузить PSC и ARR сразу       */</span>
+<span class="y-w">    </span><span class="y-n">TIM2</span><span class="y-o">-&gt;</span><span class="y-n">CR1</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">TIM_CR1_ARPE</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">TIM_CR1_CEN</span><span class="y-p">;</span>
+<span class="y-p">}</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">button_init</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">AHB1ENR</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w"> </span><span class="y-n">RCC_AHB1ENR_GPIOCEN</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">APB2ENR</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w"> </span><span class="y-n">RCC_APB2ENR_SYSCFGEN</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-cm">/* без SYSCFG не выбрать порт для EXTI */</span>
+<span class="y-w">    </span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">APB2ENR</span><span class="y-p">;</span>
+
+<span class="y-w">    </span><span class="y-n">CLEAR_BIT</span><span class="y-p">(</span><span class="y-n">GPIOC</span><span class="y-o">-&gt;</span><span class="y-n">MODER</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_MODER_MODER13_Msk</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">MODIFY_REG</span><span class="y-p">(</span><span class="y-n">SYSCFG</span><span class="y-o">-&gt;</span><span class="y-n">EXTICR</span><span class="y-p">[</span><span class="y-mi">3</span><span class="y-p">],</span><span class="y-w"> </span><span class="y-n">SYSCFG_EXTICR4_EXTI13_Msk</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">SYSCFG_EXTICR4_EXTI13_PC</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">EXTI</span><span class="y-o">-&gt;</span><span class="y-n">FTSR</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w"> </span><span class="y-n">EXTI_FTSR_TR13</span><span class="y-p">;</span><span class="y-w">         </span><span class="y-cm">/* спад: нажатие                   */</span>
+<span class="y-w">    </span><span class="y-n">EXTI</span><span class="y-o">-&gt;</span><span class="y-n">RTSR</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w"> </span><span class="y-n">EXTI_RTSR_TR13</span><span class="y-p">;</span><span class="y-w">         </span><span class="y-cm">/* фронт: отпускание               */</span>
+<span class="y-w">    </span><span class="y-n">EXTI</span><span class="y-o">-&gt;</span><span class="y-n">PR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">EXTI_PR_PR13</span><span class="y-p">;</span><span class="y-w">              </span><span class="y-cm">/* убрать старый флаг              */</span>
+<span class="y-w">    </span><span class="y-n">EXTI</span><span class="y-o">-&gt;</span><span class="y-n">IMR</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w"> </span><span class="y-n">EXTI_IMR_MR13</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">NVIC_SetPriority</span><span class="y-p">(</span><span class="y-n">EXTI15_10_IRQn</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">5</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">NVIC_EnableIRQ</span><span class="y-p">(</span><span class="y-n">EXTI15_10_IRQn</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">clock_init_84</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">CLOCK_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">SysTick_Config</span><span class="y-p">(</span><span class="y-n">clock_hclk</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">1000u</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">pwm_init</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">button_init</span><span class="y-p">();</span>
+
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">last</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">int32_t</span><span class="y-w"> </span><span class="y-n">level</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">dir</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">5</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">ms</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">last</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-n">step_ms</span><span class="y-p">)</span>
+<span class="y-w">        </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">last</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">ms</span><span class="y-p">;</span>
+<span class="y-w">            </span><span class="y-n">level</span><span class="y-w"> </span><span class="y-o">+=</span><span class="y-w"> </span><span class="y-n">dir</span><span class="y-p">;</span>
+<span class="y-w">            </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">level</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-mi">1000</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-n">level</span><span class="y-w"> </span><span class="y-o">&lt;=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-n">dir</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-n">dir</span><span class="y-p">;</span>
+<span class="y-w">            </span><span class="y-n">TIM2</span><span class="y-o">-&gt;</span><span class="y-n">CCR1</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-p">)</span><span class="y-n">level</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-n">__WFI</span><span class="y-p">();</span><span class="y-w">                          </span><span class="y-cm">/* спать до следующего прерывания */</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<h3 id="razbor">Разбор<a aria-label="Ссылка на раздел" class="hl" href="#razbor">#</a></h3>
+<p><code><strong>(void)RCC-&gt;APB1ENR;</strong></code> Чтение сразу после включения такта. Блоку нужно два такта, чтобы проснуться, и чтение даёт эту паузу.</p>
+<p><code><strong>EXTI-&gt;PR</strong></code><strong> перед </strong><code><strong>IMR</strong></code><strong>.</strong> Старый флаг мог остаться. Сначала убираем его, потом разрешаем прерывание, иначе сработает ложное нажатие.</p>
+<p><code><strong>__WFI()</strong></code> останавливает ядро до следующего прерывания. SysTick будит его раз в миллисекунду. Таймер в это время продолжает делать PWM.</p>
+<p><code><strong>step_ms</strong></code><strong> без защиты.</strong> Одно чтение 32-битного числа на Cortex-M неделимо. Для структуры или 64-битного числа пришлось бы на время копирования запретить прерывания.</p>
+<h2 id="7-zapusk">7. Запуск<a aria-label="Ссылка на раздел" class="hl" href="#7-zapusk">#</a></h2>
+<ol><li>
+Подготовьте проект, как в главе 4, раздел 5. Имя: <code>Exti_pwm</code>.
+</li><li>
+Скопируйте в <code>Src</code> файлы <code>main.c</code>, <code>clock.c</code>, <code>clock.h</code> из <code>04_exti_pwm</code>.
+</li><li>
+Соберите и загрузите. LD2 плавно загорается и гаснет: от нуля до полной яркости 200 шагов по 2 мс, это 0,4 с.
+</li><li>
+Нажмите синюю кнопку: шаг станет 6 мс, разгорание займёт 1,2 с.
+</li></ol>
+<p><strong>Если не работает, проверьте в SFRs:</strong></p>
+<div class="tw"><table><thead><tr><th>Что видно</th><th>Где искать</th></tr></thead><tbody><tr><td>Светодиод не горит, <code>TIM2-&gt;CNT</code> стоит</td><td>Нет <code>CEN</code> или такта TIM2</td></tr><tr><td><code>CNT</code> бежит, светодиод не горит</td><td><code>CC1E</code>, <code>MODER</code>, <code>AFR</code></td></tr><tr><td>Кнопка: флаг <code>PR13</code> не появляется</td><td><code>EXTICR4</code>, <code>FTSR</code>, <code>RTSR</code>, такт SYSCFG</td></tr><tr><td>Флаг <code>PR13</code> стоит, функция не вызывается</td><td><code>IMR</code>, <code>NVIC_EnableIRQ</code>, имя функции</td></tr></tbody></table></div>
+<h3 id="vtoroy-proekt-komandy-iz-putty-po-preryvaniyu">Второй проект: команды из PuTTY по прерыванию<a aria-label="Ссылка на раздел" class="hl" href="#vtoroy-proekt-komandy-iz-putty-po-preryvaniyu">#</a></h3>
+<p>В этом примере, <code>07_uart_irq</code>, два прерывания работают вместе. Вы нажимаете в PuTTY цифру от 1 до 9, и меняется темп мигания. Знак <code>?</code> печатает, сколько байт потеряно.</p>
+<p><strong>Кольцевой буфер.</strong> Байт может прийти, когда main занят. Его надо где-то подержать:</p>
+<figure><img alt="Рис. 5. Как устроен кольцевой буфер. Схема автора курса." decoding="async" height="528" loading="lazy" src="../img/fc31ace7bc7c61.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 5. Как устроен кольцевой буфер. Схема автора курса.</figcaption></figure>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Команды из PuTTY по прерыванию и второй таймер. NUCLEO-F446RE, 84 МГц.</span>
+<span class="y-cm"> * 1..9 задают темп мигания (сотни мс), ? печатает состояние. */</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"stm32f4xx.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"clock.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"uart.h"</span>
+
+<span class="y-cm">/* Кольцевой буфер: прерывание кладёт байты, main забирает.</span>
+<span class="y-cm"> * Размер обязан быть степенью двойки: тогда остаток от деления это простое И. */</span>
+<span class="y-cp">#define RX_SIZE 64u</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w">  </span><span class="y-n">rx_buf</span><span class="y-p">[</span><span class="y-n">RX_SIZE</span><span class="y-p">];</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">rx_head</span><span class="y-p">;</span><span class="y-w">            </span><span class="y-cm">/* меняет только прерывание */</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">rx_tail</span><span class="y-p">;</span><span class="y-w">            </span><span class="y-cm">/* меняет только main       */</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">rx_lost</span><span class="y-p">;</span><span class="y-w">            </span><span class="y-cm">/* сколько байт не поместилось */</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">half_period</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">5</span><span class="y-p">;</span><span class="y-w">    </span><span class="y-cm">/* в десятых долях секунды  */</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">USART2_IRQHandler</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">sr</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">USART2</span><span class="y-o">-&gt;</span><span class="y-n">SR</span><span class="y-p">;</span><span class="y-w">                </span><span class="y-cm">/* 1. запомнить флаги        */</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">sr</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">USART_SR_RXNE</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">USART_SR_ORE</span><span class="y-p">))</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">c</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint8_t</span><span class="y-p">)</span><span class="y-n">USART2</span><span class="y-o">-&gt;</span><span class="y-n">DR</span><span class="y-p">;</span><span class="y-w">     </span><span class="y-cm">/* 2. чтение DR снимает флаги */</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">sr</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">USART_SR_RXNE</span><span class="y-p">)</span>
+<span class="y-w">        </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">rx_head</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">rx_tail</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">RX_SIZE</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-n">rx_buf</span><span class="y-p">[</span><span class="y-n">rx_head</span><span class="y-o">++</span><span class="y-w"> </span><span class="y-o">%</span><span class="y-w"> </span><span class="y-n">RX_SIZE</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">c</span><span class="y-p">;</span>
+<span class="y-w">            </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-n">rx_lost</span><span class="y-o">++</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span>
+
+<span class="y-cm">/* Таймер 3 приходит 10 раз в секунду и сам мигает светодиодом */</span>
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">TIM3_IRQHandler</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">n</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">TIM3</span><span class="y-o">-&gt;</span><span class="y-n">SR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">~</span><span class="y-n">TIM_SR_UIF</span><span class="y-p">;</span><span class="y-w">                  </span><span class="y-cm">/* rc_w0: сброс записью нуля */</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-o">++</span><span class="y-n">n</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-n">half_period</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">n</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">GPIOA</span><span class="y-o">-&gt;</span><span class="y-n">ODR</span><span class="y-w"> </span><span class="y-o">^=</span><span class="y-w"> </span><span class="y-mi">1u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-mi">5</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-p">}</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">rx_get</span><span class="y-p">(</span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">c</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">rx_head</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">rx_tail</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-o">*</span><span class="y-n">c</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">rx_buf</span><span class="y-p">[</span><span class="y-n">rx_tail</span><span class="y-w"> </span><span class="y-o">%</span><span class="y-w"> </span><span class="y-n">RX_SIZE</span><span class="y-p">];</span>
+<span class="y-w">    </span><span class="y-n">rx_tail</span><span class="y-o">++</span><span class="y-p">;</span><span class="y-w">                               </span><span class="y-cm">/* сдвигаем только ПОСЛЕ чтения */</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span>
+<span class="y-p">}</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">tim3_init</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">APB1ENR</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w"> </span><span class="y-n">RCC_APB1ENR_TIM3EN</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">APB1ENR</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">TIM3</span><span class="y-o">-&gt;</span><span class="y-n">PSC</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">8400u</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-mi">1u</span><span class="y-p">;</span><span class="y-w">                  </span><span class="y-cm">/* 84 МГц / 8400 = 10 кГц    */</span>
+<span class="y-w">    </span><span class="y-n">TIM3</span><span class="y-o">-&gt;</span><span class="y-n">ARR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1000u</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-mi">1u</span><span class="y-p">;</span><span class="y-w">                  </span><span class="y-cm">/* 10 кГц / 1000 = 10 Гц     */</span>
+<span class="y-w">    </span><span class="y-n">TIM3</span><span class="y-o">-&gt;</span><span class="y-n">EGR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">TIM_EGR_UG</span><span class="y-p">;</span><span class="y-w">                  </span><span class="y-cm">/* загрузить PSC сразу       */</span>
+<span class="y-w">    </span><span class="y-n">TIM3</span><span class="y-o">-&gt;</span><span class="y-n">SR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w">                            </span><span class="y-cm">/* UG поставил флаг, убираем */</span>
+<span class="y-w">    </span><span class="y-n">TIM3</span><span class="y-o">-&gt;</span><span class="y-n">DIER</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">TIM_DIER_UIE</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">TIM3</span><span class="y-o">-&gt;</span><span class="y-n">CR1</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">TIM_CR1_CEN</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">NVIC_SetPriority</span><span class="y-p">(</span><span class="y-n">TIM3_IRQn</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">6</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">NVIC_EnableIRQ</span><span class="y-p">(</span><span class="y-n">TIM3_IRQn</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">clock_init_84</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">CLOCK_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">AHB1ENR</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w"> </span><span class="y-n">RCC_AHB1ENR_GPIOAEN</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">AHB1ENR</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">MODIFY_REG</span><span class="y-p">(</span><span class="y-n">GPIOA</span><span class="y-o">-&gt;</span><span class="y-n">MODER</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_MODER_MODER5_Msk</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">GPIO_MODER_MODER5_Pos</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-n">uart_init</span><span class="y-p">(</span><span class="y-n">clock_pclk1</span><span class="y-p">(),</span><span class="y-w"> </span><span class="y-mi">115200u</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">USART2</span><span class="y-o">-&gt;</span><span class="y-n">CR1</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w"> </span><span class="y-n">USART_CR1_RXNEIE</span><span class="y-p">;</span><span class="y-w">         </span><span class="y-cm">/* прерывание по приёму байта */</span>
+<span class="y-w">    </span><span class="y-n">NVIC_SetPriority</span><span class="y-p">(</span><span class="y-n">USART2_IRQn</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">4</span><span class="y-p">);</span><span class="y-w">        </span><span class="y-cm">/* важнее таймера            */</span>
+<span class="y-w">    </span><span class="y-n">NVIC_EnableIRQ</span><span class="y-p">(</span><span class="y-n">USART2_IRQn</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">tim3_init</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">"</span><span class="y-se">\r\n</span><span class="y-s">Ready: 1..9 or ?</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">c</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">rx_get</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">c</span><span class="y-p">))</span>
+<span class="y-w">        </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">c</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-sc">'1'</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-n">c</span><span class="y-w"> </span><span class="y-o">&lt;=</span><span class="y-w"> </span><span class="y-sc">'9'</span><span class="y-p">)</span>
+<span class="y-w">            </span><span class="y-p">{</span>
+<span class="y-w">                </span><span class="y-n">half_period</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-p">)(</span><span class="y-n">c</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-sc">'0'</span><span class="y-p">);</span>
+<span class="y-w">                </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">"period = "</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-n">uart_put_u32</span><span class="y-p">(</span><span class="y-n">half_period</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-mi">200u</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">" ms</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-w">            </span><span class="y-p">}</span>
+<span class="y-w">            </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">c</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-sc">'?'</span><span class="y-p">)</span>
+<span class="y-w">            </span><span class="y-p">{</span>
+<span class="y-w">                </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">"lost = "</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-n">uart_put_u32</span><span class="y-p">(</span><span class="y-n">rx_lost</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">"</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-w">            </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-n">__WFI</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p><strong>Разбор по шагам:</strong></p>
+<ol><li>
+<code><strong>sr = USART2-&gt;SR</strong></code><strong>, потом </strong><code><strong>DR</strong></code><strong>.</strong> Чтение двух регистров в этом порядке снимает <code>RXNE</code> и <code>ORE</code>. Так написано в RM0390. Отдельной команды сброса нет.
+</li><li>
+<strong>Зачем проверять </strong><code><strong>ORE</strong></code><strong>.</strong> Если main или другое прерывание задержали нас и байт потерян, встаёт <code>ORE</code>. Не снимите его, и обработчик будет вызываться бесконечно.
+</li><li>
+<code><strong>rx_head - rx_tail &lt; RX_SIZE</strong></code><strong>.</strong> Счётчики растут без остановки, а место в массиве это остаток от деления. Разность даёт число занятых мест даже после переполнения. Поэтому размер должен быть степенью двойки.
+</li><li>
+<code><strong>rx_tail++</strong></code><strong> после чтения байта.</strong> Если сдвинуть раньше, прерывание решит, что место свободно, и перезапишет байт, который мы ещё не забрали.
+</li><li>
+<code><strong>TIM3-&gt;SR = ~TIM_SR_UIF</strong></code><strong>.</strong> Здесь флаг сбрасывается нулём, а не единицей, как в EXTI. Единицы в остальных битах ничего не меняют.
+</li><li>
+<code><strong>EGR = UG</strong></code><strong>.</strong> <code>PSC</code> начинает действовать только с нового периода. Этот бит начинает период сразу.
+</li><li>
+<code><strong>__WFI()</strong></code><strong>.</strong> Пока байтов нет, ядро спит. Если байт придёт между проверкой и сном, прерывание сработает, а его байт main заберёт при следующем пробуждении. TIM3 будит не реже 10 раз в секунду, поэтому задержка не больше 0,1 с.
+</li></ol>
+<p><strong>Запуск.</strong> Подготовьте проект как обычно, скопируйте все файлы папки <code>07_uart_irq</code>, откройте PuTTY на 115200. После нажатия <code>3</code> и <code>?</code> в симуляторе получилось:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Ready: 1..9 or ?
+period = 600 ms
+lost = 0</code></pre></div>
+<p>PuTTY не показывает сами нажатые клавиши: программа не отправляет их обратно. Это нормально.</p>
+<p><strong>Улучшите пример:</strong> отправляйте принятый байт обратно (эхо); принимайте целую строку до Enter; сделайте вторую очередь для передачи по прерыванию <code>TXE</code>.</p>
+<h2 id="8-to-zhe-na-g071rb-i-h743zi2">8. То же на G071RB и H743ZI2<a aria-label="Ссылка на раздел" class="hl" href="#8-to-zhe-na-g071rb-i-h743zi2">#</a></h2>
+<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Светодиод и таймер</td><td>PA5, TIM2_CH1, AF1</td><td>PA5, TIM2_CH1, AF2</td><td>PB0, TIM3_CH3, AF2</td></tr><tr><td>Частота таймера</td><td>84 МГц, PSC 83</td><td>64 МГц, PSC 63</td><td>200 МГц, PSC 199</td></tr><tr><td>Такт портов</td><td><code>AHB1ENR</code></td><td><code>IOPENR</code></td><td><code>AHB4ENR</code></td></tr><tr><td>Выбор порта для EXTI</td><td><code>SYSCFG-&gt;EXTICR</code></td><td><code>EXTI-&gt;EXTICR</code></td><td><code>SYSCFG-&gt;EXTICR</code></td></tr><tr><td>Флаг</td><td><code>EXTI-&gt;PR</code></td><td><code>EXTI-&gt;FPR1</code> для спада, <code>RPR1</code> для фронта</td><td><code>EXTI_D1-&gt;PR1</code></td></tr><tr><td>Маска</td><td><code>EXTI-&gt;IMR</code></td><td><code>EXTI-&gt;IMR1</code></td><td><code>EXTI_D1-&gt;IMR1</code></td></tr><tr><td>Обработчик</td><td><code>EXTI15_10_IRQHandler</code></td><td><code>EXTI4_15_IRQHandler</code></td><td><code>EXTI15_10_IRQHandler</code></td></tr><tr><td>Нажатая кнопка B1</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div>
+<p>Смысл тот же, меняются имена. Именно поэтому полезно уметь открыть reference manual своего чипа, а не искать готовый код для чужого.</p>
+<h2 id="9-uprazhneniya">9. Упражнения<a aria-label="Ссылка на раздел" class="hl" href="#9-uprazhneniya">#</a></h2>
+<ol><li>
+<strong>Лёгкое.</strong> Сделайте частоту PWM 100 Гц. Что меняем: PSC или ARR?
+</li><li>
+<strong>Среднее.</strong> Глаз воспринимает яркость неравномерно: внизу она растёт резко. Запишите в <code>CCR1</code> значение <code>level * level / 1000</code>.
+</li><li>
+<strong>Сложное.</strong> Уберите дребезг без сравнения времени: по нажатию запускайте второй таймер на 20 мс и проверяйте ножку в его прерывании.
+</li></ol>
+<p><strong>Ответы.</strong> 1: удобнее PSC = 839, тогда яркость по-прежнему 0–1000. 3: возьмите TIM3 в режиме одного импульса (<code>OPM</code>) и обработчик <code>TIM3_IRQHandler</code>; флаг <code>UIF</code> в <code>TIM3-&gt;SR</code> сбрасывается записью нуля, а не единицы, в отличие от EXTI.</p>
+<h2 id="10-chastye-oshibki">10. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#10-chastye-oshibki">#</a></h2>
+<ul><li>
+<code>EXTI-&gt;PR |= ...</code> вместо <code>=</code>.
+</li><li>
+Ждать в обработчике или печатать из него в UART. Обработчик должен быть коротким: запомнить событие и выйти.
+</li><li>
+Забыть <code>volatile</code> у общей переменной.
+</li><li>
+Вызывать <code>HAL_Delay</code> из прерывания с приоритетом не ниже SysTick: <code>ms</code> не растёт, программа виснет.
+</li><li>
+Приоритет 5 на G071: у него только 0–3.
+</li></ul>
+<h2 id="11-chto-provereno">11. Что проверено<a aria-label="Ссылка на раздел" class="hl" href="#11-chto-provereno">#</a></h2>
+<p>Все три программы собраны без предупреждений. В симуляторе Renode:</p>
+<p>Пример <code>07_uart_irq</code> тоже запущен в Renode, вывод взят оттуда. Дребезг подавали искусственно: один лишний фронт при отпускании.</p>
+<div class="tw"><table><thead><tr><th>Плата</th><th>PWM</th><th>Кнопка по прерыванию</th></tr></thead><tbody><tr><td>F446RE</td><td>Работает</td><td>Шаг меняется с 2 на 6</td></tr><tr><td>H743ZI2</td><td>Работает</td><td>Шаг меняется с 2 на 6</td></tr><tr><td>G071RB</td><td>Работает</td><td><strong>Не проверена</strong>: в симуляторе нет верной модели EXTI для G0. Регистры сверены с RM0444</td></tr></tbody></table></div>
+<p>Для G071 и H743 модель тактирования в симуляторе упрощена. На настоящих платах ничего не запускалось.</p>
+<h2 id="12-istochniki">12. Источники<a aria-label="Ссылка на раздел" class="hl" href="#12-istochniki">#</a></h2>
+<ul><li>
+ST, RM0390 Rev 9: SYSCFG_EXTICR4, стр. 196; таблица прерываний, стр. 235–239; EXTI, стр. 239–246; PWM, стр. 531; регистры TIM2–TIM5, стр. 548–564
+</li><li>
+ST, RM0444 Rev 6: EXTI, глава 13; RM0433 Rev 9: SYSCFG и EXTI, главы 12 и 20
+</li><li>
+ST, PM0214: исключения и NVIC, разделы 2.3 и 4.3
+</li><li>
+ST, DS10693 (F446), datasheet STM32G071 и STM32H743: таблицы альтернативных функций
+</li></ul>
+<footer class="lf"><button type="button" class="done" data-done="m06/7.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m06/6.html"><small>Назад</small>Отладчик целиком: от точки останова до Fault Analyzer</a><a class="next" href="../m06/8.html"><small>Дальше</small>Частота и регистры на G071RB (64 МГц) и H743ZI2 (400 МГц)</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-zachem-eto-esli-est-hal">1. Зачем это, если есть HAL</a></li><li class="l1"><a href="#2-chto-takoe-preryvanie">2. Что такое прерывание</a></li><li class="l2"><a href="#prioritety">Приоритеты</a></li><li class="l2"><a href="#pochemu-eto-bystree-oprosa">Почему это быстрее опроса</a></li><li class="l2"><a href="#kto-kogo-preryvaet">Кто кого прерывает</a></li><li class="l2"><a href="#pravila-horoshego-obrabotchika">Правила хорошего обработчика</a></li><li class="l1"><a href="#3-systick-chasy-programmy">3. SysTick: часы программы</a></li><li class="l1"><a href="#4-exti-knopka-po-preryvaniyu">4. EXTI: кнопка по прерыванию</a></li><li class="l2"><a href="#sbros-flaga-zdes-oshibayutsya-vse">Сброс флага: здесь ошибаются все</a></li><li class="l2"><a href="#drebezg-podrobno">Дребезг подробно</a></li><li class="l1"><a href="#5-pwm-yarkost-bez-uchastiya-processora">5. PWM: яркость без участия процессора</a></li><li class="l2"><a href="#chto-esche-umeet-taymer">Что ещё умеет таймер</a></li><li class="l2"><a href="#poschitat-taymer-pod-svoyu-zadachu">Посчитать таймер под свою задачу</a></li><li class="l1"><a href="#6-programma-celikom">6. Программа целиком</a></li><li class="l2"><a href="#razbor">Разбор</a></li><li class="l1"><a href="#7-zapusk">7. Запуск</a></li><li class="l2"><a href="#vtoroy-proekt-komandy-iz-putty-po-preryvaniyu">Второй проект: команды из PuTTY по прерыванию</a></li><li class="l1"><a href="#8-to-zhe-na-g071rb-i-h743zi2">8. То же на G071RB и H743ZI2</a></li><li class="l1"><a href="#9-uprazhneniya">9. Упражнения</a></li><li class="l1"><a href="#10-chastye-oshibki">10. Частые ошибки</a></li><li class="l1"><a href="#11-chto-provereno">11. Что проверено</a></li><li class="l1"><a href="#12-istochniki">12. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

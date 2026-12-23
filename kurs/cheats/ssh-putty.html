@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSH, PuTTY и порт из Python · Шпаргалки · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson cheats" data-root="../">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html" aria-current="page">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay"><aside class="side" aria-label="Все шпаргалки"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Все шпаргалки</summary><div><a class="mod" href="index.html">Шпаргалки</a><p>Команды</p><ol><li><a href="git.html">Git и GitHub</a></li><li><a href="linux.html">Linux и bash</a></li><li><a href="docker.html">Docker</a></li><li><a href="windows-terminal.html">Терминал Windows</a></li><li><a href="ssh-putty.html" aria-current="page">SSH, PuTTY и порт из Python</a></li><li><a href="gdb-flash.html">Прошивка и отладка из терминала</a></li><li><a href="cmake-gcc.html">CMake, Ninja и компилятор ARM</a></li><li><a href="zephyr-west.html">Zephyr и west</a></li></ol></div></details></aside>
+<main id="main"><article class="cheat"><header class="lh"><p class="crumb"><a href="index.html">Шпаргалки</a><span>Команды</span></p><h1>SSH, PuTTY и порт из Python</h1><p class="lead">Подключиться к другому компьютеру, открыть порт платы, записать данные в файл</p>
+<label class="flt"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" data-filter placeholder="Найти на этой странице" aria-label="Найти на этой странице"></label></header>
+<p class="none" hidden>На этой странице такого нет. Попробуйте <button type="button" data-search>поиск по всему курсу</button>.</p>
+<section class="sec" id="ssh"><h2>SSH</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ssh pi@192.168.1.20</code></td>
+<td>Войти на другой компьютер</td>
+</tr>
+<tr class="even">
+<td><code>ssh -p 2222 user@host</code></td>
+<td>То же, порт не 22</td>
+</tr>
+<tr class="odd">
+<td><code>ssh user@host "uname -a"</code></td>
+<td>Выполнить одну команду и выйти</td>
+</tr>
+<tr class="even">
+<td><code>scp fw.bin user@host:/tmp/</code></td>
+<td>Скопировать туда</td>
+</tr>
+<tr class="odd">
+<td><code>scp user@host:/tmp/log.txt .</code></td>
+<td>Скопировать оттуда</td>
+</tr>
+<tr class="even">
+<td><code>scp -r папка user@host:~/</code></td>
+<td>Скопировать папку</td>
+</tr>
+<tr class="odd">
+<td><code>rsync -av папка/ user@host:~/папка/</code></td>
+<td>Скопировать только изменения (Linux, WSL)</td>
+</tr>
+<tr class="even">
+<td><code>exit</code></td>
+<td>Выйти</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p>Соединение зависло: нажмите Enter, затем <code>~</code> и <code>.</code>.</p>
+
+
+</section>
+<section class="card" id="voyti-bez-parolya-po-klyuchu"><h3>Войти без пароля по ключу</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> подключаетесь часто или хотите работать с GitHub по SSH.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>ssh-keygen<span class="y-w"> </span>-t<span class="y-w"> </span>ed25519<span class="y-w"> </span>-C<span class="y-w"> </span><span class="y-s2">"мой ноутбук"</span>
+ssh-copy-id<span class="y-w"> </span>user@host</code></pre></div>
+
+
+<p>На Windows команды <code>ssh-copy-id</code> нет, вместо неё:</p>
+
+
+<div class="code"><div class="code-h"><span>PowerShell</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-nb">type </span><span class="y-nv">$env:USERPROFILE</span><span class="y-p">\.</span><span class="y-n">ssh</span><span class="y-p">\</span><span class="y-n">id_ed25519</span><span class="y-p">.</span><span class="y-n">pub</span> <span class="y-p">|</span> <span class="y-n">ssh</span> <span class="y-n">user</span><span class="y-nv">@host</span> <span class="y-s2">"mkdir -p ~/.ssh &amp;&amp; cat &gt;&gt; ~/.ssh/authorized_keys"</span></code></pre></div>
+
+
+<p>Отдавать можно только файл <code>.pub</code>. Файл без <code>.pub</code> это секрет.</p>
+
+
+</section>
+<section class="card" id="proverit-klyuch-na-github"><h3>Проверить ключ на GitHub</h3>
+
+
+<p>Сначала вставьте содержимое <code>id_ed25519.pub</code> на сайте: Settings, SSH and GPG keys.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>ssh<span class="y-w"> </span>-T<span class="y-w"> </span>git@github.com</code></pre></div>
+
+
+</section>
+<section class="card" id="korotkoe-imya-dlya-podklyucheniya"><h3>Короткое имя для подключения</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> надоело набирать адрес. Файл <code>~/.ssh/config</code>:</p>
+
+
+<div class="code out"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Host pi
+    HostName 192.168.1.20
+    User pi
+    IdentityFile ~/.ssh/id_ed25519</code></pre></div>
+
+
+<p>Теперь достаточно <code>ssh pi</code>.</p>
+
+
+</section>
+<section class="card" id="otlazhivat-platu-podklyuchennuyu-k-drugomu-kompyuteru"><h3>Отлаживать плату, подключённую к другому компьютеру</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> ST-LINK воткнут в удалённый компьютер, где запущен OpenOCD.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>ssh<span class="y-w"> </span>-L<span class="y-w"> </span><span class="y-m">3333</span>:localhost:3333<span class="y-w"> </span>user@host</code></pre></div>
+
+
+<p>После этого GDB у вас подключается к <code>localhost:3333</code>.</p>
+
+
+</section>
+<section class="sec" id="putty-i-plata"><h2>PuTTY и плата</h2>
+
+
+</section>
+<section class="card" id="nastroyki-dlya-nucleo"><h3>Настройки для NUCLEO</h3>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Connection type</td>
+<td>Serial</td>
+</tr>
+<tr class="even">
+<td>Serial line</td>
+<td>номер из Диспетчера устройств, например COM5</td>
+</tr>
+<tr class="odd">
+<td>Speed</td>
+<td>115200</td>
+</tr>
+<tr class="even">
+<td>Data bits, Stop bits, Parity</td>
+<td>8, 1, None</td>
+</tr>
+<tr class="odd">
+<td>Flow control</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td>Terminal, Local echo</td>
+<td>Force on, если плата не возвращает набранное</td>
+</tr>
+<tr class="odd">
+<td>Terminal, Implicit CR in every LF</td>
+<td>включить, если текст идёт лесенкой</td>
+</tr>
+<tr class="even">
+<td>Window, Translation</td>
+<td>UTF-8, если вместо русских букв мусор</td>
+</tr>
+<tr class="odd">
+<td>Session, Logging</td>
+<td>Printable output, если нужна запись в файл</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p>Чтобы не вводить каждый раз: впишите имя в Saved Sessions и нажмите Save.</p>
+
+
+</section>
+<section class="card" id="chto-vidno-na-ekrane-i-chto-eto-znachit"><h3>Что видно на экране и что это значит</h3>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Что видите</th>
+<th>Причина</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Пусто</td>
+<td>Не тот порт, программа не дошла до вывода, перепутаны TX и RX</td>
+</tr>
+<tr class="even">
+<td>Мусор</td>
+<td>Не та скорость или неверно настроена частота чипа</td>
+</tr>
+<tr class="odd">
+<td>Текст лесенкой</td>
+<td>В строке <code>\n</code> вместо <code>\r\n</code></td>
+</tr>
+<tr class="even">
+<td>Unable to open serial port</td>
+<td>Порт открыт в другой программе</td>
+</tr>
+<tr class="odd">
+<td>Часть букв теряется</td>
+<td>Плата не успевает принимать, нужен приём по прерыванию или DMA</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p>Подробно: <a href="../m03/3.html">UART и PuTTY</a>.</p>
+
+
+</section>
+<section class="sec" id="port-iz-python"><h2>Порт из Python</h2>
+
+
+</section>
+<section class="card" id="ustanovit-biblioteku-i-uvidet-porty"><h3>Установить библиотеку и увидеть порты</h3>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>python<span class="y-w"> </span>-m<span class="y-w"> </span>pip<span class="y-w"> </span>install<span class="y-w"> </span>pyserial
+python<span class="y-w"> </span>-m<span class="y-w"> </span>serial.tools.list_ports<span class="y-w"> </span>-v</code></pre></div>
+
+
+<p>В проекте может мешать другой пакет с именем <code>serial</code>. Нужен именно <code>pyserial</code>.</p>
+
+
+</section>
+<section class="card" id="terminal-bez-putty"><h3>Терминал без PuTTY</h3>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>python<span class="y-w"> </span>-m<span class="y-w"> </span>serial.tools.miniterm<span class="y-w"> </span>COM5<span class="y-w"> </span><span class="y-m">115200</span></code></pre></div>
+
+
+<p>Выйти: <code>Ctrl+]</code>.</p>
+
+
+</section>
+<section class="card" id="zapisat-dannye-platy-v-csv"><h3>Записать данные платы в CSV</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> собрать показания датчика и построить график в Excel.</p>
+
+
+<div class="code"><div class="code-h"><span>Python</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kn">import</span><span class="y-w"> </span><span class="y-nn">csv</span>
+<span class="y-kn">import</span><span class="y-w"> </span><span class="y-nn">sys</span>
+<span class="y-kn">import</span><span class="y-w"> </span><span class="y-nn">time</span>
+
+<span class="y-kn">import</span><span class="y-w"> </span><span class="y-nn">serial</span>
+
+<span class="y-n">port</span> <span class="y-o">=</span> <span class="y-n">sys</span><span class="y-o">.</span><span class="y-n">argv</span><span class="y-p">[</span><span class="y-mi">1</span><span class="y-p">]</span> <span class="y-k">if</span> <span class="y-nb">len</span><span class="y-p">(</span><span class="y-n">sys</span><span class="y-o">.</span><span class="y-n">argv</span><span class="y-p">)</span> <span class="y-o">&gt;</span> <span class="y-mi">1</span> <span class="y-k">else</span> <span class="y-s2">"COM5"</span>
+
+<span class="y-k">with</span> <span class="y-n">serial</span><span class="y-o">.</span><span class="y-n">Serial</span><span class="y-p">(</span><span class="y-n">port</span><span class="y-p">,</span> <span class="y-mi">115200</span><span class="y-p">,</span> <span class="y-n">timeout</span><span class="y-o">=</span><span class="y-mi">1</span><span class="y-p">)</span> <span class="y-k">as</span> <span class="y-n">ser</span><span class="y-p">,</span> \
+        <span class="y-nb">open</span><span class="y-p">(</span><span class="y-s2">"log.csv"</span><span class="y-p">,</span> <span class="y-s2">"w"</span><span class="y-p">,</span> <span class="y-n">newline</span><span class="y-o">=</span><span class="y-s2">""</span><span class="y-p">,</span> <span class="y-n">encoding</span><span class="y-o">=</span><span class="y-s2">"utf-8"</span><span class="y-p">)</span> <span class="y-k">as</span> <span class="y-n">f</span><span class="y-p">:</span>
+    <span class="y-n">out</span> <span class="y-o">=</span> <span class="y-n">csv</span><span class="y-o">.</span><span class="y-n">writer</span><span class="y-p">(</span><span class="y-n">f</span><span class="y-p">,</span> <span class="y-n">delimiter</span><span class="y-o">=</span><span class="y-s2">";"</span><span class="y-p">)</span>
+    <span class="y-n">out</span><span class="y-o">.</span><span class="y-n">writerow</span><span class="y-p">([</span><span class="y-s2">"time_s"</span><span class="y-p">,</span> <span class="y-s2">"data"</span><span class="y-p">])</span>
+    <span class="y-n">start</span> <span class="y-o">=</span> <span class="y-n">time</span><span class="y-o">.</span><span class="y-n">time</span><span class="y-p">()</span>
+    <span class="y-k">try</span><span class="y-p">:</span>
+        <span class="y-k">while</span> <span class="y-kc">True</span><span class="y-p">:</span>
+            <span class="y-n">line</span> <span class="y-o">=</span> <span class="y-n">ser</span><span class="y-o">.</span><span class="y-n">readline</span><span class="y-p">()</span><span class="y-o">.</span><span class="y-n">decode</span><span class="y-p">(</span><span class="y-s2">"utf-8"</span><span class="y-p">,</span> <span class="y-n">errors</span><span class="y-o">=</span><span class="y-s2">"replace"</span><span class="y-p">)</span><span class="y-o">.</span><span class="y-n">strip</span><span class="y-p">()</span>
+            <span class="y-k">if</span> <span class="y-n">line</span><span class="y-p">:</span>
+                <span class="y-n">out</span><span class="y-o">.</span><span class="y-n">writerow</span><span class="y-p">([</span><span class="y-sa">f</span><span class="y-s2">"</span><span class="y-si">{</span><span class="y-n">time</span><span class="y-o">.</span><span class="y-n">time</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">start</span><span class="y-si">:</span><span class="y-s2">.3f</span><span class="y-si">}</span><span class="y-s2">"</span><span class="y-p">,</span> <span class="y-n">line</span><span class="y-p">])</span>
+                <span class="y-n">f</span><span class="y-o">.</span><span class="y-n">flush</span><span class="y-p">()</span>
+                <span class="y-nb">print</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">)</span>
+    <span class="y-k">except</span> <span class="y-ne">KeyboardInterrupt</span><span class="y-p">:</span>
+        <span class="y-nb">print</span><span class="y-p">(</span><span class="y-s2">"Записано в log.csv"</span><span class="y-p">)</span></code></pre></div>
+
+
+<p>Запуск: <code>python log.py COM5</code>, остановить <code>Ctrl+C</code>. PuTTY в это время должен быть закрыт: порт может открыть только одна программа.</p>
+
+
+</section>
+<section class="card" id="poslat-komandu-i-dozhdatsya-otveta"><h3>Послать команду и дождаться ответа</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> проверяете прибор автоматически.</p>
+
+
+<div class="code"><div class="code-h"><span>Python</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kn">import</span><span class="y-w"> </span><span class="y-nn">serial</span>
+
+<span class="y-k">with</span> <span class="y-n">serial</span><span class="y-o">.</span><span class="y-n">Serial</span><span class="y-p">(</span><span class="y-s2">"COM5"</span><span class="y-p">,</span> <span class="y-mi">115200</span><span class="y-p">,</span> <span class="y-n">timeout</span><span class="y-o">=</span><span class="y-mi">2</span><span class="y-p">)</span> <span class="y-k">as</span> <span class="y-n">ser</span><span class="y-p">:</span>
+    <span class="y-n">ser</span><span class="y-o">.</span><span class="y-n">reset_input_buffer</span><span class="y-p">()</span>
+    <span class="y-n">ser</span><span class="y-o">.</span><span class="y-n">write</span><span class="y-p">(</span><span class="y-sa">b</span><span class="y-s2">"status</span><span class="y-se">\r</span><span class="y-s2">"</span><span class="y-p">)</span>
+    <span class="y-nb">print</span><span class="y-p">(</span><span class="y-n">ser</span><span class="y-o">.</span><span class="y-n">read_until</span><span class="y-p">(</span><span class="y-sa">b</span><span class="y-s2">"&gt; "</span><span class="y-p">)</span><span class="y-o">.</span><span class="y-n">decode</span><span class="y-p">(</span><span class="y-s2">"utf-8"</span><span class="y-p">,</span> <span class="y-n">errors</span><span class="y-o">=</span><span class="y-s2">"replace"</span><span class="y-p">))</span></code></pre></div>
+
+
+<p class="f f-ok">Проверено: <code>ssh</code>, <code>scp</code>, ключ и проброс порта выполнены между двумя входами на одном компьютере, скрипт Python принял данные из виртуального порта. С настоящей платой не проверялось.</p>
+
+
+</section></article></main><aside class="toc" aria-label="Содержание"><p>На странице</p><ol><li class="l1"><a href="#ssh">SSH</a></li><li class="l2"><a href="#voyti-bez-parolya-po-klyuchu">Войти без пароля по ключу</a></li><li class="l2"><a href="#proverit-klyuch-na-github">Проверить ключ на GitHub</a></li><li class="l2"><a href="#korotkoe-imya-dlya-podklyucheniya">Короткое имя для подключения</a></li><li class="l2"><a href="#otlazhivat-platu-podklyuchennuyu-k-drugomu-kompyuteru">Отлаживать плату, подключённую к другому компьютеру</a></li><li class="l1"><a href="#putty-i-plata">PuTTY и плата</a></li><li class="l2"><a href="#nastroyki-dlya-nucleo">Настройки для NUCLEO</a></li><li class="l2"><a href="#chto-vidno-na-ekrane-i-chto-eto-znachit">Что видно на экране и что это значит</a></li><li class="l1"><a href="#port-iz-python">Порт из Python</a></li><li class="l2"><a href="#ustanovit-biblioteku-i-uvidet-porty">Установить библиотеку и увидеть порты</a></li><li class="l2"><a href="#terminal-bez-putty">Терминал без PuTTY</a></li><li class="l2"><a href="#zapisat-dannye-platy-v-csv">Записать данные платы в CSV</a></li><li class="l2"><a href="#poslat-komandu-i-dozhdatsya-otveta">Послать команду и дождаться ответа</a></li></ol></aside></div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13.6 Наложение и эквивалентный источник · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="13.6 Наложение и эквивалентный источник">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">13 Теория цепей</a><p>Уровень 1: основы</p><ol><li data-l="m13/1.html"><a href="../m13/1.html"><span>13.1</span>Ток, напряжение, сопротивление, закон Ома и мощность</a></li><li data-l="m13/2.html"><a href="../m13/2.html"><span>13.2</span>Последовательное и параллельное соединение</a></li><li data-l="m13/3.html"><a href="../m13/3.html"><span>13.3</span>Звезда и треугольник: преобразование резисторов</a></li><li data-l="m13/4.html"><a href="../m13/4.html"><span>13.4</span>Законы Кирхгофа и баланс мощностей</a></li><li data-l="m13/5.html"><a href="../m13/5.html"><span>13.5</span>Контурные токи и узловые потенциалы</a></li><li data-l="m13/6.html"><a href="../m13/6.html" aria-current="page"><span>13.6</span>Наложение и эквивалентный источник</a></li></ol><p>Уровень 2: практика</p><ol><li class="soon"><div><span>13.7</span>Переменный ток: синус, действующее значение, R, L и C</div></li><li class="soon"><div><span>13.8</span>Комплексные числа: расчёт переменного тока как постоянного</div></li><li class="soon"><div><span>13.9</span>Активная, реактивная и полная мощность, cos φ</div></li><li class="soon"><div><span>13.10</span>Резонанс</div></li><li class="soon"><div><span>13.11</span>Трёхфазная цепь: соединение звездой</div></li><li class="soon"><div><span>13.12</span>Трёхфазная цепь: треугольник, мощность, подключение двигателя</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>13.13</span>Переходные процессы в RC и RL</div></li><li class="soon"><div><span>13.14</span>Переходные процессы в RLC</div></li><li class="soon"><div><span>13.15</span>Связанные катушки и трансформатор</div></li><li class="soon"><div><span>13.16</span>Четырёхполюсники и частотные характеристики</div></li><li class="soon"><div><span>13.17</span>Несинусоидальные токи и гармоники</div></li><li class="soon"><div><span>13.18</span>Итоговая задача и карта методов</div></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">Теория цепей</a><span>13.6</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>15 мин чтения</span></p>
+<h1>Наложение и эквивалентный источник</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Урок <a href="../m13/4.html">13.4</a>: законы Кирхгофа. Для сравнения полезен урок <a href="../m13/5.html">13.5</a></dd></div><div><dt>Что вы сможете сделать</dt><dd>Заменить сложную схему одним источником и одним резистором, найти ток в одной ветви и подобрать нагрузку</dd></div><div><dt>Что понадобится</dt><dd>Бумага, калькулятор</dd></div><div><dt>Что проверено</dt><dd>Все ответы сверены программой, основные примеры ещё и моделью в ngspice. Опытов на реальных деталях в уроке нет</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-metod-nalozheniya">1. Метод наложения</a></li><li class="l2"><a href="#ideya">Идея</a></li><li class="l2"><a href="#primer-1-dva-istochnika">Пример 1. Два источника</a></li><li class="l1"><a href="#2-ekvivalentnyy-istochnik">2. Эквивалентный источник</a></li><li class="l2"><a href="#ideya-2">Идея</a></li><li class="l2"><a href="#kak-nayti-dva-chisla">Как найти два числа</a></li><li class="l2"><a href="#primer-2-delitel">Пример 2. Делитель</a></li><li class="l2"><a href="#primer-3-tok-v-diagonali-mosta">Пример 3. Ток в диагонали моста</a></li><li class="l1"><a href="#3-istochnik-toka-vmesto-istochnika-eds">3. Источник тока вместо источника ЭДС</a></li><li class="l1"><a href="#4-kogda-nagruzka-poluchaet-bolshe-vsego-moschnosti">4. Когда нагрузка получает больше всего мощности</a></li><li class="l1"><a href="#5-zadachi">5. Задачи</a></li><li class="l1"><a href="#6-chastye-oshibki">6. Частые ошибки</a></li><li class="l1"><a href="#7-istochniki">7. Источники</a></li></ol></details>
+<h2 id="1-metod-nalozheniya"><span id="b-s1"></span>1. Метод наложения<a aria-label="Ссылка на раздел" class="hl" href="#1-metod-nalozheniya">#</a></h2>
+<h3 id="ideya">Идея<a aria-label="Ссылка на раздел" class="hl" href="#ideya">#</a></h3>
+<p>В линейной цепи каждый источник действует так, будто других нет. Поэтому можно включать их по одному, находить частичные токи и складывать результат. По-научному это <strong>принцип суперпозиции</strong>.</p>
+<p>«Выключить» источник значит обнулить его:</p>
+<ul><li>
+источник ЭДС: <math><mrow><mi>E</mi><mo>=</mo><mn>0</mn></mrow></math>, на его месте остаётся <strong>провод</strong>;
+</li><li>
+источник тока: <math><mrow><mi>J</mi><mo>=</mo><mn>0</mn></mrow></math>, на его месте остаётся <strong>разрыв</strong>.
+</li></ul>
+<p>Внутренние сопротивления остаются на месте.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Источник ЭДС не вырезают из схемы</p><p>Если на его месте оставить разрыв, получится другая схема. Ноль вольт это перемычка. А ноль ампер это как раз разрыв.</p></aside>
+<h3 id="primer-1-dva-istochnika">Пример 1. Два источника<a aria-label="Ссылка на раздел" class="hl" href="#primer-1-dva-istochnika">#</a></h3>
+<p>Схема из урока <a href="../m13/4.html">13.4</a>: <math><mrow><msub><mi>E</mi><mn>1</mn></msub><mo>=</mo><mn>18</mn></mrow></math> В, <math><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mn>3</mn></mrow></math>, <math><mrow><msub><mi>E</mi><mn>2</mn></msub><mo>=</mo><mn>14</mn></mrow></math> В, <math><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mn>3</mn></msub><mo>=</mo><mn>4</mn></mrow></math> Ом. Стрелки <math><msub><mi>I</mi><mn>1</mn></msub></math> и <math><msub><mi>I</mi><mn>2</mn></msub></math> идут к верхнему узлу, <math><msub><mi>I</mi><mn>3</mn></msub></math> от него.</p>
+<figure><img alt="Две простые схемы вместо одной сложной" decoding="async" height="338" loading="lazy" src="../img/e991360e2cfffd.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 13.6.1. Две простые схемы вместо одной сложной<br/>Источник: схема автора курса</figcaption></figure>
+<p><strong>Работает только</strong> <math><msub><mi>E</mi><mn>1</mn></msub></math><strong>.</strong> <math><msub><mi>R</mi><mn>2</mn></msub></math> и <math><msub><mi>R</mi><mn>3</mn></msub></math> параллельны: <math><mrow><mfrac><mrow><mn>2</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>4</mn></mrow><mn>6</mn></mfrac><mo>=</mo><mn>1,333</mn></mrow></math> Ом. Ток источника:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>′</mo><mo>=</mo><mfrac><mn>18</mn><mrow><mn>3</mn><mo>+</mo><mn>1,333</mn></mrow></mfrac><mo>=</mo><mn>4,154</mn><mspace width="0.20em"></mspace><mtext>А</mtext></mrow></math></span></p>
+<p>Он делится между <math><msub><mi>R</mi><mn>2</mn></msub></math> и <math><msub><mi>R</mi><mn>3</mn></msub></math>: <math><msub><mi>I</mi><mn>3</mn></msub><mo>′</mo></math><wbr/><math><mo form="infix">=</mo><mn>4,154</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mfrac><mn>2</mn><mn>6</mn></mfrac></math><wbr/><math><mo form="infix">=</mo><mn>1,385</mn></math> А. Во вторую ветвь уходит <math><mn>4,154</mn><mo>−</mo><mn>1,385</mn></math><wbr/><math><mo form="infix">=</mo><mn>2,769</mn></math> А <strong>от</strong> узла, против стрелки <math><msub><mi>I</mi><mn>2</mn></msub></math>, поэтому <math><mrow><msub><mi>I</mi><mn>2</mn></msub><mo>′</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2,769</mn></mrow></math> А.</p>
+<p><strong>Работает только</strong> <math><msub><mi>E</mi><mn>2</mn></msub></math><strong>.</strong> <math><msub><mi>R</mi><mn>1</mn></msub></math> и <math><msub><mi>R</mi><mn>3</mn></msub></math> параллельны: <math><mrow><mfrac><mrow><mn>3</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>4</mn></mrow><mn>7</mn></mfrac><mo>=</mo><mn>1,714</mn></mrow></math> Ом.</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>I</mi><mn>2</mn></msub><mo>″</mo><mo>=</mo><mfrac><mn>14</mn><mrow><mn>2</mn><mo>+</mo><mn>1,714</mn></mrow></mfrac><mo>=</mo><mn>3,769</mn><mspace width="0.20em"></mspace><mtext>А</mtext></mrow></math></span></p>
+<p><math><msub><mi>I</mi><mn>3</mn></msub><mo>″</mo></math><wbr/><math><mo form="infix">=</mo><mn>3,769</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mfrac><mn>3</mn><mn>7</mn></mfrac></math><wbr/><math><mo form="infix">=</mo><mn>1,615</mn></math> А, <math><msub><mi>I</mi><mn>1</mn></msub><mo>″</mo></math><wbr/><math><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mn>3,769</mn><mo>−</mo><mn>1,615</mn></mrow><mo form="postfix" stretchy="true">)</mo></mrow></math><wbr/><math><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2,154</mn></math> А.</p>
+<p><strong>Складываем со знаками.</strong></p>
+<p class="tcap">Таблица 13.6.1. Наложение</p>
+<div class="tw"><table><thead><tr><th>Ток</th><th>Только <math><msub><mi>E</mi><mn>1</mn></msub></math></th><th>Только <math><msub><mi>E</mi><mn>2</mn></msub></math></th><th>Вместе</th></tr></thead><tbody><tr><td><math><msub><mi>I</mi><mn>1</mn></msub></math>, А</td><td>4,154</td><td>−2,154</td><td>2</td></tr><tr><td><math><msub><mi>I</mi><mn>2</mn></msub></math>, А</td><td>−2,769</td><td>3,769</td><td>1</td></tr><tr><td><math><msub><mi>I</mi><mn>3</mn></msub></math>, А</td><td>1,385</td><td>1,615</td><td>3</td></tr></tbody></table></div>
+<p>Ответ тот же, что по Кирхгофу.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Мощности складывать нельзя</p><p>Мощность зависит от квадрата тока, а <math><mrow><msup><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mo>≠</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow></math>. В <math><msub><mi>R</mi><mn>3</mn></msub></math>: <math><msup><mn>1,385</mn><mn>2</mn></msup><mo lspace=".17em" rspace=".17em">⋅</mo><mn>4</mn><mo>+</mo><msup><mn>1,615</mn><mn>2</mn></msup><mo lspace=".17em" rspace=".17em">⋅</mo><mn>4</mn></math><wbr/><math><mo form="infix">=</mo><mn>18,1</mn></math> Вт, а на самом деле <math><mrow><msup><mn>3</mn><mn>2</mn></msup><mo lspace=".17em" rspace=".17em">⋅</mo><mn>4</mn><mo>=</mo><mn>36</mn></mrow></math> Вт. Сначала складывают токи, потом считают мощность.</p></aside>
+<p>Для двух источников метод длиннее узлового. Он нужен в другом: когда источники разной природы. Например, постоянное питание и сигнал в одной схеме усилителя, или гармоники в уроке 13.17.</p>
+<h2 id="2-ekvivalentnyy-istochnik"><span id="b-s4"></span>2. Эквивалентный источник<a aria-label="Ссылка на раздел" class="hl" href="#2-ekvivalentnyy-istochnik">#</a></h2>
+<h3 id="ideya-2">Идея<a aria-label="Ссылка на раздел" class="hl" href="#ideya-2">#</a></h3>
+<p>Есть большая схема, и из неё торчат два вывода. Теорема Тевенена говорит: <strong>как бы сложна ни была линейная схема, снаружи она ведёт себя как один источник ЭДС с одним резистором</strong>. В русских учебниках это метод эквивалентного генератора или метод холостого хода и короткого замыкания.</p>
+<figure><img alt="Всё, что слева от выводов, заменяется двумя деталями" decoding="async" height="429" loading="lazy" src="../img/983f388af4d2e1.webp" style="max-width:min(100%,680px)" width="1743"/><figcaption>Рис. 13.6.2. Всё, что слева от выводов, заменяется двумя деталями<br/>Источник: схема автора курса</figcaption></figure>
+<h3 id="kak-nayti-dva-chisla">Как найти два числа<a aria-label="Ссылка на раздел" class="hl" href="#kak-nayti-dva-chisla">#</a></h3>
+<ol><li>
+Отключите нагрузку, оставьте выводы свободными.
+</li><li>
+Найдите напряжение на свободных выводах. Это <math><mrow><msub><mi>E</mi><mtext>экв</mtext></msub><mo>=</mo><msub><mi>U</mi><mtext>хх</mtext></msub></mrow></math> («хх» значит холостой ход).
+</li><li>
+Выключите все источники: ЭДС замените проводом, источники тока разрывом.
+</li><li>
+Посчитайте сопротивление со стороны выводов. Это <math><msub><mi>R</mi><mtext>экв</mtext></msub></math>.
+</li><li>
+Верните нагрузку: <math><mrow><mi>I</mi><mo>=</mo><mfrac><msub><mi>E</mi><mtext>экв</mtext></msub><mrow><msub><mi>R</mi><mtext>экв</mtext></msub><mo>+</mo><msub><mi>R</mi><mi>н</mi></msub></mrow></mfrac></mrow></math>.
+</li></ol>
+<p>Второй способ найти <math><msub><mi>R</mi><mtext>экв</mtext></msub></math>: замкнуть выводы, посчитать ток короткого замыкания и разделить: <math><mrow><msub><mi>R</mi><mtext>экв</mtext></msub><mo>=</mo><msub><mi>U</mi><mtext>хх</mtext></msub><mo lspace="0" rspace="0" stretchy="false">/</mo><msub><mi>I</mi><mtext>кз</mtext></msub></mrow></math>. Он годится для любых линейных схем, в том числе с транзисторами.</p>
+<h3 id="primer-2-delitel">Пример 2. Делитель<a aria-label="Ссылка на раздел" class="hl" href="#primer-2-delitel">#</a></h3>
+<p>Делитель 12 В: сверху 6 кОм, снизу 3 кОм. Какой ток потечёт в нагрузку 1 кОм, 2 кОм и 10 кОм?</p>
+<p><strong>Решение.</strong> <math><mrow><msub><mi>E</mi><mtext>экв</mtext></msub><mo>=</mo><mn>12</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mfrac><mn>3</mn><mn>9</mn></mfrac><mo>=</mo><mn>4</mn></mrow></math> В. Источник заменяем проводом, и верхний резистор оказывается параллелен нижнему: <math><mrow><msub><mi>R</mi><mtext>экв</mtext></msub><mo>=</mo><mfrac><mrow><mn>6</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>3</mn></mrow><mn>9</mn></mfrac><mo>=</mo><mn>2</mn></mrow></math> кОм.</p>
+<p>Теперь любая нагрузка считается в одну строку: <math><mrow><mn>4</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mn>2</mn><mo>+</mo><mn>1</mn></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>1,333</mn></mrow></math> мА, <math><mrow><mn>4</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mn>2</mn><mo>+</mo><mn>2</mn></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>1</mn></mrow></math> мА, <math><mrow><mn>4</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mn>2</mn><mo>+</mo><mn>10</mn></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>0,333</mn></mrow></math> мА. Без замены пришлось бы трижды сворачивать всю схему.</p>
+<h3 id="primer-3-tok-v-diagonali-mosta">Пример 3. Ток в диагонали моста<a aria-label="Ссылка на раздел" class="hl" href="#primer-3-tok-v-diagonali-mosta">#</a></h3>
+<p>Мост из урока <a href="../m13/3.html">13.3</a>: <math><mrow><mi>U</mi><mo>=</mo><mn>22</mn></mrow></math> В, <math><mrow><msub><mi>R</mi><mrow><mi>А</mi><mi>Б</mi></mrow></msub><mo>=</mo><mn>10</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>Б</mi><mi>Г</mi></mrow></msub><mo>=</mo><mn>11</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>А</mi><mi>В</mi></mrow></msub><mo>=</mo><mn>15</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>В</mi><mi>Г</mi></mrow></msub><mo>=</mo><mn>8,5</mn></mrow></math> Ом. Нужен только ток в <math><mrow><msub><mi>R</mi><mrow><mi>Б</mi><mi>В</mi></mrow></msub><mo>=</mo><mn>25</mn></mrow></math> Ом.</p>
+<p><strong>Шаг 1.</strong> Вынимаем <math><msub><mi>R</mi><mrow><mi>Б</mi><mi>В</mi></mrow></msub></math>. Остались два обычных делителя:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>φ</mi><mi>Б</mi></msub><mo>=</mo><mn>22</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mfrac><mn>11</mn><mn>21</mn></mfrac><mo>=</mo><mn>11,524</mn><mspace width="0.20em"></mspace><mtext>В</mtext><mo>,</mo><mspace width="0.2em"></mspace><msub><mi>φ</mi><mi>В</mi></msub><mo>=</mo><mn>22</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mfrac><mn>8,5</mn><mn>23,5</mn></mfrac><mo>=</mo><mn>7,957</mn><mspace width="0.20em"></mspace><mtext>В</mtext></mrow></math></span></p>
+<p><math><msub><mi>U</mi><mtext>хх</mtext></msub></math><wbr/><math><mo form="infix">=</mo><mn>11,524</mn><mo>−</mo><mn>7,957</mn></math><wbr/><math><mo form="infix">=</mo><mn>3,566</mn></math> В.</p>
+<p><strong>Шаг 2.</strong> Источник 22 В заменяем проводом. Узлы А и Г слились. Со стороны Б видны 10 и 11 Ом параллельно, со стороны В видны 15 и 8,5 Ом параллельно, и всё это подряд:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>R</mi><mtext>экв</mtext></msub><mo>=</mo><mfrac><mrow><mn>10</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>11</mn></mrow><mn>21</mn></mfrac><mo>+</mo><mfrac><mrow><mn>15</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>8,5</mn></mrow><mn>23,5</mn></mfrac><mo>=</mo><mn>5,238</mn><mo>+</mo><mn>5,426</mn><mo>=</mo><mn>10,664</mn><mspace width="0.20em"></mspace><mtext>Ом</mtext></mrow></math></span></p>
+<p><strong>Шаг 3.</strong> <math><msub><mi>I</mi><mrow><mi>Б</mi><mi>В</mi></mrow></msub></math><wbr/><math><mo form="infix">=</mo><mfrac><mn>3,566</mn><mrow><mn>10,664</mn><mo>+</mo><mn>25</mn></mrow></mfrac></math><wbr/><math><mo form="infix">=</mo><mn>0,1</mn></math> А.</p>
+<p>Тот же ответ получился преобразованием в звезду и тремя контурными уравнениями. Здесь не понадобилось ни одной системы.</p>
+<h2 id="3-istochnik-toka-vmesto-istochnika-eds"><span id="b-s9"></span>3. Источник тока вместо источника ЭДС<a aria-label="Ссылка на раздел" class="hl" href="#3-istochnik-toka-vmesto-istochnika-eds">#</a></h2>
+<p>Источник ЭДС с резистором подряд можно заменить источником тока с тем же резистором параллельно. Снаружи они неотличимы, если</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>J</mi><mo>=</mo><mfrac><mi>E</mi><mi>R</mi></mfrac><mo>,</mo><mspace width="0.2em"></mspace><mi>E</mi><mo>=</mo><mi>J</mi><mo lspace=".17em" rspace=".17em">⋅</mo><mi>R</mi></mrow></math></span></p>
+<p>Это называют теоремой Нортона. Удобно, когда ветви стоят параллельно: источники тока просто складываются.</p>
+<p><strong>Пример 4.</strong> Пример 1 за три строки. <math><mrow><mn>18</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>3</mn><mo>=</mo><mn>6</mn></mrow></math> А с резистором 3 Ом, <math><mrow><mn>14</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>2</mn><mo>=</mo><mn>7</mn></mrow></math> А с резистором 2 Ом. Вместе <math><mrow><mn>6</mn><mo>+</mo><mn>7</mn><mo>=</mo><mn>13</mn></mrow></math> А и <math><mrow><mfrac><mrow><mn>3</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>2</mn></mrow><mn>5</mn></mfrac><mo>=</mo><mn>1,2</mn></mrow></math> Ом. Обратно в источник ЭДС: <math><mrow><mn>13</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>1,2</mn><mo>=</mo><mn>15,6</mn></mrow></math> В и 1,2 Ом. Ток нагрузки: <math><mrow><mn>15,6</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mn>1,2</mn><mo>+</mo><mn>4</mn></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>3</mn></mrow></math> А.</p>
+<p>Внутри такая замена не точна: даже без нагрузки через резистор источника тока идёт ток, и он греется. Поэтому потери <strong>внутри</strong> источника по эквивалентной схеме считать нельзя.</p>
+<h2 id="4-kogda-nagruzka-poluchaet-bolshe-vsego-moschnosti"><span id="b-s10"></span>4. Когда нагрузка получает больше всего мощности<a aria-label="Ссылка на раздел" class="hl" href="#4-kogda-nagruzka-poluchaet-bolshe-vsego-moschnosti">#</a></h2>
+<p>Источник <math><mi>E</mi></math> с внутренним сопротивлением <math><mi>r</mi></math>, нагрузку <math><mi>R</mi></math> можно выбирать.</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi><mo>=</mo><mfrac><mrow><msup><mi>E</mi><mn>2</mn></msup><mi>R</mi></mrow><msup><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mi>R</mi><mo>+</mo><mi>r</mi></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup></mfrac></mrow></math></span></p>
+<p>При <math><mrow><mi>R</mi><mo>=</mo><mn>0</mn></mrow></math> мощность нулевая: нет напряжения. При огромном <math><mi>R</mi></math> тоже нулевая: нет тока. Где-то между ними максимум.</p>
+<p>Найдём его без производных. Разделим числитель и знаменатель на <math><mi>R</mi></math>:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>=</mo><mfrac><msup><mi>E</mi><mn>2</mn></msup><mfrac><msup><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mi>R</mi><mo>+</mo><mi>r</mi></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mi>R</mi></mfrac></mfrac><mo>,</mo><mspace width="0.2em"></mspace><mfrac><msup><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mi>R</mi><mo>+</mo><mi>r</mi></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mi>R</mi></mfrac><mo>=</mo><mfrac><msup><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mi>R</mi><mo>−</mo><mi>r</mi></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mi>R</mi></mfrac><mo>+</mo><mn>4</mn><mi>r</mi></mrow></math></span></p>
+<p>Второе равенство проверьте раскрытием скобок: <math><msup><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mi>R</mi><mo>+</mo><mi>r</mi></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mi>R</mi><mo>−</mo><mi>r</mi></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup></math><wbr/><math><mo form="infix">=</mo><mn>4</mn><mi>R</mi><mi>r</mi></math>. Знаменатель наименьший, когда квадрат <math><msup><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mi>R</mi><mo>−</mo><mi>r</mi></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup></math> равен нулю. Значит, максимум при</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mi>r</mi><mo>,</mo><mspace width="0.2em"></mspace><msub><mi>P</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><mfrac><msup><mi>E</mi><mn>2</mn></msup><mrow><mn>4</mn><mi>r</mi></mrow></mfrac></mrow></math></span></p>
+<figure><img alt="Источник 12 В с внутренним сопротивлением 2 Ом" decoding="async" height="629" loading="lazy" src="../img/a20a19bfef482f.webp" style="max-width:min(100%,725px)" width="1785"/><figcaption>Рис. 13.6.3. Источник 12 В с внутренним сопротивлением 2 Ом<br/>Источник: расчёт автора курса</figcaption></figure>
+<p>В этой точке внутри источника теряется столько же, сколько отдано, КПД ровно 50 %:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>η</mi><mo>=</mo><mfrac><mi>R</mi><mrow><mi>R</mi><mo>+</mo><mi>r</mi></mrow></mfrac></mrow></math></span></p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Где это нужно, а где вредно</p><p><strong>Согласуют</strong> нагрузку там, где сигнал слабый и важен каждый микроватт: антенна и приёмник, 50 Ом с обеих сторон.</p>
+<p><strong>Не согласуют</strong> в питании. Там нужен КПД, поэтому нагрузку берут намного больше внутреннего сопротивления. Если согласовать электростанцию с городом, половина энергии останется нагревать провода.</p></aside>
+<p><strong>Пример 5.</strong> Источник 12 В, <math><mrow><mi>r</mi><mo>=</mo><mn>2</mn></mrow></math> Ом. Максимум <math><mrow><msup><mn>12</mn><mn>2</mn></msup><mo lspace="0" rspace="0" stretchy="false">/</mo><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mn>4</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>2</mn></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>18</mn></mrow></math> Вт при нагрузке 2 Ом, КПД 50 %. При нагрузке 18 Ом ток 0,6 А, мощность 6,48 Вт, КПД 90 %.</p>
+<h2 id="5-zadachi"><span id="b-s11"></span>5. Задачи<a aria-label="Ссылка на раздел" class="hl" href="#5-zadachi">#</a></h2>
+<ol><li>
+Методом наложения: рис. 13.6.1, <math><mrow><msub><mi>E</mi><mn>1</mn></msub><mo>=</mo><mn>20</mn></mrow></math>, <math><mrow><msub><mi>E</mi><mn>2</mn></msub><mo>=</mo><mn>10</mn></mrow></math> В, <math><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mn>5</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mn>3</mn></msub><mo>=</mo><mn>10</mn></mrow></math> Ом. Найдите частичные токи <math><msub><mi>I</mi><mn>3</mn></msub></math> и их сумму.
+</li><li>
+<math><mrow><mi>E</mi><mo>=</mo><mn>10</mn></mrow></math> В через 5 Ом и источник тока 4 А питают резистор 10 Ом. Найдите его ток наложением.
+</li><li>
+Замените эквивалентным источником делитель 5 В: сверху 10 кОм, снизу 10 кОм.
+</li><li>
+К делителю задачи 3 подключили вход АЦП с сопротивлением 50 кОм. Какое напряжение он увидит?
+</li><li>
+На выводах неизвестной схемы 9 В без нагрузки, а при нагрузке 100 Ом 6 В. Найдите <math><msub><mi>E</mi><mtext>экв</mtext></msub></math> и <math><msub><mi>R</mi><mtext>экв</mtext></msub></math>.
+</li><li>
+Для схемы задачи 5: какая нагрузка возьмёт наибольшую мощность и сколько?
+</li><li>
+Мост: <math><mrow><mi>U</mi><mo>=</mo><mn>20</mn></mrow></math> В, <math><mrow><msub><mi>R</mi><mrow><mi>А</mi><mi>Б</mi></mrow></msub><mo>=</mo><mn>6</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>Б</mi><mi>Г</mi></mrow></msub><mo>=</mo><mn>9</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>А</mi><mi>В</mi></mrow></msub><mo>=</mo><mn>12</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>В</mi><mi>Г</mi></mrow></msub><mo>=</mo><mn>6</mn></mrow></math> Ом. Найдите ток в <math><mrow><msub><mi>R</mi><mrow><mi>Б</mi><mi>В</mi></mrow></msub><mo>=</mo><mn>18</mn></mrow></math> Ом.
+</li><li>
+Замените источник 24 В с резистором 8 Ом источником тока.
+</li><li>
+Две ветви параллельно: 12 В с 4 Ом и 6 В с 2 Ом. Найдите эквивалентный источник.
+</li><li>
+Аккумулятор 12 В, <math><mrow><mi>r</mi><mo>=</mo><mn>0,02</mn></mrow></math> Ом. Какую наибольшую мощность он может отдать и почему так не делают?
+</li></ol>
+<details class="answer"><summary>Ответ. К задачам</summary><div><ol><li>
+От <math><msub><mi>E</mi><mn>1</mn></msub></math>: 1,25 А, от <math><msub><mi>E</mi><mn>2</mn></msub></math>: 0,25 А, вместе 1,5 А.
+</li><li>
+От ЭДС <math><mrow><mn>10</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>15</mn><mo>=</mo><mn>0,667</mn></mrow></math> А, от источника тока <math><mrow><mn>4</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>5</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>15</mn><mo>=</mo><mn>1,333</mn></mrow></math> А, вместе 2 А.
+</li><li>
+2,5 В и 5 кОм.
+</li><li>
+<math><mrow><mn>2,5</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>50</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>55</mn><mo>=</mo><mn>2,27</mn></mrow></math> В.
+</li><li>
+9 В; ток <math><mrow><mn>6</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>100</mn><mo>=</mo><mn>0,06</mn></mrow></math> А, <math><mrow><msub><mi>R</mi><mtext>экв</mtext></msub><mo>=</mo><mn>3</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>0,06</mn><mo>=</mo><mn>50</mn></mrow></math> Ом.
+</li><li>
+50 Ом; <math><mrow><mn>81</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>200</mn><mo>=</mo><mn>0,405</mn></mrow></math> Вт.
+</li><li>
+<math><msub><mi>U</mi><mtext>хх</mtext></msub></math><wbr/><math><mo form="infix">=</mo><mn>12</mn><mo>−</mo><mn>6,667</mn></math><wbr/><math><mo form="infix">=</mo><mn>5,333</mn></math> В, <math><mrow><msub><mi>R</mi><mtext>экв</mtext></msub><mo>=</mo><mn>3,6</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>7,6</mn></mrow></math> Ом, <math><mrow><mi>I</mi><mo>=</mo><mn>0,208</mn></mrow></math> А.
+</li><li>
+3 А с параллельным резистором 8 Ом.
+</li><li>
+<math><mrow><mn>3</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>6</mn></mrow></math> А и 1,333 Ом, то есть 8 В и 1,333 Ом.
+</li><li>
+1800 Вт при токе 300 А. Столько же выделится внутри, аккумулятор перегреется.
+</li></ol></div></details>
+<h2 id="6-chastye-oshibki"><span id="b-s12"></span>6. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#6-chastye-oshibki">#</a></h2>
+<ul><li>
+<math><msub><mi>U</mi><mtext>хх</mtext></msub></math> <strong>посчитали с подключённой нагрузкой.</strong> Сначала нагрузку вынимают.
+</li><li>
+<strong>При поиске</strong> <math><msub><mi>R</mi><mtext>экв</mtext></msub></math> <strong>источники оставили включёнными.</strong> Омметр не работает в схеме под напряжением, и формулы тоже.
+</li><li>
+<strong>Смотрят на сопротивление со стороны источника, а не выводов.</strong> Нужно «встать» на выводы нагрузки и смотреть внутрь.
+</li><li>
+<strong>Перепутали знаки частичных токов.</strong> Стрелки рисуют один раз для исходной схемы, частичные токи сравнивают с ними.
+</li></ul>
+<h2 id="7-istochniki"><span id="b-s13"></span>7. Источники<a aria-label="Ссылка на раздел" class="hl" href="#7-istochniki">#</a></h2>
+<ul><li>
+<a href="https://www.allaboutcircuits.com/textbook/direct-current/" rel="noopener noreferrer" target="_blank">Lessons in Electric Circuits, том 1</a>, глава 10: Superposition, Thevenin, Norton, Maximum Power Transfer. На английском.
+</li><li>
+Бессонов Л. А. Теоретические основы электротехники. Электрические цепи. Разделы о методе наложения и методе эквивалентного генератора.
+</li></ul>
+<footer class="lf"><button type="button" class="done" data-done="m13/6.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m13/5.html"><small>Назад</small>Контурные токи и узловые потенциалы</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-metod-nalozheniya">1. Метод наложения</a></li><li class="l2"><a href="#ideya">Идея</a></li><li class="l2"><a href="#primer-1-dva-istochnika">Пример 1. Два источника</a></li><li class="l1"><a href="#2-ekvivalentnyy-istochnik">2. Эквивалентный источник</a></li><li class="l2"><a href="#ideya-2">Идея</a></li><li class="l2"><a href="#kak-nayti-dva-chisla">Как найти два числа</a></li><li class="l2"><a href="#primer-2-delitel">Пример 2. Делитель</a></li><li class="l2"><a href="#primer-3-tok-v-diagonali-mosta">Пример 3. Ток в диагонали моста</a></li><li class="l1"><a href="#3-istochnik-toka-vmesto-istochnika-eds">3. Источник тока вместо источника ЭДС</a></li><li class="l1"><a href="#4-kogda-nagruzka-poluchaet-bolshe-vsego-moschnosti">4. Когда нагрузка получает больше всего мощности</a></li><li class="l1"><a href="#5-zadachi">5. Задачи</a></li><li class="l1"><a href="#6-chastye-oshibki">6. Частые ошибки</a></li><li class="l1"><a href="#7-istochniki">7. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

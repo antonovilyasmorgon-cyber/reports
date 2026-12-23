@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.7 Большой проект, этапы 1-3: задача, питание, микроконтроллер · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="9.7 Большой проект, этапы 1-3: задача, питание, микроконтроллер">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">09 Altium и платы</a><p>Уровень 1: основы</p><ol><li data-l="m09/1.html"><a href="../m09/1.html"><span>9.1</span>Как читать схему и зачем нужна каждая деталь</a></li><li data-l="m09/2.html"><a href="../m09/2.html"><span>9.2</span>Делители и фильтры: что это, зачем и как считать</a></li><li data-l="m09/3.html"><a href="../m09/3.html"><span>9.3</span>Altium с нуля: проект, библиотеки, схема</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m09/4.html"><a href="../m09/4.html"><span>9.4</span>Расстановка: где и почему стоит каждая деталь</a></li><li data-l="m09/5.html"><a href="../m09/5.html"><span>9.5</span>Правила и трассировка: ширина, зазоры, земля, пары</a></li><li data-l="m09/6.html"><a href="../m09/6.html"><span>9.6</span>Проверка и заказ: DRC, Gerber, BOM</a></li><li data-l="m09/10.html"><a href="../m09/10.html"><span>9.10</span>Плата, которую легко собрать и проверить: DFM, контрольные точки, панели</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m09/7.html"><a href="../m09/7.html" aria-current="page"><span>9.7</span>Большой проект, этапы 1-3: задача, питание, микроконтроллер</a></li><li data-l="m09/8.html"><a href="../m09/8.html"><span>9.8</span>Большой проект, этапы 4-6: CAN, RS-485, USB, память, Ethernet</a></li><li data-l="m09/9.html"><a href="../m09/9.html"><span>9.9</span>Большой проект, этапы 7-9: плата, ошибки и третья версия</a></li><li data-l="m09/11.html"><a href="../m09/11.html"><span>9.11</span>Четыре слоя, корпуса QFN и BGA, антенна Wi-Fi</a></li></ol><p>Дополнительно</p><ol><li data-l="m09/luchshie-gaydy-po-razvodke.html"><a href="../m09/luchshie-gaydy-po-razvodke.html"><span>+</span>Лучшие гайды по разводке плат: что читать и когда</a></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">Altium и платы</a><span>9.7</span><span class="lv" title="Уровень 3: продвинутый"><span class="vh">Уровень 3</span><i class="on"></i><i class="on"></i><i class="on"></i></span><span>25 мин чтения</span></p>
+<h1>Большой проект, этапы 1-3: задача, питание, микроконтроллер</h1><dl class="pass"><div><dt>Что нужно знать до урока</dt><dd>уроки <a href="../m09/1.html">9.1</a>, <a href="../m09/2.html">9.2</a> и <a href="../m09/5.html">9.5</a></dd></div><div><dt>Что получится</dt><dd>требования, блок-схема, расчёт питания и схема обвязки STM32F407</dd></div><div><dt>Проект</dt><dd>CNCU-01, конвертер Ethernet-CAN, исходники Altium, GPL-3.0</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#chto-my-razbiraem-i-zachem">Что мы разбираем и зачем</a></li><li class="l1"><a href="#etap-1-snachala-zadacha">Этап 1. Сначала задача</a></li><li class="l2"><a href="#s-chego-vse-nachalos">С чего всё началось</a></li><li class="l2"><a href="#trebovaniya-prevraschayutsya-v-detali">Требования превращаются в детали</a></li><li class="l2"><a href="#blok-shema">Блок-схема</a></li><li class="l1"><a href="#etap-2-pitanie">Этап 2. Питание</a></li><li class="l2"><a href="#shag-1-skolko-toka-nuzhno">Шаг 1: сколько тока нужно</a></li><li class="l2"><a href="#shag-2-pochemu-dva-preobrazovatelya">Шаг 2: почему два преобразователя</a></li><li class="l2"><a href="#shag-3-vhod-i-zaschita">Шаг 3: вход и защита</a></li><li class="l2"><a href="#shag-4-proveryaem-zaschitu-chislami">Шаг 4: проверяем защиту числами</a></li><li class="l2"><a href="#shag-5-lm2596">Шаг 5: LM2596</a></li><li class="l2"><a href="#shag-6-lm1117-i-nagrev">Шаг 6: LM1117 и нагрев</a></li><li class="l2"><a href="#shag-7-vtoroy-istochnik-usb">Шаг 7: второй источник, USB</a></li><li class="l2"><a href="#proverka-etapa-na-stole">Проверка этапа на столе</a></li><li class="l1"><a href="#etap-3-mikrokontroller">Этап 3. Микроконтроллер</a></li><li class="l2"><a href="#snachala-raspredelit-vyvody">Сначала распределить выводы</a></li><li class="l2"><a href="#pitanie-mikrokontrollera">Питание микроконтроллера</a></li><li class="l2"><a href="#kvarcy">Кварцы</a></li><li class="l2"><a href="#sbros-i-zagruzka">Сброс и загрузка</a></li><li class="l2"><a href="#otladochnyy-razem">Отладочный разъём</a></li><li class="l2"><a href="#proverka-etapa-na-stole-2">Проверка этапа на столе</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
+<h2 id="chto-my-razbiraem-i-zachem"><span id="b-s1"></span>Что мы разбираем и зачем<a aria-label="Ссылка на раздел" class="hl" href="#chto-my-razbiraem-i-zachem">#</a></h2>
+<p>Это плата 86 × 80 мм. На ней STM32F407, Ethernet, CAN, RS-485 или RS-232, USB, карта памяти и ещё две микросхемы памяти. Всего 172 детали. Её сделал инженер Михаил Бережанов, выложил исходники и написал <a href="https://habr.com/ru/post/464043/" rel="noopener noreferrer" target="_blank">статью о первой версии</a> вместе с ошибками.</p>
+<figure id="p-32d17b2a"><img alt="Вся схема проекта на одном листе. Она уже разбита на рамки, каждая рамка это один узел" decoding="async" height="1139" loading="lazy" src="../img/32d17b2a121c32.webp" style="max-width:min(100%,771px)" width="1800"/><figcaption>Рис. 9.7.1. Вся схема проекта на одном листе. Она уже разбита на рамки, каждая рамка это один узел<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p>Если открыть такую схему сразу целиком, она пугает. Но никто не рисует её за один раз. Её собирают из маленьких узлов, и каждый узел можно понять отдельно. Мы пройдём проект в том порядке, в каком его стоит делать самому.</p>
+<p class="tcap">Таблица 9.7.1. Девять этапов проекта</p>
+<div class="tw"><table><thead><tr><th>Этап</th><th>Что появляется</th><th>Когда этап закончен</th></tr></thead><tbody><tr><td>1</td><td>Требования и блок-схема</td><td>Ясно, что плата умеет и чего не умеет</td></tr><tr><td>2</td><td>Питание</td><td>Посчитаны токи, нагрев и защита</td></tr><tr><td>3</td><td>Микроконтроллер</td><td>Плата может запуститься и прошиться</td></tr><tr><td>4</td><td>CAN, RS-485, RS-232</td><td>Плата говорит с внешним оборудованием</td></tr><tr><td>5</td><td>USB, память, индикация</td><td>Есть связь с ПК и журнал</td></tr><tr><td>6</td><td>Ethernet</td><td>Плата видна в сети</td></tr><tr><td>7</td><td>Расстановка</td><td>Каждая деталь на своём месте</td></tr><tr><td>8</td><td>Трассировка</td><td>DRC без ошибок</td></tr><tr><td>9</td><td>Запуск, ошибки, новая версия</td><td>Список исправлений закрыт</td></tr></tbody></table></div>
+<p>В этом уроке этапы 1-3, дальше идут уроки 9.8 и 9.9.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Что проверено</p><p>Схему и плату мы прочитали из исходных файлов Altium и измерили программой. Числа в расчётах получены по формулам и даташитам. Сам прибор мы не собирали и не измеряли.</p></aside>
+<h2 id="etap-1-snachala-zadacha"><span id="b-s2"></span>Этап 1. Сначала задача<a aria-label="Ссылка на раздел" class="hl" href="#etap-1-snachala-zadacha">#</a></h2>
+<h3 id="s-chego-vse-nachalos">С чего всё началось<a aria-label="Ссылка на раздел" class="hl" href="#s-chego-vse-nachalos">#</a></h3>
+<p>Автору нужно было связать оборудование с шиной CAN и компьютерную сеть. Купленный готовый прибор не заработал. Осциллограф показал почему: вместо кадров CAN он выдавал в линию обычные биты UART. Поэтому решили делать свой.</p>
+<p>Из этой истории полезен один вывод. Требование «есть CAN» ничего не значит. Требование «кадры CAN 2.0B, до 1 Мбит/с, с аппаратным контроллером» можно проверить.</p>
+<h3 id="trebovaniya-prevraschayutsya-v-detali">Требования превращаются в детали<a aria-label="Ссылка на раздел" class="hl" href="#trebovaniya-prevraschayutsya-v-detali">#</a></h3>
+<p class="tcap">Таблица 9.7.2. От требования к решению</p>
+<div class="tw"><table><thead><tr><th>Требование</th><th>Решение</th><th>Почему так</th></tr></thead><tbody><tr><td>Питание 12-24 В</td><td>Импульсный LM2596, потом LM1117</td><td>С 24 В линейный стабилизатор сгорит от нагрева</td></tr><tr><td>CAN и Ethernet в одном МК</td><td>STM32F407</td><td>Внутри есть и CAN, и Ethernet MAC. У F103C8 и F446 Ethernet нет</td></tr><tr><td>Хранить журнал</td><td>Flash 2 МБ, позже microSD</td><td>Во внутренней памяти МК мало места и мало циклов записи</td></tr><tr><td>Не больше 86 × 80 мм</td><td>2 слоя, детали 0603 и 0805</td><td>Ещё можно паять руками</td></tr><tr><td>От -40 до +85 °C</td><td>Детали с индексом I</td><td>Обычные рассчитаны на 0-70 °C</td></tr></tbody></table></div>
+<p>Последнюю строку легко забыть. Один обычный кварц или разъём не на тот диапазон, и вся плата уже не соответствует требованиям.</p>
+<h3 id="blok-shema">Блок-схема<a aria-label="Ссылка на раздел" class="hl" href="#blok-shema">#</a></h3>
+<p>Блок-схему рисуют до Altium, можно на бумаге. На ней только блоки и названия связей.</p>
+<figure><img alt="Блок-схема CNCU-01. Цветом показаны этапы" decoding="async" height="990" loading="lazy" src="../img/2b8d4238b57f47.webp" style="max-width:min(100%,771px)" width="1800"/><figcaption>Рис. 9.7.2. Блок-схема CNCU-01. Цветом показаны этапы</figcaption></figure>
+<p>По блок-схеме сразу видны три вещи: сколько нужно питаний, какие интерфейсы займёт МК и какие разъёмы встанут на край платы. Если тут чего-то не хватает, исправление стоит одну минуту. На готовой плате оно стоит новую плату.</p>
+<aside class="co co-tip"><p class="co-t">Совет. Как начать свой проект</p><p>Выпишите требования числами: напряжение, ток, скорость, размер, температура, количество. Рядом с каждым напишите, как вы его проверите. Если проверить нельзя, требование надо переписать.</p></aside>
+<h2 id="etap-2-pitanie"><span id="b-s6"></span>Этап 2. Питание<a aria-label="Ссылка на раздел" class="hl" href="#etap-2-pitanie">#</a></h2>
+<p>Питание делают первым, потому что от него зависит всё остальное. Если напряжение неверное, искать ошибки дальше бессмысленно.</p>
+<h3 id="shag-1-skolko-toka-nuzhno">Шаг 1: сколько тока нужно<a aria-label="Ссылка на раздел" class="hl" href="#shag-1-skolko-toka-nuzhno">#</a></h3>
+<p>Считают с конца. Сначала токи всех потребителей, потом потери, потом вход. Автор подписал ток прямо на схеме рядом с каждым узлом. Это хорошая привычка, повторите её.</p>
+<figure><img alt="Дерево питания по числам автора" decoding="async" height="690" loading="lazy" src="../img/cf4ec2670b960b.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 9.7.3. Дерево питания по числам автора</figcaption></figure>
+<div class="code"><div class="code-h"><span>Расчёт снизу вверх</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Ток 3,3 В:              0,545 А
+LM1117 линейный, значит на входе 5 В тот же ток: 0,545 А
+Плюс пищалка 0,08 А и запас: около 0,65 А
+Мощность на 5 В:        5 × 0,65 = 3,25 Вт
+КПД LM2596 примем 80 %: 3,25 / 0,8 = 4,1 Вт на входе
+Ток от 24 В:            4,1 / 23 = 0,18 А</code></pre></div>
+<p>Обратите внимание: от 24 В плата берёт меньше тока, чем отдаёт на 5 В. Импульсный преобразователь меняет напряжение на ток. Линейный так не умеет, у него ток на входе и выходе одинаковый, а лишнее уходит в тепло.</p>
+<h3 id="shag-2-pochemu-dva-preobrazovatelya">Шаг 2: почему два преобразователя<a aria-label="Ссылка на раздел" class="hl" href="#shag-2-pochemu-dva-preobrazovatelya">#</a></h3>
+<p>Попробуем поставить один линейный стабилизатор с 24 В на 3,3 В. Потери: (24 - 3,3) × 0,545 = 11,3 Вт. Маленький корпус рассеивает около ватта. Значит, нужен импульсный.</p>
+<p>А почему не сделать 3,3 В сразу импульсным? Можно. Но здесь нужны и 5 В, для пищалки и внешних модулей. А LM1117 после LM2596 ещё и сглаживает пульсации.</p>
+<h3 id="shag-3-vhod-i-zaschita">Шаг 3: вход и защита<a aria-label="Ссылка на раздел" class="hl" href="#shag-3-vhod-i-zaschita">#</a></h3>
+<figure id="p-e62de11a"><img alt="Входная часть: предохранитель, резистор, защитный диод, диод от переполюсовки" decoding="async" height="998" loading="lazy" src="../img/e62de11aff61f3.webp" style="max-width:min(100%,544px)" width="1650"/><figcaption>Рис. 9.7.4. Входная часть: предохранитель, резистор, защитный диод, диод от переполюсовки<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p class="tcap">Таблица 9.7.3. Зачем каждая деталь на входе</p>
+<div class="tw"><table><thead><tr><th>Деталь</th><th>Что делает</th><th>Что будет без неё</th></tr></thead><tbody><tr><td>F1, MF-SM075</td><td>Самовосстанавливающийся предохранитель, держит 0,75 А</td><td>При замыкании на плате сгорят дорожки или блок питания</td></tr><tr><td>R4, 2,2 Ом 2 Вт</td><td>Ограничивает бросок тока и помогает TVS</td><td>Искра в разъёме, просадка у источника</td></tr><tr><td>VD1, SM15T39CA</td><td>TVS-диод: открывается при всплеске и берёт его на себя</td><td>Всплеск от реле или длинного кабеля дойдёт до LM2596</td></tr><tr><td>VD3, VS-30BQ040</td><td>Диод Шоттки: пропускает ток только в одну сторону</td><td>Перепутали провода, плата сгорела</td></tr><tr><td>C6 100 нФ, C7 220 мкФ 50 В</td><td>Запас энергии для импульсов LM2596</td><td>Преобразователь работает неустойчиво и шумит</td></tr></tbody></table></div>
+<p><strong>Бросок тока.</strong> В момент включения C7 пуст и ведёт себя как замыкание. Ток ограничивает только R4: 24 / 2,2 = 11 А. Через 2,2 × 220 мкФ = 0,48 мс он спадает почти втрое. Без R4 ток ограничивали бы только провода, это десятки ампер.</p>
+<p><strong>Цена R4 при низком входе.</strong> Чем меньше напряжение, тем больше ток, и потери растут.</p>
+<p class="tcap">Таблица 9.7.4. Что остаётся преобразователю</p>
+<div class="tw"><table><thead><tr><th>Вход</th><th>Ток</th><th>Падение на R4</th><th>Нагрев R4</th><th>На ножке VIN</th></tr></thead><tbody><tr><td>24 В</td><td>0,18 А</td><td>0,4 В</td><td>0,07 Вт</td><td>23,2 В</td></tr><tr><td>12 В</td><td>0,38 А</td><td>0,8 В</td><td>0,3 Вт</td><td>10,7 В</td></tr><tr><td>9 В</td><td>0,55 А</td><td>1,2 В</td><td>0,7 Вт</td><td>7,3 В</td></tr></tbody></table></div>
+<p>LM2596-5.0 по даташиту требует не меньше 7 В. Значит, при полной нагрузке 9 В это нижняя граница, запаса почти нет. А 12 В работают спокойно. Предохранитель тоже греется и в жару срабатывает раньше: при +85 °C его 0,75 А уже не выполняются, порог надо смотреть в таблице даташита.</p>
+<p><strong>Почему у TVS буква C.</strong> Буквы CA означают двунаправленный: он одинаково держит оба знака. VD1 стоит до диода VD3, и при переполюсовке он не откроется. Однонаправленный открылся бы и сжёг предохранитель. Для самовосстанавливающегося F1 это тоже рабочий вариант, но здесь выбран спокойный.</p>
+<h3 id="shag-4-proveryaem-zaschitu-chislami">Шаг 4: проверяем защиту числами<a aria-label="Ссылка на раздел" class="hl" href="#shag-4-proveryaem-zaschitu-chislami">#</a></h3>
+<p>На схеме написано «Vin 40V max». Проверим.</p>
+<figure><img alt="Напряжения на одной шкале" decoding="async" height="495" loading="lazy" src="../img/1ebbc5193c4258.webp" style="max-width:min(100%,725px)" width="1650"/><figcaption>Рис. 9.7.5. Напряжения на одной шкале</figcaption></figure>
+<ul><li>
+До 33,3 В TVS закрыт. Это его рабочее напряжение.
+</li><li>
+Около 37-41 В он начинает открываться. Значит, подавать 40 В постоянно нельзя: диод перегреется.
+</li><li>
+При полном импульсе 143 А на нём будет 69,7 В, а LM2596 выдерживает не больше 45 В.
+</li></ul>
+<p>При слабом всплеске всё хорошо: часть напряжения падает на R4, TVS держит около 40 В. При сильном LM2596 может погибнуть раньше, чем TVS его спасёт. Просто взять TVS пониже трудно: источник 24 В с допуском 20 % это уже 28,8 В, а диод на 28 В при своём предельном импульсе тоже даёт около 45 В.</p>
+<aside class="co co-tip"><p class="co-t">Совет. Как сделать лучше</p><p>Взять преобразователь с запасом. Например, <a href="https://www.ti.com/product/TPS54360" rel="noopener noreferrer" target="_blank">TPS54360</a> работает от 4,5 до 60 В и выдерживает 65 В. Тогда между TVS и микросхемой появляется настоящий зазор. Это первое предложение в нашу третью версию.</p></aside>
+<h3 id="shag-5-lm2596">Шаг 5: LM2596<a aria-label="Ссылка на раздел" class="hl" href="#shag-5-lm2596">#</a></h3>
+<figure id="p-a03c9801"><img alt="Преобразователь 5 В и стабилизатор 3,3 В" decoding="async" height="735" loading="lazy" src="../img/a03c98011b2e93.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 9.7.6. Преобразователь 5 В и стабилизатор 3,3 В<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p>Внутри LM2596 стоит ключ, который открывается 150 тысяч раз в секунду. Когда он открыт, ток идёт из входа через дроссель L1 и растёт. Когда закрыт, дроссель поддерживает ток через диод VD6. На выходе получается среднее значение.</p>
+<div class="code"><div class="code-h"><span>Пульсация тока в дросселе, вход 23,2 В</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>D  = 5 / 23,2 = 0,22           доля времени, когда ключ открыт
+ΔI = (23,2 - 5) × 0,22 / (150000 × 68 мкГн) = 0,38 А
+Пик тока = 0,65 + 0,38 / 2 = 0,84 А</code></pre></div>
+<ul><li>
+<strong>L1, 68 мкГн.</strong> Ток насыщения должен быть больше пика 0,84 А с запасом. Если дроссель насытится, его индуктивность пропадёт и ток резко подскочит.
+</li><li>
+<strong>VD6, SS34.</strong> Шоттки, 3 А и 40 В. Обычный диод вроде 1N4007 здесь нельзя: он слишком медленный.
+</li><li>
+<strong>C13, 220 мкФ.</strong> Пульсация выхода примерно равна ΔI × ESR. При ESR 0,1 Ом это 38 мВ.
+</li><li>
+<strong>C12 и C14, 100 нФ.</strong> Гасят быстрые иголки, с которыми большой конденсатор не справляется.
+</li><li>
+<strong>R26 и R25.</strong> Запасной вариант. С LM2596-5.0 стоит R26 = 0 Ом, а R25 не паяют. Если купили LM2596-ADJ, ставят 750 и 240 Ом: 1,23 × (1 + 750 / 240) = 5,07 В. Одна плата подходит под две микросхемы. Удобно, когда деталей нет на складе.
+</li></ul>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Комментарий и описание не совпадают</p><p>В проекте у L1 в поле Comment стоит 68 uH, а в описании 330 uH. Человек увидит одно, а закупщик по выгрузке может купить другое. Перед заказом сверяйте номинал, описание и артикул каждой детали.</p></aside>
+<h3 id="shag-6-lm1117-i-nagrev">Шаг 6: LM1117 и нагрев<a aria-label="Ссылка на раздел" class="hl" href="#shag-6-lm1117-i-nagrev">#</a></h3>
+<div class="code"><div class="code-h"><span>Нагрев LM1117 в SOT-223</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>P  = (5 - 3,3) × 0,545 = 0,93 Вт
+ΔT = 0,93 × 61,6 °C/Вт = 57 °C</code></pre></div>
+<p>Число 61,6 °C/Вт взято из <a href="https://www.ti.com/lit/ds/symlink/lm1117.pdf" rel="noopener noreferrer" target="_blank">даташита TI</a>. Оно для стандартной тестовой платы, на вашей будет другое.</p>
+<p class="tcap">Таблица 9.7.5. Температура кристалла LM1117</p>
+<div class="tw"><table><thead><tr><th>Воздух вокруг</th><th>Кристалл</th><th>Вывод</th></tr></thead><tbody><tr><td>25 °C</td><td>82 °C</td><td>Нормально, корпус горячий на ощупь</td></tr><tr><td>60 °C</td><td>117 °C</td><td>Почти предел</td></tr><tr><td>85 °C</td><td>142 °C</td><td>Больше 125 °C, так нельзя</td></tr></tbody></table></div>
+<p>Требование «до +85 °C» при полной нагрузке не выполняется. На столе вы этого не заметите. Выходы: снизить ток, дать больше меди под корпусом или поставить второй импульсный преобразователь с 5 на 3,3 В.</p>
+<p><strong>Почему C19 танталовый.</strong> LM1117 просит на выходе не меньше 10 мкФ с ESR от 0,3 до 22 Ом. У керамики ESR около 0,01 Ом. С одной керамикой такой старый стабилизатор может начать генерировать. Новые LDO обычно рассчитаны на керамику, но это надо читать в даташите каждого.</p>
+<h3 id="shag-7-vtoroy-istochnik-usb">Шаг 7: второй источник, USB<a aria-label="Ссылка на раздел" class="hl" href="#shag-7-vtoroy-istochnik-usb">#</a></h3>
+<p>Плату можно питать и от USB, через диод VD4. Он не даёт току с 5 В платы уйти в компьютер. Но на диоде теряется около 0,4 В, остаётся 4,6 В. LM1117 нужен запас 1,2 В, при больших токах до 1,4 В. Получается 3,2-3,4 В: на грани. К тому же порт USB 2.0 обещает 500 мА, а полная плата просит больше. Поэтому от USB её стоит только прошивать и настраивать.</p>
+<h3 id="proverka-etapa-na-stole">Проверка этапа на столе<a aria-label="Ссылка на раздел" class="hl" href="#proverka-etapa-na-stole">#</a></h3>
+<ol><li>
+Впаяйте только питание. Микроконтроллер пока не ставьте.
+</li><li>
+Прозвоните выходы 5 В и 3,3 В на землю. Писка быть не должно.
+</li><li>
+Лабораторный блок: 12 В, ограничение тока 100 мА. Включите.
+</li><li>
+Измерьте 5 В и 3,3 В. Допуск ±5 %.
+</li><li>
+Нагрузите 5 В резистором 10 Ом на 5 Вт, это 0,5 А. Ограничение поднимите до 0,5 А. Напряжение не должно просесть.
+</li><li>
+Через пять минут проверьте нагрев LM1117, LM2596, R4.
+</li></ol>
+<p>Только после этого паяйте остальное. Так вы не сожжёте микроконтроллер из-за ошибки в питании.</p>
+<h2 id="etap-3-mikrokontroller"><span id="b-s15"></span>Этап 3. Микроконтроллер<a aria-label="Ссылка на раздел" class="hl" href="#etap-3-mikrokontroller">#</a></h2>
+<h3 id="snachala-raspredelit-vyvody">Сначала распределить выводы<a aria-label="Ссылка на раздел" class="hl" href="#snachala-raspredelit-vyvody">#</a></h3>
+<p>До рисования схемы откройте CubeMX, выберите чип и включите все нужные блоки. CubeMX сразу покажет конфликты. Вот что получилось в этом проекте.</p>
+<p class="tcap">Таблица 9.7.6. Кто занял выводы STM32F407VET6</p>
+<div class="tw"><table><thead><tr><th>Блок</th><th>Выводы</th><th>Замечание</th></tr></thead><tbody><tr><td>Ethernet RMII</td><td>PA1, PA2, PA7, PC1, PC4, PC5, PB11, PB12, PB13</td><td>В корпусе на 100 ножек других вариантов нет</td></tr><tr><td>SPI1</td><td>PA5, PA6, PB5</td><td>MOSI обычно PA7, но её занял Ethernet, поэтому PB5</td></tr><tr><td>CAN1</td><td>PA11, PA12</td><td>Это же ножки USB. Поэтому USB сделан отдельной микросхемой</td></tr><tr><td>SDIO</td><td>PC8-PC12, PD2</td><td>Только эти ножки</td></tr><tr><td>USART1, 2, 3</td><td>PA9/PA10, PD5/PD6, PD8/PD9</td><td>ПК, RS-485, запасной разъём</td></tr><tr><td>Отладка</td><td>PA13, PA14, PA15, PB3, PB4</td><td>Не занимать ничем другим</td></tr><tr><td>Свободные функции</td><td>светодиоды PE3-PE5, пищалка PA3, переключатели PC6, PC7, PD10-PD15</td><td>Их можно двигать ради удобной трассировки</td></tr></tbody></table></div>
+<p>Правило простое. Сначала ставят блоки без выбора (Ethernet, SDIO), потом блоки с вариантами (SPI, UART, CAN), в конце обычные GPIO.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему не взяли встроенный USB</p><p>CAN1 можно было вывести на PB8/PB9 или PD0/PD1, тогда PA11 и PA12 остались бы для USB. Автор взял FT230XS. Плюс: виртуальный COM-порт работает сразу, даже если прошивка зависла. Минус: лишняя микросхема.</p></aside>
+<h3 id="pitanie-mikrokontrollera">Питание микроконтроллера<a aria-label="Ссылка на раздел" class="hl" href="#pitanie-mikrokontrollera">#</a></h3>
+<figure id="p-a7a18d95"><img alt="Питание STM32F407: шесть VDD, VDDA, VREF+ и VBAT" decoding="async" height="794" loading="lazy" src="../img/a7a18d95c5903c.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 9.7.7. Питание STM32F407: шесть VDD, VDDA, VREF+ и VBAT<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<ul><li>
+<strong>Шесть ножек VDD, шесть конденсаторов 100 нФ.</strong> По одному на каждую, вплотную к ножке. Причина разобрана в уроке <a href="../m09/1.html">9.1</a>.
+</li><li>
+<strong>L2 и C26, C30 на VDDA.</strong> Фильтр для аналоговой части. Его расчёт и опасность резонанса есть в уроке <a href="../m09/2.html">9.2</a>.
+</li><li>
+<strong>R27 47 Ом и C25, C29 на VREF+.</strong> Ещё один фильтр, для опорного напряжения АЦП.
+</li><li>
+<strong>VD7 и батарейка J1 на VBAT.</strong> В BAT54C два диода с общим катодом. Работает тот, на котором больше напряжение. Плата включена, питают 3,3 В. Выключена, часы идут от батарейки.
+</li><li>
+<strong>C32 и C34 по 2,2 мкФ на VCAP.</strong> Внутри F407 есть свой стабилизатор 1,2 В для ядра. Эти конденсаторы нужны ему. Без них чип не запустится. Подавать туда напряжение нельзя.
+</li></ul>
+<p>У STM32F103 выводов VCAP нет, у F446 в корпусе Nucleo он один. Поэтому список конденсаторов всегда берут из документа для своего чипа. Для F4 это <a href="https://www.st.com/resource/en/application_note/an4488-getting-started-with-stm32f4xxxx-mcu-hardware-development-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">AN4488</a>.</p>
+<h3 id="kvarcy">Кварцы<a aria-label="Ссылка на раздел" class="hl" href="#kvarcy">#</a></h3>
+<figure id="p-2eaa821a"><img alt="Кварц 8 МГц, сброс, BOOT0 и VCAP" decoding="async" height="1250" loading="lazy" src="../img/2eaa821af180cf.webp" style="max-width:min(100%,544px)" width="1500"/><figcaption>Рис. 9.7.8. Кварц 8 МГц, сброс, BOOT0 и VCAP<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p><strong>BQ2, 8 МГц.</strong> По 22 пФ с каждой стороны. Вместе с ёмкостью дорожек около 4 пФ кварц видит 22 / 2 + 4 = 15 пФ. Это число сравнивают с CL из даташита кварца. В первой версии автор ошибся с этими конденсаторами, кварц не запустился, и МК работал от внутреннего генератора.</p>
+<p><strong>BQ1, 32 768 Гц, для часов.</strong> Здесь проверим запас генератора. ST в <a href="https://www.st.com/resource/en/application_note/an2867-oscillator-design-guide-for-stm8afals-and-stm32-microcontrollers-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">AN2867</a> даёт формулу: сколько усиления нужно кварцу, чтобы начать колебания.</p>
+<div class="code"><div class="code-h"><span>Запас усиления для часового кварца FC-135</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>gкрит = 4 × ESR × (2π × F)² × (C0 + CL)²
+ESR = 70 кОм, C0 = 1 пФ, F = 32768 Гц
+
+CL = 12,5 пФ:  gкрит = 2,2 мкА/В,  запас 2,8 / 2,2 = 1,3
+CL = 7 пФ:     gкрит = 0,76 мкА/В, запас 2,8 / 0,76 = 3,7</code></pre></div>
+<p>Число 2,8 мкА/В это усиление генератора LSE в STM32F407. Запас должен быть не меньше 3, лучше 5. В проекте стоит кварц на 12,5 пФ, запас 1,3. Часы могут идти на столе и остановиться на морозе или на другом экземпляре. Инженер ST на <a href="https://community.st.com/t5/stm32-mcus-products/rtc-oscillator-stm32f407/td-p/709197" rel="noopener noreferrer" target="_blank">форуме</a> прямо пишет, что кварц 12,5 пФ с F407 работать не будет, и советует 6 пФ.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Часовой кварц выбирают только по частоте</p><p>В магазине все кварцы 32 768 Гц выглядят одинаково. Для F407 нужен CL 6-7 пФ. Нагрузочные конденсаторы тогда тоже другие: 2 × (7 - 3) = 8 пФ.</p></aside>
+<h3 id="sbros-i-zagruzka">Сброс и загрузка<a aria-label="Ссылка на раздел" class="hl" href="#sbros-i-zagruzka">#</a></h3>
+<p><strong>NRST.</strong> R31 100 кОм тянет вверх, C36 100 нФ не пускает короткие помехи, S1 замыкает на землю. Внутри чипа уже есть подтяжка около 40 кОм, поэтому номинал R31 не важен. А вот C36 нужен обязательно.</p>
+<p><strong>BOOT0.</strong> Ножка идёт через R29 10 кОм на разъём X8, где перемычкой выбирают 0 или 1. Постоянного резистора на землю нет. Сняли перемычку, и ножка висит в воздухе. Чип может запустить не вашу программу, а системный загрузчик. Лучше добавить 10 кОм с BOOT0 на землю: тогда без перемычки плата всегда грузится нормально.</p>
+<h3 id="otladochnyy-razem">Отладочный разъём<a aria-label="Ссылка на раздел" class="hl" href="#otladochnyy-razem">#</a></h3>
+<figure id="p-dbe95edc"><img alt="Разъёмы SWD/JTAG, выбор загрузки и запасной UART" decoding="async" height="1125" loading="lazy" src="../img/dbe95edccccacd.webp" style="max-width:min(100%,453px)" width="1500"/><figcaption>Рис. 9.7.9. Разъёмы SWD/JTAG, выбор загрузки и запасной UART<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p>Для прошивки хватает четырёх проводов: SWDIO, SWCLK, GND и 3V3. Пятый, NRST, выручает, когда программа отключила отладку. Здесь на X9 его нет, и программатор не может сам держать сброс, приходится нажимать S1 руками. В своей плате добавьте NRST. SWO тоже полезен: через него выводят отладочный текст, не занимая UART.</p>
+<h3 id="proverka-etapa-na-stole-2">Проверка этапа на столе<a aria-label="Ссылка на раздел" class="hl" href="#proverka-etapa-na-stole-2">#</a></h3>
+<ol><li>
+Впаяйте МК и его обвязку. Прозвоните 3,3 В на землю.
+</li><li>
+Включите с ограничением 150 мА. Измерьте VCAP: должно быть около 1,2 В.
+</li><li>
+Подключите ST-LINK, откройте STM32CubeProgrammer. Чип должен ответить.
+</li><li>
+Прошейте мигание светодиодом от внутреннего HSI.
+</li><li>
+Переключите тактирование на кварц 8 МГц. Если зависло, виноваты кварц или его конденсаторы.
+</li><li>
+Включите LSE и проверьте флаг LSERDY. Повторите после охлаждения платы.
+</li></ol>
+<aside class="co co-task"><p class="co-t">Задание. Задание</p><ol><li>
+Ваша плата берёт 0,3 А от 3,3 В. Сколько ватт потеряет LM1117 при входе 5 В? Насколько он нагреется?
+</li><li>
+Почему SPI1 MOSI здесь на PB5, а не на PA7?
+</li><li>
+Вход изменили на 12 В ± 10 %, других источников не будет. Какие детали входа можно заменить и на что?
+</li><li>
+На плату не ставят батарейку. Что делать с VBAT?
+</li><li>
+Нарисуйте блок-схему и дерево питания для своего устройства.
+</li></ol></aside>
+<details class="answer"><summary>Ответ. Ответы</summary><div><ol><li>
+1,7 × 0,3 = 0,51 Вт, нагрев на 0,51 × 61,6 = 31 °C.
+</li><li>
+PA7 занята сигналом CRS_DV Ethernet, и перенести его в этом корпусе некуда.
+</li><li>
+TVS можно взять с рабочим напряжением 15 В: он ограничит всплеск задолго до 45 В. Конденсатор C7 хватит на 25 В.
+</li><li>
+Соединить с 3,3 В и поставить рядом 100 нФ.
+</li><li>
+Проверьте себя: у каждого блока на дереве подписан ток, а сумма токов сходится.
+</li></ol></div></details>
+<h2 id="istochniki"><span id="b-s22"></span>Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
+<ul><li>
+<a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">CNCU-01</a>, GPL-3.0, и <a href="https://habr.com/ru/post/464043/" rel="noopener noreferrer" target="_blank">статья автора</a>.
+</li><li>
+Даташиты <a href="https://www.ti.com/lit/ds/symlink/lm1117.pdf" rel="noopener noreferrer" target="_blank">LM1117</a>, <a href="https://www.ti.com/product/TPS54360" rel="noopener noreferrer" target="_blank">TPS54360</a>, <a href="https://www.mouser.lt/datasheet/3/97/1/FC_135_en.pdf" rel="noopener noreferrer" target="_blank">FC-135</a>.
+</li><li>
+<a href="https://www.st.com/resource/en/application_note/an4488-getting-started-with-stm32f4xxxx-mcu-hardware-development-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">AN4488</a> (схема для STM32F4), <a href="https://www.st.com/resource/en/application_note/an2867-oscillator-design-guide-for-stm8afals-and-stm32-microcontrollers-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">AN2867</a> (кварцы).
+</li><li>
+Блок-схема, дерево питания и шкала напряжений нарисованы нами.
+</li></ul>
+<footer class="lf"><button type="button" class="done" data-done="m09/7.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m09/6.html"><small>Назад</small>Проверка и заказ: DRC, Gerber, BOM</a><a class="next" href="../m09/8.html"><small>Дальше</small>Большой проект, этапы 4-6: CAN, RS-485, USB, память, Ethernet</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#chto-my-razbiraem-i-zachem">Что мы разбираем и зачем</a></li><li class="l1"><a href="#etap-1-snachala-zadacha">Этап 1. Сначала задача</a></li><li class="l2"><a href="#s-chego-vse-nachalos">С чего всё началось</a></li><li class="l2"><a href="#trebovaniya-prevraschayutsya-v-detali">Требования превращаются в детали</a></li><li class="l2"><a href="#blok-shema">Блок-схема</a></li><li class="l1"><a href="#etap-2-pitanie">Этап 2. Питание</a></li><li class="l2"><a href="#shag-1-skolko-toka-nuzhno">Шаг 1: сколько тока нужно</a></li><li class="l2"><a href="#shag-2-pochemu-dva-preobrazovatelya">Шаг 2: почему два преобразователя</a></li><li class="l2"><a href="#shag-3-vhod-i-zaschita">Шаг 3: вход и защита</a></li><li class="l2"><a href="#shag-4-proveryaem-zaschitu-chislami">Шаг 4: проверяем защиту числами</a></li><li class="l2"><a href="#shag-5-lm2596">Шаг 5: LM2596</a></li><li class="l2"><a href="#shag-6-lm1117-i-nagrev">Шаг 6: LM1117 и нагрев</a></li><li class="l2"><a href="#shag-7-vtoroy-istochnik-usb">Шаг 7: второй источник, USB</a></li><li class="l2"><a href="#proverka-etapa-na-stole">Проверка этапа на столе</a></li><li class="l1"><a href="#etap-3-mikrokontroller">Этап 3. Микроконтроллер</a></li><li class="l2"><a href="#snachala-raspredelit-vyvody">Сначала распределить выводы</a></li><li class="l2"><a href="#pitanie-mikrokontrollera">Питание микроконтроллера</a></li><li class="l2"><a href="#kvarcy">Кварцы</a></li><li class="l2"><a href="#sbros-i-zagruzka">Сброс и загрузка</a></li><li class="l2"><a href="#otladochnyy-razem">Отладочный разъём</a></li><li class="l2"><a href="#proverka-etapa-na-stole-2">Проверка этапа на столе</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

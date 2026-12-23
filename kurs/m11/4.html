@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11.4 Пайка: выводные детали, SMD, снятие детали · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="11.4 Пайка: выводные детали, SMD, снятие детали">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">11 Измерения и ремонт</a><p>Уровень 1: основы</p><ol><li data-l="m11/1.html"><a href="../m11/1.html"><span>11.1</span>Безопасность и мультиметр: напряжение, сопротивление, прозвонка, ток</a></li><li data-l="m11/2.html"><a href="../m11/2.html"><span>11.2</span>Лабораторный блок питания: напряжение, ограничение тока, первое включение</a></li><li data-l="m11/3.html"><a href="../m11/3.html"><span>11.3</span>Проверка деталей, часть 1: резистор, конденсатор, катушка, предохранитель, диод, светодиод</a></li><li data-l="m11/4.html"><a href="../m11/4.html" aria-current="page"><span>11.4</span>Пайка: выводные детали, SMD, снятие детали</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m11/5.html"><a href="../m11/5.html"><span>11.5</span>Осциллограф, часть 1: щуп, масштаб, синхронизация, земля щупа</a></li><li data-l="m11/6.html"><a href="../m11/6.html"><span>11.6</span>Проверка деталей, часть 2: транзистор, стабилизатор, кварц, микросхема</a></li><li data-l="m11/7.html"><a href="../m11/7.html"><span>11.7</span>Логический анализатор: UART, I2C, SPI по байтам</a></li><li data-l="m11/8.html"><a href="../m11/8.html"><span>11.8</span>Осциллограф, часть 2: пульсации, редкий сбой, дребезг, фронты I2C</a></li><li data-l="m11/9.html"><a href="../m11/9.html"><span>11.9</span>Поиск неисправности на плате: порядок по шагам</a></li><li class="soon"><div><span>11.12</span>Рабочее место инженера: защита от статики, генератор сигналов, электронная нагрузка, тепловизор, измеритель LCR</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>11.10</span>Сложные поломки: короткое замыкание, плавающий дефект, перегрев, малые токи</div></li><li class="soon"><div><span>11.11</span>Большая практика: 10 поломок на одной плате</div></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">Измерения и ремонт</a><span>11.4</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>20 мин чтения</span></p>
+<h1>Пайка: выводные детали, SMD, снятие детали</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Урок <a href="../m11/1.html">11.1</a> (прозвонка и сопротивление). Для первого включения после пайки нужен урок <a href="../m11/2.html">11.2</a></dd></div><div><dt>Что вы сможете сделать</dt><dd>Припаять гребёнку к модулю, поставить и снять SMD-деталь, проверить пайку глазами и мультиметром</dd></div><div><dt>Что понадобится</dt><dd>Паяльник с регулировкой температуры, припой с флюсом внутри, жидкий или гелевый флюс, оплётка, пинцет, латунная стружка, очки, спирт, модуль BME280 с гребёнкой, ненужная плата для тренировки</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE. Ножки для G071RB и H743ZI2 сравниваются в разделе 9</dd></div><div><dt>Что проверено</dt><dd>Урок составлен по открытым руководствам, список в конце. Прошивки в уроке нет. На настоящем модуле шаги не выполнялись, числа в таблицах замеров ожидаемые</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-kak-ustroena-payka">1. Как устроена пайка</a></li><li class="l1"><a href="#2-bezopasnost">2. Безопасность</a></li><li class="l1"><a href="#3-instrument">3. Инструмент</a></li><li class="l2"><a href="#3-1-zhalo">3.1. Жало</a></li><li class="l2"><a href="#3-2-pripoy-i-temperatura">3.2. Припой и температура</a></li><li class="l1"><a href="#4-zhalo-dolzhno-blestet">4. Жало должно блестеть</a></li><li class="l1"><a href="#5-vyvodnaya-detal">5. Выводная деталь</a></li><li class="l2"><a href="#5-1-pochemu-vyvod-gnd-ne-payaetsya">5.1. Почему вывод GND не паяется</a></li><li class="l1"><a href="#6-smd-detal-s-dvumya-vyvodami">6. SMD-деталь с двумя выводами</a></li><li class="l1"><a href="#7-mikroshema-s-nozhkami">7. Микросхема с ножками</a></li><li class="l1"><a href="#8-kak-snyat-detal">8. Как снять деталь</a></li><li class="l2"><a href="#8-1-esli-dorozhka-vse-zhe-porvalas">8.1. Если дорожка всё же порвалась</a></li><li class="l1"><a href="#9-praktika-grebenka-na-module-bme280">9. Практика: гребёнка на модуле BME280</a></li><li class="l2"><a href="#9-1-podklyuchenie-posle-proverki">9.1. Подключение после проверки</a></li><li class="l1"><a href="#10-otmyvka">10. Отмывка</a></li><li class="l1"><a href="#11-praktika">11. Практика</a></li><li class="l1"><a href="#12-chastye-oshibki">12. Частые ошибки</a></li><li class="l1"><a href="#13-istochniki">13. Источники</a></li></ol></details>
+<h2 id="1-kak-ustroena-payka"><span id="b-s1"></span>1. Как устроена пайка<a aria-label="Ссылка на раздел" class="hl" href="#1-kak-ustroena-payka">#</a></h2>
+<p>Пайка соединяет два металла третьим, который плавится раньше. Медь вывода и медь площадки остаются твёрдыми. Припой плавится, растекается по ним и сцепляется с поверхностью. Это называется <strong>смачивание</strong>.</p>
+<p>Чтобы припой смочил металл, нужны два условия:</p>
+<ul><li>
+<strong>Металл горячий.</strong> Если горячий только припой, он ляжет каплей сверху и не сцепится.
+</li><li>
+<strong>Металл чистый.</strong> Медь на воздухе покрывается оксидом. Оксид растворяет <strong>флюс</strong>. Он есть внутри паяльной проволоки, а для сложных мест его добавляют отдельно.
+</li></ul>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему сначала греют деталь, а потом дают припой</p><p>Припой течёт туда, где горячо. Если нагреть площадку и вывод, он сам затечёт в зазор. Если расплавить припой на жале и перенести его каплей, флюс успеет выгореть по дороге, а площадка останется холодной. Соединение будет держаться плохо.</p></aside>
+<h2 id="2-bezopasnost"><span id="b-s2"></span>2. Безопасность<a aria-label="Ссылка на раздел" class="hl" href="#2-bezopasnost">#</a></h2>
+<aside class="co co-warn"><p class="co-t">Осторожно. До включения паяльника</p><ol><li>
+Плата отключена от USB и от блока питания, конденсаторы разряжены (урок <a href="../m11/1.html">11.1</a>, раздел 2.3).
+</li><li>
+Паяльник стоит только в подставке. Падает: не ловить.
+</li><li>
+На глазах очки. Откушенные выводы и капли припоя летят в лицо.
+</li><li>
+Окно открыто или работает вытяжка, лицо не над дымом.
+</li><li>
+После работы вымыть руки с мылом. За этим столом не есть.
+</li></ol></aside>
+<p>Дым при пайке идёт в основном от флюса. Британская служба охраны труда HSE пишет, что дым канифольного флюса может вызвать астму, а сам флюс раздражать кожу. Она советует паять при самой низкой рабочей температуре и отводить дым от лица.</p>
+<p>Свинцовый припой опасен тем, что свинец остаётся на пальцах и попадает в рот. Поэтому руки моют и после короткой работы.</p>
+<p><strong>Ожог:</strong> сразу под прохладную проточную воду минут на двадцать. Если ожог большой, глубокий или пострадал глаз, нужен врач.</p>
+<h2 id="3-instrument"><span id="b-s3"></span>3. Инструмент<a aria-label="Ссылка на раздел" class="hl" href="#3-instrument">#</a></h2>
+<figure id="p-2d973ec7"><img alt="Паяльная станция с регулировкой температуры" data-kind="jpg" decoding="async" height="349" loading="lazy" src="../img/2d973ec77ab109.webp" style="max-width:min(100%,408px)" width="793"/><figcaption>Рис. 11.4.1. Паяльная станция с регулировкой температуры<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering" rel="noopener noreferrer" target="_blank">SparkFun, How to Solder</a>, CC BY-SA 4.0</figcaption></figure>
+<p class="tcap">Таблица 11.4.1. Что купить и зачем</p>
+<div class="tw"><table><thead><tr><th>Предмет</th><th>Зачем</th><th>На что смотреть</th></tr></thead><tbody><tr><td>Паяльник с регулировкой</td><td>Держит температуру под нагрузкой</td><td>Сменные жала, подставка</td></tr><tr><td>Припой 0,5-0,8 мм</td><td>Соединяет</td><td>С флюсом внутри, для электроники. Сантехнический с кислотой не годится</td></tr><tr><td>Флюс</td><td>Убирает оксид, помогает припою течь</td><td>«No-clean» (безотмывочный) для начала</td></tr><tr><td>Медная оплётка</td><td>Впитывает лишний припой</td><td>Ширина 2-3 мм</td></tr><tr><td>Отсос</td><td>Убирает припой из отверстий</td><td>Нужен для выводных деталей</td></tr><tr><td>Латунная стружка</td><td>Чистит жало</td><td>Охлаждает жало меньше, чем мокрая губка</td></tr><tr><td>Пинцет с тонкими концами</td><td>Держит SMD</td><td>Немагнитный</td></tr><tr><td>Изопропиловый спирт</td><td>Смывает флюс</td><td>Огнеопасен: паяльник выключить и убрать</td></tr></tbody></table></div>
+<figure id="p-4b46bf6e"><img alt="Подставка: горячее жало никогда не лежит на столе" data-kind="jpg" decoding="async" height="400" loading="lazy" src="../img/4b46bf6e9fe1c6.webp" style="max-width:min(100%,362px)" width="1000"/><figcaption>Рис. 11.4.2. Подставка: горячее жало никогда не лежит на столе<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering" rel="noopener noreferrer" target="_blank">SparkFun, How to Solder</a>, CC BY-SA 4.0</figcaption></figure>
+<h3 id="3-1-zhalo">3.1. Жало<a aria-label="Ссылка на раздел" class="hl" href="#3-1-zhalo">#</a></h3>
+<figure id="p-184605e1"><img alt="Жала разной формы" data-kind="jpg" decoding="async" height="211" loading="lazy" src="../img/184605e1114e5a.webp" style="max-width:min(100%,430px)" width="1000"/><figcaption>Рис. 11.4.3. Жала разной формы<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering" rel="noopener noreferrer" target="_blank">SparkFun, How to Solder</a>, CC BY-SA 4.0</figcaption></figure>
+<p>Новички часто берут самое тонкое острое жало. Это ошибка: тепло передаётся через площадь касания, а у острия она крошечная. Для начала возьмите «лопатку» или скошенное жало шириной 1,5-2,5 мм и касайтесь <strong>боком</strong>, а не кончиком.</p>
+<h3 id="3-2-pripoy-i-temperatura">3.2. Припой и температура<a aria-label="Ссылка на раздел" class="hl" href="#3-2-pripoy-i-temperatura">#</a></h3>
+<p class="tcap">Таблица 11.4.2. Два вида припоя</p>
+<div class="tw"><table><thead><tr><th></th><th>Свинцовый (Sn63Pb37, Sn60Pb40)</th><th>Бессвинцовый (SAC305 и похожие)</th></tr></thead><tbody><tr><td>Плавится</td><td>Около 183-190 °C</td><td>Около 217-220 °C</td></tr><tr><td>Начать с температуры жала</td><td>320-340 °C</td><td>350-370 °C</td></tr><tr><td>Хорошая пайка</td><td>Блестит</td><td>Часто матовая, это нормально</td></tr><tr><td>Для первых уроков</td><td>Проще</td><td>Труднее</td></tr></tbody></table></div>
+<p>Жало намного горячее точки плавления, потому что тепло уходит в плату. SparkFun называет рабочий диапазон 325-375 °C.</p>
+<aside class="co co-tip"><p class="co-t">Совет. Пайка не греется за 3-4 секунды</p><p>Не поднимайте температуру сразу. Сначала почистите и залудите жало, добавьте флюс, возьмите жало шире. Перегретое жало быстро чернеет, а площадка может отклеиться от платы.</p></aside>
+<h2 id="4-zhalo-dolzhno-blestet"><span id="b-s6"></span>4. Жало должно блестеть<a aria-label="Ссылка на раздел" class="hl" href="#4-zhalo-dolzhno-blestet">#</a></h2>
+<figure id="p-80955b15"><img alt="Чистка жала о латунную стружку" data-kind="jpg" decoding="async" height="473" loading="lazy" src="../img/80955b15595fa2.webp" style="max-width:min(100%,385px)" width="572"/><figcaption>Рис. 11.4.4. Чистка жала о латунную стружку<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering" rel="noopener noreferrer" target="_blank">SparkFun, How to Solder</a>, CC BY-SA 4.0</figcaption></figure>
+<figure id="p-8cfe8fb7"><img alt="Лужение: на жале тонкий блестящий слой припоя" data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/8cfe8fb77c4896.webp" style="max-width:min(100%,385px)" width="1000"/><figcaption>Рис. 11.4.5. Лужение: на жале тонкий блестящий слой припоя<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering" rel="noopener noreferrer" target="_blank">SparkFun, How to Solder</a>, CC BY-SA 4.0</figcaption></figure>
+<p><strong>Лужение</strong> это покрытие тонким слоем припоя. Оно защищает жало от оксида и улучшает передачу тепла.</p>
+<ol><li>
+Нагреть паяльник.
+</li><li>
+Ткнуть жало в стружку два-три раза.
+</li><li>
+Сразу коснуться его припоем, чтобы кончик заблестел.
+</li><li>
+Повторять перед каждой группой паек.
+</li><li>
+Перед выключением оставить на жале каплю припоя.
+</li></ol>
+<p>Чёрное жало, с которого припой скатывается шариком, почти не греет. Помогает чистка и повторное лужение, иногда специальная паста. Напильник и наждачка снимают защитное покрытие и губят жало.</p>
+<h2 id="5-vyvodnaya-detal"><span id="b-s7"></span>5. Выводная деталь<a aria-label="Ссылка на раздел" class="hl" href="#5-vyvodnaya-detal">#</a></h2>
+<figure id="p-52831740"><img alt="Пайка гребёнки: жало касается и вывода, и площадки" data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/52831740cf9107.webp" style="max-width:min(100%,453px)" width="1000"/><figcaption>Рис. 11.4.6. Пайка гребёнки: жало касается и вывода, и площадки<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering" rel="noopener noreferrer" target="_blank">SparkFun, How to Solder</a>, CC BY-SA 4.0</figcaption></figure>
+<ol><li>
+Вставить деталь, закрепить.
+</li><li>
+Приложить жало боком к выводу <strong>и</strong> площадке одновременно. Подождать около секунды.
+</li><li>
+Подать припой в место стыка, с другой стороны от жала.
+</li><li>
+Когда площадка заполнилась, убрать <strong>припой</strong>.
+</li><li>
+Через полсекунды убрать <strong>жало</strong>.
+</li><li>
+Не шевелить, пока припой не застынет.
+</li><li>
+Откусить лишний вывод над пайкой, придерживая его пальцем.
+</li></ol>
+<p>На одну обычную точку уходит 2-4 секунды.</p>
+<figure id="p-54b17614"><img alt="Хорошие и плохие пайки" data-kind="jpg" decoding="async" height="563" loading="lazy" src="../img/54b17614ba05fc.webp" style="max-width:min(100%,634px)" width="1000"/><figcaption>Рис. 11.4.7. Хорошие и плохие пайки<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering" rel="noopener noreferrer" target="_blank">SparkFun, How to Solder</a>, CC BY-SA 4.0</figcaption></figure>
+<p>Подписи на рисунке английские, вот перевод. <strong>A</strong>: припой обтёк вывод и заполнил отверстие, это правильно. <strong>B</strong>: шар на выводе, площадка не соединена. <strong>C</strong> и <strong>D</strong>: припоя мало или он прилип сбоку, нужны флюс и свежий припой. <strong>E</strong>: припой соединил два вывода, лишнее убирают оплёткой. Слева показано, что греют боком жала вывод и площадку вместе, а припой с жала не переносят.</p>
+<p>Хорошая пайка похожа на маленький вулкан: скаты вогнутые, край плавно переходит в площадку, вывод виден.</p>
+<p class="tcap">Таблица 11.4.3. Как прочитать пайку глазами</p>
+<div class="tw"><table><thead><tr><th>Что видно</th><th>Причина</th><th>Как исправить</th></tr></thead><tbody><tr><td>Шар на выводе, площадка чистая</td><td>Площадка была холодной</td><td>Флюс, прогреть обе части</td></tr><tr><td>Припой на площадке, вокруг вывода щель</td><td>Вывод был холодным</td><td>Флюс, прогреть вывод</td></tr><tr><td>Круглый купол, вывода не видно</td><td>Много припоя</td><td>Убрать оплёткой, запаять снова</td></tr><tr><td>Видно отверстие</td><td>Мало припоя</td><td>Прогреть и добавить</td></tr><tr><td>Кольцевая трещина вокруг вывода</td><td>Нагрузка или вибрация</td><td>Флюс и свежий припой</td></tr><tr><td>Две точки слились</td><td>Перемычка</td><td>Флюс, провести чистым жалом, остаток убрать оплёткой</td></tr></tbody></table></div>
+<aside class="co co-tip"><p class="co-t">Совет. Гребёнка</p><p>Припаяйте один крайний вывод и посмотрите сбоку. Если стоит криво, прогрейте эту точку и поправьте, держа гребёнку за пластик или за дальний холодный вывод. Остальные выводы паяйте, когда ровно.</p></aside>
+<h3 id="5-1-pochemu-vyvod-gnd-ne-payaetsya">5.1. Почему вывод GND не паяется<a aria-label="Ссылка на раздел" class="hl" href="#5-1-pochemu-vyvod-gnd-ne-payaetsya">#</a></h3>
+<figure id="p-f0f92a16"><img alt="Толстый вывод и большая площадь меди забирают тепло" data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/f0f92a16df0ec6.webp" style="max-width:min(100%,385px)" width="1000"/><figcaption>Рис. 11.4.8. Толстый вывод и большая площадь меди забирают тепло<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering" rel="noopener noreferrer" target="_blank">SparkFun, How to Solder</a>, CC BY-SA 4.0</figcaption></figure>
+<p>Вывод GND соединён с большим слоем меди, и она уносит тепло как радиатор. Нужны широкое жало, флюс и больше времени. Если припой всё равно застывает сразу, поднимите температуру на 20-30 °C, а потом верните обратно.</p>
+<h2 id="6-smd-detal-s-dvumya-vyvodami"><span id="b-s9"></span>6. SMD-деталь с двумя выводами<a aria-label="Ссылка на раздел" class="hl" href="#6-smd-detal-s-dvumya-vyvodami">#</a></h2>
+<p>SMD-детали лежат на поверхности платы. Начните с размера 1206 (3,2 × 1,6 мм), потом 0805 и 0603.</p>
+<figure><img alt="Порядок пайки SMD-резистора или конденсатора" decoding="async" height="698" loading="lazy" src="../img/a53b0533c37889.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 11.4.9. Порядок пайки SMD-резистора или конденсатора</figcaption></figure>
+<ol><li>
+Намазать флюсом обе площадки.
+</li><li>
+Капнуть немного припоя на <strong>одну</strong>.
+</li><li>
+Взять деталь пинцетом. Расплавить каплю и подвинуть в неё деталь.
+</li><li>
+Убрать жало, держать деталь 1-2 секунды.
+</li><li>
+Проверить: лежит плоско, не повёрнута.
+</li><li>
+Припаять второй конец, подавая припой в стык.
+</li><li>
+Вернуться к первому и добавить флюс и немного припоя.
+</li></ol>
+<aside class="co co-warn"><p class="co-t">Осторожно. Керамический конденсатор</p><p>Он хрупкий. Не давите на него жалом и не пытайтесь сдвинуть, пока застыл хотя бы один конец. Трещина может дать замыкание не сразу, а через недели (урок <a href="../m11/3.html">11.3</a>).</p></aside>
+<aside class="co co-tip"><p class="co-t">Совет. Конденсаторы не подписаны</p><p>На маленькой керамике нет маркировки. Держите на столе только один номинал за раз, остальные пусть лежат в подписанных пакетах.</p></aside>
+<h2 id="7-mikroshema-s-nozhkami"><span id="b-s10"></span>7. Микросхема с ножками<a aria-label="Ссылка на раздел" class="hl" href="#7-mikroshema-s-nozhkami">#</a></h2>
+<figure><img alt="Пайка микросхемы: углы, остальные ножки, проверка" decoding="async" height="570" loading="lazy" src="../img/9f4d8a5994a721.webp" style="max-width:min(100%,725px)" width="1786"/><figcaption>Рис. 11.4.10. Пайка микросхемы: углы, остальные ножки, проверка</figcaption></figure>
+<ol><li>
+Найти ножку 1: точка или скос на корпусе, такая же метка на плате. Проверить дважды.
+</li><li>
+Флюс на все площадки.
+</li><li>
+Прихватить одну угловую ножку, проверить ровность со всех сторон.
+</li><li>
+Прихватить ножку по диагонали.
+</li><li>
+Паять остальные по одной или вести жало с каплей вдоль ряда.
+</li><li>
+Перемычки убрать оплёткой.
+</li></ol>
+<p>Микросхему, у которой площадки спрятаны под корпусом (QFN, BGA), одним паяльником нормально не припаять. Для этого нужен фен или нижний подогрев, и начинать с них не стоит.</p>
+<h2 id="8-kak-snyat-detal"><span id="b-s11"></span>8. Как снять деталь<a aria-label="Ссылка на раздел" class="hl" href="#8-kak-snyat-detal">#</a></h2>
+<figure><img alt="Три способа снять деталь" decoding="async" height="722" loading="lazy" src="../img/b461ca0463ff85.webp" style="max-width:min(100%,748px)" width="1786"/><figcaption>Рис. 11.4.11. Три способа снять деталь</figcaption></figure>
+<p><strong>Два вывода, SMD.</strong> Добавить припоя и флюса на оба конца. Греть их по очереди, быстро перенося жало, либо двумя паяльниками. Когда расплавлены оба, сдвинуть деталь вбок.</p>
+<p><strong>Выводная деталь.</strong> Убрать припой оплёткой или отсосом и покачать вывод. Если он идёт туго, добавить <strong>свежего</strong> припоя и повторить: старый припой без флюса плохо течёт.</p>
+<figure id="p-447b9a5d"><img alt="Медная оплётка в катушке" data-kind="jpg" decoding="async" height="281" loading="lazy" src="../img/447b9a5d5220b5.webp" style="max-width:min(100%,385px)" width="600"/><figcaption>Рис. 11.4.12. Медная оплётка в катушке<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering" rel="noopener noreferrer" target="_blank">SparkFun, How to Solder</a>, CC BY-SA 4.0</figcaption></figure>
+<figure id="p-d7d2f2d9"><img alt="Отсос: кнопка спускает поршень, и он втягивает расплавленный припой" data-kind="jpg" decoding="async" height="445" loading="lazy" src="../img/d7d2f2d9648aaa.webp" style="max-width:min(100%,385px)" width="546"/><figcaption>Рис. 11.4.13. Отсос: кнопка спускает поршень, и он втягивает расплавленный припой<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering" rel="noopener noreferrer" target="_blank">SparkFun, How to Solder</a>, CC BY-SA 4.0</figcaption></figure>
+<p><strong>Микросхема.</strong> Если она точно сгорела, проще аккуратно перекусить ножки тонкими кусачками и снять их по одной. Живую снимают феном: флюс, воздух кругами по ножкам, соседние детали закрыты термостойкой лентой.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Тянуть силой</p><p>Если деталь не идёт, припой где-то ещё твёрдый. Площадка держится на клее, и рывок оторвёт её вместе с дорожкой. Оплётку тоже снимают <strong>вместе</strong> с жалом, пока она не примёрзла.</p></aside>
+<p>После снятия выровняйте площадки оплёткой, смойте флюс и посмотрите, целы ли дорожки.</p>
+<h3 id="8-1-esli-dorozhka-vse-zhe-porvalas">8.1. Если дорожка всё же порвалась<a aria-label="Ссылка на раздел" class="hl" href="#8-1-esli-dorozhka-vse-zhe-porvalas">#</a></h3>
+<figure id="p-635d41a2"><img alt="Порванная дорожка восстановлена проводом" data-kind="jpg" decoding="async" height="777" loading="lazy" src="../img/635d41a22637d3.webp" style="max-width:min(100%,385px)" width="1000"/><figcaption>Рис. 11.4.14. Порванная дорожка восстановлена проводом<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-work-with-jumper-pads-and-pcb-traces" rel="noopener noreferrer" target="_blank">SparkFun, How to Work with Jumper Pads and PCB Traces</a>, CC BY-SA 4.0</figcaption></figure>
+<p>Найдите по схеме, куда шла дорожка. Возьмите тонкий изолированный провод и припаяйте его от вывода детали до следующей точки той же цепи. Закрепите каплей клея и прозвоните.</p>
+<h2 id="9-praktika-grebenka-na-module-bme280"><span id="b-s13"></span>9. Практика: гребёнка на модуле BME280<a aria-label="Ссылка на раздел" class="hl" href="#9-praktika-grebenka-na-module-bme280">#</a></h2>
+<p>Датчик BME280 нужен в нескольких модулях курса, и часто его продают с отдельной гребёнкой.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Не заливайте датчик</p><p>У BME280 в металлической крышке есть отверстие, через него проходит воздух. Флюс, спирт и пальцы туда попадать не должны. Закройте крышку кусочком термостойкой ленты, а флюс смывайте палочкой, не промывая весь модуль.</p></aside>
+<ol><li>
+Воткнуть длинные концы гребёнки в макетную плату: она держит ряд ровно.
+</li><li>
+Надеть модуль сверху. Подложить под свободный край что-то такой же высоты.
+</li><li>
+Припаять крайний вывод, проверить ровность.
+</li><li>
+Припаять остальные, по 2-4 секунды на точку.
+</li><li>
+Дать остыть, осмотреть с лупой или камерой телефона.
+</li><li>
+Провести замеры из таблицы ниже, <strong>не подключая</strong> модуль.
+</li></ol>
+<p class="tcap">Таблица 11.4.4. Проверка мультиметром, модуль ни к чему не подключён</p>
+<div class="tw"><table><thead><tr><th>Куда щупы</th><th>Режим</th><th>Ждём</th><th>Если иначе</th></tr></thead><tbody><tr><td>Штырь и дорожка или деталь, к которой он идёт</td><td>Прозвонка</td><td>Пищит</td><td>Непропай</td></tr><tr><td>VCC и GND</td><td>Прозвонка</td><td>Молчит</td><td>Перемычка. Не включать</td></tr><tr><td>Соседние штыри по очереди</td><td>Прозвонка</td><td>Молчит</td><td>Перемычка</td></tr><tr><td>SDA и VCC, SCL и VCC</td><td>Ω</td><td>Обычно единицы или десятки кОм</td><td>Около 0 Ω: перемычка. <code>OL</code>: подтяжки на модуле нет</td></tr></tbody></table></div>
+<aside class="co co-note"><p class="co-t">К сведению. Короткий писк</p><p>При касании VCC и GND мультиметр может коротко пискнуть и замолчать: это зарядился конденсатор. Замыкание пищит непрерывно.</p></aside>
+<h3 id="9-1-podklyuchenie-posle-proverki">9.1. Подключение после проверки<a aria-label="Ссылка на раздел" class="hl" href="#9-1-podklyuchenie-posle-proverki">#</a></h3>
+<p class="tcap">Таблица 11.4.5. Соединения BME280 и платы</p>
+<div class="tw"><table><thead><tr><th>Модуль</th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>VCC (VIN)</td><td>3V3</td><td>3V3</td><td>3V3</td></tr><tr><td>GND</td><td>GND</td><td>GND</td><td>GND</td></tr><tr><td>SCL</td><td>PB8 (D15)</td><td>PB8 (D15)</td><td>PB8 (D15)</td></tr><tr><td>SDA</td><td>PB9 (D14)</td><td>PB9 (D14)</td><td>PB9 (D14)</td></tr></tbody></table></div>
+<figure><img alt="Схема подключения: четыре провода, на трёх платах одинаково" decoding="async" height="684" loading="lazy" src="../img/87910a8cb03295.webp" style="max-width:min(100%,589px)" width="1786"/><figcaption>Рис. 11.4.15. Схема подключения: четыре провода, на трёх платах одинаково</figcaption></figure>
+<p>Порядок контактов у разных модулей отличается. Читайте надписи на своём, а не считайте выводы по чужой фотографии.</p>
+<p>Сначала провода, потом USB. Если есть лабораторный блок, первый раз подайте на <strong>один модуль</strong>, без платы, 3,3 В с ограничением 20 мА (урок <a href="../m11/2.html">11.2</a>). Исправный модуль возьмёт единицы миллиампер или меньше. Если блок сразу ушёл в ограничение, выключайте и ищите перемычку. Программа для чтения датчика есть в уроке про I2C модуля 03.</p>
+<h2 id="10-otmyvka"><span id="b-s15"></span>10. Отмывка<a aria-label="Ссылка на раздел" class="hl" href="#10-otmyvka">#</a></h2>
+<figure id="p-8a27bc13"><img alt="Микросхема на переходной плате: у ножек остался тёмный флюс" data-kind="jpg" decoding="async" height="1000" loading="lazy" src="../img/8a27bc13e3462b.webp" style="max-width:min(100%,385px)" width="1000"/><figcaption>Рис. 11.4.16. Микросхема на переходной плате: у ножек остался тёмный флюс<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering" rel="noopener noreferrer" target="_blank">SparkFun, How to Solder</a>, CC BY-SA 4.0</figcaption></figure>
+<figure id="p-c886f891"><img alt="Флюс снимают ватной палочкой" data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/c886f891b97284.webp" style="max-width:min(100%,385px)" width="1000"/><figcaption>Рис. 11.4.17. Флюс снимают ватной палочкой<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering" rel="noopener noreferrer" target="_blank">SparkFun, How to Solder</a>, CC BY-SA 4.0</figcaption></figure>
+<ul><li>
+<strong>Безотмывочный (no-clean)</strong> можно оставить. Смывают его для вида или для точных измерений.
+</li><li>
+<strong>Канифольный</strong> лучше смыть спиртом: он липкий и собирает пыль.
+</li><li>
+<strong>Водосмываемый и активный</strong> смывать обязательно. Остаток проводит ток и разъедает медь.
+</li></ul>
+<p>Паяльник выключить, спирт на палочку, протереть, дать полностью высохнуть. Не мочите датчики, микрофоны, экраны, кнопки и батарейки.</p>
+<h2 id="11-praktika"><span id="b-s16"></span>11. Практика<a aria-label="Ссылка на раздел" class="hl" href="#11-praktika">#</a></h2>
+<aside class="co co-task"><p class="co-t">Задание. Номер 1. Десять точек</p><p>На ненужной или макетной плате запаяйте десять выводов подряд. Сравните каждый с рисунком из раздела 5 и подпишите, что не так.</p></aside>
+<aside class="co co-task"><p class="co-t">Задание. Номер 2. Снять и вернуть</p><p>Снимите с ненужной платы SMD-резистор, измерьте его отдельно, припаяйте обратно и измерьте снова.</p></aside>
+<aside class="co co-task"><p class="co-t">Задание. Номер 3. Гребёнка BME280</p><p>Выполните раздел 9 и заполните таблицу замеров своими числами.</p></aside>
+<details class="answer"><summary>Ответ. К заданиям 1-3</summary><div><p><strong>1.</strong> Хорошо, если последние три точки похожи на вулкан. Первые обычно страдают от холодной площадки.</p>
+<p><strong>2.</strong> Отдельно и после пайки сопротивление резистора должно совпасть в пределах точности прибора. На плате оно бывает меньше из-за параллельных цепей (урок <a href="../m11/3.html">11.3</a>).</p>
+<p><strong>3.</strong> Между VCC и GND нет постоянного писка, соседние выводы не соединены, каждый штырь соединён со своей дорожкой.</p></div></details>
+<h2 id="12-chastye-oshibki"><span id="b-s17"></span>12. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#12-chastye-oshibki">#</a></h2>
+<p class="tcap">Таблица 11.4.6. Ошибка, признак, что делать</p>
+<div class="tw"><table><thead><tr><th>Ошибка</th><th>Что видно</th><th>Что делать</th></tr></thead><tbody><tr><td>Припой несут на жале</td><td>Шарики, тусклые точки</td><td>Греть металл, припой подавать в стык</td></tr><tr><td>Грязное жало</td><td>Припой скатывается</td><td>Стружка, лужение</td></tr><tr><td>Самое тонкое жало</td><td>Долго не плавится</td><td>Лопатка, касаться боком</td></tr><tr><td>Долгий перегрев</td><td>Площадка отходит</td><td>2-4 секунды, потом пауза</td></tr><tr><td>Деталь качнули при остывании</td><td>Рябая поверхность, трещина</td><td>Флюс и прогреть снова</td></tr><tr><td>Пайка под питанием</td><td>Сгоревшие детали</td><td>Отключить всё и разрядить</td></tr><tr><td>Флюс в отверстии датчика</td><td>Неверная влажность</td><td>Закрывать лентой</td></tr></tbody></table></div>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Три вопроса</p><ol><li>
+Припой лёг шаром на вывод, а площадка чистая. Что было холодным?
+</li><li>
+Прозвонка между VCC и GND после пайки пищит непрерывно. Можно ли «на секунду» включить?
+</li><li>
+Вывод GND не прогревается. Что попробовать до повышения температуры?
+</li></ol></aside>
+<details class="answer"><summary>Ответ. К трём вопросам</summary><div><ol><li>
+Площадка.
+</li><li>
+Нет. Сначала осмотреть и убрать перемычку.
+</li><li>
+Почистить и залудить жало, добавить флюс, взять жало шире, греть чуть дольше.
+</li></ol></div></details>
+<h2 id="13-istochniki"><span id="b-s18"></span>13. Источники<a aria-label="Ссылка на раздел" class="hl" href="#13-istochniki">#</a></h2>
+<ol><li>
+<a href="https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering" rel="noopener noreferrer" target="_blank">SparkFun, How to Solder: Through-Hole Soldering</a>, CC BY-SA 4.0
+</li><li>
+<a href="https://learn.sparkfun.com/tutorials/how-to-work-with-jumper-pads-and-pcb-traces" rel="noopener noreferrer" target="_blank">SparkFun, How to Work with Jumper Pads and PCB Traces</a>, CC BY-SA 4.0
+</li><li>
+<a href="https://www.reichelt.com/magazin/en/guide/choosing-the-right-soldering-temperature-and-iron/" rel="noopener noreferrer" target="_blank">Reichelt, выбор температуры и паяльника</a>
+</li><li>
+<a href="https://www.hse.gov.uk/PUBNS/guidance/sr20.pdf" rel="noopener noreferrer" target="_blank">HSE, SR20, дым канифольного флюса</a>
+</li><li>
+<a href="https://josepheoff.github.io/posts/howtosolder-11soldersmdpassive" rel="noopener noreferrer" target="_blank">Joseph Eoff, пайка SMD по шагам</a>
+</li><li>
+ST: <a href="https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM1724</a>, <a href="https://www.st.com/resource/en/user_manual/um2324-stm32-nucleo64-boards-mb1360-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM2324</a>, <a href="https://www.st.com/resource/en/user_manual/um2407-stm32h7-nucleo144-boards-mb1364-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM2407</a>: ножки плат
+</li></ol>
+<p><strong>Дальше:</strong> урок <a href="../m11/5.html">11.5</a>, осциллограф. Вы увидите сигнал с ножки своей платы.</p>
+<footer class="lf"><button type="button" class="done" data-done="m11/4.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m11/3.html"><small>Назад</small>Проверка деталей, часть 1: резистор, конденсатор, катушка, предохранитель, диод, светодиод</a><a class="next" href="../m11/5.html"><small>Дальше</small>Осциллограф, часть 1: щуп, масштаб, синхронизация, земля щупа</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-kak-ustroena-payka">1. Как устроена пайка</a></li><li class="l1"><a href="#2-bezopasnost">2. Безопасность</a></li><li class="l1"><a href="#3-instrument">3. Инструмент</a></li><li class="l2"><a href="#3-1-zhalo">3.1. Жало</a></li><li class="l2"><a href="#3-2-pripoy-i-temperatura">3.2. Припой и температура</a></li><li class="l1"><a href="#4-zhalo-dolzhno-blestet">4. Жало должно блестеть</a></li><li class="l1"><a href="#5-vyvodnaya-detal">5. Выводная деталь</a></li><li class="l2"><a href="#5-1-pochemu-vyvod-gnd-ne-payaetsya">5.1. Почему вывод GND не паяется</a></li><li class="l1"><a href="#6-smd-detal-s-dvumya-vyvodami">6. SMD-деталь с двумя выводами</a></li><li class="l1"><a href="#7-mikroshema-s-nozhkami">7. Микросхема с ножками</a></li><li class="l1"><a href="#8-kak-snyat-detal">8. Как снять деталь</a></li><li class="l2"><a href="#8-1-esli-dorozhka-vse-zhe-porvalas">8.1. Если дорожка всё же порвалась</a></li><li class="l1"><a href="#9-praktika-grebenka-na-module-bme280">9. Практика: гребёнка на модуле BME280</a></li><li class="l2"><a href="#9-1-podklyuchenie-posle-proverki">9.1. Подключение после проверки</a></li><li class="l1"><a href="#10-otmyvka">10. Отмывка</a></li><li class="l1"><a href="#11-praktika">11. Практика</a></li><li class="l1"><a href="#12-chastye-oshibki">12. Частые ошибки</a></li><li class="l1"><a href="#13-istochniki">13. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

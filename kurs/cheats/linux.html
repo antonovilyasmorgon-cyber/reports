@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux и bash · Шпаргалки · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson cheats" data-root="../">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html" aria-current="page">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay"><aside class="side" aria-label="Все шпаргалки"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Все шпаргалки</summary><div><a class="mod" href="index.html">Шпаргалки</a><p>Команды</p><ol><li><a href="git.html">Git и GitHub</a></li><li><a href="linux.html" aria-current="page">Linux и bash</a></li><li><a href="docker.html">Docker</a></li><li><a href="windows-terminal.html">Терминал Windows</a></li><li><a href="ssh-putty.html">SSH, PuTTY и порт из Python</a></li><li><a href="gdb-flash.html">Прошивка и отладка из терминала</a></li><li><a href="cmake-gcc.html">CMake, Ninja и компилятор ARM</a></li><li><a href="zephyr-west.html">Zephyr и west</a></li></ol></div></details></aside>
+<main id="main"><article class="cheat"><header class="lh"><p class="crumb"><a href="index.html">Шпаргалки</a><span>Команды</span></p><h1>Linux и bash</h1><p class="lead">Файлы, поиск, права, процессы, сеть и USB-порты в терминале</p>
+<label class="flt"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" data-filter placeholder="Найти на этой странице" aria-label="Найти на этой странице"></label></header>
+<p class="none" hidden>На этой странице такого нет. Попробуйте <button type="button" data-search>поиск по всему курсу</button>.</p>
+<p>Эти команды работают в Linux и WSL. Многие из первых трёх разделов есть и в Git Bash на Windows. Общий вид: команда, потом ключи (<code>-l</code>), потом с чем работать.</p>
+
+
+<section class="sec" id="spasatelnye-klavishi"><h2>Спасательные клавиши</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Клавиши</th>
+<th>Что делают</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Ctrl+C</code></td>
+<td>Остановить программу</td>
+</tr>
+<tr class="even">
+<td><code>Ctrl+D</code></td>
+<td>Конец ввода, выйти из терминала</td>
+</tr>
+<tr class="odd">
+<td><code>Tab</code></td>
+<td>Дописать имя файла или команды</td>
+</tr>
+<tr class="even">
+<td><code>Стрелка вверх</code></td>
+<td>Прошлая команда</td>
+</tr>
+<tr class="odd">
+<td><code>Ctrl+R</code></td>
+<td>Поиск по прошлым командам</td>
+</tr>
+<tr class="even">
+<td><code>Ctrl+L</code></td>
+<td>Очистить экран</td>
+</tr>
+<tr class="odd">
+<td><code>Ctrl+Shift+C</code>, <code>Ctrl+Shift+V</code></td>
+<td>Копировать и вставить в терминале</td>
+</tr>
+<tr class="even">
+<td><code>q</code></td>
+<td>Выйти из <code>less</code>, <code>man</code>, <code>git log</code></td>
+</tr>
+<tr class="odd">
+<td><code>Esc</code>, затем <code>:q!</code></td>
+<td>Выйти из редактора vim без сохранения</td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section>
+<section class="sec" id="papki-i-fayly"><h2>Папки и файлы</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pwd</code></td>
+<td>Где я сейчас</td>
+</tr>
+<tr class="even">
+<td><code>ls -lah</code></td>
+<td>Список файлов: все, с размерами</td>
+</tr>
+<tr class="odd">
+<td><code>cd папка</code>, <code>cd ..</code>, <code>cd ~</code>, <code>cd -</code></td>
+<td>Войти, выше, домой, назад</td>
+</tr>
+<tr class="even">
+<td><code>mkdir -p a/b/c</code></td>
+<td>Создать папку вместе с родительскими</td>
+</tr>
+<tr class="odd">
+<td><code>cp файл копия</code>, <code>cp -r папка копия</code></td>
+<td>Копировать</td>
+</tr>
+<tr class="even">
+<td><code>mv старое новое</code></td>
+<td>Переместить или переименовать</td>
+</tr>
+<tr class="odd">
+<td><code>rm файл</code>, <code>rm -r папка</code></td>
+<td>Удалить. Корзины нет</td>
+</tr>
+<tr class="even">
+<td><code>touch файл</code></td>
+<td>Создать пустой файл</td>
+</tr>
+<tr class="odd">
+<td><code>ln -s цель имя</code></td>
+<td>Создать ссылку</td>
+</tr>
+<tr class="even">
+<td><code>tree -L 2</code></td>
+<td>Дерево папок на два уровня</td>
+</tr>
+<tr class="odd">
+<td><code>file fw.elf</code></td>
+<td>Что это за файл</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p class="f f-warn">Осторожно: <code>rm -rf</code> удаляет без вопросов. Перед ним выполните <code>ls</code> с тем же путём и посмотрите, что попадёт под удаление. Имя с пробелом берите в кавычки.</p>
+
+
+</section>
+<section class="sec" id="posmotret-i-nayti"><h2>Посмотреть и найти</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>cat файл</code></td>
+<td>Показать весь файл</td>
+</tr>
+<tr class="even">
+<td><code>less файл</code></td>
+<td>Листать. Поиск через <code>/слово</code>, выход <code>q</code></td>
+</tr>
+<tr class="odd">
+<td><code>head -n 20 файл</code>, <code>tail -n 20 файл</code></td>
+<td>Начало и конец</td>
+</tr>
+<tr class="even">
+<td><code>tail -f лог.txt</code></td>
+<td>Следить за файлом, пока он растёт</td>
+</tr>
+<tr class="odd">
+<td><code>wc -l файл</code></td>
+<td>Сколько строк</td>
+</tr>
+<tr class="even">
+<td><code>diff -u старый новый</code></td>
+<td>Чем отличаются</td>
+</tr>
+<tr class="odd">
+<td><code>xxd fw.bin | head</code></td>
+<td>Файл в шестнадцатеричном виде</td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section>
+<section class="card" id="nayti-slovo-vo-vseh-faylah-koda"><h3>Найти слово во всех файлах кода</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> ищете, где вызывают функцию.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>grep<span class="y-w"> </span>-rn<span class="y-w"> </span><span class="y-s2">"HAL_UART_Transmit"</span><span class="y-w"> </span>--include<span class="y-o">=</span><span class="y-s2">"*.c"</span><span class="y-w"> </span>--include<span class="y-o">=</span><span class="y-s2">"*.h"</span><span class="y-w"> </span>.</code></pre></div>
+
+
+<p><code>-r</code> искать в папках, <code>-n</code> показать номер строки, <code>-i</code> не различать большие и маленькие буквы.</p>
+
+
+</section>
+<section class="card" id="nayti-fayl-po-imeni"><h3>Найти файл по имени</h3>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>find<span class="y-w"> </span>.<span class="y-w"> </span>-name<span class="y-w"> </span><span class="y-s2">"*.ioc"</span></code></pre></div>
+
+
+</section>
+<section class="card" id="nayti-bolshie-papki"><h3>Найти большие папки</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> кончилось место.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>du<span class="y-w"> </span>-h<span class="y-w"> </span>--max-depth<span class="y-o">=</span><span class="y-m">1</span><span class="y-w"> </span>.<span class="y-w"> </span><span class="y-p">|</span><span class="y-w"> </span>sort<span class="y-w"> </span>-h
+df<span class="y-w"> </span>-h</code></pre></div>
+
+
+</section>
+<section class="card" id="zamenit-slovo-vo-vseh-faylah"><h3>Заменить слово во всех файлах</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> переименовали функцию или константу.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>grep<span class="y-w"> </span>-rl<span class="y-w"> </span><span class="y-s2">"OLD_NAME"</span><span class="y-w"> </span>--include<span class="y-o">=</span><span class="y-s2">"*.c"</span><span class="y-w"> </span>.<span class="y-w"> </span><span class="y-p">|</span><span class="y-w"> </span>xargs<span class="y-w"> </span>sed<span class="y-w"> </span>-i<span class="y-w"> </span><span class="y-s1">'s/OLD_NAME/NEW_NAME/g'</span></code></pre></div>
+
+
+<p class="f f-warn"><b>Осторожно:</b> сначала сделайте коммит в Git, чтобы можно было вернуть.</p>
+
+
+</section>
+<section class="sec" id="soedinit-komandy"><h2>Соединить команды</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Запись</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>a | b</code></td>
+<td>Вывод <code>a</code> отдать на вход <code>b</code></td>
+</tr>
+<tr class="even">
+<td><code>a &gt; файл</code></td>
+<td>Записать вывод в файл, старое стереть</td>
+</tr>
+<tr class="odd">
+<td><code>a &gt;&gt; файл</code></td>
+<td>Дописать в конец</td>
+</tr>
+<tr class="even">
+<td><code>a 2&gt;&amp;1 | tee лог.txt</code></td>
+<td>Показать на экране и записать, вместе с ошибками</td>
+</tr>
+<tr class="odd">
+<td><code>a &amp;&amp; b</code></td>
+<td>Выполнить <code>b</code>, только если <code>a</code> прошла без ошибки</td>
+</tr>
+<tr class="even">
+<td><code>a || b</code></td>
+<td>Выполнить <code>b</code>, только если <code>a</code> не удалась</td>
+</tr>
+<tr class="odd">
+<td><code>$(команда)</code></td>
+<td>Подставить вывод команды</td>
+</tr>
+<tr class="even">
+<td><code>echo $?</code></td>
+<td>Код завершения прошлой команды, 0 означает успех</td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section>
+<section class="sec" id="prava-i-ustanovka-programm"><h2>Права и установка программ</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sudo команда</code></td>
+<td>Выполнить как администратор</td>
+</tr>
+<tr class="even">
+<td><code>chmod +x script.sh</code></td>
+<td>Разрешить запуск файла</td>
+</tr>
+<tr class="odd">
+<td><code>chown -R $USER папка</code></td>
+<td>Сделать себя владельцем, часто нужен <code>sudo</code></td>
+</tr>
+<tr class="even">
+<td><code>sudo apt update</code></td>
+<td>Обновить список программ (Ubuntu, Debian)</td>
+</tr>
+<tr class="odd">
+<td><code>sudo apt install имя</code></td>
+<td>Установить</td>
+</tr>
+<tr class="even">
+<td><code>apt search слово</code></td>
+<td>Найти программу</td>
+</tr>
+<tr class="odd">
+<td><code>which gcc</code></td>
+<td>Где лежит программа</td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section>
+<section class="card" id="postavit-vse-dlya-stm32-na-ubuntu"><h3>Поставить всё для STM32 на Ubuntu</h3>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>sudo<span class="y-w"> </span>apt<span class="y-w"> </span>update
+sudo<span class="y-w"> </span>apt<span class="y-w"> </span>install<span class="y-w"> </span>gcc-arm-none-eabi<span class="y-w"> </span>gdb-multiarch<span class="y-w"> </span>openocd<span class="y-w"> </span>stlink-tools<span class="y-w"> </span>cmake<span class="y-w"> </span>ninja-build<span class="y-w"> </span>picocom<span class="y-w"> </span>git</code></pre></div>
+
+
+</section>
+<section class="sec" id="processy-i-sistema"><h2>Процессы и система</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>htop</code> или <code>top</code></td>
+<td>Что грузит компьютер</td>
+</tr>
+<tr class="even">
+<td><code>ps aux | grep openocd</code></td>
+<td>Найти процесс и его номер</td>
+</tr>
+<tr class="odd">
+<td><code>kill НОМЕР</code></td>
+<td>Попросить завершиться</td>
+</tr>
+<tr class="even">
+<td><code>kill -9 НОМЕР</code></td>
+<td>Завершить силой, если не послушался</td>
+</tr>
+<tr class="odd">
+<td><code>команда &amp;</code></td>
+<td>Запустить в фоне</td>
+</tr>
+<tr class="even">
+<td><code>free -h</code></td>
+<td>Сколько памяти</td>
+</tr>
+<tr class="odd">
+<td><code>systemctl status имя</code></td>
+<td>Состояние службы</td>
+</tr>
+<tr class="even">
+<td><code>journalctl -u имя -f</code></td>
+<td>Журнал службы вживую</td>
+</tr>
+<tr class="odd">
+<td><code>history | grep docker</code></td>
+<td>Что вы уже набирали</td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section>
+<section class="sec" id="plata-i-usb"><h2>Плата и USB</h2>
+
+
+</section>
+<section class="card" id="nayti-port-platy"><h3>Найти порт платы</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> плата подключена, а имя порта неизвестно. У ST-LINK это обычно <code>/dev/ttyACM0</code>, у переходников USB-UART <code>/dev/ttyUSB0</code>.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>ls<span class="y-w"> </span>/dev/ttyACM*<span class="y-w"> </span>/dev/ttyUSB*
+lsusb
+sudo<span class="y-w"> </span>dmesg<span class="y-w"> </span><span class="y-p">|</span><span class="y-w"> </span>tail<span class="y-w"> </span>-n<span class="y-w"> </span><span class="y-m">20</span></code></pre></div>
+
+
+</section>
+<section class="card" id="otkryt-port"><h3>Открыть порт</h3>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>picocom<span class="y-w"> </span>-b<span class="y-w"> </span><span class="y-m">115200</span><span class="y-w"> </span>/dev/ttyACM0</code></pre></div>
+
+
+<p>Выйти: <code>Ctrl+A</code>, затем <code>Ctrl+X</code>.</p>
+
+
+</section>
+<section class="card" id="port-pishet-permission-denied"><h3>Порт пишет Permission denied</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> порт есть, но не открывается без <code>sudo</code>.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>sudo<span class="y-w"> </span>usermod<span class="y-w"> </span>-aG<span class="y-w"> </span>dialout<span class="y-w"> </span><span class="y-nv">$USER</span></code></pre></div>
+
+
+<p>После этого выйдите из системы и войдите снова.</p>
+
+
+</section>
+<section class="card" id="proverit-shinu-i2c-na-linux-plate"><h3>Проверить шину I2C на Linux-плате</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> Raspberry Pi и похожие. Команда покажет адреса ответивших устройств.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>i2cdetect<span class="y-w"> </span>-y<span class="y-w"> </span><span class="y-m">1</span></code></pre></div>
+
+
+</section>
+<section class="sec" id="set"><h2>Сеть</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ip a</code></td>
+<td>Мои адреса</td>
+</tr>
+<tr class="even">
+<td><code>ping -c 4 192.168.1.50</code></td>
+<td>Отвечает ли устройство</td>
+</tr>
+<tr class="odd">
+<td><code>ss -tlnp</code></td>
+<td>Какие порты открыты у меня</td>
+</tr>
+<tr class="even">
+<td><code>curl -v http://192.168.1.50/</code></td>
+<td>Запросить страницу и показать обмен</td>
+</tr>
+<tr class="odd">
+<td><code>nc -v 192.168.1.50 80</code></td>
+<td>Открыть соединение TCP и писать руками</td>
+</tr>
+<tr class="even">
+<td><code>wget адрес</code></td>
+<td>Скачать файл</td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section>
+<section class="sec" id="arhivy"><h2>Архивы</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tar -czf код.tar.gz папка</code></td>
+<td>Упаковать</td>
+</tr>
+<tr class="even">
+<td><code>tar -xzf код.tar.gz</code></td>
+<td>Распаковать</td>
+</tr>
+<tr class="odd">
+<td><code>tar -tzf код.tar.gz</code></td>
+<td>Посмотреть, что внутри</td>
+</tr>
+<tr class="even">
+<td><code>zip -r код.zip папка</code>, <code>unzip код.zip</code></td>
+<td>То же для zip</td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section>
+<section class="sec" id="svoy-skript"><h2>Свой скрипт</h2>
+
+
+</section>
+<section class="card" id="zagotovka-skripta"><h3>Заготовка скрипта</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> одни и те же команды набираете каждый день.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-ch">#!/usr/bin/env bash</span>
+<span class="y-nb">set</span><span class="y-w"> </span>-euo<span class="y-w"> </span>pipefail
+
+<span class="y-nv">BOARD</span><span class="y-o">=</span><span class="y-s2">"</span><span class="y-si">${</span><span class="y-nv">1</span><span class="y-k">:-</span><span class="y-nv">f446</span><span class="y-si">}</span><span class="y-s2">"</span>
+<span class="y-nb">echo</span><span class="y-w"> </span><span class="y-s2">"Плата: </span><span class="y-nv">$BOARD</span><span class="y-s2">"</span>
+
+<span class="y-k">for</span><span class="y-w"> </span>f<span class="y-w"> </span><span class="y-k">in</span><span class="y-w"> </span>Core/Src/*.c<span class="y-p">;</span><span class="y-w"> </span><span class="y-k">do</span>
+<span class="y-w">    </span><span class="y-nb">echo</span><span class="y-w"> </span><span class="y-s2">"Файл: </span><span class="y-nv">$f</span><span class="y-s2">"</span>
+<span class="y-k">done</span>
+
+<span class="y-k">if</span><span class="y-w"> </span><span class="y-o">[</span><span class="y-w"> </span>-f<span class="y-w"> </span>build/fw.elf<span class="y-w"> </span><span class="y-o">]</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-k">then</span>
+<span class="y-w">    </span>arm-none-eabi-size<span class="y-w"> </span>build/fw.elf
+<span class="y-k">else</span>
+<span class="y-w">    </span><span class="y-nb">echo</span><span class="y-w"> </span><span class="y-s2">"Сначала соберите проект"</span>
+<span class="y-k">fi</span></code></pre></div>
+
+
+<p><code>set -euo pipefail</code> останавливает скрипт при первой ошибке. <code>${1:-f446}</code> это первый параметр, а если его нет, то <code>f446</code>. Запуск: <code>chmod +x build.sh</code>, затем <code>./build.sh g071</code>.</p>
+
+
+<p class="f f-ok"><b>Проверено:</b> команды с файлами, поиском, архивами и скрипт выполнены в Ubuntu 24.04. Команды с платой, USB и службами не выполнялись, платы в контейнере нет.</p>
+
+
+</section></article></main><aside class="toc" aria-label="Содержание"><p>На странице</p><ol><li class="l1"><a href="#spasatelnye-klavishi">Спасательные клавиши</a></li><li class="l1"><a href="#papki-i-fayly">Папки и файлы</a></li><li class="l1"><a href="#posmotret-i-nayti">Посмотреть и найти</a></li><li class="l2"><a href="#nayti-slovo-vo-vseh-faylah-koda">Найти слово во всех файлах кода</a></li><li class="l2"><a href="#nayti-fayl-po-imeni">Найти файл по имени</a></li><li class="l2"><a href="#nayti-bolshie-papki">Найти большие папки</a></li><li class="l2"><a href="#zamenit-slovo-vo-vseh-faylah">Заменить слово во всех файлах</a></li><li class="l1"><a href="#soedinit-komandy">Соединить команды</a></li><li class="l1"><a href="#prava-i-ustanovka-programm">Права и установка программ</a></li><li class="l2"><a href="#postavit-vse-dlya-stm32-na-ubuntu">Поставить всё для STM32 на Ubuntu</a></li><li class="l1"><a href="#processy-i-sistema">Процессы и система</a></li><li class="l1"><a href="#plata-i-usb">Плата и USB</a></li><li class="l2"><a href="#nayti-port-platy">Найти порт платы</a></li><li class="l2"><a href="#otkryt-port">Открыть порт</a></li><li class="l2"><a href="#port-pishet-permission-denied">Порт пишет Permission denied</a></li><li class="l2"><a href="#proverit-shinu-i2c-na-linux-plate">Проверить шину I2C на Linux-плате</a></li><li class="l1"><a href="#set">Сеть</a></li><li class="l1"><a href="#arhivy">Архивы</a></li><li class="l1"><a href="#svoy-skript">Свой скрипт</a></li><li class="l2"><a href="#zagotovka-skripta">Заготовка скрипта</a></li></ol></aside></div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

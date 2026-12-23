@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.К3 Климат-контроллер. Часть 3 · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="5.К3 Климат-контроллер. Часть 3">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">05 Готовые проекты</a><p>Большой проект: климат-контроллер</p><ol><li data-l="m05/climate-1.html"><a href="../m05/climate-1.html"><span>5.К1</span>Климат-контроллер. Часть 1</a></li><li data-l="m05/climate-2.html"><a href="../m05/climate-2.html"><span>5.К2</span>Климат-контроллер. Часть 2</a></li><li data-l="m05/climate-3.html"><a href="../m05/climate-3.html" aria-current="page"><span>5.К3</span>Климат-контроллер. Часть 3</a></li></ol><p>Разборы, уровень 2: практика</p><ol><li data-l="m05/review-1.html"><a href="../m05/review-1.html"><span>5.Р1</span>Датчик движения, экран и FreeRTOS</a></li><li data-l="m05/review-2.html"><a href="../m05/review-2.html"><span>5.Р2</span>Modbus и FreeRTOS: один код на маленьком G0 и мощном H7</a></li></ol><p>Разборы, уровень 3: продвинутый</p><ol><li data-l="m05/review-3.html"><a href="../m05/review-3.html"><span>5.Р3</span>Паяльная станция: ШИМ, АЦП, ПИД и защита</a></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">Готовые проекты</a><span>5.К3</span><span class="lv" title="Уровень 3: продвинутый"><span class="vh">Уровень 3</span><i class="on"></i><i class="on"></i><i class="on"></i></span><span>30 мин чтения</span></p>
+<h1>Климат-контроллер. Часть 3</h1><p class="lead">Этапы 9–11: надёжность, журнал событий и перенос на другие платы</p><dl class="pass"><div><dt>Что знать сначала</dt><dd>Части 1 и 2 этого проекта. Полезно: уроки модуля 10 про сторожевой таймер и сброс, модуля 06 про тактирование</dd></div><div><dt>Что у вас будет в конце</dt><dd>Версия 1.0, которая сама восстанавливается после поломок, помнит, что с ней было, и работает на трёх разных платах</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#chto-ostalos-sdelat">Что осталось сделать</a></li><li class="l1"><a href="#etap-9-pribor-kotoryy-chinit-sebya-sam">Этап 9. Прибор, который чинит себя сам</a></li><li class="l2"><a href="#storozhevoy-taymer">Сторожевой таймер</a></li><li class="l2"><a href="#chernyy-yaschik">Чёрный ящик</a></li><li class="l2"><a href="#hardfault-uznaem-vinovnuyu-komandu">HardFault: узнаём виновную команду</a></li><li class="l2"><a href="#shina-i2c-kotoraya-zavisla">Шина I2C, которая зависла</a></li><li class="l2"><a href="#lomaem-narochno">Ломаем нарочно</a></li><li class="l2"><a href="#nastroyka-v-cubemx">Настройка в CubeMX</a></li><li class="l2"><a href="#chastye-oshibki">Частые ошибки</a></li><li class="l1"><a href="#etap-10-polnaya-versiya">Этап 10. Полная версия</a></li><li class="l2"><a href="#zhurnal-sobytiy">Журнал событий</a></li><li class="l2"><a href="#statistika-za-sutki">Статистика за сутки</a></li><li class="l2"><a href="#testy-chto-proveryat-i-chem">Тесты: что проверять и чем</a></li><li class="l2"><a href="#nomer-versii">Номер версии</a></li><li class="l2"><a href="#novye-registry-modbus">Новые регистры Modbus</a></li><li class="l1"><a href="#etap-11-tot-zhe-pribor-na-treh-platah">Этап 11. Тот же прибор на трёх платах</a></li><li class="l2"><a href="#zachem-nuzhny-raznye-chipy">Зачем нужны разные чипы</a></li><li class="l2"><a href="#kak-razdelen-kod">Как разделён код</a></li><li class="l2"><a href="#podklyuchenie">Подключение</a></li><li class="l2"><a href="#stm32g071-chto-po-drugomu">STM32G071: что по-другому</a></li><li class="l2"><a href="#stm32h743-kesh-i-pamyat">STM32H743: кэш и память</a></li><li class="l2"><a href="#oshibka-kotoruyu-nashel-simulyator">Ошибка, которую нашёл симулятор</a></li><li class="l2"><a href="#chastye-oshibki-pri-perenose">Частые ошибки при переносе</a></li><li class="l1"><a href="#put-celikom">Путь целиком</a></li><li class="l2"><a href="#chto-mozhno-uluchshit-dalshe">Что можно улучшить дальше</a></li><li class="l2"><a href="#proverte-sebya">Проверьте себя</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
+<h2 id="chto-ostalos-sdelat">Что осталось сделать<a aria-label="Ссылка на раздел" class="hl" href="#chto-ostalos-sdelat">#</a></h2>
+<p>На восьмом этапе прибор умеет всё, что обещал. Но пока за ним кто-то присматривает. Завис – нажали Reset. Настоящий прибор стоит в закрытом шкафу, и кнопку нажать некому.</p>
+<div class="tw"><table><thead><tr><th>Этап</th><th>Что добавляем</th><th>Что это даёт</th></tr></thead><tbody><tr><td>9</td><td>Сторожевой таймер, восстановление датчика, «чёрный ящик»</td><td>Прибор сам выходит из большинства неприятностей и рассказывает, что случилось</td></tr><tr><td>10</td><td>Журнал событий, статистика за сутки, номер версии</td><td>Видно, что происходило, пока никто не смотрел</td></tr><tr><td>11</td><td>Перенос на G071RB и H743ZI2</td><td>Понятно, какой код общий, а какой привязан к микросхеме</td></tr></tbody></table></div>
+<aside class="co co-tip"><p><strong>Что проверено.</strong> Всё собрано arm-none-eabi-gcc 13.2 без предупреждений в моём коде. Каждую поломку из этого урока я вызвал в симуляторе Renode и посмотрел, как прибор из неё выходит. Версии для трёх плат тоже запущены в симуляторе. Журнал и статистика проверены тестами на компьютере.</p>
+<p><strong>Что не проверено.</strong> Живых плат не было. Симулятор не показывает помехи на проводах и не моделирует кэш и контроль ошибок flash у H7 и G0. Эти места в тексте отмечены.</p></aside>
+<h2 id="etap-9-pribor-kotoryy-chinit-sebya-sam">Этап 9. Прибор, который чинит себя сам<a aria-label="Ссылка на раздел" class="hl" href="#etap-9-pribor-kotoryy-chinit-sebya-sam">#</a></h2>
+<p><strong>Цель:</strong> после любой поломки прибор возвращается к работе без человека и помнит причину.</p>
+<h3 id="storozhevoy-taymer">Сторожевой таймер<a aria-label="Ссылка на раздел" class="hl" href="#storozhevoy-taymer">#</a></h3>
+<p><strong>IWDG</strong> это таймер, который перезагружает микросхему, если досчитает до конца. Программа должна всё время сбрасывать его, иначе через 8 секунд будет перезагрузка. Представьте охранника, который звонит на пост: «у вас всё в порядке?». Не ответили – он приезжает.</p>
+<p>У него свой генератор, отдельный от ядра, и остановить его программа не может. Поэтому он сработает, даже если сломалось всё остальное.</p>
+<p>Частая ошибка – сбрасывать его по таймеру или в самой надёжной задаче. Тогда датчик может молчать неделю, а сторож доволен. Нужно, чтобы отозвались <strong>все</strong>.</p>
+<figure><img alt="Сторожа сбрасывает только задача health и только если живы все пятеро" decoding="async" height="544" loading="lazy" src="../img/0f7e3786f938db.webp" style="max-width:min(100%,720px)" width="1417"/><figcaption><em>Сторожа сбрасывает только задача health и только если живы все пятеро</em></figcaption></figure>
+<p><code>health.c</code></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">health_task</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">arg</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">TickType_t</span><span class="y-w"> </span><span class="y-n">wake</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">xTaskGetTickCount</span><span class="y-p">();</span>
+
+<span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(;;)</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">HAL_GetTick</span><span class="y-p">();</span>
+
+<span class="y-w">        </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">HEALTH_COUNT</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-o">++</span><span class="y-p">)</span>
+<span class="y-w">        </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">((</span><span class="y-kt">int32_t</span><span class="y-p">)(</span><span class="y-n">now</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">s_deadline</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">])</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">Crash_Reset</span><span class="y-p">(</span><span class="y-s">"Task hangs"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">s_names</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">],</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-n">HAL_IWDG_Refresh</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">BOARD_WATCHDOG</span><span class="y-p">);</span><span class="y-w">      </span><span class="y-cm">/* только здесь и только если все отозвались */</span>
+<span class="y-w">        </span><span class="y-n">vTaskDelayUntil</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">wake</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-n">CHECK_MS</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Почему обещание со временем, а не просто галочка? Задачи живут в разном ритме. <code>control</code> просыпается 10 раз в секунду, а <code>sensor</code> может спать целую минуту, если вы поставили такой период. Каждая говорит сама, когда её ждать:</p>
+<p class="fnote"><em>Две строки из двух задач</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">Health_Alive</span><span class="y-p">(</span><span class="y-n">HEALTH_CONTROL</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">STEP_MS</span><span class="y-p">);</span><span class="y-w">                                  </span><span class="y-cm">/* вернусь через 100 мс */</span>
+<span class="y-n">Health_Alive</span><span class="y-p">(</span><span class="y-n">HEALTH_SENSOR</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-p">)</span><span class="y-n">Settings_GetAll</span><span class="y-p">().</span><span class="y-n">v</span><span class="y-p">[</span><span class="y-n">SET_PERIOD</span><span class="y-p">]);</span><span class="y-w">  </span><span class="y-cm">/* вернусь через период */</span></code></pre></div>
+<p>Здесь работают два уровня защиты. Если зависла одна задача, <code>health</code> записывает её имя и перезагружает прибор. Если зависло всё, вместе с самой <code>health</code>, сработает железный таймер. Имени тогда не будет, но прибор оживёт.</p>
+<h3 id="chernyy-yaschik">Чёрный ящик<a aria-label="Ссылка на раздел" class="hl" href="#chernyy-yaschik">#</a></h3>
+<p>Перезагрузка помогает, но прячет причину. Поэтому перед ней мы записываем, что случилось. Куда? Во flash в момент аварии писать рискованно. Но обычная память при сбросе <strong>не стирается</strong>, её обнуляет сама программа при старте. Достаточно попросить этого не делать:</p>
+<p><code>crash.c</code></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-n">Record</span><span class="y-w"> </span><span class="y-n">s_ram</span><span class="y-w"> </span><span class="y-n">__attribute__</span><span class="y-p">((</span><span class="y-n">section</span><span class="y-p">(</span><span class="y-s">".noinit"</span><span class="y-p">)));</span></code></pre></div>
+<p>Секция <code>.noinit</code> описана в файле компоновщика отдельно, и стартовый код её не трогает. После выключения питания там будет мусор, поэтому запись снабжена меткой и контрольной суммой.</p>
+<p><code>crash.c</code></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">Crash_Reset</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">why</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">where</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">number</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">slash</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">strrchr</span><span class="y-p">(</span><span class="y-n">where</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-sc">'/'</span><span class="y-p">);</span><span class="y-w">        </span><span class="y-cm">/* от пути оставим только имя файла */</span>
+
+<span class="y-w">    </span><span class="y-n">__disable_irq</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">s_ram</span><span class="y-p">.</span><span class="y-n">magic</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">MAGIC</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">copy_text</span><span class="y-p">(</span><span class="y-n">s_ram</span><span class="y-p">.</span><span class="y-n">why</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">s_ram</span><span class="y-p">.</span><span class="y-n">why</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-n">why</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">copy_text</span><span class="y-p">(</span><span class="y-n">s_ram</span><span class="y-p">.</span><span class="y-n">where</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">s_ram</span><span class="y-p">.</span><span class="y-n">where</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-n">slash</span><span class="y-w"> </span><span class="y-o">?</span><span class="y-w"> </span><span class="y-n">slash</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-n">where</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">s_ram</span><span class="y-p">.</span><span class="y-n">number</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">number</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">s_ram</span><span class="y-p">.</span><span class="y-n">check</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">sum</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">s_ram</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">NVIC_SystemReset</span><span class="y-p">();</span>
+<span class="y-p">}</span></code></pre></div>
+<h3 id="hardfault-uznaem-vinovnuyu-komandu">HardFault: узнаём виновную команду<a aria-label="Ссылка на раздел" class="hl" href="#hardfault-uznaem-vinovnuyu-komandu">#</a></h3>
+<p>Если программа обращается туда, куда нельзя, процессор попадает в <code>HardFault_Handler</code>. В проекте от CubeMX там стоит вечный цикл, то есть прибор замирает навсегда. Но процессор успевает сделать полезное: он кладёт в стек восемь регистров, и среди них адрес команды, на которой всё сломалось.</p>
+<p><code>crash.c</code></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">__attribute__</span><span class="y-p">((</span><span class="y-n">used</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-n">fault_report</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">stack</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">pc</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+
+<span class="y-w">    </span><span class="y-cm">/* если испорчен сам указатель стека, читать по нему нельзя */</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">((</span><span class="y-kt">uint32_t</span><span class="y-p">)</span><span class="y-n">stack</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-n">SRAM1_BASE</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-p">)</span><span class="y-n">stack</span><span class="y-w"> </span><span class="y-o">&lt;=</span><span class="y-w"> </span><span class="y-n">CRASH_RAM_END</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-mi">32U</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">pc</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">stack</span><span class="y-p">[</span><span class="y-mi">6</span><span class="y-p">];</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">Crash_Reset</span><span class="y-p">(</span><span class="y-s">"HardFault"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"PC"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">pc</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Адрес превращается в номер строки одной командой. Я вызвал поломку нарочно, прибор написал <code>0x8002024</code>:</p>
+<p class="fnote"><em>В строке 120 действительно стоит недопустимая команда</em></p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>&gt; arm-none-eabi-addr2line -fe firmware.elf 0x8002024
+cmd_break
+.../App/app.c:120</code></pre></div>
+<p>В CubeIDE файл <code>.elf</code> лежит в папке <code>Debug</code>. Сохраняйте его для каждой прошивки, которую отдаёте: без него адрес ничего не скажет. У вас адрес и строка будут другими.</p>
+<h3 id="shina-i2c-kotoraya-zavisla">Шина I2C, которая зависла<a aria-label="Ссылка на раздел" class="hl" href="#shina-i2c-kotoraya-zavisla">#</a></h3>
+<p>Перезагрузить микросхему легко, но датчик при этом не перезагружается, питание с него никто не снимал. Если сброс случился посреди чтения, датчик так и ждёт следующего такта и держит линию SDA прижатой к нулю. Прибор стартует, видит занятую шину и не может ничего начать. Так бывает и от помехи на проводе.</p>
+<figure><img alt="Девять тактов хватит всегда: в байте 8 бит и ещё один бит подтверждения" decoding="async" height="413" loading="lazy" src="../img/2a4bac8e4b4be5.webp" style="max-width:min(100%,708px)" width="1417"/><figcaption><em>Девять тактов хватит всегда: в байте 8 бит и ещё один бит подтверждения</em></figcaption></figure>
+<p><code>i2c_recover.c</code></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-mi">9</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-o">++</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">HAL_GPIO_WritePin</span><span class="y-p">(</span><span class="y-n">BOARD_I2C_PORT</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">BOARD_I2C_SCL_PIN</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_RESET</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">);</span><span class="y-w">                          </span><span class="y-cm">/* медленно, зато без точных задержек */</span>
+<span class="y-w">        </span><span class="y-n">HAL_GPIO_WritePin</span><span class="y-p">(</span><span class="y-n">BOARD_I2C_PORT</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">BOARD_I2C_SCL_PIN</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_SET</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-cm">/* СТОП: SDA поднимается, пока SCL в единице */</span>
+<span class="y-w">    </span><span class="y-n">HAL_GPIO_WritePin</span><span class="y-p">(</span><span class="y-n">BOARD_I2C_PORT</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">BOARD_I2C_SCL_PIN</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_RESET</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">HAL_GPIO_WritePin</span><span class="y-p">(</span><span class="y-n">BOARD_I2C_PORT</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">BOARD_I2C_SDA_PIN</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_RESET</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">HAL_GPIO_WritePin</span><span class="y-p">(</span><span class="y-n">BOARD_I2C_PORT</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">BOARD_I2C_SCL_PIN</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_SET</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">HAL_GPIO_WritePin</span><span class="y-p">(</span><span class="y-n">BOARD_I2C_PORT</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">BOARD_I2C_SDA_PIN</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_SET</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">);</span></code></pre></div>
+<p>Один неудачный обмен мы прощаем: контакты и помехи бывают у всех. Аварию поднимаем после трёх подряд и тогда же освобождаем шину.</p>
+<h3 id="lomaem-narochno">Ломаем нарочно<a aria-label="Ссылка на раздел" class="hl" href="#lomaem-narochno">#</a></h3>
+<p>Защита, которую ни разу не проверили, это надежда, а не защита. Поэтому в приборе есть команда <code>break</code>:</p>
+<div class="tw"><table><thead><tr><th>Команда</th><th>Что ломается</th><th>Что вышло в симуляторе</th></tr></thead><tbody><tr><td><code>break hang</code></td><td>зависает одна задача</td><td>через 5 секунд: Task hangs in term</td></tr><tr><td><code>break fault</code></td><td>недопустимая команда</td><td>сразу: HardFault и её адрес</td></tr><tr><td><code>break assert</code></td><td>не выполнилась проверка</td><td>сразу: Assert in app.c и номер строки</td></tr><tr><td><code>break dead</code></td><td>запрещены прерывания, стоит всё</td><td>через 8 секунд: watchdog</td></tr></tbody></table></div>
+<p class="fnote"><em>Число в скобках это время аварии в миллисекундах от включения</em></p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>&gt; break hang
+
+=== Climate controller 0.9 ===
+Board: NUCLEO-F446RE, core clock 84 MHz
+Boot cause: crash
+Last crash: Task hangs in term, 0x1F49 (8009)
+Type 'help' and press Enter
+&gt;
+BME280: OK</code></pre></div>
+<p>Ещё я отключал модель датчика на ходу. Прибор погасил нагрев, поднял аварию SENSOR, а когда датчик вернулся, сам продолжил работу.</p>
+<aside class="co co-warn"><p>В готовом изделии команду <code>break</code> убирают: случайно набранное слово не должно ронять прибор.</p></aside>
+<h3 id="nastroyka-v-cubemx">Настройка в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#nastroyka-v-cubemx">#</a></h3>
+<ol><li>
+System Core, IWDG: включите, Prescaler 64, Reload 4095.
+</li><li>
+В <code>stm32f4xx_it.c</code> уже есть <code>HardFault_Handler</code>. Двух одинаковых функций быть не может, поэтому в CubeMX откройте NVIC, вкладку Code generation, и снимите галочку Generate IRQ handler у Hard fault interrupt.
+</li><li>
+В файл компоновщика <code>.ld</code> после секции <code>.bss</code> добавьте строку:
+</li></ol>
+<p class="fnote"><em>Файл компоновщика</em></p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>.noinit (NOLOAD) : { . = ALIGN(4); *(.noinit) *(.noinit*) . = ALIGN(4); } &gt;RAM</code></pre></div>
+<h3 id="chastye-oshibki">Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#chastye-oshibki">#</a></h3>
+<ul><li>
+Сбрасывать сторожа в прерывании таймера. Прерывания часто работают, даже когда вся остальная программа зависла.
+</li><li>
+Забыть про отладчик. Остановились на точке останова, а через 8 секунд плата перезагрузилась. Помогает <code>__HAL_DBGMCU_FREEZE_IWDG()</code>.
+</li><li>
+Читать причину сброса и не очищать флаги. В следующий раз увидите старую.
+</li><li>
+Считать, что сторож исправляет ошибки. Он только возвращает прибор в строй. Причину всё равно надо найти.
+</li></ul>
+<aside class="co co-why"><p><strong>Задание.</strong> Добавьте <code>break stack</code>: функцию, которая вызывает сама себя, пока не кончится стек. Проверьте, что прибор назовёт имя задачи.</p></aside>
+<h2 id="etap-10-polnaya-versiya">Этап 10. Полная версия<a aria-label="Ссылка на раздел" class="hl" href="#etap-10-polnaya-versiya">#</a></h2>
+<p><strong>Цель:</strong> узнать, что происходило ночью, не сидя рядом с прибором.</p>
+<h3 id="zhurnal-sobytiy">Журнал событий<a aria-label="Ссылка на раздел" class="hl" href="#zhurnal-sobytiy">#</a></h3>
+<p>В журнал идут не все измерения, а только изменения: включился, датчик пропал, авария, настройки сохранены. Хранятся последние 32 события, новое затирает самое старое. Это та же мысль, что и кольцевой буфер из первой части.</p>
+<p><code>eventlog.c</code></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">EventLog_Add</span><span class="y-p">(</span><span class="y-n">EventLog</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">l</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">Event_Code</span><span class="y-w"> </span><span class="y-n">code</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">arg</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">time_s</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">Event</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">e</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">l</span><span class="y-o">-&gt;</span><span class="y-n">e</span><span class="y-p">[</span><span class="y-n">l</span><span class="y-o">-&gt;</span><span class="y-n">next</span><span class="y-p">];</span>
+
+<span class="y-w">    </span><span class="y-n">e</span><span class="y-o">-&gt;</span><span class="y-n">boot</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">l</span><span class="y-o">-&gt;</span><span class="y-n">boot</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">e</span><span class="y-o">-&gt;</span><span class="y-n">code</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint8_t</span><span class="y-p">)</span><span class="y-n">code</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">e</span><span class="y-o">-&gt;</span><span class="y-n">arg</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">arg</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">e</span><span class="y-o">-&gt;</span><span class="y-n">time_s</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">time_s</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">l</span><span class="y-o">-&gt;</span><span class="y-n">next</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint16_t</span><span class="y-p">)((</span><span class="y-n">l</span><span class="y-o">-&gt;</span><span class="y-n">next</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-mi">1U</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">%</span><span class="y-w"> </span><span class="y-n">LOG_SIZE</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">l</span><span class="y-o">-&gt;</span><span class="y-n">count</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">LOG_SIZE</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">l</span><span class="y-o">-&gt;</span><span class="y-n">count</span><span class="y-o">++</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">l</span><span class="y-o">-&gt;</span><span class="y-n">check</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">checksum</span><span class="y-p">(</span><span class="y-n">l</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Журнал лежит в <code>.noinit</code>, поэтому переживает перезагрузку. Вот что показал прибор после двух поломок подряд:</p>
+<p class="fnote"><em>Из симулятора. Второе включение после HardFault, третье после сторожевого таймера</em></p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>&gt; log
+Boot  Time, s  Event
+   1        0  boot
+   1        0  sensor ok
+   2        0  boot
+   2        0  crash
+   2        0  sensor ok
+   3        0  boot
+   3        0  sensor ok
+   3        0  settings saved
+   3        1  control off</code></pre></div>
+<p>Первая колонка это номер включения. Без неё не понять, к какому запуску относится время. Выключение питания журнал не переживёт. Хотите хранить дольше – понадобится внешняя память или журнал во flash, как у настроек.</p>
+<h3 id="statistika-za-sutki">Статистика за сутки<a aria-label="Ссылка на раздел" class="hl" href="#statistika-za-sutki">#</a></h3>
+<p>Измерение раз в секунду это 86 400 чисел в сутки, больше 300 Кбайт. В память они не влезут. Но они и не нужны все: для каждого часа достаточно минимума, максимума, суммы и количества. Среднее это сумма, делённая на количество.</p>
+<p><code>stats.c</code></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">Stats_Add</span><span class="y-p">(</span><span class="y-n">Stats</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">s</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">int32_t</span><span class="y-w"> </span><span class="y-n">v</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">time_s</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">hour</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">time_s</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">3600U</span><span class="y-p">;</span>
+
+<span class="y-w">    </span><span class="y-cm">/* Начался новый час: освобождаем его ячейку. Если часов прошло много, освобождаем все пропущенные */</span>
+<span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">s</span><span class="y-o">-&gt;</span><span class="y-n">hour</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">hour</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">STATS_HOURS</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-o">++</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">s</span><span class="y-o">-&gt;</span><span class="y-n">hour</span><span class="y-o">++</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-n">memset</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">s</span><span class="y-o">-&gt;</span><span class="y-n">h</span><span class="y-p">[</span><span class="y-n">s</span><span class="y-o">-&gt;</span><span class="y-n">hour</span><span class="y-w"> </span><span class="y-o">%</span><span class="y-w"> </span><span class="y-n">STATS_HOURS</span><span class="y-p">],</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">Stats_Cell</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">s</span><span class="y-o">-&gt;</span><span class="y-n">hour</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">hour</span><span class="y-p">;</span>
+
+<span class="y-w">    </span><span class="y-n">Stats_Cell</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">c</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">s</span><span class="y-o">-&gt;</span><span class="y-n">h</span><span class="y-p">[</span><span class="y-n">hour</span><span class="y-w"> </span><span class="y-o">%</span><span class="y-w"> </span><span class="y-n">STATS_HOURS</span><span class="y-p">];</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">c</span><span class="y-o">-&gt;</span><span class="y-n">n</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0U</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-n">v</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">c</span><span class="y-o">-&gt;</span><span class="y-n">min</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">c</span><span class="y-o">-&gt;</span><span class="y-n">min</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">v</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">c</span><span class="y-o">-&gt;</span><span class="y-n">n</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0U</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-n">v</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-n">c</span><span class="y-o">-&gt;</span><span class="y-n">max</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">c</span><span class="y-o">-&gt;</span><span class="y-n">max</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">v</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">c</span><span class="y-o">-&gt;</span><span class="y-n">sum</span><span class="y-w"> </span><span class="y-o">+=</span><span class="y-w"> </span><span class="y-n">v</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">c</span><span class="y-o">-&gt;</span><span class="y-n">n</span><span class="y-o">++</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Проверять такой код на приборе пришлось бы сутками. Тест на компьютере прогоняет 30 часов за миллисекунды, потому что время передаётся в функцию как обычное число. По той же причине мы делали это с регулятором на шестом этапе.</p>
+<h3 id="testy-chto-proveryat-i-chem">Тесты: что проверять и чем<a aria-label="Ссылка на раздел" class="hl" href="#testy-chto-proveryat-i-chem">#</a></h3>
+<div class="tw"><table><thead><tr><th>Файл</th><th>Проверок</th><th>Что внутри</th></tr></thead><tbody><tr><td><code>test_control.c</code></td><td>20</td><td>границы зазора, пауза, аварии, переполнение счётчика времени</td></tr><tr><td><code>test_store.c</code></td><td>17 426</td><td>обрыв питания в каждой точке записи и стирания</td></tr><tr><td><code>test_modbus.c</code></td><td>25</td><td>все функции и ошибки, плюс миллион случайных кадров</td></tr><tr><td><code>test_history.c</code></td><td>13</td><td>32 события, мусор в памяти, 30 часов, пропуск трёх суток</td></tr></tbody></table></div>
+<p>Случайные кадры нужны вот зачем. По проводу может прийти что угодно, и ни один кадр не должен испортить память прибора. Тест собран с проверкой границ массивов, она остановила бы его при первом же выходе за край.</p>
+<p>Запуск: <code>./tests/run.sh</code>. На Windows для этого нужен WSL или Git Bash с установленным gcc.</p>
+<h3 id="nomer-versii">Номер версии<a aria-label="Ссылка на раздел" class="hl" href="#nomer-versii">#</a></h3>
+<p>Прибор сообщает версию при старте и в Modbus-регистре 10. Через полгода вы увидите «1.0» и точно найдёте этот код, если поставили метку в git:</p>
+<p class="fnote"><em>Подробно про метки и выпуски – в модуле 02</em></p>
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>git<span class="y-w"> </span>add<span class="y-w"> </span>.
+git<span class="y-w"> </span>commit<span class="y-w"> </span>-m<span class="y-w"> </span><span class="y-s2">"Climate controller 1.0"</span>
+git<span class="y-w"> </span>tag<span class="y-w"> </span>v1.0
+git<span class="y-w"> </span>push<span class="y-w"> </span>--tags</code></pre></div>
+<h3 id="novye-registry-modbus">Новые регистры Modbus<a aria-label="Ссылка на раздел" class="hl" href="#novye-registry-modbus">#</a></h3>
+<div class="tw"><table><thead><tr><th>Input-регистр</th><th>Значение</th></tr></thead><tbody><tr><td>7, 8, 9</td><td>минимум, максимум и средняя температура за сутки</td></tr><tr><td>10</td><td>версия: старший байт 1, младший 0</td></tr><tr><td>11</td><td>номер включения</td></tr></tbody></table></div>
+<aside class="co co-why"><p><strong>Задание.</strong> Добавьте такую же статистику для влажности. Обойдитесь без копирования: <code>stats.c</code> уже умеет считать любые числа.</p></aside>
+<h2 id="etap-11-tot-zhe-pribor-na-treh-platah">Этап 11. Тот же прибор на трёх платах<a aria-label="Ссылка на раздел" class="hl" href="#etap-11-tot-zhe-pribor-na-treh-platah">#</a></h2>
+<p><strong>Цель:</strong> запустить прибор на маленьком STM32G071 и мощном STM32H743, не переписывая его.</p>
+<h3 id="zachem-nuzhny-raznye-chipy">Зачем нужны разные чипы<a aria-label="Ссылка на раздел" class="hl" href="#zachem-nuzhny-raznye-chipy">#</a></h3>
+<div class="tw"><table><thead><tr><th></th><th>G071RB</th><th>F446RE</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Ядро</td><td>Cortex-M0+</td><td>Cortex-M4</td><td>Cortex-M7</td></tr><tr><td>Частота в проекте</td><td>64 МГц</td><td>84 МГц</td><td>400 МГц</td></tr><tr><td>Flash</td><td>128 Кбайт</td><td>512 Кбайт</td><td>2 Мбайта</td></tr><tr><td>RAM</td><td>36 Кбайт</td><td>128 Кбайт</td><td>около 1 Мбайта</td></tr><tr><td>Занято flash</td><td>37,9 Кбайт</td><td>36,2 Кбайт</td><td>41,8 Кбайт</td></tr><tr><td>Занято RAM</td><td>29,2 Кбайт</td><td>30,0 Кбайт</td><td>29,8 Кбайт</td></tr><tr><td>Когда брать</td><td>простой дешёвый прибор</td><td>прибор со связью и расчётами</td><td>графика, звук, сеть, много данных</td></tr></tbody></table></div>
+<p>Наш прибор помещается даже в самый маленький. Это обычная история: для климат-контроллера хватило бы G071. Брать чип с запасом в десять раз имеет смысл только тогда, когда вы знаете, на что пойдёт запас.</p>
+<h3 id="kak-razdelen-kod">Как разделён код<a aria-label="Ссылка на раздел" class="hl" href="#kak-razdelen-kod">#</a></h3>
+<figure><img alt="Вверху то, что одинаково везде. Внизу то, что своё у каждой платы" decoding="async" height="465" loading="lazy" src="../img/6acfd3927f3218.webp" style="max-width:min(100%,708px)" width="1417"/><figcaption><em>Вверху то, что одинаково везде. Внизу то, что своё у каждой платы</em></figcaption></figure>
+<p>Общего кода большинство: логика, Modbus, команды, драйвер датчика и все задачи не изменились совсем. Функции HAL, которыми они пользуются, на всех трёх сериях называются одинаково. Своё у платы вот что:</p>
+<ul><li>
+<code>main.c</code>: частоты, ножки, настройка периферии. Это всё равно делает CubeMX.
+</li><li>
+<code>board.h</code>: имена ножек и адреса памяти для настроек.
+</li><li>
+<code>board_port.c</code>: запись во flash и причина сброса.
+</li></ul>
+<p>Как понять, что вынести в отдельный файл? Попробуйте собрать под второй чип. Всё, на чём споткнётся компилятор, и есть кандидат.</p>
+<h3 id="podklyuchenie">Подключение<a aria-label="Ссылка на раздел" class="hl" href="#podklyuchenie">#</a></h3>
+<div class="tw"><table><thead><tr><th>Что</th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Датчик SCL, SDA</td><td>PB8, PB9</td><td>PB8, PB9</td><td>PB8, PB9</td></tr><tr><td>Терминал через USB</td><td>PA2, PA3</td><td>PA2, PA3</td><td>PD8, PD9</td></tr><tr><td>Реле, гнездо D4</td><td>PB5</td><td>PB5</td><td>PE14</td></tr><tr><td>Авария, гнездо D5</td><td>PB4</td><td>PB4</td><td>PE11</td></tr><tr><td>RS-485 DI и RO</td><td>PA9 (D8), PA10 (D2)</td><td>PA9 (D8), PA10 (D2)</td><td>PB6 (D1), PB7 (D0)</td></tr><tr><td>RS-485 DE, гнездо D7</td><td>PA8</td><td>PA8</td><td>PG12</td></tr><tr><td>Нажатая кнопка даёт</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div>
+<p>Сборка: <code>./build.sh stage11_ports</code>. Готовые прошивки для всех трёх плат лежат в <code>firmware</code>.</p>
+<h3 id="stm32g071-chto-po-drugomu">STM32G071: что по-другому<a aria-label="Ссылка на раздел" class="hl" href="#stm32g071-chto-po-drugomu">#</a></h3>
+<ul><li>
+<strong>Память.</strong> Всего 36 Кбайт RAM, занято 81 %. Здесь уже важно следить за стеками командой <code>tasks</code>.
+</li><li>
+<strong>Flash</strong> стирается страницами по 2 Кбайта, а пишется только по 8 байт. В двух страницах помещается 64 записи настроек, стирание короткое.
+</li><li>
+<strong>Прерывания.</strong> Приоритетов всего четыре, от 0 до 3. FreeRTOS на Cortex-M0+ на время важных действий закрывает все прерывания сразу, поэтому правила «не выше 5» здесь нет.
+</li><li>
+<strong>Нет команды деления</strong> в ядре. Компилятор подставит функцию, она медленнее. Нам хватает, а для больших расчётов это заметно.
+</li><li>
+<strong>I2C</strong> настраивается одним числом Timing. Его считает CubeMX, вручную подбирать не нужно.
+</li></ul>
+<h3 id="stm32h743-kesh-i-pamyat">STM32H743: кэш и память<a aria-label="Ссылка на раздел" class="hl" href="#stm32h743-kesh-i-pamyat">#</a></h3>
+<p>Ядро на 400 МГц намного быстрее flash и обычной RAM. Чтобы не ждать, оно держит копии нужных данных рядом, в <strong>кэше</strong>. Как студент, который не бегает в библиотеку за каждой страницей, а берёт книгу на стол.</p>
+<p>Беда в том, что копия и оригинал могут разойтись. Вот три места, где об этом надо помнить.</p>
+<div class="tw"><table><thead><tr><th>Место</th><th>Что пойдёт не так</th><th>Что сделано</th></tr></thead><tbody><tr><td>Запись во flash</td><td>записали новое, а читаем старую копию из кэша</td><td><code>SCB_InvalidateDCache_by_Addr</code>: забыть копию</td></tr><tr><td>Запись об аварии</td><td>осталась в кэше и пропала при сбросе</td><td><code>.noinit</code> лежит в DTCM, эта память работает мимо кэша</td></tr><tr><td>DMA, если добавите</td><td>DMA берёт из RAM старое, а новое ещё в кэше</td><td>перед отправкой <code>SCB_CleanDCache_by_Addr</code>, перед чтением принятого – <code>SCB_Invalidate...</code></td></tr></tbody></table></div>
+<p>DMA в приборе нет, поэтому третьей беды у нас тоже нет. Но запомните ещё одно: обычный DMA в H7 <strong>не видит</strong> память DTCM. Буфер, который туда попал, просто не заполнится. Это самый частый вопрос новичков про H7.</p>
+<p><code>boards/h743/board_port.c</code><em>: по 32 байта за раз и очистка кэша</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">bool</span><span class="y-w"> </span><span class="y-nf">port_program</span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">bank</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">word_index</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">words</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">count</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">at</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">s_addr</span><span class="y-p">[</span><span class="y-n">bank</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">word_index</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-mi">4U</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">HAL_StatusTypeDef</span><span class="y-w"> </span><span class="y-n">st</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">HAL_OK</span><span class="y-p">;</span>
+
+<span class="y-w">    </span><span class="y-n">HAL_FLASH_Unlock</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-mi">7U</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">count</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-n">st</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">HAL_OK</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">+=</span><span class="y-w"> </span><span class="y-mi">8U</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">st</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">HAL_FLASH_Program</span><span class="y-p">(</span><span class="y-n">FLASH_TYPEPROGRAM_FLASHWORD</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">at</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-mi">4U</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-p">)</span><span class="y-o">&amp;</span><span class="y-n">words</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">]);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">HAL_FLASH_Lock</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">SCB_InvalidateDCache_by_Addr</span><span class="y-p">((</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-p">)</span><span class="y-n">at</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">int32_t</span><span class="y-p">)(</span><span class="y-n">count</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-mi">4U</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">st</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">HAL_OK</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Есть и приятное. Flash разделена на два банка, и пока стирается второй, программа спокойно работает из первого. Поэтому настройки лежат во втором банке, и пауза на 1–2 секунды исчезает.</p>
+<aside class="co co-warn"><p>У flash в G0 и H7 есть контроль ошибок. Прочитать наполовину записанное место нельзя: процессор сочтёт это поломкой. Поэтому перед проверкой журнала настроек код просит на мгновение не считать такое аварией (<code>port_guard</code> у H7, <code>NMI_Handler</code> у G0). В симуляторе этого нет, так что эта часть <strong>не проверена</strong>. Проверьте её на плате: выдёргивайте питание во время <code>save</code>.</p></aside>
+<h3 id="oshibka-kotoruyu-nashel-simulyator">Ошибка, которую нашёл симулятор<a aria-label="Ссылка на раздел" class="hl" href="#oshibka-kotoruyu-nashel-simulyator">#</a></h3>
+<p>Первая сборка для G071 и H743 перезагружалась без конца, хотя компилятор не сказал ни слова. Причина оказалась в сторожевом таймере. У G0 и H7 есть <strong>окно</strong>: сбрасывать сторожа можно только в разрешённое время. Поле <code>Window</code> я не заполнил, в нём остался ноль, и каждый сброс считался слишком ранним.</p>
+<p><code>main.c</code><em> для G071 и H743</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">hiwdg</span><span class="y-p">.</span><span class="y-n">Init</span><span class="y-p">.</span><span class="y-n">Reload</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">4095</span><span class="y-p">;</span>
+<span class="y-n">hiwdg</span><span class="y-p">.</span><span class="y-n">Init</span><span class="y-p">.</span><span class="y-n">Window</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">IWDG_WINDOW_DISABLE</span><span class="y-p">;</span><span class="y-w">    </span><span class="y-cm">/* этой строки нет у F4 */</span></code></pre></div>
+<p>Урок простой. Перенос это не «собралось, значит работает». Заново проверяйте каждый блок, который трогает железо. И если плата перезагружается по кругу, первым подозревайте сторожа.</p>
+<h3 id="chastye-oshibki-pri-perenose">Частые ошибки при переносе<a aria-label="Ссылка на раздел" class="hl" href="#chastye-oshibki-pri-perenose">#</a></h3>
+<ul><li>
+Скопировать <code>main.c</code> с другой платы вместо того, чтобы создать новый в CubeMX.
+</li><li>
+На H743 выбрать неверный источник питания ядра. Для этой платы нужен LDO. С неверным вариантом чип может перестать отвечать отладчику, и вернуть его можно только через вывод BOOT0.
+</li><li>
+Оставить старые номера ножек. На Nucleo-144 те же гнёзда Arduino ведут к другим ножкам.
+</li><li>
+Взять USART с тем же номером. Терминал на H743ZI2 идёт через USART3, а не USART2.
+</li></ul>
+<aside class="co co-why"><p><strong>Задание.</strong> Запустите прибор на G071 и уменьшите <code>configTOTAL_HEAP_SIZE</code>, пока он не перестанет стартовать. Что он напишет при следующем включении?</p></aside>
+<h2 id="put-celikom">Путь целиком<a aria-label="Ссылка на раздел" class="hl" href="#put-celikom">#</a></h2>
+<p>Вспомните первый этап: светодиод и кнопка. Каждый следующий шаг добавлял одну вещь, и после каждого прибор работал. Так устроены и большие проекты.</p>
+<div class="tw"><table><thead><tr><th>Этап</th><th>Flash</th><th>RAM</th></tr></thead><tbody><tr><td>1. Светодиод</td><td>4,5 Кбайт</td><td>2,6 Кбайт</td></tr><tr><td>4. Команды</td><td>16,9 Кбайт</td><td>3,4 Кбайт</td></tr><tr><td>5. FreeRTOS</td><td>25,6 Кбайт</td><td>28,2 Кбайт</td></tr><tr><td>8. Modbus</td><td>32,6 Кбайт</td><td>29,0 Кбайт</td></tr><tr><td>9. Надёжность</td><td>34,6 Кбайт</td><td>29,2 Кбайт</td></tr><tr><td>10. Полная версия</td><td>36,1 Кбайт</td><td>30,0 Кбайт</td></tr></tbody></table></div>
+<h3 id="chto-mozhno-uluchshit-dalshe">Что можно улучшить дальше<a aria-label="Ссылка на раздел" class="hl" href="#chto-mozhno-uluchshit-dalshe">#</a></h3>
+<ul><li>
+Плавное управление нагревом: вместо реле ШИМ и ПИД-регулятор. Как это сделано в настоящем приборе, будет в «Разборе 3».
+</li><li>
+Связь по Wi-Fi через модуль ESP: модуль 07.
+</li><li>
+Обновление прошивки по Modbus. Для этого нужен загрузчик.
+</li><li>
+Своя печатная плата вместо проводов: модуль 09.
+</li></ul>
+<h3 id="proverte-sebya">Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#proverte-sebya">#</a></h3>
+<ol><li>
+Почему сторожа нельзя сбрасывать просто по таймеру?
+</li><li>
+Почему запись об аварии не пропадает при перезагрузке?
+</li><li>
+Зачем шине I2C девять тактов, а не восемь?
+</li><li>
+Почему на H7 <code>.noinit</code> нельзя держать в обычной RAM?
+</li></ol>
+<p><strong>Ответы.</strong> 1: таймер работает и тогда, когда нужные задачи уже зависли. 2: RAM при сбросе не стирается, а стартовый код эту секцию не обнуляет. 3: восемь бит данных и бит подтверждения. 4: запись может остаться в кэше и не дойти до памяти.</p>
+<h2 id="istochniki">Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
+<ul><li>
+<a href="https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">RM0390: STM32F446</a>, разделы IWDG, RCC_CSR, Flash
+</li><li>
+<a href="https://www.st.com/resource/en/user_manual/um2324-stm32-nucleo64-boards-mb1360-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM2324: платы Nucleo-64 с STM32G0</a> и <a href="https://www.st.com/resource/en/user_manual/um2407-stm32h7-nucleo144-boards-mb1364-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM2407: Nucleo-144 с STM32H7</a>: таблицы ножек
+</li><li>
+<a href="https://www.st.com/resource/en/application_note/an4839-level-1-cache-on-stm32f7-series-and-stm32h7-series-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">AN4839: кэш в STM32F7 и STM32H7</a>
+</li><li>
+<a href="https://www.pololu.com/file/0J435/UM10204.pdf" rel="noopener noreferrer" target="_blank">UM10204: описание шины I2C от NXP</a> (копия на сайте Pololu), раздел Bus clear: те самые девять тактов
+</li><li>
+Рисунки в уроке мои
+</li></ul>
+<footer class="lf"><button type="button" class="done" data-done="m05/climate-3.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m05/climate-2.html"><small>Назад</small>Климат-контроллер. Часть 2</a><a class="next" href="../m05/review-1.html"><small>Дальше</small>Датчик движения, экран и FreeRTOS</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#chto-ostalos-sdelat">Что осталось сделать</a></li><li class="l1"><a href="#etap-9-pribor-kotoryy-chinit-sebya-sam">Этап 9. Прибор, который чинит себя сам</a></li><li class="l2"><a href="#storozhevoy-taymer">Сторожевой таймер</a></li><li class="l2"><a href="#chernyy-yaschik">Чёрный ящик</a></li><li class="l2"><a href="#hardfault-uznaem-vinovnuyu-komandu">HardFault: узнаём виновную команду</a></li><li class="l2"><a href="#shina-i2c-kotoraya-zavisla">Шина I2C, которая зависла</a></li><li class="l2"><a href="#lomaem-narochno">Ломаем нарочно</a></li><li class="l2"><a href="#nastroyka-v-cubemx">Настройка в CubeMX</a></li><li class="l2"><a href="#chastye-oshibki">Частые ошибки</a></li><li class="l1"><a href="#etap-10-polnaya-versiya">Этап 10. Полная версия</a></li><li class="l2"><a href="#zhurnal-sobytiy">Журнал событий</a></li><li class="l2"><a href="#statistika-za-sutki">Статистика за сутки</a></li><li class="l2"><a href="#testy-chto-proveryat-i-chem">Тесты: что проверять и чем</a></li><li class="l2"><a href="#nomer-versii">Номер версии</a></li><li class="l2"><a href="#novye-registry-modbus">Новые регистры Modbus</a></li><li class="l1"><a href="#etap-11-tot-zhe-pribor-na-treh-platah">Этап 11. Тот же прибор на трёх платах</a></li><li class="l2"><a href="#zachem-nuzhny-raznye-chipy">Зачем нужны разные чипы</a></li><li class="l2"><a href="#kak-razdelen-kod">Как разделён код</a></li><li class="l2"><a href="#podklyuchenie">Подключение</a></li><li class="l2"><a href="#stm32g071-chto-po-drugomu">STM32G071: что по-другому</a></li><li class="l2"><a href="#stm32h743-kesh-i-pamyat">STM32H743: кэш и память</a></li><li class="l2"><a href="#oshibka-kotoruyu-nashel-simulyator">Ошибка, которую нашёл симулятор</a></li><li class="l2"><a href="#chastye-oshibki-pri-perenose">Частые ошибки при переносе</a></li><li class="l1"><a href="#put-celikom">Путь целиком</a></li><li class="l2"><a href="#chto-mozhno-uluchshit-dalshe">Что можно улучшить дальше</a></li><li class="l2"><a href="#proverte-sebya">Проверьте себя</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

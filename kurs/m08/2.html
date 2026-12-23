@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.2 Питание, уровни и токи: можно ли это подключить · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="8.2 Питание, уровни и токи: можно ли это подключить">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">08 Даташиты и оптимизация</a><p>Уровень 1: основы</p><ol><li data-l="m08/1.html"><a href="../m08/1.html"><span>8.1</span>Как читать даташит и где что искать</a></li><li data-l="m08/2.html"><a href="../m08/2.html" aria-current="page"><span>8.2</span>Питание, уровни и токи: можно ли это подключить</a></li><li data-l="m08/3.html"><a href="../m08/3.html"><span>8.3</span>Карта регистров: читаем, пишем, меняем отдельные биты</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m08/4.html"><a href="../m08/4.html"><span>8.4</span>Драйвер BME280 с нуля по даташиту</a></li><li data-l="m08/5.html"><a href="../m08/5.html"><span>8.5</span>Временные диаграммы: I2C и SPI на бумаге и на деле</a></li><li data-l="m08/6.html"><a href="../m08/6.html"><span>8.6</span>Устройства с другим характером: SHT31, INA219, память 24Cxx</a></li><li data-l="m08/7.html"><a href="../m08/7.html"><span>8.7</span>Незнакомое устройство: порядок работы, errata и поиск причины молчания</a></li><li data-l="m08/8.html"><a href="../m08/8.html"><span>8.8</span>Измеряем код: размер и такты</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m08/9.html"><a href="../m08/9.html"><span>8.9</span>Уменьшаем код: с 37 КБ до 2,5 КБ</a></li><li data-l="m08/10.html"><a href="../m08/10.html"><span>8.10</span>Ускоряем код: таблицы, целые числа, DMA</a></li><li data-l="m08/11.html"><a href="../m08/11.html"><span>8.11</span>Прибор целиком на регистрах, без HAL</a></li></ol><p>Дополнительно</p><ol><li data-l="m08/kartochka-ustroystva-blank.html"><a href="../m08/kartochka-ustroystva-blank.html"><span>+</span>Карточка устройства</a></li><li data-l="m08/chek-list-ustroystvo-molchit.html"><a href="../m08/chek-list-ustroystvo-molchit.html"><span>+</span>Чек-лист «Устройство молчит»</a></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">Даташиты и оптимизация</a><span>8.2</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>25 мин чтения</span></p>
+<h1>Питание, уровни и токи: можно ли это подключить</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Модуль 08, урок 1: как найти нужную страницу даташита</dd></div><div><dt>Что у вас будет в конце</dt><dd>Проверка любого модуля на совместимость за четыре вопроса и программа, которая проверяет провода I2C до первого обмена</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE. В разделе 8 сказано, что меняется для G071RB и H743ZI2</dd></div><div><dt>Что купить</dt><dd>Модуль BME280 из урока 1. Больше ничего</dd></div><div><dt>Что проверено</dt><dd>Код собран для трёх плат. Проверен в симуляторе Renode и на модели с резисторами. На настоящей плате не проверялся</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-pochemu-modul-mozhet-ne-podoyti">1. Почему модуль может не подойти</a></li><li class="l1"><a href="#2-pitanie">2. Питание</a></li><li class="l1"><a href="#3-predel-5-v-na-nozhke-stm32">3. Предел: 5 В на ножке STM32</a></li><li class="l1"><a href="#4-urovni-poymut-li-oni-drug-druga">4. Уровни: поймут ли они друг друга</a></li><li class="l2"><a href="#primer-gde-vse-shoditsya">Пример, где всё сходится</a></li><li class="l2"><a href="#primer-gde-ne-shoditsya">Пример, где не сходится</a></li><li class="l2"><a href="#kak-ispravit">Как исправить</a></li><li class="l1"><a href="#5-toki-skolko-mozhno-vzyat">5. Токи: сколько можно взять</a></li><li class="l2"><a href="#s-odnoy-nozhki">С одной ножки</a></li><li class="l2"><a href="#s-platy">С платы</a></li><li class="l1"><a href="#6-podtyazhki-i2c">6. Подтяжки I2C</a></li><li class="l2"><a href="#pochemu-soprotivlenie-vazhno">Почему сопротивление важно</a></li><li class="l2"><a href="#schitaem-granicy">Считаем границы</a></li><li class="l1"><a href="#7-praktika-plata-sama-proveryaet-provoda">7. Практика: плата сама проверяет провода</a></li><li class="l2"><a href="#ideya">Идея</a></li><li class="l2"><a href="#kod">Код</a></li><li class="l2"><a href="#chto-vy-uvidite">Что вы увидите</a></li><li class="l1"><a href="#8-drugie-platy-g071rb-i-h743zi2">8. Другие платы: G071RB и H743ZI2</a></li><li class="l1"><a href="#9-chastye-oshibki">9. Частые ошибки</a></li><li class="l1"><a href="#10-zadaniya">10. Задания</a></li><li class="l1"><a href="#11-otvety">11. Ответы</a></li><li class="l1"><a href="#12-chek-list-pered-podklyucheniem">12. Чек-лист перед подключением</a></li><li class="l1"><a href="#13-istochniki">13. Источники</a></li></ol></details>
+<h2 id="1-pochemu-modul-mozhet-ne-podoyti"><span id="b-s1"></span>1. Почему модуль может не подойти<a aria-label="Ссылка на раздел" class="hl" href="#1-pochemu-modul-mozhet-ne-podoyti">#</a></h2>
+<p>Провода соединены правильно, программа верная, а устройство не работает. Или работает день, а потом выходит из строя. Часто причина в том, что никто не сравнил числа из двух даташитов: платы и модуля.</p>
+<p>Сравнение занимает десять минут. Нужно ответить на четыре вопроса:</p>
+<ol><li>
+<strong>Питание.</strong> Подходит ли модулю напряжение, которое даёт плата?
+</li><li>
+<strong>Предел.</strong> Не сожжёт ли сигнал одной стороны вход другой?
+</li><li>
+<strong>Уровни.</strong> Поймёт ли каждая сторона ноль и единицу другой?
+</li><li>
+<strong>Ток.</strong> Хватит ли тока ножке и плате?
+</li></ol>
+<p>Пройдём их по порядку. Для каждого возьмём настоящие числа.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Проще представить так</p><p>Напряжение похоже на давление воды, а ток на её расход. Слишком большое давление рвёт трубу: это вопросы 1 и 2. Слишком маленький расход не крутит мельницу: это вопрос 4. А вопрос 3 о том, чтобы обе стороны одинаково понимали слова «кран открыт».</p></aside>
+<h2 id="2-pitanie"><span id="b-s2"></span>2. Питание<a aria-label="Ссылка на раздел" class="hl" href="#2-pitanie">#</a></h2>
+<p>Плата Nucleo даёт два напряжения для внешних устройств: 3,3 В и 5 В. Они выведены на разъём CN6 [2, с. 48]. Смотрим в даташите устройства рабочий диапазон и выбираем.</p>
+<p class="tcap">Таблица 2.1. Чем питать</p>
+<div class="tw"><table><thead><tr><th>Устройство</th><th>Рабочее питание</th><th>Что берём с платы</th><th>Где написано</th></tr></thead><tbody><tr><td>BME280, сам чип</td><td>1,71–3,6 В</td><td>3,3 В</td><td>[3], табл. 1, с. 8</td></tr><tr><td>INA219</td><td>3–5,5 В</td><td>3,3 В</td><td>[4], с. 1</td></tr><tr><td>SN74HC595</td><td>2–6 В</td><td>3,3 В</td><td>[5], раздел 6.3, с. 4</td></tr></tbody></table></div>
+<p>Если подходят оба напряжения, берите 3,3 В. Тогда сигналы устройства тоже будут 3,3 В, и вопросы 2 и 3 станут проще.</p>
+<h2 id="3-predel-5-v-na-nozhke-stm32"><span id="b-s3"></span>3. Предел: 5 В на ножке STM32<a aria-label="Ссылка на раздел" class="hl" href="#3-predel-5-v-na-nozhke-stm32">#</a></h2>
+<p>Допустим, устройство питается от 5 В и выдаёт 5 В на своём выходе. Можно ли соединить этот выход с ножкой STM32, который сам работает от 3,3 В?</p>
+<p>Ответ зависит от ножки. В даташите STM32F446 есть таблица ножек (табл. 10, с. 45–57), а в ней столбец <strong>I/O structure</strong>. Нас интересует пометка <strong>FT</strong>, то есть «5 V tolerant I/O», вход терпит 5 В.</p>
+<ul><li>
+У PB8 и PB9 стоит FT [1, с. 56]. Подать 5 В можно.
+</li><li>
+Если стоит <strong>TTa</strong>, предел 4,0 В, а рабочее напряжение не выше V<sub>DDA</sub> + 0,3 В [1, с. 73 и 76]. Подавать 5 В нельзя.
+</li></ul>
+<p>У разрешения есть условия, и они написаны в сноске. Чтобы выдержать напряжение выше V<sub>DD</sub> + 0,3 В, внутренние подтяжки ножки должны быть выключены [1, с. 77]. Есть и второе условие: рабочий диапазон до 5,5 В указан для питания чипа от 2 В [1, табл. 16, с. 76]. На плате без питания подавать 5 В на ножку нельзя: предел из табл. 13 равен V<sub>DD</sub> + 4,0 В, то есть всего 4 В.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. В обратную сторону правило не работает</p><p>FT говорит только о ножке STM32. У BME280 предел на ножках связи равен V<sub>DDIO</sub> + 0,3 В [3, с. 13]. При питании 3,3 В это 3,6 В. Сигнал 5 В от другого устройства на той же шине может его испортить.</p></aside>
+<h2 id="4-urovni-poymut-li-oni-drug-druga"><span id="b-s4"></span>4. Уровни: поймут ли они друг друга<a aria-label="Ссылка на раздел" class="hl" href="#4-urovni-poymut-li-oni-drug-druga">#</a></h2>
+<p>Для микросхемы нет слов «ноль» и «единица», есть напряжение на проводе. Каждый даташит указывает четыре границы.</p>
+<p class="tcap">Таблица 2.2. Четыре границы сигнала</p>
+<div class="tw"><table><thead><tr><th>Символ</th><th>Что значит</th><th>Как запомнить</th></tr></thead><tbody><tr><td>V<sub>OH</sub></td><td>Не ниже какого напряжения чип выдаёт единицу</td><td>O, output: что обещает выход</td></tr><tr><td>V<sub>OL</sub></td><td>Не выше какого напряжения чип выдаёт ноль</td><td>O, output: что обещает выход</td></tr><tr><td>V<sub>IH</sub></td><td>С какого напряжения вход точно видит единицу</td><td>I, input: что нужно входу</td></tr><tr><td>V<sub>IL</sub></td><td>До какого напряжения вход точно видит ноль</td><td>I, input: что нужно входу</td></tr></tbody></table></div>
+<p>Правило простое. Единица понятна, если V<sub>OH</sub> отправителя <strong>не ниже</strong> V<sub>IH</sub> получателя. Ноль понятен, если V<sub>OL</sub> отправителя <strong>не выше</strong> V<sub>IL</sub> получателя. Между V<sub>IL</sub> и V<sub>IH</sub> лежит неясная зона: чип может прочитать что угодно.</p>
+<h3 id="primer-gde-vse-shoditsya">Пример, где всё сходится<a aria-label="Ссылка на раздел" class="hl" href="#primer-gde-vse-shoditsya">#</a></h3>
+<p>STM32 при 3,3 В и токе до 8 мА выдаёт единицу не ниже V<sub>DD</sub> − 0,4 = 2,9 В, а ноль не выше 0,4 В [1, табл. 57, с. 120]. BME280 считает единицей всё, что выше 80 % от V<sub>DDIO</sub>, а нулём всё, что ниже 20 % [3, табл. 32, с. 35]. При 3,3 В это 2,64 В и 0,66 В.</p>
+<ul><li>
+Единица: 2,9 ≥ 2,64. Подходит.
+</li><li>
+Ноль: 0,4 ≤ 0,66. Подходит.
+</li></ul>
+<h3 id="primer-gde-ne-shoditsya">Пример, где не сходится<a aria-label="Ссылка на раздел" class="hl" href="#primer-gde-ne-shoditsya">#</a></h3>
+<p>Микросхему 74HC595 часто ставят, чтобы управлять восемью светодиодами по трём проводам. Её питают от 5 В, а управляют ножками STM32. В даташите пороги даны для 4,5 В (3,15 В) и для 6 В (4,2 В) [5, с. 4]. Это 70 % от питания, значит, при 5 В нужно около 3,5 В. А STM32 обещает лишь 2,9 В и никогда не даст больше своих 3,3 В.</p>
+<figure><img alt="Слева уровни подходят, справа единица попадает в неясную зону" decoding="async" height="1040" loading="lazy" src="../img/214d24968b59bb.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption>Рис. 2.1. Слева уровни подходят, справа единица попадает в неясную зону<br/>Источник: схема автора курса по числам из [1], [3] и [5]</figcaption></figure>
+<aside class="co co-err"><p class="co-t">Частая ошибка. «Но у меня же работает»</p><p>Такая схема действительно часто работает на столе. Настоящий порог у типичного чипа ниже обещанного. Но на другом экземпляре, в холоде или при помехах она начнёт ошибаться. Искать такую ошибку в программе можно неделями.</p></aside>
+<h3 id="kak-ispravit">Как исправить<a aria-label="Ссылка на раздел" class="hl" href="#kak-ispravit">#</a></h3>
+<ol><li>
+<strong>Питать устройство от 3,3 В.</strong> 74HC595 работает от 2 до 6 В, так что это лучший выход.
+</li><li>
+<strong>Взять микросхему с другими порогами.</strong> В серии 74HCT при питании около 5 В единица начинается с 2 В. Проверьте это по даташиту той микросхемы, которую покупаете.
+</li><li>
+<strong>Поставить преобразователь уровней.</strong> На рис. 2.2 модуль на четыре линии.
+</li></ol>
+<figure id="p-1edc2632"><img alt="Преобразователь уровней на четыре линии" decoding="async" height="416" loading="lazy" src="../img/1edc26327419a6.webp" style="max-width:min(100%,294px)" width="568"/><figcaption>Рис. 2.2. Преобразователь уровней на четыре линии<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/bi-directional-logic-level-converter-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun, Logic Level Converter Hookup Guide</a>, CC BY-SA 4.0</figcaption></figure>
+<p>Внутри на каждую линию один транзистор и два резистора, рис. 2.3. Сторона LV подключается к 3,3 В, сторона HV к 5 В. Пока никто не тянет линию вниз, каждый резистор держит свою сторону у своего напряжения. Когда одна сторона опускается к нулю, транзистор открывается и тянет вниз вторую. Поэтому схема работает в обе стороны, и её можно ставить на I2C.</p>
+<figure id="p-3c856cf6"><img alt="Одна линия преобразователя: транзистор BSS138 и два резистора по 10 кОм" decoding="async" height="718" loading="lazy" src="../img/3c856cf6e44826.webp" style="max-width:min(100%,317px)" width="816"/><figcaption>Рис. 2.3. Одна линия преобразователя: транзистор BSS138 и два резистора по 10 кОм<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/bi-directional-logic-level-converter-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun, Logic Level Converter Hookup Guide</a>, CC BY-SA 4.0</figcaption></figure>
+<h2 id="5-toki-skolko-mozhno-vzyat"><span id="b-s8"></span>5. Токи: сколько можно взять<a aria-label="Ссылка на раздел" class="hl" href="#5-toki-skolko-mozhno-vzyat">#</a></h2>
+<h3 id="s-odnoy-nozhki">С одной ножки<a aria-label="Ссылка на раздел" class="hl" href="#s-odnoy-nozhki">#</a></h3>
+<p>В табл. 14 даташита F446 стоит 25 мА на ножку [1, с. 74]. Это <strong>предельное</strong> значение, как в уроке 1, а не рабочее. Рабочее написано на с. 119: до 8 мА, если нужны правильные уровни, и до 20 мА, если уровни не важны. Для PC13, PC14 и PC15 только 3 мА.</p>
+<p>Посчитаем резистор для красного светодиода. На нём падает около 2 В (точное число смотрите в его даташите), ток возьмём 5 мА:</p>
+<div class="code"><div class="code-h"><span>Расчёт резистора</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>R = (3,3 В - 2,0 В) / 0,005 А = 260 Ом. Берём ближайший больший: 270 Ом</code></pre></div>
+<p>Мотор, реле или светодиодную ленту к ножке напрямую не подключают. Им нужны десятки и сотни миллиампер. Ножка управляет транзистором, а транзистор уже включает нагрузку. Схемы для этого есть в модуле 07.</p>
+<h3 id="s-platy">С платы<a aria-label="Ссылка на раздел" class="hl" href="#s-platy">#</a></h3>
+<p class="tcap">Таблица 2.3. Сколько тока даёт NUCLEO-F446RE</p>
+<div class="tw"><table><thead><tr><th>Откуда</th><th>Не больше</th><th>Что учесть</th></tr></thead><tbody><tr><td>Вся плата от USB</td><td>300 мА</td><td>При снятой перемычке JP1. Сюда входит и сам контроллер [2, с. 22]</td></tr><tr><td>Вывод +3.3V</td><td>500 мА</td><td>Предел стабилизатора U4. От USB всё равно действует строка выше [2, с. 23]</td></tr></tbody></table></div>
+<p>BME280 при измерении берёт меньше 1 мА: самое большое типовое значение в таблице 714 мкА [3, с. 8]. Для него запас огромный. А вот модуль Wi-Fi может на короткое время потребовать больше, чем даёт USB. Поэтому перед подключением ищите в даташите слова <code>peak current</code>.</p>
+<h2 id="6-podtyazhki-i2c"><span id="b-s11"></span>6. Подтяжки I2C<a aria-label="Ссылка на раздел" class="hl" href="#6-podtyazhki-i2c">#</a></h2>
+<p>У I2C есть особенность. Ни одно устройство не выдаёт на линию единицу. Оно умеет только прижать линию к нулю или отпустить. Поднимает отпущенную линию резистор, соединённый с питанием. Он называется <strong>подтяжка</strong> (pull-up).</p>
+<p>Зачем так сделали: если два устройства заговорят одновременно, одно прижмёт линию, другое отпустит, и ничего не сгорит. На обычных выходах получилось бы короткое замыкание.</p>
+<h3 id="pochemu-soprotivlenie-vazhno">Почему сопротивление важно<a aria-label="Ссылка на раздел" class="hl" href="#pochemu-soprotivlenie-vazhno">#</a></h3>
+<p>Провод и ножки накапливают заряд, как маленький бак. Чем больше сопротивление, тем медленнее бак наполняется и тем позже появится единица.</p>
+<figure><img alt="Как быстро поднимается линия при ёмкости 100 пФ" decoding="async" height="860" loading="lazy" src="../img/738919b5fdc524.webp" style="max-width:min(100%,634px)" width="1720"/><figcaption>Рис. 2.4. Как быстро поднимается линия при ёмкости 100 пФ<br/>Источник: расчёт автора курса</figcaption></figure>
+<p>На рис. 2.4 видно: с 1 кОм и 4,7 кОм линия быстро становится единицей, а с 47 кОм за 2,5 мкс не успевает. При скорости 100 кГц весь такт длится 10 мкс, из них линия SCL должна быть высокой не меньше 4 мкс.</p>
+<h3 id="schitaem-granicy">Считаем границы<a aria-label="Ссылка на раздел" class="hl" href="#schitaem-granicy">#</a></h3>
+<p>Формулы даёт спецификация I2C [6, с. 50].</p>
+<div class="code"><div class="code-h"><span>Наименьшее сопротивление: устройство должно суметь прижать линию</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Rmin = (3,3 В - 0,4 В) / 3 мА = 967 Ом</code></pre></div>
+<div class="code"><div class="code-h"><span>Наибольшее сопротивление: линия должна успеть подняться</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Rmax = tr / (0,8473 * C)
+100 кГц: tr = 1000 нс, C = 100 пФ  -&gt;  Rmax = 11,8 кОм
+400 кГц: tr =  300 нс, C = 100 пФ  -&gt;  Rmax =  3,5 кОм</code></pre></div>
+<p>Здесь tr это допустимое время подъёма. Для F446 оно есть в табл. 61 [1, с. 124]. C это суммарная ёмкость проводов и ножек. На коротких проводах с одним модулем она обычно меньше 100 пФ, но точно её знает только измерение.</p>
+<p>Вывод: 4,7 кОм хороши для 100 кГц. Для 400 кГц они подходят, если ёмкость не больше 75 пФ. Поэтому учебные проекты начинаются со 100 кГц.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Подтяжки на каждом модуле</p><p>На многих модулях уже стоят свои 4,7 кОм. Соединили пять таких модулей, и резисторы встали параллельно: 4,7 / 5 = 0,94 кОм. Это уже меньше Rmin. На лишних модулях подтяжки отключают. У модуля SparkFun для этого есть перемычка на обратной стороне.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Надежда на внутреннюю подтяжку STM32</p><p>В CubeMX можно включить Pull-up у самой ножки. Но это около 40 кОм [1, табл. 56, с. 118]. Для I2C слишком много, рис. 2.4. Ставьте внешние резисторы.</p></aside>
+<h2 id="7-praktika-plata-sama-proveryaet-provoda"><span id="b-s14"></span>7. Практика: плата сама проверяет провода<a aria-label="Ссылка на раздел" class="hl" href="#7-praktika-plata-sama-proveryaet-provoda">#</a></h2>
+<p>Теперь используем эти знания в программе. Она до первого обмена скажет, есть ли на линиях подтяжки, не замкнуты ли они на землю и не соединены ли между собой.</p>
+<h3 id="ideya">Идея<a aria-label="Ссылка на раздел" class="hl" href="#ideya">#</a></h3>
+<p>Внутри STM32 есть слабая подтяжка к нулю, около 40 кОм. Включим её и прочитаем ножку.</p>
+<figure><img alt="Как отличить линию с резистором от линии без него" decoding="async" height="780" loading="lazy" src="../img/e7aaf27af2283a.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption>Рис. 2.5. Как отличить линию с резистором от линии без него<br/>Источник: схема автора курса</figcaption></figure>
+<ul><li>
+Снаружи стоит 4,7 кОм к 3,3 В. Он намного сильнее, на линии останется почти 3 В, и мы прочитаем 1.
+</li><li>
+Снаружи ничего нет. Линия опустится, и мы прочитаем 0.
+</li></ul>
+<p>Если прочитан 0, включаем подтяжку вверх. Теперь единица означает, что линия цела, но резистора нет. А если снова 0, линию что-то держит: замыкание, перепутанный провод или зависшее устройство.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Только для линий 3,3 В</p><p>Мы включаем внутренние подтяжки. На линию, поднятую к 5 В, этот тест запускать нельзя: сработает условие из раздела 3.</p></aside>
+<h3 id="kod">Код<a aria-label="Ссылка на раздел" class="hl" href="#kod">#</a></h3>
+<p>Добавьте в проект из урока 1 файлы <code>bus_check.h</code> в <code>Core/Inc</code> и <code>bus_check.c</code> в <code>Core/Src</code>. Главная функция короткая:</p>
+<div class="code"><div class="code-h"><span>Core/Src/bus_check.c, проверка одной линии</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">line_state_t</span><span class="y-w"> </span><span class="y-nf">bus_check_line</span><span class="y-p">(</span><span class="y-n">GPIO_TypeDef</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">port</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">uint16_t</span><span class="y-w"> </span><span class="y-n">pin</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-cm">/* 1. Тянем слабо к нулю. Осталась единица: снаружи есть подтяжка. */</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">read_with_pull</span><span class="y-p">(</span><span class="y-n">port</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">pin</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PULLDOWN</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_SET</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">LINE_OK</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-cm">/* 2. Тянем слабо к 3,3 В. Стала единица: линия цела, но подтяжки нет. */</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">read_with_pull</span><span class="y-p">(</span><span class="y-n">port</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">pin</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PULLUP</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_SET</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">LINE_NO_PULLUP</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-cm">/* 3. Ноль в обоих случаях: линию что-то держит. */</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">LINE_HELD_LOW</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Функция <code>read_with_pull</code> настраивает ножку как вход с нужной подтяжкой, ждёт 2 мс и читает её. Пауза нужна, чтобы линия успела подняться или опуститься.</p>
+<p>Замыкание SCL и SDA между собой этим способом не увидеть: на обеих линиях будет единица. Поэтому программа отдельно прижимает SCL к нулю и смотрит на SDA. Если SDA тоже упала, линии соединены.</p>
+<p>Проверку надо делать, пока ножки не заняты блоком I2C. CubeMX включает его раньше нашего кода, поэтому сначала выключаем, а потом включаем снова:</p>
+<div class="code"><div class="code-h"><span>Core/Src/main.c, добавить в свои метки</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* USER CODE BEGIN Includes */</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"bus_check.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"sensor_id.h"</span>
+<span class="y-cm">/* USER CODE END Includes */</span>
+
+<span class="y-w">  </span><span class="y-cm">/* USER CODE BEGIN 2 */</span>
+<span class="y-w">  </span><span class="y-n">HAL_I2C_DeInit</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hi2c1</span><span class="y-p">);</span><span class="y-w">        </span><span class="y-cm">/* освободить PB8 и PB9          */</span>
+<span class="y-w">  </span><span class="y-n">bus_check_i2c1</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">huart2</span><span class="y-p">);</span><span class="y-w">       </span><span class="y-cm">/* проверить линии и напечатать  */</span>
+<span class="y-w">  </span><span class="y-n">MX_I2C1_Init</span><span class="y-p">();</span><span class="y-w">                </span><span class="y-cm">/* вернуть ножки блоку I2C       */</span>
+<span class="y-w">  </span><span class="y-cm">/* USER CODE END 2 */</span></code></pre></div>
+<h3 id="chto-vy-uvidite">Что вы увидите<a aria-label="Ссылка на раздел" class="hl" href="#chto-vy-uvidite">#</a></h3>
+<div class="code out"><div class="code-h"><span>Вывод в терминале</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>SCL (PB8): ok, pull-up found
+SDA (PB9): ok, pull-up found
+I2C lines look good
+0x76: id = 0x60, BME280, all right
+0x77: no answer</code></pre></div>
+<p class="tcap">Таблица 2.4. Что делать с ответом</p>
+<div class="tw"><table><thead><tr><th>В терминале</th><th>Причина</th></tr></thead><tbody><tr><td><code>ok, pull-up found</code></td><td>Линия исправна</td></tr><tr><td><code>NO external pull-up</code></td><td>Резистора нет, провод оторван или модуль без питания не поднимает линию</td></tr><tr><td><code>HELD LOW</code></td><td>Линия замкнута на GND, перепутан провод или устройство зависло посреди обмена</td></tr><tr><td><code>SHORTED together</code></td><td>SCL и SDA касаются друг друга</td></tr></tbody></table></div>
+<aside class="co co-note"><p class="co-t">К сведению. Что именно проверено</p><p>Прошивка собрана для трёх плат и запущена в симуляторе, где на линии подана единица, а затем ноль. Все четыре ответа проверены на компьютере с моделью резисторов: внешние 4,7 и 10 кОм распознаются при любой внутренней подтяжке от 25 до 55 кОм. Резисторы 20 кОм при слабом сочетании программа сочтёт отсутствующими, для I2C они и правда велики. На настоящей плате код не запускался.</p></aside>
+<h2 id="8-drugie-platy-g071rb-i-h743zi2"><span id="b-s18"></span>8. Другие платы: G071RB и H743ZI2<a aria-label="Ссылка на раздел" class="hl" href="#8-drugie-platy-g071rb-i-h743zi2">#</a></h2>
+<p>Код тот же, для H743ZI2 вместо <code>&amp;huart2</code> передайте <code>&amp;huart3</code>. Числа в даташитах немного другие.</p>
+<p class="tcap">Таблица 2.5. Сравнение трёх контроллеров</p>
+<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Рабочий ток ножки с правильными уровнями</td><td>8 мА, с. 119</td><td>8 мА, с. 83</td><td>8 мА, с. 139</td></tr><tr><td>Предел тока ножки</td><td>25 мА, с. 74</td><td>15 мА, с. 55</td><td>20 мА, с. 104</td></tr><tr><td>Внутренняя подтяжка</td><td>30–50 кОм</td><td>25–55 кОм, с. 81</td><td>30–50 кОм, с. 137</td></tr><tr><td>Когда вход видит единицу</td><td>от 0,7 V<sub>DD</sub></td><td>от 0,7 V<sub>DDIO1</sub></td><td>от 0,7 V<sub>DD</sub></td></tr><tr><td>Как помечены ножки на 5 В</td><td>FT, FTf</td><td>FT с буквами</td><td>FT с буквами</td></tr></tbody></table></div>
+<p>Обратите внимание на G071: предел тока обычной ножки у него 15 мА, а не 25. Схема, которая работала с F446, может перегрузить G071. Поэтому при смене контроллера четыре вопроса задают заново.</p>
+<h2 id="9-chastye-oshibki"><span id="b-s19"></span>9. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#9-chastye-oshibki">#</a></h2>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Забыли соединить GND</p><p>Напряжение измеряют между двумя точками. Без общего провода GND у плат нет общей точки отсчёта, и сигналы теряют смысл. GND соединяют всегда, даже если у модуля своё питание.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Сигнал есть, а питания нет</p><p>Bosch прямо запрещает держать единицу на ножках BME280, когда V<sub>DDIO</sub> выключено [3, с. 14]. Ток пойдёт через защитные диоды и может испортить чип. Сначала питание, потом сигналы.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Взято значение Typ вместо Min или Max</p><p>Для совместимости сравнивают худшие случаи: V<sub>OH</sub> берут из столбца Min, V<sub>OL</sub> из столбца Max.</p></aside>
+<h2 id="10-zadaniya"><span id="b-s20"></span>10. Задания<a aria-label="Ссылка на раздел" class="hl" href="#10-zadaniya">#</a></h2>
+<aside class="co co-task"><p class="co-t">Задание. Задание 1. INA219 от 5 В</p><p>INA219 питается от 5 В и подключён к STM32 по I2C, а подтяжки идут к 3,3 В. По даташиту [4] на с. 5 найдите V<sub>IH</sub> и решите, поймёт ли он единицу.</p></aside>
+<aside class="co co-task"><p class="co-t">Задание. Задание 2. Четыре модуля на шине</p><p>На шине 400 кГц четыре модуля, на каждом подтяжки 10 кОм. Ёмкость шины 100 пФ. Подходит ли общее сопротивление?</p></aside>
+<aside class="co co-task"><p class="co-t">Задание. Задание 3. Проверьте свою программу</p><p>Запустите проверку с подключённым модулем. Затем при выключенной плате снимите провод SDA и запустите снова. Какой ответ вы ждёте?</p></aside>
+<h2 id="11-otvety"><span id="b-s21"></span>11. Ответы<a aria-label="Ссылка на раздел" class="hl" href="#11-otvety">#</a></h2>
+<details class="answer"><summary>Ответ. Задание 1</summary><div><p>V<sub>IH</sub> у INA219 равен 0,7 от питания [4, с. 5]. При 5 В это 3,5 В. Подтяжка поднимет линию только до 3,3 В, поэтому по даташиту единица не гарантирована. Исправление простое: питать INA219 от 3,3 В, это внутри его диапазона. Тогда нужно 2,31 В.</p></div></details>
+<details class="answer"><summary>Ответ. Задание 2</summary><div><p>Четыре резистора параллельно: 10 / 4 = 2,5 кОм. Наименьшее 967 Ом, наибольшее при 400 кГц и 100 пФ 3,5 кОм. Значение внутри границ, подходит.</p></div></details>
+<details class="answer"><summary>Ответ. Задание 3</summary><div><p>SDA останется без внешнего резистора, потому что он стоит на модуле. Программа напишет <code>SDA (PB9): NO external pull-up</code>.</p></div></details>
+<h2 id="12-chek-list-pered-podklyucheniem"><span id="b-s22"></span>12. Чек-лист перед подключением<a aria-label="Ссылка на раздел" class="hl" href="#12-chek-list-pered-podklyucheniem">#</a></h2>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Распечатайте или сохраните</p><ul><li>
+Питание модуля внутри рабочего диапазона, а не только ниже предельного.
+</li><li>
+Выход модуля не выше того, что терпит ножка STM32.
+</li><li>
+V<sub>OH</sub> не ниже V<sub>IH</sub>, V<sub>OL</sub> не выше V<sub>IL</sub>, в обе стороны.
+</li><li>
+Ток каждой ножки не больше 8 мА, нагрузка больше идёт через транзистор.
+</li><li>
+Общий ток не больше того, что даёт плата.
+</li><li>
+На I2C есть подтяжки, и они не меньше 1 кОм все вместе.
+</li><li>
+GND соединены.
+</li></ul></aside>
+<p>Следующий урок: карта регистров. Вы научитесь читать, записывать и менять отдельные биты внутри датчика.</p>
+<h2 id="13-istochniki"><span id="b-s23"></span>13. Источники<a aria-label="Ссылка на раздел" class="hl" href="#13-istochniki">#</a></h2>
+<ol><li>
+STMicroelectronics. <a href="https://www.st.com/resource/en/datasheet/stm32f446re.pdf" rel="noopener noreferrer" target="_blank">DS10693, STM32F446xC/E</a>, версия 11. Для других плат: <a href="https://www.st.com/resource/en/datasheet/stm32g071rb.pdf" rel="noopener noreferrer" target="_blank">DS12232, STM32G071</a>, версия 5; <a href="https://www.st.com/resource/en/datasheet/stm32h743zi.pdf" rel="noopener noreferrer" target="_blank">DS12110, STM32H743</a>, версия 11.
+</li><li>
+STMicroelectronics. <a href="https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM1724, платы Nucleo-64</a>, версия 17.
+</li><li>
+Bosch Sensortec. <a href="https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf" rel="noopener noreferrer" target="_blank">BME280 Data sheet</a>, версия 1.24.
+</li><li>
+Texas Instruments. <a href="https://www.ti.com/lit/ds/symlink/ina219.pdf" rel="noopener noreferrer" target="_blank">INA219</a>, SBOS448G.
+</li><li>
+Texas Instruments. <a href="https://www.ti.com/lit/ds/symlink/sn74hc595.pdf" rel="noopener noreferrer" target="_blank">SN74HC595</a>, SCLS041J.
+</li><li>
+NXP. <a href="https://www.nxp.com/docs/en/user-guide/UM10204.pdf" rel="noopener noreferrer" target="_blank">UM10204, I2C-bus specification</a>, версия 7.0.
+</li><li>
+SparkFun. <a href="https://learn.sparkfun.com/tutorials/bi-directional-logic-level-converter-hookup-guide" rel="noopener noreferrer" target="_blank">Logic Level Converter Hookup Guide</a>, рисунки по лицензии CC BY-SA 4.0.
+</li></ol>
+<footer class="lf"><button type="button" class="done" data-done="m08/2.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m08/1.html"><small>Назад</small>Как читать даташит и где что искать</a><a class="next" href="../m08/3.html"><small>Дальше</small>Карта регистров: читаем, пишем, меняем отдельные биты</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-pochemu-modul-mozhet-ne-podoyti">1. Почему модуль может не подойти</a></li><li class="l1"><a href="#2-pitanie">2. Питание</a></li><li class="l1"><a href="#3-predel-5-v-na-nozhke-stm32">3. Предел: 5 В на ножке STM32</a></li><li class="l1"><a href="#4-urovni-poymut-li-oni-drug-druga">4. Уровни: поймут ли они друг друга</a></li><li class="l2"><a href="#primer-gde-vse-shoditsya">Пример, где всё сходится</a></li><li class="l2"><a href="#primer-gde-ne-shoditsya">Пример, где не сходится</a></li><li class="l2"><a href="#kak-ispravit">Как исправить</a></li><li class="l1"><a href="#5-toki-skolko-mozhno-vzyat">5. Токи: сколько можно взять</a></li><li class="l2"><a href="#s-odnoy-nozhki">С одной ножки</a></li><li class="l2"><a href="#s-platy">С платы</a></li><li class="l1"><a href="#6-podtyazhki-i2c">6. Подтяжки I2C</a></li><li class="l2"><a href="#pochemu-soprotivlenie-vazhno">Почему сопротивление важно</a></li><li class="l2"><a href="#schitaem-granicy">Считаем границы</a></li><li class="l1"><a href="#7-praktika-plata-sama-proveryaet-provoda">7. Практика: плата сама проверяет провода</a></li><li class="l2"><a href="#ideya">Идея</a></li><li class="l2"><a href="#kod">Код</a></li><li class="l2"><a href="#chto-vy-uvidite">Что вы увидите</a></li><li class="l1"><a href="#8-drugie-platy-g071rb-i-h743zi2">8. Другие платы: G071RB и H743ZI2</a></li><li class="l1"><a href="#9-chastye-oshibki">9. Частые ошибки</a></li><li class="l1"><a href="#10-zadaniya">10. Задания</a></li><li class="l1"><a href="#11-otvety">11. Ответы</a></li><li class="l1"><a href="#12-chek-list-pered-podklyucheniem">12. Чек-лист перед подключением</a></li><li class="l1"><a href="#13-istochniki">13. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

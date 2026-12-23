@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.8 Частота и регистры на G071RB (64 МГц) и H743ZI2 (400 МГц) · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="6.8 Частота и регистры на G071RB (64 МГц) и H743ZI2 (400 МГц)">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">06 CubeIDE и регистры</a><p>Уровень 1: основы</p><ol><li data-l="m06/1.html"><a href="../m06/1.html"><span>6.1</span>Как устроена STM32CubeIDE 2.x: рабочее пространство, проекты, редактор</a></li><li data-l="m06/2.html"><a href="../m06/2.html"><span>6.2</span>Регистры и биты: как читать reference manual</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m06/3.html"><a href="../m06/3.html"><span>6.3</span>Частота: дерево тактирования и его настройка в CubeMX</a></li><li data-l="m06/4.html"><a href="../m06/4.html"><span>6.4</span>Частота через регистры: 84 и 180 МГц и проверка на ножке MCO</a></li><li data-l="m06/5.html"><a href="../m06/5.html"><span>6.5</span>Сборка: настройки, Debug и Release, Build Analyzer, стек</a></li><li data-l="m06/6.html"><a href="../m06/6.html"><span>6.6</span>Отладчик целиком: от точки останова до Fault Analyzer</a></li><li data-l="m06/10.html"><a href="../m06/10.html"><span>6.10</span>CubeMX целиком: каждая вкладка и каждая функция</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m06/7.html"><a href="../m06/7.html"><span>6.7</span>Прерывания и таймер на регистрах: SysTick, EXTI, PWM</a></li><li data-l="m06/8.html"><a href="../m06/8.html" aria-current="page"><span>6.8</span>Частота и регистры на G071RB (64 МГц) и H743ZI2 (400 МГц)</a></li><li data-l="m06/9.html"><a href="../m06/9.html"><span>6.9</span>Скрипт компоновщика, код запуска и сборка из командной строки</a></li><li data-l="m06/11.html"><a href="../m06/11.html"><span>6.11</span>CubeIDE целиком: каждая функция и зачем она нужна</a></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">CubeIDE и регистры</a><span>6.8</span><span class="lv" title="Уровень 3: продвинутый"><span class="vh">Уровень 3</span><i class="on"></i><i class="on"></i><i class="on"></i></span><span>25 мин чтения</span></p>
+<h1>Частота и регистры на G071RB (64 МГц) и H743ZI2 (400 МГц)</h1><dl class="pass"><div><dt>Что нужно знать до этой главы</dt><dd>Глава 4: порядок настройки частоты на F446RE.</dd></div><div><dt>Что у вас получится</dt><dd>Те же программы на маленьком и на мощном чипе, и умение перенести код на новый STM32.</dd></div><div><dt>Платы</dt><dd>NUCLEO-G071RB и NUCLEO-H743ZI2</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-tri-chipa-ryadom">1. Три чипа рядом</a></li><li class="l2"><a href="#kak-vybrat-chip-pod-zadachu">Как выбрать чип под задачу</a></li><li class="l2"><a href="#chem-otlichayutsya-yadra-na-dele">Чем отличаются ядра на деле</a></li><li class="l1"><a href="#2-chto-odinakovo-u-vseh-stm32">2. Что одинаково у всех STM32</a></li><li class="l2"><a href="#svodka-registrov-dlya-odnogo-i-togo-zhe-dela">Сводка регистров для одного и того же дела</a></li><li class="l1"><a href="#3-nucleo-g071rb-64-mgc">3. NUCLEO-G071RB: 64 МГц</a></li><li class="l2"><a href="#proveryaem-chisla-g071-rukami">Проверяем числа G071 руками</a></li><li class="l1"><a href="#4-nucleo-h743zi2-400-mgc">4. NUCLEO-H743ZI2: 400 МГц</a></li><li class="l2"><a href="#kesh-i-pamyat-h743">Кэш и память H743</a></li><li class="l2"><a href="#proveryaem-chisla-h743-rukami">Проверяем числа H743 руками</a></li><li class="l2"><a href="#kesh-chto-imenno-idet-ne-tak">Кэш: что именно идёт не так</a></li><li class="l1"><a href="#5-to-zhe-v-cubemx">5. То же в CubeMX</a></li><li class="l1"><a href="#6-kak-perenesti-programmu-na-novyy-chip">6. Как перенести программу на новый чип</a></li><li class="l2"><a href="#primer-perenosa-knopka-i-svetodiod-s-f446-na-h743">Пример переноса: кнопка и светодиод с F446 на H743</a></li><li class="l1"><a href="#7-uprazhneniya">7. Упражнения</a></li><li class="l1"><a href="#8-chastye-oshibki">8. Частые ошибки</a></li><li class="l1"><a href="#9-chto-provereno">9. Что проверено</a></li><li class="l1"><a href="#10-istochniki">10. Источники</a></li></ol></details>
+<h2 id="1-tri-chipa-ryadom">1. Три чипа рядом<a aria-label="Ссылка на раздел" class="hl" href="#1-tri-chipa-ryadom">#</a></h2>
+<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Ядро</td><td>Cortex-M4F</td><td>Cortex-M0+</td><td>Cortex-M7F</td></tr><tr><td>Предел частоты</td><td>180 МГц</td><td>64 МГц</td><td>480 МГц (ревизия V)</td></tr><tr><td>Частота в курсе</td><td>84 МГц</td><td>64 МГц</td><td>400 МГц</td></tr><tr><td>Flash / RAM</td><td>512 / 128 КБ</td><td>128 / 36 КБ</td><td>2048 / 1024 КБ (вся)</td></tr><tr><td>Дробные числа в железе</td><td>Да, float</td><td>Нет</td><td>Да, float и double</td></tr><tr><td>Для чего</td><td>Обычные задачи, управление</td><td>Простые недорогие устройства</td><td>Графика, сеть, много данных</td></tr></tbody></table></div>
+<p><strong>Больше не значит лучше.</strong> У H743 сложнее питание, есть кэш и несколько отдельных блоков RAM. Для датчика и UART хватит G071.</p>
+<p>FreeRTOS работает на всех трёх. На G071 следите за RAM: каждой задаче нужен свой стек.</p>
+<h3 id="kak-vybrat-chip-pod-zadachu">Как выбрать чип под задачу<a aria-label="Ссылка на раздел" class="hl" href="#kak-vybrat-chip-pod-zadachu">#</a></h3>
+<p>Идите от задачи, а не от чипа:</p>
+<ol><li>
+<strong>Что подключаем?</strong> Выпишите блоки: сколько UART, нужен ли USB, CAN, Ethernet, экран.
+</li><li>
+<strong>Сколько данных?</strong> Экран 320 × 240 по 2 байта на точку это 150 КБ. На F446 с 128 КБ весь кадр не поместится, на H743 поместится.
+</li><li>
+<strong>Какие вычисления?</strong> Обработка звука и фильтры требуют FPU: F4 или H7. Сравнить температуру с порогом может любой.
+</li><li>
+<strong>Батарейка?</strong> Тогда смотрите серии L и U: они сделаны для малого тока.
+</li><li>
+<strong>Цена и корпус.</strong> G0 дешевле и требует меньше деталей рядом.
+</li></ol>
+<p>CubeMX умеет искать по этим признакам: вкладка <strong>MCU/MPU Selector</strong>, глава 10.</p>
+<h3 id="chem-otlichayutsya-yadra-na-dele">Чем отличаются ядра на деле<a aria-label="Ссылка на раздел" class="hl" href="#chem-otlichayutsya-yadra-na-dele">#</a></h3>
+<div class="tw"><table><thead><tr><th></th><th>M0+</th><th>M4F</th><th>M7F</th></tr></thead><tbody><tr><td>Деление целых</td><td>Программой, десятки тактов</td><td>Командой, 2–12 тактов</td><td>Командой</td></tr><tr><td><code>float a * b</code></td><td>Программой</td><td>Командой</td><td>Командой</td></tr><tr><td>Атомарная работа с битом через LDREX/STREX</td><td>Нет</td><td>Есть</td><td>Есть</td></tr><tr><td>Команд за такт</td><td>До 1</td><td>До 1</td><td>До 2</td></tr><tr><td>Регистры причин HardFault</td><td>Нет</td><td>Есть</td><td>Есть</td></tr><tr><td>SWV и ITM</td><td>Нет</td><td>Есть</td><td>Есть</td></tr></tbody></table></div>
+<p>Отсюда совет: на G071 не пишите <code>float</code> в прерываниях, а деление на степень двойки заменяйте сдвигом. Компилятор сделает это сам, если число объявлено <code>uint32_t</code> и делитель известен заранее.</p>
+<h2 id="2-chto-odinakovo-u-vseh-stm32">2. Что одинаково у всех STM32<a aria-label="Ссылка на раздел" class="hl" href="#2-chto-odinakovo-u-vseh-stm32">#</a></h2>
+<p>Порядок из главы 4 не меняется:</p>
+<ol><li>
+Напряжение ядра.
+</li><li>
+Настроить PLL, пока она выключена, и включить.
+</li><li>
+Такты ожидания Flash.
+</li><li>
+Делители шин.
+</li><li>
+Дождаться готовности PLL.
+</li><li>
+Переключить источник и проверить ответ.
+</li></ol>
+<p>Меняются имена регистров, пределы и способ записи чисел в поля.</p>
+<h3 id="svodka-registrov-dlya-odnogo-i-togo-zhe-dela">Сводка регистров для одного и того же дела<a aria-label="Ссылка на раздел" class="hl" href="#svodka-registrov-dlya-odnogo-i-togo-zhe-dela">#</a></h3>
+<div class="tw"><table><thead><tr><th>Шаг</th><th>F446</th><th>G071</th><th>H743</th></tr></thead><tbody><tr><td>Напряжение</td><td><code>PWR-&gt;CR</code>, VOS</td><td><code>PWR-&gt;CR1</code>, VOS</td><td><code>PWR-&gt;CR3</code>, <code>PWR-&gt;D3CR</code></td></tr><tr><td>Множители PLL</td><td><code>RCC-&gt;PLLCFGR</code></td><td><code>RCC-&gt;PLLCFGR</code></td><td><code>PLLCKSELR</code>, <code>PLL1DIVR</code>, <code>PLLCFGR</code></td></tr><tr><td>Включить PLL</td><td><code>CR.PLLON</code></td><td><code>CR.PLLON</code></td><td><code>CR.PLL1ON</code></td></tr><tr><td>Открыть выход</td><td>Не нужно</td><td><code>PLLCFGR.PLLREN</code></td><td><code>PLLCFGR.DIVP1EN</code></td></tr><tr><td>Ожидание Flash</td><td><code>FLASH-&gt;ACR</code></td><td><code>FLASH-&gt;ACR</code></td><td><code>FLASH-&gt;ACR</code> и <code>WRHIGHFREQ</code></td></tr><tr><td>Переключить</td><td><code>CFGR.SW</code></td><td><code>CFGR.SW</code></td><td><code>CFGR.SW</code></td></tr><tr><td>Проверить</td><td><code>CFGR.SWS</code></td><td><code>CFGR.SWS</code></td><td><code>CFGR.SWS</code></td></tr></tbody></table></div>
+<h2 id="3-nucleo-g071rb-64-mgc">3. NUCLEO-G071RB: 64 МГц<a aria-label="Ссылка на раздел" class="hl" href="#3-nucleo-g071rb-64-mgc">#</a></h2>
+<figure><img alt="Рис. 1. Путь частоты в G071. Схема автора курса по RM0444, раздел 5.2." decoding="async" height="400" loading="lazy" src="../img/1e7dde405d9be7.webp" style="max-width:min(100%,672px)" width="1680"/><figcaption>Рис. 1. Путь частоты в G071. Схема автора курса по RM0444, раздел 5.2.</figcaption></figure>
+<p>Проще, чем на F446: шина APB одна, напряжение после сброса уже подходит.</p>
+<p>Три отличия, на которых спотыкаются:</p>
+<ul><li>
+<strong>Поле M хранит число минус 1.</strong> Делитель 1 это <code>000</code>. На F446 туда писали само число.
+</li><li>
+<strong>Поле R хранит код.</strong> <code>001</code> это деление на 2.
+</li><li>
+<strong>Выход PLL закрыт.</strong> Нужен бит <code>PLLREN</code>. Без него PLL работает, но частота на ядро не проходит, и цикл ожидания <code>SWS</code> не закончится.
+</li></ul>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* NUCLEO-G071RB: HSI16 -&gt; PLL -&gt; 64 МГц, отчёт в UART, мигание LD4 (PA5) */</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"stm32g0xx.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"uart.h"</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">ms</span><span class="y-p">;</span>
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">SysTick_Handler</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">ms</span><span class="y-o">++</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">clock_init_64</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-cm">/* Ядро после сброса уже в Range 1, этого хватает до 64 МГц (RM0444, 4.1.4) */</span>
+<span class="y-w">    </span><span class="y-n">MODIFY_REG</span><span class="y-p">(</span><span class="y-n">FLASH</span><span class="y-o">-&gt;</span><span class="y-n">ACR</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">FLASH_ACR_LATENCY</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">2u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">FLASH_ACR_LATENCY_Pos</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">((</span><span class="y-n">FLASH</span><span class="y-o">-&gt;</span><span class="y-n">ACR</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">FLASH_ACR_LATENCY</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">2u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">FLASH_ACR_LATENCY_Pos</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span>
+
+<span class="y-w">    </span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">CR</span><span class="y-w"> </span><span class="y-o">&amp;=</span><span class="y-w"> </span><span class="y-o">~</span><span class="y-n">RCC_CR_PLLON</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">CR</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">RCC_CR_PLLRDY</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span>
+
+<span class="y-w">    </span><span class="y-cm">/* 16 / 1 * 8 = 128 (VCO), 128 / 2 = 64. Поля: M = 0 значит /1, R = 1 значит /2 */</span>
+<span class="y-w">    </span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">PLLCFGR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">RCC_PLLCFGR_PLLSRC_HSI</span>
+<span class="y-w">                 </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">0u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">RCC_PLLCFGR_PLLM_Pos</span><span class="y-p">)</span>
+<span class="y-w">                 </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">8u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">RCC_PLLCFGR_PLLN_Pos</span><span class="y-p">)</span>
+<span class="y-w">                 </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">RCC_PLLCFGR_PLLR_Pos</span><span class="y-p">)</span>
+<span class="y-w">                 </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">RCC_PLLCFGR_PLLREN</span><span class="y-p">;</span><span class="y-w">            </span><span class="y-cm">/* на G0 выход R надо включить отдельно */</span>
+<span class="y-w">    </span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">CR</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w"> </span><span class="y-n">RCC_CR_PLLON</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">((</span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">CR</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">RCC_CR_PLLRDY</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0u</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span>
+
+<span class="y-w">    </span><span class="y-n">MODIFY_REG</span><span class="y-p">(</span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">CFGR</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">RCC_CFGR_SW</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">2u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">RCC_CFGR_SW_Pos</span><span class="y-p">);</span><span class="y-w">        </span><span class="y-cm">/* 010 = PLLRCLK */</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">((</span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">CFGR</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">RCC_CFGR_SWS</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">2u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">RCC_CFGR_SWS_Pos</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">SystemCoreClock</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">64000000u</span><span class="y-p">;</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">clock_init_64</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">SysTick_Config</span><span class="y-p">(</span><span class="y-n">SystemCoreClock</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">1000u</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">uart_init</span><span class="y-p">(</span><span class="y-n">SystemCoreClock</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">115200u</span><span class="y-p">);</span><span class="y-w">          </span><span class="y-cm">/* шина APB не делится: тоже 64 МГц */</span>
+<span class="y-w">    </span><span class="y-n">SystemCoreClockUpdate</span><span class="y-p">();</span><span class="y-w">                      </span><span class="y-cm">/* CMSIS сама считает по регистрам  */</span>
+<span class="y-w">    </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">"</span><span class="y-se">\r\n</span><span class="y-s">G071 HCLK = "</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">uart_put_u32</span><span class="y-p">(</span><span class="y-n">SystemCoreClock</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">" Hz</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-n">MODIFY_REG</span><span class="y-p">(</span><span class="y-n">GPIOA</span><span class="y-o">-&gt;</span><span class="y-n">MODER</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_MODER_MODE5_Msk</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">GPIO_MODER_MODE5_Pos</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">last</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">ms</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">last</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-mi">500u</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">last</span><span class="y-w"> </span><span class="y-o">+=</span><span class="y-w"> </span><span class="y-mi">500u</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">GPIOA</span><span class="y-o">-&gt;</span><span class="y-n">ODR</span><span class="y-w"> </span><span class="y-o">^=</span><span class="y-w"> </span><span class="y-mi">1u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-mi">5</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p>На этой плате UART к компьютеру тоже USART2 на PA2 и PA3, но функция <strong>AF1</strong>, а не AF7. Регистры UART другие: <code>ISR</code> вместо <code>SR</code>, <code>TDR</code> вместо <code>DR</code>. Код лежит в <code>uart.c</code> рядом.</p>
+<p>В PuTTY (115200):</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>G071 HCLK = 64000000 Hz</code></pre></div>
+<h3 id="proveryaem-chisla-g071-rukami">Проверяем числа G071 руками<a aria-label="Ссылка на раздел" class="hl" href="#proveryaem-chisla-g071-rukami">#</a></h3>
+<div class="tw"><table><thead><tr><th>Шаг</th><th>Расчёт</th><th>Предел</th></tr></thead><tbody><tr><td>Вход PLL</td><td>16 / 1 = 16 МГц</td><td>2,66–16</td></tr><tr><td>VCO</td><td>16 × 8 = 128 МГц</td><td>64–344</td></tr><tr><td>Выход R</td><td>128 / 2 = 64 МГц</td><td>до 64</td></tr><tr><td>Такты ожидания</td><td>64 МГц: 2</td><td>до 24: 0, до 48: 1, до 64: 2</td></tr></tbody></table></div>
+<p><strong>Почему вход 16, а не 1–2, как у F446.</strong> Это другая PLL, у неё другие пределы. Поэтому множители никогда не переносят с чипа на чип, а считают заново.</p>
+<p><strong>Прерываний меньше, обработчики общие.</strong> У G071 EXTI делится на три функции: линии 0–1, 2–3 и 4–15. Кнопка на PC13 приходит в <code>EXTI4_15_IRQHandler</code>.</p>
+<p><strong>Ножки питания.</strong> У многих чипов G0 всего одна пара питания, а некоторые функции ножек меняются через SYSCFG. Если ножка ведёт себя странно, посмотрите в datasheet примечания под таблицей ножек.</p>
+<h2 id="4-nucleo-h743zi2-400-mgc">4. NUCLEO-H743ZI2: 400 МГц<a aria-label="Ссылка на раздел" class="hl" href="#4-nucleo-h743zi2-400-mgc">#</a></h2>
+<figure><img alt="Рис. 2. Путь частоты в H743. Схема автора курса по RM0433, глава 8." decoding="async" height="688" loading="lazy" src="../img/ce27698276f279.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 2. Путь частоты в H743. Схема автора курса по RM0433, глава 8.</figcaption></figure>
+<p>Здесь ядро и шины работают на <strong>разных</strong> частотах: ядро 400 МГц, шина с Flash 200, периферия 100.</p>
+<div class="tw"><table><thead><tr><th>Шаг</th><th>Что нового</th></tr></thead><tbody><tr><td>Питание</td><td>Нужно выбрать источник: на нашей плате встроенный стабилизатор LDO. Регистр <code>PWR-&gt;CR3</code> записывается <strong>один раз после включения питания</strong></td></tr><tr><td>Напряжение</td><td>VOS1 даёт до 400 МГц. Для 480 нужен VOS0 и чип ревизии V</td></tr><tr><td>PLL</td><td>Их три. Для ядра берём PLL1. Поля N и P хранят число минус 1, поле M само число</td></tr><tr><td>Flash</td><td>Кроме <code>LATENCY</code> есть <code>WRHIGHFREQ</code>. Считать надо по частоте шины AXI (200 МГц), а не ядра</td></tr><tr><td>Делители</td><td>Не в одном <code>CFGR</code>, а в <code>D1CFGR</code>, <code>D2CFGR</code>, <code>D3CFGR</code></td></tr></tbody></table></div>
+<aside class="co co-note"><p><strong>Осторожно с питанием.</strong> Если выбрать источник, которого нет на вашей плате, чип перестанет запускаться обычным способом. Для своей платы сначала проверьте схему питания. Восстановление: подтянуть BOOT0 к питанию, подключиться через CubeProgrammer в режиме <strong>Under reset</strong> и стереть Flash.</p></aside>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* NUCLEO-H743ZI2: HSI 64 -&gt; PLL1 -&gt; 400 МГц, отчёт в UART, мигание LD1 (PB0) */</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"stm32h7xx.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"uart.h"</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">ms</span><span class="y-p">;</span>
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">SysTick_Handler</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">ms</span><span class="y-o">++</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">clock_init_400</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-cm">/* 1. Питание ядра от встроенного LDO. Этот регистр пишется один раз после включения */</span>
+<span class="y-w">    </span><span class="y-n">MODIFY_REG</span><span class="y-p">(</span><span class="y-n">PWR</span><span class="y-o">-&gt;</span><span class="y-n">CR3</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">PWR_CR3_BYPASS</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">PWR_CR3_LDOEN</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">PWR_CR3_SCUEN</span><span class="y-p">,</span>
+<span class="y-w">               </span><span class="y-n">PWR_CR3_LDOEN</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">PWR_CR3_SCUEN</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">((</span><span class="y-n">PWR</span><span class="y-o">-&gt;</span><span class="y-n">CSR1</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">PWR_CSR1_ACTVOSRDY</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0u</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span>
+
+<span class="y-w">    </span><span class="y-cm">/* 2. Напряжение VOS1 (поле = 11): предел 400 МГц */</span>
+<span class="y-w">    </span><span class="y-n">MODIFY_REG</span><span class="y-p">(</span><span class="y-n">PWR</span><span class="y-o">-&gt;</span><span class="y-n">D3CR</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">PWR_D3CR_VOS</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">3u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">PWR_D3CR_VOS_Pos</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">((</span><span class="y-n">PWR</span><span class="y-o">-&gt;</span><span class="y-n">D3CR</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">PWR_D3CR_VOSRDY</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0u</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span>
+
+<span class="y-w">    </span><span class="y-cm">/* 3. PLL1: 64 / 4 = 16, 16 * 50 = 800, 800 / 2 = 400. В поля пишется число минус 1 */</span>
+<span class="y-w">    </span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">CR</span><span class="y-w"> </span><span class="y-o">&amp;=</span><span class="y-w"> </span><span class="y-o">~</span><span class="y-n">RCC_CR_PLL1ON</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">CR</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">RCC_CR_PLL1RDY</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">MODIFY_REG</span><span class="y-p">(</span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">PLLCKSELR</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">RCC_PLLCKSELR_PLLSRC</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">RCC_PLLCKSELR_DIVM1</span><span class="y-p">,</span>
+<span class="y-w">               </span><span class="y-n">RCC_PLLCKSELR_PLLSRC_HSI</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">4u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">RCC_PLLCKSELR_DIVM1_Pos</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">MODIFY_REG</span><span class="y-p">(</span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">PLLCFGR</span><span class="y-p">,</span>
+<span class="y-w">               </span><span class="y-n">RCC_PLLCFGR_PLL1RGE</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">RCC_PLLCFGR_PLL1VCOSEL</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">RCC_PLLCFGR_PLL1FRACEN</span><span class="y-w"> </span><span class="y-o">|</span>
+<span class="y-w">               </span><span class="y-n">RCC_PLLCFGR_DIVP1EN</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">RCC_PLLCFGR_DIVQ1EN</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">RCC_PLLCFGR_DIVR1EN</span><span class="y-p">,</span>
+<span class="y-w">               </span><span class="y-p">(</span><span class="y-mi">3u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">RCC_PLLCFGR_PLL1RGE_Pos</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">RCC_PLLCFGR_DIVP1EN</span><span class="y-p">);</span><span class="y-w">  </span><span class="y-cm">/* вход 8..16 МГц */</span>
+<span class="y-w">    </span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">PLL1DIVR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">((</span><span class="y-mi">50u</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-mi">1u</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">RCC_PLL1DIVR_N1_Pos</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-p">((</span><span class="y-mi">2u</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-mi">1u</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">RCC_PLL1DIVR_P1_Pos</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">CR</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w"> </span><span class="y-n">RCC_CR_PLL1ON</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">((</span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">CR</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">RCC_CR_PLL1RDY</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0u</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span>
+
+<span class="y-w">    </span><span class="y-cm">/* 4. Flash на шине AXI 200 МГц: 2 такта ожидания и WRHIGHFREQ = 2 (RM0433, табл. 17) */</span>
+<span class="y-w">    </span><span class="y-n">FLASH</span><span class="y-o">-&gt;</span><span class="y-n">ACR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">2u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">FLASH_ACR_LATENCY_Pos</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">2u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">FLASH_ACR_WRHIGHFREQ_Pos</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">((</span><span class="y-n">FLASH</span><span class="y-o">-&gt;</span><span class="y-n">ACR</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">FLASH_ACR_LATENCY</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">2u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">FLASH_ACR_LATENCY_Pos</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span>
+
+<span class="y-w">    </span><span class="y-cm">/* 5. Делители: ядро 400, шины AXI и AHB 200, все APB 100 МГц */</span>
+<span class="y-w">    </span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">D1CFGR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">RCC_D1CFGR_D1CPRE_DIV1</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">RCC_D1CFGR_HPRE_DIV2</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">RCC_D1CFGR_D1PPRE_DIV2</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">D2CFGR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">RCC_D2CFGR_D2PPRE1_DIV2</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">RCC_D2CFGR_D2PPRE2_DIV2</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">D3CFGR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">RCC_D3CFGR_D3PPRE_DIV2</span><span class="y-p">;</span>
+
+<span class="y-w">    </span><span class="y-cm">/* 6. Переключение */</span>
+<span class="y-w">    </span><span class="y-n">MODIFY_REG</span><span class="y-p">(</span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">CFGR</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">RCC_CFGR_SW</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">RCC_CFGR_SW_PLL1</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">((</span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">CFGR</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">RCC_CFGR_SWS</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">RCC_CFGR_SWS_PLL1</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">clock_init_400</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">SCB_EnableICache</span><span class="y-p">();</span><span class="y-w">                           </span><span class="y-cm">/* кэш команд: безопасно и быстро */</span>
+<span class="y-w">    </span><span class="y-n">SystemCoreClockUpdate</span><span class="y-p">();</span><span class="y-w">                      </span><span class="y-cm">/* SystemCoreClock = 400 МГц       */</span>
+<span class="y-w">    </span><span class="y-n">SysTick_Config</span><span class="y-p">(</span><span class="y-n">SystemCoreClock</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">1000u</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">uart_init</span><span class="y-p">(</span><span class="y-mi">100000000u</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">115200u</span><span class="y-p">);</span><span class="y-w">               </span><span class="y-cm">/* USART3 на APB1 = 100 МГц        */</span>
+<span class="y-w">    </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">"</span><span class="y-se">\r\n</span><span class="y-s">H743 SYSCLK = "</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">uart_put_u32</span><span class="y-p">(</span><span class="y-n">SystemCoreClock</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">" Hz, AXI = "</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">uart_put_u32</span><span class="y-p">(</span><span class="y-n">SystemD2Clock</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">" Hz</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">AHB4ENR</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w"> </span><span class="y-n">RCC_AHB4ENR_GPIOBEN</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">AHB4ENR</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">MODIFY_REG</span><span class="y-p">(</span><span class="y-n">GPIOB</span><span class="y-o">-&gt;</span><span class="y-n">MODER</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_MODER_MODE0_Msk</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">GPIO_MODER_MODE0_Pos</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">last</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">ms</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">last</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-mi">500u</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">last</span><span class="y-w"> </span><span class="y-o">+=</span><span class="y-w"> </span><span class="y-mi">500u</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">GPIOB</span><span class="y-o">-&gt;</span><span class="y-n">ODR</span><span class="y-w"> </span><span class="y-o">^=</span><span class="y-w"> </span><span class="y-mi">1u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p>В PuTTY:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>H743 SYSCLK = 400000000 Hz, AXI = 200000000 Hz</code></pre></div>
+<p>UART к компьютеру здесь USART3 на PD8 и PD9, AF7. Светодиод LD1 на <strong>PB0</strong>. Кнопка B1 при нажатии даёт единицу, а не ноль.</p>
+<h3 id="kesh-i-pamyat-h743">Кэш и память H743<a aria-label="Ссылка на раздел" class="hl" href="#kesh-i-pamyat-h743">#</a></h3>
+<p>Процессор на 400 МГц не может ждать память на 200 МГц при каждом чтении. Поэтому у него есть кэш: маленькая быстрая копия.</p>
+<ul><li>
+<strong>I-Cache</strong> (команды) включайте всегда: <code>SCB_EnableICache()</code>.
+</li><li>
+<strong>D-Cache</strong> (данные) ускоряет работу, но опасен вместе с DMA. DMA пишет прямо в RAM, а процессор может читать старую копию из кэша.
+</li></ul>
+<p>Память разделена на блоки, и не каждый доступен всем:</p>
+<div class="tw"><table><thead><tr><th>Блок</th><th>Адрес</th><th>Размер</th><th>Доступен DMA1/DMA2</th></tr></thead><tbody><tr><td>DTCM</td><td>0x2000 0000</td><td>128 КБ</td><td><strong>Нет</strong></td></tr><tr><td>AXI SRAM</td><td>0x2400 0000</td><td>512 КБ</td><td>Да</td></tr><tr><td>SRAM1–3</td><td>0x3000 0000</td><td>288 КБ</td><td>Да</td></tr><tr><td>SRAM4</td><td>0x3800 0000</td><td>64 КБ</td><td>Да</td></tr></tbody></table></div>
+<p>Типичная беда: DMA «не работает» на H7. Почти всегда буфер лежит в DTCM или мешает D-Cache. Правило для начала: буферы DMA держать в SRAM1 или AXI SRAM, а D-Cache не включать, пока не понадобится скорость. Как разместить буфер в нужном блоке, показано в главе 9.</p>
+<h3 id="proveryaem-chisla-h743-rukami">Проверяем числа H743 руками<a aria-label="Ссылка на раздел" class="hl" href="#proveryaem-chisla-h743-rukami">#</a></h3>
+<p>Наш набор: HSI 64 МГц, M = 4, N = 50, P = 2.</p>
+<div class="tw"><table><thead><tr><th>Шаг</th><th>Расчёт</th><th>Комментарий</th></tr></thead><tbody><tr><td>Вход PLL1</td><td>64 / 4 = 16 МГц</td><td>Диапазон 8–16, это <code>PLL1RGE = 3</code></td></tr><tr><td>VCO</td><td>16 × 50 = 800 МГц</td><td>Широкий диапазон</td></tr><tr><td>Выход P</td><td>800 / 2 = 400 МГц</td><td>Ядро</td></tr><tr><td>HPRE = 2</td><td>200 МГц</td><td>AXI и AHB</td></tr><tr><td>Делители APB = 2</td><td>100 МГц</td><td>UART, SPI, I2C</td></tr><tr><td>Таймеры</td><td>100 × 2 = 200 МГц</td><td>Поэтому PSC = 199</td></tr></tbody></table></div>
+<h3 id="kesh-chto-imenno-idet-ne-tak">Кэш: что именно идёт не так<a aria-label="Ссылка на раздел" class="hl" href="#kesh-chto-imenno-idet-ne-tak">#</a></h3>
+<figure><img alt="Рис. 3. Кто до какой памяти достаёт. Схема автора курса по RM0433, раздел 2." decoding="async" height="640" loading="lazy" src="../img/3371278ab6ebe4.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 3. Кто до какой памяти достаёт. Схема автора курса по RM0433, раздел 2.</figcaption></figure>
+<figure><img alt="Рис. 4. Почему ядро видит старые данные. Схема автора курса." decoding="async" height="528" loading="lazy" src="../img/2fa88e515df7b5.webp" style="max-width:min(100%,672px)" width="1680"/><figcaption>Рис. 4. Почему ядро видит старые данные. Схема автора курса.</figcaption></figure>
+<p><strong>Приём по DMA с включённым D-Cache:</strong></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">HAL_UART_Receive_DMA</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">huart3</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">rx_buf</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-w"> </span><span class="y-n">rx_buf</span><span class="y-p">);</span>
+<span class="y-cm">/* ... дождались конца ... */</span>
+<span class="y-n">SCB_InvalidateDCache_by_Addr</span><span class="y-p">((</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-p">)</span><span class="y-n">rx_buf</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-w"> </span><span class="y-n">rx_buf</span><span class="y-p">);</span>
+<span class="y-n">use</span><span class="y-p">(</span><span class="y-n">rx_buf</span><span class="y-p">);</span></code></pre></div>
+<p><strong>Передача:</strong></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">fill</span><span class="y-p">(</span><span class="y-n">tx_buf</span><span class="y-p">);</span>
+<span class="y-n">SCB_CleanDCache_by_Addr</span><span class="y-p">((</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-p">)</span><span class="y-n">tx_buf</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-w"> </span><span class="y-n">tx_buf</span><span class="y-p">);</span>
+<span class="y-n">HAL_UART_Transmit_DMA</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">huart3</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">tx_buf</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-w"> </span><span class="y-n">tx_buf</span><span class="y-p">);</span></code></pre></div>
+<p><strong>Почему буфер выравнивают на 32 байта и делают кратным 32.</strong> Кэш хранит не отдельные байты, а строки по 32. Если в одной строке с буфером окажется чужая переменная, сброс кэша выбросит и её новое значение.</p>
+<p><strong>Второй способ: MPU.</strong> Блок защиты памяти может объявить кусок RAM «некэшируемым». Настроил один раз, и дальше о кэше думать не надо. В CubeMX это <strong>System Core &gt; CORTEX_M7 &gt; MPU Control Mode</strong>. Для нескольких буферов DMA это удобнее, чем сбрасывать кэш каждый раз.</p>
+<h2 id="5-to-zhe-v-cubemx">5. То же в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#5-to-zhe-v-cubemx">#</a></h2>
+<ol><li>
+<strong>Access to Board Selector</strong>, выбрать свою плату.
+</li><li>
+<strong>Clock Configuration</strong>: источник HSI, вписать HCLK: 64 для G071. Для H743 вписать 400 в поле частоты ядра.
+</li><li>
+Для H743 сначала <strong>RCC &gt; Parameter Settings</strong>: <strong>Supply Source: PWR_LDO_SUPPLY</strong>, <strong>Power Regulator Voltage Scale 1</strong>.
+</li><li>
+Сравните множители с нашими. CubeMX может предложить другие, с тем же итогом.
+</li></ol>
+<aside class="co co-note"><p>Места для снимков: Clock Configuration для G071RB и для H743ZI2.</p></aside>
+<h2 id="6-kak-perenesti-programmu-na-novyy-chip">6. Как перенести программу на новый чип<a aria-label="Ссылка на раздел" class="hl" href="#6-kak-perenesti-programmu-na-novyy-chip">#</a></h2>
+<p>Порядок, который подходит для любого STM32:</p>
+<ol><li>
+Скачать reference manual <strong>своей</strong> серии и datasheet <strong>своего</strong> чипа.
+</li><li>
+В datasheet: предел частоты, номера альтернативных функций, адреса памяти.
+</li><li>
+В руководстве к плате: где светодиод, кнопка, какой UART идёт в ST-LINK.
+</li><li>
+В reference manual: рисунок Clock tree, таблица тактов ожидания, раздел о напряжении.
+</li><li>
+Сгенерировать пустой проект в CubeMX с нужной частотой и посмотреть функцию <code>SystemClock_Config</code>. Это подсказка, какие шаги обязательны.
+</li><li>
+Перенести по одному блоку: частота, светодиод, UART. После каждого проверка.
+</li></ol>
+<p>Нужные разделы:</p>
+<div class="tw"><table><thead><tr><th>Что искать</th><th>F446 (RM0390)</th><th>G071 (RM0444)</th><th>H743 (RM0433)</th></tr></thead><tbody><tr><td>Такты ожидания Flash</td><td>3.4.1</td><td>3.3.4</td><td>таблица 17</td></tr><tr><td>Напряжение ядра</td><td>5.1.3</td><td>4.1.4</td><td>6.6.2</td></tr><tr><td>PLL</td><td>6.3.2</td><td>5.4.4</td><td>8.7</td></tr></tbody></table></div>
+<h3 id="primer-perenosa-knopka-i-svetodiod-s-f446-na-h743">Пример переноса: кнопка и светодиод с F446 на H743<a aria-label="Ссылка на раздел" class="hl" href="#primer-perenosa-knopka-i-svetodiod-s-f446-na-h743">#</a></h3>
+<div class="tw"><table><thead><tr><th>Строка F446</th><th>Что проверяем</th><th>Строка H743</th></tr></thead><tbody><tr><td><code>RCC-&gt;AHB1ENR |= RCC_AHB1ENR_GPIOAEN</code></td><td>Порт светодиода B, шина AHB4</td><td><code>RCC-&gt;AHB4ENR |= RCC_AHB4ENR_GPIOBEN</code></td></tr><tr><td><code>GPIOA-&gt;MODER</code>, ножка 5</td><td>Светодиод LD1 на PB0</td><td><code>GPIOB-&gt;MODER</code>, ножка 0</td></tr><tr><td>Кнопка: нажата = 0</td><td>На этой плате нажата = 1</td><td>Условие наоборот</td></tr><tr><td><code>BSRR</code></td><td>Такой же</td><td>Такой же</td></tr></tbody></table></div>
+<p>Из четырёх строк изменились три, а мысль осталась прежней. Вот что значит «знать регистры»: вы помните не адреса, а порядок действий и где искать детали.</p>
+<p><strong>Как сделать код переносимым.</strong> Держите всё, что зависит от платы, в одном файле <code>board.h</code>:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#if defined(STM32F446xx)</span>
+<span class="y-w">  </span><span class="y-cp">#define LED_PORT GPIOA</span>
+<span class="y-w">  </span><span class="y-cp">#define LED_PIN  5u</span>
+<span class="y-w">  </span><span class="y-cp">#define BTN_PRESSED_LEVEL 0u</span>
+<span class="y-cp">#elif defined(STM32H743xx)</span>
+<span class="y-w">  </span><span class="y-cp">#define LED_PORT GPIOB</span>
+<span class="y-w">  </span><span class="y-cp">#define LED_PIN  0u</span>
+<span class="y-w">  </span><span class="y-cp">#define BTN_PRESSED_LEVEL 1u</span>
+<span class="y-cp">#endif</span></code></pre></div>
+<p>Остальная программа пользуется только именами <code>LED_PORT</code> и <code>LED_PIN</code>.</p>
+<h2 id="7-uprazhneniya">7. Упражнения<a aria-label="Ссылка на раздел" class="hl" href="#7-uprazhneniya">#</a></h2>
+<ol><li>
+<strong>Лёгкое.</strong> Настройте G071 на 32 МГц через PLL. Сколько тактов ожидания нужно?
+</li><li>
+<strong>Среднее.</strong> На H743 переключите PLL на внешний источник 8 МГц (HSE). Какими станут M и N?
+</li><li>
+<strong>Сложное.</strong> Напишите <code>clock.c</code> с одной и той же функцией <code>clock_init()</code> для трёх чипов. Выбор через <code>#if defined(STM32F446xx)</code>.
+</li></ol>
+<p><strong>Ответы.</strong> 1: M = 1, N = 8, R = 4; один такт ожидания (до 48 МГц в Range 1). 2: например, M = 1, N = 100: 8 × 100 = 800 МГц. Вход PLL тогда 8 МГц, это граница диапазонов: сверьтесь с описанием <code>PLL1RGE</code>.</p>
+<h2 id="8-chastye-oshibki">8. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#8-chastye-oshibki">#</a></h2>
+<div class="tw"><table><thead><tr><th>Симптом</th><th>Чип</th><th>Причина</th></tr></thead><tbody><tr><td>Зависание на ожидании <code>SWS</code></td><td>G071</td><td>Нет <code>PLLREN</code></td></tr><tr><td>Зависание на <code>VOSRDY</code></td><td>H743</td><td>Не настроен <code>PWR-&gt;CR3</code></td></tr><tr><td><code>CR3</code> не меняется</td><td>H743</td><td>Его уже записали после включения питания. Отключите и включите питание</td></tr><tr><td>DMA передаёт мусор</td><td>H743</td><td>Буфер в DTCM или включён D-Cache</td></tr><tr><td>В терминале мусор</td><td>H743</td><td>UART считали от 200 МГц, а на шине 100</td></tr><tr><td>HardFault на невыровненном адресе</td><td>G071</td><td>Cortex-M0+ не умеет читать 32 бита по адресу, не кратному 4</td></tr></tbody></table></div>
+<h2 id="9-chto-provereno">9. Что проверено<a aria-label="Ссылка на раздел" class="hl" href="#9-chto-provereno">#</a></h2>
+<p>Обе программы собраны без предупреждений и запущены в Renode, строки PuTTY выше получены там. У симулятора нет верной модели PWR и RCC для этих чипов. Мы заменили её простой памятью, которая возвращает записанное. Поэтому проверены числа и порядок записи, но <strong>не</strong> проверено, что настоящий чип запустится на этой частоте. Настройки сверены с руководствами ST.</p>
+<h2 id="10-istochniki">10. Источники<a aria-label="Ссылка на раздел" class="hl" href="#10-istochniki">#</a></h2>
+<ul><li>
+ST, RM0444 Rev 6: 3.3.4, 4.1.4, 5.2.8, 5.4.4
+</li><li>
+ST, RM0433 Rev 9: 2.3, 6.6.2, 6.8.4, 6.8.6, 8.7.8, 8.7.13
+</li><li>
+ST, UM2324 (плата G071RB), UM2407 (плата H743ZI2)
+</li><li>
+ST, datasheet STM32G071 и STM32H743
+</li></ul>
+<footer class="lf"><button type="button" class="done" data-done="m06/8.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m06/7.html"><small>Назад</small>Прерывания и таймер на регистрах: SysTick, EXTI, PWM</a><a class="next" href="../m06/9.html"><small>Дальше</small>Скрипт компоновщика, код запуска и сборка из командной строки</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-tri-chipa-ryadom">1. Три чипа рядом</a></li><li class="l2"><a href="#kak-vybrat-chip-pod-zadachu">Как выбрать чип под задачу</a></li><li class="l2"><a href="#chem-otlichayutsya-yadra-na-dele">Чем отличаются ядра на деле</a></li><li class="l1"><a href="#2-chto-odinakovo-u-vseh-stm32">2. Что одинаково у всех STM32</a></li><li class="l2"><a href="#svodka-registrov-dlya-odnogo-i-togo-zhe-dela">Сводка регистров для одного и того же дела</a></li><li class="l1"><a href="#3-nucleo-g071rb-64-mgc">3. NUCLEO-G071RB: 64 МГц</a></li><li class="l2"><a href="#proveryaem-chisla-g071-rukami">Проверяем числа G071 руками</a></li><li class="l1"><a href="#4-nucleo-h743zi2-400-mgc">4. NUCLEO-H743ZI2: 400 МГц</a></li><li class="l2"><a href="#kesh-i-pamyat-h743">Кэш и память H743</a></li><li class="l2"><a href="#proveryaem-chisla-h743-rukami">Проверяем числа H743 руками</a></li><li class="l2"><a href="#kesh-chto-imenno-idet-ne-tak">Кэш: что именно идёт не так</a></li><li class="l1"><a href="#5-to-zhe-v-cubemx">5. То же в CubeMX</a></li><li class="l1"><a href="#6-kak-perenesti-programmu-na-novyy-chip">6. Как перенести программу на новый чип</a></li><li class="l2"><a href="#primer-perenosa-knopka-i-svetodiod-s-f446-na-h743">Пример переноса: кнопка и светодиод с F446 на H743</a></li><li class="l1"><a href="#7-uprazhneniya">7. Упражнения</a></li><li class="l1"><a href="#8-chastye-oshibki">8. Частые ошибки</a></li><li class="l1"><a href="#9-chto-provereno">9. Что проверено</a></li><li class="l1"><a href="#10-istochniki">10. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

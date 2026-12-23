@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11.5 Осциллограф, часть 1: щуп, масштаб, синхронизация, земля щупа · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="11.5 Осциллограф, часть 1: щуп, масштаб, синхронизация, земля щупа">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">11 Измерения и ремонт</a><p>Уровень 1: основы</p><ol><li data-l="m11/1.html"><a href="../m11/1.html"><span>11.1</span>Безопасность и мультиметр: напряжение, сопротивление, прозвонка, ток</a></li><li data-l="m11/2.html"><a href="../m11/2.html"><span>11.2</span>Лабораторный блок питания: напряжение, ограничение тока, первое включение</a></li><li data-l="m11/3.html"><a href="../m11/3.html"><span>11.3</span>Проверка деталей, часть 1: резистор, конденсатор, катушка, предохранитель, диод, светодиод</a></li><li data-l="m11/4.html"><a href="../m11/4.html"><span>11.4</span>Пайка: выводные детали, SMD, снятие детали</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m11/5.html"><a href="../m11/5.html" aria-current="page"><span>11.5</span>Осциллограф, часть 1: щуп, масштаб, синхронизация, земля щупа</a></li><li data-l="m11/6.html"><a href="../m11/6.html"><span>11.6</span>Проверка деталей, часть 2: транзистор, стабилизатор, кварц, микросхема</a></li><li data-l="m11/7.html"><a href="../m11/7.html"><span>11.7</span>Логический анализатор: UART, I2C, SPI по байтам</a></li><li data-l="m11/8.html"><a href="../m11/8.html"><span>11.8</span>Осциллограф, часть 2: пульсации, редкий сбой, дребезг, фронты I2C</a></li><li data-l="m11/9.html"><a href="../m11/9.html"><span>11.9</span>Поиск неисправности на плате: порядок по шагам</a></li><li class="soon"><div><span>11.12</span>Рабочее место инженера: защита от статики, генератор сигналов, электронная нагрузка, тепловизор, измеритель LCR</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>11.10</span>Сложные поломки: короткое замыкание, плавающий дефект, перегрев, малые токи</div></li><li class="soon"><div><span>11.11</span>Большая практика: 10 поломок на одной плате</div></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">Измерения и ремонт</a><span>11.5</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>20 мин чтения</span></p>
+<h1>Осциллограф, часть 1: щуп, масштаб, синхронизация, земля щупа</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Урок <a href="../m11/1.html">11.1</a> (напряжение, общая точка GND) и урок <a href="../m03/1.html">3.1</a> (ножки GPIO)</dd></div><div><dt>Что вы сможете сделать</dt><dd>Увидеть сигнал с ножки STM32, измерить частоту, заполнение и фронт и не устроить замыкание щупом</dd></div><div><dt>Что понадобится</dt><dd>Любой цифровой осциллограф от 20 МГц, щуп 10X, плата NUCLEO, два провода «папа-папа»</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE. На G071RB и H743ZI2 сигнал выходит на ту же ножку D12</dd></div><div><dt>Что проверено</dt><dd>Прошивка собрана для трёх плат. В симуляторе Renode проверены все пять режимов: настройки таймера и ножки, переключение кнопкой, текст в терминале. Саму форму сигнала симулятор не показывает, на настоящих платах прошивка не запускалась</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-zachem-nuzhen-oscillograf">1. Зачем нужен осциллограф</a></li><li class="l1"><a href="#2-snachala-bezopasnost-zemlya-schupa">2. Сначала безопасность: земля щупа</a></li><li class="l1"><a href="#3-schup-1x-i-10x">3. Щуп 1X и 10X</a></li><li class="l2"><a href="#3-1-kompensaciya-odin-raz-pered-rabotoy">3.1. Компенсация: один раз перед работой</a></li><li class="l1"><a href="#4-tri-gruppy-ruchek">4. Три группы ручек</a></li><li class="l2"><a href="#4-1-vertikal-i-gorizontal">4.1. Вертикаль и горизонталь</a></li><li class="l2"><a href="#4-2-sinhronizaciya">4.2. Синхронизация</a></li><li class="l2"><a href="#4-3-chto-napisano-na-ekrane">4.3. Что написано на экране</a></li><li class="l1"><a href="#5-uchebnyy-generator">5. Учебный генератор</a></li><li class="l2"><a href="#5-1-kak-rabotaet-programma">5.1. Как работает программа</a></li><li class="l2"><a href="#5-2-zapusk">5.2. Запуск</a></li><li class="l1"><a href="#6-izmeryaem-po-shagam">6. Измеряем по шагам</a></li><li class="l2"><a href="#6-1-rezhim-1-chastota-i-urovni">6.1. Режим 1: частота и уровни</a></li><li class="l2"><a href="#6-2-rezhimy-2-i-3">6.2. Режимы 2 и 3</a></li><li class="l2"><a href="#6-3-rezhim-4-front">6.3. Режим 4: фронт</a></li><li class="l2"><a href="#6-4-rezhim-5-predel-pribora-i-zvon">6.4. Режим 5: предел прибора и звон</a></li><li class="l1"><a href="#7-drugie-platy">7. Другие платы</a></li><li class="l1"><a href="#8-praktika">8. Практика</a></li><li class="l1"><a href="#9-chastye-oshibki">9. Частые ошибки</a></li><li class="l1"><a href="#10-istochniki">10. Источники</a></li></ol></details>
+<h2 id="1-zachem-nuzhen-oscillograf"><span id="b-s1"></span>1. Зачем нужен осциллограф<a aria-label="Ссылка на раздел" class="hl" href="#1-zachem-nuzhen-oscillograf">#</a></h2>
+<p>Мультиметр показывает одно число. Если на ножке 1000 раз в секунду меняются 0 и 3,3 В, он покажет среднее, около 1,65 В. По этому числу не понять, что происходит.</p>
+<p>Осциллограф рисует <strong>график напряжения во времени</strong>. По вертикали вольты, по горизонтали время.</p>
+<figure id="p-b15d9e98"><img alt="Экран: по вертикали напряжение, по горизонтали время" decoding="async" height="480" loading="lazy" src="../img/b15d9e98256b75.webp" style="max-width:min(100%,498px)" width="800"/><figcaption>Рис. 11.5.1. Экран: по вертикали напряжение, по горизонтали время<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">SparkFun, How to Use an Oscilloscope</a>, CC BY-SA 4.0</figcaption></figure>
+<p class="tcap">Таблица 11.5.1. Каким прибором смотреть</p>
+<div class="tw"><table><thead><tr><th>Вопрос</th><th>Прибор</th><th>Почему</th></tr></thead><tbody><tr><td>Есть ли 3,3 В</td><td>Мультиметр</td><td>Точнее и быстрее</td></tr><tr><td>Какой формы сигнал, есть ли помехи</td><td>Осциллограф</td><td>Показывает форму</td></tr><tr><td>Какие байты прошли по UART или I2C</td><td>Логический анализатор</td><td>Читает байты, урок <a href="../m11/7.html">11.7</a></td></tr><tr><td>Почему байты искажены</td><td>Осциллограф</td><td>Видно плохие фронты и уровни</td></tr></tbody></table></div>
+<h2 id="2-snachala-bezopasnost-zemlya-schupa"><span id="b-s2"></span>2. Сначала безопасность: земля щупа<a aria-label="Ссылка на раздел" class="hl" href="#2-snachala-bezopasnost-zemlya-schupa">#</a></h2>
+<figure id="p-91667242"><img alt="Щуп: остриё с крючком и зажим земли" decoding="async" height="667" loading="lazy" src="../img/916672426d5c72.webp" style="max-width:min(100%,453px)" width="1000"/><figcaption>Рис. 11.5.2. Щуп: остриё с крючком и зажим земли<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">SparkFun, How to Use an Oscilloscope</a>, CC BY-SA 4.0</figcaption></figure>
+<p>У щупа два контакта. <strong>Остриё</strong> идёт к сигналу. <strong>Зажим «крокодил»</strong> идёт к GND платы.</p>
+<p>Чёрный щуп мультиметра можно ставить куда угодно: мультиметр работает от батарейки и ни с чем не соединён. У настольного осциллографа зажим соединён внутри прибора с <strong>защитной землёй розетки</strong>. Через неё, корпус компьютера и USB он уже соединён с GND вашей платы.</p>
+<figure><img alt="Зажим на GND безопасен, зажим на 3V3 замыкает питание" decoding="async" height="808" loading="lazy" src="../img/8529743564617d.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 11.5.3. Зажим на GND безопасен, зажим на 3V3 замыкает питание</figcaption></figure>
+<aside class="co co-warn"><p class="co-t">Осторожно. Четыре правила</p><ol><li>
+Зажим только на GND. На 3V3, 5V или ножку его цеплять нельзя: это короткое замыкание.
+</li><li>
+У двух каналов земля общая. Оба зажима ставят на GND.
+</li><li>
+Не отключайте защитную землю в вилке осциллографа и не включайте его через переходник без земли. Tektronix прямо называет это опасной практикой: корпус прибора может оказаться под напряжением.
+</li><li>
+Сеть 230 В и блоки питания с открытой сетевой частью этим щупом не меряем.
+</li></ol></aside>
+<p>Ноутбук от батареи и осциллограф от батареи не соединены с землёй розетки. Правило 1 всё равно действует: привычка дороже удачи.</p>
+<p>Как измерить напряжение между двумя точками, если ни одна не GND? Канал 1 на первую точку, канал 2 на вторую, оба зажима на GND. Потом включить в меню <strong>MATH</strong> разность CH1 − CH2.</p>
+<h2 id="3-schup-1x-i-10x"><span id="b-s3"></span>3. Щуп 1X и 10X<a aria-label="Ссылка на раздел" class="hl" href="#3-schup-1x-i-10x">#</a></h2>
+<figure id="p-072af0d1"><img alt="Переключатель 1X и 10X на щупе" decoding="async" height="667" loading="lazy" src="../img/072af0d16ba157.webp" style="max-width:min(100%,408px)" width="1000"/><figcaption>Рис. 11.5.4. Переключатель 1X и 10X на щупе<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">SparkFun, How to Use an Oscilloscope</a>, CC BY-SA 4.0</figcaption></figure>
+<p>В положении <strong>10X</strong> внутри щупа включён резистор 9 МОм. Вместе со входом осциллографа 1 МОм он образует делитель на 10. Кажется, что ослаблять сигнал незачем, но выигрыш большой: щуп меньше нагружает схему и пропускает более быстрые сигналы.</p>
+<figure id="p-4f782ae2"><img alt="Щуп 10X, кабель и вход осциллографа" decoding="async" height="469" loading="lazy" src="../img/4f782ae24c3b75.webp" style="max-width:min(100%,566px)" width="1100"/><figcaption>Рис. 11.5.5. Щуп 10X, кабель и вход осциллографа<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">SparkFun, How to Use an Oscilloscope</a>, CC BY-SA 4.0</figcaption></figure>
+<p class="tcap">Таблица 11.5.2. Что выбрать</p>
+<div class="tw"><table><thead><tr><th></th><th>10X</th><th>1X</th></tr></thead><tbody><tr><td>Когда</td><td>Почти всегда, все сигналы STM32</td><td>Слабые и медленные сигналы, например пульсации питания</td></tr><tr><td>Плюс</td><td>Широкая полоса, малая нагрузка</td><td>Слабый сигнал не ослаблен</td></tr><tr><td>Минус</td><td>Слабый сигнал виден хуже</td><td>Фронты сглажены, схема нагружена сильнее</td></tr></tbody></table></div>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Напряжение в 10 раз больше или меньше</p><p>Коэффициент указывают в двух местах: переключателем на щупе и в меню канала осциллографа (<strong>Probe</strong>). Они должны совпадать. Если вместо 3,3 В вы видите 33 В или 0,33 В, дело в этом.</p></aside>
+<h3 id="3-1-kompensaciya-odin-raz-pered-rabotoy">3.1. Компенсация: один раз перед работой<a aria-label="Ссылка на раздел" class="hl" href="#3-1-kompensaciya-odin-raz-pered-rabotoy">#</a></h3>
+<p>На передней панели есть контакты с прямоугольным сигналом, обычно 1 кГц.</p>
+<figure id="p-04dca2fe"><img alt="Щуп на калибровочном выходе" decoding="async" height="667" loading="lazy" src="../img/04dca2fe6e6cc8.webp" style="max-width:min(100%,453px)" width="1000"/><figcaption>Рис. 11.5.6. Щуп на калибровочном выходе<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">SparkFun, How to Use an Oscilloscope</a>, CC BY-SA 4.0</figcaption></figure>
+<ol><li>
+Переключить щуп в 10X, в меню канала тоже поставить 10X.
+</li><li>
+Остриё на сигнал, зажим на землю рядом.
+</li><li>
+Нажать <strong>AUTO</strong>.
+</li><li>
+Пластиковой отвёрткой крутить винт на щупе, пока полки не станут плоскими.
+</li></ol>
+<figure id="p-91586825"><img alt="Винт компенсации" decoding="async" height="667" loading="lazy" src="../img/91586825b8d2e6.webp" style="max-width:min(100%,362px)" width="1000"/><figcaption>Рис. 11.5.7. Винт компенсации<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">SparkFun, How to Use an Oscilloscope</a>, CC BY-SA 4.0</figcaption></figure>
+<figure><img alt="Как выглядит плохая и хорошая компенсация" decoding="async" height="491" loading="lazy" src="../img/1049342818b672.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 11.5.8. Как выглядит плохая и хорошая компенсация</figcaption></figure>
+<p>Зачем это нужно: у щупа и у входа есть ёмкость. Пока они не согласованы, быстрые изменения делятся не на 10, а на другое число. Форма искажается, и вы будете искать неисправность в плате, а она в щупе.</p>
+<h2 id="4-tri-gruppy-ruchek"><span id="b-s5"></span>4. Три группы ручек<a aria-label="Ссылка на раздел" class="hl" href="#4-tri-gruppy-ruchek">#</a></h2>
+<figure id="p-c4016a83"><img alt="Осциллограф, на котором показаны ручки" decoding="async" height="667" loading="lazy" src="../img/c4016a83be1723.webp" style="max-width:min(100%,521px)" width="1000"/><figcaption>Рис. 11.5.9. Осциллограф, на котором показаны ручки<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">SparkFun, How to Use an Oscilloscope</a>, CC BY-SA 4.0</figcaption></figure>
+<p>У приборов разных фирм кнопки стоят по-разному, но групп всегда три.</p>
+<p class="tcap">Таблица 11.5.3. Ручки и что они делают</p>
+<div class="tw"><table><thead><tr><th>Группа</th><th>Надпись</th><th>Что меняет</th></tr></thead><tbody><tr><td>Вертикаль</td><td>VERTICAL, V/div</td><td>Сколько вольт в одной клетке</td></tr><tr><td>Горизонталь</td><td>HORIZONTAL, s/div</td><td>Сколько времени в одной клетке</td></tr><tr><td>Синхронизация</td><td>TRIGGER, LEVEL</td><td>С какого места начинать рисовать</td></tr></tbody></table></div>
+<h3 id="4-1-vertikal-i-gorizontal">4.1. Вертикаль и горизонталь<a aria-label="Ссылка на раздел" class="hl" href="#4-1-vertikal-i-gorizontal">#</a></h3>
+<figure id="p-c9fa8e9b"><img alt="Группа VERTICAL" decoding="async" height="667" loading="lazy" src="../img/c9fa8e9b190f06.webp" style="max-width:min(100%,362px)" width="1000"/><figcaption>Рис. 11.5.10. Группа VERTICAL<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">SparkFun, How to Use an Oscilloscope</a>, CC BY-SA 4.0</figcaption></figure>
+<p>Выбирайте масштаб так, чтобы сигнал занимал больше половины экрана по высоте и чтобы были видны 2-3 периода. Для 3,3 В удобно <strong>1 В/клетка</strong>.</p>
+<figure><img alt="Как считать по клеткам" decoding="async" height="750" loading="lazy" src="../img/1975961ecca0fe.webp" style="max-width:min(100%,680px)" width="1800"/><figcaption>Рис. 11.5.11. Как считать по клеткам</figcaption></figure>
+<p>У входа есть настройка <strong>Coupling</strong>:</p>
+<ul><li>
+<strong>DC</strong>: показывает всё как есть. Это основной режим.
+</li><li>
+<strong>AC</strong>: убирает постоянную часть. Нужен для мелких пульсаций на фоне питания (урок <a href="../m11/8.html">11.8</a>). Уровни 0 и 3,3 В в нём не проверить.
+</li></ul>
+<h3 id="4-2-sinhronizaciya">4.2. Синхронизация<a aria-label="Ссылка на раздел" class="hl" href="#4-2-sinhronizaciya">#</a></h3>
+<p>Осциллограф рисует экран много раз в секунду. Если каждый раз начинать с разного места, картинка бежит. <strong>Синхронизация (trigger)</strong> говорит: начинай, когда напряжение пройдёт заданный уровень.</p>
+<figure><img alt="Уровень вне сигнала и внутри него" decoding="async" height="600" loading="lazy" src="../img/dc59bef7d2a763.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 11.5.12. Уровень вне сигнала и внутри него</figcaption></figure>
+<p>Для сигнала 0-3,3 В поставьте уровень около <strong>1,6 В</strong>.</p>
+<p class="tcap">Таблица 11.5.4. Режимы синхронизации</p>
+<div class="tw"><table><thead><tr><th>Режим</th><th>Что делает</th><th>Когда</th></tr></thead><tbody><tr><td>Auto</td><td>Рисует всегда, даже без события</td><td>Начало работы: видно, что линия вообще есть</td></tr><tr><td>Normal</td><td>Рисует только при событии</td><td>Редкие сигналы</td></tr><tr><td>Single</td><td>Поймал один раз и остановился</td><td>Одно событие: включение, нажатие кнопки</td></tr></tbody></table></div>
+<p>И два параметра: <strong>источник</strong> (CH1 или CH2) и <strong>фронт</strong> (нарастающий ↑ или спадающий ↓).</p>
+<h3 id="4-3-chto-napisano-na-ekrane">4.3. Что написано на экране<a aria-label="Ссылка на раздел" class="hl" href="#4-3-chto-napisano-na-ekrane">#</a></h3>
+<figure id="p-06074772"><img alt="Надписи на экране" decoding="async" height="571" loading="lazy" src="../img/06074772590741.webp" style="max-width:min(100%,566px)" width="802"/><figcaption>Рис. 11.5.13. Надписи на экране<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">SparkFun, How to Use an Oscilloscope</a>, CC BY-SA 4.0</figcaption></figure>
+<p>Volts/div: вольт в клетке. Seconds/div: времени в клетке. 0V signal reference: где на экране ноль. Trigger voltage position: уровень синхронизации. Measured frequency: измеренная частота. Слово <strong>Trig'd</strong> вверху значит, что синхронизация поймана.</p>
+<h2 id="5-uchebnyy-generator"><span id="b-s9"></span>5. Учебный генератор<a aria-label="Ссылка на раздел" class="hl" href="#5-uchebnyy-generator">#</a></h2>
+<p>Прошивка <code>scope_demo</code> выдаёт на D12 пять известных сигналов. Вы заранее знаете правильный ответ, поэтому можно проверить и себя, и прибор.</p>
+<p class="tcap">Таблица 11.5.5. Пять режимов</p>
+<div class="tw"><table><thead><tr><th>Режим</th><th>Частота</th><th>Уровень 1</th><th>Чему учит</th></tr></thead><tbody><tr><td>1</td><td>1 кГц</td><td>50 %</td><td>Масштаб и счёт клеток</td></tr><tr><td>2</td><td>1 кГц</td><td>10 %</td><td>Заполнение</td></tr><tr><td>3</td><td>100 кГц</td><td>50 %</td><td>Смена развёртки</td></tr><tr><td>4</td><td>1 МГц</td><td>50 %, плавный фронт</td><td>Измерение фронта</td></tr><tr><td>5</td><td>1 МГц</td><td>50 %, резкий фронт</td><td>Звон и короткая земля</td></tr></tbody></table></div>
+<p class="tcap">Таблица 11.5.6. Подключение, одинаково для трёх плат</p>
+<div class="tw"><table><thead><tr><th>Щуп канала 1</th><th>Плата</th><th>Где на плате</th></tr></thead><tbody><tr><td>Зажим земли (первым)</td><td>GND</td><td>Тот же ряд контактов, рядом с D13</td></tr><tr><td>Остриё</td><td>D12 = PA6</td><td>Подпись D12</td></tr></tbody></table></div>
+<p>Схема соединения уже была выше (рис. 11.5.3): чёрная и зелёная линии. Вставьте в разъём два провода «папа-папа» и цепляйте щуп за них. Свободные концы проводов не должны касаться друг друга.</p>
+<h3 id="5-1-kak-rabotaet-programma">5.1. Как работает программа<a aria-label="Ссылка на раздел" class="hl" href="#5-1-kak-rabotaet-programma">#</a></h3>
+<p>Сигнал делает таймер. Он считает такты от 0 до <code>ticks - 1</code> и начинает снова. Пока счёт меньше <code>CCR1</code>, на ножке 1, потом 0.</p>
+<div class="code"><div class="code-h"><span>signal.c, выбор режима</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">signal_set</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">signal_mode_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">mode</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-cm">/* Делители шин равны 1, поэтому таймер считает с частотой PCLK1:</span>
+<span class="y-cm">       16 МГц на F446 и G071, 64 МГц на H743. */</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">ticks</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">HAL_RCC_GetPCLK1Freq</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-n">mode</span><span class="y-o">-&gt;</span><span class="y-n">hz</span><span class="y-p">;</span><span class="y-w">     </span><span class="y-cm">/* тактов в периоде */</span>
+
+<span class="y-w">    </span><span class="y-n">__HAL_TIM_SET_AUTORELOAD</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">htim</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">ticks</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-mi">1U</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">__HAL_TIM_SET_COMPARE</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">htim</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">TIM_CHANNEL_1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">ticks</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">mode</span><span class="y-o">-&gt;</span><span class="y-n">duty</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">100U</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">__HAL_TIM_SET_COUNTER</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">htim</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-cm">/* Скорость ножки не меняет частоту. Она меняет крутизну фронта. */</span>
+<span class="y-w">    </span><span class="y-n">board_pin</span><span class="y-p">(</span><span class="y-n">GPIOA</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_6</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_MODE_AF_PP</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">SIGNAL_AF</span><span class="y-p">,</span>
+<span class="y-w">              </span><span class="y-n">mode</span><span class="y-o">-&gt;</span><span class="y-n">fast_edge</span><span class="y-w"> </span><span class="y-o">?</span><span class="y-w"> </span><span class="y-n">GPIO_SPEED_FREQ_VERY_HIGH</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-n">GPIO_SPEED_FREQ_LOW</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+<p>На F446RE для 1 кГц: 16 000 000 / 1000 = 16 000 тактов в периоде, из них 8000 с уровнем 1.</p>
+<h3 id="5-2-zapusk">5.2. Запуск<a aria-label="Ссылка на раздел" class="hl" href="#5-2-zapusk">#</a></h3>
+<ol><li>
+Скопировать <code>F446RE_scope_demo.bin</code> (или файл своей платы) на диск платы.
+</li><li>
+Светодиод вспыхнул один раз: режим 1.
+</li><li>
+Кнопка <strong>B1</strong> включает следующий режим. Число вспышек равно номеру.
+</li><li>
+В терминале на скорости 115200 появляется строка, например <code>3: 100 kHz, 50 %</code>.
+</li></ol>
+<h2 id="6-izmeryaem-po-shagam"><span id="b-s12"></span>6. Измеряем по шагам<a aria-label="Ссылка на раздел" class="hl" href="#6-izmeryaem-po-shagam">#</a></h2>
+<figure><img alt="Что должно получиться в каждом режиме" decoding="async" height="1018" loading="lazy" src="../img/6784c706043f66.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 11.5.14. Что должно получиться в каждом режиме</figcaption></figure>
+<p><strong>Перед началом:</strong> канал 1 включён, Coupling DC, Probe 10X, щуп 10X, Trigger: Edge, CH1, ↑, Auto, уровень 1,6 В.</p>
+<h3 id="6-1-rezhim-1-chastota-i-urovni">6.1. Режим 1: частота и уровни<a aria-label="Ссылка на раздел" class="hl" href="#6-1-rezhim-1-chastota-i-urovni">#</a></h3>
+<ol><li>
+Поставить 1 В/клетка и 200 мкс/клетка.
+</li><li>
+Сдвинуть ноль на две клетки выше низа экрана.
+</li><li>
+Посчитать клетки в периоде: должно быть около 5.
+</li><li>
+5 × 200 мкс = 1 мс, частота 1 / 0,001 с = 1000 Гц.
+</li><li>
+Нажать <strong>MEASURE</strong> и включить Freq, Vpp, Vmax, +Duty. Сравнить.
+</li></ol>
+<figure id="p-50fd72da"><img alt="Автоматические измерения" decoding="async" height="480" loading="lazy" src="../img/50fd72da7c64a7.webp" style="max-width:min(100%,476px)" width="800"/><figcaption>Рис. 11.5.15. Автоматические измерения<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">SparkFun, How to Use an Oscilloscope</a>, CC BY-SA 4.0</figcaption></figure>
+<p>Частота может отличаться примерно на процент, например 995 или 1006 Гц. Плата в этой программе считает время внутренним генератором HSI, а он неточный. Это не ошибка прибора.</p>
+<h3 id="6-2-rezhimy-2-i-3">6.2. Режимы 2 и 3<a aria-label="Ссылка на раздел" class="hl" href="#6-2-rezhimy-2-i-3">#</a></h3>
+<p>В режиме 2 период прежний, но единица длится 0,1 мс, то есть полклетки. Заполнение: 0,1 / 1 = 10 %.</p>
+<p>В режиме 3 при старой развёртке вы увидите сплошную жёлтую полосу. Поверните s/div до 2 мкс/клетка, и сигнал снова станет понятным.</p>
+<aside class="co co-tip"><p class="co-t">Совет. Кнопка AUTO</p><p>Она сама подбирает масштаб и выручает, когда сигнал потерялся. Но на редких и сложных сигналах она ошибается. Научитесь обходиться без неё.</p></aside>
+<h3 id="6-3-rezhim-4-front">6.3. Режим 4: фронт<a aria-label="Ссылка на раздел" class="hl" href="#6-3-rezhim-4-front">#</a></h3>
+<p><strong>Время нарастания</strong> измеряют от 10 % до 90 % высоты. Для 3,3 В это от 0,33 до 2,97 В.</p>
+<ol><li>
+Поставить 200 нс/клетка, потом приближать, пока один фронт не займёт несколько клеток.
+</li><li>
+Включить <strong>MEASURE → Rise</strong>, либо поставить курсоры на 10 % и 90 %.
+</li></ol>
+<p>В описании STM32F446 для самой медленной настройки ножки указано не больше 100 нс при нагрузке 50 пФ. У вас провода и щуп, нагрузка другая, поэтому число будет своим.</p>
+<h3 id="6-4-rezhim-5-predel-pribora-i-zvon">6.4. Режим 5: предел прибора и звон<a aria-label="Ссылка на раздел" class="hl" href="#6-4-rezhim-5-predel-pribora-i-zvon">#</a></h3>
+<p>Теперь фронт занимает единицы наносекунд. Здесь вы увидите не столько ножку, сколько сам осциллограф. Его собственное время нарастания:</p>
+<p><strong>время = 0,35 / полоса</strong></p>
+<p class="tcap">Таблица 11.5.7. Самый быстрый фронт, который покажет прибор</p>
+<div class="tw"><table><thead><tr><th>Полоса</th><th>Собственное время</th></tr></thead><tbody><tr><td>20 МГц</td><td>17,5 нс</td></tr><tr><td>50 МГц</td><td>7 нс</td></tr><tr><td>100 МГц</td><td>3,5 нс</td></tr><tr><td>200 МГц</td><td>1,75 нс</td></tr></tbody></table></div>
+<p>Если осциллограф на 50 МГц показывает 7-8 нс, настоящий фронт может быть гораздо короче.</p>
+<figure id="p-453fa88c"><img alt="Выброс и затухающий звон после фронта" decoding="async" height="480" loading="lazy" src="../img/453fa88ce2f565.webp" style="max-width:min(100%,498px)" width="800"/><figcaption>Рис. 11.5.16. Выброс и затухающий звон после фронта<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">SparkFun, How to Use an Oscilloscope</a>, CC BY-SA 4.0</figcaption></figure>
+<p>После фронта бывает <strong>звон</strong>, волна с выбросом выше 3,3 В. Часть его создаёт длинный провод земли щупа: у провода есть индуктивность, вместе с ёмкостью щупа она раскачивается. В статье Analog Devices короткая земля прямо у острия заметно уменьшила звон.</p>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Как отличить настоящий звон от звона щупа</p><p>Укоротите землю: снимите крючок и вместо длинного зажима используйте пружинку из комплекта щупа, поставив её на ближайший GND. Если звон уменьшился, виноват был провод земли.</p></aside>
+<h2 id="7-drugie-platy"><span id="b-s17"></span>7. Другие платы<a aria-label="Ссылка на раздел" class="hl" href="#7-drugie-platy">#</a></h2>
+<p class="tcap">Таблица 11.5.8. Отличия</p>
+<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Сигнал D12</td><td>PA6</td><td>PA6</td><td>PA6</td></tr><tr><td>Таймер, режим ножки</td><td>TIM3, AF2</td><td>TIM3, AF1</td><td>TIM3, AF2</td></tr><tr><td>Частота таймера в программе</td><td>16 МГц</td><td>16 МГц</td><td>64 МГц</td></tr><tr><td>Тактов на 1 кГц</td><td>16 000</td><td>16 000</td><td>64 000</td></tr><tr><td>Светодиод</td><td>PA5</td><td>PA5</td><td>PB0</td></tr></tbody></table></div>
+<p>Счётчик TIM3 шестнадцатибитный, он считает до 65 535. Поэтому 1 кГц на H743 ещё помещается, а для 100 Гц понадобится предделитель <code>Prescaler</code>.</p>
+<h2 id="8-praktika"><span id="b-s18"></span>8. Практика<a aria-label="Ссылка на раздел" class="hl" href="#8-praktika">#</a></h2>
+<aside class="co co-task"><p class="co-t">Задание. Номер 1. Пять режимов</p><p>Заполните для каждого режима: клеток в периоде, развёртка, частота по клеткам, частота по MEASURE.</p></aside>
+<aside class="co co-task"><p class="co-t">Задание. Номер 2. Своя частота</p><p>Добавьте в таблицу <code>modes</code> шестой режим: 20 кГц, 25 %. Заранее рассчитайте период, длительность единицы и удобную развёртку.</p></aside>
+<aside class="co co-task"><p class="co-t">Задание. Номер 3. Два канала</p><p>Канал 1 на D12, канал 2 на TX вашего UART (для F446RE это D1, если на плате замкнута перемычка к разъёму, иначе берите контакт TX у части ST-LINK). Поймайте строку, которую плата печатает при нажатии B1: источник CH2, фронт ↓, режим Single.</p></aside>
+<details class="answer"><summary>Ответ. К заданиям 1-3</summary><div><p><strong>1.</strong> 1 и 2: 5 клеток при 200 мкс. 3: 5 клеток при 2 мкс. 4 и 5: 5 клеток при 200 нс.</p>
+<p><strong>2.</strong> Период 50 мкс, единица 12,5 мкс, развёртка 10 мкс/клетка.</p>
+<p><strong>3.</strong> Линия UART в покое 1, передача начинается со спада. Один бит на скорости 115200 длится около 8,7 мкс. Для начала хватит 20-50 мкс/клетка.</p></div></details>
+<h2 id="9-chastye-oshibki"><span id="b-s19"></span>9. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#9-chastye-oshibki">#</a></h2>
+<p class="tcap">Таблица 11.5.9. Что на экране, причина, что делать</p>
+<div class="tw"><table><thead><tr><th>Что видно</th><th>Причина</th><th>Что делать</th></tr></thead><tbody><tr><td>Ровная линия на нуле</td><td>Канал выключен, Coupling GND, щуп не там</td><td>Проверить щуп на калибровочном выходе</td></tr><tr><td>Волна 50 Гц, хотя её нет</td><td>Земля щупа не подключена</td><td>Зажим на GND</td></tr><tr><td>Картинка бежит</td><td>Уровень вне сигнала</td><td>LEVEL в середину</td></tr><tr><td>33 В вместо 3,3 В</td><td>Разные 1X и 10X</td><td>Выставить одинаково</td></tr><tr><td>Углы завалены или торчат</td><td>Нет компенсации</td><td>Раздел 3.1</td></tr><tr><td>Частота явно неверная и меняется от развёртки</td><td>Слишком медленная развёртка, прибору не хватает точек</td><td>Уменьшить s/div</td></tr><tr><td>Плата выключилась при касании зажимом</td><td>Зажим попал на 3V3 или 5V</td><td>Снять, проверить GND мультиметром</td></tr><tr><td>Сигнал не доходит до 0 или 3,3 В</td><td>Режим AC</td><td>Включить DC</td></tr></tbody></table></div>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Три вопроса</p><ol><li>
+Почему зажим щупа нельзя поставить на 3V3, а чёрный щуп мультиметра можно?
+</li><li>
+Период занимает 4 клетки при 50 мкс/клетка. Какая частота?
+</li><li>
+Осциллограф на 100 МГц показал фронт 3,6 нс. Можно ли верить, что фронт именно такой?
+</li></ol></aside>
+<details class="answer"><summary>Ответ. К трём вопросам</summary><div><ol><li>
+Зажим через защитную землю и USB соединён с GND платы, получится замыкание. Мультиметр ни с чем не соединён.
+</li><li>
+200 мкс, то есть 5 кГц.
+</li><li>
+Нет. Это почти собственный предел прибора (3,5 нс), настоящий фронт короче.
+</li></ol></div></details>
+<h2 id="10-istochniki"><span id="b-s20"></span>10. Источники<a aria-label="Ссылка на раздел" class="hl" href="#10-istochniki">#</a></h2>
+<ol><li>
+<a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">SparkFun, How to Use an Oscilloscope</a>, CC BY-SA 4.0
+</li><li>
+<a href="https://www.rohde-schwarz.com/us/_254518.html" rel="noopener noreferrer" target="_blank">Rohde &amp; Schwarz, пассивные щупы</a>
+</li><li>
+<a href="https://tek.com.cn/documents/technical-brief/floating-oscilloscope-measurements-and-operator-protection" rel="noopener noreferrer" target="_blank">Tektronix, Floating Oscilloscope Measurements and Operator Protection</a>
+</li><li>
+<a href="https://www.analog.com/en/resources/technical-articles/short-ground-leads-make-better-scope-photos.html" rel="noopener noreferrer" target="_blank">Analog Devices, Short Ground Leads Make Better Scope Photos</a>
+</li><li>
+<a href="https://www.st.com/resource/en/datasheet/stm32f446re.pdf" rel="noopener noreferrer" target="_blank">ST DS10693, STM32F446</a>: таблица 58, время фронта
+</li><li>
+ST: <a href="https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM1724</a>, <a href="https://www.st.com/resource/en/user_manual/um2324-stm32-nucleo64-boards-mb1360-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM2324</a>, <a href="https://www.st.com/resource/en/user_manual/um2407-stm32h7-nucleo144-boards-mb1364-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM2407</a>: ножки плат
+</li></ol>
+<p><strong>Дальше:</strong> урок <a href="../m11/6.html">11.6</a>, проверка транзисторов, стабилизаторов и микросхем.</p>
+<footer class="lf"><button type="button" class="done" data-done="m11/5.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m11/4.html"><small>Назад</small>Пайка: выводные детали, SMD, снятие детали</a><a class="next" href="../m11/6.html"><small>Дальше</small>Проверка деталей, часть 2: транзистор, стабилизатор, кварц, микросхема</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-zachem-nuzhen-oscillograf">1. Зачем нужен осциллограф</a></li><li class="l1"><a href="#2-snachala-bezopasnost-zemlya-schupa">2. Сначала безопасность: земля щупа</a></li><li class="l1"><a href="#3-schup-1x-i-10x">3. Щуп 1X и 10X</a></li><li class="l2"><a href="#3-1-kompensaciya-odin-raz-pered-rabotoy">3.1. Компенсация: один раз перед работой</a></li><li class="l1"><a href="#4-tri-gruppy-ruchek">4. Три группы ручек</a></li><li class="l2"><a href="#4-1-vertikal-i-gorizontal">4.1. Вертикаль и горизонталь</a></li><li class="l2"><a href="#4-2-sinhronizaciya">4.2. Синхронизация</a></li><li class="l2"><a href="#4-3-chto-napisano-na-ekrane">4.3. Что написано на экране</a></li><li class="l1"><a href="#5-uchebnyy-generator">5. Учебный генератор</a></li><li class="l2"><a href="#5-1-kak-rabotaet-programma">5.1. Как работает программа</a></li><li class="l2"><a href="#5-2-zapusk">5.2. Запуск</a></li><li class="l1"><a href="#6-izmeryaem-po-shagam">6. Измеряем по шагам</a></li><li class="l2"><a href="#6-1-rezhim-1-chastota-i-urovni">6.1. Режим 1: частота и уровни</a></li><li class="l2"><a href="#6-2-rezhimy-2-i-3">6.2. Режимы 2 и 3</a></li><li class="l2"><a href="#6-3-rezhim-4-front">6.3. Режим 4: фронт</a></li><li class="l2"><a href="#6-4-rezhim-5-predel-pribora-i-zvon">6.4. Режим 5: предел прибора и звон</a></li><li class="l1"><a href="#7-drugie-platy">7. Другие платы</a></li><li class="l1"><a href="#8-praktika">8. Практика</a></li><li class="l1"><a href="#9-chastye-oshibki">9. Частые ошибки</a></li><li class="l1"><a href="#10-istochniki">10. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

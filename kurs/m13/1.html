@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13.1 Ток, напряжение, сопротивление, закон Ома и мощность · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="13.1 Ток, напряжение, сопротивление, закон Ома и мощность">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">13 Теория цепей</a><p>Уровень 1: основы</p><ol><li data-l="m13/1.html"><a href="../m13/1.html" aria-current="page"><span>13.1</span>Ток, напряжение, сопротивление, закон Ома и мощность</a></li><li data-l="m13/2.html"><a href="../m13/2.html"><span>13.2</span>Последовательное и параллельное соединение</a></li><li data-l="m13/3.html"><a href="../m13/3.html"><span>13.3</span>Звезда и треугольник: преобразование резисторов</a></li><li data-l="m13/4.html"><a href="../m13/4.html"><span>13.4</span>Законы Кирхгофа и баланс мощностей</a></li><li data-l="m13/5.html"><a href="../m13/5.html"><span>13.5</span>Контурные токи и узловые потенциалы</a></li><li data-l="m13/6.html"><a href="../m13/6.html"><span>13.6</span>Наложение и эквивалентный источник</a></li></ol><p>Уровень 2: практика</p><ol><li class="soon"><div><span>13.7</span>Переменный ток: синус, действующее значение, R, L и C</div></li><li class="soon"><div><span>13.8</span>Комплексные числа: расчёт переменного тока как постоянного</div></li><li class="soon"><div><span>13.9</span>Активная, реактивная и полная мощность, cos φ</div></li><li class="soon"><div><span>13.10</span>Резонанс</div></li><li class="soon"><div><span>13.11</span>Трёхфазная цепь: соединение звездой</div></li><li class="soon"><div><span>13.12</span>Трёхфазная цепь: треугольник, мощность, подключение двигателя</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>13.13</span>Переходные процессы в RC и RL</div></li><li class="soon"><div><span>13.14</span>Переходные процессы в RLC</div></li><li class="soon"><div><span>13.15</span>Связанные катушки и трансформатор</div></li><li class="soon"><div><span>13.16</span>Четырёхполюсники и частотные характеристики</div></li><li class="soon"><div><span>13.17</span>Несинусоидальные токи и гармоники</div></li><li class="soon"><div><span>13.18</span>Итоговая задача и карта методов</div></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">Теория цепей</a><span>13.1</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>20 мин чтения</span></p>
+<h1>Ток, напряжение, сопротивление, закон Ома и мощность</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Ничего. Нужны четыре действия и дроби, остальное объясняется по ходу</dd></div><div><dt>Что вы сможете сделать</dt><dd>Посчитать ток, напряжение, мощность и потери в простой цепи и не ошибиться в единицах</dd></div><div><dt>Что понадобится</dt><dd>Бумага, ручка, калькулятор</dd></div><div><dt>Что проверено</dt><dd>Все ответы сверены программой, она лежит рядом с уроком. Опытов на реальных деталях в уроке нет</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-chem-zanimaetsya-teoriya-cepey">1. Чем занимается теория цепей</a></li><li class="l1"><a href="#2-tok">2. Ток</a></li><li class="l1"><a href="#3-potencial-i-napryazhenie">3. Потенциал и напряжение</a></li><li class="l1"><a href="#4-soprotivlenie">4. Сопротивление</a></li><li class="l1"><a href="#5-zakon-oma">5. Закон Ома</a></li><li class="l2"><a href="#kak-vyrazit-druguyu-velichinu">Как выразить другую величину</a></li><li class="l2"><a href="#kuda-napravleny-strelki">Куда направлены стрелки</a></li><li class="l1"><a href="#6-moschnost-i-energiya">6. Мощность и энергия</a></li><li class="l1"><a href="#7-istochnik-idealnyy-i-nastoyaschiy">7. Источник: идеальный и настоящий</a></li><li class="l1"><a href="#8-pristavki-gde-teryayut-tysyachi">8. Приставки: где теряют тысячи</a></li><li class="l1"><a href="#9-poryadok-resheniya-lyuboy-zadachi">9. Порядок решения любой задачи</a></li><li class="l1"><a href="#10-reshennye-primery">10. Решённые примеры</a></li><li class="l2"><a href="#primer-1-rezistor-dlya-svetodioda">Пример 1. Резистор для светодиода</a></li><li class="l2"><a href="#primer-2-prosadka-na-kabele">Пример 2. Просадка на кабеле</a></li><li class="l2"><a href="#primer-3-chaynik-i-ponizhenie-napryazheniya">Пример 3. Чайник и понижение напряжения</a></li><li class="l2"><a href="#primer-4-naibolshee-napryazhenie-na-rezistore">Пример 4. Наибольшее напряжение на резисторе</a></li><li class="l1"><a href="#11-zadachi">11. Задачи</a></li><li class="l1"><a href="#12-chastye-oshibki">12. Частые ошибки</a></li><li class="l1"><a href="#13-chto-dalshe">13. Что дальше</a></li><li class="l1"><a href="#14-istochniki">14. Источники</a></li></ol></details>
+<h2 id="1-chem-zanimaetsya-teoriya-cepey"><span id="b-s1"></span>1. Чем занимается теория цепей<a aria-label="Ссылка на раздел" class="hl" href="#1-chem-zanimaetsya-teoriya-cepey">#</a></h2>
+<p>Есть схема: источник, провода, резисторы, катушки. Нужно узнать, какой ток течёт в каждой детали и какое на ней напряжение. Теория электрических цепей (ТЭЦ, в других вузах ТОЭ или «электротехника») учит находить это на бумаге, до того как что-то спаяно или сгорело.</p>
+<p>Настоящую деталь при этом заменяют простой моделью. Лампа, нагреватель и обмотка на постоянном токе превращаются в один и тот же прямоугольник «сопротивление». Модель врёт в мелочах, зато её можно посчитать.</p>
+<p class="tcap">Таблица 13.1.1. Обозначения в этом модуле</p>
+<div class="tw"><table><thead><tr><th>Знак</th><th>Название</th><th>Что делает</th></tr></thead><tbody><tr><td><math><mi>R</mi></math>, прямоугольник</td><td>Резистор, сопротивление</td><td>Мешает току и превращает энергию в тепло</td></tr><tr><td><math><mi>E</mi></math>, кружок со стрелкой</td><td>Источник ЭДС</td><td>Держит заданное напряжение. Стрелка показывает на плюс</td></tr><tr><td><math><mi>J</mi></math>, кружок с двойной стрелкой</td><td>Источник тока</td><td>Держит заданный ток, напряжение на нём получается само</td></tr><tr><td><math><mi>L</mi></math></td><td>Катушка индуктивности</td><td>Запасает энергию в магнитном поле, нужна с урока 13.7</td></tr><tr><td><math><mi>C</mi></math></td><td>Конденсатор</td><td>Запасает энергию в электрическом поле, нужен с урока 13.7</td></tr></tbody></table></div>
+<figure><img alt="Простая цепь и её части" decoding="async" height="474" loading="lazy" src="../img/ede03f6503f371.webp" style="max-width:min(100%,566px)" width="1167"/><figcaption>Рис. 13.1.1. Простая цепь и её части<br/>Источник: схема автора курса</figcaption></figure>
+<p>Три слова понадобятся во всех уроках, найдите их на рис. 13.1.1:</p>
+<ul><li>
+<strong>ветвь</strong>: участок, по которому течёт один и тот же ток. Детали в ней стоят одна за другой, без ответвлений;
+</li><li>
+<strong>узел</strong>: точка, где сходятся три ветви или больше;
+</li><li>
+<strong>контур</strong>: любой замкнутый путь по схеме. Вышли из точки, прошли по деталям и вернулись в неё же.
+</li></ul>
+<p>На рис. 13.1.1 три ветви, два узла (а и б) и три контура: левый, правый и внешний.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Узел это не точка пайки, а весь провод</p><p>Идеальный провод имеет нулевое сопротивление, поэтому все его точки одинаковы. Две жирные точки, соединённые просто линией, это один узел. Из-за этого новички чаще всего ошибаются в подсчёте узлов.</p></aside>
+<h2 id="2-tok"><span id="b-s2"></span>2. Ток<a aria-label="Ссылка на раздел" class="hl" href="#2-tok">#</a></h2>
+<p>Ток это поток заряда. Заряд <math><mi>q</mi></math> измеряют в кулонах (Кл). Если через сечение провода за одну секунду проходит один кулон, ток равен одному амперу.</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>I</mi><mo>=</mo><mfrac><mi>q</mi><mi>t</mi></mfrac></mrow></math></span></p>
+<p>Здесь <math><mi>I</mi></math> ток в амперах, <math><mi>q</mi></math> заряд в кулонах, <math><mi>t</mi></math> время в секундах.</p>
+<p><strong>Пример.</strong> Через провод за 20 с прошло 5 Кл. Ток <math><mrow><mi>I</mi><mo>=</mo><mn>5</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>20</mn><mo>=</mo><mn>0,25</mn></mrow></math> А, то есть 250 мА.</p>
+<p>За направление тока приняли движение от плюса к минусу. Электроны в металле бегут наоборот, но на расчёт это не влияет: направление договорное, и все формулы написаны под него.</p>
+<p>Направление тока на схеме рисуют стрелкой ещё до расчёта, наугад. Если ток получился отрицательным, значит, он течёт против стрелки. Это не ошибка, и перерисовывать схему не нужно.</p>
+<h2 id="3-potencial-i-napryazhenie"><span id="b-s3"></span>3. Потенциал и напряжение<a aria-label="Ссылка на раздел" class="hl" href="#3-potencial-i-napryazhenie">#</a></h2>
+<p>Ток не потечёт сам. Нужна разница «электрической высоты» между двумя точками, как вода течёт только вниз. Электрическую высоту точки называют <strong>потенциалом</strong> и обозначают <math><mi>φ</mi></math> (фи). Разность потенциалов двух точек это <strong>напряжение</strong>:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>U</mi><mtext>аб</mtext></msub><mo>=</mo><msub><mi>φ</mi><mi>а</mi></msub><mo>−</mo><msub><mi>φ</mi><mi>б</mi></msub></mrow></math></span></p>
+<p>Единица одна, вольт (В). Напряжение 1 В значит, что поле тратит 1 джоуль на перенос 1 кулона: <math><mrow><mi>U</mi><mo>=</mo><mi>A</mi><mo lspace="0" rspace="0" stretchy="false">/</mo><mi>q</mi></mrow></math>.</p>
+<p>У одной точки напряжения не бывает, оно всегда <strong>между двумя</strong>. Когда говорят «на ножке 3,3 В», подразумевают «относительно земли». Земля это точка, потенциал которой договорились считать нулём. Выбрать можно любую, токи от этого не изменятся.</p>
+<p>Порядок букв важен: <math><mrow><msub><mi>U</mi><mtext>аб</mtext></msub><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><msub><mi>U</mi><mtext>ба</mtext></msub></mrow></math>. Если <math><mrow><msub><mi>φ</mi><mi>а</mi></msub><mo>=</mo><mn>5</mn></mrow></math> В и <math><mrow><msub><mi>φ</mi><mi>б</mi></msub><mo>=</mo><mn>12</mn></mrow></math> В, то <math><mrow><msub><mi>U</mi><mtext>аб</mtext></msub><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>7</mn></mrow></math> В, а <math><mrow><msub><mi>U</mi><mtext>ба</mtext></msub><mo>=</mo><mn>7</mn></mrow></math> В.</p>
+<h2 id="4-soprotivlenie"><span id="b-s4"></span>4. Сопротивление<a aria-label="Ссылка на раздел" class="hl" href="#4-soprotivlenie">#</a></h2>
+<p>Сопротивление <math><mi>R</mi></math> показывает, насколько трудно току идти через деталь. Единица ом (Ом). Для провода его считают по размерам:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mi>ρ</mi><mfrac><mi>l</mi><mi>S</mi></mfrac></mrow></math></span></p>
+<p><math><mi>ρ</mi></math> (ро) это удельное сопротивление материала, <math><mi>l</mi></math> длина в метрах, <math><mi>S</mi></math> сечение в мм². Провод длиннее: сопротивление больше. Провод толще: меньше.</p>
+<p class="tcap">Таблица 13.1.2. Удельное сопротивление при 20 °C, округлённо</p>
+<div class="tw"><table><thead><tr><th>Материал</th><th><math><mi>ρ</mi></math>, Ом·мм²/м</th><th>Где встречается</th></tr></thead><tbody><tr><td>Медь</td><td>0,0175</td><td>Провода, дорожки платы, обмотки</td></tr><tr><td>Алюминий</td><td>0,028</td><td>Старая проводка, линии электропередачи</td></tr><tr><td>Сталь</td><td>0,10-0,20</td><td>Корпуса, шины заземления</td></tr><tr><td>Нихром</td><td>1,1</td><td>Нагреватели, спирали</td></tr></tbody></table></div>
+<p><strong>Пример.</strong> Нагрузка стоит в 10 м от источника. Кабель медный, жила 1,5 мм². Ток идёт туда и обратно, поэтому длина провода 20 м:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>0,0175</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mfrac><mn>20</mn><mn>1,5</mn></mfrac><mo>=</mo><mn>0,233</mn><mspace width="0.20em"></mspace><mtext>Ом</mtext></mrow></math></span></p>
+<p>При нагреве сопротивление металла растёт:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>R</mi><mi>t</mi></msub><mo>=</mo><msub><mi>R</mi><mn>20</mn></msub><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mn>1</mn><mo>+</mo><mi>α</mi><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mi>t</mi><mo>−</mo><mn>20</mn></mrow><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mo form="postfix" stretchy="true">)</mo></mrow></mrow></math></span></p>
+<p>Для меди <math><mrow><mi>α</mi><mo>≈</mo><mn>0,004</mn></mrow></math> на градус. Тот же кабель при 60 °C: <math><mi>R</mi></math><wbr/><math><mo form="infix">=</mo><mn>0,233</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mn>1</mn><mo>+</mo><mn>0,004</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>40</mn></mrow><mo form="postfix" stretchy="true">)</mo></mrow></math><wbr/><math><mo form="infix">=</mo><mn>0,271</mn></math> Ом. Прибавка 16 %. По такой прибавке измеряют температуру обмотки мотора, не разбирая его.</p>
+<p>Обратную величину называют <strong>проводимостью</strong>: <math><mrow><mi>G</mi><mo>=</mo><mn>1</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mi>R</mi></mrow></math>. Единица сименс (См). Резистор 20 Ом имеет проводимость <math><mrow><mn>1</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>20</mn><mo>=</mo><mn>0,05</mn></mrow></math> См. Она пригодится в методе узловых потенциалов, урок <a href="../m13/5.html">13.5</a>.</p>
+<h2 id="5-zakon-oma"><span id="b-s5"></span>5. Закон Ома<a aria-label="Ссылка на раздел" class="hl" href="#5-zakon-oma">#</a></h2>
+<p>Ток через резистор прямо пропорционален напряжению на нём и обратно пропорционален сопротивлению:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>I</mi><mo>=</mo><mfrac><mi>U</mi><mi>R</mi></mfrac></mrow></math></span></p>
+<p>Удвоили напряжение: ток вырос вдвое. Удвоили сопротивление: ток упал вдвое.</p>
+<figure><img alt="Закон Ома на графике: чем больше сопротивление, тем положе линия" decoding="async" height="663" loading="lazy" src="../img/fe00137dab8910.webp" style="max-width:min(100%,544px)" width="1275"/><figcaption>Рис. 13.1.2. Закон Ома на графике: чем больше сопротивление, тем положе линия<br/>Источник: расчёт автора курса</figcaption></figure>
+<p>На рис. 13.1.2 у каждого резистора прямая линия. Такие детали называют линейными. Диод и лампа накаливания дают кривую, для них закон Ома в таком виде не работает. Весь этот модуль про линейные цепи.</p>
+<h3 id="kak-vyrazit-druguyu-velichinu">Как выразить другую величину<a aria-label="Ссылка на раздел" class="hl" href="#kak-vyrazit-druguyu-velichinu">#</a></h3>
+<p>Формула это весы: с обеими половинами делают одно и то же, и равенство сохраняется. Из <math><mrow><mi>I</mi><mo>=</mo><mi>U</mi><mo lspace="0" rspace="0" stretchy="false">/</mo><mi>R</mi></mrow></math> нужно получить <math><mi>U</mi></math>. Умножаем обе части на <math><mi>R</mi></math>. Справа <math><mi>R</mi></math> сокращается, остаётся:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>U</mi><mo>=</mo><mi>I</mi><mo lspace=".17em" rspace=".17em">⋅</mo><mi>R</mi></mrow></math></span></p>
+<p>Теперь делим обе части на <math><mi>I</mi></math>:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mfrac><mi>U</mi><mi>I</mi></mfrac></mrow></math></span></p>
+<p>Учить три формулы не нужно: одну помните, две получаете за пять секунд.</p>
+<p><strong>Пример.</strong> На резисторе 470 Ом напряжение 3,3 В. Ток <math><mi>I</mi></math><wbr/><math><mo form="infix">=</mo><mn>3,3</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>470</mn></math><wbr/><math><mo form="infix">=</mo><mn>0,00702</mn></math> А, или 7,02 мА.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Напряжение НА резисторе, а не «в схеме»</p><p>В закон Ома для резистора подставляют разность потенциалов между его собственными выводами. Если источник 12 В, а на резисторе осталось 9 В, считать нужно по 9 В.</p></aside>
+<h3 id="kuda-napravleny-strelki">Куда направлены стрелки<a aria-label="Ссылка на раздел" class="hl" href="#kuda-napravleny-strelki">#</a></h3>
+<p>У резистора ток течёт от большего потенциала к меньшему, поэтому стрелки <math><mi>I</mi></math> и <math><mi>U</mi></math> рисуют в одну сторону. У работающего источника ток внутри идёт от минуса к плюсу: источник «поднимает» заряд, как насос поднимает воду.</p>
+<h2 id="6-moschnost-i-energiya"><span id="b-s8"></span>6. Мощность и энергия<a aria-label="Ссылка на раздел" class="hl" href="#6-moschnost-i-energiya">#</a></h2>
+<p>Мощность показывает, сколько энергии тратится за секунду. Единица ватт (Вт).</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>=</mo><mi>U</mi><mo lspace=".17em" rspace=".17em">⋅</mo><mi>I</mi></mrow></math></span></p>
+<p>Подставим сюда <math><mrow><mi>U</mi><mo>=</mo><mi>I</mi><mi>R</mi></mrow></math>, а затем <math><mrow><mi>I</mi><mo>=</mo><mi>U</mi><mo lspace="0" rspace="0" stretchy="false">/</mo><mi>R</mi></mrow></math>. Получатся ещё две формы для резистора:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi><mo>=</mo><mfrac><msup><mi>U</mi><mn>2</mn></msup><mi>R</mi></mfrac></mrow></math></span></p>
+<p>Все три дают одно число. Берите ту, где меньше неизвестных.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему в одной формуле R сверху, а в другой снизу</p><p>Кажется, что формулы спорят. Нет, они про разные условия. Если <strong>ток</strong> задан (детали стоят друг за другом), сильнее греется большее сопротивление. Если задано <strong>напряжение</strong> (детали включены в одну розетку), сильнее греется меньшее, потому что берёт больше тока.</p></aside>
+<p>Энергия это мощность, умноженная на время: <math><mrow><mi>W</mi><mo>=</mo><mi>P</mi><mo lspace=".17em" rspace=".17em">⋅</mo><mi>t</mi></mrow></math>. Если время в секундах, получаются джоули. В счетах за свет время берут в часах, а мощность в киловаттах, получаются киловатт-часы: 1 кВт·ч = 3 600 000 Дж.</p>
+<p><strong>Пример.</strong> Нагреватель 1,5 кВт работал 4 часа: <math><mrow><mi>W</mi><mo>=</mo><mn>1,5</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>4</mn><mo>=</mo><mn>6</mn></mrow></math> кВт·ч.</p>
+<h2 id="7-istochnik-idealnyy-i-nastoyaschiy"><span id="b-s9"></span>7. Источник: идеальный и настоящий<a aria-label="Ссылка на раздел" class="hl" href="#7-istochnik-idealnyy-i-nastoyaschiy">#</a></h2>
+<p>Идеальный источник ЭДС держит своё напряжение при любом токе. Настоящий под нагрузкой проседает: внутри него тоже есть сопротивление. Его рисуют отдельным резистором <math><mi>r</mi></math>, рис. 13.1.3.</p>
+<figure><img alt="Настоящий источник: ЭДС и внутреннее сопротивление" decoding="async" height="558" loading="lazy" src="../img/54056b7afe559c.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 13.1.3. Настоящий источник: ЭДС и внутреннее сопротивление<br/>Источник: схема и расчёт автора курса</figcaption></figure>
+<p>Ток проходит и через <math><mi>r</mi></math>, и через нагрузку <math><mi>R</mi></math>. Поэтому:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>I</mi><mo>=</mo><mfrac><mi>E</mi><mrow><mi>R</mi><mo>+</mo><mi>r</mi></mrow></mfrac><mo>,</mo><mspace width="0.2em"></mspace><mi>U</mi><mo>=</mo><mi>E</mi><mo>−</mo><mi>I</mi><mo lspace=".17em" rspace=".17em">⋅</mo><mi>r</mi></mrow></math></span></p>
+<p><strong>Пример.</strong> Батарейка: <math><mrow><mi>E</mi><mo>=</mo><mn>9</mn></mrow></math> В, <math><mrow><mi>r</mi><mo>=</mo><mn>1,5</mn></mrow></math> Ом. Нагрузка 16,5 Ом.</p>
+<ol><li>
+Ток: <math><mi>I</mi></math><wbr/><math><mo form="infix">=</mo><mn>9</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mn>16,5</mn><mo>+</mo><mn>1,5</mn></mrow><mo form="postfix" stretchy="true">)</mo></mrow></math><wbr/><math><mo form="infix">=</mo><mn>0,5</mn></math> А.
+</li><li>
+Внутри теряется <math><mrow><mn>0,5</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>1,5</mn><mo>=</mo><mn>0,75</mn></mrow></math> В.
+</li><li>
+На клеммах <math><mrow><mi>U</mi><mo>=</mo><mn>9</mn><mo>−</mo><mn>0,75</mn><mo>=</mo><mn>8,25</mn></mrow></math> В.
+</li><li>
+Проверка через нагрузку: <math><mrow><mn>0,5</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>16,5</mn><mo>=</mo><mn>8,25</mn></mrow></math> В. Сошлось.
+</li></ol>
+<p>Два крайних случая:</p>
+<ul><li>
+<strong>холостой ход</strong>: нагрузки нет, <math><mrow><mi>I</mi><mo>=</mo><mn>0</mn></mrow></math>, на клеммах вся ЭДС, 9 В;
+</li><li>
+<strong>короткое замыкание</strong>: <math><mrow><mi>R</mi><mo>=</mo><mn>0</mn></mrow></math>, ток ограничен только внутренним сопротивлением, <math><mrow><msub><mi>I</mi><mtext>кз</mtext></msub><mo>=</mo><mi>E</mi><mo lspace="0" rspace="0" stretchy="false">/</mo><mi>r</mi><mo>=</mo><mn>9</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>1,5</mn><mo>=</mo><mn>6</mn></mrow></math> А.
+</li></ul>
+<p>У автомобильного аккумулятора <math><mi>r</mi></math> около 0,005 Ом. Ток замыкания тогда <math><mrow><mn>12</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>0,005</mn><mo>=</mo><mn>2400</mn></mrow></math> А. Такой ток плавит гаечный ключ, хотя «всего 12 вольт» не бьёт человека.</p>
+<p>Как узнать <math><mi>r</mi></math>: измерить напряжение без нагрузки и с известной нагрузкой. Было 9 В, под током 0,5 А стало 8,25 В, значит, <math><mi>r</mi></math><wbr/><math><mo form="infix">=</mo><mrow><mo form="prefix" stretchy="true">(</mo><mrow><mn>9</mn><mo>−</mo><mn>8,25</mn></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>0,5</mn></math><wbr/><math><mo form="infix">=</mo><mn>1,5</mn></math> Ом.</p>
+<p><strong>Источник тока</strong> устроен наоборот: он держит ток, а напряжение подстраивает под нагрузку. Так работают драйверы светодиодов и блок питания в режиме CC. Источник 20 мА на резисторе 100 Ом создаст 2 В, на резисторе 500 Ом уже 10 В.</p>
+<h2 id="8-pristavki-gde-teryayut-tysyachi"><span id="b-s10"></span>8. Приставки: где теряют тысячи<a aria-label="Ссылка на раздел" class="hl" href="#8-pristavki-gde-teryayut-tysyachi">#</a></h2>
+<p class="tcap">Таблица 13.1.3. Приставки</p>
+<div class="tw"><table><thead><tr><th>Приставка</th><th>Знак</th><th>Множитель</th><th>Пример</th></tr></thead><tbody><tr><td>мега</td><td>М</td><td>1 000 000 = 10<sup>6</sup></td><td>2,2 МОм = 2 200 000 Ом</td></tr><tr><td>кило</td><td>к</td><td>1000 = 10<sup>3</sup></td><td>4,7 кОм = 4700 Ом</td></tr><tr><td>милли</td><td>м</td><td>0,001 = 10<sup>-3</sup></td><td>20 мА = 0,02 А</td></tr><tr><td>микро</td><td>мк</td><td>0,000001 = 10<sup>-6</sup></td><td>100 мкФ = 0,0001 Ф</td></tr><tr><td>нано</td><td>н</td><td>10<sup>-9</sup></td><td>100 нФ = 0,1 мкФ</td></tr><tr><td>пико</td><td>п</td><td>10<sup>-12</sup></td><td>22 пФ = 0,022 нФ</td></tr></tbody></table></div>
+<p>Надёжный способ: перед расчётом переводить всё в вольты, амперы и омы, а приставку возвращать в конце.</p>
+<p>Быстрый способ для электроники: <strong>вольты, миллиамперы и килоомы</strong> дружат между собой. 5 В на 2,5 кОм это сразу <math><mrow><mn>5</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>2,5</mn><mo>=</mo><mn>2</mn></mrow></math> мА. Мощность при этом выйдет в милливаттах: <math><mrow><mn>5</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>2</mn><mo>=</mo><mn>10</mn></mrow></math> мВт.</p>
+<h2 id="9-poryadok-resheniya-lyuboy-zadachi"><span id="b-s11"></span>9. Порядок решения любой задачи<a aria-label="Ссылка на раздел" class="hl" href="#9-poryadok-resheniya-lyuboy-zadachi">#</a></h2>
+<ol><li>
+Нарисуйте схему и подпишите всё, что дано.
+</li><li>
+Переведите числа в основные единицы.
+</li><li>
+Нарисуйте стрелки токов.
+</li><li>
+Запишите формулу буквами, выразите неизвестное и только потом подставьте числа.
+</li><li>
+Проверьте: другой формулой, балансом мощностей или прикидкой в уме.
+</li></ol>
+<p>Пятый пункт экономит больше всего времени. В цепи постоянного тока мощность источников всегда равна мощности потребителей. Если не равна, в расчёте ошибка.</p>
+<h2 id="10-reshennye-primery"><span id="b-s12"></span>10. Решённые примеры<a aria-label="Ссылка на раздел" class="hl" href="#10-reshennye-primery">#</a></h2>
+<h3 id="primer-1-rezistor-dlya-svetodioda">Пример 1. Резистор для светодиода<a aria-label="Ссылка на раздел" class="hl" href="#primer-1-rezistor-dlya-svetodioda">#</a></h3>
+<p>Питание 5 В, на светодиоде падает 2 В, нужен ток 10 мА. Какой резистор поставить и сколько он рассеет?</p>
+<p><strong>Решение.</strong> На резисторе остаётся <math><mrow><mn>5</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>3</mn></mrow></math> В. Ток через него тот же, 0,01 А.</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mfrac><mn>3</mn><mn>0,01</mn></mfrac><mo>=</mo><mn>300</mn><mspace width="0.20em"></mspace><mtext>Ом</mtext><mo>,</mo><mspace width="0.2em"></mspace><mi>P</mi><mo>=</mo><mn>3</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>0,01</mn><mo>=</mo><mn>0,03</mn><mspace width="0.20em"></mspace><mtext>Вт</mtext></mrow></math></span></p>
+<p>Хватит самого маленького резистора на 0,125 Вт. Если 300 Ом нет, берут ближайший больший, 330 Ом. Ток станет <math><mrow><mn>3</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>330</mn><mo>=</mo><mn>9,1</mn></mrow></math> мА, на глаз разницы не видно.</p>
+<h3 id="primer-2-prosadka-na-kabele">Пример 2. Просадка на кабеле<a aria-label="Ссылка на раздел" class="hl" href="#primer-2-prosadka-na-kabele">#</a></h3>
+<p>Нагрузка 24 В берёт 5 А и стоит в 15 м от блока питания. Кабель медный, 0,75 мм². Сколько вольт дойдёт?</p>
+<p><strong>Решение.</strong> Длина туда и обратно 30 м.</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><mo>=</mo><mn>0,0175</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mfrac><mn>30</mn><mn>0,75</mn></mfrac><mo>=</mo><mn>0,7</mn><mspace width="0.20em"></mspace><mtext>Ом</mtext><mo>,</mo><mspace width="0.2em"></mspace><mi>Δ</mi><mi>U</mi><mo>=</mo><mn>5</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>0,7</mn><mo>=</mo><mn>3,5</mn><mspace width="0.20em"></mspace><mtext>В</mtext></mrow></math></span></p>
+<p>До нагрузки дойдёт <math><mrow><mn>24</mn><mo>−</mo><mn>3,5</mn><mo>=</mo><mn>20,5</mn></mrow></math> В. В кабеле превращается в тепло <math><mrow><msup><mn>5</mn><mn>2</mn></msup><mo lspace=".17em" rspace=".17em">⋅</mo><mn>0,7</mn><mo>=</mo><mn>17,5</mn></mrow></math> Вт. Кабель взят слишком тонкий. С жилой 2,5 мм² сопротивление станет 0,21 Ом, а потеря 1,05 В.</p>
+<h3 id="primer-3-chaynik-i-ponizhenie-napryazheniya">Пример 3. Чайник и понижение напряжения<a aria-label="Ссылка на раздел" class="hl" href="#primer-3-chaynik-i-ponizhenie-napryazheniya">#</a></h3>
+<p>Нагреватель рассчитан на 230 В и 2000 Вт. Какая мощность будет при 207 В, то есть на 10 % меньше?</p>
+<p><strong>Решение.</strong> Сопротивление нагревателя почти постоянно: <math><mi>R</mi></math><wbr/><math><mo form="infix">=</mo><msup><mi>U</mi><mn>2</mn></msup><mo lspace="0" rspace="0" stretchy="false">/</mo><mi>P</mi></math><wbr/><math><mo form="infix">=</mo><msup><mn>230</mn><mn>2</mn></msup><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>2000</mn></math><wbr/><math><mo form="infix">=</mo><mn>26,45</mn></math> Ом. При 207 В:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>=</mo><mfrac><msup><mn>207</mn><mn>2</mn></msup><mn>26,45</mn></mfrac><mo>=</mo><mn>1620</mn><mspace width="0.20em"></mspace><mtext>Вт</mtext></mrow></math></span></p>
+<p>Напряжение упало на 10 %, мощность на 19 %. Она зависит от <strong>квадрата</strong> напряжения: <math><mrow><msup><mn>0,9</mn><mn>2</mn></msup><mo>=</mo><mn>0,81</mn></mrow></math>.</p>
+<h3 id="primer-4-naibolshee-napryazhenie-na-rezistore">Пример 4. Наибольшее напряжение на резисторе<a aria-label="Ссылка на раздел" class="hl" href="#primer-4-naibolshee-napryazhenie-na-rezistore">#</a></h3>
+<p>Резистор 1 кОм рассчитан на 0,25 Вт. Какое напряжение он выдержит?</p>
+<p><strong>Решение.</strong> Из <math><mrow><mi>P</mi><mo>=</mo><msup><mi>U</mi><mn>2</mn></msup><mo lspace="0" rspace="0" stretchy="false">/</mo><mi>R</mi></mrow></math> умножаем на <math><mi>R</mi></math> и берём корень:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>U</mi><mo>=</mo><msqrt><mrow><mi>P</mi><mo lspace=".17em" rspace=".17em">⋅</mo><mi>R</mi></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>0,25</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>1000</mn></mrow></msqrt><mo>=</mo><mn>15,8</mn><mspace width="0.20em"></mspace><mtext>В</mtext></mrow></math></span></p>
+<p>На практике мощность берут с запасом вдвое, то есть считают на 0,125 Вт: <math><mrow><msqrt><mrow><mn>0,125</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>1000</mn></mrow></msqrt><mo>=</mo><mn>11,2</mn></mrow></math> В.</p>
+<h2 id="11-zadachi"><span id="b-s17"></span>11. Задачи<a aria-label="Ссылка на раздел" class="hl" href="#11-zadachi">#</a></h2>
+<ol><li>
+Через резистор 220 Ом течёт 15 мА. Какое на нём напряжение?
+</li><li>
+На резисторе 10 кОм напряжение 3,3 В. Найдите ток и мощность.
+</li><li>
+Лампа 12 В, 21 Вт. Найдите ток и сопротивление горящей лампы.
+</li><li>
+Через провод за минуту прошло 90 Кл. Какой ток?
+</li><li>
+Обмотка из медного провода длиной 80 м и сечением 0,2 мм². Какое у неё сопротивление при 20 °C? А при 100 °C?
+</li><li>
+Источник 12 В с внутренним сопротивлением 0,4 Ом нагружен резистором 5,6 Ом. Найдите ток, напряжение на клеммах и ток короткого замыкания.
+</li><li>
+Без нагрузки на аккумуляторе 12,6 В, при токе 30 А стало 12,0 В. Чему равно внутреннее сопротивление?
+</li><li>
+Шунт 0,01 Ом пропускает 8 А. Какое на нём напряжение и сколько он греется?
+</li><li>
+Плата берёт 45 мА при 5 В. Сколько энергии она потратит за 30 суток, в ватт-часах?
+</li><li>
+Два нагревателя с одинаковым напряжением: 40 Ом и 60 Ом. Какой греет сильнее и во сколько раз?
+</li></ol>
+<details class="answer"><summary>Ответ. К задачам</summary><div><ol><li>
+3,3 В.
+</li><li>
+0,33 мА; 1,09 мВт.
+</li><li>
+1,75 А; 6,86 Ом.
+</li><li>
+1,5 А.
+</li><li>
+7 Ом; при 100 °C 9,24 Ом.
+</li><li>
+2 А; 11,2 В; 30 А.
+</li><li>
+0,02 Ом.
+</li><li>
+0,08 В (80 мВ); 0,64 Вт.
+</li><li>
+0,225 Вт · 720 ч = 162 Вт·ч.
+</li><li>
+На 40 Ом, в 1,5 раза.
+</li></ol></div></details>
+<h2 id="12-chastye-oshibki"><span id="b-s18"></span>12. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#12-chastye-oshibki">#</a></h2>
+<ul><li>
+<strong>Миллиамперы подставили как амперы.</strong> 15 · 220 = 3300 В вместо 3,3 В. Прикидка в уме ловит это сразу.
+</li><li>
+<strong>Забыли обратный провод.</strong> Ток возвращается к источнику, длину кабеля нужно умножать на два.
+</li><li>
+<strong>Взяли сечение вместо диаметра.</strong> <math><mrow><mi>S</mi><mo>=</mo><mi>π</mi><msup><mi>d</mi><mn>2</mn></msup><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>4</mn></mrow></math>. Провод диаметром 1 мм имеет сечение 0,785 мм², а не 1 мм².
+</li><li>
+<strong>Складывают мощность и напряжение «на глаз».</strong> Напряжение упало на 10 %, но мощность нагревателя упала на 19 %.
+</li></ul>
+<h2 id="13-chto-dalshe"><span id="b-s19"></span>13. Что дальше<a aria-label="Ссылка на раздел" class="hl" href="#13-chto-dalshe">#</a></h2>
+<p>В уроке <a href="../m13/2.html">13.2</a> резисторов станет много. Короткая практика тех же законов на схемах прибора есть в уроке <a href="../m12/1.html">12.1</a>.</p>
+<h2 id="14-istochniki"><span id="b-s20"></span>14. Источники<a aria-label="Ссылка на раздел" class="hl" href="#14-istochniki">#</a></h2>
+<ul><li>
+<a href="https://openstax.org/details/books/university-physics-volume-2" rel="noopener noreferrer" target="_blank">OpenStax, University Physics, том 2</a>, главы 9 и 10. Открытый учебник на английском.
+</li><li>
+<a href="https://www.allaboutcircuits.com/textbook/direct-current/" rel="noopener noreferrer" target="_blank">Lessons in Electric Circuits, том 1</a>. Открытый учебник на английском, много рисунков.
+</li><li>
+Бессонов Л. А. Теоретические основы электротехники. Электрические цепи. Классический вузовский учебник, глава про цепи постоянного тока.
+</li></ul>
+<footer class="lf"><button type="button" class="done" data-done="m13/1.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="next" href="../m13/2.html"><small>Дальше</small>Последовательное и параллельное соединение</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-chem-zanimaetsya-teoriya-cepey">1. Чем занимается теория цепей</a></li><li class="l1"><a href="#2-tok">2. Ток</a></li><li class="l1"><a href="#3-potencial-i-napryazhenie">3. Потенциал и напряжение</a></li><li class="l1"><a href="#4-soprotivlenie">4. Сопротивление</a></li><li class="l1"><a href="#5-zakon-oma">5. Закон Ома</a></li><li class="l2"><a href="#kak-vyrazit-druguyu-velichinu">Как выразить другую величину</a></li><li class="l2"><a href="#kuda-napravleny-strelki">Куда направлены стрелки</a></li><li class="l1"><a href="#6-moschnost-i-energiya">6. Мощность и энергия</a></li><li class="l1"><a href="#7-istochnik-idealnyy-i-nastoyaschiy">7. Источник: идеальный и настоящий</a></li><li class="l1"><a href="#8-pristavki-gde-teryayut-tysyachi">8. Приставки: где теряют тысячи</a></li><li class="l1"><a href="#9-poryadok-resheniya-lyuboy-zadachi">9. Порядок решения любой задачи</a></li><li class="l1"><a href="#10-reshennye-primery">10. Решённые примеры</a></li><li class="l2"><a href="#primer-1-rezistor-dlya-svetodioda">Пример 1. Резистор для светодиода</a></li><li class="l2"><a href="#primer-2-prosadka-na-kabele">Пример 2. Просадка на кабеле</a></li><li class="l2"><a href="#primer-3-chaynik-i-ponizhenie-napryazheniya">Пример 3. Чайник и понижение напряжения</a></li><li class="l2"><a href="#primer-4-naibolshee-napryazhenie-na-rezistore">Пример 4. Наибольшее напряжение на резисторе</a></li><li class="l1"><a href="#11-zadachi">11. Задачи</a></li><li class="l1"><a href="#12-chastye-oshibki">12. Частые ошибки</a></li><li class="l1"><a href="#13-chto-dalshe">13. Что дальше</a></li><li class="l1"><a href="#14-istochniki">14. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

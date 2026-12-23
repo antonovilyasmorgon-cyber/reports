@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10.2 Сторожевые таймеры IWDG и WWDG, причина сброса · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="10.2 Сторожевые таймеры IWDG и WWDG, причина сброса">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">10 Все блоки STM32</a><p>Уровень 1: основы</p><ol><li data-l="m10/1.html"><a href="../m10/1.html"><span>10.1</span>Карта возможностей: что умеют F446RE, G071RB и H743ZI2</a></li><li data-l="m10/2.html"><a href="../m10/2.html" aria-current="page"><span>10.2</span>Сторожевые таймеры IWDG и WWDG, причина сброса</a></li><li data-l="m10/3.html"><a href="../m10/3.html"><span>10.3</span>RTC: часы, календарь, будильник, резервные регистры</a></li><li data-l="m10/5.html"><a href="../m10/5.html"><span>10.5</span>CRC, случайные числа и номер чипа</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m10/4.html"><a href="../m10/4.html"><span>10.4</span>ЦАП: напряжение и синус</a></li><li data-l="m10/6.html"><a href="../m10/6.html"><span>10.6</span>Захват таймера: частота и длительность импульса</a></li><li data-l="m10/7.html"><a href="../m10/7.html"><span>10.7</span>Таймер в режиме энкодера</a></li><li data-l="m10/8.html"><a href="../m10/8.html"><span>10.8</span>Режимы сна и работа от батареи</a></li><li data-l="m10/9.html"><a href="../m10/9.html"><span>10.9</span>Компаратор, опорное напряжение и операционный усилитель</a></li><li class="soon"><div><span>10.10</span>Своя запись во flash: настройки без внешней памяти</div></li><li class="soon"><div><span>10.11</span>Таймеры TIM1 и TIM8: пары выходов, мёртвое время, аварийный вход</div></li><li class="soon"><div><span>10.12</span>CAN и CAN FD: контроллер, скорость, фильтры</div></li><li class="soon"><div><span>10.13</span>USB: виртуальный COM-порт</div></li><li class="soon"><div><span>10.14</span>SDIO и SDMMC: карта памяти на четырёх линиях</div></li><li class="soon"><div><span>10.15</span>FPU и DSP: фильтр и спектр</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>10.16</span>I2S и SAI: цифровой звук</div></li><li class="soon"><div><span>10.17</span>Quad-SPI: внешняя flash как своя память</div></li><li class="soon"><div><span>10.18</span>Встроенный загрузчик ST: прошивка по UART</div></li><li class="soon"><div><span>10.19</span>MPU: защита памяти</div></li><li class="soon"><div><span>10.20</span>Option bytes, защита от чтения, BOR и PVD</div></li><li class="soon"><div><span>10.21</span>Ethernet на NUCLEO-H743ZI2</div></li><li class="soon"><div><span>10.22</span>Особые блоки: DMA2D, LTDC, JPEG, DCMI, FMC, HRTIM, DFSDM, MDMA, HSEM, UCPD, CEC, SPDIF</div></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">Все блоки STM32</a><span>10.2</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>30 мин чтения</span></p>
+<h1>Сторожевые таймеры IWDG и WWDG, причина сброса</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Модуль 03: уроки <a href="../m03/1.html">3.1</a> (GPIO) и <a href="../m03/3.html">3.3</a> (UART и PuTTY)</dd></div><div><dt>Что у вас будет в конце</dt><dd>Программа, которая после зависания запускается сама и пишет в PuTTY, почему был сброс</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE. Раздел 9: что меняется на G071RB и H743ZI2</dd></div><div><dt>Что купить</dt><dd>Ничего, хватит платы и кабеля</dd></div><div><dt>Что проверено</dt><dd>Код собран для трёх плат. Примеры 1, 3 и 4 запущены в симуляторе Renode для F446RE. WWDG в симуляторе нет, поэтому пример 2 только собран. На настоящей плате код не проверялся</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-zachem-nuzhen-storozh">1. Зачем нужен сторож</a></li><li class="l1"><a href="#2-dva-storozha-v-odnom-chipe">2. Два сторожа в одном чипе</a></li><li class="l1"><a href="#3-kak-rabotaet-iwdg">3. Как работает IWDG</a></li><li class="l2"><a href="#3-1-chto-proishodit-vnutri-shag-za-shagom">3.1. Что происходит внутри, шаг за шагом</a></li><li class="l2"><a href="#3-2-schitaem-vremya">3.2. Считаем время</a></li><li class="l2"><a href="#3-3-kak-vybrat-srok-polnyy-raschet">3.3. Как выбрать срок: полный расчёт</a></li><li class="l2"><a href="#3-4-storozh-vo-sne">3.4. Сторож во сне</a></li><li class="l2"><a href="#3-5-apparatnyy-zapusk">3.5. Аппаратный запуск</a></li><li class="l2"><a href="#3-6-okno-u-iwdg-na-g071-i-h743">3.6. Окно у IWDG на G071 и H743</a></li><li class="l1"><a href="#4-kak-rabotaet-wwdg">4. Как работает WWDG</a></li><li class="l2"><a href="#4-1-chto-vnutri-wwdg">4.1. Что внутри WWDG</a></li><li class="l2"><a href="#4-2-raschet-dlya-svoey-chastoty">4.2. Расчёт для своей частоты</a></li><li class="l2"><a href="#4-3-rannee-preduprezhdenie">4.3. Раннее предупреждение</a></li><li class="l1"><a href="#5-podklyuchenie">5. Подключение</a></li><li class="l1"><a href="#6-nastroyka-v-cubemx">6. Настройка в CubeMX</a></li><li class="l1"><a href="#7-primer-1-sbros-po-zavisaniyu-i-prichina-sbrosa">7. Пример 1: сброс по зависанию и причина сброса</a></li><li class="l2"><a href="#7-1-uznaem-prichinu-sbrosa">7.1. Узнаём причину сброса</a></li><li class="l2"><a href="#7-2-zapuskaem-storozha-i-podaem-signal">7.2. Запускаем сторожа и подаём сигнал</a></li><li class="l2"><a href="#7-3-chto-dolzhno-poluchitsya">7.3. Что должно получиться</a></li><li class="l1"><a href="#8-primery-2-3-i-4">8. Примеры 2, 3 и 4</a></li><li class="l2"><a href="#8-1-primer-2-wwdg">8.1. Пример 2: WWDG</a></li><li class="l2"><a href="#8-2-primer-3-odin-storozh-na-neskolko-del">8.2. Пример 3: один сторож на несколько дел</a></li><li class="l2"><a href="#8-3-primer-4-gde-imenno-zavisla-programma">8.3. Пример 4: где именно зависла программа</a></li><li class="l1"><a href="#9-chto-menyaetsya-na-drugih-platah">9. Что меняется на других платах</a></li><li class="l1"><a href="#10-chastye-oshibki">10. Частые ошибки</a></li><li class="l1"><a href="#11-ne-rabotaet-chto-proverit">11. Не работает: что проверить</a></li><li class="l1"><a href="#12-zadaniya">12. Задания</a></li><li class="l1"><a href="#13-istochniki">13. Источники</a></li></ol></details>
+<h2 id="1-zachem-nuzhen-storozh"><span id="b-s1"></span>1. Зачем нужен сторож<a aria-label="Ссылка на раздел" class="hl" href="#1-zachem-nuzhen-storozh">#</a></h2>
+<p>Любая программа может зависнуть. Датчик не ответил, и цикл ждёт его вечно. Помеха испортила число в памяти. Компьютер вы перезагрузите сами. А датчик на крыше или насос в подвале перезагрузить некому.</p>
+<p>Для этого в чипе есть <strong>сторожевой таймер</strong> (watchdog). Это счётчик, который всё время идёт к нулю. Программа должна регулярно возвращать его в начало. Если она этого не сделала, счётчик доходит до нуля и перезапускает чип.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Простое сравнение</p><p>Представьте машиниста, который должен раз в минуту нажимать педаль. Нажал: всё в порядке. Не нажал: поезд останавливается сам. Системе не нужно знать, что случилось с машинистом. Ей достаточно, что сигнала нет.</p></aside>
+<p>Сторож не чинит ошибку. Он возвращает прибор в работу. Ошибку всё равно надо найти, поэтому во второй части урока программа научится сообщать, почему был сброс.</p>
+<h2 id="2-dva-storozha-v-odnom-chipe"><span id="b-s2"></span>2. Два сторожа в одном чипе<a aria-label="Ссылка на раздел" class="hl" href="#2-dva-storozha-v-odnom-chipe">#</a></h2>
+<p class="tcap">Таблица 10.2.1. IWDG и WWDG</p>
+<div class="tw"><table><thead><tr><th></th><th>IWDG, независимый</th><th>WWDG, оконный</th></tr></thead><tbody><tr><td>От чего идёт счёт</td><td>От своего генератора LSI, около 32 кГц</td><td>От шины APB, то есть от основной частоты</td></tr><tr><td>Если остановилась основная частота</td><td>Работает дальше</td><td>Тоже остановится</td></tr><tr><td>Время до сброса</td><td>От долей миллисекунды до 32 секунд</td><td>Десятки миллисекунд</td></tr><tr><td>Точность</td><td>Низкая</td><td>Выше, как у основной частоты</td></tr><tr><td>Слишком ранний сигнал</td><td>На F446 допустим</td><td>Сброс</td></tr><tr><td>Когда брать</td><td>Почти всегда</td><td>Когда важен точный ритм программы</td></tr></tbody></table></div>
+<p>Начинайте с IWDG. Он проще и надёжнее: у него свой генератор, поэтому он сработает, даже если сломалась настройка частоты.</p>
+<h2 id="3-kak-rabotaet-iwdg"><span id="b-s3"></span>3. Как работает IWDG<a aria-label="Ссылка на раздел" class="hl" href="#3-kak-rabotaet-iwdg">#</a></h2>
+<figure><img alt="Счётчик IWDG: пока программа подаёт сигналы, он не доходит до нуля" decoding="async" height="631" loading="lazy" src="../img/b5e57fead07f5d.webp" style="max-width:min(100%,702px)" width="1470"/><figcaption>Рис. 10.2.1. Счётчик IWDG: пока программа подаёт сигналы, он не доходит до нуля<br/>Источник: схема автора курса</figcaption></figure>
+<p>В чипе четыре главных регистра IWDG:</p>
+<ul><li>
+<strong>KR</strong>, ключ. Запись <code>0xCCCC</code> запускает сторожа, <code>0xAAAA</code> возвращает счётчик в начало, <code>0x5555</code> открывает доступ к настройкам.
+</li><li>
+<strong>PR</strong>, делитель частоты: от 4 до 256.
+</li><li>
+<strong>RLR</strong>, число, с которого начинается счёт: от 0 до 4095.
+</li><li>
+<strong>SR</strong>, состояние: настройка ещё записывается или уже готова.
+</li></ul>
+<p>Зачем нужны особые числа вместо одного бита? Сломанная программа может писать в память что попало. Случайно попасть именно в <code>0xAAAA</code> почти невозможно.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. IWDG нельзя выключить</p><p>После запуска его останавливает только сброс чипа [1, с. 105]. Даже если программа передумала, сигналы придётся подавать.</p></aside>
+<h3 id="3-1-chto-proishodit-vnutri-shag-za-shagom">3.1. Что происходит внутри, шаг за шагом<a aria-label="Ссылка на раздел" class="hl" href="#3-1-chto-proishodit-vnutri-shag-za-shagom">#</a></h3>
+<ol><li>
+Генератор LSI даёт около 32 000 импульсов в секунду. Он включается сам, когда вы запускаете IWDG.
+</li><li>
+Делитель пропускает только каждый 4-й, 8-й и так далее до 256-го импульса. Это регистр PR.
+</li><li>
+Каждый пропущенный импульс уменьшает 12-битный счётчик на единицу. 12 бит значит, что наибольшее число 4095.
+</li><li>
+Запись <code>0xAAAA</code> в KR копирует число из RLR в счётчик, и отсчёт начинается заново.
+</li><li>
+Если счётчик дошёл до нуля, блок тянет вниз внутреннюю линию сброса. Процессор, периферия и ножки возвращаются в исходное состояние, программа начинается с первой строки.
+</li></ol>
+<p>Счётчик IWDG прочитать нельзя. Узнать, сколько времени осталось, программа не может.</p>
+<p>Настройка в HAL скрыта внутри <code>HAL_IWDG_Init()</code>. Полезно один раз увидеть её целиком. Вот то же самое на регистрах F446:</p>
+<div class="code"><div class="code-h"><span>IWDG без HAL, F446RE</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-n">IWDG</span><span class="y-o">-&gt;</span><span class="y-n">KR</span><span class="y-w">  </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mh">0xCCCC</span><span class="y-p">;</span><span class="y-w">          </span><span class="y-cm">/* запустить сторожа, вместе с ним включится LSI */</span>
+<span class="y-w">  </span><span class="y-n">IWDG</span><span class="y-o">-&gt;</span><span class="y-n">KR</span><span class="y-w">  </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mh">0x5555</span><span class="y-p">;</span><span class="y-w">                  </span><span class="y-cm">/* открыть доступ к PR и RLR */</span>
+<span class="y-w">  </span><span class="y-n">IWDG</span><span class="y-o">-&gt;</span><span class="y-n">PR</span><span class="y-w">  </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">4</span><span class="y-p">;</span><span class="y-w">                       </span><span class="y-cm">/* делитель 64 */</span>
+<span class="y-w">  </span><span class="y-n">IWDG</span><span class="y-o">-&gt;</span><span class="y-n">RLR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">999</span><span class="y-p">;</span><span class="y-w">                     </span><span class="y-cm">/* 1000 шагов */</span>
+<span class="y-w">  </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">IWDG</span><span class="y-o">-&gt;</span><span class="y-n">SR</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w">            </span><span class="y-cm">/* подождать, пока числа дойдут до блока */</span>
+<span class="y-w">  </span><span class="y-n">IWDG</span><span class="y-o">-&gt;</span><span class="y-n">KR</span><span class="y-w">  </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mh">0xAAAA</span><span class="y-p">;</span><span class="y-w">                  </span><span class="y-cm">/* начать отсчёт с нового числа */</span></code></pre></div>
+<p>Ожидание <code>SR</code> нужно, потому что блок работает от медленного LSI, а процессор от быстрой шины. Новое число переходит из одной части в другую за несколько импульсов LSI. Для процессора это тысячи тактов.</p>
+<p class="tcap">Таблица 10.2.2. Наибольшее время для каждого делителя при 32 кГц</p>
+<div class="tw"><table><thead><tr><th>Делитель</th><th>Число в PR</th><th>Один шаг</th><th>Наибольшее время</th></tr></thead><tbody><tr><td>4</td><td>0</td><td>0,125 мс</td><td>0,5 с</td></tr><tr><td>8</td><td>1</td><td>0,25 мс</td><td>1 с</td></tr><tr><td>16</td><td>2</td><td>0,5 мс</td><td>2 с</td></tr><tr><td>32</td><td>3</td><td>1 мс</td><td>4,1 с</td></tr><tr><td>64</td><td>4</td><td>2 мс</td><td>8,2 с</td></tr><tr><td>128</td><td>5</td><td>4 мс</td><td>16,4 с</td></tr><tr><td>256</td><td>6</td><td>8 мс</td><td>32,8 с</td></tr></tbody></table></div>
+<p>Правило выбора: берите самый маленький делитель, при котором нужное время ещё помещается. Так шаг мельче и время точнее.</p>
+<h3 id="3-2-schitaem-vremya">3.2. Считаем время<a aria-label="Ссылка на раздел" class="hl" href="#3-2-schitaem-vremya">#</a></h3>
+<p>Время = делитель × (RLR + 1) / частота LSI</p>
+<p>Нам нужно 2 секунды. Берём делитель 64: 32000 / 64 = 500 шагов в секунду. Значит, нужно 1000 шагов, RLR = 999.</p>
+<p>LSI неточный генератор. Поэтому настоящее время будет другим.</p>
+<p class="tcap">Таблица 10.2.3. Сколько на самом деле длятся наши 2 секунды</p>
+<div class="tw"><table><thead><tr><th>Чип</th><th>Частота LSI по даташиту</th><th>Время до сброса</th></tr></thead><tbody><tr><td>F446</td><td>17–47 кГц</td><td>от 1,4 до 3,8 с</td></tr><tr><td>G071</td><td>29,5–34 кГц</td><td>от 1,9 до 2,2 с</td></tr><tr><td>H743</td><td>29,76–33,6 кГц</td><td>от 1,9 до 2,2 с</td></tr></tbody></table></div>
+<aside class="co co-tip"><p class="co-t">Совет. Берите запас</p><p>Подавайте сигнал хотя бы в 3–4 раза чаще, чем требует расчёт. В нашем примере сигнал идёт каждые 0,2 с при сроке 2 с.</p></aside>
+<h3 id="3-3-kak-vybrat-srok-polnyy-raschet">3.3. Как выбрать срок: полный расчёт<a aria-label="Ссылка на раздел" class="hl" href="#3-3-kak-vybrat-srok-polnyy-raschet">#</a></h3>
+<p>Срок нельзя брать наугад. Разберём пример. Главный цикл читает датчик, печатает строку и мигает.</p>
+<ol><li>
+<strong>Самый долгий проход цикла.</strong> Датчик отвечает до 100 мс, но при ошибке функция ждёт 500 мс. Печать 80 символов на скорости 115200 занимает 80 × 10 / 115200 = 7 мс. Пауза 200 мс. Всего в худшем случае 707 мс.
+</li><li>
+<strong>Самый быстрый LSI.</strong> У F446 он может дать 47 кГц вместо 32. Срок сократится в 47 / 32 = 1,47 раза.
+</li><li>
+<strong>Наименьший срок по расчёту:</strong> 707 × 1,47 = 1040 мс.
+</li><li>
+<strong>Запас вдвое:</strong> около 2 с. Поэтому в уроке стоит 2 секунды.
+</li><li>
+<strong>Проверка с другой стороны.</strong> Самый медленный LSI, 17 кГц, растянет срок до 2 × 32 / 17 = 3,8 с. Может ли прибор столько стоять без управления? Для термометра да. Для нагревателя или мотора нужно отдельное отключение, которое не зависит от программы.
+</li></ol>
+<h3 id="3-4-storozh-vo-sne">3.4. Сторож во сне<a aria-label="Ссылка на раздел" class="hl" href="#3-4-storozh-vo-sne">#</a></h3>
+<p>IWDG питается от общего напряжения и продолжает считать в режимах Stop и Standby [1, раздел 20.2]. Если чип спит дольше срока сторожа, он будет разбужен сбросом. Выходов два: просыпаться чаще срока и подавать сигнал или остановить IWDG на время сна. Второе настраивается байтами конфигурации чипа и есть у G0, но не у F446. Подробно сон разобран в уроке <a href="../m10/8.html">10.8</a>.</p>
+<h3 id="3-5-apparatnyy-zapusk">3.5. Аппаратный запуск<a aria-label="Ссылка на раздел" class="hl" href="#3-5-apparatnyy-zapusk">#</a></h3>
+<p>Обычно сторожа запускает программа. Если она зависла раньше этой строки, защиты нет. Для таких случаев есть <strong>hardware watchdog</strong>: в байтах конфигурации чипа ставят особый бит, и IWDG запускается сразу после включения питания. Включать его стоит только в готовом приборе: любая прошивка без сигналов будет перезапускаться по кругу. Байты конфигурации разобраны в уроке 10.20.</p>
+<h3 id="3-6-okno-u-iwdg-na-g071-i-h743">3.6. Окно у IWDG на G071 и H743<a aria-label="Ссылка на раздел" class="hl" href="#3-6-okno-u-iwdg-na-g071-i-h743">#</a></h3>
+<p>У этих чипов IWDG тоже умеет ругать за ранний сигнал. Граница задаётся полем <code>Window</code>. Пример: срок 2 с, делитель 64, RLR = 999. Мы хотим запретить сигнал в первые 0,5 с. Полсекунды это 250 шагов, значит, счётчик в этот момент будет равен 999 - 250 = 749. Ставим <code>Window = 749</code>. В уроке окно отключено, чтобы код вёл себя одинаково на трёх платах.</p>
+<h2 id="4-kak-rabotaet-wwdg"><span id="b-s10"></span>4. Как работает WWDG<a aria-label="Ссылка на раздел" class="hl" href="#4-kak-rabotaet-wwdg">#</a></h2>
+<p>WWDG строже. Он ловит не только зависание, но и программу, которая бежит слишком быстро. Например, пропустила половину работы из-за ошибки в условии.</p>
+<figure><img alt="Окно WWDG: сигнал разрешён только в зелёной части" decoding="async" height="658" loading="lazy" src="../img/3cf454ad875c60.webp" style="max-width:min(100%,702px)" width="1454"/><figcaption>Рис. 10.2.2. Окно WWDG: сигнал разрешён только в зелёной части<br/>Источник: схема автора курса, расчёт по формуле из RM0390</figcaption></figure>
+<p>Счётчик идёт от 127 вниз. Когда он доходит до 63, чип сбрасывается. Второе число, <strong>окно</strong>, задаёт верхнюю границу. Пока счётчик выше окна, сигнал подавать нельзя.</p>
+<p>Время одного шага = 4096 × делитель / частота шины</p>
+<p>Для F446 при 84 МГц шина PCLK1 работает на 42 МГц. С делителем 8 шаг равен 4096 × 8 / 42 000 000 = 0,78 мс. От 127 до 100 проходит 27 шагов, это 21 мс. От 127 до 63 проходит 64 шага, это 50 мс. Значит, сигнал надо подать между 21 и 50 мс. В программе стоит 30 мс.</p>
+<h3 id="4-1-chto-vnutri-wwdg">4.1. Что внутри WWDG<a aria-label="Ссылка на раздел" class="hl" href="#4-1-chto-vnutri-wwdg">#</a></h3>
+<p>У WWDG всего три регистра.</p>
+<ul><li>
+<strong>CR</strong>, управление. Биты 0–6 это сам счётчик T, бит 7 это включение WDGA. Выключить его можно только сбросом.
+</li><li>
+<strong>CFR</strong>, настройка. Биты 0–6 это окно W, рядом делитель WDGTB и бит раннего предупреждения EWI.
+</li><li>
+<strong>SR</strong>, состояние. Один флаг: счётчик дошёл до 64.
+</li></ul>
+<p>Почему сброс происходит именно на 63? Счётчик семибитный. Число 64 это <code>1000000</code> в двоичном виде, а 63 это <code>0111111</code>. При переходе от 64 к 63 старший бит T6 становится нулём. Схема следит только за этим битом. Поэтому в счётчик всегда пишут число от 64 до 127. Если записать меньше, сброс случится сразу.</p>
+<h3 id="4-2-raschet-dlya-svoey-chastoty">4.2. Расчёт для своей частоты<a aria-label="Ссылка на раздел" class="hl" href="#4-2-raschet-dlya-svoey-chastoty">#</a></h3>
+<p>Пусть F446 работает на 180 МГц, шина PCLK1 на 45 МГц. Сигнал должен идти раз в 20 мс.</p>
+<ol><li>
+Шаг с делителем 8: 4096 × 8 / 45 000 000 = 0,728 мс.
+</li><li>
+Полный срок: 64 × 0,728 = 46,6 мс. Больше 20, подходит.
+</li><li>
+Окно должно открыться раньше 20 мс, с запасом в 15 мс. 15 / 0,728 = 20,6, берём 20 шагов. W = 127 - 20 = 107.
+</li><li>
+Итог: сигнал разрешён с 14,6 до 46,6 мс. Наши 20 мс внутри.
+</li></ol>
+<aside class="co co-warn"><p class="co-t">Осторожно. Сменили частоту: пересчитайте WWDG</p><p>WWDG считает такты шины. Если поднять частоту вдвое, все его сроки станут вдвое короче, и рабочая программа начнёт сбрасываться. IWDG от частоты процессора не зависит.</p></aside>
+<h3 id="4-3-rannee-preduprezhdenie">4.3. Раннее предупреждение<a aria-label="Ссылка на раздел" class="hl" href="#4-3-rannee-preduprezhdenie">#</a></h3>
+<p>WWDG умеет вызвать прерывание за один шаг до сброса, когда счётчик равен 64. Оно называется <strong>EWI</strong> (early wakeup interrupt). За это время можно выключить мотор или сохранить несколько чисел. Времени мало: при наших настройках 0,78 мс. Для отправки строки по UART этого не хватит: 9 символов на скорости 115200 уже займут всё время.</p>
+<p>Включается оно так: <code>hwwdg.Init.EWIMode = WWDG_EWI_ENABLE;</code>, затем разрешить <code>WWDG_IRQn</code> в NVIC, вызвать <code>HAL_WWDG_IRQHandler()</code> в обработчике и написать свою <code>HAL_WWDG_EarlyWakeupCallback()</code>. Не подавайте в ней сигнал «на всякий случай»: тогда сторож перестанет защищать.</p>
+<h2 id="5-podklyuchenie"><span id="b-s14"></span>5. Подключение<a aria-label="Ссылка на раздел" class="hl" href="#5-podklyuchenie">#</a></h2>
+<p>Внешних деталей нет. Всё нужное уже на плате.</p>
+<figure><img alt="Что участвует в уроке" decoding="async" height="505" loading="lazy" src="../img/27685ef5e0b167.webp" style="max-width:min(100%,702px)" width="1351"/><figcaption>Рис. 10.2.3. Что участвует в уроке<br/>Источник: схема автора курса</figcaption></figure>
+<figure id="p-5da952a5"><img alt="NUCLEO-F446RE. Синяя кнопка USER, рядом чёрная кнопка RESET" data-kind="jpg" decoding="async" height="600" loading="lazy" src="../img/5da952a5f6d7b2.webp" style="max-width:min(100%,340px)" width="600"/><figcaption>Рис. 10.2.4. NUCLEO-F446RE. Синяя кнопка USER, рядом чёрная кнопка RESET<br/>Источник: <a href="https://docs.zephyrproject.org/latest/boards/st/nucleo_f446re/doc/index.html" rel="noopener noreferrer" target="_blank">документация Zephyr Project</a>, Apache-2.0</figcaption></figure>
+<h2 id="6-nastroyka-v-cubemx"><span id="b-s15"></span>6. Настройка в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#6-nastroyka-v-cubemx">#</a></h2>
+<ol><li>
+Откройте проект из урока <a href="../m03/3.html">3.3</a>. В нём уже есть светодиод, кнопка и UART.
+</li><li>
+Слева откройте <strong>System Core</strong>, выберите <strong>IWDG</strong> и поставьте галочку <strong>Activated</strong>.
+</li><li>
+В поле <strong>IWDG counter clock prescaler</strong> выберите <code>64</code>.
+</li><li>
+В поле <strong>IWDG down-counter reload value</strong> впишите <code>999</code>.
+</li><li>
+Нажмите <strong>GENERATE CODE</strong>.
+</li></ol>
+<p>CubeMX добавит функцию <code>MX_IWDG_Init()</code>. Сторож запускается прямо в ней. Поэтому после этой строки долгие <code>HAL_Delay()</code> опасны.</p>
+<h2 id="7-primer-1-sbros-po-zavisaniyu-i-prichina-sbrosa"><span id="b-s16"></span>7. Пример 1: сброс по зависанию и причина сброса<a aria-label="Ссылка на раздел" class="hl" href="#7-primer-1-sbros-po-zavisaniyu-i-prichina-sbrosa">#</a></h2>
+<p>Полный код лежит в папке курса <code>10_Все_возможности_STM32\Код\Урок_10.2</code>. Номер примера задаёт строка <code>#define EXAMPLE</code> в начале <code>main.c</code>. Там же лежат готовые прошивки: перетащите нужный файл <code>.bin</code> на диск платы, например <code>NODE_F446RE</code>.</p>
+<h3 id="7-1-uznaem-prichinu-sbrosa">7.1. Узнаём причину сброса<a aria-label="Ссылка на раздел" class="hl" href="#7-1-uznaem-prichinu-sbrosa">#</a></h3>
+<p>Чип сам записывает, почему он перезапустился. У F446 это флаги в регистре <code>RCC_CSR</code>.</p>
+<div class="code"><div class="code-h"><span>main.c: причина сброса, вариант для F446RE</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">PrintResetCause</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">cause</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"вывод NRST: кнопка RESET или ST-LINK"</span><span class="y-p">;</span>
+
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w">      </span><span class="y-p">(</span><span class="y-n">__HAL_RCC_GET_FLAG</span><span class="y-p">(</span><span class="y-n">RCC_FLAG_IWDGRST</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">cause</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"сторожевой таймер IWDG"</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">  </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">__HAL_RCC_GET_FLAG</span><span class="y-p">(</span><span class="y-n">RCC_FLAG_WWDGRST</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">cause</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"сторожевой таймер WWDG"</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">  </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">__HAL_RCC_GET_FLAG</span><span class="y-p">(</span><span class="y-n">RCC_FLAG_SFTRST</span><span class="y-p">))</span><span class="y-w">  </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">cause</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"программный сброс"</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">  </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">__HAL_RCC_GET_FLAG</span><span class="y-p">(</span><span class="y-n">RCC_FLAG_PORRST</span><span class="y-p">))</span><span class="y-w">  </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">cause</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"включение питания"</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">  </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">__HAL_RCC_GET_FLAG</span><span class="y-p">(</span><span class="y-n">RCC_FLAG_BORRST</span><span class="y-p">))</span><span class="y-w">  </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">cause</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"просадка питания"</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+
+<span class="y-w">  </span><span class="y-n">__HAL_RCC_CLEAR_RESET_FLAGS</span><span class="y-p">();</span>
+<span class="y-w">  </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"</span><span class="y-se">\r\n</span><span class="y-s">Причина сброса: %s</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">cause</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Здесь важны две вещи.</p>
+<ul><li>
+<strong>Порядок проверки.</strong> Внутренний сброс ненадолго тянет вниз и ножку NRST. Поэтому флаг ножки <code>PINRST</code> стоит почти всегда. Сначала проверяем точные флаги, а ножку считаем ответом по умолчанию.
+</li><li>
+<strong>Стирание флагов.</strong> Они не исчезают сами после сброса. Если их не стереть, в следующий раз вы увидите сразу старую и новую причины.
+</li></ul>
+<p class="tcap">Таблица 10.2.4. Флаги сброса у F446</p>
+<div class="tw"><table><thead><tr><th>Флаг</th><th>Причина</th><th>Что проверить, если вы его не ждали</th></tr></thead><tbody><tr><td><code>IWDGRST</code></td><td>Сторож IWDG</td><td>Где программа могла зависнуть, пример 4</td></tr><tr><td><code>WWDGRST</code></td><td>Сторож WWDG</td><td>Частоту шины и время одного прохода цикла</td></tr><tr><td><code>SFTRST</code></td><td>Программа вызвала <code>NVIC_SystemReset()</code></td><td>Обработчики ошибок: иногда сброс вызывают там</td></tr><tr><td><code>PORRST</code></td><td>Включение питания</td><td>Плохой контакт кабеля</td></tr><tr><td><code>BORRST</code></td><td>Напряжение упало ниже порога</td><td>Блок питания, пусковой ток мотора или реле</td></tr><tr><td><code>LPWRRST</code></td><td>Запрещённый переход в сон</td><td>Байты конфигурации чипа</td></tr><tr><td><code>PINRST</code></td><td>Ножка NRST</td><td>Помехи на длинном проводе к кнопке RESET</td></tr></tbody></table></div>
+<p>При включении питания у F446 стоят сразу <code>PORRST</code>, <code>BORRST</code> и <code>PINRST</code>. Программа называет первую подходящую причину, поэтому <code>PORRST</code> проверяется раньше <code>BORRST</code>.</p>
+<h3 id="7-2-zapuskaem-storozha-i-podaem-signal">7.2. Запускаем сторожа и подаём сигнал<a aria-label="Ссылка на раздел" class="hl" href="#7-2-zapuskaem-storozha-i-podaem-signal">#</a></h3>
+<div class="code"><div class="code-h"><span>main.c: IWDG</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">Iwdg_Start</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-n">hiwdg</span><span class="y-p">.</span><span class="y-n">Instance</span><span class="y-w">       </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">IWDG</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">hiwdg</span><span class="y-p">.</span><span class="y-n">Init</span><span class="y-p">.</span><span class="y-n">Prescaler</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">IWDG_PRESCALER_64</span><span class="y-p">;</span><span class="y-w">    </span><span class="y-cm">/* 32000 / 64 = 500 шагов/с */</span>
+<span class="y-w">  </span><span class="y-n">hiwdg</span><span class="y-p">.</span><span class="y-n">Init</span><span class="y-p">.</span><span class="y-n">Reload</span><span class="y-w">    </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1000U</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-mi">1U</span><span class="y-p">;</span><span class="y-w">           </span><span class="y-cm">/* 1000 шагов = 2 с */</span>
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">HAL_IWDG_Init</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hiwdg</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">HAL_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">Error_Handler</span><span class="y-p">();</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-p">}</span>
+
+<span class="y-w">  </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">HAL_GPIO_TogglePin</span><span class="y-p">(</span><span class="y-n">LED_PORT</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LED_PIN</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">HAL_Delay</span><span class="y-p">(</span><span class="y-mi">200</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">HAL_GPIO_ReadPin</span><span class="y-p">(</span><span class="y-n">BTN_PORT</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">BTN_PIN</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">BTN_DOWN</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">      </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"Программа зависла...</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-w">      </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w">                            </span><span class="y-cm">/* нарочно: отсюда нет выхода */</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">Board_ReadKey</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-sc">'s'</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">      </span><span class="y-n">NVIC_SystemReset</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">HAL_IWDG_Refresh</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hiwdg</span><span class="y-p">);</span><span class="y-w">             </span><span class="y-cm">/* «я жива», отсчёт начинается заново */</span>
+<span class="y-w">  </span><span class="y-p">}</span></code></pre></div>
+<h3 id="7-3-chto-dolzhno-poluchitsya">7.3. Что должно получиться<a aria-label="Ссылка на раздел" class="hl" href="#7-3-chto-dolzhno-poluchitsya">#</a></h3>
+<p>Нажмите синюю кнопку. Светодиод замрёт, а примерно через 2 секунды плата запустится заново.</p>
+<div class="code out"><div class="code-h"><span>Вывод в терминале (симулятор, F446RE)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>NUCLEO-F446RE, пример 1
+Причина сброса: включение питания
+Синяя кнопка вешает программу, клавиша s делает программный сброс
+Программа зависла...
+
+NUCLEO-F446RE, пример 1
+Причина сброса: сторожевой таймер IWDG
+Синяя кнопка вешает программу, клавиша s делает программный сброс</code></pre></div>
+<p>Теперь проверьте другие причины: клавиша <code>s</code> в PuTTY, чёрная кнопка RESET, отключение кабеля. Каждый раз причина должна быть своя. Программный сброс симулятор показывает неверно, поэтому проверьте его на плате.</p>
+<h2 id="8-primery-2-3-i-4"><span id="b-s20"></span>8. Примеры 2, 3 и 4<a aria-label="Ссылка на раздел" class="hl" href="#8-primery-2-3-i-4">#</a></h2>
+<h3 id="8-1-primer-2-wwdg">8.1. Пример 2: WWDG<a aria-label="Ссылка на раздел" class="hl" href="#8-1-primer-2-wwdg">#</a></h3>
+<p>Программа подаёт сигнал каждые 30 мс и попадает в окно. Клавиша <code>f</code> делает паузу 5 мс, это слишком рано. Клавиша <code>l</code> делает 200 мс, это слишком поздно. В обоих случаях плата должна перезапуститься с причиной «сторожевой таймер WWDG».</p>
+<div class="code"><div class="code-h"><span>main.c: WWDG для F446RE</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-n">__HAL_RCC_WWDG_CLK_ENABLE</span><span class="y-p">();</span>
+<span class="y-w">  </span><span class="y-n">hwwdg</span><span class="y-p">.</span><span class="y-n">Instance</span><span class="y-w">       </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">WWDG</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">hwwdg</span><span class="y-p">.</span><span class="y-n">Init</span><span class="y-p">.</span><span class="y-n">Prescaler</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">WWDG_PRESCALER_8</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">hwwdg</span><span class="y-p">.</span><span class="y-n">Init</span><span class="y-p">.</span><span class="y-n">Window</span><span class="y-w">    </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">100</span><span class="y-p">;</span><span class="y-w">                  </span><span class="y-cm">/* сигнал разрешён ниже 100 */</span>
+<span class="y-w">  </span><span class="y-n">hwwdg</span><span class="y-p">.</span><span class="y-n">Init</span><span class="y-p">.</span><span class="y-n">Counter</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">127</span><span class="y-p">;</span><span class="y-w">                  </span><span class="y-cm">/* отсюда счётчик идёт вниз */</span>
+<span class="y-w">  </span><span class="y-n">hwwdg</span><span class="y-p">.</span><span class="y-n">Init</span><span class="y-p">.</span><span class="y-n">EWIMode</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">WWDG_EWI_DISABLE</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">HAL_WWDG_Init</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hwwdg</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">HAL_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">Error_Handler</span><span class="y-p">();</span><span class="y-w"> </span><span class="y-p">}</span></code></pre></div>
+<h3 id="8-2-primer-3-odin-storozh-na-neskolko-del">8.2. Пример 3: один сторож на несколько дел<a aria-label="Ссылка на раздел" class="hl" href="#8-2-primer-3-odin-storozh-na-neskolko-del">#</a></h3>
+<p>Частая ловушка: сигнал подаёт одна часть программы, а зависла другая. Светодиод мигает, сторож доволен, а измерения стоят.</p>
+<p>Решение простое. Каждая часть ставит свою отметку. Сигнал подаётся, только когда собраны все отметки.</p>
+<div class="code"><div class="code-h"><span>main.c: отметки</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">now</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">t_blink</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-mi">200U</span><span class="y-p">)</span><span class="y-w">                 </span><span class="y-cm">/* часть 1: мигание */</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">      </span><span class="y-n">t_blink</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-p">;</span>
+<span class="y-w">      </span><span class="y-n">HAL_GPIO_TogglePin</span><span class="y-p">(</span><span class="y-n">LED_PORT</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LED_PIN</span><span class="y-p">);</span>
+<span class="y-w">      </span><span class="y-n">alive</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w"> </span><span class="y-mi">1U</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-o">!</span><span class="y-n">report_broken</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">now</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">t_report</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-mi">1000U</span><span class="y-p">))</span><span class="y-w">   </span><span class="y-cm">/* часть 2: отчёт */</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">      </span><span class="y-n">t_report</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-p">;</span>
+<span class="y-w">      </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"Работаю %lu с</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-w"> </span><span class="y-kt">long</span><span class="y-p">)(</span><span class="y-n">now</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">1000U</span><span class="y-p">));</span>
+<span class="y-w">      </span><span class="y-n">alive</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w"> </span><span class="y-mi">2U</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">alive</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">3U</span><span class="y-p">)</span><span class="y-w">                           </span><span class="y-cm">/* отметились обе части */</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">      </span><span class="y-n">HAL_IWDG_Refresh</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hiwdg</span><span class="y-p">);</span>
+<span class="y-w">      </span><span class="y-n">alive</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w">                               </span><span class="y-cm">/* собираем отметки заново */</span>
+<span class="y-w">    </span><span class="y-p">}</span></code></pre></div>
+<p>Синяя кнопка ломает только отчёт. Светодиод ещё мигает, но сигналов больше нет, и через 2 секунды происходит сброс. В симуляторе всё так и работает. Тот же приём нужен во FreeRTOS, где вместо частей программы задачи.</p>
+<h3 id="8-3-primer-4-gde-imenno-zavisla-programma">8.3. Пример 4: где именно зависла программа<a aria-label="Ссылка на раздел" class="hl" href="#8-3-primer-4-gde-imenno-zavisla-programma">#</a></h3>
+<p>Сторож говорит, что программа зависла, но не говорит, где. Добавим метку. Перед каждым шагом программа записывает его номер туда, где число переживёт сброс. Подходит резервный регистр RTC. Как он устроен, подробно сказано в уроке <a href="../m10/3.html">10.3</a>.</p>
+<div class="code"><div class="code-h"><span>main.c: метка шага</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">    </span><span class="y-n">Step_Set</span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">);</span><span class="y-w">                               </span><span class="y-cm">/* мигание */</span>
+<span class="y-w">    </span><span class="y-n">HAL_GPIO_TogglePin</span><span class="y-p">(</span><span class="y-n">LED_PORT</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LED_PIN</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">HAL_Delay</span><span class="y-p">(</span><span class="y-mi">100</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-n">Step_Set</span><span class="y-p">(</span><span class="y-mi">2</span><span class="y-p">);</span><span class="y-w">                               </span><span class="y-cm">/* датчик */</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">HAL_GPIO_ReadPin</span><span class="y-p">(</span><span class="y-n">BTN_PORT</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">BTN_PIN</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">BTN_DOWN</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span>
+
+<span class="y-w">    </span><span class="y-n">Step_Set</span><span class="y-p">(</span><span class="y-mi">3</span><span class="y-p">);</span><span class="y-w">                               </span><span class="y-cm">/* отчёт */</span>
+<span class="y-w">    </span><span class="y-n">HAL_Delay</span><span class="y-p">(</span><span class="y-mi">100</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">HAL_IWDG_Refresh</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hiwdg</span><span class="y-p">);</span></code></pre></div>
+<p>Удерживайте синюю кнопку дольше двух секунд. Она изображает датчик, который не ответил.</p>
+<div class="code out"><div class="code-h"><span>Вывод в терминале (симулятор, F446RE)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Причина сброса: сторожевой таймер IWDG
+Последний шаг перед сбросом: датчик</code></pre></div>
+<p>Теперь понятно, где искать. В настоящем приборе такой номер полезно хранить вместе со счётчиком сбросов.</p>
+<h2 id="9-chto-menyaetsya-na-drugih-platah"><span id="b-s24"></span>9. Что меняется на других платах<a aria-label="Ссылка на раздел" class="hl" href="#9-chto-menyaetsya-na-drugih-platah">#</a></h2>
+<p class="tcap">Таблица 10.2.5. Отличия</p>
+<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Имя блока</td><td><code>IWDG</code>, <code>WWDG</code></td><td><code>IWDG</code>, <code>WWDG</code></td><td><code>IWDG1</code>, <code>WWDG1</code></td></tr><tr><td>Окно у IWDG</td><td>нет</td><td>есть, мы его отключаем</td><td>есть, мы его отключаем</td></tr><tr><td>Шина для WWDG</td><td>42 МГц</td><td>64 МГц</td><td>100 МГц</td></tr><tr><td>Делитель WWDG</td><td>8</td><td>16</td><td>16</td></tr><tr><td>Окно WWDG в примере</td><td>21–50 мс</td><td>28–65 мс</td><td>18–42 мс</td></tr><tr><td>Флаги сброса</td><td><code>RCC_CSR</code></td><td><code>RCC_CSR</code>, питание одним флагом <code>PWRRST</code></td><td><code>RCC_RSR</code></td></tr></tbody></table></div>
+<aside class="co co-warn"><p class="co-t">Осторожно. На H743 нужна ещё одна строка</p><p>До запуска WWDG1 надо поставить бит <code>WW1RSC</code>: <code>HAL_RCCEx_WWDGxSysResetConfig(RCC_WWDG1);</code>. ST предупреждает, что без него поведение WWDG1 не гарантировано [3]. После каждого сброса бит стирается, поэтому строка должна выполняться при каждом запуске.</p></aside>
+<h2 id="10-chastye-oshibki"><span id="b-s25"></span>10. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#10-chastye-oshibki">#</a></h2>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Сигнал в прерывании таймера</p><p>Прерывание продолжает работать, даже когда главный цикл завис. Сторож получает сигналы и ничего не замечает. Подавайте сигнал только из главного цикла.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Сигнал внутри ожидания</p><p>Строка <code>while (!готово) { HAL_IWDG_Refresh(&amp;hiwdg); }</code> отключает защиту там, где она нужнее всего. Вместо этого ограничьте само ожидание по времени.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Сброс при отладке</p><p>Вы остановили программу на точке останова, а IWDG считает дальше и сбрасывает чип. До запуска сторожа добавьте <code>__HAL_DBGMCU_FREEZE_IWDG();</code>. Для H743 это <code>__HAL_DBGMCU_FREEZE_IWDG1();</code>, а на G071 перед ней нужна ещё <code>__HAL_RCC_DBGMCU_CLK_ENABLE();</code>. Тогда при остановке отладчиком сторож тоже замрёт.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Бесконечный перезапуск</p><p>Запуск программы длится дольше срока сторожа. Плата перезапускается по кругу. Включайте сторожа после долгой подготовки или увеличьте срок.</p></aside>
+<h2 id="11-ne-rabotaet-chto-proverit"><span id="b-s26"></span>11. Не работает: что проверить<a aria-label="Ссылка на раздел" class="hl" href="#11-ne-rabotaet-chto-proverit">#</a></h2>
+<p class="tcap">Таблица 10.2.6. Поиск причины</p>
+<div class="tw"><table><thead><tr><th>Что видно</th><th>Вероятная причина</th><th>Как проверить</th></tr></thead><tbody><tr><td>Плата перезапускается каждые 2 с</td><td>Сигнал не подаётся</td><td>Есть ли <code>HAL_IWDG_Refresh()</code> в главном цикле, доходит ли до него программа</td></tr><tr><td>Сброса нет, хотя программа висит</td><td>Сигнал подаёт прерывание, или сторож не запущен</td><td>Найдите поиском все вызовы Refresh; поставьте точку останова на <code>HAL_IWDG_Init()</code></td></tr><tr><td>Причина всегда «NRST»</td><td>Флаги стёрты раньше, чем прочитаны</td><td>Нет ли второго вызова <code>__HAL_RCC_CLEAR_RESET_FLAGS()</code></td></tr><tr><td>Причина всегда старая</td><td>Флаги не стираются</td><td>Вызов стирания стоит после чтения?</td></tr><tr><td>WWDG сбрасывает сразу</td><td>Счётчик меньше 64 или сигнал раньше окна</td><td>Напечатайте расчётное окно, как в примере 2</td></tr><tr><td>Отладчик теряет плату</td><td>Сторож сбросил чип на точке останова</td><td>Добавьте заморозку из раздела 10</td></tr><tr><td><code>HAL_IWDG_Init()</code> возвращает ошибку</td><td>LSI не запустился или блок занят</td><td>Не вызывайте Init второй раз подряд, проверьте <code>IWDG-&gt;SR</code></td></tr></tbody></table></div>
+<h2 id="12-zadaniya"><span id="b-s27"></span>12. Задания<a aria-label="Ссылка на раздел" class="hl" href="#12-zadaniya">#</a></h2>
+<aside class="co co-task"><p class="co-t">Задание. Попробуйте сами</p><ol><li>
+Сделайте срок 8 секунд. Какие делитель и RLR взять?
+</li><li>
+Сделайте так, чтобы после сброса от сторожа светодиод мигал втрое быстрее обычного.
+</li><li>
+Добавьте в пример 3 третью часть: проверку кнопки. Каким станет число в условии <code>alive == 3U</code>?
+</li></ol></aside>
+<details class="answer"><summary>Ответ. Ответы</summary><div><ol><li>
+Делитель 256: 32000 / 256 = 125 шагов в секунду, RLR = 8 × 125 - 1 = 999. Подойдёт и делитель 64 с RLR = 3999.
+</li><li>
+Сохраните причину в переменную до стирания флагов и выберите по ней паузу.
+</li><li>
+Третья отметка это бит 2, то есть 4. Условие: <code>alive == 7U</code>.
+</li></ol></div></details>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Проверьте себя</p><ol><li>
+Почему IWDG сработает, даже если сломалась настройка PLL?
+</li><li>
+Что случится, если записать в счётчик WWDG число 50?
+</li><li>
+Почему нельзя подавать сигнал в прерывании таймера?
+</li></ol></aside>
+<details class="answer"><summary>Ответ. Ответы на вопросы</summary><div><ol><li>
+У него свой генератор LSI. От PLL он не зависит.
+</li><li>
+Сброс произойдёт сразу: бит T6 равен нулю.
+</li><li>
+Прерывание работает и при зависшем главном цикле, поэтому сторож ничего не заметит.
+</li></ol></div></details>
+<h2 id="13-istochniki"><span id="b-s28"></span>13. Источники<a aria-label="Ссылка на раздел" class="hl" href="#13-istochniki">#</a></h2>
+<ol><li>
+<a href="https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">RM0390, STM32F446</a>, Rev 9: раздел 20 (IWDG), раздел 21 (WWDG), раздел 6.3.21 (флаги сброса).
+</li><li>
+<a href="https://www.st.com/resource/en/reference_manual/rm0444-stm32g0x1-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">RM0444, STM32G0x1</a>: разделы 28 и 29.
+</li><li>
+<a href="https://www.st.com/resource/en/reference_manual/rm0433-stm32h742-stm32h743753-and-stm32h750-value-line-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">RM0433, STM32H743</a>, Rev 9: разделы 44 и 45, регистр <code>RCC_GCR</code>.
+</li><li>
+Частота LSI: даташиты <a href="https://www.st.com/resource/en/datasheet/stm32f446re.pdf" rel="noopener noreferrer" target="_blank">F446</a>, <a href="https://www.st.com/resource/en/datasheet/stm32g071rb.pdf" rel="noopener noreferrer" target="_blank">G071</a> (табл. 42), <a href="https://www.st.com/resource/en/datasheet/stm32h743zi.pdf" rel="noopener noreferrer" target="_blank">H743</a> (табл. 39).
+</li></ol>
+<footer class="lf"><button type="button" class="done" data-done="m10/2.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m10/1.html"><small>Назад</small>Карта возможностей: что умеют F446RE, G071RB и H743ZI2</a><a class="next" href="../m10/3.html"><small>Дальше</small>RTC: часы, календарь, будильник, резервные регистры</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-zachem-nuzhen-storozh">1. Зачем нужен сторож</a></li><li class="l1"><a href="#2-dva-storozha-v-odnom-chipe">2. Два сторожа в одном чипе</a></li><li class="l1"><a href="#3-kak-rabotaet-iwdg">3. Как работает IWDG</a></li><li class="l2"><a href="#3-1-chto-proishodit-vnutri-shag-za-shagom">3.1. Что происходит внутри, шаг за шагом</a></li><li class="l2"><a href="#3-2-schitaem-vremya">3.2. Считаем время</a></li><li class="l2"><a href="#3-3-kak-vybrat-srok-polnyy-raschet">3.3. Как выбрать срок: полный расчёт</a></li><li class="l2"><a href="#3-4-storozh-vo-sne">3.4. Сторож во сне</a></li><li class="l2"><a href="#3-5-apparatnyy-zapusk">3.5. Аппаратный запуск</a></li><li class="l2"><a href="#3-6-okno-u-iwdg-na-g071-i-h743">3.6. Окно у IWDG на G071 и H743</a></li><li class="l1"><a href="#4-kak-rabotaet-wwdg">4. Как работает WWDG</a></li><li class="l2"><a href="#4-1-chto-vnutri-wwdg">4.1. Что внутри WWDG</a></li><li class="l2"><a href="#4-2-raschet-dlya-svoey-chastoty">4.2. Расчёт для своей частоты</a></li><li class="l2"><a href="#4-3-rannee-preduprezhdenie">4.3. Раннее предупреждение</a></li><li class="l1"><a href="#5-podklyuchenie">5. Подключение</a></li><li class="l1"><a href="#6-nastroyka-v-cubemx">6. Настройка в CubeMX</a></li><li class="l1"><a href="#7-primer-1-sbros-po-zavisaniyu-i-prichina-sbrosa">7. Пример 1: сброс по зависанию и причина сброса</a></li><li class="l2"><a href="#7-1-uznaem-prichinu-sbrosa">7.1. Узнаём причину сброса</a></li><li class="l2"><a href="#7-2-zapuskaem-storozha-i-podaem-signal">7.2. Запускаем сторожа и подаём сигнал</a></li><li class="l2"><a href="#7-3-chto-dolzhno-poluchitsya">7.3. Что должно получиться</a></li><li class="l1"><a href="#8-primery-2-3-i-4">8. Примеры 2, 3 и 4</a></li><li class="l2"><a href="#8-1-primer-2-wwdg">8.1. Пример 2: WWDG</a></li><li class="l2"><a href="#8-2-primer-3-odin-storozh-na-neskolko-del">8.2. Пример 3: один сторож на несколько дел</a></li><li class="l2"><a href="#8-3-primer-4-gde-imenno-zavisla-programma">8.3. Пример 4: где именно зависла программа</a></li><li class="l1"><a href="#9-chto-menyaetsya-na-drugih-platah">9. Что меняется на других платах</a></li><li class="l1"><a href="#10-chastye-oshibki">10. Частые ошибки</a></li><li class="l1"><a href="#11-ne-rabotaet-chto-proverit">11. Не работает: что проверить</a></li><li class="l1"><a href="#12-zadaniya">12. Задания</a></li><li class="l1"><a href="#13-istochniki">13. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

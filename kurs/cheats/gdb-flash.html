@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прошивка и отладка из терминала · Шпаргалки · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson cheats" data-root="../">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html" aria-current="page">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay"><aside class="side" aria-label="Все шпаргалки"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Все шпаргалки</summary><div><a class="mod" href="index.html">Шпаргалки</a><p>Команды</p><ol><li><a href="git.html">Git и GitHub</a></li><li><a href="linux.html">Linux и bash</a></li><li><a href="docker.html">Docker</a></li><li><a href="windows-terminal.html">Терминал Windows</a></li><li><a href="ssh-putty.html">SSH, PuTTY и порт из Python</a></li><li><a href="gdb-flash.html" aria-current="page">Прошивка и отладка из терминала</a></li><li><a href="cmake-gcc.html">CMake, Ninja и компилятор ARM</a></li><li><a href="zephyr-west.html">Zephyr и west</a></li></ol></div></details></aside>
+<main id="main"><article class="cheat"><header class="lh"><p class="crumb"><a href="index.html">Шпаргалки</a><span>Команды</span></p><h1>Прошивка и отладка из терминала</h1><p class="lead">STM32CubeProgrammer, OpenOCD, st-flash и GDB одной страницей</p>
+<label class="flt"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" data-filter placeholder="Найти на этой странице" aria-label="Найти на этой странице"></label></header>
+<p class="none" hidden>На этой странице такого нет. Попробуйте <button type="button" data-search>поиск по всему курсу</button>.</p>
+<section class="sec" id="stm32cubeprogrammer"><h2>STM32CubeProgrammer</h2>
+
+
+<p>На Windows программа лежит здесь: <code>C:\Program Files\STMicroelectronics\STM32Cube\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe</code>. Эту папку удобно добавить в PATH.</p>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>STM32_Programmer_CLI -l</code></td>
+<td>Какие ST-LINK и порты подключены</td>
+</tr>
+<tr class="even">
+<td><code>STM32_Programmer_CLI -c port=SWD</code></td>
+<td>Подключиться и показать, что за чип</td>
+</tr>
+<tr class="odd">
+<td><code>STM32_Programmer_CLI -c port=SWD -w fw.elf -v -rst</code></td>
+<td>Записать, проверить, перезапустить</td>
+</tr>
+<tr class="even">
+<td><code>STM32_Programmer_CLI -c port=SWD -w fw.bin 0x08000000 -v -rst</code></td>
+<td>То же для <code>.bin</code>, адрес обязателен</td>
+</tr>
+<tr class="odd">
+<td><code>STM32_Programmer_CLI -c port=SWD -e all</code></td>
+<td>Стереть весь чип</td>
+</tr>
+<tr class="even">
+<td><code>STM32_Programmer_CLI -c port=SWD -r 0x08000000 0x20000 dump.bin</code></td>
+<td>Сохранить прошивку из чипа, размер для G071RB</td>
+</tr>
+<tr class="odd">
+<td><code>STM32_Programmer_CLI -c port=SWD -r32 0x40023800 0x10</code></td>
+<td>Прочитать регистры</td>
+</tr>
+<tr class="even">
+<td><code>STM32_Programmer_CLI -c port=SWD -ob displ</code></td>
+<td>Показать option bytes, только чтение</td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section>
+<section class="card" id="plata-ne-podklyuchaetsya"><h3>Плата не подключается</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> прошивка усыпила чип или заняла ножки SWD. Программа подключится, пока чип держат в сбросе.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>STM32_Programmer_CLI<span class="y-w"> </span>-c<span class="y-w"> </span><span class="y-nv">port</span><span class="y-o">=</span>SWD<span class="y-w"> </span><span class="y-nv">mode</span><span class="y-o">=</span>UR<span class="y-w"> </span><span class="y-nv">reset</span><span class="y-o">=</span>HWrst<span class="y-w"> </span>-e<span class="y-w"> </span>all</code></pre></div>
+
+
+<p>Не помогло: перемычка BOOT0 на 3,3 В, сброс, стереть, вернуть перемычку.</p>
+
+
+<p class="f f-warn"><b>Осторожно:</b> option bytes меняйте, только если точно знаете зачем. Защита от чтения уровня 2 (RDP Level 2) на F446RE, G071RB и H743ZI необратима.</p>
+
+
+</section>
+<section class="sec" id="openocd"><h2>OpenOCD</h2>
+
+
+<p>Файл платы уже есть в комплекте:</p>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Плата</th>
+<th>Файл</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NUCLEO-F446RE</td>
+<td><code>board/st_nucleo_f4.cfg</code></td>
+</tr>
+<tr class="even">
+<td>NUCLEO-G071RB</td>
+<td><code>board/st_nucleo_g0.cfg</code></td>
+</tr>
+<tr class="odd">
+<td>NUCLEO-H743ZI2</td>
+<td><code>board/st_nucleo_h743zi.cfg</code></td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section>
+<section class="card" id="proshit-i-zapustit"><h3>Прошить и запустить</h3>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>openocd<span class="y-w"> </span>-f<span class="y-w"> </span>board/st_nucleo_f4.cfg<span class="y-w"> </span>-c<span class="y-w"> </span><span class="y-s2">"program build/fw.elf verify reset exit"</span></code></pre></div>
+
+
+</section>
+<section class="card" id="zapustit-server-dlya-gdb"><h3>Запустить сервер для GDB</h3>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>openocd<span class="y-w"> </span>-f<span class="y-w"> </span>board/st_nucleo_f4.cfg</code></pre></div>
+
+
+<p>Оставьте окно открытым, GDB подключается к порту 3333.</p>
+
+
+</section>
+<section class="sec" id="st-flash-linux"><h2>st-flash (Linux)</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>st-info --probe</code></td>
+<td>Видна ли плата</td>
+</tr>
+<tr class="even">
+<td><code>st-flash --reset write fw.bin 0x08000000</code></td>
+<td>Прошить</td>
+</tr>
+<tr class="odd">
+<td><code>st-flash erase</code></td>
+<td>Стереть</td>
+</tr>
+<tr class="even">
+<td><code>st-flash read dump.bin 0x08000000 0x80000</code></td>
+<td>Сохранить прошивку</td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section>
+<section class="sec" id="gdb"><h2>GDB</h2>
+
+
+</section>
+<section class="card" id="nachat-otladku"><h3>Начать отладку</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> OpenOCD уже запущен в другом окне. На Ubuntu программа называется <code>gdb-multiarch</code>.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>arm-none-eabi-gdb<span class="y-w"> </span>build/fw.elf</code></pre></div>
+
+
+<p>Дальше внутри GDB:</p>
+
+
+<div class="code out"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>target extended-remote :3333
+monitor reset halt
+load
+break main
+continue</code></pre></div>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Команда</th>
+<th>Коротко</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>break main.c:42</code></td>
+<td><code>b</code></td>
+<td>Точка останова на строке</td>
+</tr>
+<tr class="even">
+<td><code>tbreak main</code></td>
+<td><code>tb</code></td>
+<td>Сработает один раз</td>
+</tr>
+<tr class="odd">
+<td><code>break foo if x &gt; 10</code></td>
+<td></td>
+<td>Остановиться по условию</td>
+</tr>
+<tr class="even">
+<td><code>watch counter</code></td>
+<td></td>
+<td>Остановиться, когда переменная изменится</td>
+</tr>
+<tr class="odd">
+<td><code>info breakpoints</code></td>
+<td><code>i b</code></td>
+<td>Список точек</td>
+</tr>
+<tr class="even">
+<td><code>delete 2</code></td>
+<td><code>d 2</code></td>
+<td>Удалить точку 2</td>
+</tr>
+<tr class="odd">
+<td><code>continue</code></td>
+<td><code>c</code></td>
+<td>Продолжить</td>
+</tr>
+<tr class="even">
+<td><code>next</code></td>
+<td><code>n</code></td>
+<td>Шаг, не заходя в функцию</td>
+</tr>
+<tr class="odd">
+<td><code>step</code></td>
+<td><code>s</code></td>
+<td>Шаг с заходом</td>
+</tr>
+<tr class="even">
+<td><code>finish</code></td>
+<td><code>fin</code></td>
+<td>Доработать до выхода из функции</td>
+</tr>
+<tr class="odd">
+<td><code>backtrace</code></td>
+<td><code>bt</code></td>
+<td>Кто кого вызвал</td>
+</tr>
+<tr class="even">
+<td><code>print x</code></td>
+<td><code>p x</code></td>
+<td>Показать переменную</td>
+</tr>
+<tr class="odd">
+<td><code>print/x reg</code></td>
+<td><code>p/x</code></td>
+<td>В шестнадцатеричном виде</td>
+</tr>
+<tr class="even">
+<td><code>display x</code></td>
+<td></td>
+<td>Показывать после каждого шага</td>
+</tr>
+<tr class="odd">
+<td><code>set var x = 5</code></td>
+<td></td>
+<td>Изменить переменную</td>
+</tr>
+<tr class="even">
+<td><code>x/8xw 0x20000000</code></td>
+<td></td>
+<td>8 слов памяти</td>
+</tr>
+<tr class="odd">
+<td><code>info registers</code></td>
+<td><code>i r</code></td>
+<td>Регистры ядра</td>
+</tr>
+<tr class="even">
+<td><code>info locals</code></td>
+<td><code>i lo</code></td>
+<td>Местные переменные</td>
+</tr>
+<tr class="odd">
+<td><code>list</code></td>
+<td><code>l</code></td>
+<td>Показать код рядом</td>
+</tr>
+<tr class="even">
+<td><code>monitor reset halt</code></td>
+<td></td>
+<td>Сбросить плату и встать в начало</td>
+</tr>
+<tr class="odd">
+<td><code>Ctrl+C</code></td>
+<td></td>
+<td>Остановить программу</td>
+</tr>
+<tr class="even">
+<td><code>quit</code></td>
+<td><code>q</code></td>
+<td>Выйти</td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section>
+<section class="card" id="programma-popala-v-hardfault-gde-eto-sluchilos"><h3>Программа попала в HardFault: где это случилось</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> плата зависла, отладчик стоит в <code>HardFault_Handler</code>.</p>
+
+
+<div class="code out"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>backtrace
+print/x *(unsigned int *)0xE000ED28
+print/x *(unsigned int *)0xE000ED38
+info symbol *(unsigned int *)($sp + 24)</code></pre></div>
+
+
+<p>Вторая строка это регистр CFSR с причиной, третья BFAR с адресом, куда обратилась программа (верен, если в CFSR стоит бит 0x8000). Последняя строка называет функцию, где всё случилось. Она работает, если остановились в самом начале обработчика и использовался основной стек.</p>
+
+
+<p>На G071RB (Cortex-M0+) регистров CFSR и BFAR нет, остаётся <code>backtrace</code> и адрес из стека.</p>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Бит CFSR</th>
+<th>Имя</th>
+<th>Обычная причина</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>0x00000082</code></td>
+<td>DACCVIOL</td>
+<td>Запрет доступа, часто это указатель NULL при включённом MPU</td>
+</tr>
+<tr class="even">
+<td><code>0x00000400</code></td>
+<td>IMPRECISERR</td>
+<td>Запись по неверному адресу, место неточное</td>
+</tr>
+<tr class="odd">
+<td><code>0x00008200</code></td>
+<td>PRECISERR</td>
+<td>Обращение по неверному адресу, он лежит в BFAR</td>
+</tr>
+<tr class="even">
+<td><code>0x00010000</code></td>
+<td>UNDEFINSTR</td>
+<td>Выполняется не код, сломан указатель на функцию</td>
+</tr>
+<tr class="odd">
+<td><code>0x00020000</code></td>
+<td>INVSTATE</td>
+<td>Переход по адресу без бита Thumb, часто вызов через NULL</td>
+</tr>
+<tr class="even">
+<td><code>0x01000000</code></td>
+<td>UNALIGNED</td>
+<td>Невыровненный доступ</td>
+</tr>
+<tr class="odd">
+<td><code>0x02000000</code></td>
+<td>DIVBYZERO</td>
+<td>Деление на ноль, если ловушка включена</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p>Подробно: <a href="../m06/6.html">Отладчик</a>.</p>
+
+
+</section>
+<section class="card" id="bez-okon-sohranit-sostoyanie-v-fayl"><h3>Без окон: сохранить состояние в файл</h3>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>arm-none-eabi-gdb<span class="y-w"> </span>-batch<span class="y-w"> </span>-ex<span class="y-w"> </span><span class="y-s2">"target extended-remote :3333"</span><span class="y-w"> </span>-ex<span class="y-w"> </span><span class="y-s2">"monitor halt"</span><span class="y-w"> </span>-ex<span class="y-w"> </span><span class="y-s2">"bt"</span><span class="y-w"> </span>-ex<span class="y-w"> </span><span class="y-s2">"info registers"</span><span class="y-w"> </span>build/fw.elf<span class="y-w"> </span>&gt;<span class="y-w"> </span>state.txt</code></pre></div>
+
+
+<p class="f f-ok"><b>Проверено:</b> команды GDB из таблицы и разбор HardFault выполнены на прошивке F446RE в симуляторе Renode (GDB 15). Команды <code>load</code> и <code>monitor reset halt</code> нужны для настоящей платы и не выполнялись. Файлы плат OpenOCD найдены в версии 0.12. STM32CubeProgrammer, st-flash и сама прошивка не проверялись по той же причине.</p>
+
+
+</section></article></main><aside class="toc" aria-label="Содержание"><p>На странице</p><ol><li class="l1"><a href="#stm32cubeprogrammer">STM32CubeProgrammer</a></li><li class="l2"><a href="#plata-ne-podklyuchaetsya">Плата не подключается</a></li><li class="l1"><a href="#openocd">OpenOCD</a></li><li class="l2"><a href="#proshit-i-zapustit">Прошить и запустить</a></li><li class="l2"><a href="#zapustit-server-dlya-gdb">Запустить сервер для GDB</a></li><li class="l1"><a href="#st-flash-linux">st-flash (Linux)</a></li><li class="l1"><a href="#gdb">GDB</a></li><li class="l2"><a href="#nachat-otladku">Начать отладку</a></li><li class="l2"><a href="#programma-popala-v-hardfault-gde-eto-sluchilos">Программа попала в HardFault: где это случилось</a></li><li class="l2"><a href="#bez-okon-sohranit-sostoyanie-v-fayl">Без окон: сохранить состояние в файл</a></li></ol></aside></div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

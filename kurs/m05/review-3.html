@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.Р3 Паяльная станция: ШИМ, АЦП, ПИД и защита · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="5.Р3 Паяльная станция: ШИМ, АЦП, ПИД и защита">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">05 Готовые проекты</a><p>Большой проект: климат-контроллер</p><ol><li data-l="m05/climate-1.html"><a href="../m05/climate-1.html"><span>5.К1</span>Климат-контроллер. Часть 1</a></li><li data-l="m05/climate-2.html"><a href="../m05/climate-2.html"><span>5.К2</span>Климат-контроллер. Часть 2</a></li><li data-l="m05/climate-3.html"><a href="../m05/climate-3.html"><span>5.К3</span>Климат-контроллер. Часть 3</a></li></ol><p>Разборы, уровень 2: практика</p><ol><li data-l="m05/review-1.html"><a href="../m05/review-1.html"><span>5.Р1</span>Датчик движения, экран и FreeRTOS</a></li><li data-l="m05/review-2.html"><a href="../m05/review-2.html"><span>5.Р2</span>Modbus и FreeRTOS: один код на маленьком G0 и мощном H7</a></li></ol><p>Разборы, уровень 3: продвинутый</p><ol><li data-l="m05/review-3.html"><a href="../m05/review-3.html" aria-current="page"><span>5.Р3</span>Паяльная станция: ШИМ, АЦП, ПИД и защита</a></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">Готовые проекты</a><span>5.Р3</span><span class="lv" title="Уровень 3: продвинутый"><span class="vh">Уровень 3</span><i class="on"></i><i class="on"></i><i class="on"></i></span><span>25 мин чтения</span></p>
+<h1>Паяльная станция: ШИМ, АЦП, ПИД и защита</h1><p class="lead">Настоящий прибор, который греет жало до 330 °C за полторы секунды и не должен устроить пожар</p><dl class="pass"><div><dt>Что знать сначала</dt><dd>Модуль 03: таймеры, ШИМ, АЦП, DMA. Климат-контроллер, части 1–3</dd></div><div><dt>Что у вас будет в конце</dt><dd>Понимание, как устроен силовой прибор с регулятором, и своя модель ПИД на компьютере</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#chemu-vy-nauchites">Чему вы научитесь</a></li><li class="l1"><a href="#1-pasport-proekta">1. Паспорт проекта</a></li><li class="l1"><a href="#2-s-chego-nachat-chtenie-chuzhogo-proekta">2. С чего начать чтение чужого проекта</a></li><li class="l1"><a href="#3-glavnaya-hitrost-greem-i-meryaem-po-odnim-provodam">3. Главная хитрость: греем и меряем по одним проводам</a></li><li class="l2"><a href="#zachem-zhdat-0-5-ms">Зачем ждать 0,5 мс</a></li><li class="l2"><a href="#proverim-chisla">Проверим числа</a></li><li class="l2"><a href="#57-otschetov-i-dma">57 отсчётов и DMA</a></li><li class="l1"><a href="#4-iz-chisla-v-gradusy">4. Из числа в градусы</a></li><li class="l2"><a href="#filtry">Фильтры</a></li><li class="l1"><a href="#5-pid-regulyator-prostymi-slovami">5. ПИД-регулятор простыми словами</a></li><li class="l2"><a href="#lovushka-integral-perepolnyaetsya">Ловушка: интеграл переполняется</a></li><li class="l2"><a href="#poigrayte-sami">Поиграйте сами</a></li><li class="l1"><a href="#6-iz-moschnosti-v-shim">6. Из мощности в ШИМ</a></li><li class="l2"><a href="#kto-vyklyuchit-nagrev-esli-vse-slomalos">Кто выключит нагрев, если всё сломалось</a></li><li class="l1"><a href="#7-rezhimy-pribora">7. Режимы прибора</a></li><li class="l1"><a href="#8-sloi-zaschity">8. Слои защиты</a></li><li class="l2"><a href="#vzaimnaya-proverka">Взаимная проверка</a></li><li class="l1"><a href="#9-chto-ya-by-uluchshil">9. Что я бы улучшил</a></li><li class="l2"><a href="#net-proverki-greem-a-ne-tepleet">Нет проверки «греем, а не теплеет»</a></li><li class="l2"><a href="#temperatura-chipa-zanizhena-na-5-gradusov">Температура чипа занижена на 5 градусов</a></li><li class="l2"><a href="#nastroyki-mozhno-poteryat">Настройки можно потерять</a></li><li class="l1"><a href="#10-kak-eto-perenesti-na-vashu-platu">10. Как это перенести на вашу плату</a></li><li class="l1"><a href="#11-kak-sobrat-proshivku-avtora">11. Как собрать прошивку автора</a></li><li class="l1"><a href="#12-zadaniya">12. Задания</a></li><li class="l2"><a href="#otvety">Ответы</a></li><li class="l1"><a href="#13-chto-vzyat-v-svoy-pribor">13. Что взять в свой прибор</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
+<h2 id="chemu-vy-nauchites">Чему вы научитесь<a aria-label="Ссылка на раздел" class="hl" href="#chemu-vy-nauchites">#</a></h2>
+<ul><li>
+Как греть и измерять по одним и тем же двум проводам.
+</li><li>
+Как три таймера, АЦП и DMA работают цепочкой почти без процессора.
+</li><li>
+Что такое ПИД-регулятор, зачем нужна каждая из трёх букв и почему учебная формула перегревает жало.
+</li><li>
+Как в приборе, который может обжечь, построены слои защиты.
+</li><li>
+Как читать чужой большой проект и не утонуть.
+</li></ul>
+<aside class="co co-tip"><p><strong>Что проверено.</strong> Прошивку автора я собрал без изменений. Файл <code>pid.c</code> запустил на компьютере вместе с моделью жала: графики в уроке получены из настоящего кода автора. Программу <code>pid_lab.py</code> тоже запускал.</p>
+<p><strong>Что не проверено.</strong> Самой станции у меня нет. Модель жала упрощённая, её числа я подобрал так, чтобы нагрев длился примерно как на графике автора.</p></aside>
+<aside class="co co-warn"><p><strong>Не повторяйте станцию как первый проект.</strong> Здесь токи в несколько ампер и жало горячее 300 °C. Урок нужен, чтобы понять приёмы. Пробовать их безопасно на модели и на светодиоде.</p></aside>
+<h2 id="1-pasport-proekta">1. Паспорт проекта<a aria-label="Ссылка на раздел" class="hl" href="#1-pasport-proekta">#</a></h2>
+<div class="tw"><table><thead><tr><th>Что</th><th>Значение</th></tr></thead><tbody><tr><td>Репозиторий</td><td><a href="https://github.com/AxxAxx/AxxSolder" rel="noopener noreferrer" target="_blank">AxxAxx/AxxSolder</a></td></tr><tr><td>Версия, которую разбираем</td><td>коммит <code>8f350ae</code> от 21.11.2026</td></tr><tr><td>Микроконтроллер</td><td>STM32G431CBT6: Cortex-M4F, 170 МГц, 128 Кбайт флеш, 32 Кбайт RAM</td></tr><tr><td>Питание</td><td>9–24 В или USB-C Power Delivery</td></tr><tr><td>Мощность</td><td>до 130 Вт, зависит от ручки</td></tr><tr><td>Как написано</td><td>HAL и CubeMX, без FreeRTOS: один главный цикл и прерывания</td></tr><tr><td>Размер</td><td>около 10 тысяч строк в папке <code>Core/Src</code>. Моя сборка: 98 528 байт флеш, 23 392 байта RAM</td></tr><tr><td>Лицензия</td><td>GPL-3.0: код можно брать и менять, но если вы передаёте прибор другим, свой код тоже надо открыть под GPL</td></tr></tbody></table></div>
+<figure id="p-04b9da59"><img alt="Готовая станция. Источник картинки: проект [AxxSolder](https://github.com/AxxAxx/AxxSolder/blob/main/photos/AxxSolder_station.jpg), GPL-3.0" data-kind="jpg" decoding="async" height="997" loading="lazy" src="../img/04b9da5987e4d9.webp" style="max-width:min(100%,432px)" width="1300"/><figcaption><em>Готовая станция. Источник картинки: проект </em><a href="https://github.com/AxxAxx/AxxSolder/blob/main/photos/AxxSolder_station.jpg" rel="noopener noreferrer" target="_blank">AxxSolder</a><em>, GPL-3.0</em></figcaption></figure>
+<figure id="p-40520588"><img alt="Плата с двух сторон. Источник картинки: проект [AxxSolder](https://github.com/AxxAxx/AxxSolder/blob/main/photos/PCB_image.jpg), GPL-3.0" data-kind="jpg" decoding="async" height="1300" loading="lazy" src="../img/40520588dbf08c.webp" style="max-width:min(100%,360px)" width="1300"/><figcaption><em>Плата с двух сторон. Источник картинки: проект </em><a href="https://github.com/AxxAxx/AxxSolder/blob/main/photos/PCB_image.jpg" rel="noopener noreferrer" target="_blank">AxxSolder</a><em>, GPL-3.0</em></figcaption></figure>
+<h2 id="2-s-chego-nachat-chtenie-chuzhogo-proekta">2. С чего начать чтение чужого проекта<a aria-label="Ссылка на раздел" class="hl" href="#2-s-chego-nachat-chtenie-chuzhogo-proekta">#</a></h2>
+<p>Десять тысяч строк подряд читать не надо. Я делаю так:</p>
+<ol><li>
+<strong>README и схема.</strong> Что прибор делает и какая ножка чем управляет.
+</li><li>
+<strong>Файл .ioc в CubeMX.</strong> За минуту видно, какие таймеры, АЦП и шины включены.
+</li><li>
+<strong>Главный цикл </strong><code><strong>while (1)</strong></code><strong> в </strong><code><strong>main.c</strong></code><strong>.</strong> Это оглавление прибора.
+</li><li>
+<strong>Прерывания.</strong> Кто их вызывает и что они меняют.
+</li><li>
+<strong>Один путь данных целиком.</strong> Здесь это «термопара – температура – мощность – нагреватель».
+</li></ol>
+<p><code>main.c</code><em>, сильно сокращено, комментарии мои</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">){</span>
+<span class="y-w">    </span><span class="y-n">iwdg_refresh</span><span class="y-p">();</span><span class="y-w">                    </span><span class="y-c1">// сторожевой таймер: я жив</span>
+<span class="y-w">    </span><span class="y-c1">// раз в 10 мс: подставка, тип ручки, энкодер, кнопки, аварии</span>
+<span class="y-w">    </span><span class="y-c1">// раз в 100 мс: напряжение, ток, температура чипа</span>
+<span class="y-w">    </span><span class="y-n">controller_tick</span><span class="y-p">();</span><span class="y-w">                 </span><span class="y-c1">// ПИД: сколько греть</span>
+<span class="y-w">    </span><span class="y-n">telemetry_tick</span><span class="y-p">();</span><span class="y-w">                  </span><span class="y-c1">// отладка по UART</span>
+<span class="y-w">    </span><span class="y-c1">// раз в 250 мс: короткий импульс, проверить, есть ли жало</span>
+<span class="y-w">    </span><span class="y-n">display_app_tick</span><span class="y-p">();</span><span class="y-w">                </span><span class="y-c1">// экран</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Операционной системы нет. Вместо задач – проверки «прошло ли 10 мс?», как на этапе 2 климат-контроллера. Самое срочное, то есть нагрев и измерение, вынесено в прерывания. Поэтому медленный экран их не останавливает. Сама формула ПИД считается в главном цикле.</p>
+<div class="tw"><table><thead><tr><th>Файл</th><th>За что отвечает</th></tr></thead><tbody><tr><td><code>sensors.c</code></td><td>АЦП, фильтры, перевод в градусы</td></tr><tr><td><code>pid.c</code>, <code>controller.c</code></td><td>регулятор и цель для него</td></tr><tr><td><code>heater.c</code></td><td>ШИМ, ток, аварийное выключение</td></tr><tr><td><code>state_machine.c</code>, <code>stand.c</code></td><td>режимы: работа, ожидание, сон, авария</td></tr><tr><td><code>watchdog.c</code>, <code>fault_record.c</code></td><td>зависание и запись о падении</td></tr><tr><td><code>storage_flash.c</code></td><td>настройки во флеш</td></tr><tr><td><code>display_app.c</code>, <code>menu_*.c</code></td><td>экран и меню, самая большая часть кода</td></tr></tbody></table></div>
+<h2 id="3-glavnaya-hitrost-greem-i-meryaem-po-odnim-provodam">3. Главная хитрость: греем и меряем по одним проводам<a aria-label="Ссылка на раздел" class="hl" href="#3-glavnaya-hitrost-greem-i-meryaem-po-odnim-provodam">#</a></h2>
+<p>В жале две детали. <strong>Нагреватель</strong> – спираль. <strong>Термопара</strong> – место, где сварены два разных металла. Если оно горячее другого конца проводов, появляется крошечное напряжение, несколько милливольт. По нему и узнают температуру.</p>
+<figure id="p-391335f3"><img alt="Разрезанное жало C245. Внизу схема соединений. Источник картинки: проект [AxxSolder](https://github.com/AxxAxx/AxxSolder/blob/main/photos/C245-945_cross_section.jpg), GPL-3.0" data-kind="jpg" decoding="async" height="557" loading="lazy" src="../img/391335f3872a3c.webp" style="max-width:min(100%,516px)" width="800"/><figcaption><em>Разрезанное жало C245. Внизу схема соединений. Источник картинки: проект </em><a href="https://github.com/AxxAxx/AxxSolder/blob/main/photos/C245-945_cross_section.jpg" rel="noopener noreferrer" target="_blank">AxxSolder</a><em>, GPL-3.0</em></figcaption></figure>
+<p>В этих жалах термопара и нагреватель соединены последовательно и выходят на одни контакты. Когда на спирали 24 В, увидеть рядом 5 мВ невозможно. Это как слушать шёпот рядом с работающей дрелью. Выход один: выключить дрель, послушать, включить снова.</p>
+<figure><img alt="Одно измерение. Мой рисунок по коду автора" decoding="async" height="492" loading="lazy" src="../img/24922c21a35b34.webp" style="max-width:min(100%,744px)" width="1417"/><figcaption><em>Одно измерение. Мой рисунок по коду автора</em></figcaption></figure>
+<figure id="p-d78ebc65"><img alt="То же самое на настоящем осциллографе. Жёлтый – ШИМ, синий – ожидание, розовый – работа АЦП. Источник картинки: проект [AxxSolder](https://github.com/AxxAxx/AxxSolder/blob/main/photos/temperature_measurement.png), GPL-3.0" data-kind="jpg" decoding="async" height="653" loading="lazy" src="../img/d78ebc6588f3ce.webp" style="max-width:min(100%,648px)" width="1086"/><figcaption><em>То же самое на настоящем осциллографе. Жёлтый – ШИМ, синий – ожидание, розовый – работа АЦП. Источник картинки: проект </em><a href="https://github.com/AxxAxx/AxxSolder/blob/main/photos/temperature_measurement.png" rel="noopener noreferrer" target="_blank">AxxSolder</a><em>, GPL-3.0</em></figcaption></figure>
+<p><code>sensors.c</code><em>, код автора, комментарии мои</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">sensors_isr_thermocouple_window_start</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w">   </span><span class="y-c1">// TIM6, каждые 25 мс</span>
+<span class="y-w">    </span><span class="y-n">thermocouple_measurement_done</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">heater_off</span><span class="y-p">();</span><span class="y-w">                                    </span><span class="y-c1">// тишина!</span>
+<span class="y-w">    </span><span class="y-n">__HAL_TIM_ENABLE</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">htim7</span><span class="y-p">);</span><span class="y-w">                        </span><span class="y-c1">// через 0,5 мс TIM7 запустит АЦП</span>
+<span class="y-p">}</span></code></pre></div>
+<p><code>sensors.c</code><em>, комментарии мои</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">sensors_isr_thermocouple_complete</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w">       </span><span class="y-c1">// DMA собрал все отсчёты</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">thermocouple_measurement_done</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-k">return</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">HAL_ADC_Stop_DMA</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hadc1</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">sensors_get_thermocouple_temperature</span><span class="y-p">();</span><span class="y-w">          </span><span class="y-c1">// среднее, фильтр, градусы</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">watchdog_isr_sample</span><span class="y-p">())</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">heater_update_pwm</span><span class="y-p">();</span><span class="y-w">                         </span><span class="y-c1">// греем дальше</span>
+<span class="y-w">    </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">sensor_values</span><span class="y-p">.</span><span class="y-n">requested_power</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mf">0.0f</span><span class="y-p">;</span><span class="y-w">        </span><span class="y-c1">// главный цикл завис: не греем</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">thermocouple_measurement_done</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">handle_delta_temperature</span><span class="y-p">();</span><span class="y-w">                      </span><span class="y-c1">// не прыгнула ли температура?</span>
+<span class="y-p">}</span></code></pre></div>
+<h3 id="zachem-zhdat-0-5-ms">Зачем ждать 0,5 мс<a aria-label="Ссылка на раздел" class="hl" href="#zachem-zhdat-0-5-ms">#</a></h3>
+<p>После выключения нагревателя усилитель ещё не успокоился: сигнал ползёт к настоящему значению. На осциллограмме это видно на голубой линии. Если измерить сразу, получится ошибка. TIM7 работает в режиме <strong>одного импульса</strong> (One Pulse Mode): досчитал, вызвал прерывание и сам остановился.</p>
+<h3 id="proverim-chisla">Проверим числа<a aria-label="Ссылка на раздел" class="hl" href="#proverim-chisla">#</a></h3>
+<div class="tw"><table><thead><tr><th>Что</th><th>Настройки автора при 170 МГц</th><th>Получается</th></tr></thead><tbody><tr><td>TIM1, ШИМ</td><td>делитель 17, период 500 + 1</td><td>170 000 000 / 17 / 501 = 19,96 кГц</td></tr><tr><td>TIM6, период</td><td>делитель 17000, период 250 + 1</td><td>25,1 мс, около 40 раз в секунду</td></tr><tr><td>TIM7, пауза</td><td>делитель 8500, период 9 + 1</td><td>0,5 мс</td></tr><tr><td>АЦП</td><td>57 отсчётов по 260 тактов при 42,5 МГц</td><td>0,35 мс</td></tr></tbody></table></div>
+<p>Окно занимает 0,85 мс из 25. Теряется всего 3,4 % времени нагрева. Частота 20 кГц выбрана не случайно: ниже неё человек мог бы слышать писк.</p>
+<aside class="co co-why"><p><strong>Маленькая неточность автора.</strong> Таймер считает от 0 до Period включительно. Для ровно 25 мс нужно 249, а стоит 250. Здесь ошибка в 0,4 % безвредна, но часы с ней отставали бы почти на 6 минут в сутки. В CubeMX всегда пишите «нужное число минус 1».</p></aside>
+<h3 id="57-otschetov-i-dma">57 отсчётов и DMA<a aria-label="Ссылка на раздел" class="hl" href="#57-otschetov-i-dma">#</a></h3>
+<p>АЦП по кругу измеряет три канала: напряжение питания, термопару, температуру чипа. DMA складывает результаты в массив: <code>V T C V T C ...</code>, по 19 на канал. Процессор в это время свободен. Потом берётся каждый третий элемент и считается среднее. Случайный шум у среднего из 19 отсчётов примерно в 4 раза меньше, потому что он падает как корень из их числа.</p>
+<h2 id="4-iz-chisla-v-gradusy">4. Из числа в градусы<a aria-label="Ссылка на раздел" class="hl" href="#4-iz-chisla-v-gradusy">#</a></h2>
+<p>Автор грел жало, измерял его отдельным термометром и записывал показания АЦП. Через точки он провёл кривую:</p>
+<p><code>sensors.c</code><em>, жала C210, последняя строка моя</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#define TC_COMPENSATION_X2_T210 (4.223931712905644e-06f)</span>
+<span class="y-cp">#define TC_COMPENSATION_X1_T210 0.31863796444354214f</span>
+<span class="y-cp">#define TC_COMPENSATION_X0_T210 20.968033870812942f</span>
+<span class="y-o">//</span><span class="y-w"> </span><span class="y-n">температура</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">X2</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">adc</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">adc</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">X1</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">adc</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">X0</span></code></pre></div>
+<p>Попробуйте сами: при <code>adc = 950</code> выходит 3,8 + 302,7 + 21,0 = 327 °C.</p>
+<p>Обратите внимание на 20,97. При нулевом сигнале программа говорит «21 градус». Это комнатная температура автора в день опыта. Термопара измеряет только <strong>разницу</strong> между жалом и другим концом проводов. Если в комнате 35 °C, показания будут занижены примерно на 14 градусов. В точных приборах рядом с разъёмом ставят второй датчик и прибавляют его температуру. Это называется <strong>компенсация холодного спая</strong>. В этом коде её нет, вместо неё есть ручная поправка в меню. Для пайки хватает.</p>
+<h3 id="filtry">Фильтры<a aria-label="Ссылка на раздел" class="hl" href="#filtry">#</a></h3>
+<ul><li>
+<strong>От одиночного выброса.</strong> Скачок больше 300 единиц один раз игнорируется.
+</li><li>
+<strong>Скользящее среднее из двух</strong> – для регулятора. Больше нельзя: сильный фильтр запаздывает.
+</li><li>
+<strong>Скользящее среднее из 50</strong> (по умолчанию) – только для экрана, чтобы цифры не прыгали.
+</li></ul>
+<p>Запомните приём: для управления и для экрана нужны разные фильтры. Регулятору важна скорость, человеку спокойствие.</p>
+<h2 id="5-pid-regulyator-prostymi-slovami">5. ПИД-регулятор простыми словами<a aria-label="Ссылка на раздел" class="hl" href="#5-pid-regulyator-prostymi-slovami">#</a></h2>
+<p>В климат-контроллере реле было либо включено, либо выключено. Здесь так нельзя: жало лёгкое, температура металась бы на десятки градусов. Нужна <strong>плавная</strong> мощность. Её считают из трёх частей.</p>
+<div class="tw"><table><thead><tr><th>Часть</th><th>Что говорит</th><th>Как в машине</th></tr></thead><tbody><tr><td><strong>P</strong></td><td>«далеко до цели – жми сильнее»</td><td>до светофора далеко, газ в пол</td></tr><tr><td><strong>I</strong></td><td>«уже давно чуть-чуть не хватает – добавь»</td><td>дорога пошла в гору, приходится прижать газ и держать</td></tr><tr><td><strong>D</strong></td><td>«быстро приближаемся – отпусти»</td><td>скорость большая, пора сбрасывать заранее</td></tr></tbody></table></div>
+<p><strong>Почему мало одной P?</strong> Когда жало дошло до цели, ошибка равна нулю и P тоже ноль. Но жало остывает на воздухе, ему всё время нужно немного тепла. С одной P оно остановится чуть ниже цели. В моей модели – на 323 °C вместо 330. Часть I накапливает эту маленькую ошибку и добавляет недостающее.</p>
+<p><code>pid.c</code><em>, главные строки, комментарии мои</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">error</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">uPID</span><span class="y-o">-&gt;</span><span class="y-n">MySetpoint</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">input</span><span class="y-p">;</span><span class="y-w">                            </span><span class="y-c1">// сколько не хватает</span>
+<span class="y-n">dInput</span><span class="y-w">  </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">input</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">uPID</span><span class="y-o">-&gt;</span><span class="y-n">LastInput</span><span class="y-p">);</span><span class="y-w">                            </span><span class="y-c1">// как изменилось за шаг</span>
+<span class="y-n">uPID</span><span class="y-o">-&gt;</span><span class="y-n">DispKp_part</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">uPID</span><span class="y-o">-&gt;</span><span class="y-n">Kp</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">error</span><span class="y-p">;</span><span class="y-w">                           </span><span class="y-c1">// P</span>
+<span class="y-n">uPID</span><span class="y-o">-&gt;</span><span class="y-n">DispKd_part</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">uPID</span><span class="y-o">-&gt;</span><span class="y-n">Kd</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-n">timeChange_in_seconds</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">dInput</span><span class="y-p">;</span><span class="y-w">     </span><span class="y-c1">// D</span>
+<span class="y-n">uPID</span><span class="y-o">-&gt;</span><span class="y-n">OutputSum</span><span class="y-w">  </span><span class="y-o">+=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">uPID</span><span class="y-o">-&gt;</span><span class="y-n">Ki</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">error</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">timeChange_in_seconds</span><span class="y-p">);</span><span class="y-w">        </span><span class="y-c1">// I копится</span>
+<span class="y-n">output</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">float_clamp</span><span class="y-p">(</span><span class="y-n">output</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">uPID</span><span class="y-o">-&gt;</span><span class="y-n">OutMin</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">uPID</span><span class="y-o">-&gt;</span><span class="y-n">OutMax</span><span class="y-p">);</span><span class="y-w">       </span><span class="y-o">//</span><span class="y-w"> </span><span class="y-n">от</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-w"> </span><span class="y-n">до</span><span class="y-w"> </span><span class="y-mi">500</span></code></pre></div>
+<p>D считается от температуры, а не от ошибки. Почему? Если вы повернёте ручку с 200 на 350, ошибка прыгнет мгновенно и D выдала бы бессмысленный удар. Температура же прыгнуть не может.</p>
+<h3 id="lovushka-integral-perepolnyaetsya">Ловушка: интеграл переполняется<a aria-label="Ссылка на раздел" class="hl" href="#lovushka-integral-perepolnyaetsya">#</a></h3>
+<p>Пока жало греется с 25 до 330 °C, мощность и так полная. Но ошибка огромная, и I всё копится, хотя добавить уже нечего. Когда жало дойдёт до цели, в копилке лежит большое число. Регулятор продолжает греть, пока её не «растратит». Это называется <strong>windup</strong>, накрутка интеграла.</p>
+<figure><img alt="Одна и та же модель жала, одинаковые Kp = 7, Ki = 4, Kd = 0,3. Синий – настоящий pid.c автора, красный – учебная формула без защиты" decoding="async" height="761" loading="lazy" src="../img/3bc9a309a876d8.webp" style="max-width:min(100%,720px)" width="1443"/><figcaption><em>Одна и та же модель жала, одинаковые Kp = 7, Ki = 4, Kd = 0,3. Синий – настоящий </em><code>pid.c</code><em> автора, красный – учебная формула без защиты</em></figcaption></figure>
+<p>Разница больше ста градусов. 443 °C – это сгоревший флюс и отслоившиеся дорожки. Автор ставит четыре защиты:</p>
+<ol><li>
+Если до цели больше 75 °C, интеграл равен нулю.
+</li><li>
+Если мощность уже упёрлась в предел, интеграл дальше не растёт.
+</li><li>
+У интеграла есть свой потолок, 300 из 500.
+</li><li>
+Когда жало горячее цели, интеграл убывает в 7 раз быстрее. Греть мы умеем, а охлаждать нет: ждём, пока остынет само.
+</li></ol>
+<figure id="p-5e56d56c"><img alt="Настоящий нагрев, измеренный автором. Красная линия – температура, зелёная – мощность. Источник картинки: проект [AxxSolder](https://github.com/AxxAxx/AxxSolder/blob/main/photos/PID_TUNING.png), GPL-3.0" data-kind="jpg" decoding="async" height="797" loading="lazy" src="../img/5e56d56c715450.webp" style="max-width:min(100%,672px)" width="1300"/><figcaption><em>Настоящий нагрев, измеренный автором. Красная линия – температура, зелёная – мощность. Источник картинки: проект </em><a href="https://github.com/AxxAxx/AxxSolder/blob/main/photos/PID_TUNING.png" rel="noopener noreferrer" target="_blank">AxxSolder</a><em>, GPL-3.0</em></figcaption></figure>
+<h3 id="poigrayte-sami">Поиграйте сами<a aria-label="Ссылка на раздел" class="hl" href="#poigrayte-sami">#</a></h3>
+<p>Рядом с уроком лежит <code>pid_lab.py</code>. Это моя модель жала с простым ПИД, нужен только Python. Запустите <code>python pid_lab.py</code> и меняйте числа в начале файла.</p>
+<div class="tw"><table><thead><tr><th>Что поменять</th><th>Что вы увидите</th></tr></thead><tbody><tr><td>ничего</td><td>нагрев за 2,0 с, до касания не выше 334 °C</td></tr><tr><td><code>PROTECT_INTEGRAL = False</code></td><td>перелёт до 443 °C</td></tr><tr><td><code>KI = 0</code></td><td>застряли на 323 °C, до цели не дошли</td></tr><tr><td><code>KP = 40</code>, <code>KD = 0</code></td><td>нагрев за 1,65 с, но перелёт до 339 °C: без D регулятор тормозит слишком поздно</td></tr></tbody></table></div>
+<h2 id="6-iz-moschnosti-v-shim">6. Из мощности в ШИМ<a aria-label="Ссылка на раздел" class="hl" href="#6-iz-moschnosti-v-shim">#</a></h2>
+<p><code>heater.c</code><em>, функция </em><code>heater_update_pwm</code></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">float</span><span class="y-w"> </span><span class="y-n">current</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">sensor_values</span><span class="y-p">.</span><span class="y-n">max_power_watt</span><span class="y-o">*</span><span class="y-n">POWER_CONVERSION_FACTOR</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-n">sensor_values</span><span class="y-p">.</span><span class="y-n">bus_voltage</span><span class="y-p">;</span>
+<span class="y-kt">float</span><span class="y-w"> </span><span class="y-n">duty_cycle</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">sensor_values</span><span class="y-p">.</span><span class="y-n">requested_power</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">current</span><span class="y-p">;</span>
+<span class="y-n">duty_cycle</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">clamp</span><span class="y-p">(</span><span class="y-n">duty_cycle</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">PID_MAX_OUTPUT</span><span class="y-p">);</span>
+<span class="y-n">heater_set_duty</span><span class="y-p">(</span><span class="y-n">duty_cycle</span><span class="y-p">);</span></code></pre></div>
+<p>ПИД говорит «сколько», от 0 до 500. Эта функция учитывает ручку (маленькой нельзя давать 130 Вт) и напряжение питания.</p>
+<p>Формула приближённая. Мощность на спирали растёт как <strong>квадрат</strong> напряжения: P = D × U² / R, где D – доля времени «включено». А в коде поправка на первую степень. Поэтому один и тот же предел «22 Вт» при 12 В даёт вдвое меньше тепла, чем при 24 В. Это безопасная сторона: на слабом питании станция просто греет медленнее. В своём приборе лучше делить на U².</p>
+<h3 id="kto-vyklyuchit-nagrev-esli-vse-slomalos">Кто выключит нагрев, если всё сломалось<a aria-label="Ссылка на раздел" class="hl" href="#kto-vyklyuchit-nagrev-esli-vse-slomalos">#</a></h3>
+<p><code>heater.c</code><em>, </em><code>heater_fault_kill</code><em>, сокращено, комментарии мои</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">TIM1</span><span class="y-o">-&gt;</span><span class="y-n">BDTR</span><span class="y-w"> </span><span class="y-o">&amp;=</span><span class="y-w"> </span><span class="y-o">~</span><span class="y-n">TIM_BDTR_MOE</span><span class="y-p">;</span><span class="y-w">       </span><span class="y-c1">// разом отключить все выходы таймера</span>
+<span class="y-n">TIM1</span><span class="y-o">-&gt;</span><span class="y-n">CCR3</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0U</span><span class="y-p">;</span>
+<span class="y-p">...</span><span class="y-w">                                </span><span class="y-o">//</span><span class="y-w"> </span><span class="y-n">и</span><span class="y-w"> </span><span class="y-n">сделать</span><span class="y-w"> </span><span class="y-n">ножку</span><span class="y-w"> </span><span class="y-n">обычным</span><span class="y-w"> </span><span class="y-n">выходом</span><span class="y-w"> </span><span class="y-n">с</span><span class="y-w"> </span><span class="y-n">нулём</span></code></pre></div>
+<p><strong>MOE</strong> – общий рубильник выходов у «силовых» таймеров TIM1 и TIM8. Один бит гасит всё. Функция пишет прямо в регистры и не зовёт HAL. Её вызывают из обработчика сбоя, когда верить уже нельзя ничему, даже переменным библиотеки.</p>
+<h2 id="7-rezhimy-pribora">7. Режимы прибора<a aria-label="Ссылка на раздел" class="hl" href="#7-rezhimy-pribora">#</a></h2>
+<figure><img alt="Главные переходы. Мой рисунок по stand.c и state_machine.c" decoding="async" height="413" loading="lazy" src="../img/06448b875e6663.webp" style="max-width:min(100%,732px)" width="1417"/><figcaption><em>Главные переходы. Мой рисунок по </em><code>stand.c</code><em> и </em><code>state_machine.c</code></figcaption></figure>
+<p>Это <strong>конечный автомат</strong>: прибор всегда ровно в одном режиме, а цель для ПИД зависит от режима. Обычный путь из аварии: положить ручку на подставку, а потом снова взять. Из сна в работу станция тоже переходит, когда ручку взяли. Хорошее правило для любого опасного прибора: после аварии нужно действие человека.</p>
+<h2 id="8-sloi-zaschity">8. Слои защиты<a aria-label="Ссылка на раздел" class="hl" href="#8-sloi-zaschity">#</a></h2>
+<p>Это самая ценная часть проекта. Каждый слой ловит то, что пропустил предыдущий.</p>
+<div class="tw"><table><thead><tr><th>Что случилось</th><th>Кто заметит</th><th>Через сколько</th></tr></thead><tbody><tr><td>жало вынули, термопара в обрыве</td><td><code>handle_check_cartridge</code></td><td>доли секунды</td></tr><tr><td>температура прыгнула на 50 °C и осталась там</td><td><code>handle_delta_temperature</code></td><td>50 мс</td></tr><tr><td>главный цикл завис</td><td>прерывание АЦП перестаёт греть</td><td>0,4 с</td></tr><tr><td>измерения остановились</td><td>сторожевой таймер IWDG, перезагрузка</td><td>около 4 с</td></tr><tr><td>жало горячее 490 °C в режиме RUN</td><td><code>handle_emergency_shutdown</code></td><td>сразу после фильтра</td></tr><tr><td>напряжение ниже 8 В</td><td>там же</td><td>сразу после фильтра</td></tr><tr><td>паяльник забыли включённым</td><td>там же</td><td>30 минут</td></tr><tr><td>программа упала (HardFault)</td><td>обработчик: нагрев выключить, записать причину</td><td>сразу</td></tr><tr><td>ток утекает на землю</td><td>аналоговый сторож АЦП</td><td>при измерении тока</td></tr></tbody></table></div>
+<h3 id="vzaimnaya-proverka">Взаимная проверка<a aria-label="Ссылка на раздел" class="hl" href="#vzaimnaya-proverka">#</a></h3>
+<p>Главный цикл и прерывание следят друг за другом. Прерывание считает измерения. Главный цикл кормит сторожевой таймер, <strong>только если</strong> появилось новое измерение. А прерывание греет, только если главный цикл недавно подал признак жизни.</p>
+<p><code>watchdog.c</code><em>, комментарии мои</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">iwdg_refresh</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">){</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-o">!</span><span class="y-n">iwdg_started</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-k">return</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">n</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">tc_samples</span><span class="y-p">;</span><span class="y-w">                 </span><span class="y-c1">// сколько измерений сделано</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">n</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">tc_samples_at_reload</span><span class="y-p">){</span><span class="y-w">          </span><span class="y-c1">// есть новое?</span>
+<span class="y-w">        </span><span class="y-n">tc_samples_at_reload</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">n</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-n">IWDG</span><span class="y-o">-&gt;</span><span class="y-n">KR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">IWDG_KEY_RELOAD</span><span class="y-p">;</span><span class="y-w">          </span><span class="y-c1">// тогда кормим</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Начинающие часто ставят кормление в прерывание таймера. Тогда программа может зависнуть, а таймер всё равно накормит сторожа, и тот промолчит. Здесь эта ошибка обойдена. В климат-контроллере та же мысль решена через отметки от каждой задачи.</p>
+<h2 id="9-chto-ya-by-uluchshil">9. Что я бы улучшил<a aria-label="Ссылка на раздел" class="hl" href="#9-chto-ya-by-uluchshil">#</a></h2>
+<h3 id="net-proverki-greem-a-ne-tepleet">Нет проверки «греем, а не теплеет»<a aria-label="Ссылка на раздел" class="hl" href="#net-proverki-greem-a-ne-tepleet">#</a></h3>
+<p>Представьте: усилитель термопары сломался <strong>до включения</strong> и всегда показывает комнатную температуру. Прыжка нет, обрыва нет, ток идёт. ПИД видит 25 °C и честно греет на полную. Проверки на этот случай я в коде не нашёл. Остаётся только тайм-аут в 30 минут.</p>
+<figure><img alt="Модель жала с настоящим pid.c, датчик застрял на 25 °C" decoding="async" height="508" loading="lazy" src="../img/6a40ff99ddfcfe.webp" style="max-width:min(100%,672px)" width="1355"/><figcaption><em>Модель жала с настоящим </em><code>pid.c</code><em>, датчик застрял на 25 °C</em></figcaption></figure>
+<p>В 3D-принтерах такую защиту называют <strong>thermal runaway protection</strong>. Вот простой вариант:</p>
+<p class="fnote"><em>Мой код, в проекте автора его нет</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#define STUCK_ERROR_C   50.0f   </span><span class="y-c1">// греем всерьёз, если до цели больше 50 °C</span>
+<span class="y-cp">#define STUCK_RISE_C     5.0f   </span><span class="y-c1">// за это время обязаны нагреться на 5 °C</span>
+<span class="y-cp">#define STUCK_TIME_MS   2000u</span>
+
+<span class="y-kt">bool</span><span class="y-w"> </span><span class="y-nf">heating_is_stuck</span><span class="y-p">(</span><span class="y-kt">float</span><span class="y-w"> </span><span class="y-n">temp</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">float</span><span class="y-w"> </span><span class="y-n">setpoint</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">float</span><span class="y-w">    </span><span class="y-n">start_temp</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">start_ms</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">HAL_GetTick</span><span class="y-p">();</span>
+
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">setpoint</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">temp</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">STUCK_ERROR_C</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-n">temp</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">start_temp</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-n">STUCK_RISE_C</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">start_temp</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">temp</span><span class="y-p">;</span><span class="y-w">      </span><span class="y-c1">// цель близко или нагрев идёт: отсчёт заново</span>
+<span class="y-w">        </span><span class="y-n">start_ms</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">start_ms</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-n">STUCK_TIME_MS</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<p>На модели он сработал через 2 с, когда жало было около 390 °C, и ни разу не сработал при обычном нагреве и касании детали. Но на слабом питании (15 Вт) и массивной детали он дал <strong>ложную тревогу</strong>: жало остывало, хотя грелось исправно. Пороги надо подбирать на настоящем приборе.</p>
+<h3 id="temperatura-chipa-zanizhena-na-5-gradusov">Температура чипа занижена на 5 градусов<a aria-label="Ссылка на раздел" class="hl" href="#temperatura-chipa-zanizhena-na-5-gradusov">#</a></h3>
+<p><code>sensors.c</code><em>, сокращено</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#define V30        0.76f             </span><span class="y-cm">/* from datasheet */</span>
+<span class="y-p">...</span><span class="y-w"> </span><span class="y-p">((</span><span class="y-n">adc</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">VSENSE</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">V30</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-n">Avg_Slope</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-mi">25</span></code></pre></div>
+<p>V30 – это напряжение датчика при <strong>30</strong> °C, это видно и по имени, и по заголовку HAL (<code>TEMPSENSOR_CAL1_TEMP</code> равен 30). Значит, прибавлять надо 30, а не 25. Похоже, формулу взяли от старой серии F1: там опорная точка действительно 25 °C. На пайку это не влияет, число только показывается на экране. Урок такой: при переносе кода на другую серию проверяйте константы по документации.</p>
+<h3 id="nastroyki-mozhno-poteryat">Настройки можно потерять<a aria-label="Ссылка на раздел" class="hl" href="#nastroyki-mozhno-poteryat">#</a></h3>
+<p>Настройки лежат в одной странице флеш. Чтобы сохранить новые, автор стирает страницу и пишет заново. Пропало питание в этот момент – контрольная сумма не сойдётся, и прибор вернётся к заводским. Опасного ничего, но обидно. На этапе 7 климат-контроллера мы пишем новую запись <strong>рядом</strong> со старой, поэтому одна целая остаётся всегда.</p>
+<h2 id="10-kak-eto-perenesti-na-vashu-platu">10. Как это перенести на вашу плату<a aria-label="Ссылка на раздел" class="hl" href="#10-kak-eto-perenesti-na-vashu-platu">#</a></h2>
+<p>Цепочку «таймер – пауза – АЦП – DMA» можно собрать и на NUCLEO. Вместо нагревателя возьмите светодиод с резистором 330 Ом, вместо термопары – подстроечный резистор.</p>
+<div class="tw"><table><thead><tr><th>Что</th><th>F446RE, 84 МГц</th><th>G071RB, 64 МГц</th><th>H743ZI2, 200 МГц на таймерах</th></tr></thead><tbody><tr><td>TIM1, 20 кГц: PSC / ARR</td><td>0 / 4199</td><td>0 / 3199</td><td>0 / 9999</td></tr><tr><td>TIM6, 25 мс: PSC / ARR</td><td>8399 / 249</td><td>6399 / 249</td><td>19999 / 249</td></tr><tr><td>TIM7, 0,5 мс, One Pulse</td><td>8399 / 4</td><td>6399 / 4</td><td>19999 / 4</td></tr><tr><td>АЦП</td><td>12 бит</td><td>12 бит</td><td>до 16 бит</td></tr><tr><td>Особенность</td><td>самый простой старт</td><td>нет блока FPU: <code>float</code> считается программой, для 40 раз в секунду этого хватит</td><td>буфер DMA не в DTCM, перед чтением очистить кэш</td></tr></tbody></table></div>
+<p>Числа для H743 верны, если таймеры получают 200 МГц, как в настройках нашего курса. Проверьте на вкладке Clock Configuration строку APB Timer clocks.</p>
+<h2 id="11-kak-sobrat-proshivku-avtora">11. Как собрать прошивку автора<a aria-label="Ссылка на раздел" class="hl" href="#11-kak-sobrat-proshivku-avtora">#</a></h2>
+<ol><li>
+<code>git clone https://github.com/AxxAxx/AxxSolder.git</code> в папку <code>D:\STM32</code>.
+</li><li>
+Нужны CMake 3.29 или новее и компилятор <code>arm-none-eabi-gcc</code> в PATH. С CMake 3.28 проект отказался собираться, пришлось обновить.
+</li><li>
+В папке <code>AxxSolder_firmware</code>: <code>cmake -S . -B build -G Ninja</code>, потом <code>cmake --build build</code>. Я собирал в Linux, на Windows этот порядок не проверял.
+</li></ol>
+<p>Для чтения хватит открыть <code>AxxSolder.ioc</code> в CubeMX. Не нажимайте Generate Code в чужом проекте без копии: файлы перезапишутся.</p>
+<h2 id="12-zadaniya">12. Задания<a aria-label="Ссылка на раздел" class="hl" href="#12-zadaniya">#</a></h2>
+<ol><li>
+<strong>Простое.</strong> Сколько градусов покажет станция с жалом C210, если АЦП дал 600?
+</li><li>
+<strong>Среднее.</strong> Подберите в <code>pid_lab.py</code> числа так, чтобы при касании жало проседало меньше чем на 15 °C, а перелёт до касания был не больше 10 °C.
+</li><li>
+<strong>Сложное.</strong> Соберите на своей плате цепочку TIM6, TIM7, АЦП с DMA. Выведите среднее в PuTTY 2 раза в секунду.
+</li><li>
+<strong>Со звёздочкой.</strong> Добавьте в <code>pid_lab.py</code> застрявший датчик и проверку «греем, а не теплеет».
+</li></ol>
+<h3 id="otvety">Ответы<a aria-label="Ссылка на раздел" class="hl" href="#otvety">#</a></h3>
+<ul><li>
+0,00000422 × 360000 + 0,3186 × 600 + 20,97 = 1,5 + 191,2 + 21,0 = 214 °C.
+</li><li>
+Один из вариантов: <code>KP = 15</code>, <code>KI = 6</code>, <code>KD = 0.3</code>. У меня вышло 317 °C при касании и 334 °C до него.
+</li><li>
+Начните с одного АЦП по таймеру и добавляйте по одному звену. После каждого шага смотрите результат.
+</li><li>
+Передавайте в <code>pid.step</code> всегда 25.0, а печатайте настоящую <code>tip</code>.
+</li></ul>
+<h2 id="13-chto-vzyat-v-svoy-pribor">13. Что взять в свой прибор<a aria-label="Ссылка на раздел" class="hl" href="#13-chto-vzyat-v-svoy-pribor">#</a></h2>
+<ul><li>
+Срочное – в прерываниях, медленное – в главном цикле.
+</li><li>
+Измеряйте, когда помеха выключена.
+</li><li>
+У интеграла всегда должна быть защита.
+</li><li>
+Главный цикл и прерывание проверяют друг друга.
+</li><li>
+У опасного выхода есть один простой рубильник, который не зависит от остального кода.
+</li><li>
+После аварии нагрев включает только человек.
+</li></ul>
+<h2 id="istochniki">Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
+<ul><li>
+<a href="https://github.com/AxxAxx/AxxSolder" rel="noopener noreferrer" target="_blank">Репозиторий AxxSolder</a>: код, схема, фотографии и подробный README, лицензия GPL-3.0
+</li><li>
+Файлы: <a href="https://github.com/AxxAxx/AxxSolder/blob/main/AxxSolder_firmware/Core/Src/pid.c" rel="noopener noreferrer" target="_blank">pid.c</a>, <a href="https://github.com/AxxAxx/AxxSolder/blob/main/AxxSolder_firmware/Core/Src/sensors.c" rel="noopener noreferrer" target="_blank">sensors.c</a>, <a href="https://github.com/AxxAxx/AxxSolder/blob/main/AxxSolder_firmware/Core/Src/heater.c" rel="noopener noreferrer" target="_blank">heater.c</a>, <a href="https://github.com/AxxAxx/AxxSolder/blob/main/AxxSolder_firmware/Core/Src/watchdog.c" rel="noopener noreferrer" target="_blank">watchdog.c</a>, <a href="https://github.com/AxxAxx/AxxSolder/blob/main/AxxSolder_firmware/Core/Src/state_machine.c" rel="noopener noreferrer" target="_blank">state_machine.c</a>
+</li><li>
+<a href="https://github.com/AxxAxx/AxxSolder/blob/main/photos/AxxSolder_Schematic.png" rel="noopener noreferrer" target="_blank">Схема станции</a>
+</li><li>
+<a href="https://www.tomshardware.com/3d-printing/how-to-fix-3d-printer-thermal-runaway" rel="noopener noreferrer" target="_blank">Thermal runaway в 3D-принтерах</a>: зачем нужна проверка «греем, а не теплеет»
+</li><li>
+<a href="https://www.st.com/en/microcontrollers-microprocessors/stm32g431cb.html" rel="noopener noreferrer" target="_blank">STM32G431CB</a>: страница микроконтроллера
+</li></ul>
+<footer class="lf"><button type="button" class="done" data-done="m05/review-3.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m05/review-2.html"><small>Назад</small>Modbus и FreeRTOS: один код на маленьком G0 и мощном H7</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#chemu-vy-nauchites">Чему вы научитесь</a></li><li class="l1"><a href="#1-pasport-proekta">1. Паспорт проекта</a></li><li class="l1"><a href="#2-s-chego-nachat-chtenie-chuzhogo-proekta">2. С чего начать чтение чужого проекта</a></li><li class="l1"><a href="#3-glavnaya-hitrost-greem-i-meryaem-po-odnim-provodam">3. Главная хитрость: греем и меряем по одним проводам</a></li><li class="l2"><a href="#zachem-zhdat-0-5-ms">Зачем ждать 0,5 мс</a></li><li class="l2"><a href="#proverim-chisla">Проверим числа</a></li><li class="l2"><a href="#57-otschetov-i-dma">57 отсчётов и DMA</a></li><li class="l1"><a href="#4-iz-chisla-v-gradusy">4. Из числа в градусы</a></li><li class="l2"><a href="#filtry">Фильтры</a></li><li class="l1"><a href="#5-pid-regulyator-prostymi-slovami">5. ПИД-регулятор простыми словами</a></li><li class="l2"><a href="#lovushka-integral-perepolnyaetsya">Ловушка: интеграл переполняется</a></li><li class="l2"><a href="#poigrayte-sami">Поиграйте сами</a></li><li class="l1"><a href="#6-iz-moschnosti-v-shim">6. Из мощности в ШИМ</a></li><li class="l2"><a href="#kto-vyklyuchit-nagrev-esli-vse-slomalos">Кто выключит нагрев, если всё сломалось</a></li><li class="l1"><a href="#7-rezhimy-pribora">7. Режимы прибора</a></li><li class="l1"><a href="#8-sloi-zaschity">8. Слои защиты</a></li><li class="l2"><a href="#vzaimnaya-proverka">Взаимная проверка</a></li><li class="l1"><a href="#9-chto-ya-by-uluchshil">9. Что я бы улучшил</a></li><li class="l2"><a href="#net-proverki-greem-a-ne-tepleet">Нет проверки «греем, а не теплеет»</a></li><li class="l2"><a href="#temperatura-chipa-zanizhena-na-5-gradusov">Температура чипа занижена на 5 градусов</a></li><li class="l2"><a href="#nastroyki-mozhno-poteryat">Настройки можно потерять</a></li><li class="l1"><a href="#10-kak-eto-perenesti-na-vashu-platu">10. Как это перенести на вашу плату</a></li><li class="l1"><a href="#11-kak-sobrat-proshivku-avtora">11. Как собрать прошивку автора</a></li><li class="l1"><a href="#12-zadaniya">12. Задания</a></li><li class="l2"><a href="#otvety">Ответы</a></li><li class="l1"><a href="#13-chto-vzyat-v-svoy-pribor">13. Что взять в свой прибор</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Терминал Windows · Шпаргалки · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson cheats" data-root="../">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html" aria-current="page">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay"><aside class="side" aria-label="Все шпаргалки"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Все шпаргалки</summary><div><a class="mod" href="index.html">Шпаргалки</a><p>Команды</p><ol><li><a href="git.html">Git и GitHub</a></li><li><a href="linux.html">Linux и bash</a></li><li><a href="docker.html">Docker</a></li><li><a href="windows-terminal.html" aria-current="page">Терминал Windows</a></li><li><a href="ssh-putty.html">SSH, PuTTY и порт из Python</a></li><li><a href="gdb-flash.html">Прошивка и отладка из терминала</a></li><li><a href="cmake-gcc.html">CMake, Ninja и компилятор ARM</a></li><li><a href="zephyr-west.html">Zephyr и west</a></li></ol></div></details></aside>
+<main id="main"><article class="cheat"><header class="lh"><p class="crumb"><a href="index.html">Шпаргалки</a><span>Команды</span></p><h1>Терминал Windows</h1><p class="lead">PowerShell и cmd для работы с проектами, портами и PATH</p>
+<label class="flt"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" data-filter placeholder="Найти на этой странице" aria-label="Найти на этой странице"></label></header>
+<p class="none" hidden>На этой странице такого нет. Попробуйте <button type="button" data-search>поиск по всему курсу</button>.</p>
+<p>Открыть: правой кнопкой по меню «Пуск», затем «Терминал». Открыть сразу в папке: в адресной строке Проводника наберите <code>wt -d .</code> или <code>powershell</code> и нажмите Enter.</p>
+
+
+<section class="sec" id="papki-i-fayly"><h2>Папки и файлы</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>PowerShell</th>
+<th>cmd</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pwd</code></td>
+<td><code>cd</code></td>
+<td>Где я</td>
+</tr>
+<tr class="even">
+<td><code>ls</code></td>
+<td><code>dir</code></td>
+<td>Список файлов</td>
+</tr>
+<tr class="odd">
+<td><code>ls -Force</code></td>
+<td><code>dir /a</code></td>
+<td>Вместе со скрытыми</td>
+</tr>
+<tr class="even">
+<td><code>cd D:\STM32</code></td>
+<td><code>cd /d D:\STM32</code></td>
+<td>Перейти, в cmd для другого диска нужен <code>/d</code></td>
+</tr>
+<tr class="odd">
+<td><code>mkdir новая</code></td>
+<td><code>mkdir новая</code></td>
+<td>Создать папку</td>
+</tr>
+<tr class="even">
+<td><code>cp a.txt b.txt</code></td>
+<td><code>copy a.txt b.txt</code></td>
+<td>Копировать файл</td>
+</tr>
+<tr class="odd">
+<td><code>cp папка копия -Recurse</code></td>
+<td><code>xcopy папка копия /e /i</code></td>
+<td>Копировать папку</td>
+</tr>
+<tr class="even">
+<td><code>mv a b</code></td>
+<td><code>move a b</code></td>
+<td>Переместить</td>
+</tr>
+<tr class="odd">
+<td><code>rm файл</code></td>
+<td><code>del файл</code></td>
+<td>Удалить</td>
+</tr>
+<tr class="even">
+<td><code>rm папка -Recurse</code></td>
+<td><code>rmdir /s папка</code></td>
+<td>Удалить папку. Корзины нет</td>
+</tr>
+<tr class="odd">
+<td><code>cat файл</code></td>
+<td><code>type файл</code></td>
+<td>Показать файл</td>
+</tr>
+<tr class="even">
+<td><code>cat лог.txt -Wait -Tail 20</code></td>
+<td>нет</td>
+<td>Следить за концом файла</td>
+</tr>
+<tr class="odd">
+<td><code>ii .</code></td>
+<td><code>start .</code></td>
+<td>Открыть папку в Проводнике</td>
+</tr>
+<tr class="even">
+<td><code>cls</code></td>
+<td><code>cls</code></td>
+<td>Очистить экран</td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section>
+<section class="sec" id="nayti"><h2>Найти</h2>
+
+
+</section>
+<section class="card" id="nayti-fayl-po-imeni"><h3>Найти файл по имени</h3>
+
+
+<div class="code"><div class="code-h"><span>PowerShell</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-nb">Get-ChildItem</span> <span class="y-n">-Path</span> <span class="y-p">.</span> <span class="y-n">-Recurse</span> <span class="y-n">-Filter</span> <span class="y-p">*.</span><span class="y-n">ioc</span></code></pre></div>
+
+
+</section>
+<section class="card" id="nayti-slovo-v-kode"><h3>Найти слово в коде</h3>
+
+
+<div class="code"><div class="code-h"><span>PowerShell</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-nb">Get-ChildItem</span> <span class="y-n">-Recurse</span> <span class="y-n">-Include</span> <span class="y-p">*.</span><span class="y-n">c</span><span class="y-p">,*.</span><span class="y-nb">h </span><span class="y-p">|</span> <span class="y-nb">Select-String</span> <span class="y-s2">"HAL_UART_Transmit"</span></code></pre></div>
+
+
+</section>
+<section class="card" id="gde-lezhit-programma"><h3>Где лежит программа</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> проверяете, видит ли терминал компилятор.</p>
+
+
+<div class="code"><div class="code-h"><span>PowerShell</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-p">(</span><span class="y-nb">Get-Command</span> <span class="y-n">arm-none-eabi-gcc</span><span class="y-p">).</span><span class="y-n">Source</span></code></pre></div>
+
+
+<p>В cmd то же делает <code>where arm-none-eabi-gcc</code>.</p>
+
+
+</section>
+<section class="sec" id="plata-i-porty"><h2>Плата и порты</h2>
+
+
+</section>
+<section class="card" id="uznat-nomer-com-porta-platy"><h3>Узнать номер COM-порта платы</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> настраиваете PuTTY. Нужная строка называется «STMicroelectronics STLink Virtual COM Port».</p>
+
+
+<div class="code"><div class="code-h"><span>PowerShell</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-nb">Get-CimInstance</span> <span class="y-n">Win32_PnPEntity</span> <span class="y-p">|</span> <span class="y-nb">Where-Object</span> <span class="y-n">Name</span> <span class="y-o">-match</span> <span class="y-s1">'COM\d+'</span> <span class="y-p">|</span> <span class="y-nb">Select-Object</span> <span class="y-n">Name</span></code></pre></div>
+
+
+</section>
+<section class="card" id="otkryt-port-v-putty-odnoy-komandoy"><h3>Открыть порт в PuTTY одной командой</h3>
+
+
+<div class="code"><div class="code-h"><span>PowerShell</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">putty</span> <span class="y-n">-serial</span> <span class="y-n">COM5</span> <span class="y-n">-sercfg</span> <span class="y-n">115200</span><span class="y-p">,</span><span class="y-n">8</span><span class="y-p">,</span><span class="y-n">n</span><span class="y-p">,</span><span class="y-n">1</span><span class="y-p">,</span><span class="y-n">N</span></code></pre></div>
+
+
+<p>Если терминал не находит <code>putty</code>, укажите полный путь: <code>&amp; "C:\Program Files\PuTTY\putty.exe"</code>.</p>
+
+
+</section>
+<section class="card" id="proshit-platu-kopirovaniem"><h3>Прошить плату копированием</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> под рукой нет программатора в виде программы. Плата NUCLEO видна как диск.</p>
+
+
+<div class="code"><div class="code-h"><span>PowerShell</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-nb">copy </span><span class="y-n">build</span><span class="y-p">\</span><span class="y-n">fw</span><span class="y-p">.</span><span class="y-n">bin</span> <span class="y-n">E</span><span class="y-p">:\</span></code></pre></div>
+
+
+<p>Вместо <code>E:</code> подставьте букву диска платы.</p>
+
+
+</section>
+<section class="sec" id="programmy-i-path"><h2>Программы и PATH</h2>
+
+
+</section>
+<section class="card" id="postavit-instrumenty-cherez-winget"><h3>Поставить инструменты через winget</h3>
+
+
+<div class="code"><div class="code-h"><span>PowerShell</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">winget</span> <span class="y-n">install</span> <span class="y-n">Git</span><span class="y-p">.</span><span class="y-n">Git</span>
+<span class="y-n">winget</span> <span class="y-n">install</span> <span class="y-n">Kitware</span><span class="y-p">.</span><span class="y-n">CMake</span>
+<span class="y-n">winget</span> <span class="y-n">install</span> <span class="y-n">Ninja-build</span><span class="y-p">.</span><span class="y-n">Ninja</span>
+<span class="y-n">winget</span> <span class="y-n">install</span> <span class="y-n">PuTTY</span><span class="y-p">.</span><span class="y-n">PuTTY</span></code></pre></div>
+
+
+<p>Чтобы программы появились в PATH, закройте терминал и откройте снова.</p>
+
+
+</section>
+<section class="card" id="dobavit-papku-v-path-dlya-sebya"><h3>Добавить папку в PATH для себя</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> программа установлена, но терминал её не находит.</p>
+
+
+<div class="code"><div class="code-h"><span>PowerShell</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-nv">$p</span> <span class="y-p">=</span> <span class="y-no">[Environment]</span><span class="y-p">::</span><span class="y-n">GetEnvironmentVariable</span><span class="y-p">(</span><span class="y-s2">"Path"</span><span class="y-p">,</span> <span class="y-s2">"User"</span><span class="y-p">)</span>
+<span class="y-no">[Environment]</span><span class="y-p">::</span><span class="y-n">SetEnvironmentVariable</span><span class="y-p">(</span><span class="y-s2">"Path"</span><span class="y-p">,</span> <span class="y-s2">"$p;C:\Tools\bin"</span><span class="y-p">,</span> <span class="y-s2">"User"</span><span class="y-p">)</span></code></pre></div>
+
+
+<p class="f f-warn"><b>Осторожно:</b> не используйте для этого <code>setx PATH "%PATH%;..."</code>, он обрезает длинный PATH до 1024 знаков.</p>
+
+
+</section>
+<section class="card" id="powershell-ne-daet-zapustit-skript"><h3>PowerShell не даёт запустить скрипт</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> сообщение «выполнение сценариев отключено в этой системе».</p>
+
+
+<div class="code"><div class="code-h"><span>PowerShell</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-nb">Set-ExecutionPolicy</span> <span class="y-n">-Scope</span> <span class="y-n">CurrentUser</span> <span class="y-n">RemoteSigned</span></code></pre></div>
+
+
+</section>
+<section class="sec" id="processy-i-set"><h2>Процессы и сеть</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Get-Process *openocd*</code></td>
+<td>Работает ли программа</td>
+</tr>
+<tr class="even">
+<td><code>Stop-Process -Name openocd</code></td>
+<td>Остановить</td>
+</tr>
+<tr class="odd">
+<td><code>ipconfig</code></td>
+<td>Мой адрес</td>
+</tr>
+<tr class="even">
+<td><code>ping 192.168.1.50</code></td>
+<td>Отвечает ли устройство</td>
+</tr>
+<tr class="odd">
+<td><code>Test-NetConnection 192.168.1.50 -Port 80</code></td>
+<td>Открыт ли порт</td>
+</tr>
+<tr class="even">
+<td><code>curl.exe -v http://192.168.1.50/</code></td>
+<td>Запросить страницу</td>
+</tr>
+<tr class="odd">
+<td><code>netstat -ano | findstr :1883</code></td>
+<td>Кто занял порт</td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section>
+<section class="sec" id="linux-vnutri-windows-wsl"><h2>Linux внутри Windows (WSL)</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>wsl --install</code></td>
+<td>Поставить WSL и Ubuntu, нужен запуск от администратора</td>
+</tr>
+<tr class="even">
+<td><code>wsl</code></td>
+<td>Войти в Linux</td>
+</tr>
+<tr class="odd">
+<td><code>wsl -l -v</code></td>
+<td>Какие системы стоят</td>
+</tr>
+<tr class="even">
+<td><code>wsl --shutdown</code></td>
+<td>Выключить</td>
+</tr>
+<tr class="odd">
+<td><code>cd /mnt/d/STM32</code></td>
+<td>Так внутри WSL называется <code>D:\STM32</code></td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p>Плата в WSL сама не появится. Её передаёт программа usbipd-win. Проще прошивать из Windows, а в WSL только собирать.</p>
+
+
+<p class="f f-warn"><b>Осторожно:</b> проекты STM32 держите в пути без русских букв и пробелов, например <code>D:\STM32\blink</code>. Это требование ST.</p>
+
+
+<p class="f f-ok">Проверено: <code>Get-ChildItem</code>, <code>Select-String</code>, <code>Get-Command</code>, <code>Copy-Item</code> и вызов программ выполнены в PowerShell 7 на Linux. На самой Windows команды не запускались: короткие имена вроде <code>ls -Force</code> и <code>rm -Recurse</code>, запись в PATH, cmd, <code>winget</code>, <code>wsl</code> и работа с портом сверены только с документацией Microsoft и PuTTY.</p>
+
+
+</section></article></main><aside class="toc" aria-label="Содержание"><p>На странице</p><ol><li class="l1"><a href="#papki-i-fayly">Папки и файлы</a></li><li class="l1"><a href="#nayti">Найти</a></li><li class="l2"><a href="#nayti-fayl-po-imeni">Найти файл по имени</a></li><li class="l2"><a href="#nayti-slovo-v-kode">Найти слово в коде</a></li><li class="l2"><a href="#gde-lezhit-programma">Где лежит программа</a></li><li class="l1"><a href="#plata-i-porty">Плата и порты</a></li><li class="l2"><a href="#uznat-nomer-com-porta-platy">Узнать номер COM-порта платы</a></li><li class="l2"><a href="#otkryt-port-v-putty-odnoy-komandoy">Открыть порт в PuTTY одной командой</a></li><li class="l2"><a href="#proshit-platu-kopirovaniem">Прошить плату копированием</a></li><li class="l1"><a href="#programmy-i-path">Программы и PATH</a></li><li class="l2"><a href="#postavit-instrumenty-cherez-winget">Поставить инструменты через winget</a></li><li class="l2"><a href="#dobavit-papku-v-path-dlya-sebya">Добавить папку в PATH для себя</a></li><li class="l2"><a href="#powershell-ne-daet-zapustit-skript">PowerShell не даёт запустить скрипт</a></li><li class="l1"><a href="#processy-i-set">Процессы и сеть</a></li><li class="l1"><a href="#linux-vnutri-windows-wsl">Linux внутри Windows (WSL)</a></li></ol></aside></div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

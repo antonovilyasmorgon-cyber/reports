@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.6 Отладчик целиком: от точки останова до Fault Analyzer · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="6.6 Отладчик целиком: от точки останова до Fault Analyzer">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">06 CubeIDE и регистры</a><p>Уровень 1: основы</p><ol><li data-l="m06/1.html"><a href="../m06/1.html"><span>6.1</span>Как устроена STM32CubeIDE 2.x: рабочее пространство, проекты, редактор</a></li><li data-l="m06/2.html"><a href="../m06/2.html"><span>6.2</span>Регистры и биты: как читать reference manual</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m06/3.html"><a href="../m06/3.html"><span>6.3</span>Частота: дерево тактирования и его настройка в CubeMX</a></li><li data-l="m06/4.html"><a href="../m06/4.html"><span>6.4</span>Частота через регистры: 84 и 180 МГц и проверка на ножке MCO</a></li><li data-l="m06/5.html"><a href="../m06/5.html"><span>6.5</span>Сборка: настройки, Debug и Release, Build Analyzer, стек</a></li><li data-l="m06/6.html"><a href="../m06/6.html" aria-current="page"><span>6.6</span>Отладчик целиком: от точки останова до Fault Analyzer</a></li><li data-l="m06/10.html"><a href="../m06/10.html"><span>6.10</span>CubeMX целиком: каждая вкладка и каждая функция</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m06/7.html"><a href="../m06/7.html"><span>6.7</span>Прерывания и таймер на регистрах: SysTick, EXTI, PWM</a></li><li data-l="m06/8.html"><a href="../m06/8.html"><span>6.8</span>Частота и регистры на G071RB (64 МГц) и H743ZI2 (400 МГц)</a></li><li data-l="m06/9.html"><a href="../m06/9.html"><span>6.9</span>Скрипт компоновщика, код запуска и сборка из командной строки</a></li><li data-l="m06/11.html"><a href="../m06/11.html"><span>6.11</span>CubeIDE целиком: каждая функция и зачем она нужна</a></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">CubeIDE и регистры</a><span>6.6</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>30 мин чтения</span></p>
+<h1>Отладчик целиком: от точки останова до Fault Analyzer</h1><dl class="pass"><div><dt>Что нужно знать до этой главы</dt><dd>Первая отладка из модуля 01_База, глава 2 про регистры.</dd></div><div><dt>Что у вас получится</dt><dd>Вы остановите программу по условию, поменяете переменную на ходу, посмотрите регистры и найдёте причину HardFault.</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-kak-otladchik-popadaet-vnutr-chipa">1. Как отладчик попадает внутрь чипа</a></li><li class="l2"><a href="#iz-chego-sostoit-otladka">Из чего состоит отладка</a></li><li class="l1"><a href="#2-zapusk">2. Запуск</a></li><li class="l2"><a href="#vkladka-debugger-celikom">Вкладка Debugger целиком</a></li><li class="l2"><a href="#restart-relaunch-i-prostoy-run">Restart, Relaunch и простой Run</a></li><li class="l1"><a href="#3-upravlenie-programmoy">3. Управление программой</a></li><li class="l1"><a href="#4-tochki-ostanova">4. Точки останова</a></li><li class="l2"><a href="#tochka-kotoraya-ne-ostanavlivaet">Точка, которая не останавливает</a></li><li class="l2"><a href="#primer-lovim-porchu-peremennoy">Пример: ловим порчу переменной</a></li><li class="l1"><a href="#5-kak-smotret-peremennye">5. Как смотреть переменные</a></li><li class="l2"><a href="#poprobuyte-live-expressions">Попробуйте: Live Expressions</a></li><li class="l2"><a href="#format-chisla-i-massivy">Формат числа и массивы</a></li><li class="l1"><a href="#6-sfrs-registry-glazami-otladchika">6. SFRs: регистры глазами отладчика</a></li><li class="l2"><a href="#primer-pochemu-ne-gorit-svetodiod">Пример: почему не горит светодиод</a></li><li class="l1"><a href="#7-swv-chip-rasskazyvaet-sam">7. SWV: чип рассказывает сам</a></li><li class="l2"><a href="#vklyuchenie">Включение</a></li><li class="l2"><a href="#printf-cherez-swv">printf через SWV</a></li><li class="l2"><a href="#ostalnye-okna-swv">Остальные окна SWV</a></li><li class="l2"><a href="#primer-izmeryaem-obrabotchik-preryvaniya">Пример: измеряем обработчик прерывания</a></li><li class="l2"><a href="#primer-grafik-peremennoy">Пример: график переменной</a></li><li class="l2"><a href="#tri-sposoba-pechatat">Три способа печатать</a></li><li class="l1"><a href="#8-hardfault-nayti-prichinu-za-dve-minuty">8. HardFault: найти причину за две минуты</a></li><li class="l2"><a href="#shagi">Шаги</a></li><li class="l2"><a href="#kak-eto-rabotaet-vnutri">Как это работает внутри</a></li><li class="l2"><a href="#derevo-resheniy">Дерево решений</a></li><li class="l2"><a href="#nayti-stroku-po-adresu-bez-otladchika">Найти строку по адресу без отладчика</a></li><li class="l2"><a href="#svoy-obrabotchik-kotoryy-sohranyaet-prichinu">Свой обработчик, который сохраняет причину</a></li><li class="l1"><a href="#9-podklyuchitsya-k-rabotayuschey-programme">9. Подключиться к работающей программе</a></li><li class="l2"><a href="#kogda-programmu-sobirali-ne-vy">Когда программу собирали не вы</a></li><li class="l1"><a href="#10-uprazhneniya">10. Упражнения</a></li><li class="l1"><a href="#11-chastye-oshibki">11. Частые ошибки</a></li><li class="l1"><a href="#12-chto-provereno">12. Что проверено</a></li><li class="l1"><a href="#13-istochniki">13. Источники</a></li></ol></details>
+<h2 id="1-kak-otladchik-popadaet-vnutr-chipa">1. Как отладчик попадает внутрь чипа<a aria-label="Ссылка на раздел" class="hl" href="#1-kak-otladchik-popadaet-vnutr-chipa">#</a></h2>
+<figure><img alt="Рис. 1. Команды идут по SWD, поток данных возвращается по SWO. Схема автора курса." decoding="async" height="528" loading="lazy" src="../img/5c1fb3dae7b4d0.webp" style="max-width:min(100%,672px)" width="1680"/><figcaption>Рис. 1. Команды идут по SWD, поток данных возвращается по SWO. Схема автора курса.</figcaption></figure>
+<p>В ядре Cortex-M есть отдельный отладочный блок. Через два провода <strong>SWD</strong> он умеет остановить процессор и прочитать любую память, даже когда программа работает. Поэтому отладчику не нужен ваш код для связи: он работает и тогда, когда программа зависла.</p>
+<aside class="co co-note"><p>Ножки PA13 и PA14 заняты отладчиком. Если настроить их как обычные выходы, связь пропадёт. Лечится так: в настройках отладки включить <strong>Connect under reset</strong> и прошить исправленную программу.</p></aside>
+<h3 id="iz-chego-sostoit-otladka">Из чего состоит отладка<a aria-label="Ссылка на раздел" class="hl" href="#iz-chego-sostoit-otladka">#</a></h3>
+<p>Когда вы нажимаете жука, работают три программы:</p>
+<ol><li>
+<strong>CubeIDE</strong> показывает окна и редактор.
+</li><li>
+<strong>GDB</strong> понимает язык C: знает, что <code>level</code> лежит по такому-то адресу, а строка 42 начинается с такой-то команды. Эти сведения он берёт из <code>.elf</code>.
+</li><li>
+<strong>GDB-сервер</strong> говорит с программатором ST-LINK по USB.
+</li></ol>
+<p>Полезно знать это, чтобы понимать сообщения. <code>Failed to start GDB server</code> значит, что не отвечает третий: порт занят или плата не подключена. <code>No symbol "x" in current context</code> говорит второй: здесь такой переменной нет.</p>
+<h2 id="2-zapusk">2. Запуск<a aria-label="Ссылка на раздел" class="hl" href="#2-zapusk">#</a></h2>
+<p>Кнопка с жуком, затем <strong>STM32 C/C++ Application</strong>. CubeIDE соберёт проект, запишет его во Flash и остановится на первой строке <code>main</code>.</p>
+<p>Настройки лежат в <strong>Run &gt; Debug Configurations...</strong></p>
+<div class="tw"><table><thead><tr><th>Вкладка</th><th>Что важно</th></tr></thead><tbody><tr><td><strong>Main</strong></td><td>Какой <code>.elf</code> загружать</td></tr><tr><td><strong>Debugger</strong></td><td>Интерфейс <strong>SWD</strong>, способ сброса, SWV, Live Expressions</td></tr><tr><td><strong>Startup</strong></td><td>Точка останова на <code>main</code>, остановка при ошибке, деление на ноль</td></tr></tbody></table></div>
+<h3 id="vkladka-debugger-celikom">Вкладка Debugger целиком<a aria-label="Ссылка на раздел" class="hl" href="#vkladka-debugger-celikom">#</a></h3>
+<div class="tw"><table><thead><tr><th>Настройка</th><th>Что выбрать</th></tr></thead><tbody><tr><td><strong>Debug probe</strong></td><td>ST-LINK (ST-LINK GDB server) по умолчанию. Есть ещё ST-LINK (OpenOCD) и SEGGER J-LINK</td></tr><tr><td><strong>Interface</strong></td><td>SWD. JTAG нужен редко, он занимает больше ножек</td></tr><tr><td><strong>ST-LINK S/N</strong></td><td>Если подключены две платы: <strong>Scan</strong> и выбрать номер нужной</td></tr><tr><td><strong>Frequency</strong></td><td>Обычно Auto. При длинных проводах снизить</td></tr><tr><td><strong>Reset behaviour</strong></td><td>Способ сброса, таблица ниже</td></tr><tr><td><strong>Serial Wire Viewer</strong></td><td>SWV и частота ядра</td></tr><tr><td><strong>Debug in low power modes</strong></td><td>Чтобы связь не пропадала во сне</td></tr><tr><td><strong>Suspend watchdog counters while halted</strong></td><td>Чтобы сторожевой таймер не перезапускал чип, пока вы думаете</td></tr><tr><td><strong>Verify flash download</strong></td><td>Проверить запись. Включайте при подозрениях</td></tr><tr><td><strong>Enable live expressions</strong></td><td>Живые переменные</td></tr><tr><td><strong>Log to file</strong></td><td>Журнал сервера, если отладка не запускается</td></tr><tr><td><strong>External loader</strong></td><td>Запись во внешнюю микросхему памяти</td></tr><tr><td><strong>Shared ST-LINK</strong></td><td>Когда к одному программатору обращаются две программы</td></tr></tbody></table></div>
+<p><strong>Способы сброса:</strong></p>
+<div class="tw"><table><thead><tr><th>Способ</th><th>Что делает</th><th>Когда</th></tr></thead><tbody><tr><td>Connect under reset</td><td>Держит чип в сбросе и подключается</td><td>Программа отключает SWD или сразу засыпает</td></tr><tr><td>Software system reset</td><td>Сброс командой</td><td>Обычная работа</td></tr><tr><td>Hardware reset</td><td>Дёргает ножку NRST</td><td>Провод NRST подключён</td></tr><tr><td>Core reset</td><td>Сбрасывает только ядро</td><td>Редко: периферия останется настроенной</td></tr><tr><td>None</td><td>Ничего</td><td>Подключение к работающей программе</td></tr></tbody></table></div>
+<p><strong>Вкладка Startup.</strong> Здесь можно убрать остановку на <code>main</code>, загрузить сразу две прошивки (загрузчик и программу), добавить свои команды GDB.</p>
+<h3 id="restart-relaunch-i-prostoy-run">Restart, Relaunch и простой Run<a aria-label="Ссылка на раздел" class="hl" href="#restart-relaunch-i-prostoy-run">#</a></h3>
+<ul><li>
+<strong>Restart</strong> начинает ту же прошивку сначала. Быстро.
+</li><li>
+<strong>Terminate and Relaunch</strong> заново собирает и прошивает.
+</li><li>
+<strong>Run</strong> (зелёная кнопка) прошивает и отпускает программу без отладки.
+</li></ul>
+<h2 id="3-upravlenie-programmoy">3. Управление программой<a aria-label="Ссылка на раздел" class="hl" href="#3-upravlenie-programmoy">#</a></h2>
+<div class="tw"><table><thead><tr><th>Клавиша</th><th>Кнопка</th><th>Что делает</th></tr></thead><tbody><tr><td>F8</td><td>Resume</td><td>Работать до следующей точки останова</td></tr><tr><td>нет</td><td>Suspend</td><td>Остановить сейчас, где бы программа ни была</td></tr><tr><td>F5</td><td>Step Into</td><td>Выполнить строку, зайти внутрь функции</td></tr><tr><td>F6</td><td>Step Over</td><td>Выполнить строку целиком, внутрь не заходить</td></tr><tr><td>F7</td><td>Step Return</td><td>Доработать функцию до конца и выйти</td></tr><tr><td>Ctrl+F2</td><td>Terminate</td><td>Закончить отладку</td></tr><tr><td>Ctrl+Alt+B</td><td>Skip All Breakpoints</td><td>Временно не замечать точки останова</td></tr></tbody></table></div>
+<p><strong>Terminate and Relaunch</strong> удобна после правки кода: пересоберёт, прошьёт и запустит заново.</p>
+<aside class="co co-note"><p>Пока программа стоит, время для неё не идёт одинаково. Процессор стоит, а таймеры и UART продолжают работать. После остановки посреди обмена по I2C или UART ошибка приёма это нормально.</p></aside>
+<h2 id="4-tochki-ostanova">4. Точки останова<a aria-label="Ссылка на раздел" class="hl" href="#4-tochki-ostanova">#</a></h2>
+<p><strong>Обычная.</strong> Двойной щелчок по левому полю редактора. На Cortex-M4 их может быть 6 одновременно, на Cortex-M7 8, на Cortex-M0+ только 4. Это ячейки в железе, поэтому запас ограничен.</p>
+<p><strong>С условием.</strong> Правый клик по точке, <strong>Breakpoint Properties...</strong>, в поле условия выражение на C: <code>level &gt; 500</code>. Процессор всё равно останавливается каждый раз, а отладчик проверяет условие и запускает его снова. Это медленно: в быстром цикле программа заметно притормозит.</p>
+<p><strong>На переменную (watchpoint).</strong> Останавливает программу, когда переменную кто-то изменил. Выделите глобальную переменную в редакторе, затем <strong>Run &gt; Toggle Watchpoint</strong>. Лучшее средство от вопроса «кто портит мою переменную».</p>
+<h3 id="tochka-kotoraya-ne-ostanavlivaet">Точка, которая не останавливает<a aria-label="Ссылка на раздел" class="hl" href="#tochka-kotoraya-ne-ostanavlivaet">#</a></h3>
+<p>В <strong>Breakpoint Properties</strong> есть ещё два полезных поля:</p>
+<ul><li>
+<strong>Ignore count: 99.</strong> Пропустить 99 проходов и остановиться на сотом. Удобно, когда ошибка случается не сразу.
+</li><li>
+<strong>Actions.</strong> Действие при попадании: напечатать значение и продолжить. Получается <code>printf</code> без изменения программы. Но процессор всё равно ненадолго останавливается.
+</li></ul>
+<h3 id="primer-lovim-porchu-peremennoy">Пример: ловим порчу переменной<a aria-label="Ссылка на раздел" class="hl" href="#primer-lovim-porchu-peremennoy">#</a></h3>
+<ol><li>
+Программа иногда меняет <code>step_ms</code> на странное число.
+</li><li>
+Ставим watchpoint на <code>step_ms</code>, тип <strong>Write</strong>.
+</li><li>
+F8. Программа остановилась.
+</li><li>
+Смотрим окно <strong>Debug</strong>: в самом верху функция, которая писала. Строка перед жёлтой стрелкой и есть виновник: остановка происходит сразу после записи.
+</li><li>
+Если это <code>memcpy</code> или чужой массив, вы нашли выход за границу. Проверьте размер.
+</li></ol>
+<p>У Cortex-M4 таких наблюдателей 4. Их же использует SWV для графиков.</p>
+<h2 id="5-kak-smotret-peremennye">5. Как смотреть переменные<a aria-label="Ссылка на раздел" class="hl" href="#5-kak-smotret-peremennye">#</a></h2>
+<div class="tw"><table><thead><tr><th>Окно</th><th>Что показывает</th><th>Когда обновляется</th></tr></thead><tbody><tr><td><strong>Variables</strong></td><td>Локальные переменные текущей функции</td><td>При остановке</td></tr><tr><td><strong>Expressions</strong></td><td>Любые выражения</td><td>При остановке</td></tr><tr><td><strong>Live Expressions</strong></td><td>Глобальные переменные</td><td>На ходу</td></tr><tr><td><strong>Registers</strong></td><td>Регистры ядра: R0–R15, xPSR</td><td>При остановке</td></tr><tr><td><strong>SFRs</strong></td><td>Регистры периферии</td><td>При остановке или на ходу</td></tr><tr><td><strong>Memory</strong></td><td>Сырые байты по адресу</td><td>При остановке</td></tr></tbody></table></div>
+<h3 id="poprobuyte-live-expressions">Попробуйте: Live Expressions<a aria-label="Ссылка на раздел" class="hl" href="#poprobuyte-live-expressions">#</a></h3>
+<ol><li>
+Соберите <code>04_exti_pwm</code>, начните отладку, нажмите F8.
+</li><li>
+В <strong>Live Expressions</strong> добавьте <code>step_ms</code> и <code>ms</code>.
+</li><li>
+Нажмите синюю кнопку на плате: <code>step_ms</code> меняется с 2 на 6.
+</li><li>
+Щёлкните значение <code>step_ms</code> и впишите 20. Светодиод сразу станет разгораться медленнее. Программу вы не останавливали и не перешивали.
+</li></ol>
+<p>Переменная должна быть <strong>глобальной</strong> или <code>static</code>: у локальной нет постоянного адреса. Чем больше строк в окне, тем реже они обновляются.</p>
+<aside class="co co-note"><p>Место для снимка: Live Expressions с переменной step_ms. Нужна подключённая плата.</p></aside>
+<h3 id="format-chisla-i-massivy">Формат числа и массивы<a aria-label="Ссылка на раздел" class="hl" href="#format-chisla-i-massivy">#</a></h3>
+<ul><li>
+Правый клик по переменной, <strong>Number Format &gt; Hex</strong> показывает её как <code>0x...</code>.
+</li><li>
+В <strong>Expressions</strong> можно писать выражения: <code>level * 100 / 1000</code>, <code>GPIOA-&gt;IDR &amp; 0x20</code>, <code>*(uint32_t*)0x0807F800</code>.
+</li><li>
+Массив по указателю: <code>*buf@16</code> покажет 16 элементов.
+</li><li>
+<code>$pc</code>, <code>$sp</code>, <code>$lr</code> это регистры ядра.
+</li></ul>
+<p><strong>Окно Memory.</strong> Впишите <code>0x20000000</code> и увидите начало RAM. Удобно, когда надо проверить, пришли ли байты в буфер. Помните про порядок: число <code>0x12345678</code> лежит как <code>78 56 34 12</code>.</p>
+<p><strong>Окно Disassembly</strong> показывает команды процессора. Кнопка <strong>Instruction Stepping Mode</strong> (i→) заставляет F5 и F6 идти по одной команде. Новичку это нужно в одном случае: посмотреть, на какой команде упал HardFault.</p>
+<h2 id="6-sfrs-registry-glazami-otladchika">6. SFRs: регистры глазами отладчика<a aria-label="Ссылка на раздел" class="hl" href="#6-sfrs-registry-glazami-otladchika">#</a></h2>
+<p>Окно <strong>SFRs</strong> показывает все регистры чипа, разложенные на поля. Это проверка для любой программы на регистрах.</p>
+<ol><li>
+Остановите программу. В поле поиска введите <code>TIM2</code>.
+</li><li>
+Раскройте <code>CCR1</code>: там текущая яркость. <code>ARR</code> равен 999, <code>PSC</code> равен 83.
+</li><li>
+Кнопки <strong>X16</strong>, <strong>X10</strong>, <strong>X2</strong> меняют систему счисления.
+</li><li>
+Измените <code>CCR1</code> вручную и посмотрите на светодиод.
+</li></ol>
+<p>Полезные приёмы:</p>
+<ul><li>
+<strong>RD</strong> перечитывает выбранный регистр принудительно.
+</li><li>
+<strong>Add as favorite...</strong> собирает нужные регистры на отдельной вкладке.
+</li><li>
+<strong>Toggle live update</strong> обновляет регистр на ходу. Для этого в настройках отладки должен быть включён live-канал.
+</li><li>
+<strong>Export view data to file</strong> сохраняет значения в текстовый файл. Сделайте два снимка, до и после, выделите их и выберите <strong>Compare With &gt; Each Other</strong>: сразу видно, какие биты изменились. Так удобно сравнить свою настройку с тем, что делает HAL.
+</li></ul>
+<aside class="co co-note"><p>Чтение некоторых регистров меняет их. Например, чтение <code>USART2-&gt;DR</code> забирает принятый байт. Если он нужен программе, не раскрывайте этот регистр в отладчике.</p></aside>
+<h3 id="primer-pochemu-ne-gorit-svetodiod">Пример: почему не горит светодиод<a aria-label="Ссылка на раздел" class="hl" href="#primer-pochemu-ne-gorit-svetodiod">#</a></h3>
+<p>Программа должна зажечь PA5, но темно. Открываем SFRs и идём от такта к ножке:</p>
+<div class="tw"><table><thead><tr><th>Что смотрим</th><th>Должно быть</th><th>Если не так</th></tr></thead><tbody><tr><td><code>RCC &gt; AHB1ENR &gt; GPIOAEN</code></td><td>1</td><td>Забыли включить такт</td></tr><tr><td><code>GPIOA &gt; MODER &gt; MODER5</code></td><td>01</td><td>Ножка не выход</td></tr><tr><td><code>GPIOA &gt; ODR &gt; ODR5</code></td><td>1</td><td>Программа не дошла до записи</td></tr><tr><td><code>GPIOA &gt; IDR &gt; IDR5</code></td><td>1</td><td><code>ODR</code> = 1, а здесь 0: ножку что-то замыкает на землю</td></tr></tbody></table></div>
+<p>Четыре строки вместо часа догадок. Такую же таблицу можно составить для любого блока: такт, режим, включение, флаг.</p>
+<p><strong>Свой файл описания.</strong> Для внешней или новой микросхемы можно подключить файл <code>.svd</code>: <strong>Properties &gt; C/C++ Build &gt; Settings</strong>, раздел с файлом CMSIS-SVD, или прямо в настройках отладки. Обычно CubeIDE выбирает его сама по имени чипа.</p>
+<h2 id="7-swv-chip-rasskazyvaet-sam">7. SWV: чип рассказывает сам<a aria-label="Ссылка на раздел" class="hl" href="#7-swv-chip-rasskazyvaet-sam">#</a></h2>
+<p><strong>SWV</strong> передаёт данные по третьему проводу, SWO, пока программа работает. Можно печатать текст, следить за переменной и мерить, где программа проводит время.</p>
+<p><strong>Есть не везде.</strong> На Cortex-M0 и M0+ (G071) этого нет. На F446 и H743 есть.</p>
+<h3 id="vklyuchenie">Включение<a aria-label="Ссылка на раздел" class="hl" href="#vklyuchenie">#</a></h3>
+<ol><li>
+<strong>Debug Configurations &gt; Debugger</strong>: интерфейс <strong>SWD</strong>, галочка <strong>Serial Wire Viewer (SWV)</strong>.
+</li><li>
+<strong>Core Clock: 84 MHz.</strong> Число должно совпадать с настоящей частотой ядра. Это причина номер один, почему SWV молчит.
+</li><li>
+Начните отладку. Откройте <strong>Window &gt; Show View &gt; SWV &gt; SWV ITM Data Console</strong>.
+</li><li>
+Кнопка <strong>Configure Trace</strong>: в <strong>ITM Stimulus Ports</strong> включите порт 0.
+</li><li>
+Красная кнопка <strong>Start Trace</strong>. Программа в этот момент должна стоять.
+</li><li>
+F8.
+</li></ol>
+<h3 id="printf-cherez-swv">printf через SWV<a aria-label="Ссылка на раздел" class="hl" href="#printf-cherez-swv">#</a></h3>
+<p>В файле <code>syscalls.c</code> замените функцию <code>_write</code>:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"stm32f4xx.h"</span>
+
+<span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">_write</span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">file</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">ptr</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-n">file</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-o">++</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-n">ITM_SendChar</span><span class="y-p">((</span><span class="y-kt">uint32_t</span><span class="y-p">)</span><span class="y-n">ptr</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">]);</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Теперь <code>printf("Hello %d\n", 5);</code> появится в окне <strong>SWV ITM Data Console</strong>. UART и PuTTY для этого не нужны. Без отладчика <code>ITM_SendChar</code> просто ничего не отправляет.</p>
+<h3 id="ostalnye-okna-swv">Остальные окна SWV<a aria-label="Ссылка на раздел" class="hl" href="#ostalnye-okna-swv">#</a></h3>
+<div class="tw"><table><thead><tr><th>Окно</th><th>Что включить в Configure Trace</th><th>Зачем</th></tr></thead><tbody><tr><td><strong>Data Trace Timeline Graph</strong></td><td>Comparator 0 и имя переменной</td><td>График переменной по времени, до 4 штук</td></tr><tr><td><strong>Exception Trace Log</strong></td><td>EXETRC</td><td>Какие прерывания приходят, как часто, сколько длятся</td></tr><tr><td><strong>Statistical Profiling</strong></td><td>PC Sampling</td><td>Какая доля времени уходит на каждую функцию</td></tr></tbody></table></div>
+<p>Провод SWO узкий. Если в журнале много <strong>Overflow</strong>, включено слишком много: оставьте одно окно и увеличьте шаг <strong>PC Sampling</strong>.</p>
+<h3 id="primer-izmeryaem-obrabotchik-preryvaniya">Пример: измеряем обработчик прерывания<a aria-label="Ссылка на раздел" class="hl" href="#primer-izmeryaem-obrabotchik-preryvaniya">#</a></h3>
+<ol><li>
+Соберите <code>04_exti_pwm</code>, включите SWV с частотой 84 МГц.
+</li><li>
+В <strong>Configure Trace</strong> оставьте только <strong>EXETRC</strong>.
+</li><li>
+Откройте <strong>SWV Exception Trace Log</strong>, нажмите <strong>Start Trace</strong>, затем F8.
+</li><li>
+Через пару секунд нажмите паузу. Вкладка <strong>Statistics</strong> покажет <code>SysTick</code> около 1000 раз в секунду.
+</li><li>
+Нажмите кнопку на плате и повторите: появится <code>EXTI15_10</code>.
+</li></ol>
+<p>Если SysTick приходит не 1000 раз, вы сразу узнали о неверной частоте.</p>
+<h3 id="primer-grafik-peremennoy">Пример: график переменной<a aria-label="Ссылка на раздел" class="hl" href="#primer-grafik-peremennoy">#</a></h3>
+<ol><li>
+<strong>Configure Trace &gt; Data Trace &gt; Comparator 0</strong>: галочка <strong>Enable</strong>, <strong>Var/Addr</strong>: <code>level</code>, <strong>Size</strong>: Word, доступ <strong>Write</strong>.
+</li><li>
+Откройте <strong>SWV Data Trace Timeline Graph</strong>.
+</li><li>
+Start Trace, F8. Должна получиться «пила»: <code>level</code> растёт до 1000 и падает.
+</li></ol>
+<p>Так удобно смотреть показания датчика или выход регулятора.</p>
+<h3 id="tri-sposoba-pechatat">Три способа печатать<a aria-label="Ссылка на раздел" class="hl" href="#tri-sposoba-pechatat">#</a></h3>
+<div class="tw"><table><thead><tr><th></th><th>UART</th><th>SWV (ITM)</th><th>Semihosting</th></tr></thead><tbody><tr><td>Что нужно</td><td>Ножка и PuTTY</td><td>Отладчик и SWO</td><td>Только отладчик</td></tr><tr><td>Скорость</td><td>Средняя</td><td>Высокая</td><td>Очень низкая: ядро останавливается</td></tr><tr><td>Работает без отладчика</td><td>Да</td><td>Да, печать пропадает</td><td><strong>Нет, программа упадёт</strong></td></tr><tr><td>Есть на G071</td><td>Да</td><td>Нет</td><td>Да</td></tr><tr><td>Когда выбирать</td><td>Почти всегда</td><td>Замеры на ходу</td><td>Разовая проверка на заводе</td></tr></tbody></table></div>
+<h2 id="8-hardfault-nayti-prichinu-za-dve-minuty">8. HardFault: найти причину за две минуты<a aria-label="Ссылка на раздел" class="hl" href="#8-hardfault-nayti-prichinu-za-dve-minuty">#</a></h2>
+<p><strong>HardFault</strong> значит, что процессор не смог выполнить команду. Частые причины: обращение по несуществующему адресу, деление на ноль, испорченный указатель на функцию.</p>
+<p>Возьмём <code>05_fault_demo</code>. В ней нарочно сделана ошибка: среднее делится на число измерений, а это число забыли задать.</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Нарочно сломанная программа для тренировки с Fault Analyzer. NUCLEO-F446RE. */</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"stm32f4xx.h"</span>
+
+<span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">samples</span><span class="y-p">;</span><span class="y-w">            </span><span class="y-cm">/* должно быть число измерений, но забыли задать */</span>
+<span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">sum</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1000</span><span class="y-p">;</span>
+<span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">average</span><span class="y-p">;</span>
+
+<span class="y-n">__attribute__</span><span class="y-p">((</span><span class="y-n">noinline</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">calc_average</span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">s</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">n</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">s</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-n">n</span><span class="y-p">;</span><span class="y-w">                     </span><span class="y-cm">/* здесь n = 0 */</span>
+<span class="y-p">}</span>
+
+<span class="y-cm">/* Без этого обработчика программа застряла бы в Default_Handler */</span>
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-n">HardFault_Handler</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">__BKPT</span><span class="y-p">(</span><span class="y-mi">0</span><span class="y-p">);</span><span class="y-w">                        </span><span class="y-cm">/* остановиться, если подключён отладчик */</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-cm">/* Без этого бита Cortex-M4 молча возвращает 0 при делении на ноль */</span>
+<span class="y-w">    </span><span class="y-n">SCB</span><span class="y-o">-&gt;</span><span class="y-n">CCR</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w"> </span><span class="y-n">SCB_CCR_DIV_0_TRP_Msk</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">average</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">calc_average</span><span class="y-p">(</span><span class="y-n">sum</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">samples</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<h3 id="shagi">Шаги<a aria-label="Ссылка на раздел" class="hl" href="#shagi">#</a></h3>
+<ol><li>
+Запустите отладку и нажмите F8. Программа остановится в <code>HardFault_Handler</code>.
+</li><li>
+Откройте <strong>Window &gt; Show View &gt; Fault Analyzer</strong>.
+</li><li>
+Прочитайте причину: <strong>Usage Fault Detected</strong>, <strong>Attempt to perform a division by zero (DIVBYZERO)</strong>.
+</li><li>
+В разделе <strong>Register Content During Fault Exception</strong> найдите <strong>PC</strong> и откройте строку кода кнопкой в этом окне.
+</li><li>
+В окне <strong>Debug</strong> посмотрите цепочку вызовов: <code>HardFault_Handler</code>, <code>calc_average</code>, <code>main</code>. Щёлкните <code>calc_average</code> и увидите <code>n = 0</code>.
+</li></ol>
+<aside class="co co-note"><p>Место для снимка: Fault Analyzer с DIVBYZERO. Нужна подключённая плата.</p></aside>
+<h3 id="kak-eto-rabotaet-vnutri">Как это работает внутри<a aria-label="Ссылка на раздел" class="hl" href="#kak-eto-rabotaet-vnutri">#</a></h3>
+<p>При ошибке процессор сам сохраняет в стек восемь регистров. Fault Analyzer только читает их и расшифровывает флаги.</p>
+<figure><img alt="Рис. 2. Кадр исключения в стеке. Схема автора курса по PM0214, раздел 2.3.7." decoding="async" height="640" loading="lazy" src="../img/6b4f66e67d8c3c.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 2. Кадр исключения в стеке. Схема автора курса по PM0214, раздел 2.3.7.</figcaption></figure>
+<p>Причину хранят регистры ядра. Значения ниже получены на этой программе в симуляторе QEMU:</p>
+<div class="tw"><table><thead><tr><th>Регистр</th><th>Значение</th><th>Расшифровка</th></tr></thead><tbody><tr><td><code>SCB-&gt;CFSR</code></td><td>0x02000000</td><td>Бит 25, DIVBYZERO: деление на ноль</td></tr><tr><td><code>SCB-&gt;HFSR</code></td><td>0x40000000</td><td>Бит 30, FORCED: обычная ошибка превратилась в HardFault, потому что её обработчик не включён</td></tr><tr><td>PC из стека</td><td>0x080002AA</td><td>Адрес команды <code>udiv</code> внутри <code>calc_average</code></td></tr></tbody></table></div>
+<p>Другие биты <code>CFSR</code>, которые вы встретите:</p>
+<div class="tw"><table><thead><tr><th>Бит</th><th>Имя</th><th>Что случилось</th></tr></thead><tbody><tr><td>1</td><td>DACCVIOL</td><td>Чтение или запись туда, куда нельзя</td></tr><tr><td>9</td><td>PRECISERR</td><td>Обращение к адресу, где ничего нет. Адрес лежит в <code>SCB-&gt;BFAR</code></td></tr><tr><td>10</td><td>IMPRECISERR</td><td>То же, но процессор заметил позже. PC указывает не на ту строку</td></tr><tr><td>16</td><td>UNDEFINSTR</td><td>Команда, которой не существует</td></tr><tr><td>17</td><td>INVSTATE</td><td>Вызов по испорченному указателю на функцию</td></tr><tr><td>24</td><td>UNALIGNED</td><td>Невыровненный адрес</td></tr></tbody></table></div>
+<p><strong>На G071 этого нет.</strong> У Cortex-M0+ нет регистра <code>CFSR</code>, есть только сам HardFault. Там смотрите PC и LR из стека. Команды деления у M0+ тоже нет: делит библиотечная функция, поэтому деление на ноль HardFault не вызовет.</p>
+<h3 id="derevo-resheniy">Дерево решений<a aria-label="Ссылка на раздел" class="hl" href="#derevo-resheniy">#</a></h3>
+<figure><img alt="Рис. 3. С чего начать поиск. Схема автора курса." decoding="async" height="688" loading="lazy" src="../img/bc71e435852c35.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 3. С чего начать поиск. Схема автора курса.</figcaption></figure>
+<h3 id="nayti-stroku-po-adresu-bez-otladchika">Найти строку по адресу без отладчика<a aria-label="Ссылка на раздел" class="hl" href="#nayti-stroku-po-adresu-bez-otladchika">#</a></h3>
+<p>Прибор у клиента напечатал <code>PC = 0x080002AA</code>. Нужен тот же <code>.elf</code>:</p>
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>arm-none-eabi-addr2line<span class="y-w"> </span>-e<span class="y-w"> </span>fault_demo.elf<span class="y-w"> </span>-f<span class="y-w"> </span>0x080002AA</code></pre></div>
+<p>Ответ: имя функции и номер строки. Поэтому <code>.elf</code> каждой выпущенной версии надо хранить.</p>
+<h3 id="svoy-obrabotchik-kotoryy-sohranyaet-prichinu">Свой обработчик, который сохраняет причину<a aria-label="Ссылка на раздел" class="hl" href="#svoy-obrabotchik-kotoryy-sohranyaet-prichinu">#</a></h3>
+<p>В готовом приборе Fault Analyzer нет. Обработчик может записать причину в RAM, которую не обнуляет код запуска, и перезагрузить чип. После старта программа печатает её. Это пример <code>11_crash_log</code>:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Прибор сам запоминает причину HardFault и печатает её после перезапуска. NUCLEO-F446RE.</span>
+<span class="y-cm"> * Нужна секция .noinit в файле .ld: код запуска её не обнуляет. */</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"stm32f4xx.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"uart.h"</span>
+
+<span class="y-k">typedef</span><span class="y-w"> </span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">magic</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">cfsr</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">pc</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">lr</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-n">crash_t</span><span class="y-p">;</span>
+<span class="y-n">__attribute__</span><span class="y-p">((</span><span class="y-n">section</span><span class="y-p">(</span><span class="y-s">".noinit"</span><span class="y-p">)))</span><span class="y-w"> </span><span class="y-k">static</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-n">crash_t</span><span class="y-w"> </span><span class="y-n">crash</span><span class="y-p">;</span>
+<span class="y-cp">#define CRASH_MAGIC 0xC0DEFA11u</span>
+
+<span class="y-cm">/* frame это восемь регистров, которые процессор сам положил в стек */</span>
+<span class="y-n">__attribute__</span><span class="y-p">((</span><span class="y-n">used</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-n">fault_save</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">frame</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">crash</span><span class="y-p">.</span><span class="y-n">cfsr</span><span class="y-w">  </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">SCB</span><span class="y-o">-&gt;</span><span class="y-n">CFSR</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">crash</span><span class="y-p">.</span><span class="y-n">lr</span><span class="y-w">    </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">frame</span><span class="y-p">[</span><span class="y-mi">5</span><span class="y-p">];</span>
+<span class="y-w">    </span><span class="y-n">crash</span><span class="y-p">.</span><span class="y-n">pc</span><span class="y-w">    </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">frame</span><span class="y-p">[</span><span class="y-mi">6</span><span class="y-p">];</span>
+<span class="y-w">    </span><span class="y-n">crash</span><span class="y-p">.</span><span class="y-n">magic</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">CRASH_MAGIC</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">NVIC_SystemReset</span><span class="y-p">();</span>
+<span class="y-p">}</span>
+
+<span class="y-cm">/* Каким стеком пользовалась программа: бит 2 в LR. 0 = MSP, 1 = PSP (задача RTOS) */</span>
+<span class="y-n">__attribute__</span><span class="y-p">((</span><span class="y-kr">naked</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-n">HardFault_Handler</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kr">__asm</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-p">(</span><span class="y-s">"tst lr, #4 </span><span class="y-se">\n</span><span class="y-s"> ite eq </span><span class="y-se">\n</span><span class="y-s"> mrseq r0, msp </span><span class="y-se">\n</span><span class="y-s"> mrsne r0, psp </span><span class="y-se">\n</span><span class="y-s"> b fault_save"</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-n">put_hex</span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">v</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">"0x"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">s</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">28</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">s</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">s</span><span class="y-w"> </span><span class="y-o">-=</span><span class="y-w"> </span><span class="y-mi">4</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-p">[</span><span class="y-mi">2</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-s">"0123456789ABCDEF"</span><span class="y-p">[(</span><span class="y-n">v</span><span class="y-w"> </span><span class="y-o">&gt;&gt;</span><span class="y-w"> </span><span class="y-n">s</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-mh">0xFu</span><span class="y-p">],</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-w"> </span><span class="y-p">};</span>
+<span class="y-w">        </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-n">t</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">"</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">uart_init</span><span class="y-p">(</span><span class="y-mi">16000000u</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">115200u</span><span class="y-p">);</span><span class="y-w">     </span><span class="y-cm">/* частота после сброса: HSI, 16 МГц */</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">crash</span><span class="y-p">.</span><span class="y-n">magic</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">CRASH_MAGIC</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">crash</span><span class="y-p">.</span><span class="y-n">magic</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w">               </span><span class="y-cm">/* показать один раз */</span>
+<span class="y-w">        </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">"</span><span class="y-se">\r\n</span><span class="y-s">Last crash: CFSR = "</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-n">put_hex</span><span class="y-p">(</span><span class="y-n">crash</span><span class="y-p">.</span><span class="y-n">cfsr</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">"            PC   = "</span><span class="y-p">);</span><span class="y-w">     </span><span class="y-n">put_hex</span><span class="y-p">(</span><span class="y-n">crash</span><span class="y-p">.</span><span class="y-n">pc</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">"            LR   = "</span><span class="y-p">);</span><span class="y-w">     </span><span class="y-n">put_hex</span><span class="y-p">(</span><span class="y-n">crash</span><span class="y-p">.</span><span class="y-n">lr</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">"</span><span class="y-se">\r\n</span><span class="y-s">First start, now making a fault</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">SCB</span><span class="y-o">-&gt;</span><span class="y-n">CCR</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w"> </span><span class="y-n">SCB_CCR_DIV_0_TRP_Msk</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">zero</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">x</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1000u</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">x</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">x</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-n">zero</span><span class="y-p">;</span><span class="y-w">                      </span><span class="y-cm">/* нарочная ошибка */</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Вывод получен в QEMU:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>First start, now making a fault
+
+Last crash: CFSR = 0x02000000
+            PC   = 0x080003E8
+            LR   = 0x080004D5</code></pre></div>
+<p>Команда <code>addr2line</code> для этого PC назвала строку <code>x = x / zero;</code> в <code>main.c</code>. То есть ошибка найдена без отладчика.</p>
+<p><strong>Как это устроено.</strong> Строки ассемблера выясняют, каким стеком пользовалась программа: главным или стеком задачи FreeRTOS. Бит 2 в <code>LR</code> это подсказка от процессора. Адрес стека уходит в <code>fault_save</code>, а в нём по порядку лежат R0–R3, R12, LR, PC и xPSR. Поэтому PC это <code>frame[6]</code>.</p>
+<p><strong>Почему данные не пропали.</strong> Сброс не стирает RAM, пока есть питание. Стирает её код запуска, но только <code>.bss</code>. Секцию <code>.noinit</code> он не знает и не трогает. Её добавляют в <code>.ld</code>, правка лежит рядом с примером. После выключения питания там мусор, поэтому нужна проверка <code>magic</code>.</p>
+<p>Пример подходит для Cortex-M4 и M7. На M0+ нет ни <code>CFSR</code>, ни команды <code>ite</code>.</p>
+<h2 id="9-podklyuchitsya-k-rabotayuschey-programme">9. Подключиться к работающей программе<a aria-label="Ссылка на раздел" class="hl" href="#9-podklyuchitsya-k-rabotayuschey-programme">#</a></h2>
+<p>Устройство зависло через два дня работы. Обычный запуск отладки сбросит чип, и улика исчезнет. Нужно подключиться без сброса.</p>
+<ol><li>
+Скопируйте конфигурацию отладки (<strong>Duplicate</strong>).
+</li><li>
+<strong>Debugger &gt; Reset behaviour: None.</strong>
+</li><li>
+<strong>Startup</strong>: снимите <strong>Download</strong> у файла <code>.elf</code>, загрузку символов оставьте. Снимите <strong>Set program counter at</strong>, <strong>Set breakpoint at</strong> и <strong>Resume</strong>.
+</li><li>
+Запустите отладку именно этой копией. Процессор остановится там, где был. Теперь можно открыть Fault Analyzer и переменные.
+</li></ol>
+<aside class="co co-note"><p>В момент подключения процессор останавливается, это изменить нельзя. Если плата управляет мотором или нагревателем, сначала подумайте, безопасно ли это.</p></aside>
+<p>Файл <code>.elf</code> должен быть от той же сборки, что записана в чип. Иначе строки не совпадут.</p>
+<h3 id="kogda-programmu-sobirali-ne-vy">Когда программу собирали не вы<a aria-label="Ссылка на раздел" class="hl" href="#kogda-programmu-sobirali-ne-vy">#</a></h3>
+<p>Есть чужой <code>.elf</code>, а проекта нет. <strong>File &gt; Import &gt; C/C++ &gt; STM32 Cortex-M Executable</strong>. Выберите файл и чип. CubeIDE создаст проект только для отладки: шаги, переменные и регистры работают, а менять код нельзя.</p>
+<h2 id="10-uprazhneniya">10. Упражнения<a aria-label="Ссылка на раздел" class="hl" href="#10-uprazhneniya">#</a></h2>
+<ol><li>
+<strong>Лёгкое.</strong> В <code>04_exti_pwm</code> поставьте точку с условием <code>level &gt; 500</code> на строку с <code>CCR1</code>.
+</li><li>
+<strong>Среднее.</strong> Поставьте watchpoint на <code>step_ms</code> и нажмите кнопку. В какой функции остановилась программа?
+</li><li>
+<strong>Сложное.</strong> В <code>05_fault_demo</code> уберите строку с <code>DIV_0_TRP</code>. Что покажет <code>average</code> и почему это хуже, чем HardFault?
+</li></ol>
+<p><strong>Ответы.</strong> 2: в <code>EXTI15_10_IRQHandler</code>. 3: без отладчика <code>average</code> будет 0, программа поедет дальше с неверным числом, и ошибка всплывёт в другом месте. Под отладчиком CubeIDE всё равно может поймать деление: галочка <strong>Exception on divide by zero</strong> на вкладке <strong>Startup</strong> включена по умолчанию.</p>
+<h2 id="11-chastye-oshibki">11. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#11-chastye-oshibki">#</a></h2>
+<div class="tw"><table><thead><tr><th>Симптом</th><th>Причина</th></tr></thead><tbody><tr><td><code>Target not found</code></td><td>Нет кабеля, занят другой программой или отключены ножки SWD. Закройте CubeProgrammer</td></tr><tr><td>Жёлтые строки прыгают в странном порядке</td><td>Включена оптимизация. Соберите Debug</td></tr><tr><td>Live Expressions не обновляются</td><td>Не включены в <strong>Debugger</strong></td></tr><tr><td>SWV пуст</td><td>Неверный Core Clock или не нажата красная кнопка</td></tr><tr><td><code>No source available</code></td><td>Остановились в библиотеке. F7, чтобы выйти</td></tr><tr><td>Под отладчиком работает, без него нет</td><td>Ждёте чего-то от отладчика: semihosting или <code>__BKPT</code></td></tr></tbody></table></div>
+<h2 id="12-chto-provereno">12. Что проверено<a aria-label="Ссылка на раздел" class="hl" href="#12-chto-provereno">#</a></h2>
+<p>Обе программы собраны без предупреждений. HardFault с показанными значениями получен в QEMU, там же проверен <code>11_crash_log</code>; смена <code>step_ms</code> по кнопке в Renode. Вариант <code>_write</code> собран, но окно SWV с ним не проверялось. Порядок действий в окнах CubeIDE взят из руководства ST, на плате эта глава не проходилась. Про watchpoint в руководстве ST отдельного раздела нет: это обычная функция Eclipse, на которой построена CubeIDE.</p>
+<h2 id="13-istochniki">13. Источники<a aria-label="Ссылка на раздел" class="hl" href="#13-istochniki">#</a></h2>
+<ul><li>
+ST, UM2609 Rev 18: запуск и настройки, стр. 144–161; управление и точки останова, стр. 163–170; Live Expressions, стр. 171–172; подключение без сброса, стр. 178–180; SWV, стр. 185–203; SFRs, стр. 203–209; Fault Analyzer, стр. 228–231
+</li><li>
+ST, PM0214: исключения и регистры CFSR, HFSR, BFAR
+</li><li>
+ST, RM0390 Rev 9, RM0444 Rev 6, RM0433 Rev 9: число аппаратных точек останова, главы об отладке
+</li></ul>
+<footer class="lf"><button type="button" class="done" data-done="m06/6.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m06/5.html"><small>Назад</small>Сборка: настройки, Debug и Release, Build Analyzer, стек</a><a class="next" href="../m06/7.html"><small>Дальше</small>Прерывания и таймер на регистрах: SysTick, EXTI, PWM</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-kak-otladchik-popadaet-vnutr-chipa">1. Как отладчик попадает внутрь чипа</a></li><li class="l2"><a href="#iz-chego-sostoit-otladka">Из чего состоит отладка</a></li><li class="l1"><a href="#2-zapusk">2. Запуск</a></li><li class="l2"><a href="#vkladka-debugger-celikom">Вкладка Debugger целиком</a></li><li class="l2"><a href="#restart-relaunch-i-prostoy-run">Restart, Relaunch и простой Run</a></li><li class="l1"><a href="#3-upravlenie-programmoy">3. Управление программой</a></li><li class="l1"><a href="#4-tochki-ostanova">4. Точки останова</a></li><li class="l2"><a href="#tochka-kotoraya-ne-ostanavlivaet">Точка, которая не останавливает</a></li><li class="l2"><a href="#primer-lovim-porchu-peremennoy">Пример: ловим порчу переменной</a></li><li class="l1"><a href="#5-kak-smotret-peremennye">5. Как смотреть переменные</a></li><li class="l2"><a href="#poprobuyte-live-expressions">Попробуйте: Live Expressions</a></li><li class="l2"><a href="#format-chisla-i-massivy">Формат числа и массивы</a></li><li class="l1"><a href="#6-sfrs-registry-glazami-otladchika">6. SFRs: регистры глазами отладчика</a></li><li class="l2"><a href="#primer-pochemu-ne-gorit-svetodiod">Пример: почему не горит светодиод</a></li><li class="l1"><a href="#7-swv-chip-rasskazyvaet-sam">7. SWV: чип рассказывает сам</a></li><li class="l2"><a href="#vklyuchenie">Включение</a></li><li class="l2"><a href="#printf-cherez-swv">printf через SWV</a></li><li class="l2"><a href="#ostalnye-okna-swv">Остальные окна SWV</a></li><li class="l2"><a href="#primer-izmeryaem-obrabotchik-preryvaniya">Пример: измеряем обработчик прерывания</a></li><li class="l2"><a href="#primer-grafik-peremennoy">Пример: график переменной</a></li><li class="l2"><a href="#tri-sposoba-pechatat">Три способа печатать</a></li><li class="l1"><a href="#8-hardfault-nayti-prichinu-za-dve-minuty">8. HardFault: найти причину за две минуты</a></li><li class="l2"><a href="#shagi">Шаги</a></li><li class="l2"><a href="#kak-eto-rabotaet-vnutri">Как это работает внутри</a></li><li class="l2"><a href="#derevo-resheniy">Дерево решений</a></li><li class="l2"><a href="#nayti-stroku-po-adresu-bez-otladchika">Найти строку по адресу без отладчика</a></li><li class="l2"><a href="#svoy-obrabotchik-kotoryy-sohranyaet-prichinu">Свой обработчик, который сохраняет причину</a></li><li class="l1"><a href="#9-podklyuchitsya-k-rabotayuschey-programme">9. Подключиться к работающей программе</a></li><li class="l2"><a href="#kogda-programmu-sobirali-ne-vy">Когда программу собирали не вы</a></li><li class="l1"><a href="#10-uprazhneniya">10. Упражнения</a></li><li class="l1"><a href="#11-chastye-oshibki">11. Частые ошибки</a></li><li class="l1"><a href="#12-chto-provereno">12. Что проверено</a></li><li class="l1"><a href="#13-istochniki">13. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

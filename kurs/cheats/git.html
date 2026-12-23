@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git и GitHub · Шпаргалки · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson cheats" data-root="../">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html" aria-current="page">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay"><aside class="side" aria-label="Все шпаргалки"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Все шпаргалки</summary><div><a class="mod" href="index.html">Шпаргалки</a><p>Команды</p><ol><li><a href="git.html" aria-current="page">Git и GitHub</a></li><li><a href="linux.html">Linux и bash</a></li><li><a href="docker.html">Docker</a></li><li><a href="windows-terminal.html">Терминал Windows</a></li><li><a href="ssh-putty.html">SSH, PuTTY и порт из Python</a></li><li><a href="gdb-flash.html">Прошивка и отладка из терминала</a></li><li><a href="cmake-gcc.html">CMake, Ninja и компилятор ARM</a></li><li><a href="zephyr-west.html">Zephyr и west</a></li></ol></div></details></aside>
+<main id="main"><article class="cheat"><header class="lh"><p class="crumb"><a href="index.html">Шпаргалки</a><span>Команды</span></p><h1>Git и GitHub</h1><p class="lead">Сохранить версию, отменить ошибку, работать с ветками и GitHub</p>
+<label class="flt"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" data-filter placeholder="Найти на этой странице" aria-label="Найти на этой странице"></label></header>
+<p class="none" hidden>На этой странице такого нет. Попробуйте <button type="button" data-search>поиск по всему курсу</button>.</p>
+<p>Самое частое собрано в первой таблице. Дальше идут карточки по задачам: найдите свою и скопируйте команду. Подробно всё разобрано в уроках: <a href="../m02/1.html">Git с нуля</a>, <a href="../m02/2.html">История и отмена</a>, <a href="../m02/3.html">GitHub</a>.</p>
+
+
+<section class="sec" id="kazhdyy-den"><h2>Каждый день</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>git status</code></td>
+<td>Что изменено и что попадёт в коммит. Начинайте с неё всегда</td>
+</tr>
+<tr class="even">
+<td><code>git diff</code></td>
+<td>Показать правки, которые ещё не добавлены</td>
+</tr>
+<tr class="odd">
+<td><code>git diff --staged</code></td>
+<td>Показать правки, которые уже добавлены и войдут в коммит</td>
+</tr>
+<tr class="even">
+<td><code>git add main.c</code></td>
+<td>Добавить файл в будущий коммит</td>
+</tr>
+<tr class="odd">
+<td><code>git add -p</code></td>
+<td>Добавить не весь файл, а выбранные куски</td>
+</tr>
+<tr class="even">
+<td><code>git commit -m "Добавлен опрос кнопки"</code></td>
+<td>Сохранить версию</td>
+</tr>
+<tr class="odd">
+<td><code>git pull</code></td>
+<td>Забрать новое с GitHub</td>
+</tr>
+<tr class="even">
+<td><code>git push</code></td>
+<td>Отправить свои коммиты на GitHub</td>
+</tr>
+<tr class="odd">
+<td><code>git log --oneline --graph --all</code></td>
+<td>История коротко, со всеми ветками</td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section>
+<section class="card" id="obychnyy-rabochiy-krug"><h3>Обычный рабочий круг</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> вы закончили кусок работы и он собирается.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>git<span class="y-w"> </span>status
+git<span class="y-w"> </span>add<span class="y-w"> </span>Core/Src/main.c<span class="y-w"> </span>Core/Inc/main.h
+git<span class="y-w"> </span>commit<span class="y-w"> </span>-m<span class="y-w"> </span><span class="y-s2">"Добавлен опрос кнопки с защитой от дребезга"</span>
+git<span class="y-w"> </span>push</code></pre></div>
+
+
+<p>Один коммит на одну мысль. Тогда любую из правок можно отменить отдельно.</p>
+
+
+</section>
+<section class="sec" id="nachalo-raboty"><h2>Начало работы</h2>
+
+
+</section>
+<section class="card" id="predstavitsya-git-odin-raz-na-kompyutere"><h3>Представиться Git (один раз на компьютере)</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> сразу после установки, иначе Git не даст сделать коммит.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>git<span class="y-w"> </span>config<span class="y-w"> </span>--global<span class="y-w"> </span>user.name<span class="y-w"> </span><span class="y-s2">"Ivan Petrov"</span>
+git<span class="y-w"> </span>config<span class="y-w"> </span>--global<span class="y-w"> </span>user.email<span class="y-w"> </span><span class="y-s2">"ivan@example.com"</span>
+git<span class="y-w"> </span>config<span class="y-w"> </span>--global<span class="y-w"> </span>init.defaultBranch<span class="y-w"> </span>main</code></pre></div>
+
+
+</section>
+<section class="card" id="nachat-hranit-gotovyy-proekt"><h3>Начать хранить готовый проект</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> проект уже есть на диске, но без Git.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-nb">cd</span><span class="y-w"> </span>/d/STM32/blink_f446
+git<span class="y-w"> </span>init
+git<span class="y-w"> </span>add<span class="y-w"> </span>.
+git<span class="y-w"> </span>commit<span class="y-w"> </span>-m<span class="y-w"> </span><span class="y-s2">"Первая версия"</span></code></pre></div>
+
+
+<p>До <code>git add .</code> положите в папку файл <code>.gitignore</code>, иначе в историю попадут файлы сборки.</p>
+
+
+</section>
+<section class="card" id="fayl-gitignore-dlya-proekta-stm32"><h3>Файл .gitignore для проекта STM32</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> в каждом проекте, до первого коммита.</p>
+
+
+<div class="code"><div class="code-h"><span>INI</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-na">Debug/</span>
+<span class="y-na">Release/</span>
+<span class="y-na">build/</span>
+<span class="y-na">*.o</span>
+<span class="y-na">*.d</span>
+<span class="y-na">*.elf</span>
+<span class="y-na">*.map</span>
+<span class="y-na">*.bin</span>
+<span class="y-na">*.hex</span>
+<span class="y-na">.metadata/</span></code></pre></div>
+
+
+<p>Файл <code>.ioc</code>, папки <code>Core</code> и <code>Drivers</code>, скрипт <code>.ld</code> храните: без них проект не собрать.</p>
+
+
+</section>
+<section class="card" id="skachat-chuzhoy-ili-svoy-proekt-s-github"><h3>Скачать чужой или свой проект с GitHub</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> проект есть на GitHub, на компьютере его ещё нет.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>git<span class="y-w"> </span>clone<span class="y-w"> </span>https://github.com/ИМЯ/ПРОЕКТ.git</code></pre></div>
+
+
+<p>Если внутри есть другие репозитории (так устроены пакеты STM32Cube), добавьте <code>--recurse-submodules</code>.</p>
+
+
+</section>
+<section class="card" id="otpravit-svoy-proekt-na-github-v-pervyy-raz"><h3>Отправить свой проект на GitHub в первый раз</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> на сайте создан пустой репозиторий, без README.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>git<span class="y-w"> </span>remote<span class="y-w"> </span>add<span class="y-w"> </span>origin<span class="y-w"> </span>https://github.com/ИМЯ/ПРОЕКТ.git
+git<span class="y-w"> </span>push<span class="y-w"> </span>-u<span class="y-w"> </span>origin<span class="y-w"> </span>main</code></pre></div>
+
+
+<p>Дальше хватит короткого <code>git push</code>.</p>
+
+
+</section>
+<section class="sec" id="otmenit-i-vernut"><h2>Отменить и вернуть</h2>
+
+
+</section>
+<section class="card" id="vybrosit-pravki-v-fayle"><h3>Выбросить правки в файле</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> испортили файл и хотите вернуть его как в последнем коммите.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>git<span class="y-w"> </span>restore<span class="y-w"> </span>Core/Src/main.c</code></pre></div>
+
+
+<p class="f f-warn"><b>Осторожно:</b> несохранённые в коммит правки пропадут, вернуть их нельзя.</p>
+
+
+</section>
+<section class="card" id="ubrat-fayl-iz-buduschego-kommita"><h3>Убрать файл из будущего коммита</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> добавили лишнее через <code>git add</code>. Сам файл не изменится.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>git<span class="y-w"> </span>restore<span class="y-w"> </span>--staged<span class="y-w"> </span>Core/Src/main.c</code></pre></div>
+
+
+</section>
+<section class="card" id="ispravit-posledniy-kommit"><h3>Исправить последний коммит</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> забыли файл или ошиблись в тексте, а <code>push</code> ещё не делали.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>git<span class="y-w"> </span>add<span class="y-w"> </span>забытый_файл.c
+git<span class="y-w"> </span>commit<span class="y-w"> </span>--amend<span class="y-w"> </span>-m<span class="y-w"> </span><span class="y-s2">"Новый текст"</span></code></pre></div>
+
+
+</section>
+<section class="card" id="otmenit-posledniy-kommit-no-ostavit-pravki"><h3>Отменить последний коммит, но оставить правки</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> закоммитили рано, <code>push</code> ещё не делали.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>git<span class="y-w"> </span>reset<span class="y-w"> </span>--soft<span class="y-w"> </span>HEAD~1</code></pre></div>
+
+
+</section>
+<section class="card" id="otmenit-kommit-kotoryy-uzhe-na-github"><h3>Отменить коммит, который уже на GitHub</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> ошибка уже отправлена. Команда создаёт новый коммит, обратный старому, историю не ломает.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>git<span class="y-w"> </span>revert<span class="y-w"> </span>НОМЕР_КОММИТА
+git<span class="y-w"> </span>push</code></pre></div>
+
+
+<p>Номер берут из <code>git log --oneline</code>, это первые 7 знаков.</p>
+
+
+</section>
+<section class="card" id="vernut-staruyu-versiyu-odnogo-fayla"><h3>Вернуть старую версию одного файла</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> раньше работало, теперь нет.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>git<span class="y-w"> </span>log<span class="y-w"> </span>--oneline<span class="y-w"> </span>--<span class="y-w"> </span>Core/Src/main.c
+git<span class="y-w"> </span>restore<span class="y-w"> </span>--source<span class="y-w"> </span>НОМЕР_КОММИТА<span class="y-w"> </span>Core/Src/main.c</code></pre></div>
+
+
+</section>
+<section class="card" id="nayti-poteryannyy-kommit"><h3>Найти «потерянный» коммит</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> сделали неудачный <code>reset</code> или удалили ветку.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>git<span class="y-w"> </span>reflog
+git<span class="y-w"> </span>switch<span class="y-w"> </span>-c<span class="y-w"> </span>spasenie<span class="y-w"> </span>НОМЕР_КОММИТА</code></pre></div>
+
+
+<p>Git помнит такие коммиты по умолчанию не меньше 30 дней.</p>
+
+
+</section>
+<section class="card" id="otlozhit-pravki-na-vremya"><h3>Отложить правки на время</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> надо срочно переключиться, а коммитить рано.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>git<span class="y-w"> </span>stash<span class="y-w"> </span>push<span class="y-w"> </span>-u<span class="y-w"> </span>-m<span class="y-w"> </span><span class="y-s2">"недоделанный UART"</span>
+git<span class="y-w"> </span>stash<span class="y-w"> </span>list
+git<span class="y-w"> </span>stash<span class="y-w"> </span>pop</code></pre></div>
+
+
+<p>Ключ <code>-u</code> прячет и новые файлы, которых в Git ещё нет.</p>
+
+
+</section>
+<section class="sec" id="vetki"><h2>Ветки</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>git branch</code></td>
+<td>Список веток, текущая со звёздочкой</td>
+</tr>
+<tr class="even">
+<td><code>git switch -c uart</code></td>
+<td>Создать ветку <code>uart</code> и перейти в неё</td>
+</tr>
+<tr class="odd">
+<td><code>git switch main</code></td>
+<td>Перейти в <code>main</code></td>
+</tr>
+<tr class="even">
+<td><code>git merge uart</code></td>
+<td>Влить <code>uart</code> в текущую ветку</td>
+</tr>
+<tr class="odd">
+<td><code>git branch -d uart</code></td>
+<td>Удалить влитую ветку</td>
+</tr>
+<tr class="even">
+<td><code>git push -u origin uart</code></td>
+<td>Отправить новую ветку на GitHub</td>
+</tr>
+<tr class="odd">
+<td><code>git push origin --delete uart</code></td>
+<td>Удалить ветку на GitHub</td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section>
+<section class="card" id="sdelat-novuyu-funkciyu-v-otdelnoy-vetke"><h3>Сделать новую функцию в отдельной ветке</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> пробуете то, что может сломать рабочую прошивку.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>git<span class="y-w"> </span>switch<span class="y-w"> </span>-c<span class="y-w"> </span>uart
+git<span class="y-w"> </span>add<span class="y-w"> </span>.
+git<span class="y-w"> </span>commit<span class="y-w"> </span>-m<span class="y-w"> </span><span class="y-s2">"Вывод в UART"</span>
+git<span class="y-w"> </span>switch<span class="y-w"> </span>main
+git<span class="y-w"> </span>merge<span class="y-w"> </span>uart
+git<span class="y-w"> </span>branch<span class="y-w"> </span>-d<span class="y-w"> </span>uart</code></pre></div>
+
+
+</section>
+<section class="card" id="razobrat-konflikt"><h3>Разобрать конфликт</h3>
+
+
+<p class="f f-when">Когда нужно: <code>merge</code> или <code>pull</code> написал CONFLICT.</p>
+
+
+<div class="code out"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+HAL_Delay(500);
+=======
+HAL_Delay(100);
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; uart</code></pre></div>
+
+
+<p>Оставьте нужный вариант, удалите три строки-метки и завершите слияние:</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>git<span class="y-w"> </span>add<span class="y-w"> </span>Core/Src/main.c
+git<span class="y-w"> </span>commit</code></pre></div>
+
+
+<p>Передумали и хотите вернуть всё как было до слияния: <code>git merge --abort</code>.</p>
+
+
+</section>
+<section class="sec" id="nayti"><h2>Найти</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>git log -p -- main.c</code></td>
+<td>История файла вместе с правками</td>
+</tr>
+<tr class="even">
+<td><code>git log --grep="UART"</code></td>
+<td>Коммиты, где в тексте есть слово UART</td>
+</tr>
+<tr class="odd">
+<td><code>git log -S"HAL_ADC_Start"</code></td>
+<td>Коммиты, где это слово появилось или исчезло в коде</td>
+</tr>
+<tr class="even">
+<td><code>git blame main.c</code></td>
+<td>Кто и когда менял каждую строку</td>
+</tr>
+<tr class="odd">
+<td><code>git show НОМЕР</code></td>
+<td>Что было в коммите</td>
+</tr>
+<tr class="even">
+<td><code>git grep "TODO"</code></td>
+<td>Поиск по файлам проекта</td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section>
+<section class="card" id="nayti-kommit-kotoryy-slomal-proshivku"><h3>Найти коммит, который сломал прошивку</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> месяц назад работало, теперь нет. Git делит историю пополам, вы каждый раз говорите, хорошая версия или плохая.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>git<span class="y-w"> </span>bisect<span class="y-w"> </span>start
+git<span class="y-w"> </span>bisect<span class="y-w"> </span>bad
+git<span class="y-w"> </span>bisect<span class="y-w"> </span>good<span class="y-w"> </span>НОМЕР_РАБОЧЕГО_КОММИТА</code></pre></div>
+
+
+<p>Проверили версию, ответили <code>git bisect good</code> или <code>git bisect bad</code>, и так до ответа. В конце <code>git bisect reset</code>.</p>
+
+
+</section>
+<section class="sec" id="versii-i-github"><h2>Версии и GitHub</h2>
+
+
+</section>
+<section class="card" id="pometit-versiyu-proshivki"><h3>Пометить версию прошивки</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> прошивка ушла в прибор и должна находиться по номеру.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>git<span class="y-w"> </span>tag<span class="y-w"> </span>-a<span class="y-w"> </span>v1.0<span class="y-w"> </span>-m<span class="y-w"> </span><span class="y-s2">"Первая рабочая версия"</span>
+git<span class="y-w"> </span>push<span class="y-w"> </span>origin<span class="y-w"> </span>v1.0</code></pre></div>
+
+
+</section>
+<section class="card" id="obnovit-svoyu-kopiyu-chuzhogo-proekta-fork"><h3>Обновить свою копию чужого проекта (fork)</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> автор ушёл вперёд, ваша копия отстала.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>git<span class="y-w"> </span>remote<span class="y-w"> </span>add<span class="y-w"> </span>upstream<span class="y-w"> </span>https://github.com/АВТОР/ПРОЕКТ.git
+git<span class="y-w"> </span>fetch<span class="y-w"> </span>upstream
+git<span class="y-w"> </span>switch<span class="y-w"> </span>main
+git<span class="y-w"> </span>merge<span class="y-w"> </span>upstream/main
+git<span class="y-w"> </span>push</code></pre></div>
+
+
+</section>
+<section class="card" id="ubrat-fayl-iz-git-no-ostavit-na-diske"><h3>Убрать файл из Git, но оставить на диске</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> в историю попала папка <code>Debug</code>.</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>git<span class="y-w"> </span>rm<span class="y-w"> </span>-r<span class="y-w"> </span>--cached<span class="y-w"> </span>Debug
+git<span class="y-w"> </span>commit<span class="y-w"> </span>-m<span class="y-w"> </span><span class="y-s2">"Debug убран из Git"</span></code></pre></div>
+
+
+<p>После этого добавьте <code>Debug/</code> в <code>.gitignore</code>.</p>
+
+
+</section>
+<section class="sec" id="chastye-soobscheniya"><h2>Частые сообщения</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Сообщение</th>
+<th>Что значит и что делать</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>not a git repository</code></td>
+<td>Вы не в папке проекта. Перейдите в неё через <code>cd</code></td>
+</tr>
+<tr class="even">
+<td><code>nothing to commit, working tree clean</code></td>
+<td>Всё сохранено, делать нечего</td>
+</tr>
+<tr class="odd">
+<td><code>rejected ... fetch first</code></td>
+<td>На GitHub есть то, чего нет у вас. Сначала <code>git pull</code>, потом <code>git push</code></td>
+</tr>
+<tr class="even">
+<td><code>Please tell me who you are</code></td>
+<td>Не заданы имя и почта, см. карточку «Представиться Git»</td>
+</tr>
+<tr class="odd">
+<td><code>detached HEAD</code></td>
+<td>Вы смотрите старую версию. Вернуться: <code>git switch main</code></td>
+</tr>
+<tr class="even">
+<td><code>LF will be replaced by CRLF</code></td>
+<td>Предупреждение о концах строк, на прошивку не влияет</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p class="f f-warn">Осторожно: <code>git reset --hard</code> и <code>git push --force</code> удаляют работу. Перед ними сделайте запасную ветку: <code>git branch zapas</code>. Пароли и ключи Wi-Fi в Git не храните: из истории их трудно убрать.</p>
+
+
+<p class="f f-ok"><b>Проверено:</b> команды выполнены на настоящем репозитории с Git 2.43, вместо сервера GitHub был локальный репозиторий.</p>
+
+
+</section></article></main><aside class="toc" aria-label="Содержание"><p>На странице</p><ol><li class="l1"><a href="#kazhdyy-den">Каждый день</a></li><li class="l2"><a href="#obychnyy-rabochiy-krug">Обычный рабочий круг</a></li><li class="l1"><a href="#nachalo-raboty">Начало работы</a></li><li class="l2"><a href="#predstavitsya-git-odin-raz-na-kompyutere">Представиться Git (один раз на компьютере)</a></li><li class="l2"><a href="#nachat-hranit-gotovyy-proekt">Начать хранить готовый проект</a></li><li class="l2"><a href="#fayl-gitignore-dlya-proekta-stm32">Файл .gitignore для проекта STM32</a></li><li class="l2"><a href="#skachat-chuzhoy-ili-svoy-proekt-s-github">Скачать чужой или свой проект с GitHub</a></li><li class="l2"><a href="#otpravit-svoy-proekt-na-github-v-pervyy-raz">Отправить свой проект на GitHub в первый раз</a></li><li class="l1"><a href="#otmenit-i-vernut">Отменить и вернуть</a></li><li class="l2"><a href="#vybrosit-pravki-v-fayle">Выбросить правки в файле</a></li><li class="l2"><a href="#ubrat-fayl-iz-buduschego-kommita">Убрать файл из будущего коммита</a></li><li class="l2"><a href="#ispravit-posledniy-kommit">Исправить последний коммит</a></li><li class="l2"><a href="#otmenit-posledniy-kommit-no-ostavit-pravki">Отменить последний коммит, но оставить правки</a></li><li class="l2"><a href="#otmenit-kommit-kotoryy-uzhe-na-github">Отменить коммит, который уже на GitHub</a></li><li class="l2"><a href="#vernut-staruyu-versiyu-odnogo-fayla">Вернуть старую версию одного файла</a></li><li class="l2"><a href="#nayti-poteryannyy-kommit">Найти «потерянный» коммит</a></li><li class="l2"><a href="#otlozhit-pravki-na-vremya">Отложить правки на время</a></li><li class="l1"><a href="#vetki">Ветки</a></li><li class="l2"><a href="#sdelat-novuyu-funkciyu-v-otdelnoy-vetke">Сделать новую функцию в отдельной ветке</a></li><li class="l2"><a href="#razobrat-konflikt">Разобрать конфликт</a></li><li class="l1"><a href="#nayti">Найти</a></li><li class="l2"><a href="#nayti-kommit-kotoryy-slomal-proshivku">Найти коммит, который сломал прошивку</a></li><li class="l1"><a href="#versii-i-github">Версии и GitHub</a></li><li class="l2"><a href="#pometit-versiyu-proshivki">Пометить версию прошивки</a></li><li class="l2"><a href="#obnovit-svoyu-kopiyu-chuzhogo-proekta-fork">Обновить свою копию чужого проекта (fork)</a></li><li class="l2"><a href="#ubrat-fayl-iz-git-no-ostavit-na-diske">Убрать файл из Git, но оставить на диске</a></li><li class="l1"><a href="#chastye-soobscheniya">Частые сообщения</a></li></ol></aside></div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

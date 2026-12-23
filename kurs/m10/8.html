@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10.8 Режимы сна и работа от батареи · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="10.8 Режимы сна и работа от батареи">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">10 Все блоки STM32</a><p>Уровень 1: основы</p><ol><li data-l="m10/1.html"><a href="../m10/1.html"><span>10.1</span>Карта возможностей: что умеют F446RE, G071RB и H743ZI2</a></li><li data-l="m10/2.html"><a href="../m10/2.html"><span>10.2</span>Сторожевые таймеры IWDG и WWDG, причина сброса</a></li><li data-l="m10/3.html"><a href="../m10/3.html"><span>10.3</span>RTC: часы, календарь, будильник, резервные регистры</a></li><li data-l="m10/5.html"><a href="../m10/5.html"><span>10.5</span>CRC, случайные числа и номер чипа</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m10/4.html"><a href="../m10/4.html"><span>10.4</span>ЦАП: напряжение и синус</a></li><li data-l="m10/6.html"><a href="../m10/6.html"><span>10.6</span>Захват таймера: частота и длительность импульса</a></li><li data-l="m10/7.html"><a href="../m10/7.html"><span>10.7</span>Таймер в режиме энкодера</a></li><li data-l="m10/8.html"><a href="../m10/8.html" aria-current="page"><span>10.8</span>Режимы сна и работа от батареи</a></li><li data-l="m10/9.html"><a href="../m10/9.html"><span>10.9</span>Компаратор, опорное напряжение и операционный усилитель</a></li><li class="soon"><div><span>10.10</span>Своя запись во flash: настройки без внешней памяти</div></li><li class="soon"><div><span>10.11</span>Таймеры TIM1 и TIM8: пары выходов, мёртвое время, аварийный вход</div></li><li class="soon"><div><span>10.12</span>CAN и CAN FD: контроллер, скорость, фильтры</div></li><li class="soon"><div><span>10.13</span>USB: виртуальный COM-порт</div></li><li class="soon"><div><span>10.14</span>SDIO и SDMMC: карта памяти на четырёх линиях</div></li><li class="soon"><div><span>10.15</span>FPU и DSP: фильтр и спектр</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>10.16</span>I2S и SAI: цифровой звук</div></li><li class="soon"><div><span>10.17</span>Quad-SPI: внешняя flash как своя память</div></li><li class="soon"><div><span>10.18</span>Встроенный загрузчик ST: прошивка по UART</div></li><li class="soon"><div><span>10.19</span>MPU: защита памяти</div></li><li class="soon"><div><span>10.20</span>Option bytes, защита от чтения, BOR и PVD</div></li><li class="soon"><div><span>10.21</span>Ethernet на NUCLEO-H743ZI2</div></li><li class="soon"><div><span>10.22</span>Особые блоки: DMA2D, LTDC, JPEG, DCMI, FMC, HRTIM, DFSDM, MDMA, HSEM, UCPD, CEC, SPDIF</div></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">Все блоки STM32</a><span>10.8</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>25 мин чтения</span></p>
+<h1>Режимы сна и работа от батареи</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Урок 3.2 (прерывания EXTI) и урок <a href="../m10/3.html">10.3</a> (часы RTC)</dd></div><div><dt>Что у вас будет в конце</dt><dd>Программа, которая спит, просыпается каждые 10 секунд и может работать от батареек больше года</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE. Раздел 10: что меняется на G071RB и H743ZI2</dd></div><div><dt>Что купить</dt><dd>Ничего. Если есть мультиметр с пределом мкА, измерите ток сами</dd></div><div><dt>Что проверено</dt><dd>Код собран для трёх плат. Для F446RE в симуляторе Renode проверены Sleep, Stop и будильник RTC. Вход в Standby виден, а запуск программы после него симулятор не показывает. Примеры 4 и 5 только собраны. Токи взяты из документации ST, на настоящей плате ничего не измерялось</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-zachem-chipu-spat">1. Зачем чипу спать</a></li><li class="l2"><a href="#1-1-kuda-uhodit-tok">1.1. Куда уходит ток</a></li><li class="l1"><a href="#2-tri-glavnyh-rezhima">2. Три главных режима</a></li><li class="l2"><a href="#2-1-kakoy-rezhim-vybrat">2.1. Какой режим выбрать</a></li><li class="l2"><a href="#2-2-nastroyki-rezhima-stop">2.2. Настройки режима Stop</a></li><li class="l1"><a href="#3-kak-processor-zasypaet">3. Как процессор засыпает</a></li><li class="l2"><a href="#3-1-systick-ne-dast-usnut">3.1. SysTick не даст уснуть</a></li><li class="l2"><a href="#3-2-posle-stop-nado-vernut-chastotu">3.2. После Stop надо вернуть частоту</a></li><li class="l1"><a href="#4-podklyuchenie">4. Подключение</a></li><li class="l2"><a href="#4-1-kak-izmerit-tok-chipa">4.1. Как измерить ток чипа</a></li><li class="l1"><a href="#5-nastroyka-v-cubemx">5. Настройка в CubeMX</a></li><li class="l1"><a href="#6-primer-1-sravnivaem-rezhimy">6. Пример 1: сравниваем режимы</a></li><li class="l2"><a href="#6-1-chto-legko-propustit">6.1. Что легко пропустить</a></li><li class="l1"><a href="#7-primer-2-datchik-na-batareyke">7. Пример 2: датчик на батарейке</a></li><li class="l2"><a href="#7-1-schitaem-srok-sluzhby-batarei">7.1. Считаем срок службы батареи</a></li><li class="l2"><a href="#7-2-chto-sdelat-s-nozhkami">7.2. Что сделать с ножками</a></li><li class="l1"><a href="#8-primer-3-standby-i-pamyat">8. Пример 3: Standby и память</a></li><li class="l1"><a href="#9-lptim-i-lpuart-rabota-vo-sne">9. LPTIM и LPUART: работа во сне</a></li><li class="l2"><a href="#9-1-lptim-primer-4">9.1. LPTIM, пример 4</a></li><li class="l2"><a href="#9-2-lpuart-primer-5">9.2. LPUART, пример 5</a></li><li class="l1"><a href="#10-chto-menyaetsya-na-drugih-platah">10. Что меняется на других платах</a></li><li class="l1"><a href="#11-funkcii-hal">11. Функции HAL</a></li><li class="l1"><a href="#12-chastye-oshibki">12. Частые ошибки</a></li><li class="l1"><a href="#13-ne-rabotaet-chto-proverit">13. Не работает: что проверить</a></li><li class="l1"><a href="#14-zadaniya">14. Задания</a></li><li class="l1"><a href="#15-istochniki">15. Источники</a></li></ol></details>
+<h2 id="1-zachem-chipu-spat"><span id="b-s1"></span>1. Зачем чипу спать<a aria-label="Ссылка на раздел" class="hl" href="#1-zachem-chipu-spat">#</a></h2>
+<p>Датчик температуры в саду измеряет раз в 10 секунд. Само измерение длится 20 миллисекунд. Остальные 99,8 % времени процессор крутит пустой цикл <code>HAL_Delay()</code> и при этом тратит почти столько же, сколько при работе.</p>
+<p>F446RE на 84 МГц берёт около 13 мА. Две батарейки AA по 2000 мА·ч проживут 2000 / 13 = 154 часа, это шесть дней. Если между измерениями спать, те же батарейки проживут больше года. Расчёт есть в разделе 7.</p>
+<h3 id="1-1-kuda-uhodit-tok">1.1. Куда уходит ток<a aria-label="Ссылка на раздел" class="hl" href="#1-1-kuda-uhodit-tok">#</a></h3>
+<p>Внутри чипа миллионы транзисторов. Каждый раз, когда транзистор переключается, он перезаряжает крошечную ёмкость. Чем чаще переключения, тем больше ток. Поэтому есть три способа тратить меньше.</p>
+<ul><li>
+<strong>Остановить такты.</strong> Нет тактов, нет переключений. Данные в памяти при этом целы.
+</li><li>
+<strong>Снизить частоту или напряжение ядра.</strong> Ток станет меньше, но и работа займёт больше времени.
+</li><li>
+<strong>Снять питание с части чипа.</strong> Тогда исчезает и утечка, то есть ток через закрытые транзисторы. Но пропадает и память.
+</li></ul>
+<p>Режимы сна отличаются тем, что именно остановлено и что обесточено.</p>
+<h2 id="2-tri-glavnyh-rezhima"><span id="b-s3"></span>2. Три главных режима<a aria-label="Ссылка на раздел" class="hl" href="#2-tri-glavnyh-rezhima">#</a></h2>
+<figure><img alt="Что работает в каждом режиме F446RE" decoding="async" height="636" loading="lazy" src="../img/3831a3c5a31806.webp" style="max-width:min(100%,725px)" width="1549"/><figcaption>Рис. 10.8.1. Что работает в каждом режиме F446RE<br/>Источник: схема автора курса по RM0390, раздел 5.3</figcaption></figure>
+<p><strong>Sleep.</strong> Стоит только процессор. Таймеры, UART, DMA работают. Будит любое прерывание, за 6 тактов.</p>
+<p><strong>Stop.</strong> Стоят все быстрые такты, PLL и HSI выключены. Память и регистры целы, поэтому программа продолжится с того же места. Работают RTC и независимый сторож IWDG. Будит прерывание EXTI: ножка, RTC и некоторые другие блоки.</p>
+<p><strong>Standby.</strong> Питание ядра снято. Память и почти все регистры потеряны. После пробуждения программа начинается с начала, как после сброса. Живы RTC и 20 регистров backup.</p>
+<p class="tcap">Таблица 10.8.1. Режимы сна F446RE</p>
+<div class="tw"><table><thead><tr><th>Режим</th><th>Ток, типично</th><th>Пробуждение</th><th>Кто будит</th><th>Что после</th></tr></thead><tbody><tr><td>Sleep</td><td>6,2 мА</td><td>6 тактов</td><td>Любое прерывание</td><td>Программа идёт дальше</td></tr><tr><td>Stop</td><td>0,15 мА</td><td>21 мкс</td><td>EXTI: ножки, RTC</td><td>Идёт дальше, но от HSI</td></tr><tr><td>Standby</td><td>2,0 мкА, с RTC 3,3 мкА</td><td>325 мкс</td><td>WKUP, RTC, NRST, IWDG</td><td>Программа с начала</td></tr></tbody></table></div>
+<p>Это значения при 25 °C. Для Sleep взята частота около 84 МГц и выключенные блоки. В жару утечка растёт, и Stop может потреблять в несколько раз больше. Для расчёта готового прибора смотрите столбец Max в документации.</p>
+<figure><img alt="Ток трёх чипов в разных режимах" decoding="async" height="900" loading="lazy" src="../img/e30f1d9c9bc5d2.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 10.8.2. Ток трёх чипов в разных режимах<br/>Источник: график автора курса, данные из DS10693, DS12232, DS12110</figcaption></figure>
+<aside class="co co-note"><p class="co-t">К сведению. Как читать график</p><p>Шкала необычная: каждая линия сетки в 10 раз больше предыдущей. На обычной шкале полоски Standby просто не было бы видно.</p></aside>
+<h3 id="2-1-kakoy-rezhim-vybrat">2.1. Какой режим выбрать<a aria-label="Ссылка на раздел" class="hl" href="#2-1-kakoy-rezhim-vybrat">#</a></h3>
+<ul><li>
+Нужны работающие UART, таймер или DMA: <strong>Sleep</strong>.
+</li><li>
+Нужно продолжить с того же места и просыпаться часто: <strong>Stop</strong>. С него удобно начинать.
+</li><li>
+Просыпаться редко, а хранить надо пару чисел: <strong>Standby</strong>.
+</li></ul>
+<h3 id="2-2-nastroyki-rezhima-stop">2.2. Настройки режима Stop<a aria-label="Ссылка на раздел" class="hl" href="#2-2-nastroyki-rezhima-stop">#</a></h3>
+<p>Внутри чипа есть регулятор. Он делает из 3,3 В примерно 1,2 В для ядра. Регулятор и сам потребляет ток, поэтому на время сна его переводят в экономный режим. Флеш-память тоже можно усыпить.</p>
+<p class="tcap">Таблица 10.8.2. Варианты Stop на F446RE</p>
+<div class="tw"><table><thead><tr><th>Настройка</th><th>Ток</th><th>Цена</th></tr></thead><tbody><tr><td><code>PWR_MAINREGULATOR_ON</code></td><td>0,234 мА</td><td>Самое быстрое пробуждение, 13 мкс</td></tr><tr><td><code>PWR_LOWPOWERREGULATOR_ON</code></td><td>0,15 мА</td><td>21 мкс. Так сделано в уроке</td></tr><tr><td>То же и <code>HAL_PWREx_EnableFlashPowerDown()</code></td><td>0,121 мА</td><td>Ещё дольше: надо разбудить флеш</td></tr><tr><td>Under-drive, <code>HAL_PWREx_EnterUnderDriveSTOPMode()</code></td><td>0,055 мА</td><td>Самое долгое пробуждение</td></tr></tbody></table></div>
+<h2 id="3-kak-processor-zasypaet"><span id="b-s6"></span>3. Как процессор засыпает<a aria-label="Ссылка на раздел" class="hl" href="#3-kak-processor-zasypaet">#</a></h2>
+<p>Для сна у ядра Cortex-M есть команда <strong>WFI</strong>, «ждать прерывания». На ней процессор останавливается. Режим зависит от двух битов, которые заранее ставит HAL:</p>
+<ul><li>
+<strong>SLEEPDEEP</strong> в регистре SCR ядра. 0 означает Sleep, 1 означает глубокий сон.
+</li><li>
+<strong>PDDS</strong> в регистре PWR_CR. При глубоком сне 0 выбирает Stop, 1 выбирает Standby.
+</li></ul>
+<p>Есть похожая команда <strong>WFE</strong>, «ждать события». Её будит событие, и обработчик прерывания не нужен. Для начала берите WFI.</p>
+<h3 id="3-1-systick-ne-dast-usnut">3.1. SysTick не даст уснуть<a aria-label="Ссылка на раздел" class="hl" href="#3-1-systick-ne-dast-usnut">#</a></h3>
+<p>HAL каждую миллисекунду получает прерывание SysTick. В режиме Sleep оно разбудит процессор через 1 мс. Поэтому перед сном вызываем <code>HAL_SuspendTick()</code>, а после <code>HAL_ResumeTick()</code>. Пока SysTick остановлен, <code>HAL_GetTick()</code> не растёт. Время сна эта функция не учитывает, для него нужен RTC.</p>
+<h3 id="3-2-posle-stop-nado-vernut-chastotu">3.2. После Stop надо вернуть частоту<a aria-label="Ссылка на раздел" class="hl" href="#3-2-posle-stop-nado-vernut-chastotu">#</a></h3>
+<figure><img alt="Что происходит при пробуждении из Stop" decoding="async" height="617" loading="lazy" src="../img/79e1ee6af802f3.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 10.8.3. Что происходит при пробуждении из Stop<br/>Источник: схема автора курса</figcaption></figure>
+<p>В режиме Stop PLL выключен. После пробуждения чип работает прямо от HSI, у F446 это 16 МГц. Таймеры и UART настроены на 84 МГц, поэтому всё пойдёт в пять раз медленнее, а в PuTTY появится мусор. Первой строкой после сна заново включаем PLL.</p>
+<div class="code"><div class="code-h"><span>main.c: сон Stop</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">Sleep_Stop</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-n">HAL_SuspendTick</span><span class="y-p">();</span><span class="y-w">                           </span><span class="y-cm">/* иначе SysTick разбудит через 1 мс */</span>
+<span class="y-w">  </span><span class="y-n">HAL_PWR_EnterSTOPMode</span><span class="y-p">(</span><span class="y-n">PWR_LOWPOWERREGULATOR_ON</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">PWR_STOPENTRY_WFI</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-cm">/* здесь чип уже проснулся, но работает от HSI: PLL во сне выключен */</span>
+<span class="y-w">  </span><span class="y-n">Board_ClockInit</span><span class="y-p">();</span>
+<span class="y-w">  </span><span class="y-n">HAL_ResumeTick</span><span class="y-p">();</span>
+<span class="y-p">}</span></code></pre></div>
+<p><code>Board_ClockInit()</code> это та же настройка тактирования, что при старте. В проекте CubeMX она называется <code>SystemClock_Config()</code>.</p>
+<p>Обработчик прерывания выполняется раньше, чем <code>Board_ClockInit()</code>, то есть ещё на 16 МГц. Поэтому не печатайте из обработчика, а только ставьте флаг.</p>
+<h2 id="4-podklyuchenie"><span id="b-s9"></span>4. Подключение<a aria-label="Ссылка на раздел" class="hl" href="#4-podklyuchenie">#</a></h2>
+<p>Для примеров проводов не нужно. Хватит кабеля USB, синей кнопки и PuTTY на 115200.</p>
+<figure id="p-5da952a5"><img alt="NUCLEO-F446RE. Перемычка JP6 подписана IDD" data-kind="jpg" decoding="async" height="600" loading="lazy" src="../img/5da952a5f6d7b2.webp" style="max-width:min(100%,317px)" width="600"/><figcaption>Рис. 10.8.4. NUCLEO-F446RE. Перемычка JP6 подписана IDD<br/>Источник: <a href="https://docs.zephyrproject.org/latest/boards/st/nucleo_f446re/doc/index.html" rel="noopener noreferrer" target="_blank">документация Zephyr Project</a>, Apache-2.0</figcaption></figure>
+<h3 id="4-1-kak-izmerit-tok-chipa">4.1. Как измерить ток чипа<a aria-label="Ссылка на раздел" class="hl" href="#4-1-kak-izmerit-tok-chipa">#</a></h3>
+<p>Ток всей платы мерить бесполезно: ST-LINK и светодиод питания возьмут больше самого чипа. На плате есть перемычка <strong>IDD</strong>. Через неё идёт питание только STM32.</p>
+<figure><img alt="Мультиметр вместо перемычки" decoding="async" height="479" loading="lazy" src="../img/82cea7a032e864.webp" style="max-width:min(100%,680px)" width="1417"/><figcaption>Рис. 10.8.5. Мультиметр вместо перемычки<br/>Источник: схема автора курса</figcaption></figure>
+<p class="tcap">Таблица 10.8.3. Как подключить мультиметр</p>
+<div class="tw"><table><thead><tr><th>Щуп</th><th>Куда</th><th>Замечание</th></tr></thead><tbody><tr><td>Красный, гнездо мА/мкА</td><td>Контакт JP6 со стороны питания</td><td>Если перепутать щупы, на экране будет минус. Это не страшно</td></tr><tr><td>Чёрный, гнездо COM</td><td>Другой контакт JP6</td><td>Пока цепь разорвана, чип без питания</td></tr></tbody></table></div>
+<ol><li>
+Отключите USB. Снимите перемычку JP6 и спрячьте, она мелкая.
+</li><li>
+Поставьте мультиметр на постоянный ток, предел мА. Подключите щупы.
+</li><li>
+Подключите USB. Программа запустится, прибор покажет единицы или десятки мА.
+</li><li>
+В примере 1 нажмите в PuTTY <code>2</code>. Когда чип уснёт, переключите предел на мкА.
+</li><li>
+Перед пробуждением верните предел мА. На пределе мкА сопротивление прибора большое, и чипу может не хватить напряжения.
+</li></ol>
+<aside class="co co-warn"><p class="co-t">Осторожно. Не вставляйте щупы в гнездо тока, когда меряете напряжение</p><p>В режиме тока прибор почти замыкает щупы между собой. Если приложить их к питанию и земле, сгорит предохранитель прибора или дорожка платы.</p></aside>
+<p>На G071RB это перемычка <strong>JP3</strong>, на H743ZI2 <strong>JP4</strong>. На H743ZI2 через JP4 питаются ещё микросхема Ethernet и преобразователи уровней, поэтому прибор покажет больше, чем в документации на чип.</p>
+<h2 id="5-nastroyka-v-cubemx"><span id="b-s11"></span>5. Настройка в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#5-nastroyka-v-cubemx">#</a></h2>
+<ol><li>
+<strong>System Core → SYS</strong>: оставьте Debug Serial Wire. Без этого плату в глубоком сне будет трудно прошить.
+</li><li>
+<strong>System Core → GPIO → PC13</strong>: <code>GPIO_EXTI13</code>, спадающий фронт. Во вкладке NVIC включите EXTI15_10.
+</li><li>
+<strong>Timers → RTC</strong>: включите Activate Clock Source и Internal WakeUp. Wake Up Clock: <code>1 Hz</code>, Wake Up Counter: 9. Счёт идёт с нуля, поэтому 9 означает 10 секунд.
+</li><li>
+<strong>RCC → LSE</strong>: Crystal. На вкладке Clock Configuration выберите LSE для RTC.
+</li><li>
+В NVIC включите прерывание RTC wake-up.
+</li></ol>
+<p>Сами функции сна CubeMX не вызывает. Их пишете вы.</p>
+<h2 id="6-primer-1-sravnivaem-rezhimy"><span id="b-s12"></span>6. Пример 1: сравниваем режимы<a aria-label="Ссылка на раздел" class="hl" href="#6-primer-1-sravnivaem-rezhimy">#</a></h2>
+<p>Нажмите в PuTTY 1, 2 или 3. Чип уснёт, светодиод погаснет. Синяя кнопка его разбудит.</p>
+<div class="code"><div class="code-h"><span>main.c: ждём именно кнопку</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">    </span><span class="y-n">pressed</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">pressed</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0U</span><span class="y-p">)</span><span class="y-w">          </span><span class="y-cm">/* разбудила не кнопка: спим дальше */</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">      </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">key</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-sc">'1'</span><span class="y-p">)</span><span class="y-w">      </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">Sleep_Light</span><span class="y-p">();</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">      </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">key</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-sc">'2'</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">Sleep_Stop</span><span class="y-p">();</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">      </span><span class="y-k">else</span><span class="y-w">                 </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">Sleep_Standby</span><span class="y-p">();</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-p">}</span></code></pre></div>
+<p>Почему цикл? Разбудить может любое разрешённое прерывание. Проснувшись, программа проверяет причину. Если это не кнопка, она ложится снова.</p>
+<div class="code out"><div class="code-h"><span>Вывод в терминале (симулятор, F446RE)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>NUCLEO-F446RE, урок 10.8, пример 1
+1 = Sleep, 2 = Stop, 3 = Standby. Разбудить: синяя кнопка
+Засыпаю, режим 1
+Проснулся, продолжаю с того же места
+Засыпаю, режим 2
+Проснулся, продолжаю с того же места
+Засыпаю, режим 3</code></pre></div>
+<p>После Standby на настоящей плате должна появиться строка «Проснулся из Standby, программа началась заново». Программа узнаёт об этом по флагу <code>PWR_FLAG_SB</code>.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Кнопка на F446RE будит при отпускании</p><p>Из Standby будят только особые ножки WKUP. PC13 одна из них. У F446 она реагирует только на переход с 0 на 1. Нажатая кнопка даёт 0, поэтому чип проснётся, когда вы её отпустите.</p></aside>
+<h3 id="6-1-chto-legko-propustit">6.1. Что легко пропустить<a aria-label="Ссылка на раздел" class="hl" href="#6-1-chto-legko-propustit">#</a></h3>
+<p>Кнопку могут нажать в очень короткий момент: программа уже проверила <code>pressed</code>, но ещё не дошла до WFI. Обработчик выполнится, а потом процессор всё равно уснёт и будет ждать следующего нажатия. С кнопкой человек просто нажмёт ещё раз. Для важного сигнала сделайте так: запретите прерывания командой <code>__disable_irq()</code>, проверьте флаг, вызовите WFI, потом разрешите их командой <code>__enable_irq()</code>. WFI просыпается и при запрещённых прерываниях, а обработчик выполнится после разрешения.</p>
+<h2 id="7-primer-2-datchik-na-batareyke"><span id="b-s14"></span>7. Пример 2: датчик на батарейке<a aria-label="Ссылка на раздел" class="hl" href="#7-primer-2-datchik-na-batareyke">#</a></h2>
+<p>Каждые 10 секунд RTC будит чип. Программа делает измерение, печатает строку и спит дальше.</p>
+<div class="code"><div class="code-h"><span>main.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-n">Rtc_Init</span><span class="y-p">();</span>
+<span class="y-w">  </span><span class="y-n">Rtc_WakeAfter</span><span class="y-p">(</span><span class="y-mi">10</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">start</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">HAL_GetTick</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">HAL_GPIO_WritePin</span><span class="y-p">(</span><span class="y-n">LED_PORT</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LED_PIN</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_SET</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">HAL_Delay</span><span class="y-p">(</span><span class="y-mi">20</span><span class="y-p">);</span><span class="y-w">                             </span><span class="y-cm">/* здесь будет опрос датчика */</span>
+<span class="y-w">    </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"Измерение %lu</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-w"> </span><span class="y-kt">long</span><span class="y-p">)</span><span class="y-o">++</span><span class="y-n">number</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">HAL_GPIO_WritePin</span><span class="y-p">(</span><span class="y-n">LED_PORT</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LED_PIN</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_RESET</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"Не спал %lu мс</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-w"> </span><span class="y-kt">long</span><span class="y-p">)(</span><span class="y-n">HAL_GetTick</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">start</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">Sleep_Stop</span><span class="y-p">();</span>
+<span class="y-w">  </span><span class="y-p">}</span></code></pre></div>
+<div class="code out"><div class="code-h"><span>Вывод в терминале (симулятор, F446RE)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>NUCLEO-F446RE, урок 10.8, пример 2
+Измерение 1
+Не спал 21 мс
+Измерение 2
+Не спал 21 мс</code></pre></div>
+<p>Будильник RTC сам начинает новый отсчёт, поэтому запускаем его один раз. Измерения идут ровно через 10 секунд, даже если работа заняла больше времени, чем обычно.</p>
+<h3 id="7-1-schitaem-srok-sluzhby-batarei">7.1. Считаем срок службы батареи<a aria-label="Ссылка на раздел" class="hl" href="#7-1-schitaem-srok-sluzhby-batarei">#</a></h3>
+<p>Средний ток складывается из двух частей: ток работы, умноженный на долю времени работы, и ток сна.</p>
+<p>Средний ток = 13 мА × 21 мс / 10 000 мс + 0,15 мА = 0,027 + 0,15 = <strong>0,177 мА</strong>.</p>
+<p>Срок = 2000 мА·ч / 0,177 мА = 11 300 часов, это <strong>470 дней</strong>.</p>
+<figure><img alt="Из чего складывается средний ток" decoding="async" height="603" loading="lazy" src="../img/243f5da40b00e6.webp" style="max-width:min(100%,725px)" width="1679"/><figcaption>Рис. 10.8.6. Из чего складывается средний ток<br/>Источник: график автора курса, расчёт по данным ST</figcaption></figure>
+<p class="tcap">Таблица 10.8.4. Тот же датчик в разных режимах</p>
+<div class="tw"><table><thead><tr><th>Вариант</th><th>Средний ток</th><th>Часов</th><th>Срок</th></tr></thead><tbody><tr><td>F446RE без сна</td><td>13 мА</td><td>154</td><td>6 дней</td></tr><tr><td>F446RE, Stop</td><td>0,177 мА</td><td>11 300</td><td>470 дней</td></tr><tr><td>F446RE, Standby</td><td>0,031 мА</td><td>65 000</td><td>7 лет</td></tr><tr><td>G071RB, Stop 1</td><td>0,017 мА</td><td>116 000</td><td>13 лет</td></tr></tbody></table></div>
+<p>Семь и тринадцать лет существуют только на бумаге. Батарейка сама разряжается за годы хранения, а на устройстве есть ещё регулятор и датчик. Но вывод верный: сам чип перестаёт быть главным потребителем.</p>
+<p>График подсказывает, что улучшать. У F446RE почти всё уходит на сон, значит, нужен более глубокий сон. У G071RB больше уходит на работу, значит, нужно быстрее измерять.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Чип спит, а плата нет</p><p>Датчик, делитель напряжения, подтяжки I2C и светодиоды берут ток и во время сна. Один светодиод на 2 мА потратит в 10 раз больше, чем F446RE в Stop. Датчик переводите в его собственный сон командой или питайте от ножки через транзистор.</p></aside>
+<h3 id="7-2-chto-sdelat-s-nozhkami">7.2. Что сделать с ножками<a aria-label="Ссылка на раздел" class="hl" href="#7-2-chto-sdelat-s-nozhkami">#</a></h3>
+<p>Вход, который никуда не подключён, ловит помехи и постоянно переключается. На это тоже уходит ток. Перед сном переведите неиспользуемые ножки в <code>GPIO_MODE_ANALOG</code>: так входная схема отключается. Не трогайте PA13 и PA14, через них идёт прошивка.</p>
+<p>Второе место утечки это подтяжки. Если ножка подтянута вверх на 40 кОм, а внешняя схема держит на ней 0, через резистор течёт 3,3 / 40 000 = 83 мкА. Это половина тока сна F446RE.</p>
+<h2 id="8-primer-3-standby-i-pamyat"><span id="b-s17"></span>8. Пример 3: Standby и память<a aria-label="Ссылка на раздел" class="hl" href="#8-primer-3-standby-i-pamyat">#</a></h2>
+<p>В Standby обычные переменные пропадают. Чтобы счётчик не начинался с нуля, храним его в регистре backup.</p>
+<div class="code"><div class="code-h"><span>main.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-n">Rtc_Init</span><span class="y-p">();</span>
+<span class="y-w">  </span><span class="y-n">Rtc_WakeStop</span><span class="y-p">();</span>
+<span class="y-w">  </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">count</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">Wake_WasStandby</span><span class="y-p">())</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">count</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">Rtc_CellRead</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-mi">1U</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">  </span><span class="y-n">Rtc_CellWrite</span><span class="y-p">(</span><span class="y-n">count</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"Пробуждений из Standby: %lu</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-w"> </span><span class="y-kt">long</span><span class="y-p">)</span><span class="y-n">count</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-p">...</span>
+<span class="y-w">  </span><span class="y-n">Rtc_WakeAfter</span><span class="y-p">(</span><span class="y-mi">10</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">Wake_ClearFlags</span><span class="y-p">();</span>
+<span class="y-w">  </span><span class="y-n">HAL_PWR_EnterSTANDBYMode</span><span class="y-p">();</span><span class="y-w">                  </span><span class="y-cm">/* отсюда программа не возвращается */</span></code></pre></div>
+<p>Порядок важен. Флаг пробуждения стираем прямо перед сном. Если он остался от прошлого раза, чип проснётся сразу, и плата будет перезапускаться без остановки.</p>
+<p>На плате каждые 10 секунд число должно расти на 1. В симуляторе виден только первый запуск и вход в Standby: сброс при пробуждении он не умеет.</p>
+<h2 id="9-lptim-i-lpuart-rabota-vo-sne"><span id="b-s18"></span>9. LPTIM и LPUART: работа во сне<a aria-label="Ссылка на раздел" class="hl" href="#9-lptim-i-lpuart-rabota-vo-sne">#</a></h2>
+<p>В новых сериях есть блоки, которые работают от медленного кварца 32 768 Гц, когда всё остальное стоит. У F446RE их нет. Примеры 4 и 5 на ней напечатают «Этот пример для другой платы».</p>
+<h3 id="9-1-lptim-primer-4">9.1. LPTIM, пример 4<a aria-label="Ссылка на раздел" class="hl" href="#9-1-lptim-primer-4">#</a></h3>
+<p><strong>LPTIM</strong> это 16-битный таймер с отдельным источником тактов: LSE, LSI, HSI или внешний сигнал на ножке. От LSE он считает и в Stop.</p>
+<p>Период: 32 768 импульсов LSE это ровно 1 секунда. Самый длинный период без делителя 65 536 / 32 768 = 2 секунды, с делителем 128 уже 256 секунд.</p>
+<div class="code"><div class="code-h"><span>main.c: запуск LPTIM1</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-n">clk</span><span class="y-p">.</span><span class="y-n">PeriphClockSelection</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">RCC_PERIPHCLK_LPTIM1</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">clk</span><span class="y-p">.</span><span class="y-n">Lptim1ClockSelection</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">RCC_LPTIM1CLKSOURCE_LSE</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-p">...</span>
+<span class="y-w">  </span><span class="y-cm">/* 32768 импульсов LSE = 1 секунда */</span>
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">HAL_LPTIM_Counter_Start_IT</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hlptim</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">32767U</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">HAL_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">Error_Handler</span><span class="y-p">();</span><span class="y-w"> </span><span class="y-p">}</span></code></pre></div>
+<p>Чем он лучше RTC? Он умеет ещё три вещи: выдавать медленный ШИМ во сне, считать импульсы на ножке во сне и, на некоторых LPTIM, работать с энкодером. Так делают счётчик воды: чип спит, а импульсы считаются.</p>
+<h3 id="9-2-lpuart-primer-5">9.2. LPUART, пример 5<a aria-label="Ссылка на раздел" class="hl" href="#9-2-lpuart-primer-5">#</a></h3>
+<p><strong>LPUART</strong> это UART, который может принимать от LSE во время Stop. Плата спит, вы нажимаете букву в PuTTY, и она просыпается. Буква не теряется.</p>
+<p>Цена такая: от 32 768 Гц можно получить не больше 9600 бод. На один бит приходится 32 768 / 9600 = 3,4 такта. Для обычного UART этого мало, а LPUART делает биты разной длины, по 3 и 4 такта, и в среднем попадает в скорость.</p>
+<p>Пример 5 написан для G071RB. Порядок такой:</p>
+<ol><li>
+Запустите пример, прочтите просьбу сменить скорость.
+</li><li>
+За 5 секунд закройте окно PuTTY и откройте с Speed 9600.
+</li><li>
+Нажмите любую букву. Ответ: «Разбудила буква a».
+</li></ol>
+<p>У LPUART есть три события пробуждения: стартовый бит, любой принятый символ или свой адрес. Адрес удобен, когда на одной линии много устройств и будить надо одно.</p>
+<aside class="co co-note"><p class="co-t">К сведению. А если LPUART нет?</p><p>На F446RE делают иначе: ножку RX включают как EXTI. Стартовый бит будит чип, но первый символ теряется, потому что PLL ещё не готов. Поэтому собеседник сначала отправляет лишний байт, ждёт миллисекунду и потом шлёт команду.</p></aside>
+<h2 id="10-chto-menyaetsya-na-drugih-platah"><span id="b-s21"></span>10. Что меняется на других платах<a aria-label="Ссылка на раздел" class="hl" href="#10-chto-menyaetsya-na-drugih-platah">#</a></h2>
+<p class="tcap">Таблица 10.8.5. Сон на трёх платах</p>
+<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Режимы</td><td>Sleep, Stop, Standby</td><td>Ещё Low-power run и sleep, Stop 0 и 1, Shutdown</td><td>Sleep, Stop, Standby отдельно для доменов D1, D2, D3</td></tr><tr><td>Stop</td><td>150 мкА</td><td>100 мкА (Stop 0), 3,4 мкА (Stop 1)</td><td>1,3–2,8 мА, лучший вариант 0,15 мА</td></tr><tr><td>Standby с RTC</td><td>3,3 мкА</td><td>0,66 мкА</td><td>3 мкА</td></tr><tr><td>Частота после Stop</td><td>HSI 16 МГц</td><td>HSI 16 МГц</td><td>HSI 64 МГц</td></tr><tr><td>Кнопка PC13</td><td>WKUP1, отпускание</td><td>WKUP2, нажатие</td><td>WKUP4, нажатие</td></tr><tr><td>LPTIM, LPUART</td><td>Нет</td><td>2 и 1</td><td>5 и 1</td></tr></tbody></table></div>
+<p><strong>G071RB</strong> лучше всех подходит для батарейки. <code>HAL_PWR_EnterSTOPMode()</code> с <code>PWR_LOWPOWERREGULATOR_ON</code> включает Stop 1. Есть <strong>Shutdown</strong>, 33 нА: выключен даже контроль напряжения питания. Ещё есть Low-power run: процессор работает на частоте до 2 МГц от экономного регулятора.</p>
+<p><strong>H743ZI2</strong> разделена на три домена питания. D1 это ядро и быстрая память, D2 это большинство блоков связи, D3 это RTC, LPUART и часть таймеров. Домены спят отдельно. Например, D3 собирает данные с датчика через свой DMA, а D1 обесточен. Функция <code>HAL_PWREx_EnterSTANDBYMode()</code> принимает номер домена. Для датчика на батарейке эту плату не выбирают: даже спящей ей нужно больше.</p>
+<h2 id="11-funkcii-hal"><span id="b-s22"></span>11. Функции HAL<a aria-label="Ссылка на раздел" class="hl" href="#11-funkcii-hal">#</a></h2>
+<p class="tcap">Таблица 10.8.6. Функции сна</p>
+<div class="tw"><table><thead><tr><th>Функция</th><th>Что делает</th></tr></thead><tbody><tr><td><code>HAL_PWR_EnterSLEEPMode(reg, entry)</code></td><td>Sleep. На F446 первый параметр не действует</td></tr><tr><td><code>HAL_PWR_EnterSTOPMode(reg, entry)</code></td><td>Stop. Выбор регулятора, WFI или WFE</td></tr><tr><td><code>HAL_PWR_EnterSTANDBYMode()</code></td><td>Standby. Не возвращается</td></tr><tr><td><code>HAL_PWR_EnableWakeUpPin(pin)</code></td><td>Разрешить ножке будить из Standby</td></tr><tr><td><code>HAL_PWR_EnableSleepOnExit()</code></td><td>После каждого прерывания засыпать снова. Удобно, если вся работа в обработчиках</td></tr><tr><td><code>HAL_SuspendTick()</code>, <code>HAL_ResumeTick()</code></td><td>Остановить и вернуть SysTick</td></tr><tr><td><code>HAL_RTCEx_SetWakeUpTimer_IT()</code></td><td>Будильник RTC с повтором</td></tr><tr><td><code>HAL_PWREx_EnterSHUTDOWNMode()</code></td><td>Shutdown, есть на G071</td></tr><tr><td><code>HAL_DBGMCU_EnableDBGStopMode()</code></td><td>Оставить отладчик подключённым в Stop. Ток вырастет</td></tr></tbody></table></div>
+<h2 id="12-chastye-oshibki"><span id="b-s23"></span>12. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#12-chastye-oshibki">#</a></h2>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Нет настройки частоты после Stop</p><p>Программа работает, но медленно, а в PuTTY мусор. Вызовите настройку тактирования сразу после сна.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Сон раньше, чем ушли последние буквы</p><p>UART передаёт байт почти 0,1 мс. Если уснуть сразу, конец строки пропадёт. Функция <code>HAL_UART_Transmit()</code> ждёт окончания сама. Если передаёте через DMA или прерывание, дождитесь флага <code>UART_FLAG_TC</code>.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Standby без паузы в начале программы</p><p>Чип засыпает через миллисекунду после старта, и ST-LINK не успевает подключиться. На время отладки оставьте в начале паузу 2 секунды.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Измерение тока при подключённом отладчике</p><p>Пока идёт отладка, часть чипа не спит. Перед измерением закончите отладку и передёрните питание.</p></aside>
+<h2 id="13-ne-rabotaet-chto-proverit"><span id="b-s24"></span>13. Не работает: что проверить<a aria-label="Ссылка на раздел" class="hl" href="#13-ne-rabotaet-chto-proverit">#</a></h2>
+<p class="tcap">Таблица 10.8.7. Поиск причины</p>
+<div class="tw"><table><thead><tr><th>Что видно</th><th>Вероятная причина</th><th>Как проверить</th></tr></thead><tbody><tr><td>Просыпается сразу</td><td>SysTick или не стёрт флаг</td><td>Есть ли <code>HAL_SuspendTick()</code>? Стёрт ли флаг перед сном?</td></tr><tr><td>Не просыпается</td><td>Нет прерывания в NVIC или EXTI</td><td>Сначала проверьте то же прерывание без сна</td></tr><tr><td>После сна мусор в PuTTY</td><td>PLL не включён</td><td>Есть ли <code>Board_ClockInit()</code>?</td></tr><tr><td>Плата не прошивается</td><td>Чип всё время спит</td><td>В STM32CubeProgrammer выберите Mode: Under reset</td></tr><tr><td>Ток сна миллиамперы вместо мкА</td><td>Горит светодиод, подключена отладка, висят входы</td><td>Отключайте по одному и смотрите на прибор</td></tr><tr><td>Перезапуск каждые несколько секунд</td><td>В Stop работает сторож IWDG</td><td>На F446RE он идёт и во сне: будите чип раньше его срока. На G071 и H743 его можно остановить в option bytes</td></tr><tr><td>RTC не будит</td><td>Не идёт кварц LSE</td><td>Напечатана ли строка про LSI? См. урок <a href="../m10/3.html">10.3</a></td></tr></tbody></table></div>
+<h2 id="14-zadaniya"><span id="b-s25"></span>14. Задания<a aria-label="Ссылка на раздел" class="hl" href="#14-zadaniya">#</a></h2>
+<aside class="co co-task"><p class="co-t">Задание. Задание 1</p><p>Сделайте два будильника в примере 2: днём измерение каждые 10 секунд, а после кнопки каждые 60.</p></aside>
+<aside class="co co-task"><p class="co-t">Задание. Задание 2</p><p>Посчитайте срок службы F446RE в режиме Stop, если измерять раз в минуту, а работа длится 100 мс.</p></aside>
+<details class="answer"><summary>Ответ. Подсказки</summary><div><ol><li>
+Соедините примеры 1 и 2: добавьте прерывание кнопки, а в цикле проверяйте <code>pressed</code> и вызывайте <code>Rtc_WakeAfter(60)</code>. Кнопка тоже разбудит чип, поэтому отличайте её от RTC.
+</li><li>
+13 × 100 / 60 000 = 0,022 мА. Вместе со сном 0,172 мА. 2000 / 0,172 = 11 600 часов, около 485 дней. Почти то же самое, потому что главный расход это сон.
+</li></ol></div></details>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Проверьте себя</p><ol><li>
+Почему после Stop программа продолжается, а после Standby начинается заново?
+</li><li>
+Чем разбудить чип из Sleep, но не из Stop?
+</li><li>
+Почему <code>HAL_GetTick()</code> нельзя использовать как часы в спящем устройстве?
+</li></ol></aside>
+<details class="answer"><summary>Ответ. Ответы на вопросы</summary><div><ol><li>
+В Stop память под питанием. В Standby питание снято, и содержимое памяти потеряно.
+</li><li>
+Например, прерыванием обычного таймера TIM2 или UART: в Stop у них нет тактов.
+</li><li>
+Пока чип спит, SysTick остановлен, и счёт миллисекунд стоит.
+</li></ol></div></details>
+<h2 id="15-istochniki"><span id="b-s26"></span>15. Источники<a aria-label="Ссылка на раздел" class="hl" href="#15-istochniki">#</a></h2>
+<ol><li>
+ST, RM0390, справочное руководство STM32F446, раздел 5.3 «Low-power modes». <a href="https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">st.com</a>
+</li><li>
+ST, DS10693, документация STM32F446xC/E, таблицы 23, 26–28 и 36. <a href="https://www.st.com/resource/en/datasheet/stm32f446re.pdf" rel="noopener noreferrer" target="_blank">st.com</a>
+</li><li>
+ST, DS12232, документация STM32G071x8/xB, таблицы 25, 27–31. <a href="https://www.st.com/resource/en/datasheet/stm32g071rb.pdf" rel="noopener noreferrer" target="_blank">st.com</a>
+</li><li>
+ST, DS12110, документация STM32H743xI/G, таблицы 119 и 123–125 (ревизия V). <a href="https://www.st.com/resource/en/datasheet/stm32h743zi.pdf" rel="noopener noreferrer" target="_blank">st.com</a>
+</li><li>
+ST, UM1724, UM2324 и UM2407: руководства плат NUCLEO-64 и NUCLEO-H743ZI2, перемычка IDD. <a href="https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">st.com</a>
+</li></ol>
+<footer class="lf"><button type="button" class="done" data-done="m10/8.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m10/7.html"><small>Назад</small>Таймер в режиме энкодера</a><a class="next" href="../m10/9.html"><small>Дальше</small>Компаратор, опорное напряжение и операционный усилитель</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-zachem-chipu-spat">1. Зачем чипу спать</a></li><li class="l2"><a href="#1-1-kuda-uhodit-tok">1.1. Куда уходит ток</a></li><li class="l1"><a href="#2-tri-glavnyh-rezhima">2. Три главных режима</a></li><li class="l2"><a href="#2-1-kakoy-rezhim-vybrat">2.1. Какой режим выбрать</a></li><li class="l2"><a href="#2-2-nastroyki-rezhima-stop">2.2. Настройки режима Stop</a></li><li class="l1"><a href="#3-kak-processor-zasypaet">3. Как процессор засыпает</a></li><li class="l2"><a href="#3-1-systick-ne-dast-usnut">3.1. SysTick не даст уснуть</a></li><li class="l2"><a href="#3-2-posle-stop-nado-vernut-chastotu">3.2. После Stop надо вернуть частоту</a></li><li class="l1"><a href="#4-podklyuchenie">4. Подключение</a></li><li class="l2"><a href="#4-1-kak-izmerit-tok-chipa">4.1. Как измерить ток чипа</a></li><li class="l1"><a href="#5-nastroyka-v-cubemx">5. Настройка в CubeMX</a></li><li class="l1"><a href="#6-primer-1-sravnivaem-rezhimy">6. Пример 1: сравниваем режимы</a></li><li class="l2"><a href="#6-1-chto-legko-propustit">6.1. Что легко пропустить</a></li><li class="l1"><a href="#7-primer-2-datchik-na-batareyke">7. Пример 2: датчик на батарейке</a></li><li class="l2"><a href="#7-1-schitaem-srok-sluzhby-batarei">7.1. Считаем срок службы батареи</a></li><li class="l2"><a href="#7-2-chto-sdelat-s-nozhkami">7.2. Что сделать с ножками</a></li><li class="l1"><a href="#8-primer-3-standby-i-pamyat">8. Пример 3: Standby и память</a></li><li class="l1"><a href="#9-lptim-i-lpuart-rabota-vo-sne">9. LPTIM и LPUART: работа во сне</a></li><li class="l2"><a href="#9-1-lptim-primer-4">9.1. LPTIM, пример 4</a></li><li class="l2"><a href="#9-2-lpuart-primer-5">9.2. LPUART, пример 5</a></li><li class="l1"><a href="#10-chto-menyaetsya-na-drugih-platah">10. Что меняется на других платах</a></li><li class="l1"><a href="#11-funkcii-hal">11. Функции HAL</a></li><li class="l1"><a href="#12-chastye-oshibki">12. Частые ошибки</a></li><li class="l1"><a href="#13-ne-rabotaet-chto-proverit">13. Не работает: что проверить</a></li><li class="l1"><a href="#14-zadaniya">14. Задания</a></li><li class="l1"><a href="#15-istochniki">15. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

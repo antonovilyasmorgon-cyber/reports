@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.9 Большой проект, этапы 7-9: плата, ошибки и третья версия · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="9.9 Большой проект, этапы 7-9: плата, ошибки и третья версия">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">09 Altium и платы</a><p>Уровень 1: основы</p><ol><li data-l="m09/1.html"><a href="../m09/1.html"><span>9.1</span>Как читать схему и зачем нужна каждая деталь</a></li><li data-l="m09/2.html"><a href="../m09/2.html"><span>9.2</span>Делители и фильтры: что это, зачем и как считать</a></li><li data-l="m09/3.html"><a href="../m09/3.html"><span>9.3</span>Altium с нуля: проект, библиотеки, схема</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m09/4.html"><a href="../m09/4.html"><span>9.4</span>Расстановка: где и почему стоит каждая деталь</a></li><li data-l="m09/5.html"><a href="../m09/5.html"><span>9.5</span>Правила и трассировка: ширина, зазоры, земля, пары</a></li><li data-l="m09/6.html"><a href="../m09/6.html"><span>9.6</span>Проверка и заказ: DRC, Gerber, BOM</a></li><li data-l="m09/10.html"><a href="../m09/10.html"><span>9.10</span>Плата, которую легко собрать и проверить: DFM, контрольные точки, панели</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m09/7.html"><a href="../m09/7.html"><span>9.7</span>Большой проект, этапы 1-3: задача, питание, микроконтроллер</a></li><li data-l="m09/8.html"><a href="../m09/8.html"><span>9.8</span>Большой проект, этапы 4-6: CAN, RS-485, USB, память, Ethernet</a></li><li data-l="m09/9.html"><a href="../m09/9.html" aria-current="page"><span>9.9</span>Большой проект, этапы 7-9: плата, ошибки и третья версия</a></li><li data-l="m09/11.html"><a href="../m09/11.html"><span>9.11</span>Четыре слоя, корпуса QFN и BGA, антенна Wi-Fi</a></li></ol><p>Дополнительно</p><ol><li data-l="m09/luchshie-gaydy-po-razvodke.html"><a href="../m09/luchshie-gaydy-po-razvodke.html"><span>+</span>Лучшие гайды по разводке плат: что читать и когда</a></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">Altium и платы</a><span>9.9</span><span class="lv" title="Уровень 3: продвинутый"><span class="vh">Уровень 3</span><i class="on"></i><i class="on"></i><i class="on"></i></span><span>15 мин чтения</span></p>
+<h1>Большой проект, этапы 7-9: плата, ошибки и третья версия</h1><dl class="pass"><div><dt>Что нужно знать до урока</dt><dd>уроки <a href="../m09/4.html">9.4</a>, <a href="../m09/5.html">9.5</a>, <a href="../m09/7.html">9.7</a> и <a href="../m09/8.html">9.8</a></dd></div><div><dt>Что получится</dt><dd>порядок работы над сложной платой и список улучшений с причинами</dd></div><div><dt>Проект</dt><dd>CNCU-01, конвертер Ethernet-CAN, исходники Altium, GPL-3.0</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#shema-gotova-chto-dalshe">Схема готова. Что дальше</a></li><li class="l1"><a href="#etap-7-rasstanovka">Этап 7. Расстановка</a></li><li class="l2"><a href="#shag-1-kontur-krepezh-razemy">Шаг 1: контур, крепёж, разъёмы</a></li><li class="l2"><a href="#shag-2-glavnye-mikroshemy">Шаг 2: главные микросхемы</a></li><li class="l2"><a href="#shag-3-melkie-detali-po-vazhnosti">Шаг 3: мелкие детали по важности</a></li><li class="l1"><a href="#etap-8-trassirovka">Этап 8. Трассировка</a></li><li class="l2"><a href="#poryadok">Порядок</a></li><li class="l2"><a href="#pary-ethernet">Пары Ethernet</a></li><li class="l2"><a href="#rmii">RMII</a></li><li class="l2"><a href="#zemlya">Земля</a></li><li class="l1"><a href="#etap-9-zapusk-i-istoriya-versiy">Этап 9. Запуск и история версий</a></li><li class="l2"><a href="#pervaya-versiya-pyat-urokov">Первая версия: пять уроков</a></li><li class="l2"><a href="#vtoraya-versiya-chto-dobavili">Вторая версия: что добавили</a></li><li class="l2"><a href="#tretya-versiya-nash-plan">Третья версия: наш план</a></li><li class="l2"><a href="#zachem-chetyre-sloya">Зачем четыре слоя</a></li><li class="l1"><a href="#kak-sdelat-svoy-proekt-po-etomu-puti">Как сделать свой проект по этому пути</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
+<h2 id="shema-gotova-chto-dalshe"><span id="b-s1"></span>Схема готова. Что дальше<a aria-label="Ссылка на раздел" class="hl" href="#shema-gotova-chto-dalshe">#</a></h2>
+<p>На схеме 172 детали. После переноса в плату они лежат кучей рядом с контуром, и между ними натянуты сотни тонких линий. Здесь многие начинают тянуть дорожки сразу и через день всё стирают. Правильный порядок другой: сначала место для каждой детали, потом самые трудные дорожки, потом все остальные.</p>
+<p>В этом уроке мы посмотрим, как это сделал автор, измерим результат и составим план следующей версии. Все расстояния измерены программой по файлу платы. Последствия, о которых мы пишем, это выводы из теории и даташитов, прибор мы не испытывали.</p>
+<h2 id="etap-7-rasstanovka"><span id="b-s2"></span>Этап 7. Расстановка<a aria-label="Ссылка на раздел" class="hl" href="#etap-7-rasstanovka">#</a></h2>
+<h3 id="shag-1-kontur-krepezh-razemy">Шаг 1: контур, крепёж, разъёмы<a aria-label="Ссылка на раздел" class="hl" href="#shag-1-kontur-krepezh-razemy">#</a></h3>
+<p>Начинают с того, что нельзя двигать. Контур 86 × 80 мм задан корпусом. Отверстия под винты стоят по углам. Разъёмы стоят на краях, и сторона каждого определяется корпусом и удобством кабеля.</p>
+<figure id="p-fa414efa"><img alt="Плата разделена на зоны" decoding="async" height="1584" loading="lazy" src="../img/fa414efa0f9962.webp" style="max-width:min(100%,521px)" width="1700"/><figcaption>Рис. 9.9.1. Плата разделена на зоны<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p>На рис. 9.9.1 видна логика автора:</p>
+<ul><li>
+Питание в правом нижнем углу. Вход и преобразователь рядом, шумная часть не проходит через всю плату.
+</li><li>
+Ethernet справа вверху, PHY сразу под разъёмом. Самые быстрые пары получаются короткими.
+</li><li>
+CAN сверху, RS-485 снизу. Каждый приёмопередатчик у своего разъёма.
+</li><li>
+МК посередине слева, потому что к нему идут все.
+</li></ul>
+<p>Это хорошая расстановка по зонам. Замечания будут внутри зон.</p>
+<h3 id="shag-2-glavnye-mikroshemy">Шаг 2: главные микросхемы<a aria-label="Ссылка на раздел" class="hl" href="#shag-2-glavnye-mikroshemy">#</a></h3>
+<p>МК можно повернуть, здесь его поставили под 45°. Перед тем как закрепить его, посмотрите на линии связи: они должны расходиться к своим зонам и поменьше пересекаться. Если две группы линий перекрещены, попробуйте поменять выводы в CubeMX. USART, SPI и GPIO часто можно пересадить, RMII нет. Это называется pin swap и экономит часы трассировки.</p>
+<h3 id="shag-3-melkie-detali-po-vazhnosti">Шаг 3: мелкие детали по важности<a aria-label="Ссылка на раздел" class="hl" href="#shag-3-melkie-detali-po-vazhnosti">#</a></h3>
+<p class="tcap">Таблица 9.9.1. Порядок расстановки внутри зоны и что получилось</p>
+<div class="tw"><table><thead><tr><th>Что ставим</th><th>Как надо</th><th>В CNCU-01</th><th>Оценка</th></tr></thead><tbody><tr><td>Входной конденсатор LM2596, C6</td><td>2-3 мм от VIN</td><td>15,7 мм</td><td>плохо</td></tr><tr><td>Диод VD6</td><td>вплотную к выходу и земле</td><td>11 мм</td><td>плохо</td></tr><tr><td>VCAP: C32 и C34</td><td>до 3 мм</td><td>2,9 и 8 мм</td><td>один хорошо, второй далеко</td></tr><tr><td>100 нФ у VDD</td><td>до 3 мм</td><td>1,6-3,1 мм</td><td>хорошо</td></tr><tr><td>C25 и C26 (1 мкФ) у VREF+ и VDDA</td><td>до 5 мм</td><td>около 35 мм</td><td>плохо</td></tr><tr><td>C29 и C30 (100 нФ) там же</td><td>до 3 мм</td><td>около 5 мм</td><td>терпимо</td></tr><tr><td>Кварц 8 МГц</td><td>до 10 мм</td><td>13 мм</td><td>терпимо</td></tr><tr><td>100 нФ у PHY</td><td>до 3 мм</td><td>2,3-4,9 мм</td><td>терпимо</td></tr><tr><td>Резисторы 51 Ом у PHY</td><td>до 10 мм</td><td>3,8-8,6 мм</td><td>хорошо</td></tr></tbody></table></div>
+<p>Столбец «как надо» это практический ориентир, а не стандарт. Смысл у него один: чем быстрее меняется ток, тем короче должен быть путь.</p>
+<figure id="p-136dae41"><img alt="Преобразователь: красное это вход, оранжевое это коммутируемый узел" decoding="async" height="1380" loading="lazy" src="../img/136dae413af212.webp" style="max-width:min(100%,498px)" width="1530"/><figcaption>Рис. 9.9.2. Преобразователь: красное это вход, оранжевое это коммутируемый узел<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p><strong>Почему C6 на первом месте.</strong> Ключ внутри LM2596 включается за десятки наносекунд. В этот момент ток скачком переходит с диода на вход. Дорожка длиной 15,7 мм имеет индуктивность около 10-15 нГн.</p>
+<div class="code"><div class="code-h"><span>Всплеск на индуктивности дорожки, оценка</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>U = L × ΔI / Δt = 12 нГн × 0,8 А / 30 нс = 0,3 В   при нашей нагрузке
+То же при 3 А и 10 нс = 3,6 В</code></pre></div>
+<p>При малом токе плата работает, поэтому автор ничего плохого не заметил. Но этот же всплеск излучается в эфир и попадает в землю. Когда потребуется испытание на помехи или нагрузка вырастет, переделывать придётся именно это место.</p>
+<figure><img alt="Как надо и как не надо" decoding="async" height="622" loading="lazy" src="../img/e10d126aacbea8.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 9.9.3. Как надо и как не надо</figcaption></figure>
+<h2 id="etap-8-trassirovka"><span id="b-s6"></span>Этап 8. Трассировка<a aria-label="Ссылка на раздел" class="hl" href="#etap-8-trassirovka">#</a></h2>
+<h3 id="poryadok">Порядок<a aria-label="Ссылка на раздел" class="hl" href="#poryadok">#</a></h3>
+<ol><li>
+Правила: зазоры, ширина, отверстия. Обязательно до первой дорожки, см. урок <a href="../m09/5.html">9.5</a>.
+</li><li>
+Горячая петля преобразователя: C6, D5, VD6. Полигонами на верхнем слое.
+</li><li>
+Пары Ethernet от PHY до разъёма.
+</li><li>
+Кварцы и VCAP.
+</li><li>
+RMII и часы 50 МГц.
+</li><li>
+SDIO, SPI, USB, CAN.
+</li><li>
+Питание 5 В и 3,3 В.
+</li><li>
+Кнопки, светодиоды, переключатели. Им всё равно, где идти.
+</li><li>
+Заливка землёй и отверстия к земле.
+</li></ol>
+<p>Автор писал, что больше всего времени ушло на разводку PHY. Поэтому трудное и делают первым, пока плата пустая.</p>
+<h3 id="pary-ethernet">Пары Ethernet<a aria-label="Ссылка на раздел" class="hl" href="#pary-ethernet">#</a></h3>
+<figure id="p-81e40bd7"><img alt="Пары TD и RD на плате" decoding="async" height="1870" loading="lazy" src="../img/81e40bd70c12c4.webp" style="max-width:min(100%,385px)" width="1360"/><figcaption>Рис. 9.9.4. Пары TD и RD на плате<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p>TD: 26,1 и 26,1 мм. RD: 33,2 и 33,9 мм. Отверстий на них нет. Разница внутри пары 0,7 мм это около 4 пикосекунд, для 100 Мбит/с она незаметна. Это место сделано хорошо.</p>
+<p>Слабое место в другом. Плата двухслойная, 1,6 мм. Земля далеко под дорожкой, и получить 100 Ом между проводами пары почти невозможно, если не сделать дорожки очень широкими. На расстоянии 3 см это обычно сходит с рук, поэтому у автора всё заработало.</p>
+<h3 id="rmii">RMII<a aria-label="Ссылка на раздел" class="hl" href="#rmii">#</a></h3>
+<figure id="p-847827b6"><img alt="Линии RMII. Сплошные идут по верху, пунктирные снизу" decoding="async" height="1081" loading="lazy" src="../img/847827b6777df1.webp" style="max-width:min(100%,680px)" width="1700"/><figcaption>Рис. 9.9.5. Линии RMII. Сплошные идут по верху, пунктирные снизу<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p>TX идут 58-69 мм, RX 49-52 мм. Успевает ли сигнал?</p>
+<div class="code"><div class="code-h"><span>Время пробега по дорожке</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Скорость в плате: около 6 пс на мм
+69 мм × 6 = 0,41 нс
+Период 50 МГц = 20 нс</code></pre></div>
+<p>Опоздание 0,4 нс из 20 это мало. Длина здесь не проблема, выравнивать линии змейкой не нужно. Проблема в фронтах. Выход МК переключается за пару наносекунд, на 7 см дорожки появляются отражения и звон. Помогает резистор 33-50 Ом последовательно, у того вывода, который передаёт: для TX у МК, для RX у PHY, для часов у генератора. TI в <a href="https://ti.com/lit/pdf/snla079" rel="noopener noreferrer" target="_blank">AN-1469</a> просит 50 Ом на выходах MII. В проекте их нет.</p>
+<p>Ещё на рис. 9.9.5 видно, что почти весь путь RMII идёт снизу. Там он режет землю, и другим сигналам приходится перепрыгивать через эту канаву.</p>
+<h3 id="zemlya">Земля<a aria-label="Ссылка на раздел" class="hl" href="#zemlya">#</a></h3>
+<figure id="p-1046bbd2"><img alt="Нижняя сторона платы" decoding="async" height="1267" loading="lazy" src="../img/1046bbd260c0e8.webp" style="max-width:min(100%,453px)" width="1360"/><figcaption>Рис. 9.9.6. Нижняя сторона платы<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p>На всю плату 126 отверстий, из них 33 на землю. Полигоны сверху и снизу есть, но дорожки порезали их на острова. Обратный ток не может идти под сигналом и ищет обход. Почему это плохо, разобрано в уроке <a href="../m09/5.html">9.5</a>.</p>
+<aside class="co co-tip"><p class="co-t">Совет. Быстрая проверка земли</p><p>Скройте в Altium все слои, кроме нижнего, и посмотрите на плату издалека. Можно ли пройти «пешком по меди» от МК до PHY и до входа питания, не делая больших кругов? Если нет, добавьте перемычки через верхний слой или уберите длинные дорожки снизу.</p></aside>
+<h2 id="etap-9-zapusk-i-istoriya-versiy"><span id="b-s11"></span>Этап 9. Запуск и история версий<a aria-label="Ссылка на раздел" class="hl" href="#etap-9-zapusk-i-istoriya-versiy">#</a></h2>
+<h3 id="pervaya-versiya-pyat-urokov">Первая версия: пять уроков<a aria-label="Ссылка на раздел" class="hl" href="#pervaya-versiya-pyat-urokov">#</a></h3>
+<p>Автор честно описал свои ошибки в <a href="https://habr.com/ru/post/464043/" rel="noopener noreferrer" target="_blank">статье</a>.</p>
+<p class="tcap">Таблица 9.9.2. Что пошло не так в первой версии</p>
+<div class="tw"><table><thead><tr><th>Что случилось</th><th>Причина</th><th>Как не повторить</th></tr></thead><tbody><tr><td>МК не запускался от кварца</td><td>Не те нагрузочные конденсаторы</td><td>Считать по CL из даташита, урок <a href="../m09/7.html">9.7</a></td></tr><tr><td>Паять трудно, припой замыкает</td><td>Плату заказали без маски, почти вдвое дешевле</td><td>Маска нужна всегда. Сам автор советует не экономить</td></tr><tr><td>Один экземпляр испорчен</td><td>Много раз перепаивали</td><td>Собирать и проверять по узлам</td></tr><tr><td>Крупные отверстия 0,6 мм, тесно</td><td>Ограничение выбранного завода</td><td>Сначала выбрать завод, потом рисовать</td></tr><tr><td>PHY разводил дольше всего</td><td>Сложный узел на двух слоях</td><td>Начинать с него или взять четыре слоя</td></tr></tbody></table></div>
+<p>При этом цель первой версии достигнута: ping прошёл, тестовая страница открылась. Первая версия и нужна для того, чтобы проверить рискованное.</p>
+<h3 id="vtoraya-versiya-chto-dobavili">Вторая версия: что добавили<a aria-label="Ссылка на раздел" class="hl" href="#vtoraya-versiya-chto-dobavili">#</a></h3>
+<ul><li>
+Часы с батарейкой, чтобы в журнале было настоящее время.
+</li><li>
+MicroSD, потому что 2 МБ мало.
+</li><li>
+RS-485 и питание от USB.
+</li><li>
+Защита: предохранитель и TVS на разъёмах.
+</li><li>
+Разъёмы с SPI, I2C, 5 В и 3,3 В для будущих модулей.
+</li><li>
+3D-модели деталей, чтобы проверить корпус до заказа.
+</li></ul>
+<p>Плату сделали в Китае, собрали на месте. Собранный экземпляр обошёлся примерно в 5000 рублей в ценах 2019 года.</p>
+<p>Смотрите, как развивается проект. Первая версия доказывает, что идея работает. Вторая добавляет то, чего не хватило на практике. Третья убирает слабые места. Если пытаться сделать всё сразу, ошибки накладываются, и непонятно, какая из них мешает.</p>
+<h3 id="tretya-versiya-nash-plan">Третья версия: наш план<a aria-label="Ссылка на раздел" class="hl" href="#tretya-versiya-nash-plan">#</a></h3>
+<p>Её никто пока не делал. Это список, который мы составили по схеме и измерениям.</p>
+<figure id="p-f80b5a25"><img alt="Где что менять. Красное сначала, оранжевое потом" decoding="async" height="1425" loading="lazy" src="../img/f80b5a251a4536.webp" style="max-width:min(100%,544px)" width="1530"/><figcaption>Рис. 9.9.7. Где что менять. Красное сначала, оранжевое потом<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p class="tcap">Таблица 9.9.3. План третьей версии</p>
+<div class="tw"><table><thead><tr><th>№</th><th>Что сейчас</th><th>Что сделать</th><th>Зачем</th></tr></thead><tbody><tr><td>1</td><td>LM2596 до 45 В, всплеск до 69,7 В</td><td>Преобразователь на 60 В</td><td>Запас при всплесках</td></tr><tr><td>2</td><td>C6 в 15,7 мм от VIN</td><td>Поставить вплотную, VD6 рядом</td><td>Меньше помех</td></tr><tr><td>3</td><td>C34 в 8 мм от VCAP_1</td><td>Перенести на 2-3 мм</td><td>Стабильное питание ядра</td></tr><tr><td>4</td><td>C25, C26 в 35 мм от МК</td><td>К ножкам VREF+ и VDDA</td><td>Точный АЦП</td></tr><tr><td>5</td><td>Кварц 8 МГц в 13 мм</td><td>Ближе, землю вокруг</td><td>Меньше помех</td></tr><tr><td>6</td><td>Часовой кварц 12,5 пФ</td><td>Кварц 6-7 пФ и новые конденсаторы</td><td>Часы запускаются всегда</td></tr><tr><td>7</td><td>C45 15 пФ</td><td>100 нФ и 10 нФ рядом, 33 Ом на выход</td><td>Чистые 50 МГц</td></tr><tr><td>8</td><td>RMII без резисторов, 2 слоя</td><td>33-50 Ом на линии, 4 слоя</td><td>Меньше звона, целая земля</td></tr><tr><td>9</td><td>CAN защищён только от статики</td><td>Микросхема ±70 В и TVS на 24 В</td><td>Переживёт 24 В на проводе</td></tr><tr><td>10</td><td>LM1117 греется на 57 °C</td><td>Второй импульсный 5 → 3,3 В</td><td>Работа при +85 °C</td></tr><tr><td>11</td><td>R39 1 кОм, нет диода</td><td>470 Ом и диод</td><td>Ключ открыт с запасом</td></tr><tr><td>12</td><td>BOOT0 висит без перемычки</td><td>10 кОм на землю</td><td>Плата всегда грузится</td></tr><tr><td>13</td><td>TX прямо в FT230XS</td><td>1 кОм последовательно, 100 нФ на VCC</td><td>Нет питания через ножку</td></tr></tbody></table></div>
+<p>Ещё четыре пункта без места на плате: NRST на разъём отладки, разные метки по обе стороны R6 и R7, 10 мкФ у microSD, R20 и R22 по 390 Ом.</p>
+<p><strong>С чего начать, если времени мало.</strong> Пункты 6, 7, 11, 12 и 13 меняют только номинал или добавляют одну деталь. Их можно внести за вечер. Пункты 2-5 это перестановка. Пункты 1, 8, 9 и 10 это новая разводка.</p>
+<h3 id="zachem-chetyre-sloya">Зачем четыре слоя<a aria-label="Ссылка на раздел" class="hl" href="#zachem-chetyre-sloya">#</a></h3>
+<figure><img alt="Два слоя и четыре слоя" decoding="async" height="540" loading="lazy" src="../img/22334f7b327a41.webp" style="max-width:min(100%,725px)" width="1650"/><figcaption>Рис. 9.9.8. Два слоя и четыре слоя</figcaption></figure>
+<p>Второй слой целиком отдают земле. Тогда под каждой дорожкой сверху на расстоянии 0,2 мм лежит сплошная медь. Обратный ток идёт прямо под сигналом, помех меньше, а нужное сопротивление линий получается при обычной ширине. Наш расчёт: дорожка 0,25 мм на двухслойной плате имеет около 129 Ом, а при расстоянии 0,2 мм до земли около 58 Ом.</p>
+<p>Питание уходит на третий слой, и на верхнем освобождается место. TI советует для DP83848 минимум четыре слоя.</p>
+<p>Четырёхслойная плата дороже двухслойной, особенно при размере больше 100 × 100 мм. Но на разводку уходит меньше времени, и меньше шанс, что понадобится ещё одна версия. Для платы с Ethernet это разумная цена.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Дорожка через щель в слое питания</p><p>Четыре слоя не спасают, если провести быстрый сигнал по нижней стороне над границей двух полигонов питания. Его обратному току снова некуда идти. Быстрые сигналы ведите сверху, над землёй. Если пришлось сменить слой, поставьте рядом отверстие на землю.</p></aside>
+<h2 id="kak-sdelat-svoy-proekt-po-etomu-puti"><span id="b-s16"></span>Как сделать свой проект по этому пути<a aria-label="Ссылка на раздел" class="hl" href="#kak-sdelat-svoy-proekt-po-etomu-puti">#</a></h2>
+<ol><li>
+Первую версию сделайте маленькой. Только питание, МК, прошивка и один рискованный узел.
+</li><li>
+На каждой плате оставьте контрольные точки: 5 В, 3,3 В, земля, TX. Они почти бесплатны.
+</li><li>
+Собирайте по этапам и проверяйте каждый этап. Списки проверок есть в 9.7 и 9.8.
+</li><li>
+Ведите журнал ошибок. Каждая строка: что увидел, почему так, что меняю.
+</li><li>
+Заводите новую версию в Git как отдельную ветку или тег. Файлы Altium двоичные, поэтому в описании коммита пишите словами, что изменили.
+</li><li>
+Перед заказом пройдите весь журнал и отметьте закрытые пункты.
+</li></ol>
+<aside class="co co-task"><p class="co-t">Задание. Большое задание</p><p>Возьмите исходники CNCU-01 и откройте их в Altium.</p>
+<ol><li>
+Найдите пункты 2, 4 и 7 из таблицы на схеме и на плате.
+</li><li>
+Исправьте в своей копии пункты 7, 11 и 12. Обновите плату через Design » Update PCB Document.
+</li><li>
+Переставьте C6 и VD6 ближе к D5. Измерьте новое расстояние (Reports » Measure Distance).
+</li><li>
+Запустите DRC. Сколько новых ошибок появилось и почему?
+</li><li>
+Найдите ещё одно улучшение, которого нет в нашей таблице.
+</li></ol></aside>
+<details class="answer"><summary>Ответ. Подсказки</summary><div><ul><li>
+В пункте 2 замените номиналы на схеме, а не на плате. Иначе при следующем обновлении изменения пропадут.
+</li><li>
+В пункте 3 после перестановки старые дорожки останутся и начнут пересекаться с чужими. Их удаляют и ведут заново.
+</li><li>
+В пункте 4 чаще всего выскакивают Short-Circuit, Clearance и Un-Routed Net. После переделки все три списка должны быть пустыми.
+</li><li>
+В пункте 5 посмотрите на контрольные точки, надписи на разъёмах, отверстия под LM1117.
+</li></ul></div></details>
+<h2 id="istochniki"><span id="b-s17"></span>Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
+<ul><li>
+<a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">CNCU-01</a>, GPL-3.0, и <a href="https://habr.com/ru/post/464043/" rel="noopener noreferrer" target="_blank">статья автора</a> на Хабре, 2019 год.
+</li><li>
+<a href="https://ti.com/lit/pdf/snla079" rel="noopener noreferrer" target="_blank">TI AN-1469</a>, <a href="https://ti.com/lit/slva773" rel="noopener noreferrer" target="_blank">TI SLVA773</a>, <a href="https://www.ti.com/product/TCAN1042HV" rel="noopener noreferrer" target="_blank">TCAN1042HV</a>.
+</li><li>
+Измерения сделаны нами по файлу платы. План третьей версии и чертёж слоёв тоже наши.
+</li></ul>
+<footer class="lf"><button type="button" class="done" data-done="m09/9.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m09/8.html"><small>Назад</small>Большой проект, этапы 4-6: CAN, RS-485, USB, память, Ethernet</a><a class="next" href="../m09/10.html"><small>Дальше</small>Плата, которую легко собрать и проверить: DFM, контрольные точки, панели</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#shema-gotova-chto-dalshe">Схема готова. Что дальше</a></li><li class="l1"><a href="#etap-7-rasstanovka">Этап 7. Расстановка</a></li><li class="l2"><a href="#shag-1-kontur-krepezh-razemy">Шаг 1: контур, крепёж, разъёмы</a></li><li class="l2"><a href="#shag-2-glavnye-mikroshemy">Шаг 2: главные микросхемы</a></li><li class="l2"><a href="#shag-3-melkie-detali-po-vazhnosti">Шаг 3: мелкие детали по важности</a></li><li class="l1"><a href="#etap-8-trassirovka">Этап 8. Трассировка</a></li><li class="l2"><a href="#poryadok">Порядок</a></li><li class="l2"><a href="#pary-ethernet">Пары Ethernet</a></li><li class="l2"><a href="#rmii">RMII</a></li><li class="l2"><a href="#zemlya">Земля</a></li><li class="l1"><a href="#etap-9-zapusk-i-istoriya-versiy">Этап 9. Запуск и история версий</a></li><li class="l2"><a href="#pervaya-versiya-pyat-urokov">Первая версия: пять уроков</a></li><li class="l2"><a href="#vtoraya-versiya-chto-dobavili">Вторая версия: что добавили</a></li><li class="l2"><a href="#tretya-versiya-nash-plan">Третья версия: наш план</a></li><li class="l2"><a href="#zachem-chetyre-sloya">Зачем четыре слоя</a></li><li class="l1"><a href="#kak-sdelat-svoy-proekt-po-etomu-puti">Как сделать свой проект по этому пути</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

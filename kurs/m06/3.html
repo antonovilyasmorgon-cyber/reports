@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.3 Частота: дерево тактирования и его настройка в CubeMX · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="6.3 Частота: дерево тактирования и его настройка в CubeMX">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">06 CubeIDE и регистры</a><p>Уровень 1: основы</p><ol><li data-l="m06/1.html"><a href="../m06/1.html"><span>6.1</span>Как устроена STM32CubeIDE 2.x: рабочее пространство, проекты, редактор</a></li><li data-l="m06/2.html"><a href="../m06/2.html"><span>6.2</span>Регистры и биты: как читать reference manual</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m06/3.html"><a href="../m06/3.html" aria-current="page"><span>6.3</span>Частота: дерево тактирования и его настройка в CubeMX</a></li><li data-l="m06/4.html"><a href="../m06/4.html"><span>6.4</span>Частота через регистры: 84 и 180 МГц и проверка на ножке MCO</a></li><li data-l="m06/5.html"><a href="../m06/5.html"><span>6.5</span>Сборка: настройки, Debug и Release, Build Analyzer, стек</a></li><li data-l="m06/6.html"><a href="../m06/6.html"><span>6.6</span>Отладчик целиком: от точки останова до Fault Analyzer</a></li><li data-l="m06/10.html"><a href="../m06/10.html"><span>6.10</span>CubeMX целиком: каждая вкладка и каждая функция</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m06/7.html"><a href="../m06/7.html"><span>6.7</span>Прерывания и таймер на регистрах: SysTick, EXTI, PWM</a></li><li data-l="m06/8.html"><a href="../m06/8.html"><span>6.8</span>Частота и регистры на G071RB (64 МГц) и H743ZI2 (400 МГц)</a></li><li data-l="m06/9.html"><a href="../m06/9.html"><span>6.9</span>Скрипт компоновщика, код запуска и сборка из командной строки</a></li><li data-l="m06/11.html"><a href="../m06/11.html"><span>6.11</span>CubeIDE целиком: каждая функция и зачем она нужна</a></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">CubeIDE и регистры</a><span>6.3</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>20 мин чтения</span></p>
+<h1>Частота: дерево тактирования и его настройка в CubeMX</h1><dl class="pass"><div><dt>Что нужно знать до этой главы</dt><dd>Глава 2. Первый проект в CubeMX из модуля 01_База.</dd></div><div><dt>Что у вас получится</dt><dd>Проект на 84 МГц и понимание, что означает каждая цифра в окне Clock Configuration.</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE. G071RB и H743ZI2 разобраны в главе 8.</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-zachem-voobsche-nastraivat-chastotu">1. Зачем вообще настраивать частоту</a></li><li class="l2"><a href="#chto-takoe-takt-na-samom-dele">Что такое такт на самом деле</a></li><li class="l2"><a href="#pochemu-iz-za-chastoty-portitsya-uart">Почему из-за частоты портится UART</a></li><li class="l1"><a href="#2-istochniki">2. Источники</a></li><li class="l2"><a href="#kogda-kakoy-istochnik-brat">Когда какой источник брать</a></li><li class="l1"><a href="#3-pll-kak-iz-16-poluchit-84">3. PLL: как из 16 получить 84</a></li><li class="l2"><a href="#podbiraem-mnozhiteli-sami">Подбираем множители сами</a></li><li class="l1"><a href="#4-shiny-pochemu-ne-vse-rabotaet-na-84-mgc">4. Шины: почему не всё работает на 84 МГц</a></li><li class="l2"><a href="#zachem-voobsche-delit-shiny">Зачем вообще делить шины</a></li><li class="l2"><a href="#pravilo-taymerov-esche-raz-i-s-chislami">Правило таймеров, ещё раз и с числами</a></li><li class="l1"><a href="#5-flash-ne-uspevaet-za-processorom">5. Flash не успевает за процессором</a></li><li class="l2"><a href="#chto-takoe-takt-ozhidaniya-na-primere">Что такое такт ожидания на примере</a></li><li class="l1"><a href="#6-napryazhenie-yadra">6. Напряжение ядра</a></li><li class="l1"><a href="#7-nastroyka-v-cubemx">7. Настройка в CubeMX</a></li><li class="l2"><a href="#chto-esche-est-v-etom-okne">Что ещё есть в этом окне</a></li><li class="l2"><a href="#proverka-sebya-posle-nastroyki">Проверка себя после настройки</a></li><li class="l1"><a href="#8-chto-cubemx-napisal-v-kod">8. Что CubeMX написал в код</a></li><li class="l2"><a href="#pochemu-dve-struktury-a-ne-odna-funkciya">Почему две структуры, а не одна функция</a></li><li class="l1"><a href="#9-kak-vybrat-chastotu-dlya-svoego-pribora">9. Как выбрать частоту для своего прибора</a></li><li class="l2"><a href="#skolko-eto-stoit-batareyke">Сколько это стоит батарейке</a></li><li class="l1"><a href="#10-uprazhneniya">10. Упражнения</a></li><li class="l1"><a href="#11-chastye-oshibki">11. Частые ошибки</a></li><li class="l1"><a href="#12-istochniki">12. Источники</a></li></ol></details>
+<h2 id="1-zachem-voobsche-nastraivat-chastotu">1. Зачем вообще настраивать частоту<a aria-label="Ссылка на раздел" class="hl" href="#1-zachem-voobsche-nastraivat-chastotu">#</a></h2>
+<p>Внутри чипа всё работает по ударам часов, как музыканты по метроному. Один удар это один <strong>такт</strong>. При 16 МГц их 16 миллионов в секунду, при 84 МГц их 84 миллиона.</p>
+<p>От частоты зависит сразу несколько вещей:</p>
+<ul><li>
+<strong>Скорость вычислений.</strong> Больше тактов, больше команд в секунду.
+</li><li>
+<strong>Потребление.</strong> Чем выше частота, тем больше ток. Прибору на батарейке 180 МГц чаще всего вредны.
+</li><li>
+<strong>Точность времени.</strong> UART, таймеры, PWM и I2C отсчитывают время тактами. Если программа думает, что частота 84 МГц, а на деле 16, скорость UART будет неверной, а пауза в секунду растянется больше чем на пять.
+</li></ul>
+<p>После сброса F446 всегда работает на 16 МГц. Всё остальное включает ваша программа.</p>
+<h3 id="chto-takoe-takt-na-samom-dele">Что такое такт на самом деле<a aria-label="Ссылка на раздел" class="hl" href="#chto-takoe-takt-na-samom-dele">#</a></h3>
+<p>Внутри процессора миллионы переключателей. После команды им нужно время, чтобы занять новое положение. Тактовый сигнал говорит всем одновременно: «готово, можно дальше». Если подать следующий удар слишком рано, часть переключателей ещё не успеет, и результат будет неверным. Отсюда и пределы частоты в документации: это не каприз, а время, которое физически нужно схеме.</p>
+<p>Переведём частоты во время:</p>
+<div class="tw"><table><thead><tr><th>Частота</th><th>Длина такта</th><th>Тактов за 1 мкс</th></tr></thead><tbody><tr><td>16 МГц</td><td>62,5 нс</td><td>16</td></tr><tr><td>84 МГц</td><td>11,9 нс</td><td>84</td></tr><tr><td>180 МГц</td><td>5,6 нс</td><td>180</td></tr></tbody></table></div>
+<p>Простая команда занимает один такт. Байт по UART на 115200 идёт около 87 мкс. За это время ядро на 84 МГц успевает выполнить около 7000 команд. Вот почему ждать UART в пустом цикле расточительно и почему нужны прерывания и DMA.</p>
+<h3 id="pochemu-iz-za-chastoty-portitsya-uart">Почему из-за частоты портится UART<a aria-label="Ссылка на раздел" class="hl" href="#pochemu-iz-za-chastoty-portitsya-uart">#</a></h3>
+<figure><img alt="Рис. 1. Приёмник с неверными часами читает биты не там. Схема автора курса." decoding="async" height="528" loading="lazy" src="../img/70eb559d7ba3a4.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 1. Приёмник с неверными часами читает биты не там. Схема автора курса.</figcaption></figure>
+<p>У UART нет провода с тактами. Приёмник ловит начало байта, а дальше сам отсчитывает, когда читать каждый бит. Если его часы идут быстрее или медленнее, метки постепенно съезжают.</p>
+<p>Посчитаем для нашей ошибки. Программа думает, что на APB1 42 МГц, и делит на 365. На деле PLL не включилась, и там 16 МГц. Настоящая скорость: 16 000 000 / 365 = 43 836 бод вместо 115 200. В PuTTY будет мусор. Полезно помнить и обратный путь: если текст стал читаемым на 43 836, частота шины у вас 16 МГц, и это сразу говорит о причине.</p>
+<h2 id="2-istochniki">2. Источники<a aria-label="Ссылка на раздел" class="hl" href="#2-istochniki">#</a></h2>
+<div class="tw"><table><thead><tr><th>Имя</th><th>Что это</th><th>Частота на нашей плате</th><th>Точность</th></tr></thead><tbody><tr><td><strong>HSI</strong></td><td>Генератор внутри чипа</td><td>16 МГц</td><td>Около 1 % при 25 °C, уходит от температуры</td></tr><tr><td><strong>HSE</strong></td><td>Внешний источник</td><td>8 МГц, приходит от ST-LINK</td><td>Намного точнее, от кварца</td></tr><tr><td><strong>LSI</strong></td><td>Медленный внутренний</td><td>Около 32 кГц</td><td>Низкая</td></tr><tr><td><strong>LSE</strong></td><td>Медленный кварц</td><td>32,768 кГц</td><td>Высокая, для часов</td></tr></tbody></table></div>
+<p>H значит high (быстрый), L значит low (медленный), S значит speed. I значит internal (внутри), E значит external (снаружи).</p>
+<p><strong>Что выбирает курс.</strong> Мы берём HSI: он работает на любой плате без деталей. Для UART точности хватает. Для USB и CAN её мало, там нужен HSE.</p>
+<p><strong>Почему HSE на NUCLEO не кварц.</strong> На этой плате место под кварц X3 обычно пустое, а 8 МГц приходят готовым сигналом с микросхемы ST-LINK. Поэтому в CubeMX для HSE выбирают <strong>BYPASS Clock Source</strong>, а не <em>Crystal/Ceramic Resonator</em> (UM1724, раздел 7.9.1).</p>
+<h3 id="kogda-kakoy-istochnik-brat">Когда какой источник брать<a aria-label="Ссылка на раздел" class="hl" href="#kogda-kakoy-istochnik-brat">#</a></h3>
+<div class="tw"><table><thead><tr><th>Задача</th><th>Источник</th><th>Почему</th></tr></thead><tbody><tr><td>Мигание, кнопки, датчики</td><td>HSI</td><td>Не нужны детали</td></tr><tr><td>UART 115200</td><td>HSI</td><td>Ошибка 1 % допустима при комнатной температуре</td></tr><tr><td>UART на улице, от −20 до +60 °C</td><td>HSE</td><td>HSI уходит от температуры</td></tr><tr><td>USB, CAN</td><td>HSE</td><td>Допуск намного меньше 1 %</td></tr><tr><td>Часы и календарь</td><td>LSE</td><td>32 768 = 2 в степени 15: после 15 делений пополам выходит ровно 1 Гц</td></tr><tr><td>Сторожевой таймер</td><td>LSI</td><td>Работает отдельно от главной частоты, даже если она пропала</td></tr></tbody></table></div>
+<p><strong>CSS</strong> (Clock Security System) следит за HSE. Если внешний сигнал исчез, чип сам переходит на HSI и вызывает прерывание NMI. Включается галочкой в окне Clock Configuration, когда HSE участвует в главной частоте. Для прибора, который не должен замереть, это бесплатная страховка.</p>
+<h2 id="3-pll-kak-iz-16-poluchit-84">3. PLL: как из 16 получить 84<a aria-label="Ссылка на раздел" class="hl" href="#3-pll-kak-iz-16-poluchit-84">#</a></h2>
+<p>Генератор даёт только 16 МГц. Поднять частоту умеет <strong>PLL</strong>, умножитель частоты. Он работает в три шага: разделить, умножить, снова разделить.</p>
+<aside class="co co-note"><p>частота = вход / M × N / P</p></aside>
+<p>Для курса: 16 / <strong>16</strong> × <strong>336</strong> / <strong>4</strong> = 84 МГц.</p>
+<figure><img alt="Рис. 2. Дерево тактирования для 84 МГц. Схема автора курса по RM0390, раздел 6.2." decoding="async" height="752" loading="lazy" src="../img/5fa27853d8ed91.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 2. Дерево тактирования для 84 МГц. Схема автора курса по RM0390, раздел 6.2.</figcaption></figure>
+<p><strong>Почему нельзя просто взять 16 × 5,25.</strong> Умножитель целый, а его внутренний генератор (VCO) работает только в своём диапазоне. Отсюда ограничения из RM0390, раздел 6.3.2:</p>
+<div class="tw"><table><thead><tr><th>Что</th><th>Допустимо</th><th>У нас</th></tr></thead><tbody><tr><td>Вход после деления на M</td><td>От 1 до 2 МГц</td><td>16 / 16 = 1 МГц</td></tr><tr><td>Выход VCO после умножения на N</td><td>От 100 до 432 МГц</td><td>1 × 336 = 336 МГц</td></tr><tr><td>N</td><td>От 50 до 432</td><td>336</td></tr><tr><td>P</td><td>Только 2, 4, 6 или 8</td><td>4</td></tr><tr><td>Итог</td><td>Не выше 180 МГц</td><td>84 МГц</td></tr></tbody></table></div>
+<p>ST советует 2 МГц на входе, тогда у частоты меньше дрожание. Это даёт другой набор с тем же итогом: M = 8, N = 168, P = 4. Мы оставляем M = 16, потому что такие числа использует весь курс.</p>
+<p><strong>Делитель Q</strong> питает USB и карту памяти SDIO, им нужны 48 МГц. При VCO 336 подходит Q = 7: 336 / 7 = 48 ровно.</p>
+<h3 id="podbiraem-mnozhiteli-sami">Подбираем множители сами<a aria-label="Ссылка на раздел" class="hl" href="#podbiraem-mnozhiteli-sami">#</a></h3>
+<p>Задача: 100 МГц из HSI 16 МГц. Идём с середины.</p>
+<ol><li>
+<strong>M.</strong> На вход нужно 1–2 МГц. 16 / 8 = 2 МГц. Берём M = 8.
+</li><li>
+<strong>Какой VCO?</strong> Итог 100, P бывает 2, 4, 6, 8. VCO = 100 × P: 200, 400, 600 или 800. В пределы 100–432 попадают 200 и 400.
+</li><li>
+<strong>N.</strong> Для VCO 200 нужно N = 200 / 2 = 100. Для 400: N = 200. Оба годятся.
+</li><li>
+<strong>Проверка Q для USB.</strong> VCO / Q должно дать 48. 200 / 48 и 400 / 48 не целые. Значит, с USB на 100 МГц не выйдет, и придётся взять 96: VCO 192, N = 96, P = 2, Q = 4.
+</li></ol>
+<p>Последний шаг показывает, почему в чужих проектах частоты «странные»: 96, 168, 84. Их выбирают так, чтобы заодно получить ровно 48 МГц.</p>
+<p><strong>Несколько готовых наборов</strong> для HSI = 16 МГц:</p>
+<div class="tw"><table><thead><tr><th>HCLK</th><th>M</th><th>N</th><th>P</th><th>VCO</th><th>Q для 48 МГц</th></tr></thead><tbody><tr><td>48</td><td>8</td><td>96</td><td>4</td><td>192</td><td>4</td></tr><tr><td>84</td><td>16</td><td>336</td><td>4</td><td>336</td><td>7</td></tr><tr><td>96</td><td>8</td><td>96</td><td>2</td><td>192</td><td>4</td></tr><tr><td>100</td><td>8</td><td>100</td><td>2</td><td>200</td><td>нет</td></tr><tr><td>168</td><td>8</td><td>168</td><td>2</td><td>336</td><td>7</td></tr><tr><td>180</td><td>8</td><td>180</td><td>2</td><td>360</td><td>нет</td></tr></tbody></table></div>
+<p>У F446 есть ещё PLLSAI и PLLI2S, отдельные умножители. Они могут дать 48 МГц для USB, даже когда главная частота 180.</p>
+<h2 id="4-shiny-pochemu-ne-vse-rabotaet-na-84-mgc">4. Шины: почему не всё работает на 84 МГц<a aria-label="Ссылка на раздел" class="hl" href="#4-shiny-pochemu-ne-vse-rabotaet-na-84-mgc">#</a></h2>
+<p>После PLL частота расходится по <strong>шинам</strong>, внутренним дорогам к периферии. У каждой свой предел скорости.</p>
+<div class="tw"><table><thead><tr><th>Шина</th><th>Кто на ней</th><th>Предел F446</th><th>У нас</th></tr></thead><tbody><tr><td><strong>AHB</strong> (HCLK)</td><td>Ядро, память, DMA, GPIO</td><td>180 МГц</td><td>84 МГц</td></tr><tr><td><strong>APB1</strong> (PCLK1)</td><td>USART2, USART3, I2C, SPI2, TIM2–TIM7</td><td>45 МГц</td><td>84 / 2 = 42 МГц</td></tr><tr><td><strong>APB2</strong> (PCLK2)</td><td>USART1, SPI1, ADC, TIM1</td><td>90 МГц</td><td>84 / 1 = 84 МГц</td></tr></tbody></table></div>
+<p><strong>Ловушка с таймерами.</strong> Если делитель шины не равен 1, таймеры на ней получают <strong>удвоенную</strong> частоту шины. У нас APB1 работает на 42 МГц, а TIM2 получает 84 МГц. Если забыть об этом, PWM окажется вдвое быстрее расчёта. В CubeMX это отдельная строка <em>APB1 Timer clocks</em>.</p>
+<h3 id="zachem-voobsche-delit-shiny">Зачем вообще делить шины<a aria-label="Ссылка на раздел" class="hl" href="#zachem-voobsche-delit-shiny">#</a></h3>
+<p>Быстрая шина тратит больше энергии, а медленным блокам скорость не нужна. UART на 115200 одинаково работает и от 42, и от 84 МГц. Поэтому чип делят на быструю и медленную части.</p>
+<p>Из этого следуют три практических вывода:</p>
+<ol><li>
+<strong>Одинаковые блоки на разных шинах ведут себя по-разному.</strong> SPI1 на APB2 может работать на 42 МГц (84 / 2), а SPI2 на APB1 только на 21 (42 / 2). Для быстрого экрана берите SPI1.
+</li><li>
+<strong>Меняете делитель шины, пересчитайте всё, что на ней.</strong> UART, I2C и таймеры считают время от своей шины.
+</li><li>
+<strong>Запись в медленную шину занимает время.</strong> Поэтому после включения такта блока читают регистр обратно.
+</li></ol>
+<h3 id="pravilo-taymerov-esche-raz-i-s-chislami">Правило таймеров, ещё раз и с числами<a aria-label="Ссылка на раздел" class="hl" href="#pravilo-taymerov-esche-raz-i-s-chislami">#</a></h3>
+<div class="tw"><table><thead><tr><th>Делитель APB</th><th>Частота шины при HCLK 84</th><th>Частота таймеров</th></tr></thead><tbody><tr><td>1</td><td>84</td><td>84 (как шина)</td></tr><tr><td>2</td><td>42</td><td>84 (вдвое больше)</td></tr><tr><td>4</td><td>21</td><td>42 (вдвое больше)</td></tr></tbody></table></div>
+<p>Так сделано, чтобы таймеры оставались точными, даже когда шину замедлили.</p>
+<h2 id="5-flash-ne-uspevaet-za-processorom">5. Flash не успевает за процессором<a aria-label="Ссылка на раздел" class="hl" href="#5-flash-ne-uspevaet-za-processorom">#</a></h2>
+<p>Программа лежит во Flash, а эта память медленнее ядра. Чтобы процессор не прочитал мусор, ему велят подождать. Это <strong>такты ожидания</strong>, wait states или latency.</p>
+<figure><img alt="Рис. 3. Чем выше частота, тем больше ждать. Схема автора курса по RM0390, таблица 5, с. 66." decoding="async" height="528" loading="lazy" src="../img/6370e2aca746fa.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 3. Чем выше частота, тем больше ждать. Схема автора курса по RM0390, таблица 5, с. 66.</figcaption></figure>
+<p>Для 84 МГц нужны 2 такта. Если поставить меньше, программа будет падать случайно, часто в HardFault. Если поставить больше, она будет работать, но медленнее. CubeMX считает это число сам.</p>
+<p>Потери сглаживает блок <strong>ART Accelerator</strong>: он читает Flash кусками по 128 бит заранее и хранит недавние команды в кэше.</p>
+<h3 id="chto-takoe-takt-ozhidaniya-na-primere">Что такое такт ожидания на примере<a aria-label="Ссылка на раздел" class="hl" href="#chto-takoe-takt-ozhidaniya-na-primere">#</a></h3>
+<p>Представьте, что повар режет быстрее, чем ему подносят продукты. Либо он иногда ждёт, либо ему приносят сразу большую корзину.</p>
+<ul><li>
+<strong>Ждать</strong> это такты ожидания.
+</li><li>
+<strong>Корзина</strong> это чтение по 128 бит: сразу 4–8 команд.
+</li><li>
+<strong>Стол рядом</strong> это кэш команд: если нужное уже лежит, идти не надо.
+</li></ul>
+<p>Пока программа идёт подряд или крутится в коротком цикле, ART Accelerator почти прячет ожидание. Замедление видно при прыжках в новые места программы: их ещё нет в кэше.</p>
+<p><strong>Порядок при смене частоты.</strong> Повышаете: сначала добавить ожидание, потом поднять частоту. Понижаете: сначала снизить частоту, потом убрать ожидание. CubeMX и HAL делают так сами. В главе 4 мы сделаем это руками.</p>
+<h2 id="6-napryazhenie-yadra">6. Напряжение ядра<a aria-label="Ссылка на раздел" class="hl" href="#6-napryazhenie-yadra">#</a></h2>
+<p>Чем выше частота, тем больше напряжения нужно ядру. Уровень называется <strong>Voltage Scale</strong>.</p>
+<div class="tw"><table><thead><tr><th>HCLK на F446</th><th>Режим</th></tr></thead><tbody><tr><td>До 120 МГц</td><td>Scale 3, самый экономный</td></tr><tr><td>До 144 МГц</td><td>Scale 2</td></tr><tr><td>До 168 МГц</td><td>Scale 1</td></tr><tr><td>До 180 МГц</td><td>Scale 1 и <strong>Over-drive</strong></td></tr></tbody></table></div>
+<p>Числа из RM0390, раздел 3.4.1. CubeMX выбирает подходящий режим сам.</p>
+<h2 id="7-nastroyka-v-cubemx">7. Настройка в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#7-nastroyka-v-cubemx">#</a></h2>
+<p>Напомним: в CubeIDE 2.x этого окна нет, всё делается в отдельной программе STM32CubeMX.</p>
+<ol><li>
+Откройте свой <code>.ioc</code> или создайте проект для NUCLEO-F446RE.
+</li><li>
+Вкладка <strong>Pinout &amp; Configuration &gt; System Core &gt; RCC</strong>. Для HSI ничего менять не нужно. Для внешнего источника выберите <strong>High Speed Clock (HSE): BYPASS Clock Source</strong>.
+</li><li>
+Вкладка <strong>Clock Configuration</strong>.
+</li><li>
+<strong>PLL Source Mux</strong>: HSI.
+</li><li>
+Делители PLL: <strong>/M</strong> 16, <strong>×N</strong> 336, <strong>/P</strong> 4, <strong>/Q</strong> 7.
+</li><li>
+<strong>System Clock Mux</strong>: PLLCLK.
+</li><li>
+<strong>AHB Prescaler</strong> 1, <strong>APB1 Prescaler</strong> 2, <strong>APB2 Prescaler</strong> 1.
+</li><li>
+Проверьте справа: HCLK 84, APB1 42, APB1 Timer 84, APB2 84.
+</li><li>
+<strong>GENERATE CODE</strong>, затем F5 в CubeIDE.
+</li></ol>
+<aside class="co co-note"><p><strong>Место для снимка.</strong> Clock Configuration с настройкой 84 МГц (файл <code>03_clock</code>). Похожее окно для другого чипа: UM1718, рис. 183, с. 179.</p></aside>
+<p><strong>Быстрый способ.</strong> Впишите 84 в синее поле <strong>HCLK</strong> и нажмите Enter. CubeMX сам подберёт делители (UM1718, раздел 4.10). Набор может отличаться от нашего, это нормально, если итоговые числа верны.</p>
+<p><strong>Цвета в окне.</strong> Розовым CubeMX отмечает недопустимое значение и рисует крестик на вкладке. Наведите мышь: подсказка скажет, какой предел нарушен. Кнопка <strong>Resolve Clock Issues</strong> пробует исправить всё сама. После неё проверьте HCLK: она могла изменить и то, что вы не просили.</p>
+<p><strong>Закрепить частоту.</strong> Щёлкните поле правой кнопкой и выберите <strong>Lock</strong>. Тогда автоматический подбор его не тронет.</p>
+<p><strong>Серые поля.</strong> Источник серый, пока не включён в RCC. Частота периферии серая, пока сама периферия не включена.</p>
+<h3 id="chto-esche-est-v-etom-okne">Что ещё есть в этом окне<a aria-label="Ссылка на раздел" class="hl" href="#chto-esche-est-v-etom-okne">#</a></h3>
+<div class="tw"><table><thead><tr><th>Элемент</th><th>Зачем</th></tr></thead><tbody><tr><td><strong>Поле источника (Input frequency)</strong></td><td>Частота вашего HSE. Для Nucleo впишите 8</td></tr><tr><td><strong>Переключатели (Mux)</strong></td><td>Кружки: откуда брать сигнал</td></tr><tr><td><strong>PLL Source Mux, System Clock Mux</strong></td><td>Источник для PLL и главный источник</td></tr><tr><td><strong>RTC Clock Mux</strong></td><td>LSE, LSI или HSE для часов</td></tr><tr><td><strong>MCO1, MCO2</strong></td><td>Вывод частоты на ножку. Сначала включите в RCC</td></tr><tr><td><strong>Enable CSS</strong></td><td>Слежение за HSE</td></tr><tr><td><strong>Undo, Redo, Reset</strong></td><td>Отмена, повтор, вернуть как было после сброса</td></tr><tr><td><strong>Resolve Clock Issues</strong></td><td>Автоматическое исправление</td></tr></tbody></table></div>
+<p><strong>Связь с RCC.</strong> В <strong>Pinout &amp; Configuration &gt; System Core &gt; RCC &gt; Parameter Settings</strong> видны Flash Latency, Voltage Scale, Over-drive. CubeMX выводит их из HCLK. Там же настройка <strong>Timer Prescaler</strong>, она меняет правило удвоения для таймеров. Не трогайте её, пока нет причины.</p>
+<h3 id="proverka-sebya-posle-nastroyki">Проверка себя после настройки<a aria-label="Ссылка на раздел" class="hl" href="#proverka-sebya-posle-nastroyki">#</a></h3>
+<p>Прежде чем нажать GENERATE CODE, ответьте на четыре вопроса, глядя в окно:</p>
+<ol><li>
+Чему равна HCLK?
+</li><li>
+От какой частоты считает мой UART? Мой таймер?
+</li><li>
+Есть ли розовые поля?
+</li><li>
+Если нужен USB, есть ли ровно 48 МГц?
+</li></ol>
+<p>Запишите ответы в комментарий вверху <code>main.c</code>. Через месяц он сэкономит вам час.</p>
+<h2 id="8-chto-cubemx-napisal-v-kod">8. Что CubeMX написал в код<a aria-label="Ссылка на раздел" class="hl" href="#8-chto-cubemx-napisal-v-kod">#</a></h2>
+<p>В <code>main.c</code> появится функция <code>SystemClock_Config()</code>. Теперь в ней нет ничего загадочного:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">__HAL_PWR_VOLTAGESCALING_CONFIG</span><span class="y-p">(</span><span class="y-n">PWR_REGULATOR_VOLTAGE_SCALE3</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-cm">/* раздел 6 */</span>
+
+<span class="y-n">RCC_OscInitStruct</span><span class="y-p">.</span><span class="y-n">OscillatorType</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">RCC_OSCILLATORTYPE_HSI</span><span class="y-p">;</span><span class="y-w">     </span><span class="y-cm">/* источник */</span>
+<span class="y-n">RCC_OscInitStruct</span><span class="y-p">.</span><span class="y-n">HSIState</span><span class="y-w">       </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">RCC_HSI_ON</span><span class="y-p">;</span>
+<span class="y-n">RCC_OscInitStruct</span><span class="y-p">.</span><span class="y-n">PLL</span><span class="y-p">.</span><span class="y-n">PLLState</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">RCC_PLL_ON</span><span class="y-p">;</span><span class="y-w">                 </span><span class="y-cm">/* PLL, раздел 3 */</span>
+<span class="y-n">RCC_OscInitStruct</span><span class="y-p">.</span><span class="y-n">PLL</span><span class="y-p">.</span><span class="y-n">PLLSource</span><span class="y-w">  </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">RCC_PLLSOURCE_HSI</span><span class="y-p">;</span>
+<span class="y-n">RCC_OscInitStruct</span><span class="y-p">.</span><span class="y-n">PLL</span><span class="y-p">.</span><span class="y-n">PLLM</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">16</span><span class="y-p">;</span>
+<span class="y-n">RCC_OscInitStruct</span><span class="y-p">.</span><span class="y-n">PLL</span><span class="y-p">.</span><span class="y-n">PLLN</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">336</span><span class="y-p">;</span>
+<span class="y-n">RCC_OscInitStruct</span><span class="y-p">.</span><span class="y-n">PLL</span><span class="y-p">.</span><span class="y-n">PLLP</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">RCC_PLLP_DIV4</span><span class="y-p">;</span>
+<span class="y-n">RCC_OscInitStruct</span><span class="y-p">.</span><span class="y-n">PLL</span><span class="y-p">.</span><span class="y-n">PLLQ</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">7</span><span class="y-p">;</span>
+<span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">HAL_RCC_OscConfig</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">RCC_OscInitStruct</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">HAL_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-n">Error_Handler</span><span class="y-p">();</span>
+
+<span class="y-n">RCC_ClkInitStruct</span><span class="y-p">.</span><span class="y-n">SYSCLKSource</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">RCC_SYSCLKSOURCE_PLLCLK</span><span class="y-p">;</span>
+<span class="y-n">RCC_ClkInitStruct</span><span class="y-p">.</span><span class="y-n">AHBCLKDivider</span><span class="y-w">  </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">RCC_SYSCLK_DIV1</span><span class="y-p">;</span><span class="y-w">            </span><span class="y-cm">/* шины, раздел 4 */</span>
+<span class="y-n">RCC_ClkInitStruct</span><span class="y-p">.</span><span class="y-n">APB1CLKDivider</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">RCC_HCLK_DIV2</span><span class="y-p">;</span>
+<span class="y-n">RCC_ClkInitStruct</span><span class="y-p">.</span><span class="y-n">APB2CLKDivider</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">RCC_HCLK_DIV1</span><span class="y-p">;</span>
+<span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">HAL_RCC_ClockConfig</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">RCC_ClkInitStruct</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">FLASH_LATENCY_2</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">HAL_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-cm">/* раздел 5 */</span>
+<span class="y-w">    </span><span class="y-n">Error_Handler</span><span class="y-p">();</span></code></pre></div>
+<p>Это сокращённая выдержка: в настоящем файле строк чуть больше.</p>
+<p><strong>Проверить частоту из программы</strong> можно функциями HAL: <code>HAL_RCC_GetSysClockFreq()</code>, <code>HAL_RCC_GetHCLKFreq()</code>, <code>HAL_RCC_GetPCLK1Freq()</code>, <code>HAL_RCC_GetPCLK2Freq()</code>. Они считают ответ по регистрам. Измерить частоту на самом деле помогает ножка MCO, о ней глава 4.</p>
+<h3 id="pochemu-dve-struktury-a-ne-odna-funkciya">Почему две структуры, а не одна функция<a aria-label="Ссылка на раздел" class="hl" href="#pochemu-dve-struktury-a-ne-odna-funkciya">#</a></h3>
+<p><code>HAL_RCC_OscConfig</code> настраивает <strong>источники</strong> (HSI, HSE, PLL). <code>HAL_RCC_ClockConfig</code> настраивает <strong>распределение</strong> (кто главный, какие делители). Такое разделение повторяет порядок из железа: сначала подготовить новый источник, потом на него пересесть.</p>
+<p>Вторая функция получает и <code>FLASH_LATENCY_2</code>. Внутри она сравнивает новое число со старым и решает, менять ожидание до или после переключения.</p>
+<p><strong>Что делает </strong><code><strong>Error_Handler</strong></code><strong>.</strong> Запрещает прерывания и крутится в пустом цикле. Если программа «не стартует», поставьте в нём точку останова. Окно <strong>Debug</strong> покажет, какая из двух функций вернула ошибку. Чаще всего первая: не запустился HSE.</p>
+<h2 id="9-kak-vybrat-chastotu-dlya-svoego-pribora">9. Как выбрать частоту для своего прибора<a aria-label="Ссылка на раздел" class="hl" href="#9-kak-vybrat-chastotu-dlya-svoego-pribora">#</a></h2>
+<ol><li>
+Начните с требований: нужен ли USB или CAN, сколько вычислений, есть ли батарейка.
+</li><li>
+Нужны USB или CAN: берите HSE и проверьте, что на Q выходит 48 МГц.
+</li><li>
+Нужна экономия: берите самую низкую частоту, на которой программа успевает.
+</li><li>
+Не знаете: 84 МГц на F446 хороший старт. Можно позже поднять частоту, поменяв одно место.
+</li></ol>
+<h3 id="skolko-eto-stoit-batareyke">Сколько это стоит батарейке<a aria-label="Ссылка на раздел" class="hl" href="#skolko-eto-stoit-batareyke">#</a></h3>
+<p>Ток ядра растёт почти пропорционально частоте. Поэтому есть два подхода:</p>
+<ul><li>
+<strong>Работать медленно всё время.</strong> Подходит, когда дело есть постоянно.
+</li><li>
+<strong>Быстро сделать и уснуть.</strong> Часто выгоднее: на высокой частоте прибор проснулся, за миллисекунду посчитал и снова спит.
+</li></ul>
+<p>Какой лучше для вашего случая, подскажет калькулятор потребления в CubeMX (<strong>Tools &gt; PCC</strong>), он разобран в главе 10.</p>
+<h2 id="10-uprazhneniya">10. Упражнения<a aria-label="Ссылка на раздел" class="hl" href="#10-uprazhneniya">#</a></h2>
+<ol><li>
+<strong>Лёгкое.</strong> Чему равен итог при HSI, M = 8, N = 100, P = 2?
+</li><li>
+<strong>Среднее.</strong> Подберите M, N и P для 168 МГц от HSI.
+</li><li>
+<strong>Среднее.</strong> На какой частоте работает TIM2, если HCLK 180 МГц, а APB1 Prescaler 4?
+</li><li>
+<strong>Сложное.</strong> Почему набор M = 16, N = 84, P = 1 не подходит? Назовите две причины.
+</li></ol>
+<p><strong>Ответы.</strong> 1: 16 / 8 × 100 / 2 = 100 МГц. 2: например, M = 8, N = 168, P = 2 (VCO 336). 3: APB1 45 МГц, таймер 90 МГц. 4: P не бывает 1, и VCO 84 МГц ниже предела 100.</p>
+<h2 id="11-chastye-oshibki">11. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#11-chastye-oshibki">#</a></h2>
+<div class="tw"><table><thead><tr><th>Что видите</th><th>Почему</th><th>Что сделать</th></tr></thead><tbody><tr><td>В терминале мусор вместо текста</td><td>Настоящая частота не та, на которую рассчитан UART</td><td>Сверьте PCLK1 и источник</td></tr><tr><td>Программа зависла в <code>Error_Handler</code> сразу после запуска</td><td>HSE выбран как кварц, а кварца нет</td><td>BYPASS Clock Source или HSI</td></tr><tr><td>Таймер вдвое быстрее</td><td>Забыли про удвоение на APB</td><td>Смотрите <em>APB1 Timer clocks</em></td></tr><tr><td>Поле HCLK розовое</td><td>Превышен предел</td><td>Делители шин или меньшая частота</td></tr><tr><td>Поменяли частоту в CubeMX, а плата работает по-старому</td><td>Код не сгенерирован или проект не обновлён</td><td>GENERATE CODE, F5, сборка</td></tr></tbody></table></div>
+<h2 id="12-istochniki">12. Источники<a aria-label="Ссылка на раздел" class="hl" href="#12-istochniki">#</a></h2>
+<ul><li>
+ST, RM0390 Rev 9: разделы 3.4.1 (с. 66), 5.1.3, 6.2 (с. 117–124), 6.3.2: <a href="https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf</a>
+</li><li>
+ST, UM1718 Rev 51, раздел 4.10 <em>Clock Configuration view</em>, с. 179–188: <a href="https://www.st.com/resource/en/user_manual/um1718-stm32cubemx-for-stm32-configuration-and-initialization-c-code-generation-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">https://www.st.com/resource/en/user_manual/um1718-stm32cubemx-for-stm32-configuration-and-initialization-c-code-generation-stmicroelectronics.pdf</a>
+</li><li>
+ST, UM1724 Rev 17, раздел 7.9 <em>OSC clock</em>
+</li></ul>
+<footer class="lf"><button type="button" class="done" data-done="m06/3.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m06/2.html"><small>Назад</small>Регистры и биты: как читать reference manual</a><a class="next" href="../m06/4.html"><small>Дальше</small>Частота через регистры: 84 и 180 МГц и проверка на ножке MCO</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-zachem-voobsche-nastraivat-chastotu">1. Зачем вообще настраивать частоту</a></li><li class="l2"><a href="#chto-takoe-takt-na-samom-dele">Что такое такт на самом деле</a></li><li class="l2"><a href="#pochemu-iz-za-chastoty-portitsya-uart">Почему из-за частоты портится UART</a></li><li class="l1"><a href="#2-istochniki">2. Источники</a></li><li class="l2"><a href="#kogda-kakoy-istochnik-brat">Когда какой источник брать</a></li><li class="l1"><a href="#3-pll-kak-iz-16-poluchit-84">3. PLL: как из 16 получить 84</a></li><li class="l2"><a href="#podbiraem-mnozhiteli-sami">Подбираем множители сами</a></li><li class="l1"><a href="#4-shiny-pochemu-ne-vse-rabotaet-na-84-mgc">4. Шины: почему не всё работает на 84 МГц</a></li><li class="l2"><a href="#zachem-voobsche-delit-shiny">Зачем вообще делить шины</a></li><li class="l2"><a href="#pravilo-taymerov-esche-raz-i-s-chislami">Правило таймеров, ещё раз и с числами</a></li><li class="l1"><a href="#5-flash-ne-uspevaet-za-processorom">5. Flash не успевает за процессором</a></li><li class="l2"><a href="#chto-takoe-takt-ozhidaniya-na-primere">Что такое такт ожидания на примере</a></li><li class="l1"><a href="#6-napryazhenie-yadra">6. Напряжение ядра</a></li><li class="l1"><a href="#7-nastroyka-v-cubemx">7. Настройка в CubeMX</a></li><li class="l2"><a href="#chto-esche-est-v-etom-okne">Что ещё есть в этом окне</a></li><li class="l2"><a href="#proverka-sebya-posle-nastroyki">Проверка себя после настройки</a></li><li class="l1"><a href="#8-chto-cubemx-napisal-v-kod">8. Что CubeMX написал в код</a></li><li class="l2"><a href="#pochemu-dve-struktury-a-ne-odna-funkciya">Почему две структуры, а не одна функция</a></li><li class="l1"><a href="#9-kak-vybrat-chastotu-dlya-svoego-pribora">9. Как выбрать частоту для своего прибора</a></li><li class="l2"><a href="#skolko-eto-stoit-batareyke">Сколько это стоит батарейке</a></li><li class="l1"><a href="#10-uprazhneniya">10. Упражнения</a></li><li class="l1"><a href="#11-chastye-oshibki">11. Частые ошибки</a></li><li class="l1"><a href="#12-istochniki">12. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker · Шпаргалки · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson cheats" data-root="../">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html" aria-current="page">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay"><aside class="side" aria-label="Все шпаргалки"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Все шпаргалки</summary><div><a class="mod" href="index.html">Шпаргалки</a><p>Команды</p><ol><li><a href="git.html">Git и GitHub</a></li><li><a href="linux.html">Linux и bash</a></li><li><a href="docker.html" aria-current="page">Docker</a></li><li><a href="windows-terminal.html">Терминал Windows</a></li><li><a href="ssh-putty.html">SSH, PuTTY и порт из Python</a></li><li><a href="gdb-flash.html">Прошивка и отладка из терминала</a></li><li><a href="cmake-gcc.html">CMake, Ninja и компилятор ARM</a></li><li><a href="zephyr-west.html">Zephyr и west</a></li></ol></div></details></aside>
+<main id="main"><article class="cheat"><header class="lh"><p class="crumb"><a href="index.html">Шпаргалки</a><span>Команды</span></p><h1>Docker</h1><p class="lead">Собрать прошивку в одинаковом окружении, запустить сервис, почистить место</p>
+<label class="flt"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" data-filter placeholder="Найти на этой странице" aria-label="Найти на этой странице"></label></header>
+<p class="none" hidden>На этой странице такого нет. Попробуйте <button type="button" data-search>поиск по всему курсу</button>.</p>
+<p>Образ (image) это готовая коробка с программами. Контейнер это запущенная коробка. Удалили контейнер, образ остался. Для прошивок Docker нужен, чтобы на любом компьютере был один и тот же компилятор.</p>
+
+
+<section class="sec" id="chasche-vsego"><h2>Чаще всего</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>docker ps</code></td>
+<td>Какие контейнеры работают</td>
+</tr>
+<tr class="even">
+<td><code>docker ps -a</code></td>
+<td>Все, вместе с остановленными</td>
+</tr>
+<tr class="odd">
+<td><code>docker images</code></td>
+<td>Какие образы скачаны</td>
+</tr>
+<tr class="even">
+<td><code>docker run --rm -it ubuntu:24.04 bash</code></td>
+<td>Открыть чистую Ubuntu, после выхода удалить контейнер</td>
+</tr>
+<tr class="odd">
+<td><code>docker exec -it ИМЯ bash</code></td>
+<td>Зайти внутрь работающего контейнера</td>
+</tr>
+<tr class="even">
+<td><code>docker logs -f ИМЯ</code></td>
+<td>Смотреть вывод</td>
+</tr>
+<tr class="odd">
+<td><code>docker stop ИМЯ</code></td>
+<td>Остановить</td>
+</tr>
+<tr class="even">
+<td><code>docker start ИМЯ</code></td>
+<td>Запустить остановленный</td>
+</tr>
+<tr class="odd">
+<td><code>docker rm ИМЯ</code></td>
+<td>Удалить контейнер</td>
+</tr>
+<tr class="even">
+<td><code>docker rmi ОБРАЗ</code></td>
+<td>Удалить образ</td>
+</tr>
+<tr class="odd">
+<td><code>docker pull ОБРАЗ</code></td>
+<td>Скачать образ</td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section>
+<section class="sec" id="klyuchi-docker-run"><h2>Ключи docker run</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Ключ</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>--rm</code></td>
+<td>Удалить контейнер после выхода</td>
+</tr>
+<tr class="even">
+<td><code>-it</code></td>
+<td>Работать с клавиатуры</td>
+</tr>
+<tr class="odd">
+<td><code>-d</code></td>
+<td>Работать в фоне</td>
+</tr>
+<tr class="even">
+<td><code>--name mqtt</code></td>
+<td>Дать имя</td>
+</tr>
+<tr class="odd">
+<td><code>-p 8080:80</code></td>
+<td>Порт компьютера 8080 ведёт в порт 80 контейнера</td>
+</tr>
+<tr class="even">
+<td><code>-v "$PWD":/work</code></td>
+<td>Показать текущую папку внутри как <code>/work</code></td>
+</tr>
+<tr class="odd">
+<td><code>-w /work</code></td>
+<td>Начать в этой папке</td>
+</tr>
+<tr class="even">
+<td><code>-e КЛЮЧ=значение</code></td>
+<td>Переменная окружения</td>
+</tr>
+<tr class="odd">
+<td><code>--device /dev/ttyACM0</code></td>
+<td>Дать доступ к порту (Linux)</td>
+</tr>
+<tr class="even">
+<td><code>--restart unless-stopped</code></td>
+<td>Запускать снова после перезагрузки</td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section>
+<section class="sec" id="sborka-proshivki"><h2>Сборка прошивки</h2>
+
+
+</section>
+<section class="card" id="dockerfile-s-kompilyatorom-dlya-stm32"><h3>Dockerfile с компилятором для STM32</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> чтобы проект собирался одинаково у вас, у коллеги и на GitHub. Файл называется <code>Dockerfile</code> и лежит в корне проекта.</p>
+
+
+<div class="code"><div class="code-h"><span>Dockerfile</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">FROM</span><span class="y-w"> </span><span class="y-s">ubuntu:24.04</span>
+<span class="y-k">RUN</span><span class="y-w"> </span>apt-get<span class="y-w"> </span>update<span class="y-w"> </span><span class="y-se">\</span>
+<span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span>apt-get<span class="y-w"> </span>install<span class="y-w"> </span>-y<span class="y-w"> </span>--no-install-recommends<span class="y-w"> </span><span class="y-se">\</span>
+<span class="y-w">    </span>gcc-arm-none-eabi<span class="y-w"> </span>libnewlib-arm-none-eabi<span class="y-w"> </span>cmake<span class="y-w"> </span>ninja-build<span class="y-w"> </span>git<span class="y-w"> </span>ca-certificates<span class="y-w"> </span><span class="y-se">\</span>
+<span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span>rm<span class="y-w"> </span>-rf<span class="y-w"> </span>/var/lib/apt/lists/*
+<span class="y-k">WORKDIR</span><span class="y-w"> </span><span class="y-s">/work</span></code></pre></div>
+
+
+</section>
+<section class="card" id="sobrat-obraz-i-proekt"><h3>Собрать образ и проект</h3>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>docker<span class="y-w"> </span>build<span class="y-w"> </span>-t<span class="y-w"> </span>stm32-build<span class="y-w"> </span>.
+docker<span class="y-w"> </span>run<span class="y-w"> </span>--rm<span class="y-w"> </span>-v<span class="y-w"> </span><span class="y-s2">"</span><span class="y-nv">$PWD</span><span class="y-s2">"</span>:/work<span class="y-w"> </span>stm32-build<span class="y-w"> </span>sh<span class="y-w"> </span>-c<span class="y-w"> </span><span class="y-s2">"cmake -G Ninja -B build &amp;&amp; cmake --build build"</span></code></pre></div>
+
+
+<p>В PowerShell вместо <code>"$PWD"</code> пишите <code>"${PWD}"</code>. Готовая прошивка останется в папке <code>build</code> на вашем диске.</p>
+
+
+<p>Если проект собирался на компьютере до этого, удалите старую папку <code>build</code>: CMake запоминает пути и в контейнере выдаст ошибку.</p>
+
+
+</section>
+<section class="card" id="fayl-dockerignore"><h3>Файл .dockerignore</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> чтобы в образ не копировалось лишнее и сборка шла быстрее.</p>
+
+
+<div class="code out"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>build
+Debug
+.git</code></pre></div>
+
+
+</section>
+<section class="sec" id="servisy-dlya-ustroystv"><h2>Сервисы для устройств</h2>
+
+
+</section>
+<section class="card" id="mqtt-broker-dlya-proverki-wi-fi-datchika"><h3>MQTT-брокер для проверки Wi-Fi-датчика</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> плата шлёт данные по MQTT, а сервера ещё нет. Сначала файл <code>mosquitto.conf</code>:</p>
+
+
+<div class="code out"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>listener 1883
+allow_anonymous true</code></pre></div>
+
+
+<p>Затем файл <code>compose.yaml</code> рядом с ним:</p>
+
+
+<div class="code"><div class="code-h"><span>YAML</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-nt">services</span><span class="y-p">:</span>
+<span class="y-w">  </span><span class="y-nt">mqtt</span><span class="y-p">:</span>
+<span class="y-w">    </span><span class="y-nt">image</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">eclipse-mosquitto:2</span>
+<span class="y-w">    </span><span class="y-nt">ports</span><span class="y-p">:</span>
+<span class="y-w">      </span><span class="y-p y-p-Indicator">-</span><span class="y-w"> </span><span class="y-s">"1883:1883"</span>
+<span class="y-w">    </span><span class="y-nt">volumes</span><span class="y-p">:</span>
+<span class="y-w">      </span><span class="y-p y-p-Indicator">-</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro</span>
+<span class="y-w">    </span><span class="y-nt">restart</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">unless-stopped</span></code></pre></div>
+
+
+<p>Запуск и проверка:</p>
+
+
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>docker<span class="y-w"> </span>compose<span class="y-w"> </span>up<span class="y-w"> </span>-d
+docker<span class="y-w"> </span>compose<span class="y-w"> </span><span class="y-nb">exec</span><span class="y-w"> </span>mqtt<span class="y-w"> </span>mosquitto_sub<span class="y-w"> </span>-t<span class="y-w"> </span><span class="y-s2">"test/#"</span><span class="y-w"> </span>-v</code></pre></div>
+
+
+<p class="f f-warn">Осторожно: <code>allow_anonymous true</code> пускает всех без пароля. Годится только для опытов в домашней сети.</p>
+
+
+</section>
+<section class="sec" id="docker-compose"><h2>Docker Compose</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>docker compose up -d</code></td>
+<td>Запустить всё из <code>compose.yaml</code> в фоне</td>
+</tr>
+<tr class="even">
+<td><code>docker compose down</code></td>
+<td>Остановить и удалить контейнеры</td>
+</tr>
+<tr class="odd">
+<td><code>docker compose ps</code></td>
+<td>Состояние</td>
+</tr>
+<tr class="even">
+<td><code>docker compose logs -f</code></td>
+<td>Вывод всех сервисов</td>
+</tr>
+<tr class="odd">
+<td><code>docker compose build</code></td>
+<td>Пересобрать образы</td>
+</tr>
+<tr class="even">
+<td><code>docker compose exec СЕРВИС sh</code></td>
+<td>Зайти внутрь</td>
+</tr>
+<tr class="odd">
+<td><code>docker compose config</code></td>
+<td>Проверить файл на ошибки</td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section>
+<section class="sec" id="mesto-na-diske"><h2>Место на диске</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>docker system df</code></td>
+<td>Сколько места занято</td>
+</tr>
+<tr class="even">
+<td><code>docker container prune</code></td>
+<td>Удалить остановленные контейнеры</td>
+</tr>
+<tr class="odd">
+<td><code>docker image prune</code></td>
+<td>Удалить образы без имени</td>
+</tr>
+<tr class="even">
+<td><code>docker builder prune</code></td>
+<td>Удалить кэш сборки</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p class="f f-warn">Осторожно: <code>docker system prune -a --volumes</code> удаляет все образы без контейнеров и безымянные тома с данными. Баз данных это тоже касается.</p>
+
+
+</section>
+<section class="sec" id="esli-ne-rabotaet"><h2>Если не работает</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Сообщение</th>
+<th>Что делать</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Cannot connect to the Docker daemon</code></td>
+<td>Docker не запущен. На Windows откройте Docker Desktop</td>
+</tr>
+<tr class="even">
+<td><code>port is already allocated</code></td>
+<td>Порт занят. Поменяйте левое число в <code>-p</code></td>
+</tr>
+<tr class="odd">
+<td><code>permission denied</code> на Linux</td>
+<td><code>sudo usermod -aG docker $USER</code>, затем войти заново</td>
+</tr>
+<tr class="even">
+<td><code>no such file or directory</code> в скрипте</td>
+<td>Концы строк Windows. Сохраните скрипт с LF</td>
+</tr>
+<tr class="odd">
+<td>Плата не видна в контейнере на Windows</td>
+<td>Контейнер не видит USB. Собирайте в Docker, прошивайте снаружи</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p class="f f-ok"><b>Проверено:</b> образ собран, прошивка F446RE собрана внутри контейнера, брокер MQTT запущен и передал сообщение (Docker 29, Compose 5, на Linux). На Windows с Docker Desktop не запускалось.</p>
+
+
+</section></article></main><aside class="toc" aria-label="Содержание"><p>На странице</p><ol><li class="l1"><a href="#chasche-vsego">Чаще всего</a></li><li class="l1"><a href="#klyuchi-docker-run">Ключи docker run</a></li><li class="l1"><a href="#sborka-proshivki">Сборка прошивки</a></li><li class="l2"><a href="#dockerfile-s-kompilyatorom-dlya-stm32">Dockerfile с компилятором для STM32</a></li><li class="l2"><a href="#sobrat-obraz-i-proekt">Собрать образ и проект</a></li><li class="l2"><a href="#fayl-dockerignore">Файл .dockerignore</a></li><li class="l1"><a href="#servisy-dlya-ustroystv">Сервисы для устройств</a></li><li class="l2"><a href="#mqtt-broker-dlya-proverki-wi-fi-datchika">MQTT-брокер для проверки Wi-Fi-датчика</a></li><li class="l1"><a href="#docker-compose">Docker Compose</a></li><li class="l1"><a href="#mesto-na-diske">Место на диске</a></li><li class="l1"><a href="#esli-ne-rabotaet">Если не работает</a></li></ol></aside></div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

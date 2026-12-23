@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.5 Сборка: настройки, Debug и Release, Build Analyzer, стек · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="6.5 Сборка: настройки, Debug и Release, Build Analyzer, стек">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">06 CubeIDE и регистры</a><p>Уровень 1: основы</p><ol><li data-l="m06/1.html"><a href="../m06/1.html"><span>6.1</span>Как устроена STM32CubeIDE 2.x: рабочее пространство, проекты, редактор</a></li><li data-l="m06/2.html"><a href="../m06/2.html"><span>6.2</span>Регистры и биты: как читать reference manual</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m06/3.html"><a href="../m06/3.html"><span>6.3</span>Частота: дерево тактирования и его настройка в CubeMX</a></li><li data-l="m06/4.html"><a href="../m06/4.html"><span>6.4</span>Частота через регистры: 84 и 180 МГц и проверка на ножке MCO</a></li><li data-l="m06/5.html"><a href="../m06/5.html" aria-current="page"><span>6.5</span>Сборка: настройки, Debug и Release, Build Analyzer, стек</a></li><li data-l="m06/6.html"><a href="../m06/6.html"><span>6.6</span>Отладчик целиком: от точки останова до Fault Analyzer</a></li><li data-l="m06/10.html"><a href="../m06/10.html"><span>6.10</span>CubeMX целиком: каждая вкладка и каждая функция</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m06/7.html"><a href="../m06/7.html"><span>6.7</span>Прерывания и таймер на регистрах: SysTick, EXTI, PWM</a></li><li data-l="m06/8.html"><a href="../m06/8.html"><span>6.8</span>Частота и регистры на G071RB (64 МГц) и H743ZI2 (400 МГц)</a></li><li data-l="m06/9.html"><a href="../m06/9.html"><span>6.9</span>Скрипт компоновщика, код запуска и сборка из командной строки</a></li><li data-l="m06/11.html"><a href="../m06/11.html"><span>6.11</span>CubeIDE целиком: каждая функция и зачем она нужна</a></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">CubeIDE и регистры</a><span>6.5</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>30 мин чтения</span></p>
+<h1>Сборка: настройки, Debug и Release, Build Analyzer, стек</h1><dl class="pass"><div><dt>Что нужно знать до этой главы</dt><dd>Глава 1: как создать проект и собрать его.</dd></div><div><dt>Что у вас получится</dt><dd>Вы увидите, на что ушла Flash и RAM, сравните Debug и Release и узнаете, сколько стека просят ваши функции.</dd></div><div><dt>Плата</dt><dd>Любая. Числа в главе получены для NUCLEO-F446RE</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-chto-delaet-molotok">1. Что делает молоток</a></li><li class="l2"><a href="#chetyre-shaga-podrobno">Четыре шага подробно</a></li><li class="l2"><a href="#chto-esche-lezhit-v-papke-debug">Что ещё лежит в папке Debug</a></li><li class="l1"><a href="#2-debug-i-release">2. Debug и Release</a></li><li class="l2"><a href="#svoya-konfiguraciya">Своя конфигурация</a></li><li class="l2"><a href="#chto-delaet-optimizator-primer">Что делает оптимизатор: пример</a></li><li class="l2"><a href="#primer-s-volatile-po-shagam">Пример с volatile по шагам</a></li><li class="l1"><a href="#3-gde-lezhat-nastroyki">3. Где лежат настройки</a></li><li class="l2"><a href="#nastroyka-na-kotoroy-spotykayutsya-vse-f">Настройка, на которой спотыкаются все: %f</a></li><li class="l2"><a href="#vse-gruppy-nastroek-i-kogda-oni-nuzhny">Все группы настроек и когда они нужны</a></li><li class="l2"><a href="#podklyuchit-chuzhuyu-biblioteku-po-shagam">Подключить чужую библиотеку: по шагам</a></li><li class="l1"><a href="#4-gde-lezhit-programma">4. Где лежит программа</a></li><li class="l2"><a href="#gde-okazhetsya-peremennaya">Где окажется переменная</a></li><li class="l1"><a href="#5-build-analyzer">5. Build Analyzer</a></li><li class="l2"><a href="#ischem-chto-selo-pamyat-po-shagam">Ищем, что съело память: по шагам</a></li><li class="l1"><a href="#6-stek-skolko-ego-nuzhno">6. Стек: сколько его нужно</a></li><li class="l2"><a href="#chto-proishodit-kogda-steka-ne-hvatilo">Что происходит, когда стека не хватило</a></li><li class="l2"><a href="#izmeryaem-nastoyaschiy-rashod">Измеряем настоящий расход</a></li><li class="l1"><a href="#7-oshibki-sborki-kak-chitat">7. Ошибки сборки: как читать</a></li><li class="l2"><a href="#razbor-treh-oshibok">Разбор трёх ошибок</a></li><li class="l1"><a href="#8-poleznye-melochi">8. Полезные мелочи</a></li><li class="l2"><a href="#svoi-deystviya-do-i-posle-sborki">Свои действия до и после сборки</a></li><li class="l1"><a href="#9-uprazhneniya">9. Упражнения</a></li><li class="l1"><a href="#10-chastye-oshibki">10. Частые ошибки</a></li><li class="l1"><a href="#11-chto-provereno">11. Что проверено</a></li><li class="l1"><a href="#12-istochniki">12. Источники</a></li></ol></details>
+<h2 id="1-chto-delaet-molotok">1. Что делает молоток<a aria-label="Ссылка на раздел" class="hl" href="#1-chto-delaet-molotok">#</a></h2>
+<p>Кнопка <strong>Build</strong> (молоток) запускает не одну программу, а несколько по очереди.</p>
+<figure><img alt="Рис. 1. От текста программы до прошивки. Схема автора курса." decoding="async" height="528" loading="lazy" src="../img/72d260b2005709.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 1. От текста программы до прошивки. Схема автора курса.</figcaption></figure>
+<ul><li>
+<strong>Компилятор</strong> переводит каждый файл <code>.c</code> отдельно. Поэтому ошибка в <code>uart.c</code> не мешает ему проверить <code>main.c</code>.
+</li><li>
+<strong>Компоновщик</strong> (linker) собирает куски вместе и раздаёт им адреса. Именно он говорит <code>undefined reference</code>, если функция объявлена, но её файла в проекте нет.
+</li><li>
+<strong>Файл </strong><code><strong>.elf</strong></code> нужен отладчику: внутри программа, адреса и связь команд со строками текста.
+</li><li>
+<strong>Файлы </strong><code><strong>.bin</strong></code><strong> и </strong><code><strong>.hex</strong></code> содержат только байты прошивки. Они нужны, если прошивать чип без CubeIDE.
+</li></ul>
+<p>Повторная сборка трогает только изменённые файлы. Если результат кажется странным, выберите <strong>Project &gt; Clean</strong> и соберите заново.</p>
+<h3 id="chetyre-shaga-podrobno">Четыре шага подробно<a aria-label="Ссылка на раздел" class="hl" href="#chetyre-shaga-podrobno">#</a></h3>
+<p>Возьмём файл <code>main.c</code> и проследим, что с ним происходит.</p>
+<div class="tw"><table><thead><tr><th>Шаг</th><th>Кто</th><th>Вход и выход</th><th>Что делает</th><th>Типичная ошибка</th></tr></thead><tbody><tr><td>1</td><td>Препроцессор</td><td><code>.c</code> в <code>.i</code></td><td>Вставляет текст всех <code>#include</code>, заменяет <code>#define</code>, выбрасывает лишние ветки <code>#if</code></td><td>Нет файла <code>.h</code></td></tr><tr><td>2</td><td>Компилятор</td><td><code>.i</code> в <code>.s</code></td><td>Переводит C в команды процессора</td><td>Синтаксис, типы</td></tr><tr><td>3</td><td>Ассемблер</td><td><code>.s</code> в <code>.o</code></td><td>Превращает команды в байты. Адреса пока не известны, на их месте пометки</td><td>Почти не бывает</td></tr><tr><td>4</td><td>Компоновщик</td><td>все <code>.o</code> в <code>.elf</code></td><td>Раздаёт адреса, заполняет пометки, выбрасывает лишнее</td><td><code>undefined reference</code>, нехватка памяти</td></tr></tbody></table></div>
+<p><strong>Зачем делить на файлы.</strong> Если изменился один <code>.c</code>, шаги 1–3 повторяются только для него. В большом проекте это секунды вместо минут.</p>
+<p><strong>Чем </strong><code><strong>.h</strong></code><strong> отличается от </strong><code><strong>.c</strong></code><strong>.</strong> Файл <code>.h</code> это обещание: «где-то есть функция с таким именем и такими параметрами». Файл <code>.c</code> это сама функция. Компилятору хватает обещания, а компоновщик проверяет, что его выполнили.</p>
+<h3 id="chto-esche-lezhit-v-papke-debug">Что ещё лежит в папке Debug<a aria-label="Ссылка на раздел" class="hl" href="#chto-esche-lezhit-v-papke-debug">#</a></h3>
+<div class="tw"><table><thead><tr><th>Файл</th><th>Что внутри</th><th>Зачем открывать</th></tr></thead><tbody><tr><td><code>.elf</code></td><td>Всё вместе с адресами и именами</td><td>Отладка, анализаторы</td></tr><tr><td><code>.map</code></td><td>Какая функция куда попала и кто её потребовал</td><td>Понять, откуда взялась лишняя библиотека</td></tr><tr><td><code>.list</code></td><td>Команды процессора рядом с вашим C</td><td>Найти строку по адресу из HardFault</td></tr><tr><td><code>.su</code></td><td>Расход стека по функциям</td><td>Читает Static Stack Analyzer</td></tr><tr><td><code>.o</code>, <code>.d</code></td><td>Куски программы и список зависимостей</td><td>Не нужно</td></tr></tbody></table></div>
+<h2 id="2-debug-i-release">2. Debug и Release<a aria-label="Ссылка на раздел" class="hl" href="#2-debug-i-release">#</a></h2>
+<p><strong>Конфигурация сборки</strong> это набор настроек с именем. В новом проекте их две.</p>
+<div class="tw"><table><thead><tr><th></th><th>Debug</th><th>Release</th></tr></thead><tbody><tr><td>Оптимизация</td><td>Нет (<code>-O0</code>)</td><td>По размеру (<code>-Os</code>)</td></tr><tr><td>Отладочная информация</td><td>Есть</td><td>Нет</td></tr><tr><td>Куда попадает результат</td><td>Папка <code>Debug</code></td><td>Папка <code>Release</code></td></tr><tr><td>Когда использовать</td><td>Пока пишете и ищете ошибки</td><td>Когда программа готова</td></tr></tbody></table></div>
+<p>Переключить: стрелка справа от молотка, выбрать имя. То же самое: правый клик по проекту, <strong>Build Configurations &gt; Set Active</strong>.</p>
+<p>Вот та же программа <code>03_clock_uart</code> с разной оптимизацией. Размер Flash это сумма колонок <code>text</code> и <code>data</code>.</p>
+<div class="tw"><table><thead><tr><th>Настройка</th><th>text</th><th>data</th><th>bss</th><th>Flash</th></tr></thead><tbody><tr><td><code>-O0</code> (как в Debug)</td><td>2648</td><td>12</td><td>1572</td><td>2660 байт</td></tr><tr><td><code>-Og</code></td><td>2056</td><td>12</td><td>1572</td><td>2068 байт</td></tr><tr><td><code>-O2</code></td><td>2128</td><td>12</td><td>1572</td><td>2140 байт</td></tr><tr><td><code>-Os</code> (как в Release)</td><td>1948</td><td>12</td><td>1572</td><td>1960 байт</td></tr></tbody></table></div>
+<p>Обратите внимание: <code>-O2</code> вышел больше, чем <code>-Og</code>. Он старается ускорить программу, а не уменьшить.</p>
+<aside class="co co-note"><p><strong>Почему программа ломается в Release.</strong> Чаще всего виновата не оптимизация, а забытое слово <code>volatile</code>. Переменную, которую меняет прерывание, компилятор может прочитать один раз и больше к памяти не обращаться. В Debug он читает её каждый раз, и ошибка не видна.</p></aside>
+<p>Как писать код короче и быстрее, разбирается в модуле 08_Даташиты_и_оптимизация. Здесь мы учимся смотреть и измерять.</p>
+<h3 id="svoya-konfiguraciya">Своя конфигурация<a aria-label="Ссылка на раздел" class="hl" href="#svoya-konfiguraciya">#</a></h3>
+<p>Удобно иметь третий вариант: с лёгкой оптимизацией и отладкой.</p>
+<ol><li>
+Правый клик по проекту, <strong>Build Configurations &gt; Manage...</strong>
+</li><li>
+<strong>New...</strong>, имя <code>DebugOg</code> (латиницей, по нему создаётся папка), основа: существующая <code>Debug</code>.
+</li><li>
+Откройте настройки (раздел 3), выберите вверху <strong>Configuration: DebugOg</strong>.
+</li><li>
+<strong>MCU GCC Compiler &gt; Optimization</strong>: выберите уровень <code>-Og</code>.
+</li></ol>
+<h3 id="chto-delaet-optimizator-primer">Что делает оптимизатор: пример<a aria-label="Ссылка на раздел" class="hl" href="#chto-delaet-optimizator-primer">#</a></h3>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">sum</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-mi">4</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-o">++</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-n">sum</span><span class="y-w"> </span><span class="y-o">+=</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-p">;</span></code></pre></div>
+<p>При <code>-O0</code> процессор честно прокрутит цикл четыре раза и каждый раз сходит в память за <code>i</code> и <code>sum</code>. При <code>-O2</code> в прошивке останется готовое число 6: компилятор посчитал его сам, ещё на вашем компьютере.</p>
+<p>Отсюда странности при отладке оптимизированной программы: переменной <code>i</code> больше нет, строка с циклом не выполняется, жёлтая стрелка перескакивает её.</p>
+<h3 id="primer-s-volatile-po-shagam">Пример с volatile по шагам<a aria-label="Ссылка на раздел" class="hl" href="#primer-s-volatile-po-shagam">#</a></h3>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">flag</span><span class="y-p">;</span><span class="y-w">                 </span><span class="y-cm">/* забыли volatile */</span>
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">EXTI15_10_IRQHandler</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">flag</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">flag</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-n">led_on</span><span class="y-p">();</span><span class="y-w"> </span><span class="y-p">}</span></code></pre></div>
+<ol><li>
+Компилятор видит: внутри цикла никто не меняет <code>flag</code>.
+</li><li>
+Значит, читать его каждый раз незачем. Прочитаем один раз.
+</li><li>
+Если там был 0, цикл становится бесконечным.
+</li><li>
+Прерывание честно пишет 1, но программа этого уже не увидит.
+</li></ol>
+<p>Слово <code>volatile</code> запрещает шаг 2. Нужно оно в трёх случаях: переменную меняет прерывание, переменную меняет DMA, это регистр железа. Для регистров его уже поставили авторы CMSIS (<code>__IO</code>).</p>
+<h2 id="3-gde-lezhat-nastroyki">3. Где лежат настройки<a aria-label="Ссылка на раздел" class="hl" href="#3-gde-lezhat-nastroyki">#</a></h2>
+<p>Правый клик по проекту, <strong>Properties &gt; C/C++ Build &gt; Settings</strong>, вкладка <strong>Tool Settings</strong>.</p>
+<aside class="co co-note"><p>Сначала посмотрите на строку <strong>Configuration</strong> вверху окна. Если изменить настройку только для Debug, в Release её не будет. Для общих путей и символов выбирайте <strong>All configurations</strong>.</p></aside>
+<div class="tw"><table><thead><tr><th>Раздел</th><th>Что там полезного</th></tr></thead><tbody><tr><td><strong>MCU Toolchain</strong></td><td>Версия компилятора. В CubeIDE 2.2.0 по умолчанию GCC 14</td></tr><tr><td><strong>MCU Settings</strong></td><td>Чип, блок вычислений с дробными числами (FPU), библиотека, печать дробных чисел</td></tr><tr><td><strong>MCU Post build outputs</strong></td><td>Галочки: сделать <code>.bin</code>, <code>.hex</code>, показать размер, сделать листинг</td></tr><tr><td><strong>MCU GCC Compiler &gt; Preprocessor</strong></td><td>Символы, например <code>STM32F446xx</code></td></tr><tr><td><strong>MCU GCC Compiler &gt; Include paths</strong></td><td>Папки с файлами <code>.h</code></td></tr><tr><td><strong>MCU GCC Compiler &gt; Optimization</strong></td><td>Уровень <code>-O0</code>, <code>-Og</code>, <code>-O2</code>, <code>-Os</code></td></tr><tr><td><strong>MCU GCC Compiler &gt; Warnings</strong></td><td>Предупреждения. Советую включить <code>-Wall</code> и <code>-Wextra</code></td></tr><tr><td><strong>MCU GCC Compiler &gt; Miscellaneous</strong></td><td>Свои ключи и отчёт о стеке</td></tr><tr><td><strong>MCU GCC Linker &gt; General</strong></td><td>Какой файл <code>.ld</code> использовать</td></tr></tbody></table></div>
+<p>Вкладка <strong>Build Steps</strong> позволяет выполнить свою команду до сборки или после неё.</p>
+<h3 id="nastroyka-na-kotoroy-spotykayutsya-vse-f">Настройка, на которой спотыкаются все: <code>%f</code><a aria-label="Ссылка на раздел" class="hl" href="#nastroyka-na-kotoroy-spotykayutsya-vse-f">#</a></h3>
+<p>Напечатайте <code>printf("%f", 23.5)</code> в новом проекте, и вместо числа будет пусто. Короткая библиотека newlib-nano не умеет печатать дробные числа, пока её не попросить. Галочка находится в <strong>MCU Settings</strong>, она добавляет ключ <code>-u _printf_float</code>.</p>
+<p>Цена этой галочки, измеренная на маленькой программе с одним <code>printf</code>:</p>
+<div class="tw"><table><thead><tr><th>Программа</th><th>text + data</th></tr></thead><tbody><tr><td>Пустой <code>while (1)</code></td><td>836 байт</td></tr><tr><td><code>printf("%d\n", t)</code></td><td>7348 байт</td></tr><tr><td><code>printf("%f\n", t)</code>, галочка снята: печатает пустоту</td><td>8252 байт</td></tr><tr><td><code>printf("%f\n", t)</code>, галочка стоит</td><td>20784 байт</td></tr></tbody></table></div>
+<p>Дешёвый приём: хранить температуру в сотых долях градуса и печатать двумя целыми, <code>printf("%d.%02d", t / 100, t % 100)</code>. Для отрицательных чисел знак и остаток нужно обработать отдельно.</p>
+<h3 id="vse-gruppy-nastroek-i-kogda-oni-nuzhny">Все группы настроек и когда они нужны<a aria-label="Ссылка на раздел" class="hl" href="#vse-gruppy-nastroek-i-kogda-oni-nuzhny">#</a></h3>
+<div class="tw"><table><thead><tr><th>Место</th><th>Настройка</th><th>Когда нужна</th></tr></thead><tbody><tr><td>MCU Settings</td><td><strong>Floating-point unit</strong> и <strong>ABI</strong></td><td>F446: <code>FPv4-SP-D16</code> и <code>Hard</code>. Для G071: <code>None</code> и <code>Soft</code>. Все библиотеки проекта должны быть с тем же ABI</td></tr><tr><td>MCU Settings</td><td><strong>Runtime library</strong></td><td><code>Reduced C</code> (newlib-nano) для малого размера, <code>Standard C</code> для полных возможностей</td></tr><tr><td>MCU Settings</td><td><strong>Use float with printf / scanf</strong></td><td>Печать и чтение дробных чисел</td></tr><tr><td>Post build outputs</td><td><strong>Convert to binary, Intel Hex</strong></td><td>Для прошивки без CubeIDE</td></tr><tr><td>Compiler &gt; General</td><td><strong>Language standard</strong></td><td>GNU11 или новее</td></tr><tr><td>Compiler &gt; Debugging</td><td><strong>Debug level</strong></td><td><code>-g3</code> видит и макросы</td></tr><tr><td>Compiler &gt; Optimization</td><td><strong>Place functions / data in own sections</strong></td><td>Включено по умолчанию. Без этого нечего выбрасывать</td></tr><tr><td>Compiler &gt; Warnings</td><td><code>-Wall</code>, <code>-Wextra</code>, <code>-Werror</code></td><td>Последняя превращает предупреждение в ошибку</td></tr><tr><td>Linker &gt; General</td><td><strong>Discard unused sections</strong></td><td>Ключ <code>--gc-sections</code>: убирает функции, которые никто не вызывает</td></tr><tr><td>Linker &gt; General</td><td><strong>Add symbols from linker script, map file</strong></td><td>Файл <code>.map</code> для Build Analyzer</td></tr><tr><td>Linker &gt; Libraries</td><td><strong>Libraries (-l), search path (-L)</strong></td><td>Готовая библиотека <code>.a</code></td></tr><tr><td>Linker &gt; Miscellaneous</td><td>Свои ключи</td><td>Например <code>-Wl,--fatal-warnings</code></td></tr></tbody></table></div>
+<p><strong>Настройка для одного файла.</strong> Правый клик по файлу <code>.c</code>, <strong>Properties &gt; C/C++ Build &gt; Settings</strong>. Там те же пункты, но только для него. Полезно, когда одну быструю функцию надо собрать с <code>-O2</code>, а остальное оставить как есть. Рядом есть галочка <strong>Exclude resource from build</strong>: файл остаётся в проекте, но не собирается.</p>
+<h3 id="podklyuchit-chuzhuyu-biblioteku-po-shagam">Подключить чужую библиотеку: по шагам<a aria-label="Ссылка на раздел" class="hl" href="#podklyuchit-chuzhuyu-biblioteku-po-shagam">#</a></h3>
+<p>Есть папка с <code>sensor.c</code> и <code>sensor.h</code>.</p>
+<ol><li>
+Скопируйте папку внутрь проекта, например <code>Drivers/Sensor</code>.
+</li><li>
+Правый клик по папке, <strong>Add/remove include path...</strong>, отметьте Debug и Release. Теперь компилятор найдёт <code>sensor.h</code>.
+</li><li>
+Убедитесь, что папка собирается: на её значке есть маленький синий значок <code>C</code>. Если нет: <strong>Properties &gt; C/C++ General &gt; Paths and Symbols &gt; Source Location &gt; Add Folder</strong>.
+</li><li>
+В <code>main.c</code> напишите <code>#include "sensor.h"</code>.
+</li><li>
+Соберите. Ошибка <code>No such file</code> значит шаг 2, <code>undefined reference</code> значит шаг 3.
+</li></ol>
+<p>Если вам дали готовый <code>libsensor.a</code>, в <strong>Linker &gt; Libraries</strong> впишите имя <code>sensor</code>, без <code>lib</code> и <code>.a</code>, а ниже путь к папке. Имя, которое не начинается с <code>lib</code>, пишут с двоеточием: <code>:sensor_v2.a</code>.</p>
+<h2 id="4-gde-lezhit-programma">4. Где лежит программа<a aria-label="Ссылка на раздел" class="hl" href="#4-gde-lezhit-programma">#</a></h2>
+<figure><img alt="Рис. 2. Секции программы во Flash и RAM. Схема автора курса, числа из отчёта сборки." decoding="async" height="688" loading="lazy" src="../img/9f7fc6442e5eef.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 2. Секции программы во Flash и RAM. Схема автора курса, числа из отчёта сборки.</figcaption></figure>
+<p>В консоли после сборки видна строка:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>   text    data     bss     dec     hex filename
+   2648      12    1572    4232    1088 03_clock_uart.elf</code></pre></div>
+<ul><li>
+<strong>text</strong> это команды, константы и таблица прерываний. Занимает Flash.
+</li><li>
+<strong>data</strong> это переменные с начальным значением: <code>uint32_t a = 5;</code>. Занимает и Flash, и RAM: число 5 надо где-то хранить при выключенном питании.
+</li><li>
+<strong>bss</strong> это переменные без начального значения. Занимает только RAM.
+</li><li>
+<strong>dec</strong> и <strong>hex</strong> это общая сумма. Для вас она бесполезна: она складывает Flash и RAM.
+</li></ul>
+<p><strong>Flash = text + data. RAM = data + bss.</strong></p>
+<p>Почему <code>bss</code> больше полутора килобайт, если переменных почти нет? Туда же входит запас: 512 байт под кучу и 1024 байта под стек, заданные в файле <code>.ld</code>.</p>
+<h3 id="gde-okazhetsya-peremennaya">Где окажется переменная<a aria-label="Ссылка на раздел" class="hl" href="#gde-okazhetsya-peremennaya">#</a></h3>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">counter</span><span class="y-p">;</span><span class="y-w">                       </span><span class="y-cm">/* .bss: RAM, при старте 0           */</span>
+<span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">speed</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">115200</span><span class="y-p">;</span><span class="y-w">                </span><span class="y-cm">/* .data: RAM + копия во Flash       */</span>
+<span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">font</span><span class="y-p">[]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-mh">0x3E</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mh">0x41</span><span class="y-w"> </span><span class="y-p">};</span><span class="y-w">  </span><span class="y-cm">/* .rodata: только Flash             */</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">last</span><span class="y-p">;</span><span class="y-w">                   </span><span class="y-cm">/* .bss, но имя видно только в файле */</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">f</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">x</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span><span class="y-w">                     </span><span class="y-cm">/* стек или регистр ядра             */</span>
+<span class="y-w">    </span><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">calls</span><span class="y-p">;</span><span class="y-w">              </span><span class="y-cm">/* .bss: живёт между вызовами        */</span>
+<span class="y-w">    </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">p</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">malloc</span><span class="y-p">(</span><span class="y-mi">100</span><span class="y-p">);</span><span class="y-w">              </span><span class="y-cm">/* куча                              */</span>
+<span class="y-p">}</span></code></pre></div>
+<p><strong>Почему </strong><code><strong>const</strong></code><strong> экономит RAM.</strong> Шрифт на 1000 байт без <code>const</code> лежит и во Flash, и в RAM. С <code>const</code> только во Flash. На G071, где RAM всего 36 КБ, это первое, что стоит проверить.</p>
+<p><strong>Почему в маленьких устройствах избегают </strong><code><strong>malloc</strong></code><strong>.</strong> Память можно брать и возвращать кусками разного размера. Со временем между занятыми кусками остаются мелкие дыры. Свободного места в сумме хватает, но одного большого куска нет, и <code>malloc</code> возвращает <code>NULL</code>. На компьютере программу перезапустят, а прибор должен работать годами. Поэтому массивы объявляют заранее.</p>
+<h2 id="5-build-analyzer">5. Build Analyzer<a aria-label="Ссылка на раздел" class="hl" href="#5-build-analyzer">#</a></h2>
+<p>Открыть: <strong>Window &gt; Show View &gt; Build Analyzer</strong>. Выберите проект слева, и окно заполнится.</p>
+<p><strong>Memory Regions</strong> показывает области памяти: адрес, размер, сколько занято. Цвет полоски подсказывает:</p>
+<div class="tw"><table><thead><tr><th>Цвет</th><th>Занято</th></tr></thead><tbody><tr><td>Зелёный</td><td>Меньше 75 %</td></tr><tr><td>Жёлтый</td><td>75–90 %</td></tr><tr><td>Красный</td><td>Больше 90 %</td></tr></tbody></table></div>
+<p><strong>Memory Details</strong> раскрывает каждую секцию до отдельных функций и переменных. Щёлкните заголовок <strong>Size</strong>, чтобы самые большие оказались сверху.</p>
+<p>Для нашей программы список функций и таблиц во Flash начинается так:</p>
+<div class="tw"><table><thead><tr><th>Имя</th><th>Байт</th></tr></thead><tbody><tr><td><code>g_pfnVectors</code> (таблица прерываний)</td><td>452</td></tr><tr><td><code>clock_start</code></td><td>428</td></tr><tr><td><code>main</code></td><td>224</td></tr><tr><td><code>clock_sysclk</code></td><td>172</td></tr><tr><td><code>uart_init</code></td><td>120</td></tr></tbody></table></div>
+<p>Колонки <strong>VMA</strong> и <strong>LMA</strong> означают «адрес во время работы» и «адрес хранения». Они отличаются только у <code>.data</code>: хранится во Flash, работает в RAM.</p>
+<aside class="co co-note"><p>Место для снимка: Build Analyzer, вкладка Memory Details, проект Clock_uart.</p>
+<p>Окно Memory Regions пустое? Рядом с <code>.elf</code> нет файла <code>.map</code>. Соберите проект заново.</p></aside>
+<h3 id="ischem-chto-selo-pamyat-po-shagam">Ищем, что съело память: по шагам<a aria-label="Ссылка на раздел" class="hl" href="#ischem-chto-selo-pamyat-po-shagam">#</a></h3>
+<p>Задача: программа не помещается или выросла вдвое.</p>
+<ol><li>
+<strong>Memory Details</strong>, раскрыть <code>FLASH</code>, затем <code>.text</code>. Щёлкнуть <strong>Size</strong>.
+</li><li>
+Посмотреть первые десять строк. Обычно там одна-две неожиданности.
+</li><li>
+Узнать виновника по имени:
+</li></ol>
+<div class="tw"><table><thead><tr><th>Имя в списке</th><th>Откуда взялось</th><th>Что делать</th></tr></thead><tbody><tr><td><code>_printf_float</code>, <code>_dtoa_r</code></td><td>Галочка печати дробных чисел</td><td>Печатать целыми</td></tr><tr><td><code>__aeabi_dmul</code>, <code>__aeabi_ddiv</code></td><td>Вычисления в <code>double</code></td><td>Писать <code>2.5f</code>, а не <code>2.5</code></td></tr><tr><td><code>_malloc_r</code></td><td><code>malloc</code> или <code>printf</code></td><td>Проверить, нужен ли он</td></tr><tr><td><code>HAL_RCC_OscConfig</code></td><td>Настройка частоты HAL</td><td>Нормально</td></tr><tr><td><code>font</code>, <code>image</code></td><td>Ваши таблицы</td><td>Проверить <code>const</code>, уменьшить</td></tr></tbody></table></div>
+<ol start="4"><li>
+Чтобы узнать, <strong>кто позвал</strong> функцию, откройте файл <code>.map</code> и найдите её имя. В начале файла есть список: какая библиотека из-за какого файла подключилась.
+</li><li>
+Скопировать таблицу до и после правки (Ctrl+C) в Excel и сравнить.
+</li></ol>
+<h2 id="6-stek-skolko-ego-nuzhno">6. Стек: сколько его нужно<a aria-label="Ссылка на раздел" class="hl" href="#6-stek-skolko-ego-nuzhno">#</a></h2>
+<p><strong>Стек</strong> это место в RAM, где функция держит локальные переменные и адрес возврата. Он растёт от конца RAM вниз. Если его не хватит, он затрёт обычные переменные. Программа при этом не сообщит об ошибке, а начнёт вести себя странно.</p>
+<p>Откройте <strong>Window &gt; Show View &gt; Static Stack Analyzer</strong>. Если окно просит включить отчёт, поставьте галочку <strong>Generate per function stack usage information</strong> в <strong>MCU GCC Compiler &gt; Miscellaneous</strong> и пересоберите.</p>
+<ul><li>
+Вкладка <strong>List</strong>: сколько байт берёт каждая функция сама (<strong>Local cost</strong>).
+</li><li>
+Вкладка <strong>Call Graph</strong>: сколько берёт функция вместе со всеми, кого она вызывает (<strong>Max cost</strong>).
+</li></ul>
+<p>Из отчёта для <code>03_clock_uart</code>:</p>
+<div class="tw"><table><thead><tr><th>Функция</th><th>Local cost</th></tr></thead><tbody><tr><td><code>main</code></td><td>16</td></tr><tr><td><code>print_clock</code></td><td>16</td></tr><tr><td><code>uart_put_u32</code></td><td>32</td></tr><tr><td><code>uart_putc</code></td><td>16</td></tr></tbody></table></div>
+<p>Самый глубокий путь печати: <code>main</code>, <code>print_clock</code>, <code>uart_put_u32</code>, <code>uart_putc</code>: 16 + 16 + 32 + 16 = 80 байт. К этому добавьте место на прерывания: при входе процессор сам кладёт в стек 32 байта, а если программа считает дробные числа на FPU, то 104.</p>
+<p><strong>Чего анализатор не видит:</strong> вызовы через указатель на функцию, рекурсию, массивы переменной длины и глубину вложенных прерываний. Поэтому берите запас, обычно вдвое.</p>
+<aside class="co co-note"><p>Опасная строка: <code>uint8_t buffer[2000];</code> внутри функции. Стандартный запас стека 1024 байта. Сделайте такой массив <code>static</code> или вынесите из функции.</p></aside>
+<h3 id="chto-proishodit-kogda-steka-ne-hvatilo">Что происходит, когда стека не хватило<a aria-label="Ссылка на раздел" class="hl" href="#chto-proishodit-kogda-steka-ne-hvatilo">#</a></h3>
+<figure><img alt="Рис. 3. Слева всё в порядке, справа стек дошёл до переменных. Схема автора курса." decoding="async" height="640" loading="lazy" src="../img/96de11ac052538.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 3. Слева всё в порядке, справа стек дошёл до переменных. Схема автора курса.</figcaption></figure>
+<p>Признаки: переменная меняется сама, программа падает в HardFault после добавления одного массива, ошибка исчезает, если добавить строку <code>printf</code>. Все они похожи на мистику, и причина у них одна.</p>
+<h3 id="izmeryaem-nastoyaschiy-rashod">Измеряем настоящий расход<a aria-label="Ссылка на раздел" class="hl" href="#izmeryaem-nastoyaschiy-rashod">#</a></h3>
+<p>Анализатор считает по тексту программы. Можно измерить и в деле: закрасить свободную память числом <code>0xDEADBEEF</code> и посмотреть, докуда краску стёрли. Это пример <code>08_stack_check</code>:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Сколько стека программа истратила на самом деле. NUCLEO-F446RE.</span>
+<span class="y-cm"> * Приём: закрасить свободный стек числом и посмотреть, докуда краску стёрли. */</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"stm32f4xx.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"clock.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"uart.h"</span>
+
+<span class="y-k">extern</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">_end</span><span class="y-p">;</span><span class="y-w">                 </span><span class="y-cm">/* конец .bss, имя из скрипта .ld */</span>
+<span class="y-k">extern</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">_estack</span><span class="y-p">;</span><span class="y-w">              </span><span class="y-cm">/* конец RAM                      */</span>
+<span class="y-cp">#define PAINT 0xDEADBEEFu</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">stack_paint</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">p</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">_end</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">top</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-p">)(</span><span class="y-n">__get_MSP</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-mi">64u</span><span class="y-p">);</span><span class="y-w">   </span><span class="y-cm">/* свой кадр не трогаем */</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">p</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">top</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">p</span><span class="y-o">++</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">PAINT</span><span class="y-p">;</span>
+<span class="y-p">}</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-nf">stack_used</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">p</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">_end</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">p</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">_estack</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">p</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">PAINT</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-n">p</span><span class="y-o">++</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-p">)((</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-p">)</span><span class="y-o">&amp;</span><span class="y-n">_estack</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-p">)</span><span class="y-n">p</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-cm">/* Каждый вызов занимает место, поэтому глубина хорошо видна */</span>
+<span class="y-n">__attribute__</span><span class="y-p">((</span><span class="y-n">noinline</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">deep</span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">n</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">local</span><span class="y-p">[</span><span class="y-mi">8</span><span class="y-p">];</span>
+<span class="y-w">    </span><span class="y-n">local</span><span class="y-p">[</span><span class="y-mi">0</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">n</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">n</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0u</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">0u</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">deep</span><span class="y-p">(</span><span class="y-n">n</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-mi">1u</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">local</span><span class="y-p">[</span><span class="y-mi">0</span><span class="y-p">];</span>
+<span class="y-p">}</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-n">report</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">name</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-n">name</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-n">uart_put_u32</span><span class="y-p">(</span><span class="y-n">stack_used</span><span class="y-p">());</span><span class="y-w"> </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">" bytes</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">stack_paint</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">clock_init_84</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">CLOCK_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">uart_init</span><span class="y-p">(</span><span class="y-n">clock_pclk1</span><span class="y-p">(),</span><span class="y-w"> </span><span class="y-mi">115200u</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">"</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">report</span><span class="y-p">(</span><span class="y-s">"after init:  "</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">r</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">deep</span><span class="y-p">(</span><span class="y-mi">10u</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">report</span><span class="y-p">(</span><span class="y-s">"deep(10):    "</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">r</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">deep</span><span class="y-p">(</span><span class="y-mi">50u</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">report</span><span class="y-p">(</span><span class="y-s">"deep(50):    "</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-n">r</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Вот что напечатала программа в симуляторе:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>after init:  112 bytes
+deep(10):    540 bytes
+deep(50):    2460 bytes</code></pre></div>
+<p><strong>Читаем результат.</strong> Между вторым и третьим замером 40 лишних вызовов: 2460 − 540 = 1920, по 48 байт на вызов. Рекурсия на 50 шагов заняла больше, чем резерв 1024 байта из файла <code>.ld</code>. И программа не упала: в этом чипе выше переменных было много свободной RAM. Так и рождаются скрытые ошибки: резерв превышен, но никто не заметил.</p>
+<p><strong>Правило.</strong> Запустите прибор со всеми функциями, снимите замер, умножьте на полтора-два. Это и есть <code>_Min_Stack_Size</code>.</p>
+<h2 id="7-oshibki-sborki-kak-chitat">7. Ошибки сборки: как читать<a aria-label="Ссылка на раздел" class="hl" href="#7-oshibki-sborki-kak-chitat">#</a></h2>
+<p>Читайте <strong>первую</strong> ошибку, остальные часто её следствие. Удобнее смотреть вкладку <strong>Console</strong>, а не <strong>Problems</strong>: там порядок настоящий.</p>
+<div class="tw"><table><thead><tr><th>Сообщение</th><th>Кто пишет</th><th>Что случилось</th></tr></thead><tbody><tr><td><code>expected ';' before ...</code></td><td>Компилятор</td><td>Нет точки с запятой строкой выше</td></tr><tr><td><code>implicit declaration of function</code></td><td>Компилятор</td><td>Не подключён <code>.h</code> или опечатка в имени</td></tr><tr><td><code>fatal error: xxx.h: No such file</code></td><td>Компилятор</td><td>Нет папки в Include paths</td></tr><tr><td><code>undefined reference to 'xxx'</code></td><td>Компоновщик</td><td>Файл <code>.c</code> не в проекте или исключён из сборки</td></tr><tr><td><code>multiple definition of 'xxx'</code></td><td>Компоновщик</td><td>Переменная создана в <code>.h</code>. В <code>.h</code> нужен <code>extern</code>, сама переменная в одном <code>.c</code></td></tr><tr><td><code>region 'RAM' overflowed by 10496 bytes</code></td><td>Компоновщик</td><td>Не хватило памяти. Здесь это массив на 140 000 байт при 128 КБ RAM</td></tr></tbody></table></div>
+<h3 id="razbor-treh-oshibok">Разбор трёх ошибок<a aria-label="Ссылка на раздел" class="hl" href="#razbor-treh-oshibok">#</a></h3>
+<p><strong>Первая.</strong></p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>main.c:42:5: error: 'GPIOD' undeclared (first use in this function)</code></pre></div>
+<p><code>main.c:42:5</code> это файл, строка, место в строке. <code>undeclared</code> значит, что имени никто не объявлял. Либо забыт <code>#include "stm32f4xx.h"</code>, либо опечатка, либо у чипа нет такого порта.</p>
+<p><strong>Вторая.</strong></p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>main.o: in function `main': undefined reference to `uart_init'</code></pre></div>
+<p>Компилятор был доволен, жалуется компоновщик. Обещание в <code>uart.h</code> есть, а <code>uart.c</code> в сборке нет. Проверьте, лежит ли файл в папке, которая собирается, и не стоит ли на нём <strong>Exclude from build</strong>.</p>
+<p><strong>Третья.</strong></p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>warning: implicit declaration of function 'uart_puts'</code></pre></div>
+<p>Раньше это было предупреждением, в новых версиях GCC уже ошибка. Не подключён <code>uart.h</code>. Никогда не оставляйте такое: компилятор угадывает типы параметров и может угадать неверно.</p>
+<h2 id="8-poleznye-melochi">8. Полезные мелочи<a aria-label="Ссылка на раздел" class="hl" href="#8-poleznye-melochi">#</a></h2>
+<ul><li>
+<strong>Что увидел компилятор после </strong><code><strong>#define</strong></code><strong>.</strong> Добавьте ключ <code>-save-temps</code> в <strong>Miscellaneous</strong>. В папке сборки появятся файлы <code>.i</code> (текст после подстановок) и <code>.s</code> (ассемблер).
+</li><li>
+<strong>Быстрее собирать.</strong> <strong>C/C++ Build</strong>, вкладка <strong>Behavior</strong>, <strong>Enable parallel build</strong>.
+</li><li>
+<strong>Отчёт в файл.</strong> <strong>C/C++ Build &gt; Logging</strong>.
+</li><li>
+<strong>Скопировать таблицу стека.</strong> Выделите строки и нажмите Ctrl+C: получится CSV для Excel.
+</li></ul>
+<h3 id="svoi-deystviya-do-i-posle-sborki">Свои действия до и после сборки<a aria-label="Ссылка на раздел" class="hl" href="#svoi-deystviya-do-i-posle-sborki">#</a></h3>
+<p><strong>Tool Settings</strong>, вкладка <strong>Build Steps</strong>. Команда в <strong>Post-build steps</strong> выполнится после удачной сборки. Пример: положить рядом копию прошивки с датой, вызвать свою программу проверки. Более гибкий способ, файл <code>makefile.targets</code>, показан в главе 9.</p>
+<h2 id="9-uprazhneniya">9. Упражнения<a aria-label="Ссылка на раздел" class="hl" href="#9-uprazhneniya">#</a></h2>
+<ol><li>
+<strong>Лёгкое.</strong> Соберите <code>Clock_uart</code> в Debug и Release. Насколько уменьшилась Flash?
+</li><li>
+<strong>Среднее.</strong> Добавьте глобальный массив <code>uint8_t a[1000];</code>, потом <code>uint8_t a[1000] = {1};</code>, потом <code>const uint8_t a[1000] = {1};</code>. Обращайтесь к нему в <code>main</code>. Какие колонки меняются?
+</li><li>
+<strong>Сложное.</strong> Найдите самую «дорогую» по стеку цепочку в любом проекте с HAL и сравните её с <code>_Min_Stack_Size</code> в файле <code>.ld</code>.
+</li></ol>
+<p><strong>Ответы.</strong> 1: примерно на четверть; у вас числа могут отличаться из-за другой версии компилятора. 2: растут <code>bss</code>; затем <code>data</code>, то есть и Flash, и RAM; затем только <code>text</code>. 3: откройте Call Graph и отсортируйте по Max cost.</p>
+<h2 id="10-chastye-oshibki">10. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#10-chastye-oshibki">#</a></h2>
+<ul><li>
+Менять настройки в Debug, а собирать Release.
+</li><li>
+Считать, что <code>dec</code> это размер прошивки.
+</li><li>
+Править файлы внутри папки <code>Debug</code>. CubeIDE создаёт их заново при каждой сборке.
+</li><li>
+Отлаживать Release и удивляться, что переменная <code>optimized out</code>. Она живёт только в регистре процессора или вовсе исчезла.
+</li></ul>
+<h2 id="11-chto-provereno">11. Что проверено<a aria-label="Ссылка на раздел" class="hl" href="#11-chto-provereno">#</a></h2>
+<p>Все размеры получены сборкой <code>arm-none-eabi-gcc</code> 13.2 с библиотекой newlib-nano. В CubeIDE 2.2.0 компилятор новее (GCC 14), поэтому ваши числа могут отличаться на несколько процентов. Замеры стека получены в Renode. Названия окон и галочек сверены с руководством ST.</p>
+<h2 id="12-istochniki">12. Источники<a aria-label="Ссылка на раздел" class="hl" href="#12-istochniki">#</a></h2>
+<ul><li>
+ST, UM2609 Rev 18: конфигурации сборки, стр. 108–113; настройки, стр. 113–121; сборка, стр. 121–125; Build Analyzer, стр. 125–133; Static Stack Analyzer, стр. 134–142
+</li><li>
+ST, RN0114 Rev 39: версия компилятора в CubeIDE 2.2.0
+</li><li>
+ST, PM0214: что процессор кладёт в стек при входе в прерывание, раздел 2.3.7
+</li></ul>
+<footer class="lf"><button type="button" class="done" data-done="m06/5.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m06/4.html"><small>Назад</small>Частота через регистры: 84 и 180 МГц и проверка на ножке MCO</a><a class="next" href="../m06/6.html"><small>Дальше</small>Отладчик целиком: от точки останова до Fault Analyzer</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-chto-delaet-molotok">1. Что делает молоток</a></li><li class="l2"><a href="#chetyre-shaga-podrobno">Четыре шага подробно</a></li><li class="l2"><a href="#chto-esche-lezhit-v-papke-debug">Что ещё лежит в папке Debug</a></li><li class="l1"><a href="#2-debug-i-release">2. Debug и Release</a></li><li class="l2"><a href="#svoya-konfiguraciya">Своя конфигурация</a></li><li class="l2"><a href="#chto-delaet-optimizator-primer">Что делает оптимизатор: пример</a></li><li class="l2"><a href="#primer-s-volatile-po-shagam">Пример с volatile по шагам</a></li><li class="l1"><a href="#3-gde-lezhat-nastroyki">3. Где лежат настройки</a></li><li class="l2"><a href="#nastroyka-na-kotoroy-spotykayutsya-vse-f">Настройка, на которой спотыкаются все: %f</a></li><li class="l2"><a href="#vse-gruppy-nastroek-i-kogda-oni-nuzhny">Все группы настроек и когда они нужны</a></li><li class="l2"><a href="#podklyuchit-chuzhuyu-biblioteku-po-shagam">Подключить чужую библиотеку: по шагам</a></li><li class="l1"><a href="#4-gde-lezhit-programma">4. Где лежит программа</a></li><li class="l2"><a href="#gde-okazhetsya-peremennaya">Где окажется переменная</a></li><li class="l1"><a href="#5-build-analyzer">5. Build Analyzer</a></li><li class="l2"><a href="#ischem-chto-selo-pamyat-po-shagam">Ищем, что съело память: по шагам</a></li><li class="l1"><a href="#6-stek-skolko-ego-nuzhno">6. Стек: сколько его нужно</a></li><li class="l2"><a href="#chto-proishodit-kogda-steka-ne-hvatilo">Что происходит, когда стека не хватило</a></li><li class="l2"><a href="#izmeryaem-nastoyaschiy-rashod">Измеряем настоящий расход</a></li><li class="l1"><a href="#7-oshibki-sborki-kak-chitat">7. Ошибки сборки: как читать</a></li><li class="l2"><a href="#razbor-treh-oshibok">Разбор трёх ошибок</a></li><li class="l1"><a href="#8-poleznye-melochi">8. Полезные мелочи</a></li><li class="l2"><a href="#svoi-deystviya-do-i-posle-sborki">Свои действия до и после сборки</a></li><li class="l1"><a href="#9-uprazhneniya">9. Упражнения</a></li><li class="l1"><a href="#10-chastye-oshibki">10. Частые ошибки</a></li><li class="l1"><a href="#11-chto-provereno">11. Что проверено</a></li><li class="l1"><a href="#12-istochniki">12. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

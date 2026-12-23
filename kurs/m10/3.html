@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10.3 RTC: часы, календарь, будильник, резервные регистры · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="10.3 RTC: часы, календарь, будильник, резервные регистры">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">10 Все блоки STM32</a><p>Уровень 1: основы</p><ol><li data-l="m10/1.html"><a href="../m10/1.html"><span>10.1</span>Карта возможностей: что умеют F446RE, G071RB и H743ZI2</a></li><li data-l="m10/2.html"><a href="../m10/2.html"><span>10.2</span>Сторожевые таймеры IWDG и WWDG, причина сброса</a></li><li data-l="m10/3.html"><a href="../m10/3.html" aria-current="page"><span>10.3</span>RTC: часы, календарь, будильник, резервные регистры</a></li><li data-l="m10/5.html"><a href="../m10/5.html"><span>10.5</span>CRC, случайные числа и номер чипа</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m10/4.html"><a href="../m10/4.html"><span>10.4</span>ЦАП: напряжение и синус</a></li><li data-l="m10/6.html"><a href="../m10/6.html"><span>10.6</span>Захват таймера: частота и длительность импульса</a></li><li data-l="m10/7.html"><a href="../m10/7.html"><span>10.7</span>Таймер в режиме энкодера</a></li><li data-l="m10/8.html"><a href="../m10/8.html"><span>10.8</span>Режимы сна и работа от батареи</a></li><li data-l="m10/9.html"><a href="../m10/9.html"><span>10.9</span>Компаратор, опорное напряжение и операционный усилитель</a></li><li class="soon"><div><span>10.10</span>Своя запись во flash: настройки без внешней памяти</div></li><li class="soon"><div><span>10.11</span>Таймеры TIM1 и TIM8: пары выходов, мёртвое время, аварийный вход</div></li><li class="soon"><div><span>10.12</span>CAN и CAN FD: контроллер, скорость, фильтры</div></li><li class="soon"><div><span>10.13</span>USB: виртуальный COM-порт</div></li><li class="soon"><div><span>10.14</span>SDIO и SDMMC: карта памяти на четырёх линиях</div></li><li class="soon"><div><span>10.15</span>FPU и DSP: фильтр и спектр</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>10.16</span>I2S и SAI: цифровой звук</div></li><li class="soon"><div><span>10.17</span>Quad-SPI: внешняя flash как своя память</div></li><li class="soon"><div><span>10.18</span>Встроенный загрузчик ST: прошивка по UART</div></li><li class="soon"><div><span>10.19</span>MPU: защита памяти</div></li><li class="soon"><div><span>10.20</span>Option bytes, защита от чтения, BOR и PVD</div></li><li class="soon"><div><span>10.21</span>Ethernet на NUCLEO-H743ZI2</div></li><li class="soon"><div><span>10.22</span>Особые блоки: DMA2D, LTDC, JPEG, DCMI, FMC, HRTIM, DFSDM, MDMA, HSEM, UCPD, CEC, SPDIF</div></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">Все блоки STM32</a><span>10.3</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>25 мин чтения</span></p>
+<h1>RTC: часы, календарь, будильник, резервные регистры</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Модуль 03: урок <a href="../m03/3.html">3.3</a> (UART и PuTTY). Для примеров 2 и 3 ещё урок 3.2 (прерывания)</dd></div><div><dt>Что у вас будет в конце</dt><dd>Часы с датой в PuTTY, будильник и счётчик запусков, который не стирается кнопкой RESET</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE. Раздел 12: что меняется на G071RB и H743ZI2</dd></div><div><dt>Что купить</dt><dd>Ничего. Батарейка CR2032 нужна только для необязательного раздела 11</dd></div><div><dt>Что проверено</dt><dd>Код собран для трёх плат. Примеры запущены в симуляторе Renode для F446RE. В примере 3 линию прерывания таймера пробуждения пришлось добавить в симулятор вручную. Сохранение времени после RESET симулятор не показывает. На настоящей плате код не проверялся</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-zachem-nuzhen-otdelnyy-blok-dlya-chasov">1. Зачем нужен отдельный блок для часов</a></li><li class="l1"><a href="#2-kak-ustroeny-chasy">2. Как устроены часы</a></li><li class="l2"><a href="#2-1-pochemu-32768-gc">2.1. Почему 32768 Гц</a></li><li class="l2"><a href="#2-2-lse-i-lsi">2.2. LSE и LSI</a></li><li class="l2"><a href="#2-3-rezervnye-registry">2.3. Резервные регистры</a></li><li class="l2"><a href="#2-4-kak-schitayutsya-deliteli">2.4. Как считаются делители</a></li><li class="l2"><a href="#2-5-chto-lezhit-v-registrah">2.5. Что лежит в регистрах</a></li><li class="l1"><a href="#3-pochemu-nuzhna-metka">3. Почему нужна метка</a></li><li class="l1"><a href="#4-nastroyka-v-cubemx">4. Настройка в CubeMX</a></li><li class="l1"><a href="#5-primer-1-chasy-i-schetchik-zapuskov">5. Пример 1: часы и счётчик запусков</a></li><li class="l2"><a href="#5-1-zapusk-rtc">5.1. Запуск RTC</a></li><li class="l2"><a href="#5-2-chtenie-vremeni">5.2. Чтение времени</a></li><li class="l2"><a href="#5-3-pochemu-bin-a-ne-bcd">5.3. Почему BIN, а не BCD</a></li><li class="l2"><a href="#5-4-chto-dolzhno-poluchitsya">5.4. Что должно получиться</a></li><li class="l1"><a href="#6-kak-rabotaet-budilnik">6. Как работает будильник</a></li><li class="l1"><a href="#7-primer-2-budilnik-cherez-10-sekund">7. Пример 2: будильник через 10 секунд</a></li><li class="l1"><a href="#8-primer-3-taymer-probuzhdeniya-i-doli-sekundy">8. Пример 3: таймер пробуждения и доли секунды</a></li><li class="l1"><a href="#9-tochnaya-podstroyka-hoda">9. Точная подстройка хода</a></li><li class="l1"><a href="#10-chto-esche-umeet-rtc">10. Что ещё умеет RTC</a></li><li class="l1"><a href="#11-chasy-ot-batareyki-neobyazatelno">11. Часы от батарейки (необязательно)</a></li><li class="l1"><a href="#12-chto-menyaetsya-na-drugih-platah">12. Что меняется на других платах</a></li><li class="l1"><a href="#13-chastye-oshibki">13. Частые ошибки</a></li><li class="l1"><a href="#14-ne-rabotaet-chto-proverit">14. Не работает: что проверить</a></li><li class="l1"><a href="#15-zadaniya">15. Задания</a></li><li class="l1"><a href="#16-istochniki">16. Источники</a></li></ol></details>
+<h2 id="1-zachem-nuzhen-otdelnyy-blok-dlya-chasov"><span id="b-s1"></span>1. Зачем нужен отдельный блок для часов<a aria-label="Ссылка на раздел" class="hl" href="#1-zachem-nuzhen-otdelnyy-blok-dlya-chasov">#</a></h2>
+<p><code>HAL_GetTick()</code> умеет считать миллисекунды. Но после сброса он начинает с нуля, а во время глубокого сна останавливается. Для даты и времени этого мало.</p>
+<p><strong>RTC</strong> (real-time clock) это часы внутри чипа. У них свой источник частоты и своё питание. Они идут, пока процессор спит, перезапускается или вообще выключен, если есть батарейка.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Где это нужно</p><p>Записать время измерения. Включить полив в 6 утра. Разбудить датчик раз в час, чтобы экономить батарею. Для последнего RTC понадобится в уроке <a href="../m10/8.html">10.8</a>.</p></aside>
+<h2 id="2-kak-ustroeny-chasy"><span id="b-s2"></span>2. Как устроены часы<a aria-label="Ссылка на раздел" class="hl" href="#2-kak-ustroeny-chasy">#</a></h2>
+<figure><img alt="Часы и резервные регистры живут отдельно от процессора" decoding="async" height="557" loading="lazy" src="../img/3f5f2408821f94.webp" style="max-width:min(100%,725px)" width="1417"/><figcaption>Рис. 10.3.1. Часы и резервные регистры живут отдельно от процессора<br/>Источник: схема автора курса по RM0390</figcaption></figure>
+<h3 id="2-1-pochemu-32768-gc">2.1. Почему 32768 Гц<a aria-label="Ссылка на раздел" class="hl" href="#2-1-pochemu-32768-gc">#</a></h3>
+<p>На плате рядом с чипом стоит кварц на 32 768 Гц. Это 2<sup>15</sup>. Если 15 раз поделить частоту пополам, получится ровно 1 Гц, то есть один шаг в секунду. Делить пополам в цифровой схеме проще всего.</p>
+<p>В RTC деление идёт в два шага: сначала на 128, потом на 256. Первый делитель большой, потому что так часы тратят меньше энергии. Второй даёт доли секунды.</p>
+<h3 id="2-2-lse-i-lsi">2.2. LSE и LSI<a aria-label="Ссылка на раздел" class="hl" href="#2-2-lse-i-lsi">#</a></h3>
+<p class="tcap">Таблица 10.3.1. Откуда взять частоту для RTC</p>
+<div class="tw"><table><thead><tr><th></th><th>LSE</th><th>LSI</th></tr></thead><tbody><tr><td>Что это</td><td>Внешний кварц 32 768 Гц</td><td>Генератор внутри чипа, около 32 кГц</td></tr><tr><td>Точность</td><td>Обычный кварц с отклонением 20 ppm ошибается на 1–2 с в сутки</td><td>Ошибка в минуты и часы за сутки</td></tr><tr><td>Работа от батарейки</td><td>Да</td><td>Нет</td></tr><tr><td>Время запуска</td><td>Около 2 с у F446</td><td>Меньше миллисекунды</td></tr></tbody></table></div>
+<p><strong>ppm</strong> значит «миллионная доля». В сутках 86 400 секунд. 20 миллионных от них это 1,7 секунды.</p>
+<p>Для часов берите LSE. Наша программа сначала пробует его, а если кварц не запустился, пишет об этом и переходит на LSI.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Есть ли кварц на вашей плате</p><p>На NUCLEO-F446RE кварц стоит на платах с наклейкой MB1136 C-02 и новее. Наклейка снизу. На плате C-01 его нет, программа перейдёт на LSI. На G071RB и H743ZI2 кварц есть.</p></aside>
+<h3 id="2-3-rezervnye-registry">2.3. Резервные регистры<a aria-label="Ссылка на раздел" class="hl" href="#2-3-rezervnye-registry">#</a></h3>
+<p>Рядом с часами лежат 20 ячеек по 32 бита. Обычные переменные после сброса исчезают, а эти ячейки остаются. Их стирают только сброс резервной области, датчик вскрытия корпуса или полное отключение питания без батарейки.</p>
+<p>Мы храним там две вещи: метку «часы уже настроены» и счётчик запусков.</p>
+<p class="tcap">Таблица 10.3.2. Что стирает резервную область</p>
+<div class="tw"><table><thead><tr><th>Событие</th><th>Часы и ячейки</th></tr></thead><tbody><tr><td>Кнопка RESET, сторожевой таймер, <code>NVIC_SystemReset()</code></td><td>Остаются</td></tr><tr><td>Новая прошивка через ST-LINK</td><td>Остаются</td></tr><tr><td>Сон Stop и Standby</td><td>Остаются</td></tr><tr><td>Питание выключено, на VBAT есть батарейка</td><td>Остаются</td></tr><tr><td>Питание выключено, батарейки нет</td><td>Стираются</td></tr><tr><td>Смена источника частоты RTC</td><td>Стираются: для этого нужен сброс резервной области</td></tr><tr><td>Сигнал на ножке защиты от вскрытия (TAMPER), если он включён</td><td>Ячейки стираются</td></tr></tbody></table></div>
+<p>Строка про выключенное питание без батарейки объясняет частый вопрос: «Почему после отключения кабеля часы снова показывают 1 января?». На Nucleo без доработки батарейки нет.</p>
+<h3 id="2-4-kak-schitayutsya-deliteli">2.4. Как считаются делители<a aria-label="Ссылка на раздел" class="hl" href="#2-4-kak-schitayutsya-deliteli">#</a></h3>
+<p>Частота на выходе = частота источника / ((A + 1) × (S + 1)). Здесь A это асинхронный делитель до 127, S это синхронный делитель до 32767. На выходе нужен 1 Гц.</p>
+<p class="tcap">Таблица 10.3.3. Делители для разных источников</p>
+<div class="tw"><table><thead><tr><th>Источник</th><th>Частота</th><th>A</th><th>S</th><th>Проверка</th></tr></thead><tbody><tr><td>LSE</td><td>32 768 Гц</td><td>127</td><td>255</td><td>128 × 256 = 32 768</td></tr><tr><td>LSI</td><td>около 32 000 Гц</td><td>127</td><td>249</td><td>128 × 250 = 32 000</td></tr><tr><td>HSE / 8 у F446, если включён HSE 8 МГц</td><td>1 000 000 Гц</td><td>124</td><td>7999</td><td>125 × 8000 = 1 000 000</td></tr></tbody></table></div>
+<p>Почему A берут побольше, а S поменьше? Первый делитель стоит на входе. Чем сильнее он снижает частоту, тем реже переключается всё остальное и тем меньше ток. Но S задаёт точность долей секунды. При S = 255 доля равна 1/256 с, это 3,9 мс. Если нужны более мелкие доли, поменяйте соотношение: A = 31 и S = 1023 дают шаг около 1 мс.</p>
+<h3 id="2-5-chto-lezhit-v-registrah">2.5. Что лежит в регистрах<a aria-label="Ссылка на раздел" class="hl" href="#2-5-chto-lezhit-v-registrah">#</a></h3>
+<p>Время хранится в регистре <strong>TR</strong>, дата в <strong>DR</strong>. Каждая десятичная цифра занимает свои биты. Такая запись называется <strong>BCD</strong>. Поэтому в отладчике время читается прямо глазами.</p>
+<ul><li>
+18:30:45 это <code>TR = 0x00183045</code>.
+</li><li>
+Четверг, 24 декабря 2026 года, это <code>DR = 0x00269224</code>.
+</li></ul>
+<p>Разберём второе число. <code>26</code> это год. <code>9224</code> в двоичном виде: <code>100 1 0010 0010 0100</code>. Первые три бита это день недели, 4 значит четверг. Следующий бит это десятки месяца, 1. Дальше 2, вместе 12. Последние две цифры 24, это число.</p>
+<p>День недели чип не вычисляет. Он только прибавляет единицу в полночь. Правильное начальное значение должна дать программа. В нашем коде это делает функция <code>Weekday()</code>. Она проверена на компьютере по всем дням с 2000 по 2099 год.</p>
+<h2 id="3-pochemu-nuzhna-metka"><span id="b-s8"></span>3. Почему нужна метка<a aria-label="Ссылка на раздел" class="hl" href="#3-pochemu-nuzhna-metka">#</a></h2>
+<p>Если задавать время при каждом запуске, кнопка RESET будет сбивать часы. Поэтому порядок такой:</p>
+<ol><li>
+Прочитать ячейку 0.
+</li><li>
+Если там нет метки, значит запуск первый. Поставить время и записать метку.
+</li><li>
+Если метка есть, время не трогать.
+</li></ol>
+<p>CubeMX так не делает. Созданная им функция <code>MX_RTC_Init()</code> при каждом запуске ставит время заново. Проверку надо добавить самим, для неё там есть место <code>USER CODE BEGIN Check_RTC_BKUP</code>.</p>
+<h2 id="4-nastroyka-v-cubemx"><span id="b-s9"></span>4. Настройка в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#4-nastroyka-v-cubemx">#</a></h2>
+<ol><li>
+Откройте проект из урока <a href="../m03/3.html">3.3</a>.
+</li><li>
+<strong>System Core</strong>, затем <strong>RCC</strong>. В строке <strong>Low Speed Clock (LSE)</strong> выберите <strong>Crystal/Ceramic Resonator</strong>.
+</li><li>
+<strong>Timers</strong>, затем <strong>RTC</strong>. Поставьте галочки <strong>Activate Clock Source</strong> и <strong>Activate Calendar</strong>.
+</li><li>
+На вкладке <strong>Clock Configuration</strong> найдите RTC и переключите источник на <strong>LSE</strong>.
+</li><li>
+Проверьте делители: <strong>Asynchronous Predivider</strong> 127, <strong>Synchronous Predivider</strong> 255. Числа на единицу меньше, потому что счёт идёт с нуля.
+</li><li>
+Для примера 2 включите <strong>Alarm A</strong> и прерывание RTC Alarm на вкладке <strong>NVIC Settings</strong>. Для примера 3 включите <strong>WakeUp</strong>: Internal WakeUp, и его прерывание там же.
+</li><li>
+Нажмите <strong>GENERATE CODE</strong>.
+</li></ol>
+<figure id="p-5da952a5"><img alt="NUCLEO-F446RE. Кварц X2 это маленькая деталь рядом с чипом" data-kind="jpg" decoding="async" height="600" loading="lazy" src="../img/5da952a5f6d7b2.webp" style="max-width:min(100%,340px)" width="600"/><figcaption>Рис. 10.3.2. NUCLEO-F446RE. Кварц X2 это маленькая деталь рядом с чипом<br/>Источник: <a href="https://docs.zephyrproject.org/latest/boards/st/nucleo_f446re/doc/index.html" rel="noopener noreferrer" target="_blank">документация Zephyr Project</a>, Apache-2.0</figcaption></figure>
+<p>Проводов в уроке нет: кварц уже на плате, а вывод идёт в PuTTY через тот же кабель.</p>
+<h2 id="5-primer-1-chasy-i-schetchik-zapuskov"><span id="b-s10"></span>5. Пример 1: часы и счётчик запусков<a aria-label="Ссылка на раздел" class="hl" href="#5-primer-1-chasy-i-schetchik-zapuskov">#</a></h2>
+<p>Полный код лежит в папке курса <code>10_Все_возможности_STM32\Код\Урок_10.3</code>. Там же готовые прошивки <code>.bin</code> для трёх плат: перетащите файл на диск платы, например <code>NODE_F446RE</code>.</p>
+<h3 id="5-1-zapusk-rtc">5.1. Запуск RTC<a aria-label="Ссылка на раздел" class="hl" href="#5-1-zapusk-rtc">#</a></h3>
+<div class="code"><div class="code-h"><span>main.c: главное из Rtc_Init()</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-n">HAL_PWR_EnableBkUpAccess</span><span class="y-p">();</span><span class="y-w">                 </span><span class="y-cm">/* снять защиту резервной области */</span>
+
+<span class="y-w">  </span><span class="y-cm">/* ... здесь включаем LSE и выбираем его для RTC ... */</span>
+
+<span class="y-w">  </span><span class="y-n">__HAL_RCC_RTC_ENABLE</span><span class="y-p">();</span>
+<span class="y-w">  </span><span class="y-n">hrtc</span><span class="y-p">.</span><span class="y-n">Instance</span><span class="y-w">          </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">RTC</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">hrtc</span><span class="y-p">.</span><span class="y-n">Init</span><span class="y-p">.</span><span class="y-n">HourFormat</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">RTC_HOURFORMAT_24</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">hrtc</span><span class="y-p">.</span><span class="y-n">Init</span><span class="y-p">.</span><span class="y-n">AsynchPrediv</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">127U</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">hrtc</span><span class="y-p">.</span><span class="y-n">Init</span><span class="y-p">.</span><span class="y-n">SynchPrediv</span><span class="y-w">  </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">255U</span><span class="y-p">;</span><span class="y-w">               </span><span class="y-cm">/* 32768 / 128 / 256 = 1 Гц */</span>
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">HAL_RTC_Init</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hrtc</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">HAL_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">Error_Handler</span><span class="y-p">();</span><span class="y-w"> </span><span class="y-p">}</span>
+
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">HAL_RTC_WaitForSynchro</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hrtc</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">HAL_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">Error_Handler</span><span class="y-p">();</span><span class="y-w"> </span><span class="y-p">}</span>
+
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">HAL_RTCEx_BKUPRead</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hrtc</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">RTC_BKP_DR0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">BKP_MAGIC</span><span class="y-p">)</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">Rtc_Set</span><span class="y-p">(</span><span class="y-mi">26</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">HAL_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">Error_Handler</span><span class="y-p">();</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">HAL_RTCEx_BKUPWrite</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hrtc</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">RTC_BKP_DR0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">BKP_MAGIC</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">HAL_RTCEx_BKUPWrite</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hrtc</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">RTC_BKP_DR1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0U</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-p">}</span>
+
+<span class="y-w">  </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">starts</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">HAL_RTCEx_BKUPRead</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hrtc</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">RTC_BKP_DR1</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-mi">1U</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">HAL_RTCEx_BKUPWrite</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hrtc</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">RTC_BKP_DR1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">starts</span><span class="y-p">);</span></code></pre></div>
+<ul><li>
+<code>HAL_PWR_EnableBkUpAccess()</code> нужна, потому что резервная область закрыта от записи. Так сломанная программа не собьёт часы.
+</li><li>
+<code>HAL_RTC_WaitForSynchro()</code> ждёт свежую копию времени. Программа читает не сами часы, а их копию. После сброса копия пустая, и без ожидания первое время может быть неверным [1, раздел 22.3.6].
+</li></ul>
+<h3 id="5-2-chtenie-vremeni">5.2. Чтение времени<a aria-label="Ссылка на раздел" class="hl" href="#5-2-chtenie-vremeni">#</a></h3>
+<div class="code"><div class="code-h"><span>main.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-n">HAL_RTC_GetTime</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hrtc</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">RTC_FORMAT_BIN</span><span class="y-p">);</span><span class="y-w">   </span><span class="y-cm">/* порядок важен: сначала время, */</span>
+<span class="y-w">  </span><span class="y-n">HAL_RTC_GetDate</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hrtc</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">d</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">RTC_FORMAT_BIN</span><span class="y-p">);</span><span class="y-w">   </span><span class="y-cm">/* потом обязательно дата */</span></code></pre></div>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Прочитать время без даты</p><p>Когда вы читаете время, чип замораживает копию даты. Это сделано, чтобы в полночь не получить новое время со старой датой. Разморозит её только чтение даты. Если читать одно время, часы на экране застынут. Поэтому дату читают всегда, даже если она не нужна.</p></aside>
+<h3 id="5-3-pochemu-bin-a-ne-bcd">5.3. Почему BIN, а не BCD<a aria-label="Ссылка на раздел" class="hl" href="#5-3-pochemu-bin-a-ne-bcd">#</a></h3>
+<p>Внутри RTC числа хранятся в виде <strong>BCD</strong>: каждая десятичная цифра занимает четыре бита. 59 секунд записаны как <code>0x59</code>, а не как <code>0x3B</code>. С <code>RTC_FORMAT_BIN</code> библиотека сама переводит их в обычные числа.</p>
+<h3 id="5-4-chto-dolzhno-poluchitsya">5.4. Что должно получиться<a aria-label="Ссылка на раздел" class="hl" href="#5-4-chto-dolzhno-poluchitsya">#</a></h3>
+<p>Наберите в PuTTY дату и время и нажмите Enter.</p>
+<div class="code out"><div class="code-h"><span>Вывод в терминале (симулятор, F446RE)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>NUCLEO-F446RE, урок 10.3, пример 1
+Часы не настроены, ставлю 2026-01-01 00:00:00
+Запуск номер 1
+Чтобы поставить время, наберите: 2026-12-24 18:30:00 и Enter
+2026-01-01 чт 00:00:00
+2026-01-01 чт 00:00:01
+2026-01-01 чт 00:00:02
+Время установлено
+2026-12-24 чт 18:30:00
+2026-12-24 чт 18:30:01</code></pre></div>
+<p>PuTTY не показывает то, что вы печатаете, потому что плата не отвечает на каждую букву. Это нормально. День недели программа считает сама. Високосный год тоже проверен: после <code>2024-02-29 23:59:59</code> идёт <code>2024-03-01 00:00:00</code>.</p>
+<p>Теперь нажмите чёрную кнопку RESET. Номер запуска станет больше, а время пойдёт дальше. Второе надо увидеть именно на плате: симулятор при сбросе обнуляет часы, настоящий чип этого не делает.</p>
+<h2 id="6-kak-rabotaet-budilnik"><span id="b-s15"></span>6. Как работает будильник<a aria-label="Ссылка на раздел" class="hl" href="#6-kak-rabotaet-budilnik">#</a></h2>
+<p>Будильник сравнивает часы с заданным временем. <strong>Маска</strong> говорит, что при сравнении пропустить.</p>
+<p class="tcap">Таблица 10.3.4. Маски будильника</p>
+<div class="tw"><table><thead><tr><th>Что пропускаем</th><th>Когда срабатывает</th></tr></thead><tbody><tr><td>Ничего</td><td>В указанный день и время</td></tr><tr><td>Дату</td><td>Каждый день в это время</td></tr><tr><td>Дату и часы</td><td>Каждый час</td></tr><tr><td>Дату, часы и минуты</td><td>Каждую минуту</td></tr><tr><td>Всё</td><td>Каждую секунду</td></tr></tbody></table></div>
+<h2 id="7-primer-2-budilnik-cherez-10-sekund"><span id="b-s16"></span>7. Пример 2: будильник через 10 секунд<a aria-label="Ссылка на раздел" class="hl" href="#7-primer-2-budilnik-cherez-10-sekund">#</a></h2>
+<div class="code"><div class="code-h"><span>main.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-n">a</span><span class="y-p">.</span><span class="y-n">AlarmMask</span><span class="y-w">          </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">RTC_ALARMMASK_DATEWEEKDAY</span><span class="y-p">;</span><span class="y-w">    </span><span class="y-cm">/* дату не сравнивать */</span>
+<span class="y-w">  </span><span class="y-n">a</span><span class="y-p">.</span><span class="y-n">AlarmSubSecondMask</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">RTC_ALARMSUBSECONDMASK_ALL</span><span class="y-p">;</span><span class="y-w">   </span><span class="y-cm">/* доли секунды тоже */</span>
+<span class="y-w">  </span><span class="y-n">a</span><span class="y-p">.</span><span class="y-n">Alarm</span><span class="y-w">              </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">RTC_ALARM_A</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">HAL_RTC_SetAlarm_IT</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hrtc</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">a</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">RTC_FORMAT_BIN</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">HAL_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">Error_Handler</span><span class="y-p">();</span><span class="y-w"> </span><span class="y-p">}</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-n">RTC_Alarm_IRQHandler</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-n">HAL_RTC_AlarmIRQHandler</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hrtc</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-n">HAL_RTC_AlarmAEventCallback</span><span class="y-p">(</span><span class="y-n">RTC_HandleTypeDef</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">h</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-n">h</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">alarm_fired</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span><span class="y-w">                           </span><span class="y-cm">/* в прерывании только ставим флаг */</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Главный цикл видит флаг, печатает сообщение и ставит следующий будильник.</p>
+<div class="code out"><div class="code-h"><span>Вывод в терминале (симулятор, F446RE)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Будильник на 00:00:10
+2026-01-01 чт 00:00:00
+...
+2026-01-01 чт 00:00:09
+Будильник сработал!
+Будильник на 00:00:20
+2026-01-01 чт 00:00:10</code></pre></div>
+<p>Порядок событий внутри чипа такой:</p>
+<ol><li>
+RTC каждую секунду сравнивает время с регистром ALRMAR, учитывая маску.
+</li><li>
+При совпадении ставится флаг ALRAF.
+</li><li>
+Сигнал идёт через линию EXTI. Поэтому будильник может разбудить и спящий чип.
+</li><li>
+NVIC вызывает обработчик. <code>HAL_RTC_AlarmIRQHandler()</code> стирает флаги и вызывает вашу функцию.
+</li></ol>
+<p>В чипе два будильника, A и B. Они независимы.</p>
+<h2 id="8-primer-3-taymer-probuzhdeniya-i-doli-sekundy"><span id="b-s17"></span>8. Пример 3: таймер пробуждения и доли секунды<a aria-label="Ссылка на раздел" class="hl" href="#8-primer-3-taymer-probuzhdeniya-i-doli-sekundy">#</a></h2>
+<p>Для события «каждые N секунд» будильник неудобен: его надо каждый раз переставлять. Есть отдельный <strong>таймер пробуждения</strong> (wakeup timer). Это счётчик, который сам начинает заново.</p>
+<div class="code"><div class="code-h"><span>main.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-n">HAL_RTCEx_SetWakeUpTimer_IT</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hrtc</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">seconds</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-mi">1U</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">RTC_WAKEUPCLOCK_CK_SPRE_16BITS</span><span class="y-p">);</span></code></pre></div>
+<p><code>CK_SPRE</code> это тот самый 1 Гц после делителей. Счётчик 16-битный, поэтому наибольший период 65 536 секунд, около 18 часов. Единицу вычитаем, потому что ноль тоже считается.</p>
+<p>Для коротких периодов берут частоту RTC, делённую на 2, 4, 8 или 16. Пример: период 100 мс. 32768 / 16 = 2048 шагов в секунду. 0,1 × 2048 = 204,8, берём 205 и пишем 204. Получится 100,1 мс.</p>
+<p>Доли секунды лежат в регистре <strong>SSR</strong>. Он идёт вниз от S до нуля, поэтому в формуле вычитание:</p>
+<p>Миллисекунды = (S - SSR) × 1000 / (S + 1)</p>
+<p>Пример: S = 255, SSR = 191. (255 - 191) × 1000 / 256 = 250 мс.</p>
+<div class="code out"><div class="code-h"><span>Вывод в терминале (симулятор, F446RE)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>2026-01-01 чт 00:00:05
+Прошло 5 с, точное время 00:00:05.000
+...
+2026-01-01 чт 00:00:10
+Прошло 5 с, точное время 00:00:10.000</code></pre></div>
+<h2 id="9-tochnaya-podstroyka-hoda"><span id="b-s18"></span>9. Точная подстройка хода<a aria-label="Ссылка на раздел" class="hl" href="#9-tochnaya-podstroyka-hoda">#</a></h2>
+<p>Кварц всегда немного ошибается. RTC умеет это исправить: пропускать или добавлять отдельные импульсы. Полный цикл подстройки длится 2<sup>20</sup> импульсов, это 32 секунды. Один импульс меняет ход на 0,954 ppm. Диапазон от -487,1 до +488,5 ppm [1, раздел 22.3.11].</p>
+<p>Расчёт на примере:</p>
+<ol><li>
+Поставьте время по точным часам и подождите ровно 10 суток.
+</li><li>
+Пусть часы ушли вперёд на 17 секунд. В 10 сутках 864 000 секунд. Ошибка 17 / 864 000 = 19,7 миллионных, то есть 19,7 ppm.
+</li><li>
+Часы спешат, значит, импульсы надо пропускать: 19,7 / 0,954 = 20,6, берём 21.
+</li><li>
+Запишите: <code>HAL_RTCEx_SetSmoothCalib(&amp;hrtc, RTC_SMOOTHCALIB_PERIOD_32SEC, RTC_SMOOTHCALIB_PLUSPULSES_RESET, 21);</code>
+</li></ol>
+<p>Если часы отстают на те же 19,7 ppm, ставят <code>RTC_SMOOTHCALIB_PLUSPULSES_SET</code>. Он добавляет 512 импульсов, лишние надо вычесть: 512 - 21 = 491.</p>
+<p>Кварц сильно зависит от температуры. Подстройка при 25 °C не спасёт прибор, который стоит на морозе.</p>
+<h2 id="10-chto-esche-umeet-rtc"><span id="b-s19"></span>10. Что ещё умеет RTC<a aria-label="Ссылка на раздел" class="hl" href="#10-chto-esche-umeet-rtc">#</a></h2>
+<ul><li>
+<strong>Отметка времени</strong> (timestamp). По сигналу на ножке чип сам запоминает момент. Программа может прочитать его позже.
+</li><li>
+<strong>Защита от вскрытия</strong> (tamper). По сигналу на ножке стираются резервные регистры. Так защищают ключи в кассовых аппаратах.
+</li><li>
+<strong>Выход на ножку.</strong> RTC может выдать 1 Гц или 512 Гц, чтобы измерить точность частотомером. На Nucleo этот выход попадает на PC13, а там синяя кнопка. Во время такой проверки её не нажимайте.
+</li><li>
+<strong>Летнее время.</strong> Есть команды «плюс час» и «минус час». Когда их вызывать, решает программа. Проще хранить в RTC одно и то же время круглый год, а поправку прибавлять при выводе.
+</li></ul>
+<h2 id="11-chasy-ot-batareyki-neobyazatelno"><span id="b-s20"></span>11. Часы от батарейки (необязательно)<a aria-label="Ссылка на раздел" class="hl" href="#11-chasy-ot-batareyki-neobyazatelno">#</a></h2>
+<p>Чтобы часы шли без кабеля, на ножку VBAT подают питание от батарейки. Часы берут около 1 мкА: у F446 с LSE и без резервной памяти это 1,00 мкА при 3,3 В [4, табл. 29]. Ёмкость CR2032 обычно около 220 мА·ч. По расчёту это больше 20 лет, на деле раньше закончится срок годности самой батарейки.</p>
+<figure><img alt="Подключение батарейки к NUCLEO-F446RE" decoding="async" height="465" loading="lazy" src="../img/0bcfcd26b52aeb.webp" style="max-width:min(100%,657px)" width="1351"/><figcaption>Рис. 10.3.3. Подключение батарейки к NUCLEO-F446RE<br/>Источник: схема автора курса по UM1724</figcaption></figure>
+<aside class="co co-warn"><p class="co-t">Осторожно. Сначала снимите SB45</p><p>На плате VBAT соединён с питанием 3,3 В маленькой паяной перемычкой SB45. Если подключить батарейку и не снять SB45, ток пойдёт в батарейку. CR2032 заряжать нельзя: она может вздуться и потечь. На G071RB это SB26, на H743ZI2 это SB52. Если вы не паяете, пропустите этот раздел. Для часов в приборе есть готовый модуль DS3231, он разобран в уроке 7.10.</p></aside>
+<h2 id="12-chto-menyaetsya-na-drugih-platah"><span id="b-s21"></span>12. Что меняется на других платах<a aria-label="Ссылка на раздел" class="hl" href="#12-chto-menyaetsya-na-drugih-platah">#</a></h2>
+<p class="tcap">Таблица 10.3.5. Отличия</p>
+<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Резервных регистров</td><td>20</td><td>5</td><td>32</td></tr><tr><td>Обработчик будильника</td><td><code>RTC_Alarm_IRQHandler</code></td><td><code>RTC_TAMP_IRQHandler</code></td><td><code>RTC_Alarm_IRQHandler</code></td></tr><tr><td>Дополнительно включить</td><td>тактирование PWR</td><td>PWR и <code>__HAL_RCC_RTCAPB_CLK_ENABLE()</code></td><td>ничего</td></tr><tr><td>Напряжение VBAT</td><td>1,65–3,6 В</td><td>1,55–3,6 В</td><td>1,2–3,6 В</td></tr></tbody></table></div>
+<p>Код урока один для всех плат. Нужную ветку выбирают строки <code>#if defined(...)</code>.</p>
+<h2 id="13-chastye-oshibki"><span id="b-s22"></span>13. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#13-chastye-oshibki">#</a></h2>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Часы сбиваются после каждого RESET</p><p>Время задаётся при каждом запуске. Нужна метка в резервном регистре, как в разделе 3.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Часы спешат или отстают на минуты</p><p>Работает LSI вместо LSE. Посмотрите, нет ли в PuTTY строки «Кварц LSE не запустился».</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Запись в RTC не действует</p><p>Забыли <code>HAL_PWR_EnableBkUpAccess()</code>.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Год 2000 или 1970</p><p>RTC хранит только две последние цифры года. Для 2026 года пишите 26.</p></aside>
+<h2 id="14-ne-rabotaet-chto-proverit"><span id="b-s23"></span>14. Не работает: что проверить<a aria-label="Ссылка на раздел" class="hl" href="#14-ne-rabotaet-chto-proverit">#</a></h2>
+<p class="tcap">Таблица 10.3.6. Поиск причины</p>
+<div class="tw"><table><thead><tr><th>Что видно</th><th>Вероятная причина</th><th>Как проверить</th></tr></thead><tbody><tr><td>Программа долго стоит при запуске</td><td>Кварц LSE не запускается, HAL ждёт до 5 с</td><td>В PuTTY появится строка про LSI. Проверьте наклейку платы: C-01 идёт без кварца</td></tr><tr><td>Время стоит на месте</td><td>Читается время без даты</td><td>За каждым <code>HAL_RTC_GetTime()</code> должен идти <code>HAL_RTC_GetDate()</code></td></tr><tr><td>Секунды идут вдвое быстрее или медленнее</td><td>Делители не подходят к источнику</td><td>Сверьте с таблицей делителей</td></tr><tr><td>Первая строка после RESET неверная</td><td>Нет <code>HAL_RTC_WaitForSynchro()</code></td><td>Добавьте его после <code>HAL_RTC_Init()</code></td></tr><tr><td>Будильник молчит</td><td>Не разрешено прерывание или не то имя обработчика</td><td>Строка <code>HAL_NVIC_EnableIRQ()</code>, имя из таблицы отличий плат</td></tr><tr><td>Программа попадает в <code>Default_Handler</code></td><td>Обработчика с таким именем нет</td><td>У G071 имя другое: <code>RTC_TAMP_IRQHandler</code></td></tr><tr><td>Счётчик запусков всегда 1</td><td>Резервная область стирается</td><td>Не вызывается ли <code>__HAL_RCC_BACKUPRESET_FORCE()</code>; не отключали ли питание</td></tr></tbody></table></div>
+<p>Быстрая проверка в отладчике: остановите программу, откройте <strong>SFRs</strong>, найдите <strong>RTC</strong> и регистр <strong>TR</strong>. Продолжите и остановите ещё раз. Если число изменилось, часы идут, а ошибка в чтении или выводе.</p>
+<h2 id="15-zadaniya"><span id="b-s24"></span>15. Задания<a aria-label="Ссылка на раздел" class="hl" href="#15-zadaniya">#</a></h2>
+<aside class="co co-task"><p class="co-t">Задание. Попробуйте сами</p><ol><li>
+Сделайте будильник, который срабатывает каждую минуту, когда секунды равны нулю.
+</li><li>
+Добавьте команду <code>reset</code>, которая обнуляет счётчик запусков.
+</li><li>
+Объедините урок с 10.2: храните в резервном регистре число сбросов от сторожевого таймера.
+</li></ol></aside>
+<details class="answer"><summary>Ответ. Подсказки</summary><div><ol><li>
+Маска: <code>RTC_ALARMMASK_DATEWEEKDAY | RTC_ALARMMASK_HOURS | RTC_ALARMMASK_MINUTES</code>, секунды 0. Ставить будильник заново не нужно.
+</li><li>
+В <code>Command_Run()</code> сравните строку: <code>strcmp(line, "reset") == 0</code>, затем запишите 0 в <code>RTC_BKP_DR1</code>.
+</li><li>
+Возьмите свободную ячейку <code>RTC_BKP_DR2</code>. Прибавляйте единицу, если стоит флаг <code>RCC_FLAG_IWDGRST</code>.
+</li></ol></div></details>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Проверьте себя</p><ol><li>
+Почему кварц для часов делают именно на 32 768 Гц?
+</li><li>
+Что покажет плата без батарейки после отключения кабеля?
+</li><li>
+SSR = 63, S = 255. Сколько прошло миллисекунд?
+</li></ol></aside>
+<details class="answer"><summary>Ответ. Ответы на вопросы</summary><div><ol><li>
+Это 2<sup>15</sup>. Делением пополам получается ровно 1 Гц.
+</li><li>
+Метка сотрётся, программа поставит 1 января 2026 года, счётчик запусков начнётся с 1.
+</li><li>
+(255 - 63) × 1000 / 256 = 750 мс.
+</li></ol></div></details>
+<h2 id="16-istochniki"><span id="b-s25"></span>16. Источники<a aria-label="Ссылка на раздел" class="hl" href="#16-istochniki">#</a></h2>
+<ol><li>
+<a href="https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">RM0390, STM32F446</a>, Rev 9: раздел 22, чтение календаря в 22.3.6, резервные регистры в 22.3.13.
+</li><li>
+<a href="https://www.st.com/resource/en/reference_manual/rm0444-stm32g0x1-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">RM0444, STM32G0x1</a>: разделы 30 и 31.
+</li><li>
+<a href="https://www.st.com/resource/en/reference_manual/rm0433-stm32h742-stm32h743753-and-stm32h750-value-line-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">RM0433, STM32H743</a>, Rev 9: раздел 46.
+</li><li>
+<a href="https://www.st.com/resource/en/datasheet/stm32f446re.pdf" rel="noopener noreferrer" target="_blank">Даташит STM32F446</a>, DS10693 Rev 11: табл. 29 (ток от VBAT) и табл. 40 (LSE).
+</li><li>
+<a href="https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM1724</a>: раздел 7.9 (кварц), табл. 10 (SB45), разъём CN7.
+</li></ol>
+<footer class="lf"><button type="button" class="done" data-done="m10/3.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m10/2.html"><small>Назад</small>Сторожевые таймеры IWDG и WWDG, причина сброса</a><a class="next" href="../m10/4.html"><small>Дальше</small>ЦАП: напряжение и синус</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-zachem-nuzhen-otdelnyy-blok-dlya-chasov">1. Зачем нужен отдельный блок для часов</a></li><li class="l1"><a href="#2-kak-ustroeny-chasy">2. Как устроены часы</a></li><li class="l2"><a href="#2-1-pochemu-32768-gc">2.1. Почему 32768 Гц</a></li><li class="l2"><a href="#2-2-lse-i-lsi">2.2. LSE и LSI</a></li><li class="l2"><a href="#2-3-rezervnye-registry">2.3. Резервные регистры</a></li><li class="l2"><a href="#2-4-kak-schitayutsya-deliteli">2.4. Как считаются делители</a></li><li class="l2"><a href="#2-5-chto-lezhit-v-registrah">2.5. Что лежит в регистрах</a></li><li class="l1"><a href="#3-pochemu-nuzhna-metka">3. Почему нужна метка</a></li><li class="l1"><a href="#4-nastroyka-v-cubemx">4. Настройка в CubeMX</a></li><li class="l1"><a href="#5-primer-1-chasy-i-schetchik-zapuskov">5. Пример 1: часы и счётчик запусков</a></li><li class="l2"><a href="#5-1-zapusk-rtc">5.1. Запуск RTC</a></li><li class="l2"><a href="#5-2-chtenie-vremeni">5.2. Чтение времени</a></li><li class="l2"><a href="#5-3-pochemu-bin-a-ne-bcd">5.3. Почему BIN, а не BCD</a></li><li class="l2"><a href="#5-4-chto-dolzhno-poluchitsya">5.4. Что должно получиться</a></li><li class="l1"><a href="#6-kak-rabotaet-budilnik">6. Как работает будильник</a></li><li class="l1"><a href="#7-primer-2-budilnik-cherez-10-sekund">7. Пример 2: будильник через 10 секунд</a></li><li class="l1"><a href="#8-primer-3-taymer-probuzhdeniya-i-doli-sekundy">8. Пример 3: таймер пробуждения и доли секунды</a></li><li class="l1"><a href="#9-tochnaya-podstroyka-hoda">9. Точная подстройка хода</a></li><li class="l1"><a href="#10-chto-esche-umeet-rtc">10. Что ещё умеет RTC</a></li><li class="l1"><a href="#11-chasy-ot-batareyki-neobyazatelno">11. Часы от батарейки (необязательно)</a></li><li class="l1"><a href="#12-chto-menyaetsya-na-drugih-platah">12. Что меняется на других платах</a></li><li class="l1"><a href="#13-chastye-oshibki">13. Частые ошибки</a></li><li class="l1"><a href="#14-ne-rabotaet-chto-proverit">14. Не работает: что проверить</a></li><li class="l1"><a href="#15-zadaniya">15. Задания</a></li><li class="l1"><a href="#16-istochniki">16. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

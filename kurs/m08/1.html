@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.1 Как читать даташит и где что искать · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="8.1 Как читать даташит и где что искать">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">08 Даташиты и оптимизация</a><p>Уровень 1: основы</p><ol><li data-l="m08/1.html"><a href="../m08/1.html" aria-current="page"><span>8.1</span>Как читать даташит и где что искать</a></li><li data-l="m08/2.html"><a href="../m08/2.html"><span>8.2</span>Питание, уровни и токи: можно ли это подключить</a></li><li data-l="m08/3.html"><a href="../m08/3.html"><span>8.3</span>Карта регистров: читаем, пишем, меняем отдельные биты</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m08/4.html"><a href="../m08/4.html"><span>8.4</span>Драйвер BME280 с нуля по даташиту</a></li><li data-l="m08/5.html"><a href="../m08/5.html"><span>8.5</span>Временные диаграммы: I2C и SPI на бумаге и на деле</a></li><li data-l="m08/6.html"><a href="../m08/6.html"><span>8.6</span>Устройства с другим характером: SHT31, INA219, память 24Cxx</a></li><li data-l="m08/7.html"><a href="../m08/7.html"><span>8.7</span>Незнакомое устройство: порядок работы, errata и поиск причины молчания</a></li><li data-l="m08/8.html"><a href="../m08/8.html"><span>8.8</span>Измеряем код: размер и такты</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m08/9.html"><a href="../m08/9.html"><span>8.9</span>Уменьшаем код: с 37 КБ до 2,5 КБ</a></li><li data-l="m08/10.html"><a href="../m08/10.html"><span>8.10</span>Ускоряем код: таблицы, целые числа, DMA</a></li><li data-l="m08/11.html"><a href="../m08/11.html"><span>8.11</span>Прибор целиком на регистрах, без HAL</a></li></ol><p>Дополнительно</p><ol><li data-l="m08/kartochka-ustroystva-blank.html"><a href="../m08/kartochka-ustroystva-blank.html"><span>+</span>Карточка устройства</a></li><li data-l="m08/chek-list-ustroystvo-molchit.html"><a href="../m08/chek-list-ustroystvo-molchit.html"><span>+</span>Чек-лист «Устройство молчит»</a></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">Даташиты и оптимизация</a><span>8.1</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>30 мин чтения</span></p>
+<h1>Как читать даташит и где что искать</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Модуль 01: создать проект в CubeMX, прошить плату, увидеть текст в PuTTY</dd></div><div><dt>Что у вас будет в конце</dt><dd>Карточка датчика BME280 на одну страницу и программа, которая узнаёт датчик по его номеру</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE. В разделе 9 сказано, что меняется для G071RB и H743ZI2</dd></div><div><dt>Что купить</dt><dd>Модуль с датчиком BME280 на 3,3 В и четыре провода</dd></div><div><dt>Что проверено</dt><dd>Код собран для трёх плат и запущен в симуляторе Renode. На настоящей плате не проверялся</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-zachem-chitat-datashit-esli-est-gotovye-biblioteki">1. Зачем читать даташит, если есть готовые библиотеки</a></li><li class="l1"><a href="#2-kakie-byvayut-dokumenty">2. Какие бывают документы</a></li><li class="l1"><a href="#3-gde-vzyat-datashit">3. Где взять даташит</a></li><li class="l1"><a href="#4-kak-ustroen-datashit">4. Как устроен даташит</a></li><li class="l1"><a href="#5-kak-chitat-tablicu-harakteristik">5. Как читать таблицу характеристик</a></li><li class="l2"><a href="#rabochie-i-predelnye-znacheniya">Рабочие и предельные значения</a></li><li class="l1"><a href="#6-razbiraem-bme280-po-shagam">6. Разбираем BME280 по шагам</a></li><li class="l2"><a href="#shag-1-tot-li-eto-chip">Шаг 1. Тот ли это чип?</a></li><li class="l2"><a href="#shag-2-chem-pitat">Шаг 2. Чем питать?</a></li><li class="l2"><a href="#shag-3-kakie-provoda">Шаг 3. Какие провода?</a></li><li class="l2"><a href="#shag-4-kakoy-adres">Шаг 4. Какой адрес?</a></li><li class="l2"><a href="#shag-5-kak-ubeditsya-chto-datchik-zhivoy">Шаг 5. Как убедиться, что датчик живой?</a></li><li class="l2"><a href="#shag-6-skolko-zhdat-posle-vklyucheniya">Шаг 6. Сколько ждать после включения?</a></li><li class="l1"><a href="#7-kartochka-ustroystva">7. Карточка устройства</a></li><li class="l1"><a href="#8-praktika-sprashivaem-u-datchika-ego-nomer">8. Практика: спрашиваем у датчика его номер</a></li><li class="l2"><a href="#podklyuchenie">Подключение</a></li><li class="l2"><a href="#proekt-v-cubemx">Проект в CubeMX</a></li><li class="l2"><a href="#kod">Код</a></li><li class="l2"><a href="#chto-vy-uvidite">Что вы увидите</a></li><li class="l1"><a href="#9-drugie-platy-g071rb-i-h743zi2">9. Другие платы: G071RB и H743ZI2</a></li><li class="l1"><a href="#10-datashity-tozhe-oshibayutsya">10. Даташиты тоже ошибаются</a></li><li class="l1"><a href="#11-chastye-oshibki">11. Частые ошибки</a></li><li class="l1"><a href="#12-zadaniya">12. Задания</a></li><li class="l1"><a href="#13-otvety">13. Ответы</a></li><li class="l1"><a href="#14-proverte-sebya">14. Проверьте себя</a></li><li class="l1"><a href="#15-istochniki">15. Источники</a></li></ol></details>
+<h2 id="1-zachem-chitat-datashit-esli-est-gotovye-biblioteki"><span id="b-s1"></span>1. Зачем читать даташит, если есть готовые библиотеки<a aria-label="Ссылка на раздел" class="hl" href="#1-zachem-chitat-datashit-esli-est-gotovye-biblioteki">#</a></h2>
+<p><strong>Даташит</strong> (datasheet) это паспорт микросхемы. Его пишет завод, который её делает. В нём сказано, какое напряжение она выдержит, как с ней говорить и что она ответит.</p>
+<p>Готовая библиотека удобна, пока всё работает. Но вот обычная ситуация. Вы купили модуль с надписью «BME280», подключили библиотеку, а она пишет «датчик не найден». Причин может быть три: перепутан адрес, перепутаны провода или вместо BME280 вам продали похожий BMP280. Библиотека не скажет, что именно случилось. Человек, который умеет открыть даташит на нужной странице, узнает это за пять минут. К концу урока вы так и сделаете.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Главная мысль урока</p><p>Даташит не читают подряд, как книгу. К нему приходят с вопросом. Поэтому главное умение не «прочитать 60 страниц», а «знать, на какой из 60 страниц ответ».</p></aside>
+<h2 id="2-kakie-byvayut-dokumenty"><span id="b-s2"></span>2. Какие бывают документы<a aria-label="Ссылка на раздел" class="hl" href="#2-kakie-byvayut-dokumenty">#</a></h2>
+<p>У одной микросхемы часто несколько документов. Новички открывают первый попавшийся и не находят нужного. Сначала выберите документ по вопросу, рис. 1.1.</p>
+<figure><img alt="Какой документ отвечает на какой вопрос" decoding="async" height="1000" loading="lazy" src="../img/44cd7ad830a2ab.webp" style="max-width:min(100%,680px)" width="1800"/><figcaption>Рис. 1.1. Какой документ отвечает на какой вопрос<br/>Источник: схема автора курса</figcaption></figure>
+<p>У простого датчика почти всё собрано в одном даташите: и напряжения, и регистры. У микроконтроллера сведений так много, что ST делит их на разные документы. Вот настоящий набор для нашей платы.</p>
+<p class="tcap">Таблица 1.1. Документы для платы NUCLEO-F446RE</p>
+<div class="tw"><table><thead><tr><th>Документ</th><th>Номер</th><th>Что в нём искать</th></tr></thead><tbody><tr><td><a href="https://www.st.com/resource/en/datasheet/stm32f446re.pdf" rel="noopener noreferrer" target="_blank">Datasheet</a></td><td>DS10693, 197 страниц</td><td>Ножки и их функции, напряжения, токи, корпус</td></tr><tr><td><a href="https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">Reference manual</a></td><td>RM0390, 1321 страница</td><td>Как устроены GPIO, UART, I2C и каждый их регистр</td></tr><tr><td><a href="https://www.st.com/resource/en/errata_sheet/es0298-stm32f446xx-device-errata-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">Errata sheet</a></td><td>ES0298, 41 страница</td><td>Известные ошибки самого чипа и как их обойти</td></tr><tr><td><a href="https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">User manual платы</a></td><td>UM1724, 91 страница</td><td>Разъёмы и перемычки платы Nucleo</td></tr></tbody></table></div>
+<p>Как читать reference manual, подробно разобрано в модуле 06, глава 2. Здесь мы занимаемся внешними устройствами: датчиками, памятью, экранами.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Чип и модуль не одно и то же</p><p>BME280 это маленький металлический квадрат 2,5 × 2,5 мм. Модуль это плата, на которую его припаяли вместе с резисторами и конденсаторами. Даташит Bosch описывает только чип. Что ещё стоит на плате, скажет продавец модуля: ищите схему (schematic).</p></aside>
+<figure id="p-c7f9eb71"><img alt="Модуль BME280 на макетной плате. Сам датчик: серебристый квадратик в середине" data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/c7f9eb71dca07c.webp" style="max-width:min(100%,476px)" width="1000"/><figcaption>Рис. 1.2. Модуль BME280 на макетной плате. Сам датчик: серебристый квадратик в середине<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/sparkfun-bme280-breakout-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun, BME280 Breakout Hookup Guide</a>, CC BY-SA 4.0</figcaption></figure>
+<h2 id="3-gde-vzyat-datashit"><span id="b-s3"></span>3. Где взять даташит<a aria-label="Ссылка на раздел" class="hl" href="#3-gde-vzyat-datashit">#</a></h2>
+<ol><li>
+Прочитайте маркировку на самом чипе или название на модуле.
+</li><li>
+Наберите в поиске название и слово <code>datasheet</code>: <code>BME280 datasheet</code>.
+</li><li>
+Открывайте сайт <strong>производителя чипа</strong>. Для BME280 это bosch-sensortec.com, для STM32 это st.com.
+</li><li>
+Проверьте на первой странице название, номер версии и дату.
+</li><li>
+Сохраните файл себе. Папка курса <code>08_Даташиты_и_оптимизация\Даташиты</code> для этого подойдёт.
+</li></ol>
+<p>Почему именно сайт производителя: на сайтах-сборниках часто лежат старые версии. У даташита BME280 в конце есть история изменений [1, с. 59]. По ней видно, что в 2021 и 2022 годах Bosch менял раздел 1.4 о точности температуры. В старом файле вы прочитаете другие числа.</p>
+<p>В этом уроке используется <a href="https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf" rel="noopener noreferrer" target="_blank">даташит BME280</a> версии 1.24 от февраля 2024 года. Откройте его сейчас. Все номера страниц дальше относятся к нему.</p>
+<h2 id="4-kak-ustroen-datashit"><span id="b-s4"></span>4. Как устроен даташит<a aria-label="Ссылка на раздел" class="hl" href="#4-kak-ustroen-datashit">#</a></h2>
+<p>Даташиты разных заводов похожи. Названия глав отличаются, но порядок почти всегда один: краткие особенности, электрические характеристики, описание работы, регистры, интерфейс, ножки, корпус. На рис. 1.3 показано, как это выглядит у BME280.</p>
+<figure><img alt="Из чего состоит даташит BME280" decoding="async" height="840" loading="lazy" src="../img/e5705042355bb7.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 1.3. Из чего состоит даташит BME280<br/>Источник: схема автора курса по содержанию даташита</figcaption></figure>
+<p>Программисту чаще всего нужны главы 5 и 6: это 12 страниц из 60. Тому, кто паяет, нужна глава 7. Перед первым включением всем нужны главы 1 и 2.</p>
+<p class="tcap">Таблица 1.2. Слова, по которым искать через Ctrl+F</p>
+<div class="tw"><table><thead><tr><th>Ваш вопрос</th><th>Что набрать в поиске</th><th>Где это у BME280</th></tr></thead><tbody><tr><td>Каким напряжением питать?</td><td>supply voltage</td><td>Табл. 1, с. 8</td></tr><tr><td>При каком напряжении сгорит?</td><td>absolute maximum</td><td>Табл. 5, с. 13</td></tr><tr><td>Какая ножка что делает?</td><td>pin-out, pin description</td><td>Табл. 35, с. 38</td></tr><tr><td>Как соединить с платой?</td><td>connection diagram, typical application</td><td>Рис. 17, с. 39</td></tr><tr><td>Какой адрес на шине I2C?</td><td>slave address, device address</td><td>Раздел 6.2, с. 32</td></tr><tr><td>Какие есть регистры?</td><td>memory map, register map</td><td>Табл. 18, с. 27</td></tr><tr><td>Как проверить, что чип живой?</td><td>chip id, who am i, device id</td><td>Раздел 5.4.1, с. 27</td></tr><tr><td>Сколько ждать после включения?</td><td>start-up time, power-on</td><td>Табл. 1, с. 8</td></tr><tr><td>Как перезапустить чип?</td><td>reset</td><td>Раздел 5.4.2, с. 27</td></tr></tbody></table></div>
+<h2 id="5-kak-chitat-tablicu-harakteristik"><span id="b-s5"></span>5. Как читать таблицу характеристик<a aria-label="Ссылка на раздел" class="hl" href="#5-kak-chitat-tablicu-harakteristik">#</a></h2>
+<p>Вот одна строка из табл. 1 даташита BME280:</p>
+<p class="tcap">Таблица 1.3. Строка о питании, как она записана в даташите</p>
+<div class="tw"><table><thead><tr><th>Parameter</th><th>Symbol</th><th>Condition</th><th>Min</th><th>Typ</th><th>Max</th><th>Unit</th></tr></thead><tbody><tr><td>Supply Voltage Internal Domains</td><td>V<sub>DD</sub></td><td>ripple max. 50 mVpp</td><td>1.71</td><td>1.8</td><td>3.6</td><td>V</td></tr></tbody></table></div>
+<p>Разберём её по столбцам.</p>
+<ul><li>
+<strong>Parameter</strong> и <strong>Symbol</strong>: что измеряли и как это коротко называется. Символ V<sub>DD</sub> потом встретится на схеме и в описании ножек.
+</li><li>
+<strong>Condition</strong>: при каких условиях верны числа. Здесь сказано, что пульсации питания не больше 50 мВ. Если условие нарушено, завод ничего не обещает.
+</li><li>
+<strong>Min</strong> и <strong>Max</strong>: границы, внутри которых завод отвечает за работу.
+</li><li>
+<strong>Typ</strong>: обычное значение у типичного чипа. Это не обещание. На него нельзя опираться там, где важен худший случай.
+</li><li>
+<strong>Unit</strong>: единица измерения. Следите за приставками: 0,1 мкА и 0,1 мА отличаются в тысячу раз.
+</li></ul>
+<h3 id="rabochie-i-predelnye-znacheniya">Рабочие и предельные значения<a aria-label="Ссылка на раздел" class="hl" href="#rabochie-i-predelnye-znacheniya">#</a></h3>
+<p>Самая дорогая ошибка новичка: принять таблицу <strong>Absolute maximum ratings</strong> за разрешённый режим. Это таблица о другом. Она говорит, за какой границей чип может испортиться, а не где он работает.</p>
+<figure><img alt="Рабочие и предельные значения питания BME280" decoding="async" height="780" loading="lazy" src="../img/4f48df10d2c3f4.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 1.4. Рабочие и предельные значения питания BME280<br/>Источник: схема автора курса</figcaption></figure>
+<p>На рис. 1.4 видно, что 3,3 В с платы Nucleo попадают в рабочую область. А 5 В выше предела 4,25 В, такое напряжение может испортить чип.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Сначала проверьте модуль, а не только чип</p><p>На некоторых модулях стоит свой стабилизатор, и их можно питать от 5 В. На других его нет, и чип получит эти 5 В напрямую. SparkFun прямо пишет, что их модуль рассчитан на 3,3 В, и напряжение выше примерно 3,6 В может его испортить [6]. Если не уверены, питайте от 3,3 В: для самого BME280 это рабочее напряжение.</p></aside>
+<h2 id="6-razbiraem-bme280-po-shagam"><span id="b-s7"></span>6. Разбираем BME280 по шагам<a aria-label="Ссылка на раздел" class="hl" href="#6-razbiraem-bme280-po-shagam">#</a></h2>
+<p>Теперь пройдём даташит так, как это делают перед подключением. Шесть вопросов, на каждый ответ из документа.</p>
+<h3 id="shag-1-tot-li-eto-chip">Шаг 1. Тот ли это чип?<a aria-label="Ссылка на раздел" class="hl" href="#shag-1-tot-li-eto-chip">#</a></h3>
+<p>Смотрим раздел 7.7 «Marking», с. 44. В табл. 36 сказано: на серийном чипе во второй строке стоит буква U, она означает BME280. На рис. 1.5 эта маркировка видна на настоящем модуле.</p>
+<figure id="p-127a58fc"><img alt="Даташит и настоящий модуль рядом" decoding="async" height="1040" loading="lazy" src="../img/127a58fcbaf3f2.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 1.5. Даташит и настоящий модуль рядом<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/sparkfun-bme280-breakout-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun, фото обрезано, номера и подписи добавлены</a>, CC BY-SA 4.0</figcaption></figure>
+<p>Буквы на крышке очень мелкие. Сфотографируйте их телефоном и увеличьте снимок.</p>
+<h3 id="shag-2-chem-pitat">Шаг 2. Чем питать?<a aria-label="Ссылка на раздел" class="hl" href="#shag-2-chem-pitat">#</a></h3>
+<p>У BME280 две ножки питания [1, с. 14]. V<sub>DD</sub> питает сам датчик: от 1,71 до 3,6 В. V<sub>DDIO</sub> питает ножки связи: от 1,2 до 3,6 В. На простых модулях обе обычно соединены вместе и выведены как <code>VCC</code>, <code>VIN</code> или <code>3.3V</code>. Берём 3,3 В.</p>
+<h3 id="shag-3-kakie-provoda">Шаг 3. Какие провода?<a aria-label="Ссылка на раздел" class="hl" href="#shag-3-kakie-provoda">#</a></h3>
+<p>Табл. 35 на с. 38 описывает каждую ножку. Для I2C она говорит:</p>
+<ul><li>
+<code>SCK</code> это линия тактов SCL;
+</li><li>
+<code>SDI</code> это линия данных SDA;
+</li><li>
+<code>CSB</code> надо соединить с V<sub>DDIO</sub>, тогда чип выберет I2C;
+</li><li>
+<code>SDO</code> задаёт последний бит адреса.
+</li></ul>
+<p>Здесь есть важная строка на с. 33: ножку <code>SDO</code> нельзя оставлять неподключённой, иначе адрес не определён. На многих модулях она уже соединена резистором или перемычкой, но проверить стоит.</p>
+<h3 id="shag-4-kakoy-adres">Шаг 4. Какой адрес?<a aria-label="Ссылка на раздел" class="hl" href="#shag-4-kakoy-adres">#</a></h3>
+<p>На с. 32 написано: <code>The 7-bit device address is 111011x</code>. Буква x зависит от ножки SDO. Соединили с GND, получился адрес 0x76. Соединили с V<sub>DDIO</sub>, получился 0x77.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Адрес из даташита не подошёл</p><p>По шине I2C едет байт из 8 бит, а адрес занимает только 7. Восьмой, младший, бит говорит, чтение это или запись. Поэтому адрес сдвигают влево на один бит. Функции HAL ждут уже сдвинутый адрес, рис. 1.6. Если написать просто <code>0x76</code>, датчик не ответит. Правильно: <code>0x76 &lt;&lt; 1</code>.</p></aside>
+<figure><img alt="Один адрес, записанный тремя способами" decoding="async" height="760" loading="lazy" src="../img/0e10b0bcce5418.webp" style="max-width:min(100%,657px)" width="1800"/><figcaption>Рис. 1.6. Один адрес, записанный тремя способами<br/>Источник: схема автора курса</figcaption></figure>
+<p>Некоторые заводы сразу пишут адрес в виде байта: «write 0xEC, read 0xED». Это тот же самый датчик. Если в документе два адреса и они отличаются на единицу, проверьте, не этот ли случай перед вами. У BME280 адреса 0x76 и 0x77 тоже отличаются на единицу, но это два разных 7-битных адреса. Различить помогают слова <code>7-bit address</code>.</p>
+<h3 id="shag-5-kak-ubeditsya-chto-datchik-zhivoy">Шаг 5. Как убедиться, что датчик живой?<a aria-label="Ссылка на раздел" class="hl" href="#shag-5-kak-ubeditsya-chto-datchik-zhivoy">#</a></h3>
+<p>Почти у каждого цифрового датчика есть регистр с постоянным номером. <strong>Регистр</strong> это пронумерованная ячейка внутри чипа, которую можно прочитать или записать по шине. У BME280 такой регистр называется <code>id</code>, его адрес 0xD0, и в нём всегда лежит 0x60 [1, с. 27].</p>
+<p>На с. 26 есть полезная табл. 17 с отличиями от BMP280. У того в этом же регистре лежит 0x58, а у опытных образцов 0x56 или 0x57. BMP280 внешне похож, но влажность не измеряет. Теперь у нас есть способ их различить.</p>
+<h3 id="shag-6-skolko-zhdat-posle-vklyucheniya">Шаг 6. Сколько ждать после включения?<a aria-label="Ссылка на раздел" class="hl" href="#shag-6-skolko-zhdat-posle-vklyucheniya">#</a></h3>
+<p>В табл. 1 есть строка <code>Start-up time</code>: не больше 2 мс. То есть первые 2 мс после подачи питания спрашивать датчик рано. Наша программа к этому времени уже потратит больше времени на свой запуск, но в быстрых устройствах про эту строку забывают.</p>
+<h2 id="7-kartochka-ustroystva"><span id="b-s14"></span>7. Карточка устройства<a aria-label="Ссылка на раздел" class="hl" href="#7-kartochka-ustroystva">#</a></h2>
+<p>Ответы удобно собрать на одной странице. Так вам не придётся каждый раз искать их заново. Пустой бланк лежит рядом с уроком, файл <code>Карточка_устройства_бланк.docx</code>.</p>
+<p class="tcap">Таблица 1.4. Карточка BME280</p>
+<div class="tw"><table><thead><tr><th>Вопрос</th><th>Ответ</th><th>Где нашли</th></tr></thead><tbody><tr><td>Что измеряет</td><td>Температура, влажность, давление</td><td>с. 2</td></tr><tr><td>Документ и версия</td><td>BST-BME280-DS001, версия 1.24, 02.2024</td><td>с. 1</td></tr><tr><td>Рабочее питание</td><td>V<sub>DD</sub> 1,71–3,6 В; V<sub>DDIO</sub> 1,2–3,6 В</td><td>табл. 1, с. 8</td></tr><tr><td>Предел питания</td><td>4,25 В</td><td>табл. 5, с. 13</td></tr><tr><td>Предел на ножках связи</td><td>V<sub>DDIO</sub> + 0,3 В</td><td>табл. 5, с. 13</td></tr><tr><td>Ток во сне</td><td>0,1 мкА обычно, 0,3 мкА максимум</td><td>табл. 1, с. 8</td></tr><tr><td>Связь</td><td>I2C до 3,4 МГц, SPI до 10 МГц</td><td>с. 2</td></tr><tr><td>Адрес I2C</td><td>0x76 (SDO на GND) или 0x77 (SDO на V<sub>DDIO</sub>)</td><td>с. 32</td></tr><tr><td>Проверка связи</td><td>регистр 0xD0, должно быть 0x60</td><td>с. 27</td></tr><tr><td>Сброс</td><td>записать 0xB6 в регистр 0xE0</td><td>с. 27</td></tr><tr><td>Старт после питания</td><td>до 2 мс</td><td>табл. 1, с. 8</td></tr><tr><td>Подтяжки I2C</td><td>обычно 4,7 кОм</td><td>с. 39</td></tr><tr><td>Особенности</td><td>SDO не оставлять в воздухе; CSB соединить с V<sub>DDIO</sub></td><td>с. 33</td></tr></tbody></table></div>
+<h2 id="8-praktika-sprashivaem-u-datchika-ego-nomer"><span id="b-s15"></span>8. Практика: спрашиваем у датчика его номер<a aria-label="Ссылка на раздел" class="hl" href="#8-praktika-sprashivaem-u-datchika-ego-nomer">#</a></h2>
+<p>Проверим даташит на деле. Программа прочитает регистр 0xD0 по обоим адресам и напишет в PuTTY, кто ответил.</p>
+<h3 id="podklyuchenie">Подключение<a aria-label="Ссылка на раздел" class="hl" href="#podklyuchenie">#</a></h3>
+<aside class="co co-warn"><p class="co-t">Осторожно. Сначала отключите USB</p><p>Соединяйте провода при выключенной плате. Перед включением ещё раз проверьте 3,3 В и GND.</p></aside>
+<figure><img alt="Подключение по I2C" decoding="async" height="800" loading="lazy" src="../img/489eaf597b7c04.webp" style="max-width:min(100%,680px)" width="1800"/><figcaption>Рис. 1.7. Подключение по I2C<br/>Источник: схема автора курса; ножки по UM1724, табл. 19</figcaption></figure>
+<p>Если на вашем модуле есть выводы <code>CSB</code> и <code>SDO</code>, соедините <code>CSB</code> с 3,3 В, а <code>SDO</code> с GND. На модуле, где выведены только четыре контакта, это уже сделано.</p>
+<h3 id="proekt-v-cubemx">Проект в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#proekt-v-cubemx">#</a></h3>
+<p>Создайте проект для NUCLEO-F446RE так же, как в модуле 01, в папке <code>D:\STM32\sensor_id</code>. Частота 84 МГц, как во всех уроках. Затем добавьте I2C:</p>
+<ol><li>
+На рисунке чипа нажмите на ножку <strong>PB8</strong> и выберите <strong>I2C1_SCL</strong>. На <strong>PB9</strong> выберите <strong>I2C1_SDA</strong>.
+</li><li>
+Слева откройте <strong>Connectivity &gt; I2C1</strong> и в поле <strong>I2C</strong> выберите <strong>I2C</strong>.
+</li><li>
+Ниже, в <strong>Parameter Settings</strong>, оставьте <strong>Standard Mode</strong> и <strong>100000</strong> Гц.
+</li><li>
+Проверьте, что <strong>USART2</strong> включён: режим Asynchronous, скорость 115200.
+</li><li>
+Нажмите <strong>GENERATE CODE</strong>.
+</li></ol>
+<p>Шаг 1 важен. Если сразу включить I2C1, CubeMX может взять другие ножки, а провода у нас идут к PB8 и PB9.</p>
+<h3 id="kod">Код<a aria-label="Ссылка на раздел" class="hl" href="#kod">#</a></h3>
+<p>Скопируйте два файла из папки урока в проект: <code>sensor_id.h</code> в <code>Core/Inc</code>, <code>sensor_id.c</code> в <code>Core/Src</code>. В CubeIDE нажмите F5, чтобы файлы появились в проекте.</p>
+<p>В начале <code>sensor_id.c</code> собраны все числа из даташита. Рядом с каждым записана страница.</p>
+<div class="code"><div class="code-h"><span>Core/Src/sensor_id.c, числа из даташита</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#define ADDR_SDO_GND   0x76u   </span><span class="y-cm">/* 6.2, с. 32: SDO на GND                     */</span>
+<span class="y-cp">#define ADDR_SDO_VDDIO 0x77u   </span><span class="y-cm">/* 6.2, с. 32: SDO на VDDIO                   */</span>
+<span class="y-cp">#define REG_ID         0xD0u   </span><span class="y-cm">/* 5.4.1, с. 27: регистр id, только чтение    */</span>
+<span class="y-cp">#define ID_BME280      0x60u   </span><span class="y-cm">/* 5.4.1, с. 27: значение для BME280          */</span>
+<span class="y-cp">#define ID_BMP280      0x58u   </span><span class="y-cm">/* табл. 17, с. 26: BMP280, серийный          */</span>
+<span class="y-cp">#define ID_BMP280_S1   0x56u   </span><span class="y-cm">/* табл. 17, с. 26: BMP280, образцы           */</span>
+<span class="y-cp">#define ID_BMP280_S2   0x57u   </span><span class="y-cm">/* табл. 17, с. 26: BMP280, образцы           */</span></code></pre></div>
+<aside class="co co-tip"><p class="co-t">Совет. Привычка, которая экономит часы</p><p>Пишите номер страницы рядом с числом. Через полгода вы откроете код и сразу поймёте, откуда взялось 0xD0.</p></aside>
+<p>Главная часть программы: один запрос к датчику и разбор ответа.</p>
+<div class="code"><div class="code-h"><span>Core/Src/sensor_id.c, запрос номера</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Даташит даёт адрес из 7 бит. HAL ждёт его сдвинутым влево на 1:</span>
+<span class="y-cm"> * младший бит займёт признак "чтение или запись". */</span>
+<span class="y-n">HAL_StatusTypeDef</span><span class="y-w"> </span><span class="y-n">st</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">HAL_I2C_Mem_Read</span><span class="y-p">(</span><span class="y-n">hi2c</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint16_t</span><span class="y-p">)(</span><span class="y-n">addr</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">),</span>
+<span class="y-w">                                        </span><span class="y-n">REG_ID</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">I2C_MEMADD_SIZE_8BIT</span><span class="y-p">,</span>
+<span class="y-w">                                        </span><span class="y-o">&amp;</span><span class="y-n">id</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">I2C_TIMEOUT_MS</span><span class="y-p">);</span>
+<span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">st</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">HAL_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">snprintf</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-w"> </span><span class="y-n">line</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"0x%02X: id = 0x%02X, %s</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">,</span>
+<span class="y-w">             </span><span class="y-n">addr</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">],</span><span class="y-w"> </span><span class="y-n">id</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">id_to_name</span><span class="y-p">(</span><span class="y-n">id</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">id</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ID_BME280</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">found</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span><span class="y-w"> </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">HAL_I2C_GetError</span><span class="y-p">(</span><span class="y-n">hi2c</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">HAL_I2C_ERROR_AF</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-cm">/* AF = acknowledge failure: на этот адрес никто не отозвался */</span>
+<span class="y-w">    </span><span class="y-n">snprintf</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-w"> </span><span class="y-n">line</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"0x%02X: no answer</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">]);</span>
+<span class="y-p">}</span><span class="y-w"> </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-cm">/* шина занята или тайм-аут: смотрите провода и подтяжки */</span>
+<span class="y-w">    </span><span class="y-n">snprintf</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-w"> </span><span class="y-n">line</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"0x%02X: bus error, status %d, code 0x%lX</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">,</span>
+<span class="y-w">             </span><span class="y-n">addr</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">],</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-p">)</span><span class="y-n">st</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-w"> </span><span class="y-kt">long</span><span class="y-p">)</span><span class="y-n">HAL_I2C_GetError</span><span class="y-p">(</span><span class="y-n">hi2c</span><span class="y-p">));</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Функция <code>HAL_I2C_Mem_Read</code> делает ровно то, что нарисовано в даташите на рис. 10, с. 33: отправляет адрес датчика, номер регистра, снова адрес датчика уже для чтения и забирает байт. Как она это делает по сигналам, разберём в уроке 5.</p>
+<p>Почему ответа три, а не два. «Никто не отозвался» и «шина не работает» это разные поломки. В первом случае провода, скорее всего, целы, но адрес не тот. Во втором надо смотреть провода и резисторы. Программа, которая пишет просто «ошибка», заставила бы вас гадать.</p>
+<p>Теперь вызовите функцию из <code>main.c</code>. Пишите только между метками <code>USER CODE</code>:</p>
+<div class="code"><div class="code-h"><span>Core/Src/main.c, добавить в свои метки</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* USER CODE BEGIN Includes */</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"sensor_id.h"</span>
+<span class="y-cm">/* USER CODE END Includes */</span>
+
+<span class="y-w">  </span><span class="y-cm">/* USER CODE BEGIN WHILE */</span>
+<span class="y-w">  </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">sensor_id_check</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hi2c1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">huart2</span><span class="y-p">);</span><span class="y-w">   </span><span class="y-cm">/* спросить номер и напечатать */</span>
+<span class="y-w">    </span><span class="y-n">HAL_Delay</span><span class="y-p">(</span><span class="y-mi">2000</span><span class="y-p">);</span><span class="y-w">                    </span><span class="y-cm">/* повторять каждые 2 секунды  */</span>
+<span class="y-w">    </span><span class="y-cm">/* USER CODE END WHILE */</span></code></pre></div>
+<h3 id="chto-vy-uvidite">Что вы увидите<a aria-label="Ссылка на раздел" class="hl" href="#chto-vy-uvidite">#</a></h3>
+<p>Откройте PuTTY на скорости 115200. Если датчик исправен и SDO соединён с GND, появится такой текст:</p>
+<div class="code out"><div class="code-h"><span>Вывод в терминале</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>0x76: id = 0x60, BME280, all right
+0x77: no answer</code></pre></div>
+<p>У модуля SparkFun с фотографии SDO по умолчанию соединён с питанием, поэтому там всё наоборот: ответит адрес 0x77.</p>
+<p class="tcap">Таблица 1.5. Что означает ответ</p>
+<div class="tw"><table><thead><tr><th>В терминале</th><th>Что это значит и что делать</th></tr></thead><tbody><tr><td><code>id = 0x60, BME280</code></td><td>Всё хорошо. Запишите адрес в карточку</td></tr><tr><td><code>id = 0x58, BMP280</code></td><td>Вам продали BMP280. Температуру и давление он измерит, влажность нет</td></tr><tr><td><code>unknown chip</code></td><td>На этом адресе другое устройство. Прочитайте маркировку</td></tr><tr><td><code>no answer</code> на обоих адресах</td><td>Нет питания, перепутаны SCL и SDA, или CSB не соединён с 3,3 В</td></tr><tr><td><code>bus error</code></td><td>Линия замкнута, нет подтяжек или оторван провод</td></tr></tbody></table></div>
+<aside class="co co-note"><p class="co-t">К сведению. Что именно проверено</p><p>Программа собрана компилятором GCC 13.2 для трёх плат и запущена в симуляторе Renode с моделью датчика. Проверены оба номера: 0x60 (BME280) и 0x58 (BMP280). Пустой адрес симулятор показывает как <code>bus error</code>, а не <code>no answer</code>. Поэтому ветка <code>no answer</code> проверена отдельным тестом на компьютере, где ответы датчика подставлены вручную. На настоящей плате программа не запускалась.</p></aside>
+<h2 id="9-drugie-platy-g071rb-i-h743zi2"><span id="b-s20"></span>9. Другие платы: G071RB и H743ZI2<a aria-label="Ссылка на раздел" class="hl" href="#9-drugie-platy-g071rb-i-h743zi2">#</a></h2>
+<p>Файлы <code>sensor_id.c</code> и <code>sensor_id.h</code> не меняются совсем. Меняются настройки проекта в CubeMX. Ножки PB8 и PB9 на всех трёх платах выведены на контакты D15 и D14.</p>
+<p class="tcap">Таблица 1.6. Что отличается в проекте</p>
+<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Частота ядра</td><td>84 МГц</td><td>64 МГц</td><td>400 МГц</td></tr><tr><td>Разъём с D14 и D15</td><td>CN5</td><td>CN5</td><td>CN7</td></tr><tr><td>Настройка скорости I2C</td><td>Clock Speed, 100000</td><td>поле Timing, CubeMX считает сам</td><td>поле Timing, CubeMX считает сам</td></tr><tr><td>UART для PuTTY</td><td>USART2</td><td>USART2</td><td>USART3</td></tr><tr><td>Вызов</td><td><code>&amp;hi2c1, &amp;huart2</code></td><td><code>&amp;hi2c1, &amp;huart2</code></td><td><code>&amp;hi2c1, &amp;huart3</code></td></tr><tr><td>Даташит</td><td><a href="https://www.st.com/resource/en/datasheet/stm32f446re.pdf" rel="noopener noreferrer" target="_blank">DS10693</a></td><td><a href="https://www.st.com/resource/en/datasheet/stm32g071rb.pdf" rel="noopener noreferrer" target="_blank">DS12232</a></td><td><a href="https://www.st.com/resource/en/datasheet/stm32h743zi.pdf" rel="noopener noreferrer" target="_blank">DS12110</a></td></tr></tbody></table></div>
+<p>Почему скорость задаётся по-разному. В F446 стоит старый вариант блока I2C, ему достаточно сказать «100 кГц». В G0 и H7 блок новее. Ему нужны отдельные длительности для каждого участка сигнала, и все они упакованы в одно число Timing. CubeMX считает его из частоты, поэтому после смены частоты код нужно сгенерировать заново.</p>
+<h2 id="10-datashity-tozhe-oshibayutsya"><span id="b-s21"></span>10. Даташиты тоже ошибаются<a aria-label="Ссылка на раздел" class="hl" href="#10-datashity-tozhe-oshibayutsya">#</a></h2>
+<p>Даташит пишут люди. Вот два места в документе, который открыт перед вами.</p>
+<ul><li>
+<strong>С. 30, табл. 26.</strong> О поле <code>filter</code> сказано: смотрите табл. 27. Но табл. 27 описывает время ожидания <code>t_sb</code>. Настройки фильтра находятся в следующей, табл. 28.
+</li><li>
+<strong>Нижний край страниц.</strong> На титуле версия 1.24, а внизу страниц осталась подпись «Revision 1.23».
+</li></ul>
+<p>Это мелочи, но бывают ошибки и в числах. Что делать, если даташит и устройство не согласны:</p>
+<ol><li>
+Проверьте, что у вас последняя версия документа и тот самый чип.
+</li><li>
+Найдите второй источник: официальный код производителя. Для BME280 это <a href="https://github.com/boschsensortec/BME280_SensorAPI" rel="noopener noreferrer" target="_blank">BME280_SensorAPI</a> на GitHub.
+</li><li>
+Поищите errata. У STM32F446 в ней есть целый раздел об I2C [4, с. 20].
+</li><li>
+Измерьте сами. Прочитанный регистр надёжнее любого текста.
+</li></ol>
+<h2 id="11-chastye-oshibki"><span id="b-s22"></span>11. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#11-chastye-oshibki">#</a></h2>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Открыт даташит на модуль с сайта магазина</p><p>Описание в магазине пишет продавец. Он легко путает BME280 и BMP280. Числа берите только из документа завода.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Столбец Typ принят за гарантию</p><p>Ток во сне у BME280 обычно 0,1 мкА, но завод обещает только «не больше 0,3 мкА». Срок работы от батареи считайте по Max.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Пропущены сноски</p><p>Маленькие цифры рядом со значениями ведут к сноскам внизу страницы. Там часто спрятано главное условие.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Записано в зарезервированный регистр</p><p>В даташите сказано: reserved-регистры не трогать [1, с. 26]. Что они делают, известно только заводу.</p></aside>
+<h2 id="12-zadaniya"><span id="b-s23"></span>12. Задания<a aria-label="Ссылка на раздел" class="hl" href="#12-zadaniya">#</a></h2>
+<aside class="co co-task"><p class="co-t">Задание. Задание 1. Найти в даташите STM32</p><p>Откройте даташит DS10693. Найдите, какое максимальное рабочее питание у STM32F446 и выдержит ли ножка PB8 сигнал 5 В. Запишите номера страниц.</p></aside>
+<aside class="co co-task"><p class="co-t">Задание. Задание 2. Второй датчик на той же шине</p><p>Вам нужны два BME280 на одной шине I2C. Что надо сделать? А можно ли так подключить три?</p></aside>
+<aside class="co co-task"><p class="co-t">Задание. Задание 3. Карточка незнакомого чипа</p><p>Скачайте <a href="https://www.ti.com/lit/ds/symlink/ina219.pdf" rel="noopener noreferrer" target="_blank">даташит INA219</a>, это измеритель тока и напряжения. Заполните пустую карточку. Найдите питание, адрес при A0 и A1 на GND и способ проверить связь. Подсказка: регистра с номером чипа у него нет.</p></aside>
+<h2 id="13-otvety"><span id="b-s24"></span>13. Ответы<a aria-label="Ссылка на раздел" class="hl" href="#13-otvety">#</a></h2>
+<details class="answer"><summary>Ответ. Задание 1</summary><div><p>Рабочее питание до 3,6 В: табл. 16, с. 75. У PB8 в табл. 10 на с. 56 в столбце I/O structure стоит FT. На с. 45 объяснено: FT означает «5 V tolerant», то есть вход выдерживает 5 В. Сам BME280 от этого 5 В терпеть не начнёт.</p></div></details>
+<details class="answer"><summary>Ответ. Задание 2</summary><div><p>У первого датчика SDO соединить с GND, адрес будет 0x76. У второго соединить с V<sub>DDIO</sub>, адрес 0x77. Третьему адреса уже не хватит, потому что меняется только один бит. Третий датчик подключают ко второй шине I2C, по SPI или через переключатель шины.</p></div></details>
+<details class="answer"><summary>Ответ. Задание 3</summary><div><p>Питание от 3 до 5,5 В (с. 1), предел 6 В (с. 4). Адрес при A0 и A1 на GND: 1000000 в двоичном виде, это 0x40 (табл. 1, с. 14). Регистры здесь по 16 бит. Для проверки связи после включения читают регистр 0x00: в нём должно лежать 0x399F (табл. 2, с. 18). Это слабее, чем номер чипа: если программа уже меняла настройки, число будет другим.</p></div></details>
+<h2 id="14-proverte-sebya"><span id="b-s25"></span>14. Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#14-proverte-sebya">#</a></h2>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Вы готовы к следующему уроку, если можете ответить</p><ul><li>
+В каком документе искать регистры UART у STM32, а в каком ток ножки?
+</li><li>
+Чем Max отличается от Absolute maximum?
+</li><li>
+Почему в коде написано <code>0x76 &lt;&lt; 1</code>?
+</li><li>
+Как программа отличает BME280 от BMP280?
+</li></ul></aside>
+<p>Следующий урок: питание, уровни и токи. В нём вы научитесь до включения проверять, подойдёт ли модуль к плате.</p>
+<h2 id="15-istochniki"><span id="b-s26"></span>15. Источники<a aria-label="Ссылка на раздел" class="hl" href="#15-istochniki">#</a></h2>
+<ol><li>
+Bosch Sensortec. <a href="https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf" rel="noopener noreferrer" target="_blank">BME280 Data sheet</a>, BST-BME280-DS001, версия 1.24, февраль 2024.
+</li><li>
+STMicroelectronics. <a href="https://www.st.com/resource/en/datasheet/stm32f446re.pdf" rel="noopener noreferrer" target="_blank">DS10693, STM32F446xC/E</a>, версия 11, май 2026.
+</li><li>
+STMicroelectronics. <a href="https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">RM0390</a>, версия 9, февраль 2026.
+</li><li>
+STMicroelectronics. <a href="https://www.st.com/resource/en/errata_sheet/es0298-stm32f446xx-device-errata-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">ES0298, errata STM32F446</a>, версия 8, февраль 2025.
+</li><li>
+STMicroelectronics. <a href="https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM1724</a>, версия 17; <a href="https://www.st.com/resource/en/user_manual/um2324-stm32-nucleo64-boards-mb1360-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM2324</a>, версия 5; <a href="https://www.st.com/resource/en/user_manual/um2407-stm32h7-nucleo144-boards-mb1364-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM2407</a>, версия 6: разъёмы плат Nucleo.
+</li><li>
+SparkFun. <a href="https://learn.sparkfun.com/tutorials/sparkfun-bme280-breakout-hookup-guide" rel="noopener noreferrer" target="_blank">BME280 Breakout Hookup Guide</a>, фото по лицензии CC BY-SA 4.0. Рис. 1.5 сделан из их фото и распространяется по той же лицензии.
+</li><li>
+Texas Instruments. <a href="https://www.ti.com/lit/ds/symlink/ina219.pdf" rel="noopener noreferrer" target="_blank">INA219</a>, SBOS448G, декабрь 2015.
+</li></ol>
+<footer class="lf"><button type="button" class="done" data-done="m08/1.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="next" href="../m08/2.html"><small>Дальше</small>Питание, уровни и токи: можно ли это подключить</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-zachem-chitat-datashit-esli-est-gotovye-biblioteki">1. Зачем читать даташит, если есть готовые библиотеки</a></li><li class="l1"><a href="#2-kakie-byvayut-dokumenty">2. Какие бывают документы</a></li><li class="l1"><a href="#3-gde-vzyat-datashit">3. Где взять даташит</a></li><li class="l1"><a href="#4-kak-ustroen-datashit">4. Как устроен даташит</a></li><li class="l1"><a href="#5-kak-chitat-tablicu-harakteristik">5. Как читать таблицу характеристик</a></li><li class="l2"><a href="#rabochie-i-predelnye-znacheniya">Рабочие и предельные значения</a></li><li class="l1"><a href="#6-razbiraem-bme280-po-shagam">6. Разбираем BME280 по шагам</a></li><li class="l2"><a href="#shag-1-tot-li-eto-chip">Шаг 1. Тот ли это чип?</a></li><li class="l2"><a href="#shag-2-chem-pitat">Шаг 2. Чем питать?</a></li><li class="l2"><a href="#shag-3-kakie-provoda">Шаг 3. Какие провода?</a></li><li class="l2"><a href="#shag-4-kakoy-adres">Шаг 4. Какой адрес?</a></li><li class="l2"><a href="#shag-5-kak-ubeditsya-chto-datchik-zhivoy">Шаг 5. Как убедиться, что датчик живой?</a></li><li class="l2"><a href="#shag-6-skolko-zhdat-posle-vklyucheniya">Шаг 6. Сколько ждать после включения?</a></li><li class="l1"><a href="#7-kartochka-ustroystva">7. Карточка устройства</a></li><li class="l1"><a href="#8-praktika-sprashivaem-u-datchika-ego-nomer">8. Практика: спрашиваем у датчика его номер</a></li><li class="l2"><a href="#podklyuchenie">Подключение</a></li><li class="l2"><a href="#proekt-v-cubemx">Проект в CubeMX</a></li><li class="l2"><a href="#kod">Код</a></li><li class="l2"><a href="#chto-vy-uvidite">Что вы увидите</a></li><li class="l1"><a href="#9-drugie-platy-g071rb-i-h743zi2">9. Другие платы: G071RB и H743ZI2</a></li><li class="l1"><a href="#10-datashity-tozhe-oshibayutsya">10. Даташиты тоже ошибаются</a></li><li class="l1"><a href="#11-chastye-oshibki">11. Частые ошибки</a></li><li class="l1"><a href="#12-zadaniya">12. Задания</a></li><li class="l1"><a href="#13-otvety">13. Ответы</a></li><li class="l1"><a href="#14-proverte-sebya">14. Проверьте себя</a></li><li class="l1"><a href="#15-istochniki">15. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

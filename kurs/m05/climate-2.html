@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.К2 Климат-контроллер. Часть 2 · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="5.К2 Климат-контроллер. Часть 2">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">05 Готовые проекты</a><p>Большой проект: климат-контроллер</p><ol><li data-l="m05/climate-1.html"><a href="../m05/climate-1.html"><span>5.К1</span>Климат-контроллер. Часть 1</a></li><li data-l="m05/climate-2.html"><a href="../m05/climate-2.html" aria-current="page"><span>5.К2</span>Климат-контроллер. Часть 2</a></li><li data-l="m05/climate-3.html"><a href="../m05/climate-3.html"><span>5.К3</span>Климат-контроллер. Часть 3</a></li></ol><p>Разборы, уровень 2: практика</p><ol><li data-l="m05/review-1.html"><a href="../m05/review-1.html"><span>5.Р1</span>Датчик движения, экран и FreeRTOS</a></li><li data-l="m05/review-2.html"><a href="../m05/review-2.html"><span>5.Р2</span>Modbus и FreeRTOS: один код на маленьком G0 и мощном H7</a></li></ol><p>Разборы, уровень 3: продвинутый</p><ol><li data-l="m05/review-3.html"><a href="../m05/review-3.html"><span>5.Р3</span>Паяльная станция: ШИМ, АЦП, ПИД и защита</a></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">Готовые проекты</a><span>5.К2</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>40 мин чтения</span></p>
+<h1>Климат-контроллер. Часть 2</h1><p class="lead">Этапы 5–8: FreeRTOS, управление реле, память настроек и Modbus</p><dl class="pass"><div><dt>Что знать сначала</dt><dd>Часть 1 этого проекта. Полезно: уроки модуля 04 про задачи и очереди, модуля 03 про UART и Modbus</dd></div><div><dt>Что у вас будет в конце</dt><dd>Прибор, который сам держит температуру, помнит настройки без питания и отвечает компьютеру или контроллеру по RS-485</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#s-chego-nachinaem">С чего начинаем</a></li><li class="l1"><a href="#etap-5-freertos-u-kazhdogo-dela-svoya-zadacha">Этап 5. FreeRTOS: у каждого дела своя задача</a></li><li class="l2"><a href="#zachem-menyat-to-chto-rabotaet">Зачем менять то, что работает</a></li><li class="l2"><a href="#kto-vazhnee">Кто важнее</a></li><li class="l2"><a href="#kak-zadachi-peredayut-dannye">Как задачи передают данные</a></li><li class="l2"><a href="#odin-uart-na-vseh">Один UART на всех</a></li><li class="l2"><a href="#nastroyka-v-cubemx">Настройка в CubeMX</a></li><li class="l2"><a href="#skolko-pamyati-nuzhno-zadache">Сколько памяти нужно задаче</a></li><li class="l2"><a href="#chto-stalo-luchshe-i-skolko-stoilo">Что стало лучше и сколько стоило</a></li><li class="l2"><a href="#chastye-oshibki">Частые ошибки</a></li><li class="l1"><a href="#etap-6-pribor-upravlyaet-nagrevatelem">Этап 6. Прибор управляет нагревателем</a></li><li class="l2"><a href="#pochemu-odnogo-poroga-malo">Почему одного порога мало</a></li><li class="l2"><a href="#logika-otdelno-ot-zheleza">Логика отдельно от железа</a></li><li class="l2"><a href="#bezopasnoe-sostoyanie">Безопасное состояние</a></li><li class="l2"><a href="#odna-tablica-dlya-vseh-nastroek">Одна таблица для всех настроек</a></li><li class="l2"><a href="#podklyuchenie-i-cubemx">Подключение и CubeMX</a></li><li class="l2"><a href="#zapusk">Запуск</a></li><li class="l2"><a href="#chastye-oshibki-2">Частые ошибки</a></li><li class="l1"><a href="#etap-7-nastroyki-perezhivayut-vyklyuchenie">Этап 7. Настройки переживают выключение</a></li><li class="l2"><a href="#pochemu-nelzya-prosto-zapisat">Почему нельзя просто записать</a></li><li class="l2"><a href="#zhurnal-vmesto-odnoy-yacheyki">Журнал вместо одной ячейки</a></li><li class="l2"><a href="#kak-otlichit-celuyu-zapis-ot-oborvannoy">Как отличить целую запись от оборванной</a></li><li class="l2"><a href="#proverka-obryvom-pitaniya">Проверка обрывом питания</a></li><li class="l2"><a href="#chtoby-programma-ne-zalezla-v-nastroyki">Чтобы программа не залезла в настройки</a></li><li class="l2"><a href="#zapusk-2">Запуск</a></li><li class="l2"><a href="#chastye-oshibki-3">Частые ошибки</a></li><li class="l1"><a href="#etap-8-modbus-pribor-razgovarivaet-s-mashinami">Этап 8. Modbus: прибор разговаривает с машинами</a></li><li class="l2"><a href="#kak-idet-razgovor">Как идёт разговор</a></li><li class="l2"><a href="#tablica-nashego-pribora">Таблица нашего прибора</a></li><li class="l2"><a href="#gde-konchaetsya-kadr">Где кончается кадр</a></li><li class="l2"><a href="#kogda-molchat">Когда молчать</a></li><li class="l2"><a href="#rs-485-zachem-tretiy-provod">RS-485: зачем третий провод</a></li><li class="l2"><a href="#nastroyka-v-cubemx-2">Настройка в CubeMX</a></li><li class="l2"><a href="#proverka-s-kompyutera">Проверка с компьютера</a></li><li class="l2"><a href="#chastye-oshibki-4">Частые ошибки</a></li><li class="l1"><a href="#chto-poluchilos">Что получилось</a></li><li class="l2"><a href="#proverte-sebya">Проверьте себя</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
+<h2 id="s-chego-nachinaem">С чего начинаем<a aria-label="Ссылка на раздел" class="hl" href="#s-chego-nachinaem">#</a></h2>
+<p>В первой части прибор научился измерять и слушаться команд. Теперь он начнёт действовать. Порядок этапов не случайный:</p>
+<div class="tw"><table><thead><tr><th>Этап</th><th>Что добавляем</th><th>Зачем именно сейчас</th></tr></thead><tbody><tr><td>5</td><td>FreeRTOS</td><td>Дальше дел станет больше, и без порядка они начнут мешать друг другу</td></tr><tr><td>6</td><td>Уставка, реле, аварии</td><td>Прибор перестаёт быть термометром</td></tr><tr><td>7</td><td>Настройки во flash</td><td>Настраивать прибор после каждого выключения никто не станет</td></tr><tr><td>8</td><td>Modbus по RS-485</td><td>Прибором может управлять другая машина, а не только человек с PuTTY</td></tr></tbody></table></div>
+<aside class="co co-tip"><p><strong>Что проверено.</strong> Все четыре этапа собраны arm-none-eabi-gcc 13.2 без предупреждений в моём коде и запущены в симуляторе Renode. Логика реле, журнал настроек и протокол Modbus проверены отдельными тестами на компьютере, они лежат в папке <code>tests</code>. Modbus дополнительно опрошен программой pymodbus 3.16.3.</p>
+<p><strong>Что не проверено.</strong> На живой плате код не запускался. Реальные реле и линию RS-485 симулятор не заменяет. Шаги в CubeMX я описал, но сам не выполнял.</p></aside>
+<h2 id="etap-5-freertos-u-kazhdogo-dela-svoya-zadacha">Этап 5. FreeRTOS: у каждого дела своя задача<a aria-label="Ссылка на раздел" class="hl" href="#etap-5-freertos-u-kazhdogo-dela-svoya-zadacha">#</a></h2>
+<p><strong>Цель:</strong> прибор умеет то же, что и раньше, но код каждого дела простой и отдельный.</p>
+<h3 id="zachem-menyat-to-chto-rabotaet">Зачем менять то, что работает<a aria-label="Ссылка на раздел" class="hl" href="#zachem-menyat-to-chto-rabotaet">#</a></h3>
+<p>На четвёртом этапе чтение датчика было разрезано на куски: запустить, запомнить время, уйти, вернуться, проверить, прочитать. Для одного датчика это терпимо. Когда таких дел шесть, никто уже не скажет, что в какой момент происходит.</p>
+<p>FreeRTOS это небольшая программа внутри вашей программы. Она даёт каждому делу собственный бесконечный цикл и сама переключает процессор между ними. Одно дело называется <strong>задачей</strong>. Пока задача ждёт, процессор достаётся другим.</p>
+<p>Сравните. Вот весь датчик в новом виде, и он читается сверху вниз, как рассказ:</p>
+<p><code>sensor_task.c</code></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">sensor_task</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">arg</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">Bme280</span><span class="y-w"> </span><span class="y-n">dev</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">Bme280_Status</span><span class="y-w"> </span><span class="y-n">st</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">reported</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">BME280_BUSY</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">bool</span><span class="y-w"> </span><span class="y-n">ready</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">false</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">TickType_t</span><span class="y-w"> </span><span class="y-n">wake</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">xTaskGetTickCount</span><span class="y-p">();</span>
+
+<span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(;;)</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">Measurement</span><span class="y-w"> </span><span class="y-n">m</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">valid</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">false</span><span class="y-w"> </span><span class="y-p">};</span>
+
+<span class="y-w">        </span><span class="y-n">st</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">ready</span><span class="y-w"> </span><span class="y-o">?</span><span class="y-w"> </span><span class="y-n">BME280_OK</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-n">sensor_connect</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">dev</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">st</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">BME280_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">st</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">Bme280_Start</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">dev</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">st</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">BME280_OK</span><span class="y-p">)</span>
+<span class="y-w">        </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-cm">/* ждём, но процессор отдан другим задачам */</span>
+<span class="y-w">            </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-n">BME280_MEASURE_MS</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-mi">1U</span><span class="y-p">));</span>
+<span class="y-w">            </span><span class="y-n">st</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">Bme280_Read</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">dev</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">m</span><span class="y-p">.</span><span class="y-n">data</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-n">ready</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">st</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">BME280_OK</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">m</span><span class="y-p">.</span><span class="y-n">valid</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">ready</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-n">m</span><span class="y-p">.</span><span class="y-n">time_ms</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">HAL_GetTick</span><span class="y-p">();</span>
+<span class="y-w">        </span><span class="y-n">xQueueOverwrite</span><span class="y-p">(</span><span class="y-n">s_last</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">m</span><span class="y-p">);</span><span class="y-w">                    </span><span class="y-cm">/* старое значение заменяется новым */</span>
+
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">st</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">reported</span><span class="y-p">)</span><span class="y-w">                             </span><span class="y-cm">/* пишем только об изменениях */</span>
+<span class="y-w">        </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">reported</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">st</span><span class="y-p">;</span>
+<span class="y-w">            </span><span class="y-n">Term_Printf</span><span class="y-p">(</span><span class="y-s">"</span><span class="y-se">\r\n</span><span class="y-s">BME280: %s</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">Bme280_StatusText</span><span class="y-p">(</span><span class="y-n">st</span><span class="y-p">));</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-cm">/* ровно период, без накопления ошибки */</span>
+<span class="y-w">        </span><span class="y-n">vTaskDelayUntil</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">wake</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-n">s_period_ms</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p><code>vTaskDelay</code> похожа на <code>HAL_Delay</code>, но это другое. <code>HAL_Delay</code> крутится на месте и занимает процессор. <code>vTaskDelay</code> говорит планировщику «разбуди меня через 11 мс», и всё это время работают другие.</p>
+<p><code>vTaskDelayUntil</code> в конце держит точный ритм. Она отсчитывает период от прошлого пробуждения, а не от конца работы. Это та же мысль, что <code>last_report_ms += 1000</code> на втором этапе.</p>
+<h3 id="kto-vazhnee">Кто важнее<a aria-label="Ссылка на раздел" class="hl" href="#kto-vazhnee">#</a></h3>
+<p>У каждой задачи есть приоритет. Если готовы две, работает та, у которой число больше. Если во время работы менее важной проснулась более важная, она забирает процессор сразу. Это называется <strong>вытеснение</strong>.</p>
+<figure><img alt="Печать прервалась, чтобы пропустить важную задачу, и продолжилась с того же места" decoding="async" height="439" loading="lazy" src="../img/57aa88cd1255dd.webp" style="max-width:min(100%,720px)" width="1417"/><figcaption><em>Печать прервалась, чтобы пропустить важную задачу, и продолжилась с того же места</em></figcaption></figure>
+<p>Как выбирать приоритеты? Не по важности для человека, а по тому, сколько задача может опоздать. Светодиод опоздает на 20 мс, и никто не заметит: приоритет 1. Реле должно выключиться вовремя: на следующем этапе у него будет 4.</p>
+<h3 id="kak-zadachi-peredayut-dannye">Как задачи передают данные<a aria-label="Ссылка на раздел" class="hl" href="#kak-zadachi-peredayut-dannye">#</a></h3>
+<p>Общая переменная тут опасна. Представьте: <code>sensor</code> записал новую температуру, но ещё не успел записать влажность, и в этот миг его вытеснили. Читатель получит половину от одного измерения и половину от другого.</p>
+<p>Поэтому измерение лежит в <strong>очереди</strong> на одно место. Она работает как почтовый ящик: FreeRTOS копирует туда всю структуру целиком, и увидеть её наполовину нельзя.</p>
+<ul><li>
+<code>xQueueOverwrite</code> кладёт новое значение вместо старого;
+</li><li>
+<code>xQueuePeek</code> читает, но не вынимает, поэтому читателей может быть сколько угодно.
+</li></ul>
+<figure><img alt="Задачи и данные на этапе 8. На пятом этапе есть только sensor, term и ui" decoding="async" height="700" loading="lazy" src="../img/9b9c2108c5de99.webp" style="max-width:min(100%,720px)" width="1483"/><figcaption><em>Задачи и данные на этапе 8. На пятом этапе есть только sensor, term и ui</em></figcaption></figure>
+<h3 id="odin-uart-na-vseh">Один UART на всех<a aria-label="Ссылка на раздел" class="hl" href="#odin-uart-na-vseh">#</a></h3>
+<p>Печатать хотят несколько задач. Если пустить их к UART одновременно, строки перемешаются. Нужен <strong>мьютекс</strong>: ключ от комнаты, который существует в одном экземпляре. Взял ключ, напечатал, вернул.</p>
+<p><code>term.c</code></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">Term_Printf</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">fmt</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">...)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-n">line</span><span class="y-p">[</span><span class="y-mi">160</span><span class="y-p">];</span><span class="y-w">                  </span><span class="y-cm">/* один на всех, под защитой мьютекса */</span>
+<span class="y-w">    </span><span class="y-kt">bool</span><span class="y-w"> </span><span class="y-n">rtos</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">xTaskGetSchedulerState</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">taskSCHEDULER_RUNNING</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-kt">va_list</span><span class="y-w"> </span><span class="y-n">args</span><span class="y-p">;</span>
+
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">rtos</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">xSemaphoreTake</span><span class="y-p">(</span><span class="y-n">s_lock</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">portMAX_DELAY</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">va_start</span><span class="y-p">(</span><span class="y-n">args</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">fmt</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">vsnprintf</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-n">fmt</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">args</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">va_end</span><span class="y-p">(</span><span class="y-n">args</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">len</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-p">)</span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-p">)</span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">len</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">HAL_UART_Transmit</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">BOARD_UART_TERM</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-p">)</span><span class="y-n">line</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint16_t</span><span class="y-p">)</span><span class="y-n">len</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">TERM_TIMEOUT_MS</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">rtos</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">xSemaphoreGive</span><span class="y-p">(</span><span class="y-n">s_lock</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Терминал теперь ждёт клавишу, а не проверяет её тысячу раз в секунду. Прерывание кладёт байт в буфер и будит задачу уведомлением:</p>
+<p><code>term.c</code></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">HAL_UART_RxCpltCallback</span><span class="y-p">(</span><span class="y-n">UART_HandleTypeDef</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">huart</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">BaseType_t</span><span class="y-w"> </span><span class="y-n">woken</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">pdFALSE</span><span class="y-p">;</span>
+
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">huart</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">BOARD_UART_TERM</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">Ring_Put</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">s_rx</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">s_rx_byte</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">HAL_UART_Receive_IT</span><span class="y-p">(</span><span class="y-n">huart</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">s_rx_byte</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">vTaskNotifyGiveFromISR</span><span class="y-p">(</span><span class="y-n">s_reader</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">woken</span><span class="y-p">);</span><span class="y-w">       </span><span class="y-cm">/* разбудить задачу терминала */</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">portYIELD_FROM_ISR</span><span class="y-p">(</span><span class="y-n">woken</span><span class="y-p">);</span><span class="y-w">      </span><span class="y-cm">/* и сразу переключиться на неё, если она важнее */</span>
+<span class="y-p">}</span></code></pre></div>
+<aside class="co co-warn"><p>Из прерывания можно вызывать только функции с окончанием <code>FromISR</code>. Обычные рассчитаны на то, что задачу можно усыпить, а прерывание усыпить нельзя.</p></aside>
+<h3 id="nastroyka-v-cubemx">Настройка в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#nastroyka-v-cubemx">#</a></h3>
+<ol><li>
+System Core, SYS, Timebase Source: выберите TIM6. SysTick заберёт себе FreeRTOS, а HAL нужны собственные часы.
+</li><li>
+Middleware, FREERTOS: интерфейс CMSIS_V2. Он ставится поверх обычного FreeRTOS, и наши вызовы вроде <code>xTaskCreate</code> работают вместе с ним.
+</li><li>
+Config parameters: <code>TOTAL_HEAP_SIZE</code> = 24576, <code>CHECK_FOR_STACK_OVERFLOW</code> = Option2, <code>USE_MALLOC_FAILED_HOOK</code> = Enabled.
+</li><li>
+NVIC: у USART2 приоритет 6. Прерываниям с приоритетом 0–4 трогать FreeRTOS нельзя: это число задаёт <code>configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY</code>.
+</li><li>
+<code>App_Init()</code> остаётся в USER CODE 2, а <code>App_Loop()</code> из цикла уберите: до него программа больше не дойдёт.
+</li><li>
+Функция <code>App_AssertFailed</code> вызывается из нашего <code>FreeRTOSConfig.h</code>. В файле от CubeMX проверка <code>configASSERT</code> уже есть своя, менять её не нужно.
+</li></ol>
+<p>CubeMX сам создаст ещё одну задачу, defaultTask. Она ничего не делает и не мешает.</p>
+<h3 id="skolko-pamyati-nuzhno-zadache">Сколько памяти нужно задаче<a aria-label="Ссылка на раздел" class="hl" href="#skolko-pamyati-nuzhno-zadache">#</a></h3>
+<p>У каждой задачи свой <strong>стек</strong>: место для локальных переменных. Дали мало – задача испортит чужую память. Дали много – зря потратили RAM. Угадывать не надо, FreeRTOS умеет сказать, сколько стека осталось в худший момент:</p>
+<p class="fnote"><em>Вывод из симулятора</em></p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>&gt; tasks
+Task         Prio  Stack left, bytes
+term            2  984
+IDLE            0  468
+ui              1  888
+sensor          3  504
+Heap free: 19856 bytes</code></pre></div>
+<p>Хорошо, когда остаётся примерно четверть стека. Смотрите на эти числа после долгой работы, а не сразу после включения.</p>
+<h3 id="chto-stalo-luchshe-i-skolko-stoilo">Что стало лучше и сколько стоило<a aria-label="Ссылка на раздел" class="hl" href="#chto-stalo-luchshe-i-skolko-stoilo">#</a></h3>
+<p>Код датчика стал короче и понятнее, а новое дело теперь добавляется, не трогая старых. Цена: flash выросла с 17 до 26 Кбайт, RAM с 3,4 до 28 Кбайт, из них 24 это общий запас, откуда FreeRTOS берёт стеки и очереди.</p>
+<h3 id="chastye-oshibki">Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#chastye-oshibki">#</a></h3>
+<ul><li>
+Вызвать <code>HAL_Delay</code> в <code>App_Init</code> после создания задач. FreeRTOS до запуска планировщика держит прерывания закрытыми, часы HAL стоят, и программа зависнет.
+</li><li>
+Приоритет прерывания 0–4 и вызов <code>...FromISR</code>. Обычно это видно по остановке в <code>configASSERT</code>.
+</li><li>
+Задача без ожидания внутри цикла. Она займёт весь процессор, и менее важные не получат его никогда.
+</li><li>
+<code>printf</code> с дробными числами. Ему нужен большой стек.
+</li></ul>
+<aside class="co co-why"><p><strong>Задание.</strong> Добавьте задачу, которая раз в 10 секунд печатает <code>alive</code>. Потом поставьте ей стек 64 слова и посмотрите, что произойдёт.</p></aside>
+<h2 id="etap-6-pribor-upravlyaet-nagrevatelem">Этап 6. Прибор управляет нагревателем<a aria-label="Ссылка на раздел" class="hl" href="#etap-6-pribor-upravlyaet-nagrevatelem">#</a></h2>
+<p><strong>Цель:</strong> держать заданную температуру, а при неполадке выключить нагрев.</p>
+<h3 id="pochemu-odnogo-poroga-malo">Почему одного порога мало<a aria-label="Ссылка на раздел" class="hl" href="#pochemu-odnogo-poroga-malo">#</a></h3>
+<p>Простая мысль: холоднее 25 – включить, теплее – выключить. На границе датчик покажет 24,99, потом 25,01, потом снова 24,99, и реле начнёт щёлкать без остановки. Обычное реле рассчитано примерно на сотню тысяч переключений под нагрузкой и так износится за несколько месяцев или быстрее.</p>
+<p>Поэтому порогов два: включаем при 24,5, выключаем при 25,5. Между ними ничего не меняем. Это <strong>гистерезис</strong>, так же устроен термостат в утюге.</p>
+<figure><img alt="Полчаса работы. Решения принимал настоящий control.c, а комнату заменила простая модель" decoding="async" height="731" loading="lazy" src="../img/6780a1a45bccbc.webp" style="max-width:min(100%,768px)" width="1783"/><figcaption><em>Полчаса работы. Решения принимал настоящий control.c, а комнату заменила простая модель</em></figcaption></figure>
+<p>Температура справа гуляет сильнее, это плата за тишину. Она выходит немного за границы зазора, потому что нагреватель остывает не сразу.</p>
+<h3 id="logika-otdelno-ot-zheleza">Логика отдельно от железа<a aria-label="Ссылка на раздел" class="hl" href="#logika-otdelno-ot-zheleza">#</a></h3>
+<p><code>control.c</code></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">Control_Step</span><span class="y-p">(</span><span class="y-n">Control_State</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">st</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">Settings</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">s</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">bool</span><span class="y-w"> </span><span class="y-n">sensor_ok</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">int32_t</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">now_ms</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">bool</span><span class="y-w"> </span><span class="y-n">want</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">st</span><span class="y-o">-&gt;</span><span class="y-n">relay</span><span class="y-p">;</span><span class="y-w">                          </span><span class="y-cm">/* внутри зазора ничего не меняем */</span>
+<span class="y-w">    </span><span class="y-kt">int32_t</span><span class="y-w"> </span><span class="y-n">half</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">s</span><span class="y-o">-&gt;</span><span class="y-n">v</span><span class="y-p">[</span><span class="y-n">SET_HYSTERESIS</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">2</span><span class="y-p">;</span>
+
+<span class="y-w">    </span><span class="y-n">st</span><span class="y-o">-&gt;</span><span class="y-n">alarms</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">find_alarms</span><span class="y-p">(</span><span class="y-n">st</span><span class="y-o">-&gt;</span><span class="y-n">alarms</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">s</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">sensor_ok</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">t</span><span class="y-w"> </span><span class="y-o">&lt;=</span><span class="y-w"> </span><span class="y-n">s</span><span class="y-o">-&gt;</span><span class="y-n">v</span><span class="y-p">[</span><span class="y-n">SET_SETPOINT</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">half</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">want</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">true</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">t</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-n">s</span><span class="y-o">-&gt;</span><span class="y-n">v</span><span class="y-p">[</span><span class="y-n">SET_SETPOINT</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">half</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">want</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">false</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+
+<span class="y-w">    </span><span class="y-cm">/* Безопасность важнее всего: выключаем сразу, не глядя на минимальную паузу */</span>
+<span class="y-w">    </span><span class="y-kt">bool</span><span class="y-w"> </span><span class="y-n">must_off</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">s</span><span class="y-o">-&gt;</span><span class="y-n">v</span><span class="y-p">[</span><span class="y-n">SET_ENABLE</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">st</span><span class="y-o">-&gt;</span><span class="y-n">alarms</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">ALARM_SENSOR</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">ALARM_HIGH</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-mi">0U</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">must_off</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">want</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">false</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+
+<span class="y-w">    </span><span class="y-kt">bool</span><span class="y-w"> </span><span class="y-n">rested</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">!</span><span class="y-n">st</span><span class="y-o">-&gt;</span><span class="y-n">switched</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">now_ms</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">st</span><span class="y-o">-&gt;</span><span class="y-n">switch_ms</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-p">)</span><span class="y-n">s</span><span class="y-o">-&gt;</span><span class="y-n">v</span><span class="y-p">[</span><span class="y-n">SET_MIN_SWITCH</span><span class="y-p">];</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">want</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">st</span><span class="y-o">-&gt;</span><span class="y-n">relay</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">rested</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-n">must_off</span><span class="y-p">))</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">st</span><span class="y-o">-&gt;</span><span class="y-n">relay</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">want</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-n">st</span><span class="y-o">-&gt;</span><span class="y-n">switched</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">true</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-n">st</span><span class="y-o">-&gt;</span><span class="y-n">switch_ms</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">now_ms</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-n">st</span><span class="y-o">-&gt;</span><span class="y-n">switch_count</span><span class="y-o">++</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p>В этом файле нет ни HAL, ни FreeRTOS. На входе числа, на выходе решение. Даже время передаётся как число. Поэтому проверить логику можно на обычном компьютере за доли секунды, не дожидаясь, пока комната нагреется до 40 градусов.</p>
+<p><em>Кусок </em><code>tests/test_control.c</code></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">Control_Step</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">st</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">s</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-nb">true</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">2549</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">20000</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-n">CHECK</span><span class="y-p">(</span><span class="y-n">st</span><span class="y-p">.</span><span class="y-n">relay</span><span class="y-p">);</span>
+<span class="y-n">Control_Step</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">st</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">s</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-nb">true</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">2550</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">20100</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-n">CHECK</span><span class="y-p">(</span><span class="y-o">!</span><span class="y-n">st</span><span class="y-p">.</span><span class="y-n">relay</span><span class="y-p">);</span>
+<span class="y-n">Control_Step</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">st</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">s</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-nb">true</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">2400</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">25000</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-n">CHECK</span><span class="y-p">(</span><span class="y-o">!</span><span class="y-n">st</span><span class="y-p">.</span><span class="y-n">relay</span><span class="y-p">);</span><span class="y-w">   </span><span class="y-cm">/* пауза 10 с ещё не прошла */</span>
+<span class="y-n">Control_Step</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">st</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">s</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-nb">true</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">2400</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">30100</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-n">CHECK</span><span class="y-p">(</span><span class="y-n">st</span><span class="y-p">.</span><span class="y-n">relay</span><span class="y-p">);</span></code></pre></div>
+<h3 id="bezopasnoe-sostoyanie">Безопасное состояние<a aria-label="Ссылка на раздел" class="hl" href="#bezopasnoe-sostoyanie">#</a></h3>
+<p>Главный вопрос любого управляющего прибора: что он сделает, если что-то сломалось? У нас ответ один: выключит нагрев.</p>
+<ul><li>
+Датчик не отвечает – выключить сразу, не дожидаясь минимальной паузы.
+</li><li>
+Слишком жарко – выключить сразу.
+</li><li>
+Задача датчика зависла и температура устарела – тоже выключить. Для этого <code>control</code> смотрит, когда сделано измерение.
+</li></ul>
+<p><code>control_task.c</code></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">        </span><span class="y-cm">/* Старым данным не верим: если задача датчика зависла, нагреватель должен погаснуть */</span>
+<span class="y-w">        </span><span class="y-kt">uint32_t</span><span class="y-w">    </span><span class="y-n">limit</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-p">)</span><span class="y-n">s</span><span class="y-p">.</span><span class="y-n">v</span><span class="y-p">[</span><span class="y-n">SET_PERIOD</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">STALE_EXTRA_MS</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-kt">bool</span><span class="y-w">        </span><span class="y-n">fresh</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">int32_t</span><span class="y-p">)(</span><span class="y-n">now</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">m</span><span class="y-p">.</span><span class="y-n">time_ms</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">&lt;=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">int32_t</span><span class="y-p">)</span><span class="y-n">limit</span><span class="y-p">;</span></code></pre></div>
+<p>У аварии тоже есть зазор: поднялась при 40,00, снимется при 39,50. Без него она мигала бы на границе так же, как реле.</p>
+<aside class="co co-err"><p><strong>Высокое напряжение.</strong> Учитесь на светодиоде или лампе на 5–12 В. Сеть 230 В убивает. Если дело дойдёт до неё, подключение должен делать человек с опытом, в закрытом корпусе и с предохранителем.</p>
+<p>Программа не заменяет защиту. У настоящего нагревателя должен быть отдельный термовыключатель, который сработает, даже если контакты реле приварились.</p></aside>
+<h3 id="odna-tablica-dlya-vseh-nastroek">Одна таблица для всех настроек<a aria-label="Ссылка на раздел" class="hl" href="#odna-tablica-dlya-vseh-nastroek">#</a></h3>
+<p><code>settings.c</code></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">Setting_Info</span><span class="y-w"> </span><span class="y-n">g_setting_info</span><span class="y-p">[</span><span class="y-n">SET_COUNT</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">=</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-cm">/*                   имя          пояснение                        мин    макс   сразу  дробная */</span>
+<span class="y-w">    </span><span class="y-p">[</span><span class="y-n">SET_ENABLE</span><span class="y-p">]</span><span class="y-w">     </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-s">"enable"</span><span class="y-p">,</span><span class="y-w">    </span><span class="y-s">"1 = heating control on"</span><span class="y-p">,</span><span class="y-w">          </span><span class="y-mi">0</span><span class="y-p">,</span><span class="y-w">     </span><span class="y-mi">1</span><span class="y-p">,</span><span class="y-w">     </span><span class="y-mi">1</span><span class="y-p">,</span><span class="y-w">     </span><span class="y-nb">false</span><span class="y-w"> </span><span class="y-p">},</span>
+<span class="y-w">    </span><span class="y-p">[</span><span class="y-n">SET_SETPOINT</span><span class="y-p">]</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-s">"setpoint"</span><span class="y-p">,</span><span class="y-w">  </span><span class="y-s">"target temperature, C"</span><span class="y-p">,</span><span class="y-w">           </span><span class="y-mi">500</span><span class="y-p">,</span><span class="y-w">   </span><span class="y-mi">4000</span><span class="y-p">,</span><span class="y-w">  </span><span class="y-mi">2500</span><span class="y-p">,</span><span class="y-w">  </span><span class="y-nb">true</span><span class="y-w">  </span><span class="y-p">},</span>
+<span class="y-w">    </span><span class="y-p">[</span><span class="y-n">SET_HYSTERESIS</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-s">"hyst"</span><span class="y-p">,</span><span class="y-w">      </span><span class="y-s">"on/off gap, C"</span><span class="y-p">,</span><span class="y-w">                   </span><span class="y-mi">10</span><span class="y-p">,</span><span class="y-w">    </span><span class="y-mi">1000</span><span class="y-p">,</span><span class="y-w">  </span><span class="y-mi">100</span><span class="y-p">,</span><span class="y-w">   </span><span class="y-nb">true</span><span class="y-w">  </span><span class="y-p">},</span>
+<span class="y-w">    </span><span class="y-p">[</span><span class="y-n">SET_ALARM_LOW</span><span class="y-p">]</span><span class="y-w">  </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-s">"alarm_lo"</span><span class="y-p">,</span><span class="y-w">  </span><span class="y-s">"low temperature alarm, C"</span><span class="y-p">,</span><span class="y-w">        </span><span class="y-mi">-4000</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">8500</span><span class="y-p">,</span><span class="y-w">  </span><span class="y-mi">500</span><span class="y-p">,</span><span class="y-w">   </span><span class="y-nb">true</span><span class="y-w">  </span><span class="y-p">},</span>
+<span class="y-w">    </span><span class="y-p">[</span><span class="y-n">SET_ALARM_HIGH</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-s">"alarm_hi"</span><span class="y-p">,</span><span class="y-w">  </span><span class="y-s">"high temperature alarm, C"</span><span class="y-p">,</span><span class="y-w">       </span><span class="y-mi">-4000</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">8500</span><span class="y-p">,</span><span class="y-w">  </span><span class="y-mi">4000</span><span class="y-p">,</span><span class="y-w">  </span><span class="y-nb">true</span><span class="y-w">  </span><span class="y-p">},</span>
+<span class="y-w">    </span><span class="y-p">[</span><span class="y-n">SET_MIN_SWITCH</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-s">"min_sw"</span><span class="y-p">,</span><span class="y-w">    </span><span class="y-s">"min time between switching, ms"</span><span class="y-p">,</span><span class="y-w">  </span><span class="y-mi">0</span><span class="y-p">,</span><span class="y-w">     </span><span class="y-mi">60000</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">10000</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-nb">false</span><span class="y-w"> </span><span class="y-p">},</span>
+<span class="y-w">    </span><span class="y-p">[</span><span class="y-n">SET_PERIOD</span><span class="y-p">]</span><span class="y-w">     </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-s">"period"</span><span class="y-p">,</span><span class="y-w">    </span><span class="y-s">"measuring period, ms"</span><span class="y-p">,</span><span class="y-w">            </span><span class="y-mi">100</span><span class="y-p">,</span><span class="y-w">   </span><span class="y-mi">60000</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1000</span><span class="y-p">,</span><span class="y-w">  </span><span class="y-nb">false</span><span class="y-w"> </span><span class="y-p">},</span>
+<span class="y-p">};</span></code></pre></div>
+<p>У каждой настройки здесь имя, границы и заводское значение. Команды <code>get</code> и <code>set</code> работают прямо по этой таблице. На восьмом этапе её же возьмёт Modbus. Добавили строку – настройка появилась везде и везде проверяется одинаково.</p>
+<p>Функция <code>Settings_Set</code> сначала меняет копию, проверяет весь набор и только потом заменяет настоящие значения. Поэтому нельзя поставить нижнюю аварию выше верхней.</p>
+<h3 id="podklyuchenie-i-cubemx">Подключение и CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#podklyuchenie-i-cubemx">#</a></h3>
+<div class="tw"><table><thead><tr><th>Ножка</th><th>Имя в CubeMX</th><th>Куда</th></tr></thead><tbody><tr><td>PB5, гнездо D4</td><td>RELAY</td><td>вход IN модуля реле</td></tr><tr><td>PB4, гнездо D5</td><td>ALARM</td><td>светодиод через резистор 330 Ом на GND</td></tr></tbody></table></div>
+<p>Обе ножки настройте как GPIO_Output и задайте им User Label. Пока программа не стартовала, ножка PB5 ни к чему не подключена. Чтобы реле в этот момент не щёлкало, поставьте резистор 10 кОм с PB5 на GND.</p>
+<p>Многие модули реле включаются нулём, а не единицей. Для них поменяйте местами <code>BOARD_RELAY_ON</code> и <code>BOARD_RELAY_OFF</code> в <code>board.h</code> и поставьте резистор не на GND, а на 3,3 В.</p>
+<h3 id="zapusk">Запуск<a aria-label="Ссылка на раздел" class="hl" href="#zapusk">#</a></h3>
+<p class="fnote"><em>Вывод из симулятора: датчику задали 42 градуса</em></p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>&gt; set setpoint 26,5
+  setpoint  = 26.50   target temperature, C (5.00..40.00)
+&gt; set setpoint 99
+Bad value, nothing changed
+&gt; set alarm_lo 45
+Bad value, nothing changed
+&gt; status
+Uptime 17 s
+T=42.00 C  H=57.51 %  P=966.79 hPa
+Relay off, switched 4 times
+Alarms: HIGH</code></pre></div>
+<p>Светодиод теперь тоже говорит: короткая вспышка раз в две секунды – всё спокойно, горит – греем, часто мигает – авария. Кнопка включает и выключает регулятор.</p>
+<h3 id="chastye-oshibki-2">Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#chastye-oshibki-2">#</a></h3>
+<ul><li>
+Подключить реле к ножке напрямую. Катушке нужно 50–80 мА, ножка столько не даёт. Нужен готовый модуль с транзистором.
+</li><li>
+Сделать «безопасным» последнее известное значение. Датчик отвалился при 20 градусах, прибор так и греет вечно.
+</li><li>
+Питать модуль реле на 5 В от вывода 3V3: реле не сработает или будет срабатывать через раз.
+</li></ul>
+<aside class="co co-why"><p><strong>Задание.</strong> Добавьте режим охлаждения: реле включает вентилятор, когда теплее уставки. Сначала напишите проверки в <code>test_control.c</code>, потом код.</p></aside>
+<h2 id="etap-7-nastroyki-perezhivayut-vyklyuchenie">Этап 7. Настройки переживают выключение<a aria-label="Ссылка на раздел" class="hl" href="#etap-7-nastroyki-perezhivayut-vyklyuchenie">#</a></h2>
+<p><strong>Цель:</strong> команда <code>save</code> записывает настройки, и после включения они на месте.</p>
+<h3 id="pochemu-nelzya-prosto-zapisat">Почему нельзя просто записать<a aria-label="Ссылка на раздел" class="hl" href="#pochemu-nelzya-prosto-zapisat">#</a></h3>
+<p>Программа лежит во flash, и свободное место там есть. Но у flash два неудобства. Записать можно только в стёртое место, а стирается она сразу большим куском, <strong>сектором</strong>. Последние секторы STM32F446RE по 128 Кбайт. К тому же каждый сектор переживёт ограниченное число стираний, ST обещает не меньше 10 000.</p>
+<p>Если стирать сектор ради каждой настройки, получатся две беды: он износится, а при отключении питания между стиранием и записью пропадёт всё.</p>
+<h3 id="zhurnal-vmesto-odnoy-yacheyki">Журнал вместо одной ячейки<a aria-label="Ссылка на раздел" class="hl" href="#zhurnal-vmesto-odnoy-yacheyki">#</a></h3>
+<p>Поэтому записи идут одна за другой, как в тетради. Старую не стираем, новую пишем ниже. При включении берём ту, у которой номер самый большой.</p>
+<figure><img alt="На рисунке в секторе 4 записи, в настоящем их 2048" decoding="async" height="465" loading="lazy" src="../img/620aa9f77b63f4.webp" style="max-width:min(100%,696px)" width="1417"/><figcaption><em>На рисунке в секторе 4 записи, в настоящем их 2048</em></figcaption></figure>
+<p>Когда тетрадь кончилась, открываем вторую, а первую стираем только тогда, когда понадобится снова. В любой момент хотя бы одна целая запись существует. Стирание случается раз в 2048 сохранений, так что 10 000 стираний хватит на десятки миллионов сохранений.</p>
+<h3 id="kak-otlichit-celuyu-zapis-ot-oborvannoy">Как отличить целую запись от оборванной<a aria-label="Ссылка на раздел" class="hl" href="#kak-otlichit-celuyu-zapis-ot-oborvannoy">#</a></h3>
+<p><code>store.c</code><em>, одна запись, 64 байта</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">typedef</span><span class="y-w"> </span><span class="y-k">struct</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">magic</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">seq</span><span class="y-p">;</span><span class="y-w">                   </span><span class="y-cm">/* номер записи: у более новой он больше */</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">count</span><span class="y-p">;</span><span class="y-w">                 </span><span class="y-cm">/* сколько значений внутри */</span>
+<span class="y-w">    </span><span class="y-kt">int32_t</span><span class="y-w">  </span><span class="y-n">v</span><span class="y-p">[</span><span class="y-n">STORE_MAX_VALUES</span><span class="y-p">];</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">crc</span><span class="y-p">;</span><span class="y-w">                   </span><span class="y-cm">/* контрольная сумма всего, что выше */</span>
+<span class="y-p">}</span><span class="y-w"> </span><span class="y-n">Record</span><span class="y-p">;</span></code></pre></div>
+<p><code>crc</code> это контрольная сумма: число, которое считают из всех остальных полей. Если питание пропало посередине записи, сумма не сойдётся, и прибор возьмёт предыдущую запись.</p>
+<p>Здесь же решается ещё одна задача. На восьмом этапе настроек станет больше. Поле <code>count</code> говорит, сколько их было, когда запись делали. Недостающие возьмутся из заводских, а старые сохранятся. Поэтому новые настройки добавляют только в конец списка.</p>
+<h3 id="proverka-obryvom-pitaniya">Проверка обрывом питания<a aria-label="Ссылка на раздел" class="hl" href="#proverka-obryvom-pitaniya">#</a></h3>
+<p>Вручную выдернуть кабель точно посередине записи почти невозможно. Тест делает это за вас: вместо flash у него массив, а «питание» пропадает после каждого по очереди слова.</p>
+<p><em>Кусок </em><code>tests/test_store.c</code></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">budget</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">cut</span><span class="y-p">;</span><span class="y-w">                             </span><span class="y-cm">/* питание пропадёт после cut слов */</span>
+<span class="y-n">v</span><span class="y-p">[</span><span class="y-mi">0</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">999</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-kt">bool</span><span class="y-w"> </span><span class="y-n">ok</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">Store_Save</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">F</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">v</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">3</span><span class="y-p">);</span>
+<span class="y-n">budget</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">-1</span><span class="y-p">;</span><span class="y-w">                              </span><span class="y-cm">/* питание вернулось */</span>
+<span class="y-n">CHECK</span><span class="y-p">(</span><span class="y-n">Store_Load</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">F</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">r</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">12</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">3</span><span class="y-p">);</span><span class="y-w">        </span><span class="y-cm">/* что-то целое есть всегда */</span>
+<span class="y-n">CHECK</span><span class="y-p">(</span><span class="y-n">r</span><span class="y-p">[</span><span class="y-mi">0</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">ok</span><span class="y-w"> </span><span class="y-o">?</span><span class="y-w"> </span><span class="y-mi">999</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-mi">100</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">fill</span><span class="y-p">));</span><span class="y-w">   </span><span class="y-cm">/* либо новое, либо предыдущее */</span></code></pre></div>
+<p>Тест прошёл все места обрыва, в том числе обрыв во время стирания. Настройки не потерялись ни разу. Такое возможно только потому, что <code>store.c</code> не знает о настоящей flash: ему передают функции «стереть» и «записать».</p>
+<h3 id="chtoby-programma-ne-zalezla-v-nastroyki">Чтобы программа не залезла в настройки<a aria-label="Ссылка на раздел" class="hl" href="#chtoby-programma-ne-zalezla-v-nastroyki">#</a></h3>
+<p>В файле <code>STM32F446RETX_FLASH.ld</code> вашего проекта уменьшите размер FLASH с 512K до 256K. Тогда компоновщик сам остановит сборку, если программа дорастёт до секторов 6 и 7.</p>
+<p class="fnote"><em>Файл компоновщика</em></p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>FLASH (rx) : ORIGIN = 0x8000000, LENGTH = 256K</code></pre></div>
+<aside class="co co-warn"><p>Пока стирается сектор, процессор стоит: он не может читать программу из той же flash. Это 1–2 секунды. Для нашего прибора терпимо, для управления мотором нет.</p></aside>
+<h3 id="zapusk-2">Запуск<a aria-label="Ссылка на раздел" class="hl" href="#zapusk-2">#</a></h3>
+<p class="fnote"><em>Вывод из симулятора, сокращённый</em></p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>&gt; set setpoint 21.5
+  setpoint  = 21.50   target temperature, C (5.00..40.00)
+&gt; save
+Saved to flash
+&gt; reboot
+Rebooting
+
+=== Climate controller 0.7 ===
+&gt; get
+  enable    = 1       1 = heating control on (0..1)
+  setpoint  = 21.50   target temperature, C (5.00..40.00)</code></pre></div>
+<p>Почему <code>save</code> это отдельная команда, а не запись при каждом изменении? Можно спокойно пробовать значения, а если запутались, <code>load</code> вернёт сохранённые.</p>
+<h3 id="chastye-oshibki-3">Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#chastye-oshibki-3">#</a></h3>
+<ul><li>
+Писать во flash по таймеру, «на всякий случай». Раз в секунду это 86 400 записей в сутки.
+</li><li>
+Забыть, что прошивка с полным стиранием чипа (Full chip erase) сотрёт и настройки.
+</li><li>
+Поменять порядок настроек в списке. Старая запись прочитается, но числа попадут не на свои места.
+</li></ul>
+<aside class="co co-why"><p><strong>Задание.</strong> Добавьте в <code>status</code> строку с номером последней записи. Сохраните настройки пять раз и посмотрите, как он растёт.</p></aside>
+<p>Устройство flash и секторов подробнее разбирает модуль 10.</p>
+<h2 id="etap-8-modbus-pribor-razgovarivaet-s-mashinami">Этап 8. Modbus: прибор разговаривает с машинами<a aria-label="Ссылка на раздел" class="hl" href="#etap-8-modbus-pribor-razgovarivaet-s-mashinami">#</a></h2>
+<p><strong>Цель:</strong> компьютер или промышленный контроллер читает температуру и меняет уставку.</p>
+<p>PuTTY удобен человеку, но программе разбирать текст трудно. Для машин есть <strong>Modbus RTU</strong>: старый, простой протокол, который понимает почти любое промышленное устройство.</p>
+<h3 id="kak-idet-razgovor">Как идёт разговор<a aria-label="Ссылка на раздел" class="hl" href="#kak-idet-razgovor">#</a></h3>
+<ul><li>
+На линии один ведущий, он спрашивает. До 247 ведомых отвечают, каждый на свой адрес. Наш прибор ведомый.
+</li><li>
+Данные лежат в таблицах с номерами: регистры по 16 бит и отдельные биты.
+</li><li>
+Каждый кадр кончается контрольной суммой CRC.
+</li></ul>
+<figure><img alt="Вопрос прибору 1: «пришли один регистр, начиная с номера 1»" decoding="async" height="413" loading="lazy" src="../img/4f2946e1e05c5c.webp" style="max-width:min(100%,696px)" width="1417"/><figcaption><em>Вопрос прибору 1: «пришли один регистр, начиная с номера 1»</em></figcaption></figure>
+<p>Прибор ответит <code>01 03 02 08 FC BF C5</code>. Здесь <code>02</code> это два байта данных, а <code>08 FC</code> это 2300, то есть уставка 23,00.</p>
+<h3 id="tablica-nashego-pribora">Таблица нашего прибора<a aria-label="Ссылка на раздел" class="hl" href="#tablica-nashego-pribora">#</a></h3>
+<div class="tw"><table><thead><tr><th>Что</th><th>Номер</th><th>Значение</th></tr></thead><tbody><tr><td>Input-регистры, функция 04, только чтение</td><td>0</td><td>температура, сотые доли градуса, со знаком</td></tr><tr><td></td><td>1</td><td>влажность, сотые доли процента</td></tr><tr><td></td><td>2</td><td>давление, десятые доли гПа</td></tr><tr><td></td><td>3</td><td>аварии: 1 датчик, 2 холодно, 4 жарко</td></tr><tr><td></td><td>4</td><td>сколько раз переключилось реле</td></tr><tr><td></td><td>5, 6</td><td>время работы в секундах, старшая и младшая половины</td></tr><tr><td>Holding-регистры, функции 03, 06, 16</td><td>0–9</td><td>настройки в том же порядке, что и в команде <code>get</code></td></tr><tr><td>Биты, функции 01 и 05</td><td>0</td><td>регулятор включён</td></tr><tr><td></td><td>1</td><td>запишите 1, чтобы сохранить настройки</td></tr><tr><td>Биты, функция 02</td><td>0, 1, 2</td><td>реле, авария, датчик исправен</td></tr></tbody></table></div>
+<p>Номера здесь с нуля, как они идут по проводу. Некоторые программы считают с единицы, и тогда регистр 0 у них называется 1, 30001 или 40001. Если читается «соседнее» значение, дело почти всегда в этом.</p>
+<h3 id="gde-konchaetsya-kadr">Где кончается кадр<a aria-label="Ссылка на раздел" class="hl" href="#gde-konchaetsya-kadr">#</a></h3>
+<p>Последнего символа, вроде Enter, в Modbus нет. Кадр закончился, если линия молчит дольше 3,5 символов. На 19200 это 2 мс. Меряет их таймер TIM7: каждый байт заводит его заново, и досчитать он успевает только в тишине.</p>
+<p><code>modbus_task.c</code></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">ModbusTask_OnRxByte</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-o">!</span><span class="y-n">s_busy</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">s_len</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">MODBUS_MAX_FRAME</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">s_rx</span><span class="y-p">[</span><span class="y-n">s_len</span><span class="y-o">++</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">s_byte</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-k">else</span><span class="y-w">                          </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">s_bad</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">true</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-cm">/* каждый байт заводит таймер заново: он досчитает, только когда линия замолчит */</span>
+<span class="y-w">        </span><span class="y-n">__HAL_TIM_SET_COUNTER</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">BOARD_TIM_MODBUS</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">__HAL_TIM_ENABLE</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">BOARD_TIM_MODBUS</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">HAL_UART_Receive_IT</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">BOARD_UART_MODBUS</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">s_byte</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Когда таймер досчитал, он будит задачу. Она разбирает кадр уже без спешки. Пока идёт разбор, <code>s_busy</code> не даёт новым байтам испортить буфер.</p>
+<h3 id="kogda-molchat">Когда молчать<a aria-label="Ссылка на раздел" class="hl" href="#kogda-molchat">#</a></h3>
+<p><code>modbus.c</code></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">len</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-mi">4U</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-n">MODBUS_MAX_FRAME</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">body</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-mi">2U</span><span class="y-p">;</span><span class="y-w">       </span><span class="y-cm">/* без контрольной суммы */</span>
+<span class="y-w">    </span><span class="y-cm">/* а у суммы первым идёт младший байт */</span>
+<span class="y-w">    </span><span class="y-kt">uint16_t</span><span class="y-w"> </span><span class="y-n">crc</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint16_t</span><span class="y-p">)(</span><span class="y-n">in</span><span class="y-p">[</span><span class="y-n">body</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">in</span><span class="y-p">[</span><span class="y-n">body</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-mi">1U</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-mi">8</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-cm">/* испорченный кадр: молчим */</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">crc</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">Modbus_Crc</span><span class="y-p">(</span><span class="y-n">in</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">body</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">stats</span><span class="y-o">-&gt;</span><span class="y-n">crc_errors</span><span class="y-o">++</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">in</span><span class="y-p">[</span><span class="y-mi">0</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">my_addr</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-n">in</span><span class="y-p">[</span><span class="y-mi">0</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-mi">0U</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w">                      </span><span class="y-cm">/* 0 это рассылка всем */</span>
+<span class="y-w">    </span><span class="y-n">stats</span><span class="y-o">-&gt;</span><span class="y-n">frames</span><span class="y-o">++</span><span class="y-p">;</span></code></pre></div>
+<p>Если кадр испорчен, мы не знаем даже, кому он был адресован. Начнём отвечать – столкнёмся на линии с тем, кого на самом деле спрашивали. Поэтому ведомый молчит, а ведущий, не дождавшись, спросит снова. В «Разборе 2» есть готовая библиотека, которая на испорченный кадр отвечает, и это её ошибка.</p>
+<p>А вот на правильный кадр с невыполнимой просьбой отвечаем кодом ошибки:</p>
+<div class="tw"><table><thead><tr><th>Код</th><th>Смысл</th><th>Пример</th></tr></thead><tbody><tr><td>01</td><td>не знаю такой функции</td><td>функция 07</td></tr><tr><td>02</td><td>нет такого номера</td><td>регистр 50</td></tr><tr><td>03</td><td>значение не подходит</td><td>уставка 99 градусов</td></tr><tr><td>04</td><td>прибор не справился</td><td>flash не записалась</td></tr></tbody></table></div>
+<h3 id="rs-485-zachem-tretiy-provod">RS-485: зачем третий провод<a aria-label="Ссылка на раздел" class="hl" href="#rs-485-zachem-tretiy-provod">#</a></h3>
+<p>По RS-485 обе стороны говорят по одной паре проводов, поэтому говорить они могут только по очереди. Ножка DE включает передатчик. Включили, отправили ответ, выключили сразу после последнего бита.</p>
+<p><code>modbus_task.c</code></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">ModbusTask_OnTxDone</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">BaseType_t</span><span class="y-w"> </span><span class="y-n">woken</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">pdFALSE</span><span class="y-p">;</span>
+
+<span class="y-w">    </span><span class="y-cm">/* сразу освобождаем линию */</span>
+<span class="y-w">    </span><span class="y-n">HAL_GPIO_WritePin</span><span class="y-p">(</span><span class="y-n">BOARD_RS485_DE_PORT</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">BOARD_RS485_DE_PIN</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_RESET</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">vTaskNotifyGiveFromISR</span><span class="y-p">(</span><span class="y-n">s_task</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">woken</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">portYIELD_FROM_ISR</span><span class="y-p">(</span><span class="y-n">woken</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Выключить надо именно по прерыванию «передача закончена». Если сделать это раньше, последний байт обрежется. Если позже, мы перебьём следующий вопрос.</p>
+<figure><img alt="Модуль нужен на 3,3 В, например на микросхеме MAX3485 или SP3485" decoding="async" height="479" loading="lazy" src="../img/cfe587ae8c8e4d.webp" style="max-width:min(100%,708px)" width="1417"/><figcaption><em>Модуль нужен на 3,3 В, например на микросхеме MAX3485 или SP3485</em></figcaption></figure>
+<p>На длинной линии на обоих её концах ставят резистор 120 Ом между A и B. На столе с проводом в полметра всё обычно работает и без него. Если ответа нет, поменяйте местами A и B: производители называют их по-разному.</p>
+<h3 id="nastroyka-v-cubemx-2">Настройка в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#nastroyka-v-cubemx-2">#</a></h3>
+<ol><li>
+USART1, Asynchronous: 19200, Word Length 9 Bits, Parity Even, Stop Bits 1. Ножки PA9 и PA10. В STM32 бит чётности входит в длину слова, поэтому 8 бит данных с чётностью это 9.
+</li><li>
+NVIC: USART1 global interrupt и TIM7 global interrupt, приоритет 5 у обоих.
+</li><li>
+TIM7: Prescaler 83, Counter Period 2005, One Pulse Mode.
+</li><li>
+PA8: GPIO_Output, User Label <code>RS485_DE</code>.
+</li><li>
+PA10: подтяжка Pull-up. Пока мы передаём, вход никто не держит.
+</li><li>
+Функции <code>HAL_UART_RxCpltCallback</code> и соседние с ней возьмите из <code>main.c</code> этапа 8, они лежат в USER CODE 4.
+</li></ol>
+<h3 id="proverka-s-kompyutera">Проверка с компьютера<a aria-label="Ссылка на раздел" class="hl" href="#proverka-s-kompyutera">#</a></h3>
+<p>Нужен адаптер USB – RS-485. Подойдёт любая программа-ведущий, например бесплатная QModMaster, или несколько строк на Python:</p>
+<p class="fnote"><em>COM7 замените на свой порт</em></p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code># pip install "pymodbus[serial]"
+from pymodbus.client import ModbusSerialClient
+
+c = ModbusSerialClient("COM7", baudrate=19200, parity="E")
+c.connect()
+r = c.read_input_registers(0, count=3, device_id=1)
+print("T =", c.convert_from_registers(r.registers[:1], c.DATATYPE.INT16) / 100)
+c.write_register(1, 2450, device_id=1)      # уставка 24,50
+c.write_coil(1, True, device_id=1)          # сохранить</code></pre></div>
+<p>В симуляторе COM-порта нет, поэтому там я подключался через сеть, а сами запросы были такие же. Вот обмен на уровне байтов:</p>
+<p class="fnote"><em>Из симулятора</em></p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>измерения            -&gt; 01 04 00 00 00 07 B1 C8
+                     &lt;- 01 04 0E 09 29 16 34 25 C4 00 00 00 01 00 00 00 03 EB 3E
+уставка 22,00        -&gt; 01 06 00 01 08 98 DE 60
+                     &lt;- 01 06 00 01 08 98 DE 60
+уставка 99, нельзя   -&gt; 01 06 00 01 26 AC C2 17
+                     &lt;- 01 86 03 02 61
+испорченная сумма    -&gt; 01 03 00 00 00 01 00 00
+                     &lt;- (тишина)</code></pre></div>
+<p><code>09 29</code> это 2345, то есть 23,45 градуса. Попробуйте так же расшифровать влажность <code>16 34</code>.</p>
+<h3 id="chastye-oshibki-4">Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#chastye-oshibki-4">#</a></h3>
+<div class="tw"><table><thead><tr><th>Что видно</th><th>Что проверить</th></tr></thead><tbody><tr><td>Тишина на любой запрос</td><td>адрес, скорость, чётность 8E1, провода A и B, общий GND</td></tr><tr><td>Команда <code>modbus</code> показывает рост CRC errors</td><td>скорость или чётность не совпадает, помехи</td></tr><tr><td>Счётчик Frames растёт, а ответа нет</td><td>ножка DE и вывод DI модуля</td></tr><tr><td>Первый ответ есть, потом тишина</td><td>DE не выключается после передачи</td></tr><tr><td>Температура 655,3 градуса</td><td>это минус: читайте регистр как число со знаком</td></tr></tbody></table></div>
+<aside class="co co-why"><p><strong>Задание.</strong> Добавьте input-регистр 7 с самой высокой температурой за время работы. Понадобится одна переменная и одна строка в <code>rd_input</code>.</p></aside>
+<h2 id="chto-poluchilos">Что получилось<a aria-label="Ссылка на раздел" class="hl" href="#chto-poluchilos">#</a></h2>
+<p>По функциям прибор уже закончен: измеряет, управляет, помнит и отвечает. Перед настоящей работой его нужно проверить на живой плате.</p>
+<div class="tw"><table><thead><tr><th>Этап</th><th>Flash</th><th>RAM</th><th>Задач</th></tr></thead><tbody><tr><td>4. Команды</td><td>16,9 Кбайт</td><td>3,4 Кбайт</td><td>–</td></tr><tr><td>5. FreeRTOS</td><td>25,6 Кбайт</td><td>28,2 Кбайт</td><td>3</td></tr><tr><td>6. Реле и аварии</td><td>27,6 Кбайт</td><td>28,2 Кбайт</td><td>4</td></tr><tr><td>7. Настройки во flash</td><td>29,9 Кбайт</td><td>28,3 Кбайт</td><td>4</td></tr><tr><td>8. Modbus</td><td>32,6 Кбайт</td><td>29,0 Кбайт</td><td>5</td></tr></tbody></table></div>
+<p>Но представьте, что он работает год без присмотра. Помеха повесила шину I2C. Ошибка остановила задачу. Прибор перезагрузился ночью, и никто не знает почему. С этим разбирается третья часть: сторожевой таймер, восстановление датчика, журнал событий.</p>
+<h3 id="proverte-sebya">Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#proverte-sebya">#</a></h3>
+<ol><li>
+Почему измерение передают через очередь, а не через общую структуру?
+</li><li>
+Зачем реле зазор и минимальная пауза, если есть что-то одно?
+</li><li>
+Почему новую запись настроек не пишут на место старой?
+</li><li>
+Почему прибор молчит, если не сошлась CRC?
+</li></ol>
+<p><strong>Ответы.</strong> 1: очередь копирует всё целиком, половину увидеть нельзя. 2: зазор спасает от шума датчика, пауза от частых переключений при резких изменениях, например когда крутят уставку. 3: нужно стирать весь сектор, а при обрыве питания пропало бы всё. 4: неизвестно, кому был кадр, и ответ может столкнуться с чужим.</p>
+<h2 id="istochniki">Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
+<ul><li>
+<a href="https://www.freertos.org/Documentation/00-Overview" rel="noopener noreferrer" target="_blank">FreeRTOS: документация по задачам, очередям и мьютексам</a>
+</li><li>
+<a href="https://www.modbus.org/specs.php" rel="noopener noreferrer" target="_blank">Описание протокола Modbus и Modbus по последовательной линии</a>
+</li><li>
+<a href="https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">RM0390: справочник по STM32F446</a>, раздел про flash: секторы, запись, стирание
+</li><li>
+<a href="https://pymodbus.readthedocs.io/" rel="noopener noreferrer" target="_blank">Документация pymodbus</a>
+</li><li>
+Рисунки в уроке мои
+</li></ul>
+<footer class="lf"><button type="button" class="done" data-done="m05/climate-2.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m05/climate-1.html"><small>Назад</small>Климат-контроллер. Часть 1</a><a class="next" href="../m05/climate-3.html"><small>Дальше</small>Климат-контроллер. Часть 3</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#s-chego-nachinaem">С чего начинаем</a></li><li class="l1"><a href="#etap-5-freertos-u-kazhdogo-dela-svoya-zadacha">Этап 5. FreeRTOS: у каждого дела своя задача</a></li><li class="l2"><a href="#zachem-menyat-to-chto-rabotaet">Зачем менять то, что работает</a></li><li class="l2"><a href="#kto-vazhnee">Кто важнее</a></li><li class="l2"><a href="#kak-zadachi-peredayut-dannye">Как задачи передают данные</a></li><li class="l2"><a href="#odin-uart-na-vseh">Один UART на всех</a></li><li class="l2"><a href="#nastroyka-v-cubemx">Настройка в CubeMX</a></li><li class="l2"><a href="#skolko-pamyati-nuzhno-zadache">Сколько памяти нужно задаче</a></li><li class="l2"><a href="#chto-stalo-luchshe-i-skolko-stoilo">Что стало лучше и сколько стоило</a></li><li class="l2"><a href="#chastye-oshibki">Частые ошибки</a></li><li class="l1"><a href="#etap-6-pribor-upravlyaet-nagrevatelem">Этап 6. Прибор управляет нагревателем</a></li><li class="l2"><a href="#pochemu-odnogo-poroga-malo">Почему одного порога мало</a></li><li class="l2"><a href="#logika-otdelno-ot-zheleza">Логика отдельно от железа</a></li><li class="l2"><a href="#bezopasnoe-sostoyanie">Безопасное состояние</a></li><li class="l2"><a href="#odna-tablica-dlya-vseh-nastroek">Одна таблица для всех настроек</a></li><li class="l2"><a href="#podklyuchenie-i-cubemx">Подключение и CubeMX</a></li><li class="l2"><a href="#zapusk">Запуск</a></li><li class="l2"><a href="#chastye-oshibki-2">Частые ошибки</a></li><li class="l1"><a href="#etap-7-nastroyki-perezhivayut-vyklyuchenie">Этап 7. Настройки переживают выключение</a></li><li class="l2"><a href="#pochemu-nelzya-prosto-zapisat">Почему нельзя просто записать</a></li><li class="l2"><a href="#zhurnal-vmesto-odnoy-yacheyki">Журнал вместо одной ячейки</a></li><li class="l2"><a href="#kak-otlichit-celuyu-zapis-ot-oborvannoy">Как отличить целую запись от оборванной</a></li><li class="l2"><a href="#proverka-obryvom-pitaniya">Проверка обрывом питания</a></li><li class="l2"><a href="#chtoby-programma-ne-zalezla-v-nastroyki">Чтобы программа не залезла в настройки</a></li><li class="l2"><a href="#zapusk-2">Запуск</a></li><li class="l2"><a href="#chastye-oshibki-3">Частые ошибки</a></li><li class="l1"><a href="#etap-8-modbus-pribor-razgovarivaet-s-mashinami">Этап 8. Modbus: прибор разговаривает с машинами</a></li><li class="l2"><a href="#kak-idet-razgovor">Как идёт разговор</a></li><li class="l2"><a href="#tablica-nashego-pribora">Таблица нашего прибора</a></li><li class="l2"><a href="#gde-konchaetsya-kadr">Где кончается кадр</a></li><li class="l2"><a href="#kogda-molchat">Когда молчать</a></li><li class="l2"><a href="#rs-485-zachem-tretiy-provod">RS-485: зачем третий провод</a></li><li class="l2"><a href="#nastroyka-v-cubemx-2">Настройка в CubeMX</a></li><li class="l2"><a href="#proverka-s-kompyutera">Проверка с компьютера</a></li><li class="l2"><a href="#chastye-oshibki-4">Частые ошибки</a></li><li class="l1"><a href="#chto-poluchilos">Что получилось</a></li><li class="l2"><a href="#proverte-sebya">Проверьте себя</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

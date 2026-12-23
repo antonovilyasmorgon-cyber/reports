@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.11 CubeIDE целиком: каждая функция и зачем она нужна · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="6.11 CubeIDE целиком: каждая функция и зачем она нужна">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">06 CubeIDE и регистры</a><p>Уровень 1: основы</p><ol><li data-l="m06/1.html"><a href="../m06/1.html"><span>6.1</span>Как устроена STM32CubeIDE 2.x: рабочее пространство, проекты, редактор</a></li><li data-l="m06/2.html"><a href="../m06/2.html"><span>6.2</span>Регистры и биты: как читать reference manual</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m06/3.html"><a href="../m06/3.html"><span>6.3</span>Частота: дерево тактирования и его настройка в CubeMX</a></li><li data-l="m06/4.html"><a href="../m06/4.html"><span>6.4</span>Частота через регистры: 84 и 180 МГц и проверка на ножке MCO</a></li><li data-l="m06/5.html"><a href="../m06/5.html"><span>6.5</span>Сборка: настройки, Debug и Release, Build Analyzer, стек</a></li><li data-l="m06/6.html"><a href="../m06/6.html"><span>6.6</span>Отладчик целиком: от точки останова до Fault Analyzer</a></li><li data-l="m06/10.html"><a href="../m06/10.html"><span>6.10</span>CubeMX целиком: каждая вкладка и каждая функция</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m06/7.html"><a href="../m06/7.html"><span>6.7</span>Прерывания и таймер на регистрах: SysTick, EXTI, PWM</a></li><li data-l="m06/8.html"><a href="../m06/8.html"><span>6.8</span>Частота и регистры на G071RB (64 МГц) и H743ZI2 (400 МГц)</a></li><li data-l="m06/9.html"><a href="../m06/9.html"><span>6.9</span>Скрипт компоновщика, код запуска и сборка из командной строки</a></li><li data-l="m06/11.html"><a href="../m06/11.html" aria-current="page"><span>6.11</span>CubeIDE целиком: каждая функция и зачем она нужна</a></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">CubeIDE и регистры</a><span>6.11</span><span class="lv" title="Уровень 3: продвинутый"><span class="vh">Уровень 3</span><i class="on"></i><i class="on"></i><i class="on"></i></span><span>20 мин чтения</span></p>
+<h1>CubeIDE целиком: каждая функция и зачем она нужна</h1><dl class="pass"><div><dt>Что нужно знать до этой главы</dt><dd>Главы 1, 5 и 6.</dd></div><div><dt>Что у вас получится</dt><dd>Карта всех возможностей CubeIDE. Вы сможете найти нужное окно, создать библиотеку, отладить две платы сразу и посмотреть задачи FreeRTOS.</dd></div><div><dt>Плата</dt><dd>Любая</dd></div><div><dt>Как читать</dt><dd>Раздел 1 целиком, остальное как справочник</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-karta">1. Карта</a></li><li class="l1"><a href="#2-pervye-nastroyki">2. Первые настройки</a></li><li class="l1"><a href="#3-redaktor">3. Редактор</a></li><li class="l2"><a href="#klavishi-kotorye-stoit-vyuchit">Клавиши, которые стоит выучить</a></li><li class="l2"><a href="#razbor-kto-vyzyvaet-funkciyu">Разбор: кто вызывает функцию</a></li><li class="l2"><a href="#pryamougolnoe-vydelenie">Прямоугольное выделение</a></li><li class="l2"><a href="#zagotovki">Заготовки</a></li><li class="l2"><a href="#istoriya-i-sravnenie">История и сравнение</a></li><li class="l2"><a href="#metki-todo">Метки TODO</a></li><li class="l1"><a href="#4-kakie-byvayut-proekty">4. Какие бывают проекты</a></li><li class="l2"><a href="#praktika-svoya-biblioteka">Практика: своя библиотека</a></li><li class="l1"><a href="#5-otkryt-chuzhoy-proekt">5. Открыть чужой проект</a></li><li class="l1"><a href="#6-sborka-vse-chego-ne-bylo-v-glave-5">6. Сборка: всё, чего не было в главе 5</a></li><li class="l2"><a href="#toolchain-manager">Toolchain Manager</a></li><li class="l2"><a href="#printf-i-malloc-iz-neskolkih-zadach">printf и malloc из нескольких задач</a></li><li class="l2"><a href="#cyclomatic-complexity-gde-kod-slishkom-zaputan">Cyclomatic Complexity: где код слишком запутан</a></li><li class="l2"><a href="#kak-pechatat-kuda-vedet-printf">Как печатать: куда ведёт printf</a></li><li class="l1"><a href="#7-zapusk-i-proshivka">7. Запуск и прошивка</a></li><li class="l2"><a href="#tri-servera-otladki">Три сервера отладки</a></li><li class="l2"><a href="#proshit-vneshnyuyu-pamyat">Прошить внешнюю память</a></li><li class="l2"><a href="#bystraya-povtornaya-proshivka">Быстрая повторная прошивка</a></li><li class="l1"><a href="#8-otladka-redkie-no-nuzhnye-priemy">8. Отладка: редкие, но нужные приёмы</a></li><li class="l2"><a href="#dve-platy-srazu">Две платы сразу</a></li><li class="l2"><a href="#semihosting">Semihosting</a></li><li class="l2"><a href="#podklyuchitsya-bez-sbrosa">Подключиться без сброса</a></li><li class="l2"><a href="#neskolko-chipov-na-odnom-swd">Несколько чипов на одном SWD</a></li><li class="l1"><a href="#9-freertos-i-threadx-glazami-otladchika">9. FreeRTOS и ThreadX глазами отладчика</a></li><li class="l1"><a href="#10-git-pryamo-v-cubeide">10. Git прямо в CubeIDE</a></li><li class="l1"><a href="#11-obnovleniya-i-dopolneniya">11. Обновления и дополнения</a></li><li class="l1"><a href="#12-esli-sama-cubeide-slomalas">12. Если сама CubeIDE сломалась</a></li><li class="l1"><a href="#13-uprazhneniya">13. Упражнения</a></li><li class="l1"><a href="#14-chto-provereno">14. Что проверено</a></li><li class="l1"><a href="#15-istochniki">15. Источники</a></li></ol></details>
+<h2 id="1-karta">1. Карта<a aria-label="Ссылка на раздел" class="hl" href="#1-karta">#</a></h2>
+<figure><img alt="Рис. 1. Возможности CubeIDE по этапам работы. Схема автора курса." decoding="async" height="640" loading="lazy" src="../img/01c4b2ea29c4d8.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 1. Возможности CubeIDE по этапам работы. Схема автора курса.</figcaption></figure>
+<p>CubeIDE собрана из готовых частей. Поэтому часть меню кажется лишней: они пришли из Eclipse и нужны не всем.</p>
+<div class="tw"><table><thead><tr><th>Часть</th><th>Откуда</th><th>За что отвечает</th></tr></thead><tbody><tr><td>Eclipse</td><td>Общая среда</td><td>Окна, проекты, поиск, git</td></tr><tr><td>CDT</td><td>Дополнение для C и C++</td><td>Редактор, подсказки, сборка</td></tr><tr><td>GCC</td><td>Компилятор</td><td>Превращает C в прошивку</td></tr><tr><td>GDB и GDB-сервер</td><td>Отладчик</td><td>Связь с чипом</td></tr><tr><td>Окна ST</td><td>Сделаны ST</td><td>SFRs, SWV, Build Analyzer, Fault Analyzer</td></tr></tbody></table></div>
+<p><strong>Не помните, где окно?</strong> Лупа вверху справа (<strong>Quick Access</strong>, Ctrl+3): наберите <code>Fault</code>, и окно откроется.</p>
+<div class="tw"><table><thead><tr><th>Что хочу</th><th>Где это</th></tr></thead><tbody><tr><td>Узнать, на что ушла память</td><td>Build Analyzer, глава 5</td></tr><tr><td>Узнать расход стека</td><td>Static Stack Analyzer, глава 5</td></tr><tr><td>Узнать, какие функции слишком запутаны</td><td>Cyclomatic Complexity, раздел 6</td></tr><tr><td>Смотреть переменную на ходу</td><td>Live Expressions, глава 6</td></tr><tr><td>Смотреть регистры</td><td>SFRs, глава 6</td></tr><tr><td>Построить график</td><td>SWV Data Trace, глава 6</td></tr><tr><td>Найти причину HardFault</td><td>Fault Analyzer, глава 6</td></tr><tr><td>Смотреть задачи FreeRTOS</td><td>FreeRTOS Task List, раздел 9</td></tr><tr><td>Прошить без отладки</td><td>Run, раздел 7</td></tr></tbody></table></div>
+<h2 id="2-pervye-nastroyki">2. Первые настройки<a aria-label="Ссылка на раздел" class="hl" href="#2-pervye-nastroyki">#</a></h2>
+<p><strong>Window &gt; Preferences.</strong> Полезных страниц немного:</p>
+<div class="tw"><table><thead><tr><th>Страница</th><th>Что сделать</th></tr></thead><tbody><tr><td>General &gt; Appearance</td><td>Светлая или тёмная тема</td></tr><tr><td>General &gt; Appearance &gt; Colors and Fonts</td><td>Размер шрифта. Быстрее: Ctrl и +</td></tr><tr><td>General &gt; Editors &gt; Text Editors</td><td>Номера строк, ширина табуляции</td></tr><tr><td>General &gt; Workspace</td><td><strong>Text file encoding: UTF-8</strong>, иначе русские комментарии испортятся</td></tr><tr><td>General &gt; Workspace</td><td><strong>Save automatically before manual build</strong></td></tr><tr><td>General &gt; Keys</td><td>Свои сочетания клавиш</td></tr><tr><td>General &gt; Network Connections</td><td>Прокси, если интернет на работе через него</td></tr><tr><td>C/C++ &gt; Code Style &gt; Formatter</td><td>Стиль скобок и отступов</td></tr><tr><td>C/C++ &gt; Editor &gt; Content Assist</td><td>Когда показывать подсказки</td></tr><tr><td>C/C++ &gt; Editor &gt; Templates</td><td>Свои заготовки, раздел 3</td></tr><tr><td>STM32Cube</td><td>Настройки ST: серверы отладки, пакеты</td></tr></tbody></table></div>
+<p>Настройки хранятся в рабочем пространстве. Создали новое, и всё по умолчанию. Перенести: <strong>File &gt; Export &gt; General &gt; Preferences</strong>.</p>
+<p><strong>Показать занятую память среды:</strong> <strong>General &gt; Show heap status</strong>. Если CubeIDE тормозит, увидите, не кончилась ли память.</p>
+<h2 id="3-redaktor">3. Редактор<a aria-label="Ссылка на раздел" class="hl" href="#3-redaktor">#</a></h2>
+<h3 id="klavishi-kotorye-stoit-vyuchit">Клавиши, которые стоит выучить<a aria-label="Ссылка на раздел" class="hl" href="#klavishi-kotorye-stoit-vyuchit">#</a></h3>
+<div class="tw"><table><thead><tr><th>Клавиши</th><th>Действие</th></tr></thead><tbody><tr><td>Ctrl+Shift+L</td><td>Список всех клавиш</td></tr><tr><td>Ctrl+Space</td><td>Подсказка</td></tr><tr><td>F3 или Ctrl+щелчок</td><td>Перейти к объявлению</td></tr><tr><td>Alt+стрелка влево</td><td>Вернуться назад</td></tr><tr><td>Ctrl+Shift+R</td><td>Открыть файл по имени</td></tr><tr><td>Ctrl+Shift+T</td><td>Найти функцию или тип</td></tr><tr><td>Ctrl+O</td><td>Список функций файла</td></tr><tr><td>Ctrl+L</td><td>Перейти к строке</td></tr><tr><td>Ctrl+Q</td><td>К месту последней правки</td></tr><tr><td>Ctrl+E</td><td>Список открытых файлов</td></tr><tr><td>Ctrl+Alt+H</td><td>Кто вызывает эту функцию</td></tr><tr><td>Ctrl+Alt+I</td><td>Кто подключает этот <code>.h</code></td></tr><tr><td>Shift+Alt+R</td><td>Переименовать везде</td></tr><tr><td>Ctrl+/</td><td>Закомментировать строки</td></tr><tr><td>Ctrl+I</td><td>Исправить отступы</td></tr><tr><td>Ctrl+Shift+F</td><td>Оформить весь файл</td></tr><tr><td>Alt+стрелки вверх, вниз</td><td>Двигать строку</td></tr><tr><td>Shift+Alt+A</td><td>Выделять прямоугольником</td></tr><tr><td>Ctrl+H</td><td>Поиск по всему проекту</td></tr></tbody></table></div>
+<h3 id="razbor-kto-vyzyvaet-funkciyu">Разбор: кто вызывает функцию<a aria-label="Ссылка на раздел" class="hl" href="#razbor-kto-vyzyvaet-funkciyu">#</a></h3>
+<p>Вы собираетесь изменить <code>uart_init</code> и хотите понять, что сломается.</p>
+<ol><li>
+Поставьте курсор на имя, нажмите <strong>Ctrl+Alt+H</strong>.
+</li><li>
+Окно <strong>Call Hierarchy</strong> покажет дерево: <code>uart_init</code>, её вызывает <code>main</code>.
+</li><li>
+Кнопка в этом окне меняет направление: кого вызывает она сама.
+</li></ol>
+<p>Обычный поиск нашёл бы и комментарии. Здесь только настоящие вызовы.</p>
+<h3 id="pryamougolnoe-vydelenie">Прямоугольное выделение<a aria-label="Ссылка на раздел" class="hl" href="#pryamougolnoe-vydelenie">#</a></h3>
+<p>Нужно заменить <code>GPIOA</code> на <code>GPIOB</code> в десяти одинаковых строках. <strong>Shift+Alt+A</strong>, выделить столбик мышью, набрать новую букву: она появится во всех строках. Ещё раз <strong>Shift+Alt+A</strong>, чтобы вернуться.</p>
+<h3 id="zagotovki">Заготовки<a aria-label="Ссылка на раздел" class="hl" href="#zagotovki">#</a></h3>
+<p>Наберите <code>for</code> и нажмите Ctrl+Space: предложит готовый цикл. Свою заготовку создают в <strong>Preferences &gt; C/C++ &gt; Editor &gt; Templates &gt; New</strong>. Например, имя <code>isr</code>:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-n">$</span><span class="y-p">{</span><span class="y-n">name</span><span class="y-p">}</span><span class="y-n">_IRQHandler</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">$</span><span class="y-p">{</span><span class="y-n">cursor</span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<h3 id="istoriya-i-sravnenie">История и сравнение<a aria-label="Ссылка на раздел" class="hl" href="#istoriya-i-sravnenie">#</a></h3>
+<ul><li>
+<strong>Local History.</strong> Правый клик по файлу, <strong>Compare With &gt; Local History</strong>. CubeIDE хранит прошлые сохранения сама, даже без git. Спасает, когда удалили лишнее. Но это не замена git: старые записи стираются.
+</li><li>
+<strong>Сравнить два файла.</strong> Выделить оба, правый клик, <strong>Compare With &gt; Each Other</strong>.
+</li><li>
+<strong>Удалили файл.</strong> Правый клик по папке, <strong>Restore from Local History</strong>.
+</li></ul>
+<h3 id="metki-todo">Метки TODO<a aria-label="Ссылка на раздел" class="hl" href="#metki-todo">#</a></h3>
+<p>Напишите <code>// TODO: проверить пределы</code>. Окно <strong>Window &gt; Show View &gt; Tasks</strong> соберёт все такие строки проекта в список.</p>
+<h2 id="4-kakie-byvayut-proekty">4. Какие бывают проекты<a aria-label="Ссылка на раздел" class="hl" href="#4-kakie-byvayut-proekty">#</a></h2>
+<p><strong>File &gt; New.</strong></p>
+<div class="tw"><table><thead><tr><th>Пункт</th><th>Что получится</th><th>Когда</th></tr></thead><tbody><tr><td><strong>STM32 Project &gt; Empty</strong></td><td>Код запуска, <code>.ld</code>, пустой <code>main</code></td><td>Работа на регистрах, все примеры этого модуля</td></tr><tr><td><strong>STM32 Project, Static Library</strong></td><td>Файл <code>.a</code> вместо прошивки</td><td>Общий код для нескольких программ</td></tr><tr><td><strong>STM32 CMake Project</strong></td><td>Проект, где сборку описывает <code>CMakeLists.txt</code></td><td>Команда работает в разных средах</td></tr><tr><td><strong>C/C++ Project</strong></td><td>Обычный проект CDT</td><td>Редко: настраивать всё самому</td></tr><tr><td><strong>Makefile Project with Existing Code</strong></td><td>Чужой код со своим Makefile</td><td>Не хотите менять чужую сборку</td></tr></tbody></table></div>
+<p>Проект с HAL создают в CubeMX и открывают здесь.</p>
+<h3 id="praktika-svoya-biblioteka">Практика: своя библиотека<a aria-label="Ссылка на раздел" class="hl" href="#praktika-svoya-biblioteka">#</a></h3>
+<ol><li>
+<strong>New &gt; STM32 Project</strong>, выбрать чип, имя <code>sensorlib</code>, <strong>Targeted Binary Type: Static Library</strong>.
+</li><li>
+Положить <code>sensor.c</code> в <code>Src</code>, <code>sensor.h</code> в <code>Inc</code>. Собрать: появится <code>libsensorlib.a</code>.
+</li><li>
+В основном проекте: <strong>Properties &gt; C/C++ General &gt; Paths and Symbols &gt; References</strong>, отметить <code>sensorlib</code>.
+</li><li>
+Готово: пути и имя библиотеки подставятся сами. Изменили библиотеку, основной проект её пересоберёт.
+</li></ol>
+<p>Чип и настройки FPU у обоих проектов должны совпадать. Иначе компоновщик напишет <code>uses VFP register arguments</code>.</p>
+<h2 id="5-otkryt-chuzhoy-proekt">5. Открыть чужой проект<a aria-label="Ссылка на раздел" class="hl" href="#5-otkryt-chuzhoy-proekt">#</a></h2>
+<p><strong>File &gt; Import.</strong></p>
+<div class="tw"><table><thead><tr><th>Что у вас есть</th><th>Пункт</th></tr></thead><tbody><tr><td>Папка проекта CubeIDE</td><td>General &gt; <strong>Existing Projects into Workspace</strong></td></tr><tr><td>ZIP от коллеги</td><td>Там же, <strong>Select archive file</strong></td></tr><tr><td>Старый проект SW4STM32 или TrueSTUDIO</td><td>Импорт того же вида: CubeIDE предложит преобразовать</td></tr><tr><td>Проект в Git</td><td>Git &gt; <strong>Projects from Git</strong></td></tr><tr><td>Только <code>.elf</code></td><td>C/C++ &gt; <strong>STM32 Cortex-M Executable</strong></td></tr><tr><td>Папка с CMake</td><td>Пункт для проектов CMake</td></tr></tbody></table></div>
+<p><strong>Copy projects into workspace.</strong> Галочка стоит: работаете с копией. Снята: правите файлы на старом месте. Для проекта из git снимайте.</p>
+<p><strong>Сразу после импорта:</strong></p>
+<ol><li>
+Скопируйте папку: преобразование меняет файлы, назад пути нет.
+</li><li>
+Соберите. Ошибка <code>arm-none-eabi-gcc not found in path</code> значит, что проект помнит старый компилятор. <strong>Properties &gt; C/C++ Build &gt; Settings &gt; Toolchain</strong>: выбрать нынешний.
+</li><li>
+Проверьте <code>.ld</code> и чип в <strong>MCU Settings</strong>.
+</li></ol>
+<p><strong>Отдать свой проект.</strong> <strong>File &gt; Export &gt; General &gt; Archive File</strong>. Папки <code>Debug</code> и <code>Release</code> не отмечайте: они соберутся заново. В архив должны попасть скрытые файлы <code>.project</code> и <code>.cproject</code>, без них проект не откроется.</p>
+<h2 id="6-sborka-vse-chego-ne-bylo-v-glave-5">6. Сборка: всё, чего не было в главе 5<a aria-label="Ссылка на раздел" class="hl" href="#6-sborka-vse-chego-ne-bylo-v-glave-5">#</a></h2>
+<div class="tw"><table><thead><tr><th>Функция</th><th>Где</th><th>Зачем</th></tr></thead><tbody><tr><td>Собрать все конфигурации</td><td>Стрелка у молотка или <strong>Project &gt; Build Configurations &gt; Build All</strong></td><td>Проверить и Debug, и Release</td></tr><tr><td>Несколько потоков</td><td>C/C++ Build &gt; Behavior</td><td>Скорость</td></tr><tr><td>Журнал в файл</td><td>C/C++ Build &gt; Logging</td><td>Отправить коллеге</td></tr><tr><td>Другой компилятор</td><td><strong>Toolchain Manager</strong></td><td>Собрать старый проект тем же GCC, что и раньше</td></tr><tr><td>Переменные сборки</td><td>C/C++ Build &gt; Build Variables</td><td>Общий путь для многих проектов</td></tr><tr><td>Сборка без окон</td><td><code>headless-build.bat</code></td><td>Глава 9</td></tr><tr><td>Потокобезопасная библиотека C</td><td>Мастер ниже</td><td><code>printf</code> и <code>malloc</code> из разных задач</td></tr></tbody></table></div>
+<h3 id="toolchain-manager">Toolchain Manager<a aria-label="Ссылка на раздел" class="hl" href="#toolchain-manager">#</a></h3>
+<p>Открывается через <strong>Window &gt; Preferences &gt; STM32Cube &gt; Toolchain Manager</strong> или кнопкой <strong>Open Toolchain Manager...</strong> в настройках проекта. Кнопка <strong>Add Local...</strong> добавит компилятор, который уже есть на диске. Показывает установленные версии GCC и доступные для загрузки. Новую ставьте рядом со старой, а не вместо. Выбор для проекта: <strong>Settings &gt; MCU Toolchain &gt; Fixed</strong>. Так прибор, выпущенный три года назад, можно собрать байт в байт.</p>
+<h3 id="printf-i-malloc-iz-neskolkih-zadach">printf и malloc из нескольких задач<a aria-label="Ссылка на раздел" class="hl" href="#printf-i-malloc-iz-neskolkih-zadach">#</a></h3>
+<p>Библиотека C хранит внутри общие данные. Если задача A вызвала <code>malloc</code>, а посередине её прервала задача B с тем же <code>malloc</code>, список свободной памяти испортится.</p>
+<p><strong>File &gt; New &gt; Other &gt; ST &gt; Thread-Safe Solution</strong> добавит в проект файлы с замками. Мастер спросит стратегию. Он подходит для пустых проектов. Если проект создан в CubeMX, то же самое выбирают там: <strong>Project Manager &gt; Thread-safe Settings</strong>.</p>
+<div class="tw"><table><thead><tr><th>№</th><th>Стратегия</th><th>Как работает</th><th>Когда</th></tr></thead><tbody><tr><td>1</td><td>Своя</td><td>Замки пишете сами в <code>stm32_lock_user.h</code></td><td>Другая RTOS</td></tr><tr><td>2</td><td>Можно из прерываний</td><td>На время вызова запрещает все прерывания</td><td>Нет RTOS, вызовы есть и в прерываниях</td></tr><tr><td>3</td><td>Нельзя из прерываний</td><td>Вызов из прерывания останавливает программу в вечном цикле: ошибку видно сразу</td><td>Нет RTOS</td></tr><tr><td>4</td><td>Можно из прерываний, FreeRTOS</td><td>Критическая секция FreeRTOS. Самые важные прерывания она не закрывает</td><td>FreeRTOS, вызовы в прерываниях</td></tr><tr><td>5</td><td>Нельзя из прерываний, FreeRTOS</td><td>Приостанавливает переключение задач</td><td>FreeRTOS, обычный случай</td></tr></tbody></table></div>
+<p>Проще всего вопрос решается иначе: печатает только одна задача, остальные шлют ей сообщения.</p>
+<h3 id="cyclomatic-complexity-gde-kod-slishkom-zaputan">Cyclomatic Complexity: где код слишком запутан<a aria-label="Ссылка на раздел" class="hl" href="#cyclomatic-complexity-gde-kod-slishkom-zaputan">#</a></h3>
+<p>Окно считает, сколько независимых путей есть в функции. Каждый <code>if</code>, <code>case</code>, <code>for</code>, <code>&amp;&amp;</code> добавляет путь.</p>
+<ol><li>
+<strong>MCU GCC Compiler &gt; Miscellaneous</strong>: включить <strong>Enable Cyclomatic Complexity (-fcyclomatic-complexity)</strong>.
+</li><li>
+Собрать, открыть <strong>Window &gt; Show View &gt; Cyclomatic Complexity</strong>.
+</li></ol>
+<div class="tw"><table><thead><tr><th>Число</th><th>Что значит</th></tr></thead><tbody><tr><td>1–10</td><td>Просто</td></tr><tr><td>11–20</td><td>Сложно проверить, стоит задуматься</td></tr><tr><td>Больше 20</td><td>Разделите на части</td></tr></tbody></table></div>
+<p>Границы условные: это совет из общей практики, а не правило ST.</p>
+<h3 id="kak-pechatat-kuda-vedet-printf">Как печатать: куда ведёт printf<a aria-label="Ссылка на раздел" class="hl" href="#kak-pechatat-kuda-vedet-printf">#</a></h3>
+<p>Все варианты заменяют одну функцию, <code>_write</code> или <code>__io_putchar</code>:</p>
+<div class="tw"><table><thead><tr><th>Куда</th><th>Код внутри</th></tr></thead><tbody><tr><td>UART, HAL</td><td><code>HAL_UART_Transmit(&amp;huart2, (uint8_t *)&amp;ch, 1, 100);</code></td></tr><tr><td>UART, регистры</td><td>Ждать <code>TXE</code>, писать в <code>DR</code>, глава 4</td></tr><tr><td>SWV</td><td><code>ITM_SendChar(ch);</code>, глава 6</td></tr><tr><td>Semihosting</td><td>Раздел 8</td></tr></tbody></table></div>
+<p><code>printf</code> копит текст и отправляет его, когда встретит <code>\n</code>. Нет <code>\n</code>, и строки не видно. Лекарство: <code>setvbuf(stdout, NULL, _IONBF, 0);</code> в начале <code>main</code>.</p>
+<h2 id="7-zapusk-i-proshivka">7. Запуск и прошивка<a aria-label="Ссылка на раздел" class="hl" href="#7-zapusk-i-proshivka">#</a></h2>
+<div class="tw"><table><thead><tr><th>Кнопка</th><th>Что делает</th></tr></thead><tbody><tr><td><strong>Run</strong></td><td>Собрать, прошить, отпустить</td></tr><tr><td><strong>Debug</strong></td><td>Собрать, прошить, остановиться на <code>main</code></td></tr><tr><td><strong>External Tools</strong></td><td>Ваша команда, например CubeProgrammer</td></tr></tbody></table></div>
+<p><strong>Настройки запуска</strong> хранятся отдельно для Run и Debug: <strong>Run Configurations</strong> и <strong>Debug Configurations</strong>. Их можно копировать: одна для обычной отладки, вторая с SWV, третья для подключения без сброса. Назовите понятно.</p>
+<p><strong>Поделиться настройкой с командой.</strong> Вкладка <strong>Common &gt; Shared file</strong>: рядом с проектом появится файл <code>.launch</code>. Добавьте его в git.</p>
+<h3 id="tri-servera-otladki">Три сервера отладки<a aria-label="Ссылка на раздел" class="hl" href="#tri-servera-otladki">#</a></h3>
+<div class="tw"><table><thead><tr><th>Сервер</th><th>Когда</th></tr></thead><tbody><tr><td><strong>ST-LINK GDB server</strong></td><td>По умолчанию. Умеет всё: SWV, живые переменные, внешнюю память</td></tr><tr><td><strong>OpenOCD</strong></td><td>Нужны свои сценарии или необычный программатор</td></tr><tr><td><strong>SEGGER J-Link</strong></td><td>У вас программатор J-Link</td></tr></tbody></table></div>
+<p>Живое обновление SFRs работает только с первым.</p>
+<h3 id="proshit-vneshnyuyu-pamyat">Прошить внешнюю память<a aria-label="Ссылка на раздел" class="hl" href="#proshit-vneshnyuyu-pamyat">#</a></h3>
+<p>На плате стоит микросхема QSPI Flash с картинками. <strong>Debugger &gt; External loader &gt; Add...</strong>: выбрать файл <code>.stldr</code> для своей платы. В <code>.ld</code> добавить область с адресом 0x9000 0000. Дальше CubeIDE разложит всё сама. Для своей платы такой загрузчик придётся написать, образцы есть у ST.</p>
+<h3 id="bystraya-povtornaya-proshivka">Быстрая повторная прошивка<a aria-label="Ссылка на раздел" class="hl" href="#bystraya-povtornaya-proshivka">#</a></h3>
+<p>В настройках отладки есть галочка <strong>Incremental flash programming (experimental)</strong>: записывать только изменившиеся секторы. Сама ST пока называет режим экспериментальным. Полезен на больших программах. Если чип ведёт себя странно, сначала снимите её.</p>
+<h2 id="8-otladka-redkie-no-nuzhnye-priemy">8. Отладка: редкие, но нужные приёмы<a aria-label="Ссылка на раздел" class="hl" href="#8-otladka-redkie-no-nuzhnye-priemy">#</a></h2>
+<h3 id="dve-platy-srazu">Две платы сразу<a aria-label="Ссылка на раздел" class="hl" href="#dve-platy-srazu">#</a></h3>
+<p>Пример: одна передаёт, другая принимает.</p>
+<ol><li>
+Подключите обе. В настройках первой: <strong>ST-LINK S/N &gt; Scan</strong>, выбрать её номер.
+</li><li>
+<strong>GDB port</strong> оставить 61234.
+</li><li>
+Во второй: другой номер и <strong>другой порт</strong>, например 61244.
+</li><li>
+Запустить по очереди. В окне <strong>Debug</strong> будут две ветки. Кнопки действуют на ту, что выделена.
+</li></ol>
+<p>Порядок удобно сохранить в <strong>Launch Group</strong>: один щелчок запускает обе.</p>
+<h3 id="semihosting">Semihosting<a aria-label="Ссылка на раздел" class="hl" href="#semihosting">#</a></h3>
+<p>Чип просит компьютер напечатать текст через отладчик. Не нужны ни UART, ни SWO, работает и на G071.</p>
+<ol><li>
+<strong>Linker &gt; Miscellaneous</strong>: ключ <code>--specs=rdimon.specs</code>.
+</li><li>
+Файл <code>syscalls.c</code> исключить из сборки: он мешает.
+</li><li>
+В начале <code>main</code>: <code>initialise_monitor_handles();</code> с объявлением <code>extern void initialise_monitor_handles(void);</code>.
+</li><li>
+В <strong>Debug Configurations</strong> включить Semihosting: режим терминала (или терминал и файлы) и номер порта.
+</li><li>
+После запуска открыть <strong>Window &gt; Show View &gt; TCP Console</strong>, вписать адрес компьютера (<code>localhost</code>) и тот же порт.
+</li></ol>
+<p>Ключи и функция из шагов 1–3 это обычный порядок для компилятора GCC, в руководстве ST описаны только шаги 4 и 5.</p>
+<p><strong>Без отладчика такая программа падает</strong> на первой же печати. В готовое изделие не оставлять.</p>
+<h3 id="podklyuchitsya-bez-sbrosa">Подключиться без сброса<a aria-label="Ссылка на раздел" class="hl" href="#podklyuchitsya-bez-sbrosa">#</a></h3>
+<p>Описано в главе 6, раздел 9.</p>
+<h3 id="neskolko-chipov-na-odnom-swd">Несколько чипов на одном SWD<a aria-label="Ссылка на раздел" class="hl" href="#neskolko-chipov-na-odnom-swd">#</a></h3>
+<p><strong>SWD multi-drop</strong>: несколько чипов делят одну пару проводов, и отладчик выбирает нужный. Это умеют не все чипы. Включается в Debug Configurations пунктом <strong>SWD multi-drop</strong>. На наших платах он не нужен.</p>
+<h2 id="9-freertos-i-threadx-glazami-otladchika">9. FreeRTOS и ThreadX глазами отладчика<a aria-label="Ссылка на раздел" class="hl" href="#9-freertos-i-threadx-glazami-otladchika">#</a></h2>
+<p>Окна открываются в <strong>Window &gt; Show View &gt; FreeRTOS</strong>. Они обновляются при остановке.</p>
+<div class="tw"><table><thead><tr><th>Окно</th><th>Что показывает</th><th>Что нужно в программе</th></tr></thead><tbody><tr><td><strong>Task List</strong></td><td>Имя, приоритет, состояние, запас стека</td><td><code>configUSE_TRACE_FACILITY = 1</code></td></tr><tr><td><strong>Timers</strong></td><td>Программные таймеры</td><td>То же</td></tr><tr><td><strong>Semaphores</strong> и <strong>Queues</strong></td><td>Имя, сколько занято, кто ждёт</td><td>Зарегистрировать: <code>vQueueAddToRegistry(q, "sensor");</code></td></tr><tr><td><strong>Heap</strong></td><td>Сколько свободно</td><td>Поддерживаемая схема кучи</td></tr><tr><td><strong>Task List</strong>, запас стека</td><td>Столбец с наименьшим остатком</td><td><code>configRECORD_STACK_HIGH_ADDRESS = 1</code> даёт ещё и размер</td></tr><tr><td><strong>Task List</strong>, доля времени</td><td>Столбец <strong>Run Time</strong></td><td><code>configGENERATE_RUN_TIME_STATS = 1</code> и счётчик времени</td></tr></tbody></table></div>
+<p><strong>Пример.</strong> Прибор завис. Остановили, открыли Task List: задача <code>modem</code> в состоянии <code>BLOCKED</code>, ждёт очередь <code>sensor</code>. Открыли Queues: очередь пуста. Значит, искать надо в той задаче, которая должна была положить данные.</p>
+<p><strong>Kernel-aware debug</strong> добавляет в окно <strong>Debug</strong> все задачи со своими цепочками вызовов. Включается в <strong>Debugger &gt; RTOS</strong>. С сервером ST-LINK придётся выключить Live Expressions: вместе они не работают.</p>
+<p>Такие же окна есть для ThreadX. Сама FreeRTOS разобрана в модуле 04.</p>
+<h2 id="10-git-pryamo-v-cubeide">10. Git прямо в CubeIDE<a aria-label="Ссылка на раздел" class="hl" href="#10-git-pryamo-v-cubeide">#</a></h2>
+<p>Нужное дополнение называется EGit. Если пункта <strong>Team</strong> нет, поставьте его через <strong>Help &gt; Eclipse Marketplace</strong>. <strong>Window &gt; Perspective &gt; Open Perspective &gt; Git</strong>.</p>
+<div class="tw"><table><thead><tr><th>Действие</th><th>Где</th></tr></thead><tbody><tr><td>Создать репозиторий</td><td>Правый клик по проекту, <strong>Team &gt; Share Project &gt; Git</strong></td></tr><tr><td>Commit</td><td><strong>Team &gt; Commit</strong></td></tr><tr><td>Посмотреть историю</td><td><strong>Team &gt; Show in History</strong></td></tr><tr><td>Сравнить с прошлой версией</td><td><strong>Compare With &gt; HEAD Revision</strong></td></tr></tbody></table></div>
+<p>Файл <code>.gitignore</code> для проекта CubeIDE:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Debug/
+Release/
+*.launch.bak
+.metadata/</code></pre></div>
+<p>Файлы <code>.ioc</code>, <code>.project</code>, <code>.cproject</code>, <code>.ld</code> обязательно храните. Подробности в модуле 02_GitHub.</p>
+<h2 id="11-obnovleniya-i-dopolneniya">11. Обновления и дополнения<a aria-label="Ссылка на раздел" class="hl" href="#11-obnovleniya-i-dopolneniya">#</a></h2>
+<div class="tw"><table><thead><tr><th>Команда</th><th>Зачем</th></tr></thead><tbody><tr><td><strong>Help &gt; Check for Updates</strong></td><td>Новая версия CubeIDE</td></tr><tr><td><strong>Help &gt; Eclipse Marketplace</strong></td><td>Дополнения: редакторы, подсветка, терминал</td></tr><tr><td><strong>Help &gt; Install New Software</strong></td><td>Дополнение по адресу или из файла</td></tr><tr><td><strong>Help &gt; About &gt; Installation Details</strong></td><td>Что стоит, здесь же удаляют</td></tr><tr><td><strong>Help &gt; Information Center</strong></td><td>Стартовая страница с документами и примерами</td></tr></tbody></table></div>
+<p><strong>Перед обновлением</strong> скопируйте рабочее пространство: старая версия новое может не открыть. Большие версии ставятся в отдельную папку, поэтому разные версии могут стоять рядом. Дополнения ставьте по одному: если среда сломается, будет понятно, из-за чего.</p>
+<p><strong>Терминал внутри среды.</strong> <strong>Window &gt; Show View &gt; Terminal</strong> (если окна нет, это дополнение TM Terminal из магазина): тип <strong>Serial Terminal</strong>, порт и скорость. Заменяет PuTTY для простых задач.</p>
+<h2 id="12-esli-sama-cubeide-slomalas">12. Если сама CubeIDE сломалась<a aria-label="Ссылка на раздел" class="hl" href="#12-esli-sama-cubeide-slomalas">#</a></h2>
+<div class="tw"><table><thead><tr><th>Симптом</th><th>Что сделать</th></tr></thead><tbody><tr><td>Подчёркивает верный код красным, но собирает</td><td>Правый клик по проекту, <strong>Index &gt; Rebuild</strong></td></tr><tr><td>Пропали окна</td><td><strong>Window &gt; Perspective &gt; Reset Perspective</strong></td></tr><tr><td>Не запускается</td><td>Закрыть и переименовать папку <code>.metadata</code> в рабочем пространстве. Проекты целы, их нужно импортировать заново. Настройки пропадут</td></tr><tr><td>Очень медленно</td><td>Закрыть лишние проекты: правый клик, <strong>Close Project</strong></td></tr><tr><td>Отладка не стартует, порт занят</td><td>В диспетчере задач завершить оставшийся <code>ST-LINK_gdbserver.exe</code></td></tr><tr><td><code>Workspace in use</code></td><td>CubeIDE уже открыта или закрылась с ошибкой. Проверьте диспетчер задач</td></tr></tbody></table></div>
+<h2 id="13-uprazhneniya">13. Упражнения<a aria-label="Ссылка на раздел" class="hl" href="#13-uprazhneniya">#</a></h2>
+<ol><li>
+<strong>Лёгкое.</strong> Найдите через Ctrl+Alt+H, кто вызывает <code>uart_putc</code> в <code>03_clock_uart</code>.
+</li><li>
+<strong>Среднее.</strong> Сделайте статическую библиотеку из <code>uart.c</code> и подключите её к <code>Clock_uart</code>.
+</li><li>
+<strong>Сложное.</strong> Создайте две настройки отладки для одного проекта: обычную и с SWV. Сохраните обе как Shared file и посмотрите их в текстовом редакторе.
+</li></ol>
+<p><strong>Ответы.</strong> 1: <code>uart_puts</code> и <code>uart_put_u32</code>. 2: проверьте, что у библиотеки тот же чип и FPU <code>Hard</code>. 3: в файле <code>.launch</code> найдите строки со словом <code>swv</code>: отличаются именно они.</p>
+<h2 id="14-chto-provereno">14. Что проверено<a aria-label="Ссылка на раздел" class="hl" href="#14-chto-provereno">#</a></h2>
+<p>Названия окон, меню и клавиш сверены с руководством ST и общими правилами Eclipse. На плате и в самой CubeIDE эта глава не проходилась. Окно Terminal, шаблоны, Git и метки TODO это функции Eclipse: в руководстве ST о них сказано коротко или не сказано совсем, поэтому в вашей версии пункт меню может стоять в другом месте.</p>
+<h2 id="15-istochniki">15. Источники<a aria-label="Ссылка на раздел" class="hl" href="#15-istochniki">#</a></h2>
+<ul><li>
+ST, UM2609 Rev 18: настройки, стр. 16–21; рабочие пространства, стр. 22–24; клавиши, стр. 25–27; редактор и история, стр. 28–37; проекты, стр. 38–50; импорт, стр. 50–57; библиотеки, стр. 41 и 63–80; вывод текста, стр. 81–83; потокобезопасность, стр. 83–89; экспорт, стр. 95; Toolchain Manager, стр. 97–107; серверы отладки, стр. 155–161; две платы, стр. 172; semihosting, стр. 174–176; ThreadX и FreeRTOS, стр. 210–228; сложность, стр. 232–235; обновления, стр. 237–243
+</li></ul>
+<footer class="lf"><button type="button" class="done" data-done="m06/11.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m06/10.html"><small>Назад</small>CubeMX целиком: каждая вкладка и каждая функция</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-karta">1. Карта</a></li><li class="l1"><a href="#2-pervye-nastroyki">2. Первые настройки</a></li><li class="l1"><a href="#3-redaktor">3. Редактор</a></li><li class="l2"><a href="#klavishi-kotorye-stoit-vyuchit">Клавиши, которые стоит выучить</a></li><li class="l2"><a href="#razbor-kto-vyzyvaet-funkciyu">Разбор: кто вызывает функцию</a></li><li class="l2"><a href="#pryamougolnoe-vydelenie">Прямоугольное выделение</a></li><li class="l2"><a href="#zagotovki">Заготовки</a></li><li class="l2"><a href="#istoriya-i-sravnenie">История и сравнение</a></li><li class="l2"><a href="#metki-todo">Метки TODO</a></li><li class="l1"><a href="#4-kakie-byvayut-proekty">4. Какие бывают проекты</a></li><li class="l2"><a href="#praktika-svoya-biblioteka">Практика: своя библиотека</a></li><li class="l1"><a href="#5-otkryt-chuzhoy-proekt">5. Открыть чужой проект</a></li><li class="l1"><a href="#6-sborka-vse-chego-ne-bylo-v-glave-5">6. Сборка: всё, чего не было в главе 5</a></li><li class="l2"><a href="#toolchain-manager">Toolchain Manager</a></li><li class="l2"><a href="#printf-i-malloc-iz-neskolkih-zadach">printf и malloc из нескольких задач</a></li><li class="l2"><a href="#cyclomatic-complexity-gde-kod-slishkom-zaputan">Cyclomatic Complexity: где код слишком запутан</a></li><li class="l2"><a href="#kak-pechatat-kuda-vedet-printf">Как печатать: куда ведёт printf</a></li><li class="l1"><a href="#7-zapusk-i-proshivka">7. Запуск и прошивка</a></li><li class="l2"><a href="#tri-servera-otladki">Три сервера отладки</a></li><li class="l2"><a href="#proshit-vneshnyuyu-pamyat">Прошить внешнюю память</a></li><li class="l2"><a href="#bystraya-povtornaya-proshivka">Быстрая повторная прошивка</a></li><li class="l1"><a href="#8-otladka-redkie-no-nuzhnye-priemy">8. Отладка: редкие, но нужные приёмы</a></li><li class="l2"><a href="#dve-platy-srazu">Две платы сразу</a></li><li class="l2"><a href="#semihosting">Semihosting</a></li><li class="l2"><a href="#podklyuchitsya-bez-sbrosa">Подключиться без сброса</a></li><li class="l2"><a href="#neskolko-chipov-na-odnom-swd">Несколько чипов на одном SWD</a></li><li class="l1"><a href="#9-freertos-i-threadx-glazami-otladchika">9. FreeRTOS и ThreadX глазами отладчика</a></li><li class="l1"><a href="#10-git-pryamo-v-cubeide">10. Git прямо в CubeIDE</a></li><li class="l1"><a href="#11-obnovleniya-i-dopolneniya">11. Обновления и дополнения</a></li><li class="l1"><a href="#12-esli-sama-cubeide-slomalas">12. Если сама CubeIDE сломалась</a></li><li class="l1"><a href="#13-uprazhneniya">13. Упражнения</a></li><li class="l1"><a href="#14-chto-provereno">14. Что проверено</a></li><li class="l1"><a href="#15-istochniki">15. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

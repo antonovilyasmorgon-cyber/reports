@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13.3 Звезда и треугольник: преобразование резисторов · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="13.3 Звезда и треугольник: преобразование резисторов">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">13 Теория цепей</a><p>Уровень 1: основы</p><ol><li data-l="m13/1.html"><a href="../m13/1.html"><span>13.1</span>Ток, напряжение, сопротивление, закон Ома и мощность</a></li><li data-l="m13/2.html"><a href="../m13/2.html"><span>13.2</span>Последовательное и параллельное соединение</a></li><li data-l="m13/3.html"><a href="../m13/3.html" aria-current="page"><span>13.3</span>Звезда и треугольник: преобразование резисторов</a></li><li data-l="m13/4.html"><a href="../m13/4.html"><span>13.4</span>Законы Кирхгофа и баланс мощностей</a></li><li data-l="m13/5.html"><a href="../m13/5.html"><span>13.5</span>Контурные токи и узловые потенциалы</a></li><li data-l="m13/6.html"><a href="../m13/6.html"><span>13.6</span>Наложение и эквивалентный источник</a></li></ol><p>Уровень 2: практика</p><ol><li class="soon"><div><span>13.7</span>Переменный ток: синус, действующее значение, R, L и C</div></li><li class="soon"><div><span>13.8</span>Комплексные числа: расчёт переменного тока как постоянного</div></li><li class="soon"><div><span>13.9</span>Активная, реактивная и полная мощность, cos φ</div></li><li class="soon"><div><span>13.10</span>Резонанс</div></li><li class="soon"><div><span>13.11</span>Трёхфазная цепь: соединение звездой</div></li><li class="soon"><div><span>13.12</span>Трёхфазная цепь: треугольник, мощность, подключение двигателя</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>13.13</span>Переходные процессы в RC и RL</div></li><li class="soon"><div><span>13.14</span>Переходные процессы в RLC</div></li><li class="soon"><div><span>13.15</span>Связанные катушки и трансформатор</div></li><li class="soon"><div><span>13.16</span>Четырёхполюсники и частотные характеристики</div></li><li class="soon"><div><span>13.17</span>Несинусоидальные токи и гармоники</div></li><li class="soon"><div><span>13.18</span>Итоговая задача и карта методов</div></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">Теория цепей</a><span>13.3</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>20 мин чтения</span></p>
+<h1>Звезда и треугольник: преобразование резисторов</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Урок <a href="../m13/2.html">13.2</a>: последовательное и параллельное соединение, раскраска узлов</dd></div><div><dt>Что вы сможете сделать</dt><dd>Посчитать мост и любую схему, которая не сворачивается обычным способом</dd></div><div><dt>Что понадобится</dt><dd>Бумага, карандаш, калькулятор</dd></div><div><dt>Что проверено</dt><dd>Все ответы сверены программой, примеры 1 и 2 ещё и моделью в ngspice. Опытов на реальных деталях в уроке нет</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-shema-kotoruyu-ne-svernut">1. Схема, которую не свернуть</a></li><li class="l1"><a href="#2-chto-takoe-zvezda-i-treugolnik">2. Что такое звезда и треугольник</a></li><li class="l1"><a href="#3-otkuda-berutsya-formuly">3. Откуда берутся формулы</a></li><li class="l2"><a href="#iz-treugolnika-v-zvezdu">Из треугольника в звезду</a></li><li class="l2"><a href="#iz-zvezdy-v-treugolnik">Из звезды в треугольник</a></li><li class="l2"><a href="#odinakovye-rezistory">Одинаковые резисторы</a></li><li class="l1"><a href="#4-primer-1-most-cherez-treugolnik">4. Пример 1. Мост через треугольник</a></li><li class="l1"><a href="#5-primer-2-tot-zhe-most-cherez-zvezdu">5. Пример 2. Тот же мост через звезду</a></li><li class="l1"><a href="#6-kogda-preobrazovanie-ne-nuzhno-uravnoveshennyy-most">6. Когда преобразование не нужно: уравновешенный мост</a></li><li class="l1"><a href="#7-primer-3-chernyy-yaschik-s-tremya-vyvodami">7. Пример 3. Чёрный ящик с тремя выводами</a></li><li class="l1"><a href="#8-primer-4-obmotki-dvigatelya">8. Пример 4. Обмотки двигателя</a></li><li class="l1"><a href="#9-preobrazovanie-i-pereklyuchenie-ne-putayte">9. Преобразование и переключение: не путайте</a></li><li class="l1"><a href="#10-programma-dlya-proverki">10. Программа для проверки</a></li><li class="l1"><a href="#11-zadachi">11. Задачи</a></li><li class="l1"><a href="#12-chastye-oshibki">12. Частые ошибки</a></li><li class="l1"><a href="#13-istochniki">13. Источники</a></li></ol></details>
+<h2 id="1-shema-kotoruyu-ne-svernut"><span id="b-s1"></span>1. Схема, которую не свернуть<a aria-label="Ссылка на раздел" class="hl" href="#1-shema-kotoruyu-ne-svernut">#</a></h2>
+<p>Посмотрите на мост, рис. 13.3.1. Попробуем найти в нём пару для свёртки.</p>
+<figure><img alt="Мост: последовательных и параллельных пар нет" decoding="async" height="786" loading="lazy" src="../img/b411f45e83798e.webp" style="max-width:min(100%,385px)" width="980"/><figcaption>Рис. 13.3.1. Мост: последовательных и параллельных пар нет<br/>Источник: схема автора курса</figcaption></figure>
+<ul><li>
+<math><msub><mi>R</mi><mrow><mi>А</mi><mi>Б</mi></mrow></msub></math> и <math><msub><mi>R</mi><mrow><mi>Б</mi><mi>Г</mi></mrow></msub></math> последовательны? Нет: из узла Б есть ответвление в <math><msub><mi>R</mi><mrow><mi>Б</mi><mi>В</mi></mrow></msub></math>.
+</li><li>
+<math><msub><mi>R</mi><mrow><mi>А</mi><mi>Б</mi></mrow></msub></math> и <math><msub><mi>R</mi><mrow><mi>А</mi><mi>В</mi></mrow></msub></math> параллельны? Нет: один конец у них общий, а вторые концы в разных узлах.
+</li></ul>
+<p>И так с любой парой. Приёмы урока <a href="../m13/2.html">13.2</a> здесь кончились. Но если три резистора заменить тремя другими, соединёнными иначе, схема станет обычной.</p>
+<h2 id="2-chto-takoe-zvezda-i-treugolnik"><span id="b-s2"></span>2. Что такое звезда и треугольник<a aria-label="Ссылка на раздел" class="hl" href="#2-chto-takoe-zvezda-i-treugolnik">#</a></h2>
+<p>Есть три вывода: 1, 2 и 3. Соединить с ними три резистора можно двумя способами.</p>
+<figure><img alt="Треугольник и звезда с одними и теми же выводами" decoding="async" height="790" loading="lazy" src="../img/8bca71369290b7.webp" style="max-width:min(100%,634px)" width="1682"/><figcaption>Рис. 13.3.2. Треугольник и звезда с одними и теми же выводами<br/>Источник: схема автора курса</figcaption></figure>
+<ul><li>
+<strong>Треугольник</strong> (обозначают Δ): резисторы стоят между выводами, по кругу. <math><msub><mi>R</mi><mn>12</mn></msub></math> между 1 и 2, <math><msub><mi>R</mi><mn>23</mn></msub></math> между 2 и 3, <math><msub><mi>R</mi><mn>31</mn></msub></math> между 3 и 1.
+</li><li>
+<strong>Звезда</strong> (обозначают Y): каждый резистор идёт от своего вывода к общей точке 0. Точка 0 новая, в треугольнике её не было.
+</li></ul>
+<p>Форма на чертеже не важна. Треугольник часто рисуют буквой П, а звезду буквой Т. Смотрите на узлы, а не на картинку.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему одно можно заменить другим</p><p>Остальная схема касается этих трёх резисторов только через выводы 1, 2, 3. Если при любых напряжениях на выводах токи в них одинаковые, снаружи разницу обнаружить нельзя. Значит, можно подменить треугольник звездой, посчитать всё снаружи, а потом вернуться.</p></aside>
+<h2 id="3-otkuda-berutsya-formuly"><span id="b-s3"></span>3. Откуда берутся формулы<a aria-label="Ссылка на раздел" class="hl" href="#3-otkuda-berutsya-formuly">#</a></h2>
+<p>Возьмём омметр и измерим сопротивление между выводами 1 и 2, вывод 3 никуда не подключён. У двух схем показания должны совпасть.</p>
+<p><strong>Звезда.</strong> Ток идёт через <math><msub><mi>R</mi><mn>1</mn></msub></math> и <math><msub><mi>R</mi><mn>2</mn></msub></math>, а в <math><msub><mi>R</mi><mn>3</mn></msub></math> тока нет, он висит в воздухе. Омметр покажет <math><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub></mrow></math>.</p>
+<p><strong>Треугольник.</strong> Между 1 и 2 два пути: напрямую через <math><msub><mi>R</mi><mn>12</mn></msub></math> и в обход через <math><mrow><msub><mi>R</mi><mn>23</mn></msub><mo>+</mo><msub><mi>R</mi><mn>31</mn></msub></mrow></math>. Они параллельны. Обозначим сумму всех трёх <math><mrow><mi>Σ</mi><mo>=</mo><msub><mi>R</mi><mn>12</mn></msub><mo>+</mo><msub><mi>R</mi><mn>23</mn></msub><mo>+</mo><msub><mi>R</mi><mn>31</mn></msub></mrow></math>. Тогда:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mn>12</mn></msub><mrow><mo form="prefix" stretchy="true">(</mo><mrow><msub><mi>R</mi><mn>23</mn></msub><mo>+</mo><msub><mi>R</mi><mn>31</mn></msub></mrow><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mi>Σ</mi></mfrac></mrow></math></span></p>
+<p>То же для двух других пар:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>+</mo><msub><mi>R</mi><mn>3</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mn>23</mn></msub><mrow><mo form="prefix" stretchy="true">(</mo><mrow><msub><mi>R</mi><mn>31</mn></msub><mo>+</mo><msub><mi>R</mi><mn>12</mn></msub></mrow><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mi>Σ</mi></mfrac><mo>,</mo><mspace width="0.2em"></mspace><msub><mi>R</mi><mn>3</mn></msub><mo>+</mo><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mn>31</mn></msub><mrow><mo form="prefix" stretchy="true">(</mo><mrow><msub><mi>R</mi><mn>12</mn></msub><mo>+</mo><msub><mi>R</mi><mn>23</mn></msub></mrow><mo form="postfix" stretchy="true">)</mo></mrow></mrow><mi>Σ</mi></mfrac></mrow></math></span></p>
+<p>Нужно вытащить <math><msub><mi>R</mi><mn>1</mn></msub></math>. Сложим первое равенство с третьим и вычтем второе. Слева:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo form="prefix" stretchy="true">(</mo><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mo>+</mo><mrow><mo form="prefix" stretchy="true">(</mo><mrow><msub><mi>R</mi><mn>3</mn></msub><mo>+</mo><msub><mi>R</mi><mn>1</mn></msub></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mo>−</mo><mrow><mo form="prefix" stretchy="true">(</mo><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>+</mo><msub><mi>R</mi><mn>3</mn></msub></mrow><mo form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mn>2</mn><msub><mi>R</mi><mn>1</mn></msub></mrow></math></span></p>
+<p>Справа раскроем скобки над общим знаменателем <math><mi>Σ</mi></math>:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>R</mi><mn>12</mn></msub><msub><mi>R</mi><mn>23</mn></msub><mo>+</mo><msub><mi>R</mi><mn>12</mn></msub><msub><mi>R</mi><mn>31</mn></msub><mo>+</mo><msub><mi>R</mi><mn>31</mn></msub><msub><mi>R</mi><mn>12</mn></msub><mo>+</mo><msub><mi>R</mi><mn>31</mn></msub><msub><mi>R</mi><mn>23</mn></msub><mo>−</mo><msub><mi>R</mi><mn>23</mn></msub><msub><mi>R</mi><mn>31</mn></msub><mo>−</mo><msub><mi>R</mi><mn>23</mn></msub><msub><mi>R</mi><mn>12</mn></msub><mo>=</mo><mn>2</mn><msub><mi>R</mi><mn>12</mn></msub><msub><mi>R</mi><mn>31</mn></msub></mrow></math></span></p>
+<p>Четыре слагаемых взаимно уничтожились. Делим обе части на 2.</p>
+<h3 id="iz-treugolnika-v-zvezdu">Из треугольника в звезду<a aria-label="Ссылка на раздел" class="hl" href="#iz-treugolnika-v-zvezdu">#</a></h3>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mn>12</mn></msub><msub><mi>R</mi><mn>31</mn></msub></mrow><mi>Σ</mi></mfrac><mo>,</mo><mspace width="0.2em"></mspace><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mn>12</mn></msub><msub><mi>R</mi><mn>23</mn></msub></mrow><mi>Σ</mi></mfrac><mo>,</mo><mspace width="0.2em"></mspace><msub><mi>R</mi><mn>3</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mn>23</mn></msub><msub><mi>R</mi><mn>31</mn></msub></mrow><mi>Σ</mi></mfrac></mrow></math></span></p>
+<p>Запоминать нужно словами: <strong>перемножить два резистора, которые сходятся в этом выводе, и разделить на сумму всех трёх</strong>. В выводе 1 сходятся <math><msub><mi>R</mi><mn>12</mn></msub></math> и <math><msub><mi>R</mi><mn>31</mn></msub></math>: у обоих в номере есть единица.</p>
+<h3 id="iz-zvezdy-v-treugolnik">Из звезды в треугольник<a aria-label="Ссылка на раздел" class="hl" href="#iz-zvezdy-v-treugolnik">#</a></h3>
+<p>Обратные формулы получаются из этих же:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>R</mi><mn>12</mn></msub><mo>=</mo><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub><mo>+</mo><mfrac><mrow><msub><mi>R</mi><mn>1</mn></msub><msub><mi>R</mi><mn>2</mn></msub></mrow><msub><mi>R</mi><mn>3</mn></msub></mfrac></mrow></math></span></p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>R</mi><mn>23</mn></msub><mo>=</mo><msub><mi>R</mi><mn>2</mn></msub><mo>+</mo><msub><mi>R</mi><mn>3</mn></msub><mo>+</mo><mfrac><mrow><msub><mi>R</mi><mn>2</mn></msub><msub><mi>R</mi><mn>3</mn></msub></mrow><msub><mi>R</mi><mn>1</mn></msub></mfrac><mo>,</mo><mspace width="0.2em"></mspace><msub><mi>R</mi><mn>31</mn></msub><mo>=</mo><msub><mi>R</mi><mn>3</mn></msub><mo>+</mo><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><mfrac><mrow><msub><mi>R</mi><mn>3</mn></msub><msub><mi>R</mi><mn>1</mn></msub></mrow><msub><mi>R</mi><mn>2</mn></msub></mfrac></mrow></math></span></p>
+<p>Словами: <strong>сумма двух своих плюс их произведение, делённое на третий, чужой</strong>.</p>
+<h3 id="odinakovye-rezistory">Одинаковые резисторы<a aria-label="Ссылка на раздел" class="hl" href="#odinakovye-rezistory">#</a></h3>
+<p>Если все три равны, <math><mrow><mi>Σ</mi><mo>=</mo><mn>3</mn><msub><mi>R</mi><mi>Δ</mi></msub></mrow></math> и формула становится короткой:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>R</mi><mi>Y</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mi>Δ</mi></msub><mo lspace=".17em" rspace=".17em">⋅</mo><msub><mi>R</mi><mi>Δ</mi></msub></mrow><mrow><mn>3</mn><msub><mi>R</mi><mi>Δ</mi></msub></mrow></mfrac><mo>=</mo><mfrac><msub><mi>R</mi><mi>Δ</mi></msub><mn>3</mn></mfrac><mo>,</mo><mspace width="0.2em"></mspace><msub><mi>R</mi><mi>Δ</mi></msub><mo>=</mo><mn>3</mn><msub><mi>R</mi><mi>Y</mi></msub></mrow></math></span></p>
+<p>Эта тройка ещё появится в трёхфазных цепях, уроки 13.11 и 13.12.</p>
+<aside class="co co-tip"><p class="co-t">Совет. Три проверки результата</p><ol><li>
+Сопротивления звезды <strong>меньше</strong> сопротивлений треугольника. Каждый луч меньше обоих резисторов, из которых получился.
+</li><li>
+Сопротивления треугольника <strong>больше</strong> суммы двух соответствующих лучей.
+</li><li>
+Сделайте обратное преобразование: должны вернуться исходные числа.
+</li></ol></aside>
+<h2 id="4-primer-1-most-cherez-treugolnik"><span id="b-s7"></span>4. Пример 1. Мост через треугольник<a aria-label="Ссылка на раздел" class="hl" href="#4-primer-1-most-cherez-treugolnik">#</a></h2>
+<p>Дано: <math><mrow><mi>U</mi><mo>=</mo><mn>22</mn></mrow></math> В, <math><mrow><msub><mi>R</mi><mrow><mi>А</mi><mi>Б</mi></mrow></msub><mo>=</mo><mn>10</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>А</mi><mi>В</mi></mrow></msub><mo>=</mo><mn>15</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>Б</mi><mi>В</mi></mrow></msub><mo>=</mo><mn>25</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>Б</mi><mi>Г</mi></mrow></msub><mo>=</mo><mn>11</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>В</mi><mi>Г</mi></mrow></msub><mo>=</mo><mn>8,5</mn></mrow></math> Ом. Найти все токи.</p>
+<p><strong>Шаг 1. Выбираем треугольник.</strong> В мосте их два: верхний АБВ и нижний БВГ. Подойдёт любой, берём верхний.</p>
+<p><strong>Шаг 2. Превращаем в звезду.</strong> Сумма <math><mrow><mi>Σ</mi><mo>=</mo><mn>10</mn><mo>+</mo><mn>15</mn><mo>+</mo><mn>25</mn><mo>=</mo><mn>50</mn></mrow></math> Ом.</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>R</mi><mi>А</mi></msub><mo>=</mo><mfrac><mrow><mn>10</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>15</mn></mrow><mn>50</mn></mfrac><mo>=</mo><mn>3</mn><mo>,</mo><mspace width="0.2em"></mspace><msub><mi>R</mi><mi>Б</mi></msub><mo>=</mo><mfrac><mrow><mn>10</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>25</mn></mrow><mn>50</mn></mfrac><mo>=</mo><mn>5</mn><mo>,</mo><mspace width="0.2em"></mspace><msub><mi>R</mi><mi>В</mi></msub><mo>=</mo><mfrac><mrow><mn>15</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>25</mn></mrow><mn>50</mn></mfrac><mo>=</mo><mn>7,5</mn><mspace width="0.20em"></mspace><mtext>Ом</mtext></mrow></math></span></p>
+<figure><img alt="Мост после замены верхнего треугольника на звезду" decoding="async" height="724" loading="lazy" src="../img/8923a3a91eeb73.webp" style="max-width:min(100%,657px)" width="1785"/><figcaption>Рис. 13.3.3. Мост после замены верхнего треугольника на звезду<br/>Источник: схема автора курса</figcaption></figure>
+<p><strong>Шаг 3. Сворачиваем.</strong> Теперь от центра звезды 0 к узлу Г идут две обычные ветви:</p>
+<ul><li>
+левая: <math><mrow><mn>5</mn><mo>+</mo><mn>11</mn><mo>=</mo><mn>16</mn></mrow></math> Ом;
+</li><li>
+правая: <math><mrow><mn>7,5</mn><mo>+</mo><mn>8,5</mn><mo>=</mo><mn>16</mn></mrow></math> Ом.
+</li></ul>
+<p>Параллельно <math><mrow><mn>16</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>2</mn><mo>=</mo><mn>8</mn></mrow></math> Ом, и ещё <math><msub><mi>R</mi><mi>А</mi></msub></math> последовательно: <math><mrow><msub><mi>R</mi><mtext>экв</mtext></msub><mo>=</mo><mn>3</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>11</mn></mrow></math> Ом.</p>
+<p><strong>Шаг 4. Общий ток.</strong> <math><mrow><mi>I</mi><mo>=</mo><mn>22</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>11</mn><mo>=</mo><mn>2</mn></mrow></math> А. В ветвях он делится поровну, по 1 А. Это настоящие токи <math><msub><mi>R</mi><mrow><mi>Б</mi><mi>Г</mi></mrow></msub></math> и <math><msub><mi>R</mi><mrow><mi>В</mi><mi>Г</mi></mrow></msub></math>: эти резисторы мы не трогали.</p>
+<p><strong>Шаг 5. Возвращаемся в мост.</strong> Токов <math><msub><mi>R</mi><mrow><mi>А</mi><mi>Б</mi></mrow></msub></math>, <math><msub><mi>R</mi><mrow><mi>А</mi><mi>В</mi></mrow></msub></math>, <math><msub><mi>R</mi><mrow><mi>Б</mi><mi>В</mi></mrow></msub></math> в новой схеме нет, как и самих резисторов. Но узлы А, Б, В, Г остались. Найдём их потенциалы, приняв <math><mrow><msub><mi>φ</mi><mi>Г</mi></msub><mo>=</mo><mn>0</mn></mrow></math>:</p>
+<ul><li>
+<math><mrow><msub><mi>φ</mi><mi>А</mi></msub><mo>=</mo><mn>22</mn></mrow></math> В;
+</li><li>
+<math><mrow><msub><mi>φ</mi><mi>Б</mi></msub><mo>=</mo><mn>1</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>11</mn><mo>=</mo><mn>11</mn></mrow></math> В;
+</li><li>
+<math><mrow><msub><mi>φ</mi><mi>В</mi></msub><mo>=</mo><mn>1</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>8,5</mn><mo>=</mo><mn>8,5</mn></mrow></math> В.
+</li></ul>
+<p>Теперь закон Ома в исходной схеме:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>I</mi><mrow><mi>А</mi><mi>Б</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>22</mn><mo>−</mo><mn>11</mn></mrow><mn>10</mn></mfrac><mo>=</mo><mn>1,1</mn><mspace width="0.20em"></mspace><mtext>А</mtext><mo>,</mo><mspace width="0.2em"></mspace><msub><mi>I</mi><mrow><mi>А</mi><mi>В</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>22</mn><mo>−</mo><mn>8,5</mn></mrow><mn>15</mn></mfrac><mo>=</mo><mn>0,9</mn><mspace width="0.20em"></mspace><mtext>А</mtext><mo>,</mo><mspace width="0.2em"></mspace><msub><mi>I</mi><mrow><mi>Б</mi><mi>В</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>11</mn><mo>−</mo><mn>8,5</mn></mrow><mn>25</mn></mfrac><mo>=</mo><mn>0,1</mn><mspace width="0.20em"></mspace><mtext>А</mtext></mrow></math></span></p>
+<p><strong>Шаг 6. Проверка.</strong> В узел Б пришло 1,1 А, ушло <math><mrow><mn>1</mn><mo>+</mo><mn>0,1</mn><mo>=</mo><mn>1,1</mn></mrow></math> А. В узел В пришло <math><mrow><mn>0,9</mn><mo>+</mo><mn>0,1</mn><mo>=</mo><mn>1</mn></mrow></math> А, ушёл 1 А. Мощность источника <math><mrow><mn>22</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>2</mn><mo>=</mo><mn>44</mn></mrow></math> Вт. Резисторы: <math><msup><mn>1,1</mn><mn>2</mn></msup><mo lspace=".17em" rspace=".17em">⋅</mo><mn>10</mn><mo>+</mo><msup><mn>0,9</mn><mn>2</mn></msup><mo lspace=".17em" rspace=".17em">⋅</mo><mn>15</mn></math><wbr/><math><mo form="infix">+</mo><msup><mn>0,1</mn><mn>2</mn></msup><mo lspace=".17em" rspace=".17em">⋅</mo><mn>25</mn><mo>+</mo><msup><mn>1</mn><mn>2</mn></msup><mo lspace=".17em" rspace=".17em">⋅</mo><mn>11</mn></math><wbr/><math><mo form="infix">+</mo><msup><mn>1</mn><mn>2</mn></msup><mo lspace=".17em" rspace=".17em">⋅</mo><mn>8,5</mn></math><wbr/><math><mo form="infix">=</mo><mn>12,1</mn><mo>+</mo><mn>12,15</mn><mo>+</mo><mn>0,25</mn></math><wbr/><math><mo form="infix">+</mo><mn>11</mn><mo>+</mo><mn>8,5</mn></math><wbr/><math><mo form="infix">=</mo><mn>44</mn></math> Вт. Всё сошлось.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Токи звезды это не токи треугольника</p><p>Самая частая ошибка: посчитать ток в луче <math><msub><mi>R</mi><mi>Б</mi></msub></math> и записать его как ток <math><msub><mi>R</mi><mrow><mi>А</mi><mi>Б</mi></mrow></msub></math>. В луче <math><msub><mi>R</mi><mi>Б</mi></msub></math> течёт 1 А, а в <math><msub><mi>R</mi><mrow><mi>А</mi><mi>Б</mi></mrow></msub></math> 1,1 А. Возвращаться нужно через потенциалы выводов, как в шаге 5.</p></aside>
+<h2 id="5-primer-2-tot-zhe-most-cherez-zvezdu"><span id="b-s8"></span>5. Пример 2. Тот же мост через звезду<a aria-label="Ссылка на раздел" class="hl" href="#5-primer-2-tot-zhe-most-cherez-zvezdu">#</a></h2>
+<p>Вокруг узла Б стоит звезда: <math><mrow><msub><mi>R</mi><mrow><mi>А</mi><mi>Б</mi></mrow></msub><mo>=</mo><mn>10</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>Б</mi><mi>Г</mi></mrow></msub><mo>=</mo><mn>11</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>Б</mi><mi>В</mi></mrow></msub><mo>=</mo><mn>25</mn></mrow></math> с выводами А, Г, В. Превратим её в треугольник, узел Б при этом исчезнет.</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><msub><mo>′</mo><mrow><mi>А</mi><mi>Г</mi></mrow></msub><mo>=</mo><mn>10</mn><mo>+</mo><mn>11</mn><mo>+</mo><mfrac><mrow><mn>10</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>11</mn></mrow><mn>25</mn></mfrac><mo>=</mo><mn>25,4</mn><mspace width="0.20em"></mspace><mtext>Ом</mtext></mrow></math></span></p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><msub><mo>′</mo><mrow><mi>А</mi><mi>В</mi></mrow></msub><mo>=</mo><mn>10</mn><mo>+</mo><mn>25</mn><mo>+</mo><mfrac><mrow><mn>10</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>25</mn></mrow><mn>11</mn></mfrac><mo>=</mo><mn>57,73</mn><mspace width="0.20em"></mspace><mtext>Ом</mtext></mrow></math></span></p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi><msub><mo>′</mo><mrow><mi>Г</mi><mi>В</mi></mrow></msub><mo>=</mo><mn>11</mn><mo>+</mo><mn>25</mn><mo>+</mo><mfrac><mrow><mn>11</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>25</mn></mrow><mn>10</mn></mfrac><mo>=</mo><mn>63,5</mn><mspace width="0.20em"></mspace><mtext>Ом</mtext></mrow></math></span></p>
+<p>Новые резисторы встали параллельно старым:</p>
+<ul><li>
+А-В: 15 и 57,73 Ом, вместе 11,91 Ом;
+</li><li>
+В-Г: 8,5 и 63,5 Ом, вместе 7,50 Ом;
+</li><li>
+А-Г напрямую: 25,4 Ом.
+</li></ul>
+<p>Первые два последовательно дают <math><mn>11,91</mn><mo>+</mo><mn>7,50</mn></math><wbr/><math><mo form="infix">=</mo><mn>19,40</mn></math> Ом. Параллельно с 25,4 Ом получается 11,0 Ом. Ответ тот же, что в примере 1.</p>
+<p>Какой путь лучше? Обычно «треугольник в звезду»: числа получаются меньше и проще, а дальше остаются короткие цепочки. Но если звезда одна и мешает именно она, выгоднее второй путь.</p>
+<h2 id="6-kogda-preobrazovanie-ne-nuzhno-uravnoveshennyy-most"><span id="b-s9"></span>6. Когда преобразование не нужно: уравновешенный мост<a aria-label="Ссылка на раздел" class="hl" href="#6-kogda-preobrazovanie-ne-nuzhno-uravnoveshennyy-most">#</a></h2>
+<p>Если потенциалы Б и В равны, ток в <math><msub><mi>R</mi><mrow><mi>Б</mi><mi>В</mi></mrow></msub></math> не течёт. Его можно выбросить из схемы и считать мост как две параллельные цепочки. Это бывает, когда плечи делят напряжение одинаково:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><msub><mi>R</mi><mrow><mi>А</mi><mi>Б</mi></mrow></msub><msub><mi>R</mi><mrow><mi>Б</mi><mi>Г</mi></mrow></msub></mfrac><mo>=</mo><mfrac><msub><mi>R</mi><mrow><mi>А</mi><mi>В</mi></mrow></msub><msub><mi>R</mi><mrow><mi>В</mi><mi>Г</mi></mrow></msub></mfrac></mrow></math></span></p>
+<p><strong>Пример.</strong> <math><mrow><msub><mi>R</mi><mrow><mi>А</mi><mi>Б</mi></mrow></msub><mo>=</mo><mn>10</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>Б</mi><mi>Г</mi></mrow></msub><mo>=</mo><mn>20</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>А</mi><mi>В</mi></mrow></msub><mo>=</mo><mn>15</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>В</mi><mi>Г</mi></mrow></msub><mo>=</mo><mn>30</mn></mrow></math> Ом. Отношения <math><mrow><mn>10</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>20</mn></mrow></math> и <math><mrow><mn>15</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>30</mn></mrow></math> равны. Мост уравновешен. <math><mrow><msub><mi>R</mi><mtext>экв</mtext></msub><mo>=</mo><mfrac><mrow><mn>30</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>45</mn></mrow><mn>75</mn></mfrac><mo>=</mo><mn>18</mn></mrow></math> Ом при <strong>любом</strong> <math><msub><mi>R</mi><mrow><mi>Б</mi><mi>В</mi></mrow></msub></math>.</p>
+<p>Проверяйте это условие первым, на контрольных его любят прятать. На этом же держатся тензодатчики весов: пока груза нет, мост уравновешен и на выходе ноль. Груз чуть меняет одно плечо, и появляется напряжение в милливольты.</p>
+<h2 id="7-primer-3-chernyy-yaschik-s-tremya-vyvodami"><span id="b-s10"></span>7. Пример 3. Чёрный ящик с тремя выводами<a aria-label="Ссылка на раздел" class="hl" href="#7-primer-3-chernyy-yaschik-s-tremya-vyvodami">#</a></h2>
+<p>Есть закрытый узел с тремя выводами. Омметр показал: между 1 и 2 девять ом, между 2 и 3 двенадцать, между 3 и 1 пятнадцать. Чем его заменить?</p>
+<p><strong>Решение.</strong> Ищем звезду: <math><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mn>9</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>+</mo><msub><mi>R</mi><mn>3</mn></msub><mo>=</mo><mn>12</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mn>3</mn></msub><mo>+</mo><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mn>15</mn></mrow></math>. Складываем первое с третьим и вычитаем второе:</p>
+<p><span class="mth"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>9</mn><mo>+</mo><mn>15</mn><mo>−</mo><mn>12</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>6</mn><mo>,</mo><mspace width="0.2em"></mspace><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mn>9</mn><mo>+</mo><mn>12</mn><mo>−</mo><mn>15</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>3</mn><mo>,</mo><mspace width="0.2em"></mspace><msub><mi>R</mi><mn>3</mn></msub><mo>=</mo><mfrac><mrow><mn>12</mn><mo>+</mo><mn>15</mn><mo>−</mo><mn>9</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>9</mn><mspace width="0.20em"></mspace><mtext>Ом</mtext></mrow></math></span></p>
+<p>Что внутри на самом деле, звезда или треугольник, по этим измерениям узнать <strong>нельзя</strong>. Снаружи они одинаковы.</p>
+<h2 id="8-primer-4-obmotki-dvigatelya"><span id="b-s11"></span>8. Пример 4. Обмотки двигателя<a aria-label="Ссылка на раздел" class="hl" href="#8-primer-4-obmotki-dvigatelya">#</a></h2>
+<p>У трёхфазного двигателя между любыми двумя выводами омметр показывает 4 Ом. Чему равно сопротивление одной обмотки?</p>
+<p><strong>Решение.</strong> Зависит от того, как обмотки соединены внутри.</p>
+<ul><li>
+<strong>Звезда.</strong> Между выводами две обмотки подряд: <math><mrow><mn>2</mn><mi>R</mi><mo>=</mo><mn>4</mn></mrow></math>, значит, <math><mrow><mi>R</mi><mo>=</mo><mn>2</mn></mrow></math> Ом.
+</li><li>
+<strong>Треугольник.</strong> Одна обмотка параллельно двум другим: <math><mrow><mfrac><mrow><mi>R</mi><mo lspace=".17em" rspace=".17em">⋅</mo><mn>2</mn><mi>R</mi></mrow><mrow><mn>3</mn><mi>R</mi></mrow></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mi>R</mi><mo>=</mo><mn>4</mn></mrow></math>, значит, <math><mrow><mi>R</mi><mo>=</mo><mn>6</mn></mrow></math> Ом.
+</li></ul>
+<p>Разница ровно в три раза, как и должно быть. Измеряют только на отключённом от сети двигателе.</p>
+<h2 id="9-preobrazovanie-i-pereklyuchenie-ne-putayte"><span id="b-s12"></span>9. Преобразование и переключение: не путайте<a aria-label="Ссылка на раздел" class="hl" href="#9-preobrazovanie-i-pereklyuchenie-ne-putayte">#</a></h2>
+<p>Слова «звезда» и «треугольник» встретятся ещё раз в трёхфазных цепях, и там смысл другой.</p>
+<p class="tcap">Таблица 13.3.1. Две разные операции с одинаковыми словами</p>
+<div class="tw"><table><thead><tr><th></th><th>Преобразование (этот урок)</th><th>Переключение (урок 13.12)</th></tr></thead><tbody><tr><td>Что делают</td><td>Меняют сами сопротивления на бумаге</td><td>Те же обмотки соединяют другими перемычками</td></tr><tr><td>Сопротивления</td><td>Разные: <math><mrow><msub><mi>R</mi><mi>Δ</mi></msub><mo>=</mo><mn>3</mn><msub><mi>R</mi><mi>Y</mi></msub></mrow></math></td><td>Одни и те же</td></tr><tr><td>Что снаружи</td><td>Ничего не изменилось</td><td>Ток из сети и мощность меняются в 3 раза</td></tr></tbody></table></div>
+<h2 id="10-programma-dlya-proverki"><span id="b-s13"></span>10. Программа для проверки<a aria-label="Ссылка на раздел" class="hl" href="#10-programma-dlya-proverki">#</a></h2>
+<p>Проверить себя можно на Python. Файл <code>star_delta.py</code> лежит в папке «Модели» этого модуля.</p>
+<div class="code"><div class="code-h"><span>star_delta.py</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">def</span><span class="y-w"> </span><span class="y-nf">delta_to_star</span><span class="y-p">(</span><span class="y-n">r12</span><span class="y-p">,</span> <span class="y-n">r23</span><span class="y-p">,</span> <span class="y-n">r31</span><span class="y-p">):</span>
+    <span class="y-n">s</span> <span class="y-o">=</span> <span class="y-n">r12</span> <span class="y-o">+</span> <span class="y-n">r23</span> <span class="y-o">+</span> <span class="y-n">r31</span>
+    <span class="y-k">return</span> <span class="y-n">r12</span><span class="y-o">*</span><span class="y-n">r31</span><span class="y-o">/</span><span class="y-n">s</span><span class="y-p">,</span> <span class="y-n">r12</span><span class="y-o">*</span><span class="y-n">r23</span><span class="y-o">/</span><span class="y-n">s</span><span class="y-p">,</span> <span class="y-n">r23</span><span class="y-o">*</span><span class="y-n">r31</span><span class="y-o">/</span><span class="y-n">s</span>      <span class="y-c1"># R1, R2, R3</span>
+
+<span class="y-k">def</span><span class="y-w"> </span><span class="y-nf">star_to_delta</span><span class="y-p">(</span><span class="y-n">r1</span><span class="y-p">,</span> <span class="y-n">r2</span><span class="y-p">,</span> <span class="y-n">r3</span><span class="y-p">):</span>
+    <span class="y-k">return</span> <span class="y-p">(</span><span class="y-n">r1</span> <span class="y-o">+</span> <span class="y-n">r2</span> <span class="y-o">+</span> <span class="y-n">r1</span><span class="y-o">*</span><span class="y-n">r2</span><span class="y-o">/</span><span class="y-n">r3</span><span class="y-p">,</span>                 <span class="y-c1"># R12</span>
+            <span class="y-n">r2</span> <span class="y-o">+</span> <span class="y-n">r3</span> <span class="y-o">+</span> <span class="y-n">r2</span><span class="y-o">*</span><span class="y-n">r3</span><span class="y-o">/</span><span class="y-n">r1</span><span class="y-p">,</span>                 <span class="y-c1"># R23</span>
+            <span class="y-n">r3</span> <span class="y-o">+</span> <span class="y-n">r1</span> <span class="y-o">+</span> <span class="y-n">r3</span><span class="y-o">*</span><span class="y-n">r1</span><span class="y-o">/</span><span class="y-n">r2</span><span class="y-p">)</span>                 <span class="y-c1"># R31</span>
+
+<span class="y-nb">print</span><span class="y-p">(</span><span class="y-n">delta_to_star</span><span class="y-p">(</span><span class="y-mi">10</span><span class="y-p">,</span> <span class="y-mi">25</span><span class="y-p">,</span> <span class="y-mi">15</span><span class="y-p">))</span>    <span class="y-c1"># (3.0, 5.0, 7.5)</span>
+<span class="y-nb">print</span><span class="y-p">(</span><span class="y-n">star_to_delta</span><span class="y-p">(</span><span class="y-mi">3</span><span class="y-p">,</span> <span class="y-mi">5</span><span class="y-p">,</span> <span class="y-mf">7.5</span><span class="y-p">))</span>     <span class="y-c1"># (10.0, 25.0, 15.0)</span></code></pre></div>
+<h2 id="11-zadachi"><span id="b-s14"></span>11. Задачи<a aria-label="Ссылка на раздел" class="hl" href="#11-zadachi">#</a></h2>
+<ol><li>
+Треугольник: <math><mrow><msub><mi>R</mi><mn>12</mn></msub><mo>=</mo><mn>20</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mn>23</mn></msub><mo>=</mo><mn>30</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mn>31</mn></msub><mo>=</mo><mn>50</mn></mrow></math> Ом. Найдите звезду.
+</li><li>
+Звезда: <math><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mn>4</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mn>3</mn></msub><mo>=</mo><mn>8</mn></mrow></math> Ом. Найдите треугольник.
+</li><li>
+Треугольник из трёх резисторов по 330 Ом. Какая звезда ему равна?
+</li><li>
+Мост, как на рис. 13.3.1: <math><mrow><msub><mi>R</mi><mrow><mi>А</mi><mi>Б</mi></mrow></msub><mo>=</mo><mn>6</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>А</mi><mi>В</mi></mrow></msub><mo>=</mo><mn>12</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>Б</mi><mi>В</mi></mrow></msub><mo>=</mo><mn>18</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>Б</mi><mi>Г</mi></mrow></msub><mo>=</mo><mn>9</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>В</mi><mi>Г</mi></mrow></msub><mo>=</mo><mn>6</mn></mrow></math> Ом, <math><mrow><mi>U</mi><mo>=</mo><mn>20</mn></mrow></math> В. Найдите <math><msub><mi>R</mi><mtext>экв</mtext></msub></math> и общий ток.
+</li><li>
+Для задачи 4 найдите ток в <math><msub><mi>R</mi><mrow><mi>Б</mi><mi>В</mi></mrow></msub></math> и его направление.
+</li><li>
+Мост: <math><mrow><msub><mi>R</mi><mrow><mi>А</mi><mi>Б</mi></mrow></msub><mo>=</mo><mn>100</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>Б</mi><mi>Г</mi></mrow></msub><mo>=</mo><mn>300</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>А</mi><mi>В</mi></mrow></msub><mo>=</mo><mn>200</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>В</mi><mi>Г</mi></mrow></msub><mo>=</mo><mn>600</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mrow><mi>Б</mi><mi>В</mi></mrow></msub><mo>=</mo><mn>470</mn></mrow></math> Ом. Найдите <math><msub><mi>R</mi><mtext>экв</mtext></msub></math> самым коротким путём.
+</li><li>
+Омметр между тремя выводами: 10, 10 и 10 Ом. Найдите равную звезду и равный треугольник.
+</li><li>
+В треугольнике из трёх резисторов по 30 Ом один оборвался. Какие сопротивления теперь между выводами?
+</li><li>
+В задаче 4 замените <math><msub><mi>R</mi><mrow><mi>Б</mi><mi>В</mi></mrow></msub></math> перемычкой (0 Ом). Каким станет <math><msub><mi>R</mi><mtext>экв</mtext></msub></math>?
+</li><li>
+Выведите сами формулу для <math><msub><mi>R</mi><mn>2</mn></msub></math> из трёх равенств раздела 3.
+</li></ol>
+<details class="answer"><summary>Ответ. К задачам</summary><div><ol><li>
+<math><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mn>10</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mn>6</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mn>3</mn></msub><mo>=</mo><mn>15</mn></mrow></math> Ом.
+</li><li>
+<math><mrow><msub><mi>R</mi><mn>12</mn></msub><mo>=</mo><mn>7</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mn>23</mn></msub><mo>=</mo><mn>28</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mn>31</mn></msub><mo>=</mo><mn>14</mn></mrow></math> Ом.
+</li><li>
+По 110 Ом.
+</li><li>
+<math><mrow><msub><mi>R</mi><mi>А</mi></msub><mo>=</mo><mn>2</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mi>Б</mi></msub><mo>=</mo><mn>3</mn></mrow></math>, <math><mrow><msub><mi>R</mi><mi>В</mi></msub><mo>=</mo><mn>6</mn></mrow></math> Ом; ветви по 12 Ом; <math><mrow><msub><mi>R</mi><mtext>экв</mtext></msub><mo>=</mo><mn>8</mn></mrow></math> Ом; <math><mrow><mi>I</mi><mo>=</mo><mn>2,5</mn></mrow></math> А.
+</li><li>
+<math><mrow><msub><mi>φ</mi><mi>Б</mi></msub><mo>=</mo><mn>11,25</mn></mrow></math> В, <math><mrow><msub><mi>φ</mi><mi>В</mi></msub><mo>=</mo><mn>7,5</mn></mrow></math> В; ток 0,208 А от Б к В.
+</li><li>
+Мост уравновешен: 400 и 800 Ом параллельно, 266,7 Ом.
+</li><li>
+Звезда по 5 Ом, треугольник по 15 Ом.
+</li><li>
+Обрыв между 1 и 2: там 60 Ом, на двух других парах по 30 Ом.
+</li><li>
+<math><mn>6</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>12</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>18</mn><mo>+</mo><mn>9</mn><mo lspace=".17em" rspace=".17em">⋅</mo><mn>6</mn><mo lspace="0" rspace="0" stretchy="false">/</mo><mn>15</mn></math><wbr/><math><mo form="infix">=</mo><mn>4</mn><mo>+</mo><mn>3,6</mn></math><wbr/><math><mo form="infix">=</mo><mn>7,6</mn></math> Ом.
+</li><li>
+Сложить первое и второе, вычесть третье, разделить на 2. Получится <math><mrow><msub><mi>R</mi><mn>12</mn></msub><msub><mi>R</mi><mn>23</mn></msub><mo lspace="0" rspace="0" stretchy="false">/</mo><mi>Σ</mi></mrow></math>.
+</li></ol></div></details>
+<h2 id="12-chastye-oshibki"><span id="b-s15"></span>12. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#12-chastye-oshibki">#</a></h2>
+<ul><li>
+<strong>Взяли не те два резистора.</strong> Для луча 1 нужны те, у кого в номере есть 1. Третий, напротив, попадает только в сумму.
+</li><li>
+<strong>Забыли новую точку 0.</strong> При переходе к звезде появляется ещё один узел, при переходе к треугольнику один узел исчезает.
+</li><li>
+<strong>Оставили старые резисторы.</strong> После замены треугольник из схемы удаляют, иначе он посчитан дважды.
+</li><li>
+<strong>Преобразовали то, что и так сворачивается.</strong> Сначала поищите обычные пары и проверьте, не уравновешен ли мост.
+</li></ul>
+<h2 id="13-istochniki"><span id="b-s16"></span>13. Источники<a aria-label="Ссылка на раздел" class="hl" href="#13-istochniki">#</a></h2>
+<ul><li>
+<a href="https://www.allaboutcircuits.com/textbook/direct-current/" rel="noopener noreferrer" target="_blank">Lessons in Electric Circuits, том 1</a>, глава 10, раздел про преобразование Δ-Y. На английском.
+</li><li>
+Бессонов Л. А. Теоретические основы электротехники. Электрические цепи. Раздел о преобразовании звезды в треугольник.
+</li></ul>
+<footer class="lf"><button type="button" class="done" data-done="m13/3.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m13/2.html"><small>Назад</small>Последовательное и параллельное соединение</a><a class="next" href="../m13/4.html"><small>Дальше</small>Законы Кирхгофа и баланс мощностей</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-shema-kotoruyu-ne-svernut">1. Схема, которую не свернуть</a></li><li class="l1"><a href="#2-chto-takoe-zvezda-i-treugolnik">2. Что такое звезда и треугольник</a></li><li class="l1"><a href="#3-otkuda-berutsya-formuly">3. Откуда берутся формулы</a></li><li class="l2"><a href="#iz-treugolnika-v-zvezdu">Из треугольника в звезду</a></li><li class="l2"><a href="#iz-zvezdy-v-treugolnik">Из звезды в треугольник</a></li><li class="l2"><a href="#odinakovye-rezistory">Одинаковые резисторы</a></li><li class="l1"><a href="#4-primer-1-most-cherez-treugolnik">4. Пример 1. Мост через треугольник</a></li><li class="l1"><a href="#5-primer-2-tot-zhe-most-cherez-zvezdu">5. Пример 2. Тот же мост через звезду</a></li><li class="l1"><a href="#6-kogda-preobrazovanie-ne-nuzhno-uravnoveshennyy-most">6. Когда преобразование не нужно: уравновешенный мост</a></li><li class="l1"><a href="#7-primer-3-chernyy-yaschik-s-tremya-vyvodami">7. Пример 3. Чёрный ящик с тремя выводами</a></li><li class="l1"><a href="#8-primer-4-obmotki-dvigatelya">8. Пример 4. Обмотки двигателя</a></li><li class="l1"><a href="#9-preobrazovanie-i-pereklyuchenie-ne-putayte">9. Преобразование и переключение: не путайте</a></li><li class="l1"><a href="#10-programma-dlya-proverki">10. Программа для проверки</a></li><li class="l1"><a href="#11-zadachi">11. Задачи</a></li><li class="l1"><a href="#12-chastye-oshibki">12. Частые ошибки</a></li><li class="l1"><a href="#13-istochniki">13. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

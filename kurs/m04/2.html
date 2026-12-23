@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.2 Планировщик, приоритеты и стек задачи · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="4.2 Планировщик, приоритеты и стек задачи">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">04 FreeRTOS и Zephyr</a><p>Уровень 1: основы</p><ol><li data-l="m04/1.html"><a href="../m04/1.html"><span>4.1</span>Зачем нужна RTOS и первые две задачи FreeRTOS</a></li><li data-l="m04/2.html"><a href="../m04/2.html" aria-current="page"><span>4.2</span>Планировщик, приоритеты и стек задачи</a></li><li data-l="m04/3.html"><a href="../m04/3.html"><span>4.3</span>Очереди: как задачи передают друг другу данные</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m04/4.html"><a href="../m04/4.html"><span>4.4</span>Прерывания, семафоры и мьютексы</a></li><li data-l="m04/5.html"><a href="../m04/5.html"><span>4.5</span>Таймеры, группы событий, память и сторож</a></li><li class="soon"><div><span>4.6</span>Прибор на FreeRTOS: BME280 и команды с терминала</div></li><li class="soon"><div><span>4.7</span>FreeRTOS на NUCLEO-G071RB и NUCLEO-H743ZI2</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>4.8</span>Ошибки FreeRTOS и как их искать</div></li><li class="soon"><div><span>4.9</span>Zephyr с нуля</div></li><li class="soon"><div><span>4.10</span>Тот же прибор на Zephyr и перенос между платами</div></li><li class="soon"><div><span>4.11</span>Какие ещё бывают RTOS и как выбрать</div></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">FreeRTOS и Zephyr</a><span>4.2</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>20 мин чтения</span></p>
+<h1>Планировщик, приоритеты и стек задачи</h1><dl class="pass"><div><dt>Перед уроком</dt><dd>Урок 1: вы запустили две задачи и знаете, чем <code>osDelay</code> отличается от <code>HAL_Delay</code></dd></div><div><dt>После урока</dt><dd>У вас есть монитор задач: он печатает в PuTTY загрузку процессора и запас стека каждой задачи</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#chemu-vy-nauchites">Чему вы научитесь</a></li><li class="l1"><a href="#1-tri-pravila-planirovschika">1. Три правила планировщика</a></li><li class="l1"><a href="#2-dve-zhadnye-zadachi">2. Две жадные задачи</a></li><li class="l1"><a href="#3-kak-vybirat-prioritety">3. Как выбирать приоритеты</a></li><li class="l1"><a href="#4-tochnyy-period-osdelay-protiv-osdelayuntil">4. Точный период: osDelay против osDelayUntil</a></li><li class="l1"><a href="#5-chto-takoe-stek-i-pereklyuchenie-konteksta">5. Что такое стек и переключение контекста</a></li><li class="l1"><a href="#6-skolko-steka-dat-zadache">6. Сколько стека дать задаче</a></li><li class="l1"><a href="#7-proekt-monitor-zadach">7. Проект: монитор задач</a></li><li class="l2"><a href="#chto-nastroit-v-cubemx">Что настроить в CubeMX</a></li><li class="l2"><a href="#kak-chitat-tablicu">Как читать таблицу</a></li><li class="l1"><a href="#8-proekt-lovim-perepolnenie-steka">8. Проект: ловим переполнение стека</a></li><li class="l1"><a href="#9-drugie-mikroshemy-g0-i-h7">9. Другие микросхемы: G0 и H7</a></li><li class="l1"><a href="#10-zadaniya">10. Задания</a></li><li class="l2"><a href="#otvety">Ответы</a></li><li class="l1"><a href="#11-chastye-oshibki">11. Частые ошибки</a></li><li class="l1"><a href="#12-chto-vy-teper-znaete">12. Что вы теперь знаете</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
+<h2 id="chemu-vy-nauchites">Чему вы научитесь<a aria-label="Ссылка на раздел" class="hl" href="#chemu-vy-nauchites">#</a></h2>
+<ul><li>
+Предсказывать, какая задача будет работать в любой момент.
+</li><li>
+Делать измерения строго каждые 100 мс, даже если сама работа длится по-разному.
+</li><li>
+Понимать, что лежит в стеке задачи и как его размер измерить, а не угадать.
+</li><li>
+Ловить переполнение стека. Это одна из самых частых причин загадочных зависаний.
+</li></ul>
+<aside class="co co-tip"><p><strong>Что проверено. </strong>Четыре проекта урока и ответы на задания собраны arm-none-eabi-gcc 13.2 и запущены в симуляторе Renode. Вывод, графики и снимок стека взяты из этих запусков.</p>
+<p><strong>Что не проверено.</strong> На настоящей плате и в самом CubeMX проекты не запускались.</p></aside>
+<h2 id="1-tri-pravila-planirovschika">1. Три правила планировщика<a aria-label="Ссылка на раздел" class="hl" href="#1-tri-pravila-planirovschika">#</a></h2>
+<ol><li>
+Работает самая важная задача из тех, что <strong>готовы</strong> (Ready).
+</li><li>
+Если готовых с одинаковым приоритетом несколько, они работают по очереди. Смена происходит на каждом тике, то есть раз в 1 мс.
+</li><li>
+Если не готов никто, работает задача IDLE.
+</li></ol>
+<p>Планировщик не крутится постоянно. Он включается только в нужные моменты:</p>
+<ul><li>
+пришёл тик;
+</li><li>
+задача сама уснула или стала чего-то ждать;
+</li><li>
+кто-то разбудил более важную задачу.
+</li></ul>
+<h2 id="2-dve-zhadnye-zadachi">2. Две жадные задачи<a aria-label="Ссылка на раздел" class="hl" href="#2-dve-zhadnye-zadachi">#</a></h2>
+<p>В проекте <code>L02a_time_slicing</code> две задачи вообще никогда не спят. Каждая только увеличивает свой счётчик:</p>
+<p><em>Файл </em><code>L02a_time_slicing/main.c</code><em>, задача A. Задача B такая же</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">StartTaskA</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">argument</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-k">for</span><span class="y-p">(;;)</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">counterA</span><span class="y-o">++</span><span class="y-p">;</span><span class="y-w">            </span><span class="y-cm">/* работает без остановки и никогда не засыпает */</span>
+<span class="y-w">  </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Приоритет у них одинаковый, поэтому срабатывает второе правило:</p>
+<figure><img alt="Квант времени равен одному тику" decoding="async" height="476" loading="lazy" src="../img/0ac85c4f6d1360.webp" style="max-width:min(100%,771px)" width="1530"/><figcaption><em>Квант времени равен одному тику</em></figcaption></figure>
+<p class="fnote"><em>Вывод программы, симулятор</em></p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>A: 8381066   B: 8382089
+A: 16761948   B: 16764179</code></pre></div>
+<p>Счётчики почти равны: время поделено честно. Это называется <strong>квантование времени</strong> (time slicing).</p>
+<aside class="co co-warn"><p><strong>Не рассчитывайте на порядок. </strong>Кто из равных задач начнёт первым и на каком месте её прервут, предсказать трудно. Если порядок важен, задачи должны договориться через очередь или семафор. Это темы уроков 3 и 4.</p></aside>
+<h2 id="3-kak-vybirat-prioritety">3. Как выбирать приоритеты<a aria-label="Ссылка на раздел" class="hl" href="#3-kak-vybirat-prioritety">#</a></h2>
+<p>В CMSIS-RTOS2 приоритеты имеют имена. Внутри это числа, и чем число больше, тем задача важнее:</p>
+<div class="tw"><table><thead><tr><th>Имя</th><th>Число</th><th>Для чего подходит</th></tr></thead><tbody><tr><td><code>osPriorityRealtime</code></td><td>48</td><td>то, что нельзя пропустить ни на миллисекунду</td></tr><tr><td><code>osPriorityHigh</code></td><td>40</td><td>приём данных, защита, остановка мотора</td></tr><tr><td><code>osPriorityAboveNormal</code></td><td>32</td><td>кнопки, короткие регулярные измерения</td></tr><tr><td><code>osPriorityNormal</code></td><td>24</td><td>обычная работа</td></tr><tr><td><code>osPriorityBelowNormal</code></td><td>16</td><td>вывод на экран, журнал</td></tr><tr><td><code>osPriorityLow</code></td><td>8</td><td>долгие расчёты, которые могут подождать</td></tr></tbody></table></div>
+<p>Правило для начала: <strong>чем быстрее нужно ответить и чем короче сама работа, тем выше приоритет</strong>. Важность для человека тут ни при чём. Долгий расчёт может быть главным в приборе, но приоритет у него должен быть низким, иначе он задушит остальных.</p>
+<aside class="co co-why"><p><strong>Не путайте с прерываниями. </strong>У задач FreeRTOS большее число значит «важнее». У прерываний Cortex-M наоборот: 0 самый важный. Любое прерывание важнее любой задачи.</p></aside>
+<p>Двух-трёх уровней обычно достаточно. Если у каждой из десяти задач свой приоритет, разобраться в поведении программы станет трудно.</p>
+<h2 id="4-tochnyy-period-osdelay-protiv-osdelayuntil">4. Точный период: osDelay против osDelayUntil<a aria-label="Ссылка на раздел" class="hl" href="#4-tochnyy-period-osdelay-protiv-osdelayuntil">#</a></h2>
+<p>Допустим, датчик нужно читать каждые 100 мс. Напрашивается такой код:</p>
+<p><em>Файл </em><code>L02b_delay_until/main.c</code><em>, способ 1</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Способ 1: поработали и уснули на 100 мс */</span>
+<span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">start</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">osKernelGetTickCount</span><span class="y-p">();</span>
+<span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">CYCLES</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-o">++</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-n">fake_measurement</span><span class="y-p">(</span><span class="y-n">i</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">osDelay</span><span class="y-p">(</span><span class="y-n">PERIOD_MS</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+<span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">took</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">osKernelGetTickCount</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">start</span><span class="y-p">;</span></code></pre></div>
+<p>Но <code>osDelay(100)</code> значит «100 мс <strong>после того, как работа закончена</strong>». Работа тоже занимает время, и каждый цикл получается длиннее.</p>
+<p><code>osDelayUntil</code> работает как будильник: ей говорят не «сколько спать», а «во сколько проснуться».</p>
+<p><em>Файл </em><code>L02b_delay_until/main.c</code><em>, способ 2</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Способ 2: заранее знаем, во сколько проснуться */</span>
+<span class="y-n">start</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">osKernelGetTickCount</span><span class="y-p">();</span>
+<span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">next</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">start</span><span class="y-p">;</span>
+<span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">CYCLES</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-o">++</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-n">fake_measurement</span><span class="y-p">(</span><span class="y-n">i</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">next</span><span class="y-w"> </span><span class="y-o">+=</span><span class="y-w"> </span><span class="y-n">PERIOD_MS</span><span class="y-p">;</span><span class="y-w">        </span><span class="y-cm">/* следующий «будильник»: старый плюс 100 */</span>
+<span class="y-w">  </span><span class="y-n">osDelayUntil</span><span class="y-p">(</span><span class="y-n">next</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+<span class="y-n">took</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">osKernelGetTickCount</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">start</span><span class="y-p">;</span></code></pre></div>
+<figure><img alt="Опоздание растёт, если использовать osDelay" decoding="async" height="561" loading="lazy" src="../img/0405bc54755dfb.webp" style="max-width:min(100%,771px)" width="1530"/><figcaption><em>Опоздание растёт, если использовать osDelay</em></figcaption></figure>
+<p class="fnote"><em>Вывод программы, симулятор</em></p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>osDelay:      20 cycles took 2240 ms
+osDelayUntil: 20 cycles took 2000 ms</code></pre></div>
+<p>За 20 измерений набежало 240 мс. Для мигания это не страшно. Для ПИД-регулятора, счётчика пройденного пути или записи звука это уже ошибка.</p>
+<aside class="co co-warn"><p><strong>Если работа не успела. </strong>Если работа заняла больше 100 мс, время «будильника» уже прошло. Тогда <code>osDelayUntil</code> не спит, а сразу возвращает ошибку <code>osErrorParameter</code>. Если так будет каждый раз, задача станет жадной и не отдаст процессор менее важным.</p></aside>
+<p>В родном FreeRTOS функция называется <code>vTaskDelayUntil</code>. Урок по ней есть у канала <a href="https://www.youtube.com/watch?v=PoGskwqXAKs" rel="noopener noreferrer" target="_blank">narod stream</a>: автор замечает, что вывод на экран и в порт добавляет к каждому циклу около 2 мс.</p>
+<h2 id="5-chto-takoe-stek-i-pereklyuchenie-konteksta">5. Что такое стек и переключение контекста<a aria-label="Ссылка на раздел" class="hl" href="#5-chto-takoe-stek-i-pereklyuchenie-konteksta">#</a></h2>
+<p>У каждой задачи есть своя память, <strong>стек</strong>. В ней лежат:</p>
+<ul><li>
+локальные переменные функций;
+</li><li>
+адреса, куда вернуться после вызова функции;
+</li><li>
+регистры процессора, пока задача стоит.
+</li></ul>
+<p>Последнее и позволяет остановить задачу в любом месте. Регистры это рабочие ячейки процессора: в них лежат числа, с которыми он прямо сейчас считает. Если их сохранить, а потом вернуть, задача ничего не заметит. Содержимое регистров и называют <strong>контекстом</strong>.</p>
+<figure><img alt="Переключение контекста на Cortex-M4" decoding="async" height="774" loading="lazy" src="../img/d4249b7bf3e305.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption><em>Переключение контекста на Cortex-M4</em></figcaption></figure>
+<p>Смена задачи занимает 17 слов в стеке. Если задача считает числа с точкой (<code>float</code>), добавятся ещё 34 слова для регистров FPU.</p>
+<p>Это быстро. Владимир Мединцев в <a href="https://www.youtube.com/watch?v=v22gkio58QE" rel="noopener noreferrer" target="_blank">части 4 своего курса</a> (с 14-й минуты) измерил логическим анализатором: на STM32F407 с частотой 72 МГц переход между задачами занял около 0,62 мкс, а обработка тика 1,8 мкс. При 1000 тиков в секунду это около 0,2 % времени процессора.</p>
+<aside class="co co-why"><p><strong>Для любопытных. </strong>Код переключения лежит в файле <code>port.c</code>, функция <code>xPortPendSVHandler</code>. Там всего около тридцати команд на ассемблере. Читать его сейчас не обязательно.</p></aside>
+<h2 id="6-skolko-steka-dat-zadache">6. Сколько стека дать задаче<a aria-label="Ссылка на раздел" class="hl" href="#6-skolko-steka-dat-zadache">#</a></h2>
+<p>Мало дать опасно: задача начнёт писать в чужую память. Много дать жалко: ОЗУ не бесконечное. К счастью, расход можно измерить.</p>
+<p>При создании задачи FreeRTOS заполняет её стек числом <code>A5</code>. Где число пропало, там стек побывал. Вот настоящий снимок памяти из проекта <code>L02d_stack_overflow</code>:</p>
+<figure><img alt="Снимок стека, прочитанный из памяти симулятора" decoding="async" height="833" loading="lazy" src="../img/bbcafa79d4f818.webp" style="max-width:min(100%,771px)" width="1530"/><figcaption><em>Снимок стека, прочитанный из памяти симулятора</em></figcaption></figure>
+<p>Функция <code>uxTaskGetStackHighWaterMark</code> считает нетронутые <code>A5</code> и возвращает <strong>самый маленький запас за всё время</strong>. На снимке это 67 слов, и программа печатает то же число.</p>
+<p>Обратите внимание: слово <code>74706564</code> на снимке это буквы <code>d</code>, <code>e</code>, <code>p</code>, <code>t</code>. Так в памяти выглядит строка, которую задача готовит к печати.</p>
+<aside class="co co-tip"><p><strong>Как действовать. </strong>1. Сначала дайте с запасом, например 256 слов.</p>
+<p>2. Погоняйте прибор во всех режимах: нажмите все кнопки, вызовите все ошибки.</p>
+<p>3. Посмотрите запас. Оставьте свободной примерно четверть стека, но не меньше 30–50 слов.</p></aside>
+<p>Больше всего места едят большие массивы внутри функций и <code>snprintf</code>. В проекте D первый же вызов <code>snprintf</code> снизил запас со 147 до 70 слов.</p>
+<h2 id="7-proekt-monitor-zadach">7. Проект: монитор задач<a aria-label="Ссылка на раздел" class="hl" href="#7-proekt-monitor-zadach">#</a></h2>
+<p>Соберём инструмент, который пригодится во всех следующих проектах. Раз в две секунды он печатает состояние всех задач.</p>
+<h3 id="chto-nastroit-v-cubemx">Что настроить в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#chto-nastroit-v-cubemx">#</a></h3>
+<ol><li>
+Возьмите проект из урока 1, сохраните под именем <code>L02c_monitor</code>.
+</li><li>
+<strong>Timers → TIM5</strong>: Clock Source <code>Internal Clock</code>, Prescaler <code>839</code>, Counter Period <code>4294967295</code>. Таймер будет считать с частотой 84 МГц / 840 = 100 кГц, один шаг равен 10 мкс.
+</li><li>
+<strong>FREERTOS → Config parameters</strong>: <code>GENERATE_RUN_TIME_STATS</code> включите, <code>USE_TRACE_FACILITY</code> оставьте включённым.
+</li><li>
+<strong>Tasks and Queues</strong>: добавьте <code>monTask</code> с приоритетом <code>osPriorityHigh</code> и стеком <code>384</code> слова.
+</li></ol>
+<p>Зачем нужен TIM5? Тик в 1 мс слишком груб: <code>ledTask</code> работает всего несколько микросекунд. Чтобы измерить такие кусочки, нужны часы поточнее.</p>
+<p><em>Файл </em><code>L02c_monitor/main.c</code><em>, часы для статистики</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Эти две функции FreeRTOS вызывает сама, чтобы мерить время работы задач. */</span>
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">configureTimerForRunTimeStats</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-n">HAL_TIM_Base_Start</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">htim5</span><span class="y-p">);</span><span class="y-w">           </span><span class="y-cm">/* запустить счётчик 100 кГц */</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">unsigned</span><span class="y-w"> </span><span class="y-kt">long</span><span class="y-w"> </span><span class="y-nf">getRunTimeCounterValue</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">__HAL_TIM_GET_COUNTER</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">htim5</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-cm">/* сколько шагов по 10 мкс прошло */</span>
+<span class="y-p">}</span></code></pre></div>
+<p>CubeMX создаёт пустые заготовки этих функций с пометкой <code>__weak</code>. Это значит: «если есть другая функция с таким именем, взять её». Поэтому конфликта не будет.</p>
+<p><em>Файл </em><code>L02c_monitor/main.c</code><em>, задача монитора</em></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">StartMonTask</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">argument</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-k">static</span><span class="y-w"> </span><span class="y-n">TaskStatus_t</span><span class="y-w"> </span><span class="y-n">list</span><span class="y-p">[</span><span class="y-n">MAX_TASKS</span><span class="y-p">];</span><span class="y-w">     </span><span class="y-cm">/* static: таблица большая, в стек её не кладём */</span>
+<span class="y-w">  </span><span class="y-k">static</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-n">state_name</span><span class="y-p">[]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"XRBSD"</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-cm">/* Running, Ready, Blocked, Suspended, Deleted */</span>
+<span class="y-w">  </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-n">line</span><span class="y-p">[</span><span class="y-mi">80</span><span class="y-p">];</span>
+<span class="y-w">  </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">total</span><span class="y-p">;</span>
+
+<span class="y-w">  </span><span class="y-k">for</span><span class="y-p">(;;)</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">osDelay</span><span class="y-p">(</span><span class="y-mi">2000</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">UBaseType_t</span><span class="y-w"> </span><span class="y-n">n</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">uxTaskGetSystemState</span><span class="y-p">(</span><span class="y-n">list</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">MAX_TASKS</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">total</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-n">uart_print</span><span class="y-p">(</span><span class="y-s">"</span><span class="y-se">\r\n</span><span class="y-s">name         state prio  cpu%  stack free, words</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">UBaseType_t</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">n</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-o">++</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">      </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">promille</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-p">)((</span><span class="y-kt">uint64_t</span><span class="y-p">)</span><span class="y-n">list</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">].</span><span class="y-n">ulRunTimeCounter</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-mi">1000</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-n">total</span><span class="y-p">);</span>
+<span class="y-w">      </span><span class="y-n">snprintf</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-s">"%-12s   %c   %3lu  %2lu.%lu  %5u</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">,</span>
+<span class="y-w">               </span><span class="y-n">list</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">].</span><span class="y-n">pcTaskName</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">state_name</span><span class="y-p">[</span><span class="y-n">list</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">].</span><span class="y-n">eCurrentState</span><span class="y-p">],</span>
+<span class="y-w">               </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-w"> </span><span class="y-kt">long</span><span class="y-p">)</span><span class="y-n">list</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">].</span><span class="y-n">uxCurrentPriority</span><span class="y-p">,</span>
+<span class="y-w">               </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-w"> </span><span class="y-kt">long</span><span class="y-p">)(</span><span class="y-n">promille</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">10</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-w"> </span><span class="y-kt">long</span><span class="y-p">)(</span><span class="y-n">promille</span><span class="y-w"> </span><span class="y-o">%</span><span class="y-w"> </span><span class="y-mi">10</span><span class="y-p">),</span>
+<span class="y-w">               </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-p">)</span><span class="y-n">list</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">].</span><span class="y-n">usStackHighWaterMark</span><span class="y-p">);</span>
+<span class="y-w">      </span><span class="y-n">uart_print</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">  </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<figure><img alt="Монитор задач в PuTTY (версия для Linux), прошивка работает в симуляторе" decoding="async" height="376" loading="lazy" src="../img/f3fe448cd99cf2.webp" style="max-width:min(100%,589px)" width="635"/><figcaption><em>Монитор задач в PuTTY (версия для Linux), прошивка работает в симуляторе</em></figcaption></figure>
+<h3 id="kak-chitat-tablicu">Как читать таблицу<a aria-label="Ссылка на раздел" class="hl" href="#kak-chitat-tablicu">#</a></h3>
+<ul><li>
+<strong>state</strong>: <code>X</code> работает, <code>R</code> готова, <code>B</code> ждёт. <code>monTask</code> всегда <code>X</code>, ведь в этот момент печатает именно она. <code>ledTask</code> показана как <code>R</code>, потому что просыпается в те же миллисекунды, что и монитор, и ждёт, пока он закончит.
+</li><li>
+<strong>cpu%</strong>: доля времени с момента запуска. <code>workTask</code> забрала 39 %, а IDLE 61 %. Значит, процессор больше половины времени свободен.
+</li><li>
+<strong>stack free</strong>: запас стека в словах. У <code>monTask</code> он упал с 329 до 250, когда она впервые вызвала <code>snprintf</code>.
+</li><li>
+<strong>Tmr Svc</strong>: служебная задача программных таймеров, о ней в уроке 5.
+</li></ul>
+<aside class="co co-warn"><p><strong>Проценты считаются с начала работы. </strong>Счётчик 100 кГц переполнится примерно через 12 часов, и проценты станут неверными. Для отладки этого достаточно.</p></aside>
+<p>В CubeIDE похожую таблицу можно увидеть и без кода: остановите программу в отладчике и откройте <strong>Window → Show View → FreeRTOS → FreeRTOS Task List</strong>. Это показывает <a href="https://www.youtube.com/watch?v=zY_I6GZffos" rel="noopener noreferrer" target="_blank">STM32World в ролике 28</a> (с 7-й минуты). Там же автор находит задачу, у которой осталось всего 12 единиц стека, и увеличивает его со 128 до 196 слов.</p>
+<h2 id="8-proekt-lovim-perepolnenie-steka">8. Проект: ловим переполнение стека<a aria-label="Ссылка на раздел" class="hl" href="#8-proekt-lovim-perepolnenie-steka">#</a></h2>
+<p>В <code>L02d_stack_overflow</code> задача нарочно тратит всё больше стека. FreeRTOS умеет это замечать:</p>
+<ol><li>
+<strong>FREERTOS → Config parameters → CHECK_FOR_STACK_OVERFLOW</strong> поставьте <code>Option2</code>.
+</li><li>
+CubeMX создаст в файле <code>freertos.c</code> пустую функцию <code>vApplicationStackOverflowHook</code>. Впишите тело туда или сотрите её там и оставьте свою в <code>main.c</code>. Две функции с одним именем не соберутся.
+</li></ol>
+<p><em>Файл </em><code>L02d_stack_overflow/main.c</code></p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Эту функцию FreeRTOS вызывает, когда поймала переполнение стека */</span>
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">vApplicationStackOverflowHook</span><span class="y-p">(</span><span class="y-n">TaskHandle_t</span><span class="y-w"> </span><span class="y-n">xTask</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">pcTaskName</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-n">uart_print</span><span class="y-p">(</span><span class="y-s">"!!! STACK OVERFLOW in task: "</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">uart_print</span><span class="y-p">(</span><span class="y-n">pcTaskName</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">uart_print</span><span class="y-p">(</span><span class="y-s">"</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">taskDISABLE_INTERRUPTS</span><span class="y-p">();</span>
+<span class="y-w">  </span><span class="y-k">for</span><span class="y-p">(;;)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w">                 </span><span class="y-cm">/* дальше работать нельзя: память уже испорчена */</span>
+<span class="y-p">}</span></code></pre></div>
+<figure><img alt="Запас тает, потом FreeRTOS называет виновника" decoding="async" height="288" loading="lazy" src="../img/0e8703f65f1cec.webp" style="max-width:min(100%,589px)" width="635"/><figcaption><em>Запас тает, потом FreeRTOS называет виновника</em></figcaption></figure>
+<p>Каждый шаг съедает 20 слов. На девятом запас стал нулевым, и при следующей смене задачи FreeRTOS это заметила.</p>
+<aside class="co co-err"><p><strong>Проверка не всесильна. </strong>FreeRTOS смотрит на стек только в момент смены задачи. К этому времени чужая память уже испорчена, поэтому продолжать работу нельзя. Проверку включайте на время отладки, а запас всё равно измеряйте.</p></aside>
+<h2 id="9-drugie-mikroshemy-g0-i-h7">9. Другие микросхемы: G0 и H7<a aria-label="Ссылка на раздел" class="hl" href="#9-drugie-mikroshemy-g0-i-h7">#</a></h2>
+<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>FPU (числа с точкой)</td><td>есть, <code>float</code></td><td>нет</td><td>есть, <code>float</code> и <code>double</code></td></tr><tr><td>32-битный таймер для статистики</td><td>TIM5 или TIM2</td><td>TIM2</td><td>TIM5 или TIM2</td></tr><tr><td>Куча FreeRTOS для начала</td><td>15 КБ</td><td>8–10 КБ</td><td>сколько нужно</td></tr></tbody></table></div>
+<ul><li>
+<strong>G0.</strong> Памяти 36 КБ, поэтому измерять стек здесь важнее всего. <code>snprintf</code> с её аппетитом лучше вызывать только в одной задаче.
+</li><li>
+<strong>H7.</strong> Правила те же. Задачи с вычислениями в <code>float</code> и <code>double</code> получают больше стека.
+</li></ul>
+<h2 id="10-zadaniya">10. Задания<a aria-label="Ссылка на раздел" class="hl" href="#10-zadaniya">#</a></h2>
+<ol><li>
+<strong>Простое.</strong> В проекте A поставьте <code>taskA</code> приоритет <code>osPriorityBelowNormal</code>. Что напечатает программа?
+</li><li>
+<strong>Среднее.</strong> В проекте C расчёт длится около 522 мс, пауза 1000 мс. Какую паузу поставить, чтобы <code>workTask</code> занимала примерно 75 % времени?
+</li><li>
+<strong>Сложнее.</strong> В проекте D увеличьте стек со 192 до 256 слов. Предскажите, на каком шаге теперь случится переполнение.
+</li></ol>
+<h3 id="otvety">Ответы<a aria-label="Ссылка на раздел" class="hl" href="#otvety">#</a></h3>
+<ol><li>
+<code>A: 0</code>. Задача B никогда не засыпает, а она важнее. <code>taskA</code> не получает ни одного тика. Это голодание из урока 1.
+</li><li>
+Работа должна занимать три части из четырёх, значит пауза втрое короче работы: 522 / 3 = 174 мс. В симуляторе вышло 76,8 %. На плате расчёт длится другое время, поэтому и пауза будет другой.
+</li><li>
+Добавили 64 слова, шаг съедает 20, значит хватит ещё на три шага: 9 + 3 = 12. В симуляторе переполнение случилось ровно на двенадцатом.
+</li></ol>
+<h2 id="11-chastye-oshibki">11. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#11-chastye-oshibki">#</a></h2>
+<div class="tw"><table><thead><tr><th>Что видно</th><th>Причина</th><th>Что сделать</th></tr></thead><tbody><tr><td>Зависает в случайных местах, чаще после добавления <code>printf</code></td><td>Переполнен стек</td><td>Включить <code>CHECK_FOR_STACK_OVERFLOW</code>, измерить запас</td></tr><tr><td>Менее важная задача не работает совсем</td><td>Более важная никогда не ждёт</td><td>Добавить ожидание, пересмотреть приоритеты</td></tr><tr><td>Период измерений «плывёт»</td><td><code>osDelay</code> вместо <code>osDelayUntil</code></td><td>Использовать <code>osDelayUntil</code></td></tr><tr><td>Ошибка <code>multiple definition of vApplicationStackOverflowHook</code></td><td>Функция есть и в <code>freertos.c</code>, и в <code>main.c</code></td><td>Оставить одну</td></tr><tr><td>В таблице у всех 0 %</td><td>Таймер статистики не запущен</td><td>Проверить <code>configureTimerForRunTimeStats</code></td></tr></tbody></table></div>
+<h2 id="12-chto-vy-teper-znaete">12. Что вы теперь знаете<a aria-label="Ссылка на раздел" class="hl" href="#12-chto-vy-teper-znaete">#</a></h2>
+<ul><li>
+Работает самая важная из готовых задач, равные делят время по 1 мс.
+</li><li>
+<code>osDelayUntil</code> держит точный период, <code>osDelay</code> нет.
+</li><li>
+Стек задачи измеряют функцией <code>uxTaskGetStackHighWaterMark</code>, а не угадывают.
+</li></ul>
+<p>Дальше: <strong>урок 3</strong>. Как задачи передают друг другу данные через очередь и почему общая переменная это опасно.</p>
+<h2 id="istochniki">Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
+<ul><li>
+Владимир Мединцев, <a href="https://www.youtube.com/watch?v=v22gkio58QE" rel="noopener noreferrer" target="_blank">FreeRTOS, часть 4, практика управления задачами</a>, на русском, с логическим анализатором.
+</li><li>
+narod stream, <a href="https://www.youtube.com/watch?v=PoGskwqXAKs" rel="noopener noreferrer" target="_blank">Урок 114, DelayUntil</a>, на русском.
+</li><li>
+STM32World, <a href="https://www.youtube.com/watch?v=zY_I6GZffos" rel="noopener noreferrer" target="_blank">Tutorial #28, FreeRTOS Runtime Statistics</a>, на английском.
+</li><li>
+DigiKey, <a href="https://www.youtube.com/watch?v=95yUbClyf3E" rel="noopener noreferrer" target="_blank">Introduction to RTOS, часть 3</a> и <a href="https://www.youtube.com/watch?v=Qske3yZRW5I" rel="noopener noreferrer" target="_blank">часть 4</a>, на английском.
+</li><li>
+Книга <a href="https://github.com/FreeRTOS/FreeRTOS-Kernel-Book" rel="noopener noreferrer" target="_blank">Mastering the FreeRTOS Real Time Kernel</a>, глава 4 и глава 13 про стек.
+</li></ul>
+<p>Видео разобраны по субтитрам, без картинки. Факты сверены с исходным кодом FreeRTOS 10.3.1.</p>
+<footer class="lf"><button type="button" class="done" data-done="m04/2.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m04/1.html"><small>Назад</small>Зачем нужна RTOS и первые две задачи FreeRTOS</a><a class="next" href="../m04/3.html"><small>Дальше</small>Очереди: как задачи передают друг другу данные</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#chemu-vy-nauchites">Чему вы научитесь</a></li><li class="l1"><a href="#1-tri-pravila-planirovschika">1. Три правила планировщика</a></li><li class="l1"><a href="#2-dve-zhadnye-zadachi">2. Две жадные задачи</a></li><li class="l1"><a href="#3-kak-vybirat-prioritety">3. Как выбирать приоритеты</a></li><li class="l1"><a href="#4-tochnyy-period-osdelay-protiv-osdelayuntil">4. Точный период: osDelay против osDelayUntil</a></li><li class="l1"><a href="#5-chto-takoe-stek-i-pereklyuchenie-konteksta">5. Что такое стек и переключение контекста</a></li><li class="l1"><a href="#6-skolko-steka-dat-zadache">6. Сколько стека дать задаче</a></li><li class="l1"><a href="#7-proekt-monitor-zadach">7. Проект: монитор задач</a></li><li class="l2"><a href="#chto-nastroit-v-cubemx">Что настроить в CubeMX</a></li><li class="l2"><a href="#kak-chitat-tablicu">Как читать таблицу</a></li><li class="l1"><a href="#8-proekt-lovim-perepolnenie-steka">8. Проект: ловим переполнение стека</a></li><li class="l1"><a href="#9-drugie-mikroshemy-g0-i-h7">9. Другие микросхемы: G0 и H7</a></li><li class="l1"><a href="#10-zadaniya">10. Задания</a></li><li class="l2"><a href="#otvety">Ответы</a></li><li class="l1"><a href="#11-chastye-oshibki">11. Частые ошибки</a></li><li class="l1"><a href="#12-chto-vy-teper-znaete">12. Что вы теперь знаете</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.1 Установка программ и знакомство с платой · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="1.1 Установка программ и знакомство с платой">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">01 База</a><p>Уровень 1: основы</p><ol><li data-l="m01/1.html"><a href="../m01/1.html" aria-current="page"><span>1.1</span>Установка программ и знакомство с платой</a></li><li data-l="m01/2.html"><a href="../m01/2.html"><span>1.2</span>Как устроен микроконтроллер</a></li><li data-l="m01/3.html"><a href="../m01/3.html"><span>1.3</span>Язык C, часть 1</a></li><li class="soon"><div><span>1.4</span>Первый проект: CubeMX и CubeIDE</div></li><li class="soon"><div><span>1.5</span>Язык C, часть 2: массивы, указатели, структуры, биты, volatile</div></li><li class="soon"><div><span>1.6</span>Первая отладка</div></li><li class="soon"><div><span>1.7</span>Мини-проект без HAL_Delay: конечный автомат и HAL_GetTick</div></li></ol><p>Уровень 2: практика</p><ol><li class="soon"><div><span>1.8</span>Семейства G0, F4, H7: выбор микросхемы и перенос проекта</div></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">База</a><span>1.1</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>25 мин чтения</span></p>
+<h1>Установка программ и знакомство с платой</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Ничего</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE. В конце есть раздел про NUCLEO-G071RB и NUCLEO-H743ZI2</dd></div><div><dt>Что получится</dt><dd>Программы установлены, компьютер видит плату, в ней работает проверочная прошивка, её сообщения видны в PuTTY</dd></div><div><dt>Файлы урока</dt><dd>Папка <code>01_База\Код\Урок_01</code>: готовые прошивки для трёх плат и их исходный код</dd></div><div><dt>Что проверено</dt><dd>Прошивки собраны и запущены в симуляторе Renode. На настоящей плате они не запускались</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#chto-my-sdelaem-i-zachem">Что мы сделаем и зачем</a></li><li class="l1"><a href="#kak-svyazany-programmy-i-plata">Как связаны программы и плата</a></li><li class="l1"><a href="#chto-uzhe-stoit-na-vashem-kompyutere">Что уже может стоять на компьютере</a></li><li class="l1"><a href="#ustanovka">Установка</a></li><li class="l2"><a href="#shag-0-papka-dlya-proektov">Шаг 0. Папка для проектов</a></li><li class="l2"><a href="#shag-1-stm32cubemx">Шаг 1. STM32CubeMX</a></li><li class="l2"><a href="#shag-2-stm32cubeide">Шаг 2. STM32CubeIDE</a></li><li class="l2"><a href="#shag-3-paket-dlya-serii-f4">Шаг 3. Пакет для серии F4</a></li><li class="l2"><a href="#shag-4-putty">Шаг 4. PuTTY</a></li><li class="l2"><a href="#shag-5-stm32cubeprogrammer-po-zhelaniyu">Шаг 5. STM32CubeProgrammer, по желанию</a></li><li class="l1"><a href="#znakomstvo-s-platoy">Знакомство с платой</a></li><li class="l1"><a href="#pervoe-podklyuchenie">Первое подключение</a></li><li class="l1"><a href="#proverochnaya-proshivka">Проверочная прошивка</a></li><li class="l2"><a href="#otkryvaem-putty">Открываем PuTTY</a></li><li class="l2"><a href="#chto-vnutri-etoy-proshivki">Что внутри этой прошивки</a></li><li class="l1"><a href="#esli-platy-esche-net">Если платы ещё нет</a></li><li class="l1"><a href="#chto-menyaetsya-na-g071rb-i-h743zi2">Что меняется на G071RB и H743ZI2</a></li><li class="l1"><a href="#chastye-oshibki">Частые ошибки</a></li><li class="l1"><a href="#zadaniya">Задания</a></li><li class="l1"><a href="#proverte-sebya">Проверьте себя</a></li><li class="l1"><a href="#chto-dalshe">Что дальше</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
+<h2 id="chto-my-sdelaem-i-zachem"><span id="b-s1"></span>Что мы сделаем и зачем<a aria-label="Ссылка на раздел" class="hl" href="#chto-my-sdelaem-i-zachem">#</a></h2>
+<p>Микроконтроллер – это маленький компьютер в одной микросхеме. Внутри у него есть процессор, память и выводы, к которым подключают светодиоды, кнопки, датчики и моторы. STM32 – семейство таких микросхем фирмы STMicroelectronics, коротко ST. Основная плата курса называется NUCLEO-F446RE, на ней стоит микроконтроллер STM32F446RE.</p>
+<p>В первом уроке вы ещё не пишете программу. Сначала проверим всё, от чего она будет зависеть: установленные программы, кабель, драйвер и саму плату. Вы запишете в плату готовую прошивку и прочитаете её ответ на экране компьютера. Если потом не заработает ваша собственная программа, вы будете точно знать, что плата и кабель исправны, и станете искать ошибку в коде.</p>
+<h2 id="kak-svyazany-programmy-i-plata"><span id="b-s2"></span>Как связаны программы и плата<a aria-label="Ссылка на раздел" class="hl" href="#kak-svyazany-programmy-i-plata">#</a></h2>
+<p>Программу для микроконтроллера пишут на обычном компьютере. У платы нет ни экрана, ни клавиатуры, поэтому в работе участвуют несколько программ и одна вспомогательная микросхема. Кто за что отвечает, показано на рис. 1.1.</p>
+<figure><img alt="Путь программы от компьютера до микроконтроллера и путь текста обратно" decoding="async" height="930" loading="lazy" src="../img/7493eee0ed000e.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 1.1. Путь программы от компьютера до микроконтроллера и путь текста обратно</figcaption></figure>
+<p>Пройдём по стрелкам.</p>
+<ol><li>
+В STM32CubeMX вы выбираете плату и отмечаете, к какому выводу что подключено. CubeMX создаёт заготовку проекта: папку с файлами на языке C.
+</li><li>
+В STM32CubeIDE вы дописываете в заготовку свой код и запускаете сборку. Получается прошивка, то есть файл с командами для процессора. По кабелю USB она уходит в плату.
+</li><li>
+На плате прошивку принимает микросхема ST-LINK и записывает её в память микроконтроллера. Эта память называется Flash. Она не стирается без питания, поэтому программа останется в плате и после выключения.
+</li><li>
+Работающая программа может отправлять текст. Он идёт через ту же ST-LINK по тому же кабелю, а показывает его PuTTY.
+</li></ol>
+<p class="tcap">Таблица 1.1. Слова, которые понадобятся с первого дня</p>
+<div class="tw"><table><thead><tr><th>Слово</th><th>Что оно значит</th></tr></thead><tbody><tr><td>Сборка</td><td>Превращение текста на языке C в прошивку. Её делает CubeIDE</td></tr><tr><td>Прошивка</td><td>Готовая программа в виде файла <code>.elf</code>, <code>.hex</code> или <code>.bin</code></td></tr><tr><td>Прошить</td><td>Записать прошивку в память микроконтроллера</td></tr><tr><td>Отладка</td><td>Запуск программы по шагам, когда можно остановиться и посмотреть переменные</td></tr><tr><td>Драйвер</td><td>Небольшая программа, которая учит Windows общаться с устройством</td></tr><tr><td>COM-порт</td><td>Канал, по которому компьютер и плата обмениваются байтами</td></tr><tr><td>HAL</td><td>Библиотека ST с готовыми функциями: включить вывод, отправить текст, подождать</td></tr><tr><td>Пакет STM32Cube</td><td>Набор файлов ST для одной серии микросхем: HAL, описания чипов, примеры</td></tr></tbody></table></div>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему программ несколько, а не одна</p><p>До конца 2025 года CubeMX была встроена в CubeIDE. Начиная с версии CubeIDE 2.0 это две отдельные программы. В старых видео и статьях автор открывает файл <code>.ioc</code> прямо в CubeIDE и настраивает выводы там. У вас это происходит в отдельном окне CubeMX, а всё остальное делается так же.</p>
+<p>PuTTY не связана с ST. Это обычная программа-терминал: она открывает COM-порт и показывает всё, что в него пришло.</p></aside>
+<h2 id="chto-uzhe-stoit-na-vashem-kompyutere"><span id="b-s3"></span>Что уже может стоять на компьютере<a aria-label="Ссылка на раздел" class="hl" href="#chto-uzhe-stoit-na-vashem-kompyutere">#</a></h2><p>Откройте «Параметры» Windows, раздел «Приложения», и поищите STM32CubeIDE, STM32CubeMX и PuTTY. Что уже стоит, заново ставить не нужно. Пакеты для серий F4, G0 и H7 показывает сама CubeMX: Help, затем Manage embedded software packages.</p>
+
+
+
+
+<aside class="co co-err"><p class="co-t">Частая ошибка. Две CubeIDE на одном компьютере</p><p>Файл <code>.ioc</code> хранит настройки CubeMX. Если дважды щёлкнуть по нему, Windows может открыть старую CubeIDE 1.10.1, у которой внутри своя старая CubeMX. Щёлкните по файлу правой кнопкой, выберите «Открыть с помощью», затем STM32CubeMX и поставьте галочку «Всегда».</p></aside>
+<h2 id="ustanovka"><span id="b-s4"></span>Установка<a aria-label="Ссылка на раздел" class="hl" href="#ustanovka">#</a></h2>
+<h3 id="shag-0-papka-dlya-proektov">Шаг 0. Папка для проектов<a aria-label="Ссылка на раздел" class="hl" href="#shag-0-papka-dlya-proektov">#</a></h3>
+<p>Создайте в Проводнике папку <code>D:\STM32</code>. В ней будут жить все ваши рабочие проекты. Уроки остаются в папке курса.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему нельзя работать прямо в папке курса</p><p>В этой папке есть русские буквы: <code>01_База</code>, <code>03_Периферия_и_связь</code>. ST прямо пишет в руководстве UM2553, что имя рабочего пространства, имя проекта и путь к рабочему пространству должны состоять только из символов ASCII. Это латинские буквы, цифры и простые знаки. С русскими буквами сборка может сломаться, причём сообщение об ошибке будет совсем о другом. Пробелы в именах тоже лучше заменять подчёркиванием.</p></aside>
+<h3 id="shag-1-stm32cubemx">Шаг 1. STM32CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#shag-1-stm32cubemx">#</a></h3>
+<ol><li>
+Откройте страницу <a href="https://www.st.com/stm32cubemx" rel="noopener noreferrer" target="_blank">st.com/stm32cubemx</a> и нажмите Get Software.
+</li><li>
+В строке STM32CubeMX-Win нажмите Get software. Сайт попросит принять лицензию и войти в учётную запись myST. Она бесплатная. Иногда вместо загрузки появляется форма запроса. Тогда ссылка придёт на почту, ST обещает ответ за 48 часов. VPN на это время выключите, иначе запрос не примут.
+</li><li>
+Распакуйте архив и запустите <code>SetupSTM32CubeMX-версия-Win.exe</code>.
+</li><li>
+Установщик спросит, для кого ставить программу. Вариант «Install for me only» положит её в скрытую папку внутри вашего профиля, «Install for all users» – в <code>C:\Program Files\STMicroelectronics\STM32Cube\STM32CubeMX</code>. Подходит любой. Второй удобнее, если имя пользователя Windows написано по-русски.
+</li><li>
+Дальше везде Next.
+</li></ol>
+<h3 id="shag-2-stm32cubeide">Шаг 2. STM32CubeIDE<a aria-label="Ссылка на раздел" class="hl" href="#shag-2-stm32cubeide">#</a></h3>
+<ol><li>
+Откройте <a href="https://www.st.com/stm32cubeide" rel="noopener noreferrer" target="_blank">st.com/stm32cubeide</a> и скачайте вариант для Windows.
+</li><li>
+Запустите установщик. Нужны права администратора.
+</li><li>
+Папку лучше оставить короткой, например <code>C:\ST\STM32CubeIDE_2.2.0</code>. У Windows есть ограничение на длину пути, а внутри проектов вложенных папок много.
+</li><li>
+В списке компонентов оставьте драйверы ST-LINK. Драйверы SEGGER J-Link для плат Nucleo не нужны.
+</li></ol>
+<h3 id="shag-3-paket-dlya-serii-f4">Шаг 3. Пакет для серии F4<a aria-label="Ссылка на раздел" class="hl" href="#shag-3-paket-dlya-serii-f4">#</a></h3>
+<p>CubeMX сама по себе не содержит библиотек. Она берёт их из пакета для нужной серии и копирует в ваш проект. Пакет для F4 называется STM32CubeF4.</p>
+<ol><li>
+Откройте CubeMX.
+</li><li>
+Выберите Help, затем Manage embedded software packages.
+</li><li>
+В списке раскройте STM32F4 и поставьте галочку у самой новой версии. На декабрь 2026 года это 1.29.0.
+</li><li>
+Нажмите Install Now и дождитесь окончания загрузки. Пакет большой.
+</li></ol>
+<p>Если CubeMX попросит войти в myST, войдите. В старых версиях без этого пакет не скачать, в новых (начиная с 6.17) вход из программы убрали.</p>
+<aside class="co co-tip"><p class="co-t">Совет. Если загрузка обрывается</p><p>Скачайте архив STM32CubeF4 в браузере со страницы <a href="https://www.st.com/en/embedded-software/stm32cubef4.html" rel="noopener noreferrer" target="_blank">st.com/en/embedded-software/stm32cubef4.html</a>. Потом в том же окне CubeMX нажмите From Local и укажите этот архив.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Кнопка Download ZIP на GitHub</p><p>ST выкладывает пакеты и на GitHub. Но кнопка Download ZIP даёт неполный архив: библиотека HAL лежит в отдельных вложенных репозиториях, и в архив они не попадают.</p></aside>
+<h3 id="shag-4-putty">Шаг 4. PuTTY<a aria-label="Ссылка на раздел" class="hl" href="#shag-4-putty">#</a></h3>
+<p>Скачивайте только с сайта автора: <a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html" rel="noopener noreferrer" target="_blank">chiark.greenend.org.uk/~sgtatham/putty/latest.html</a>. Нужен установщик MSI, 64-bit x86. Последняя версия на декабрь 2026 года – 0.85.</p>
+<h3 id="shag-5-stm32cubeprogrammer-po-zhelaniyu">Шаг 5. STM32CubeProgrammer, по желанию<a aria-label="Ссылка на раздел" class="hl" href="#shag-5-stm32cubeprogrammer-po-zhelaniyu">#</a></h3>
+<p>Это отдельная программа для чтения, стирания и записи памяти микроконтроллера. CubeIDE уже носит её внутри себя, поэтому для уроков ставить её не обязательно. Она пригодится, когда плата перестанет отвечать отладчику. Такой случай разобран в уроке 6. Страница: <a href="https://www.st.com/stm32cubeprog" rel="noopener noreferrer" target="_blank">st.com/stm32cubeprog</a>.</p>
+<h2 id="znakomstvo-s-platoy"><span id="b-s11"></span>Знакомство с платой<a aria-label="Ссылка на раздел" class="hl" href="#znakomstvo-s-platoy">#</a></h2>
+<p>Возьмите плату так, чтобы разъём USB был вверху. На рис. 1.2 она снята под углом, на рис. 1.3 нарисована сверху. Номера на обеих картинках одинаковые.</p>
+<figure id="p-1b4aa065"><img alt="Плата NUCLEO-F446RE. Номера расшифрованы на следующем рисунке" decoding="async" height="1022" loading="lazy" src="../img/1b4aa0653d6894.webp" style="max-width:min(100%,476px)" width="1076"/><figcaption>Рис. 1.2. Плата NUCLEO-F446RE. Номера расшифрованы на следующем рисунке<br/>Источник: <a href="https://docs.zephyrproject.org/latest/boards/st/nucleo_f446re/doc/index.html" rel="noopener noreferrer" target="_blank">документация Zephyr Project, номера добавлены</a>, Apache-2.0</figcaption></figure>
+<figure><img alt="Что где находится. Рисунок упрощённый, мелкие детали пропущены" decoding="async" height="1164" loading="lazy" src="../img/5acf34e991694a.webp" style="max-width:min(100%,707px)" width="1800"/><figcaption>Рис. 1.3. Что где находится. Рисунок упрощённый, мелкие детали пропущены</figcaption></figure>
+<p>Плата состоит из двух частей, между ними прорези.</p>
+<ul><li>
+Верхняя часть – программатор ST-LINK. На нём стоит свой микроконтроллер с готовой программой от ST. Вы его не программируете.
+</li><li>
+Нижняя часть – то, с чем вы работаете: STM32F446RE, его кнопка, светодиод и разъёмы.
+</li></ul>
+<p>Когда в уроках написано «микроконтроллер», речь всегда о нижней микросхеме.</p>
+<p class="tcap">Таблица 1.3. Детали платы</p>
+<div class="tw"><table><thead><tr><th>№</th><th>Название на плате</th><th>Для чего</th></tr></thead><tbody><tr><td>1</td><td>CN1</td><td>Разъём USB Mini-B. Через него идут питание, прошивка и текст</td></tr><tr><td>2</td><td>LD1</td><td>Показывает связь ST-LINK с компьютером</td></tr><tr><td>3</td><td>CN2</td><td>Две перемычки соединяют ST-LINK с нижней микросхемой</td></tr><tr><td>4</td><td>U2</td><td>Микросхема ST-LINK</td></tr><tr><td>5</td><td>B1, USER</td><td>Синяя кнопка. Её читает ваша программа, вывод PC13</td></tr><tr><td>6</td><td>B2, RESET</td><td>Чёрная кнопка. Перезапускает программу с начала</td></tr><tr><td>7</td><td>LD2</td><td>Зелёный светодиод. Им управляет ваша программа, вывод PA5</td></tr><tr><td>8</td><td>LD3</td><td>Красный. Горит, когда микроконтроллер получает питание</td></tr><tr><td>9</td><td>JP5</td><td>Выбор питания. U5V – от кабеля USB, E5V – от внешнего источника</td></tr><tr><td>10</td><td>JP6, IDD</td><td>Через эту перемычку микроконтроллер получает питание</td></tr><tr><td>11</td><td>U5</td><td>Сам STM32F446RET6</td></tr><tr><td>12</td><td>CN5, CN6, CN8, CN9</td><td>Гнёзда Arduino для плат расширения и проводов</td></tr><tr><td>13</td><td>CN7, CN10</td><td>Штыри ST morpho: почти все ножки микросхемы</td></tr></tbody></table></div>
+<aside class="co co-note"><p class="co-t">К сведению. Что такое перемычка</p><p>Перемычка, или джампер, – это пластиковый колпачок с металлической пластинкой внутри. Он надевается на два соседних штыря и соединяет их. Сняли колпачок – цепь разорвана.</p></aside>
+<p>Перед первым включением сравните перемычки с заводскими. Новая плата приходит уже в таком виде.</p>
+<p class="tcap">Таблица 1.4. Заводское положение перемычек NUCLEO-F446RE</p>
+<div class="tw"><table><thead><tr><th>Перемычка</th><th>Положение</th><th>Что будет, если поставить иначе</th></tr></thead><tbody><tr><td>CN2</td><td>обе стоят</td><td>Без них ST-LINK не видит микроконтроллер, запись не идёт</td></tr><tr><td>JP5</td><td>на стороне U5V</td><td>В положении E5V плата ждёт внешнее питание, от USB не включится</td></tr><tr><td>JP6</td><td>стоит</td><td>Без неё микроконтроллер не получает питания</td></tr><tr><td>JP1</td><td>снята</td><td>Нужна только при питании от зарядного устройства, об этом ниже</td></tr></tbody></table></div>
+<h2 id="pervoe-podklyuchenie"><span id="b-s12"></span>Первое подключение<a aria-label="Ссылка на раздел" class="hl" href="#pervoe-podklyuchenie">#</a></h2>
+<aside class="co co-warn"><p class="co-t">Осторожно. Кабель</p><p>Нужен кабель USB Type-A – Mini-B. Mini-B толще и выше, чем Micro-B от старых телефонов, в гнездо Micro-B он не войдёт. Кабель должен передавать данные. Встречаются кабели только для зарядки. С таким кабелем LD1 медленно мигает, LD3 не загорается, и компьютер платы не видит.</p></aside>
+<ol><li>
+Подключите плату прямо к компьютеру. Зарядное устройство не подходит: микроконтроллер останется без питания, потому что ST-LINK сначала договаривается о токе с компьютером. Для питания от зарядки на плате есть перемычка JP1.
+</li><li>
+Посмотрите на светодиоды. LD3 горит красным: питание есть. LD1 помигает и загорится красным: компьютер узнал ST-LINK. На новой плате ещё мигает зелёный LD2, это работает заводская демонстрация.
+</li><li>
+Нажмите синюю кнопку B1. У заводской демонстрации от неё меняется скорость мигания.
+</li><li>
+Нажмите <code>Win+X</code> и откройте «Диспетчер устройств». Раскройте «Порты (COM и LPT)». Там должна быть строка STMicroelectronics STLink Virtual COM Port с номером порта в скобках, например COM5. Номер запишите, он понадобится через несколько минут.
+</li><li>
+Откройте Проводник. Появился новый диск, его имя начинается с NODE или NOD и содержит F446RE.
+</li></ol>
+<p>Откуда взялись сразу порт и диск, если кабель один? ST-LINK представляется компьютеру как три устройства (рис. 1.4).</p>
+<figure><img alt="Один кабель, три устройства" decoding="async" height="705" loading="lazy" src="../img/1e6c2f20bd4399.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 1.4. Один кабель, три устройства</figcaption></figure>
+<p class="tcap">Таблица 1.5. Что говорит светодиод LD1</p>
+<div class="tw"><table><thead><tr><th>LD1</th><th>Значение</th></tr></thead><tbody><tr><td>Медленно мигает красным</td><td>Питание есть, компьютер ещё не узнал ST-LINK. Проверьте кабель</td></tr><tr><td>Быстро мигает красным</td><td>Компьютер обнаружил устройство, идёт настройка</td></tr><tr><td>Горит красным</td><td>Связь с компьютером установлена</td></tr><tr><td>Мигает красным и зелёным</td><td>Идёт обмен с микроконтроллером: запись или отладка</td></tr><tr><td>Горит зелёным</td><td>Последний обмен прошёл успешно</td></tr><tr><td>Горит оранжевым</td><td>Обмен не удался</td></tr></tbody></table></div>
+<aside class="co co-err"><p class="co-t">Частая ошибка. В диспетчере «Неизвестное устройство» или порта нет</p><p>Обычно не хватает драйвера ST-LINK. Он ставится вместе с CubeIDE, а отдельно лежит на странице <a href="https://www.st.com/en/development-tools/stsw-link009.html" rel="noopener noreferrer" target="_blank">STSW-LINK009</a>. Отключите плату, установите драйвер, подключите снова. ST советует ставить драйвер до первого подключения. Если не помогло, возьмите другой кабель и другой порт USB, лучше на самом компьютере, а не на разветвителе.</p></aside>
+<h2 id="proverochnaya-proshivka"><span id="b-s13"></span>Проверочная прошивка<a aria-label="Ссылка на раздел" class="hl" href="#proverochnaya-proshivka">#</a></h2>
+<p>Прошивка <code>F446RE_board_check.bin</code> лежит в папке курса <code>01_База\Код\Урок_01\Прошивки</code>. Она мигает светодиодом LD2, следит за синей кнопкой и пишет о себе в COM-порт. Записать её можно без CubeIDE, обычным копированием файла.</p>
+<ol><li>
+Перетащите <code>F446RE_board_check.bin</code> на диск платы, который появился в Проводнике.
+</li><li>
+LD1 несколько секунд мигает красным и зелёным. Диск исчезнет и появится снова, файла на нём не будет. Так и задумано: ST-LINK забрал файл и записал его во Flash.
+</li><li>
+LD2 замигал ровно, раз в секунду. Значит, работает уже новая прошивка.
+</li></ol>
+<aside class="co co-note"><p class="co-t">К сведению. Почему файл пропадает с диска</p><p>Это не настоящая флешка. ST-LINK только притворяется диском, чтобы в плату можно было записать программу без специальных программ. Принятый файл он сразу переписывает в микроконтроллер.</p></aside>
+<h3 id="otkryvaem-putty">Открываем PuTTY<a aria-label="Ссылка на раздел" class="hl" href="#otkryvaem-putty">#</a></h3>
+<figure><img alt="Окно настроек PuTTY. Снято в Linux, в Windows поля те же" decoding="async" height="898" loading="lazy" src="../img/90dff909819980.webp" style="max-width:min(100%,476px)" width="978"/><figcaption>Рис. 1.5. Окно настроек PuTTY. Снято в Linux, в Windows поля те же</figcaption></figure>
+<ol><li>
+Включите переключатель Serial (1 на рис. 1.5). Поля сверху поменяются.
+</li><li>
+В поле Serial line впишите номер своего порта, например <code>COM5</code>.
+</li><li>
+В поле Speed впишите <code>115200</code>. Это скорость, бит в секунду. На плате и в PuTTY она должна быть одинаковой.
+</li><li>
+В поле Saved Sessions придумайте имя, например <code>NUCLEO-F446RE</code>.
+</li><li>
+Нажмите Save. В следующий раз хватит двойного щелчка по этому имени.
+</li><li>
+Нажмите Open. Откроется чёрное окно.
+</li></ol>
+<p>Окно будет пустым: плата представилась сразу после прошивки, до того как вы открыли порт. Нажмите чёрную кнопку RESET, и сообщение придёт ещё раз. Потом два раза нажмите синюю кнопку. Должно получиться как на рис. 1.6.</p>
+<figure><img alt="Ответ прошивки в PuTTY: сначала сведения о плате, потом два нажатия синей кнопки. Прошивка работала в симуляторе, номер порта в заголовке поставлен для примера" decoding="async" height="335" loading="lazy" src="../img/15ba88d79af4da.webp" style="max-width:min(100%,612px)" width="802"/><figcaption>Рис. 1.6. Ответ прошивки в PuTTY: сначала сведения о плате, потом два нажатия синей кнопки. Прошивка работала в симуляторе, номер порта в заголовке поставлен для примера</figcaption></figure>
+<p class="tcap">Таблица 1.6. Как читать ответ платы</p>
+<div class="tw"><table><thead><tr><th>Строка</th><th>Что она значит</th></tr></thead><tbody><tr><td><code>Board  : NUCLEO-F446RE</code></td><td>Имя платы. Оно просто записано в программе</td></tr><tr><td><code>Chip ID: 0x421</code></td><td>Номер типа микросхемы. Программа прочитала его из самого чипа. Для STM32F446 это всегда 0x421</td></tr><tr><td><code>Flash  : 512 KB</code></td><td>Объём памяти для программы. Его тоже сообщает чип</td></tr><tr><td><code>Clock  : 84 MHz</code></td><td>Частота процессора: 84 миллиона тактов в секунду</td></tr><tr><td><code>LED LD2 toggles every 500 ms</code></td><td>Светодиод переключается каждые 500 миллисекунд</td></tr><tr><td><code>[1] B1 pressed, now 100 ms</code></td><td>Первое нажатие кнопки, светодиод стал переключаться чаще</td></tr></tbody></table></div>
+<p>Если всё совпало, у вас работают плата, кабель, драйвер, запись и связь. Дальше в курсе можно спокойно заниматься программой.</p>
+<h3 id="chto-vnutri-etoy-proshivki">Что внутри этой прошивки<a aria-label="Ссылка на раздел" class="hl" href="#chto-vnutri-etoy-proshivki">#</a></h3>
+<p>Полный текст лежит рядом, в папке <code>Исходный_код</code>. Понимать каждую строку сейчас не нужно, посмотрите только на устройство. Программа готовится к работе один раз, а потом бесконечно повторяет две проверки (рис. 1.7). Почти все программы для микроконтроллеров устроены так же.</p>
+<figure><img alt="Как работает проверочная прошивка" decoding="async" height="840" loading="lazy" src="../img/c19900cd975dc7.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 1.7. Как работает проверочная прошивка</figcaption></figure>
+<p>Вот кусок, который отвечает за мигание. Он взят из файла <code>board_check.c</code> без изменений.</p>
+<div class="code"><div class="code-h"><span>board_check.c, главный цикл</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">HAL_GetTick</span><span class="y-p">();</span><span class="y-w">          </span><span class="y-cm">/* миллисекунды с момента запуска */</span>
+
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">now</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">last_toggle</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-n">periods</span><span class="y-p">[</span><span class="y-n">mode</span><span class="y-p">])</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">      </span><span class="y-n">last_toggle</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-p">;</span>
+<span class="y-w">      </span><span class="y-n">board_led_toggle</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-p">}</span></code></pre></div>
+<p>На обычном языке это звучит так: «Всё время повторяй. Посмотри, сколько миллисекунд прошло с запуска. Если с прошлого переключения прошло достаточно, запомни новое время и переключи светодиод». Условие <code>if</code> разобрано в уроке 3, а мигание без остановки программы – в уроке 7.</p>
+<h2 id="esli-platy-esche-net"><span id="b-s16"></span>Если платы ещё нет<a aria-label="Ссылка на раздел" class="hl" href="#esli-platy-esche-net">#</a></h2>
+<p>Уроки 2 и 3 можно пройти без платы. Прошивки курса проверены в симуляторе Renode. Это бесплатная программа, которая изображает микроконтроллер на компьютере: читает тот же файл <code>.elf</code> и выполняет его команды. Рис. 1.6 снят именно так. Номер микросхемы и объём Flash для него пришлось взять из справочника ST, а частоту G071RB и H743ZI2 симулятор считает неверно. Поэтому последнее слово за настоящей платой. Устанавливать Renode для курса не требуется.</p>
+<h2 id="chto-menyaetsya-na-g071rb-i-h743zi2"><span id="b-s17"></span>Что меняется на G071RB и H743ZI2<a aria-label="Ссылка на раздел" class="hl" href="#chto-menyaetsya-na-g071rb-i-h743zi2">#</a></h2>
+<p>В курсе есть ещё две платы (рис. 1.8). NUCLEO-G071RB проще и дешевле, NUCLEO-H743ZI2 намного мощнее. Покупать их сейчас не надо. Какую когда брать, рассказано в уроке 8.</p>
+<figure id="p-0fa169b7"><img alt="Три платы курса. Слева и справа сняты NUCLEO-G070RB и NUCLEO-H723ZG: у них те же печатные платы MB1360 и MB1364, отличается только микроконтроллер" decoding="async" height="760" loading="lazy" src="../img/0fa169b701a871.webp" style="max-width:min(100%,644px)" width="1680"/><figcaption>Рис. 1.8. Три платы курса. Слева и справа сняты NUCLEO-G070RB и NUCLEO-H723ZG: у них те же печатные платы MB1360 и MB1364, отличается только микроконтроллер<br/>Источник: <a href="https://github.com/zephyrproject-rtos/zephyr/tree/main/boards/st" rel="noopener noreferrer" target="_blank">репозиторий Zephyr Project</a>, Apache-2.0</figcaption></figure>
+<p class="tcap">Таблица 1.7. Первое подключение трёх плат</p>
+<div class="tw"><table><thead><tr><th>Что</th><th>NUCLEO-F446RE</th><th>NUCLEO-G071RB</th><th>NUCLEO-H743ZI2</th></tr></thead><tbody><tr><td>Кабель USB</td><td>Mini-B</td><td>Micro-B</td><td>Micro-B, гнездо рядом с ST-LINK</td></tr><tr><td>Светодиод питания</td><td>LD3, красный</td><td>LD3, зелёный</td><td>LD5, зелёный</td></tr><tr><td>Связь ST-LINK</td><td>LD1</td><td>LD1</td><td>LD4</td></tr><tr><td>Светодиод программы</td><td>LD2, PA5</td><td>LD4, PA5</td><td>LD1, PB0</td></tr><tr><td>Синяя кнопка</td><td>PC13, нажата = 0</td><td>PC13, нажата = 0</td><td>PC13, нажата = 1</td></tr><tr><td>COM-порт внутри платы</td><td>USART2, PA2 и PA3</td><td>USART2, PA2 и PA3</td><td>USART3, PD8 и PD9</td></tr><tr><td>Частота в курсе</td><td>84 МГц</td><td>64 МГц</td><td>400 МГц</td></tr><tr><td>Chip ID в ответе</td><td>0x421</td><td>0x460</td><td>0x450</td></tr><tr><td>Пакет для CubeMX</td><td>STM32CubeF4</td><td>STM32CubeG0</td><td>STM32CubeH7</td></tr></tbody></table></div>
+<p>Порядок действий на всех платах один: подключить, найти порт, перетащить файл <code>.bin</code> со своим именем платы, открыть PuTTY на скорости 115200. Главный цикл программы тоже один и тот же, файл <code>board_check.c</code> общий. Отличия вынесены в отдельные файлы <code>board_f446re.c</code>, <code>board_g071rb.c</code> и <code>board_h743zi2.c</code>. Обратите внимание на кнопку: на H743ZI2 нажатая кнопка даёт единицу, на двух других платах ноль.</p>
+<h2 id="chastye-oshibki"><span id="b-s18"></span>Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#chastye-oshibki">#</a></h2>
+<p class="tcap">Таблица 1.8. Что видно и что делать</p>
+<div class="tw"><table><thead><tr><th>Что видно</th><th>Причина и решение</th></tr></thead><tbody><tr><td>Ни один светодиод не горит</td><td>Кабель или порт USB. Попробуйте другие</td></tr><tr><td>LD1 медленно мигает, LD3 не горит</td><td>Плата подключена к зарядке, или в кабеле нет линий данных</td></tr><tr><td>LD1 горит, LD3 не горит</td><td>Проверьте JP5: перемычка должна стоять на стороне U5V</td></tr><tr><td>LD3 горит, COM-порта нет</td><td>Не установлен драйвер ST-LINK</td></tr><tr><td>На диске появился файл <code>FAIL.TXT</code></td><td>Запись не удалась. Откройте его и прочитайте причину. Проверьте CN2, JP5 и JP6, затем перетащите прошивку ещё раз</td></tr><tr><td>PuTTY пишет <code>Unable to open connection</code></td><td>Неверный номер порта, или порт занят другой программой. Закройте второе окно PuTTY</td></tr><tr><td>Окно PuTTY пустое</td><td>Нажмите RESET. Если не помогло, проверьте, что выбран Serial и свой номер порта</td></tr><tr><td>Вместо букв мусор</td><td>Скорость в PuTTY не 115200</td></tr></tbody></table></div>
+<h2 id="zadaniya"><span id="b-s19"></span>Задания<a aria-label="Ссылка на раздел" class="hl" href="#zadaniya">#</a></h2>
+<aside class="co co-task"><p class="co-t">Задание. 1. Посчитайте вспышки</p><p>В прошивке три режима: светодиод переключается каждые 500, 100 и 1000 мс. Посчитайте на бумаге, сколько вспышек будет за 10 секунд в каждом режиме. Потом проверьте на плате. Подсказка на рис. 1.9.</p></aside>
+<figure><img alt="Переключение каждые 500 мс даёт одну вспышку в секунду" decoding="async" height="450" loading="lazy" src="../img/26f55549c56ca1.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption>Рис. 1.9. Переключение каждые 500 мс даёт одну вспышку в секунду</figcaption></figure>
+<aside class="co co-task"><p class="co-t">Задание. 2. Сломайте связь и почините</p><p>Закройте PuTTY. Откройте настройки снова, поставьте скорость 9600 и нажмите Open. Нажмите RESET на плате и посмотрите, что пришло. Верните 115200. Теперь вы узнаете эту ошибку с первого взгляда.</p></aside>
+<aside class="co co-task"><p class="co-t">Задание. 3. Начните журнал</p><p>Создайте файл <code>D:\STM32\notes.txt</code>. Запишите дату, номер COM-порта, версии CubeMX и CubeIDE и ответ своей платы из PuTTY. Когда что-нибудь перестанет работать, будет с чем сравнить.</p></aside>
+<h2 id="proverte-sebya"><span id="b-s20"></span>Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#proverte-sebya">#</a></h2>
+<ol><li>
+Какую работу делает CubeMX, а какую CubeIDE?
+</li><li>
+Зачем на плате вторая микросхема, ST-LINK?
+</li><li>
+Почему проекты лежат в <code>D:\STM32</code>, а не в папке курса?
+</li><li>
+Прошивка записана, плату отключили от USB и включили через день. Что будет делать LD2?
+</li><li>
+В PuTTY пустое окно, хотя LD2 мигает. Назовите две возможные причины.
+</li></ol>
+<details class="answer"><summary>Ответ. Ответы</summary><div><ol><li>
+CubeMX создаёт заготовку проекта с настройками выводов и частоты. В CubeIDE пишут код, собирают прошивку, записывают её и ищут ошибки.
+</li><li>
+Она принимает прошивку по USB и записывает её в STM32, помогает отладчику и передаёт текст в COM-порт.
+</li><li>
+В путях внутри папки курса есть русские буквы, а CubeIDE требует только латинские буквы, цифры и простые знаки.
+</li><li>
+Мигать как раньше. Flash хранит программу без питания.
+</li><li>
+Плата написала всё до открытия порта, нажмите RESET. Или выбран не тот COM-порт.
+</li></ol>
+<p>Задание 1: 10, 50 и 5 вспышек. Одна вспышка занимает два переключения, поэтому 10 000 мс делим на удвоенное время.</p></div></details>
+<h2 id="chto-dalshe"><span id="b-s21"></span>Что дальше<a aria-label="Ссылка на раздел" class="hl" href="#chto-dalshe">#</a></h2>
+<p>Урок 2 объясняет, что происходит внутри микросхемы: где лежит программа, где переменные, что такое тактовая частота и как число в памяти превращается в горящий светодиод.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Снимки экрана</p><p>Снимки CubeMX, диспетчера устройств и Проводника с вашего компьютера добавим в этот урок позже, когда вы разрешите их сделать.</p></aside>
+<h2 id="istochniki"><span id="b-s22"></span>Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
+<ol><li>
+ST, <a href="https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM1724</a>, руководство к платам Nucleo-64 (MB1136), Rev 17: первое включение – стр. 12, расположение деталей – стр. 14, питание – стр. 20–22, светодиоды и кнопки – стр. 24.
+</li><li>
+ST, <a href="https://www.st.com/resource/en/user_manual/um2324-stm32-nucleo64-boards-mb1360-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM2324</a>, руководство к NUCLEO-G071RB (MB1360), и <a href="https://www.st.com/resource/en/user_manual/um2407-stm32h7-nucleo144-boards-mb1364-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM2407</a>, руководство к NUCLEO-H743ZI2 (MB1364).
+</li><li>
+ST, UM1718, руководство CubeMX, Rev 51: установка – раздел 3.2, пакеты – раздел 3.4. То же руководство <a href="https://dev.st.com/stm32cube-docs/stm32cubemx/6.18.1/en/docs/markup/CubeMX_UserManual/CubeMX_UserManual_toc.html" rel="noopener noreferrer" target="_blank">в виде страниц</a>.
+</li><li>
+ST, <a href="https://www.st.com/resource/en/user_manual/um2553-stm32cubeide-quick-start-guide-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM2553</a>, быстрый старт в CubeIDE, Rev 6: правило о символах ASCII – стр. 4.
+</li><li>
+ST, <a href="https://www.st.com/resource/en/release_note/rn0114-stm32cubeide-release-v220-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">RN0114</a>, описание выпуска CubeIDE 2.2.0, и <a href="https://community.st.com/stm32-software-tools-165/what-s-new-in-stm32cubeide-2-0-0-159478" rel="noopener noreferrer" target="_blank">сообщение о версии 2.0</a> с отделением CubeMX.
+</li><li>
+ST, RM0390 и RM0444, справочники по STM32F446 и STM32G0x1: номер микросхемы, регистр DBGMCU_IDCODE. Для STM32H743 – RM0433.
+</li><li>
+<a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html" rel="noopener noreferrer" target="_blank">PuTTY</a>, страница загрузки.
+</li></ol>
+<footer class="lf"><button type="button" class="done" data-done="m01/1.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="next" href="../m01/2.html"><small>Дальше</small>Как устроен микроконтроллер</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#chto-my-sdelaem-i-zachem">Что мы сделаем и зачем</a></li><li class="l1"><a href="#kak-svyazany-programmy-i-plata">Как связаны программы и плата</a></li><li class="l1"><a href="#chto-uzhe-stoit-na-vashem-kompyutere">Что уже может стоять на компьютере</a></li><li class="l1"><a href="#ustanovka">Установка</a></li><li class="l2"><a href="#shag-0-papka-dlya-proektov">Шаг 0. Папка для проектов</a></li><li class="l2"><a href="#shag-1-stm32cubemx">Шаг 1. STM32CubeMX</a></li><li class="l2"><a href="#shag-2-stm32cubeide">Шаг 2. STM32CubeIDE</a></li><li class="l2"><a href="#shag-3-paket-dlya-serii-f4">Шаг 3. Пакет для серии F4</a></li><li class="l2"><a href="#shag-4-putty">Шаг 4. PuTTY</a></li><li class="l2"><a href="#shag-5-stm32cubeprogrammer-po-zhelaniyu">Шаг 5. STM32CubeProgrammer, по желанию</a></li><li class="l1"><a href="#znakomstvo-s-platoy">Знакомство с платой</a></li><li class="l1"><a href="#pervoe-podklyuchenie">Первое подключение</a></li><li class="l1"><a href="#proverochnaya-proshivka">Проверочная прошивка</a></li><li class="l2"><a href="#otkryvaem-putty">Открываем PuTTY</a></li><li class="l2"><a href="#chto-vnutri-etoy-proshivki">Что внутри этой прошивки</a></li><li class="l1"><a href="#esli-platy-esche-net">Если платы ещё нет</a></li><li class="l1"><a href="#chto-menyaetsya-na-g071rb-i-h743zi2">Что меняется на G071RB и H743ZI2</a></li><li class="l1"><a href="#chastye-oshibki">Частые ошибки</a></li><li class="l1"><a href="#zadaniya">Задания</a></li><li class="l1"><a href="#proverte-sebya">Проверьте себя</a></li><li class="l1"><a href="#chto-dalshe">Что дальше</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

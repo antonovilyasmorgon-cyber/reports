@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.2 Регистры и биты: как читать reference manual · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="6.2 Регистры и биты: как читать reference manual">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">06 CubeIDE и регистры</a><p>Уровень 1: основы</p><ol><li data-l="m06/1.html"><a href="../m06/1.html"><span>6.1</span>Как устроена STM32CubeIDE 2.x: рабочее пространство, проекты, редактор</a></li><li data-l="m06/2.html"><a href="../m06/2.html" aria-current="page"><span>6.2</span>Регистры и биты: как читать reference manual</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m06/3.html"><a href="../m06/3.html"><span>6.3</span>Частота: дерево тактирования и его настройка в CubeMX</a></li><li data-l="m06/4.html"><a href="../m06/4.html"><span>6.4</span>Частота через регистры: 84 и 180 МГц и проверка на ножке MCO</a></li><li data-l="m06/5.html"><a href="../m06/5.html"><span>6.5</span>Сборка: настройки, Debug и Release, Build Analyzer, стек</a></li><li data-l="m06/6.html"><a href="../m06/6.html"><span>6.6</span>Отладчик целиком: от точки останова до Fault Analyzer</a></li><li data-l="m06/10.html"><a href="../m06/10.html"><span>6.10</span>CubeMX целиком: каждая вкладка и каждая функция</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m06/7.html"><a href="../m06/7.html"><span>6.7</span>Прерывания и таймер на регистрах: SysTick, EXTI, PWM</a></li><li data-l="m06/8.html"><a href="../m06/8.html"><span>6.8</span>Частота и регистры на G071RB (64 МГц) и H743ZI2 (400 МГц)</a></li><li data-l="m06/9.html"><a href="../m06/9.html"><span>6.9</span>Скрипт компоновщика, код запуска и сборка из командной строки</a></li><li data-l="m06/11.html"><a href="../m06/11.html"><span>6.11</span>CubeIDE целиком: каждая функция и зачем она нужна</a></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">CubeIDE и регистры</a><span>6.2</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>30 мин чтения</span></p>
+<h1>Регистры и биты: как читать reference manual</h1><dl class="pass"><div><dt>Что нужно знать до этой главы</dt><dd>Глава 1: пустой проект в CubeIDE и первый светодиод.</dd></div><div><dt>Что у вас получится</dt><dd>Кнопка управляет светодиодом через понятные имена регистров. Вы сможете сами найти любой бит в документации.</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE, в конце отличия G071RB и H743ZI2.</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-chto-takoe-registr">1. Что такое регистр</a></li><li class="l2"><a href="#chto-proishodit-kogda-vy-pishete-chislo-po-adresu">Что происходит, когда вы пишете число по адресу</a></li><li class="l2"><a href="#chem-registr-otlichaetsya-ot-peremennoy">Чем регистр отличается от переменной</a></li><li class="l2"><a href="#ustroystvo-odnoy-nozhki">Устройство одной ножки</a></li><li class="l1"><a href="#2-dvoichnye-i-shestnadcaterichnye-chisla-za-pyat-minut">2. Двоичные и шестнадцатеричные числа за пять минут</a></li><li class="l2"><a href="#kak-perevesti-chislo-samomu">Как перевести число самому</a></li><li class="l1"><a href="#3-pyat-deystviy-s-bitami">3. Пять действий с битами</a></li><li class="l2"><a href="#zapis-polya-po-shagam">Запись поля по шагам</a></li><li class="l2"><a href="#chisla-kotorye-udobno-uznavat">Числа, которые удобно узнавать</a></li><li class="l1"><a href="#4-imena-vmesto-chisel-cmsis">4. Имена вместо чисел: CMSIS</a></li><li class="l2"><a href="#gotovye-makrosy-cmsis">Готовые макросы CMSIS</a></li><li class="l2"><a href="#chto-lezhit-v-fayle-stm32f446xx-h">Что лежит в файле stm32f446xx.h</a></li><li class="l1"><a href="#5-kakoy-dokument-za-chto-otvechaet">5. Какой документ за что отвечает</a></li><li class="l2"><a href="#gde-iskat-otvet-chastye-voprosy">Где искать ответ: частые вопросы</a></li><li class="l1"><a href="#6-kak-nayti-nuzhnyy-bit-razbor-na-primere">6. Как найти нужный бит: разбор на примере</a></li><li class="l2"><a href="#kak-chitat-opisanie-odnogo-registra">Как читать описание одного регистра</a></li><li class="l2"><a href="#bukvy-pod-bitami">Буквы под битами</a></li><li class="l2"><a href="#vtoroy-primer-vklyuchit-uart">Второй пример: включить UART</a></li><li class="l2"><a href="#kak-chitat-glavu-reference-manual">Как читать главу reference manual</a></li><li class="l1"><a href="#7-chtenie-izmenenie-zapis-i-preryvaniya">7. Чтение, изменение, запись и прерывания</a></li><li class="l2"><a href="#tri-sposoba-zaschititsya">Три способа защититься</a></li><li class="l1"><a href="#8-praktika-knopka-i-svetodiod">8. Практика: кнопка и светодиод</a></li><li class="l2"><a href="#podgotovka-proekta-s-cmsis">Подготовка проекта с CMSIS</a></li><li class="l2"><a href="#programma">Программа</a></li><li class="l2"><a href="#chto-provereno">Что проверено</a></li><li class="l2"><a href="#razbor-programmy-po-strokam">Разбор программы по строкам</a></li><li class="l2"><a href="#menyaem-povedenie-pereklyuchenie-po-nazhatiyu">Меняем поведение: переключение по нажатию</a></li><li class="l1"><a href="#9-smotrim-registry-v-otladchike">9. Смотрим регистры в отладчике</a></li><li class="l1"><a href="#10-chto-menyaetsya-na-g0-i-h7">10. Что меняется на G0 и H7</a></li><li class="l1"><a href="#11-uprazhneniya">11. Упражнения</a></li><li class="l1"><a href="#12-chastye-oshibki">12. Частые ошибки</a></li><li class="l1"><a href="#13-istochniki">13. Источники</a></li></ol></details>
+<h2 id="1-chto-takoe-registr">1. Что такое регистр<a aria-label="Ссылка на раздел" class="hl" href="#1-chto-takoe-registr">#</a></h2>
+<p>Процессор умеет в основном две вещи: считать и обращаться к памяти по адресу. Команды «зажги светодиод» у него нет. Поэтому инженеры сделали так: часть адресов ведёт не в память, а в железо. Такая ячейка называется <strong>регистром периферии</strong>.</p>
+<ul><li>
+Записали число в регистр: железо что-то сделало.
+</li><li>
+Прочитали число из регистра: узнали, что происходит в железе.
+</li></ul>
+<p>Библиотека HAL делает то же самое. <code>HAL_GPIO_WritePin()</code> внутри пишет число в <code>GPIOA-&gt;BSRR</code>. Регистры нужны, чтобы понимать, что происходит, искать ошибки и делать то, чего нет в HAL.</p>
+<figure><img alt="Рис. 1. Карта адресов STM32F446. Схема автора курса, числа из RM0390, раздел 2.2.2." decoding="async" height="688" loading="lazy" src="../img/f3f68000765707.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 1. Карта адресов STM32F446. Схема автора курса, числа из RM0390, раздел 2.2.2.</figcaption></figure>
+<p>Регистр в STM32 обычно 32-битный. Чаще всего его биты разделены на <strong>поля</strong>: группы по 1, 2, 3 или больше битов, и каждая отвечает за своё.</p>
+<h3 id="chto-proishodit-kogda-vy-pishete-chislo-po-adresu">Что происходит, когда вы пишете число по адресу<a aria-label="Ссылка на раздел" class="hl" href="#chto-proishodit-kogda-vy-pishete-chislo-po-adresu">#</a></h3>
+<p>Возьмём строку <code>GPIOA-&gt;BSRR = 1u &lt;&lt; 5;</code> и проследим её путь.</p>
+<ol><li>
+Компилятор превращает её в три действия: взять адрес <code>0x40020018</code>, взять число <code>0x20</code>, выполнить команду <code>STR</code> (store, сохранить).
+</li><li>
+Процессор выставляет адрес на внутреннюю шину. Шина похожа на улицу с номерами домов: по старшим цифрам адреса она понимает, в какой квартал везти число. <code>0x4002....</code> это квартал AHB1, где живут порты GPIO.
+</li><li>
+Блок GPIOA видит, что обращаются к нему, и смотрит на младшие цифры: <code>0x18</code>. Это регистр BSRR.
+</li><li>
+В BSRR записана единица в бит 5. Электроника порта ставит на ножку PA5 высокий уровень.
+</li></ol>
+<p>Всё это занимает несколько тактов, доли микросекунды. Никакой «операционной системы» между вашей строкой и ножкой нет.</p>
+<h3 id="chem-registr-otlichaetsya-ot-peremennoy">Чем регистр отличается от переменной<a aria-label="Ссылка на раздел" class="hl" href="#chem-registr-otlichaetsya-ot-peremennoy">#</a></h3>
+<div class="tw"><table><thead><tr><th></th><th>Переменная в RAM</th><th>Регистр периферии</th></tr></thead><tbody><tr><td>Кто меняет значение</td><td>Только ваша программа</td><td>Программа и само железо</td></tr><tr><td>Прочитали то же, что записали?</td><td>Да</td><td>Не всегда: часть битов только для записи, часть железо меняет само</td></tr><tr><td>Два чтения подряд дают одно и то же?</td><td>Да</td><td>Не всегда: чтение может забрать принятый байт</td></tr><tr><td>Что будет без питания блока</td><td>Работает всегда</td><td>Запись пропадёт, если блок не тактируется</td></tr></tbody></table></div>
+<p>Из второй и третьей строки следует правило: <strong>не читайте регистр «просто так» и не ждите, что он запомнит всё, что вы записали.</strong></p>
+<h3 id="ustroystvo-odnoy-nozhki">Устройство одной ножки<a aria-label="Ссылка на раздел" class="hl" href="#ustroystvo-odnoy-nozhki">#</a></h3>
+<p>Разберём целиком один блок, GPIO. Он самый простой, и на нём виден общий принцип.</p>
+<figure><img alt="Рис. 2. Схема ножки GPIO и её регистров. Схема автора курса по RM0390, глава 7." decoding="async" height="672" loading="lazy" src="../img/95cad14b4f00b4.webp" style="max-width:min(100%,672px)" width="1680"/><figcaption>Рис. 2. Схема ножки GPIO и её регистров. Схема автора курса по RM0390, глава 7.</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Регистр</th><th>Бит на ножку</th><th>Что задаёт</th><th>Подробнее</th></tr></thead><tbody><tr><td><code>MODER</code></td><td>2</td><td>Режим</td><td>Вход, выход, альтернативная функция, аналоговый</td></tr><tr><td><code>OTYPER</code></td><td>1</td><td>Тип выхода</td><td>0: push-pull, сам даёт и 0, и 1. 1: open-drain, умеет только тянуть к земле</td></tr><tr><td><code>OSPEEDR</code></td><td>2</td><td>Крутизна фронта</td><td>Быстрее фронт, больше помех. Для светодиода нужна самая малая</td></tr><tr><td><code>PUPDR</code></td><td>2</td><td>Подтяжка</td><td>00 нет, 01 вверх, 10 вниз</td></tr><tr><td><code>IDR</code></td><td>1</td><td>Что на ножке сейчас</td><td>Только чтение</td></tr><tr><td><code>ODR</code></td><td>1</td><td>Что мы хотим на выходе</td><td>Чтение и запись</td></tr><tr><td><code>BSRR</code></td><td>1 + 1</td><td>Поставить или сбросить</td><td>Биты 0–15 ставят, 16–31 сбрасывают</td></tr><tr><td><code>AFR[0]</code>, <code>AFR[1]</code></td><td>4</td><td>Номер альтернативной функции</td><td><code>AFR[0]</code> для ножек 0–7, <code>AFR[1]</code> для 8–15</td></tr></tbody></table></div>
+<p><strong>Зачем open-drain.</strong> Представьте провод, к которому подключены несколько устройств. Если одно выдаёт 1, а другое 0, получится короткое замыкание. Open-drain решает это: каждый умеет только тянуть провод к нулю, а единицу даёт общий резистор. Так устроена шина I2C.</p>
+<p><strong>Зачем подтяжка.</strong> Вход, к которому ничего не подключено, ловит помехи и читается то как 0, то как 1. Подтяжка слабо тянет его к одному уровню. Кнопка потом легко его пересиливает.</p>
+<h2 id="2-dvoichnye-i-shestnadcaterichnye-chisla-za-pyat-minut">2. Двоичные и шестнадцатеричные числа за пять минут<a aria-label="Ссылка на раздел" class="hl" href="#2-dvoichnye-i-shestnadcaterichnye-chisla-za-pyat-minut">#</a></h2>
+<p>Одна шестнадцатеричная цифра это ровно четыре бита. Поэтому адреса и значения регистров пишут в шестнадцатеричном виде: <code>0x</code>, потом цифры.</p>
+<div class="tw"><table><thead><tr><th>Hex</th><th>Биты</th><th>Hex</th><th>Биты</th><th>Hex</th><th>Биты</th><th>Hex</th><th>Биты</th></tr></thead><tbody><tr><td>0</td><td>0000</td><td>4</td><td>0100</td><td>8</td><td>1000</td><td>C</td><td>1100</td></tr><tr><td>1</td><td>0001</td><td>5</td><td>0101</td><td>9</td><td>1001</td><td>D</td><td>1101</td></tr><tr><td>2</td><td>0010</td><td>6</td><td>0110</td><td>A</td><td>1010</td><td>E</td><td>1110</td></tr><tr><td>3</td><td>0011</td><td>7</td><td>0111</td><td>B</td><td>1011</td><td>F</td><td>1111</td></tr></tbody></table></div>
+<p>Пример: <code>0x24</code> это <code>0010 0100</code>, то есть включены биты 5 и 2. Биты считают справа налево, с нуля.</p>
+<p>Калькулятор Windows в режиме «Программист» показывает все представления сразу и даёт щёлкать по отдельным битам.</p>
+<h3 id="kak-perevesti-chislo-samomu">Как перевести число самому<a aria-label="Ссылка на раздел" class="hl" href="#kak-perevesti-chislo-samomu">#</a></h3>
+<p><strong>Из hex в биты.</strong> Замените каждую цифру четырьмя битами. <code>0xA8</code>: A это <code>1010</code>, 8 это <code>1000</code>, вместе <code>1010 1000</code>.</p>
+<p><strong>Из битов в hex.</strong> Разбейте справа по четыре. <code>11 0101</code> это <code>0011 0101</code>, то есть <code>0x35</code>.</p>
+<p><strong>Номер бита в число.</strong> Бит N это <code>1u &lt;&lt; N</code>. Бит 13: 13 = 12 + 1, значит, четвёртая цифра справа, а в ней бит 1: <code>0x2000</code>.</p>
+<p>Проверим на настоящем примере. После сброса <code>GPIOA-&gt;MODER</code> равен <code>0xA8000000</code>. Старший байт <code>1010 1000</code>: это биты 31–24, по два на ножку:</p>
+<div class="tw"><table><thead><tr><th>Биты</th><th>Ножка</th><th>Значение</th><th>Режим</th></tr></thead><tbody><tr><td>31–30</td><td>PA15</td><td>10</td><td>Альтернативная функция</td></tr><tr><td>29–28</td><td>PA14</td><td>10</td><td>Альтернативная функция: SWCLK</td></tr><tr><td>27–26</td><td>PA13</td><td>10</td><td>Альтернативная функция: SWDIO</td></tr><tr><td>25–24</td><td>PA12</td><td>00</td><td>Вход</td></tr></tbody></table></div>
+<p>Вот почему нельзя писать <code>GPIOA-&gt;MODER = 0x400;</code>. Такая строка отключит отладчик от PA13 и PA14.</p>
+<p><strong>Буква </strong><code><strong>u</strong></code><strong> в </strong><code><strong>1u</strong></code> делает число беззнаковым. <code>1 &lt;&lt; 31</code> для обычного <code>int</code> выходит за его пределы, и язык C не обещает верного результата. <code>1u &lt;&lt; 31</code> работает всегда.</p>
+<h2 id="3-pyat-deystviy-s-bitami">3. Пять действий с битами<a aria-label="Ссылка на раздел" class="hl" href="#3-pyat-deystviy-s-bitami">#</a></h2>
+<p>Почти весь код с регистрами состоит из пяти приёмов.</p>
+<div class="tw"><table><thead><tr><th>Что нужно</th><th>Как написать</th><th>Что происходит</th></tr></thead><tbody><tr><td>Включить бит 5</td><td><code>REG |= (1u &lt;&lt; 5);</code></td><td>Остальные биты не меняются</td></tr><tr><td>Выключить бит 5</td><td><code>REG &amp;= ~(1u &lt;&lt; 5);</code></td><td>Остальные биты не меняются</td></tr><tr><td>Переключить бит 5</td><td><code>REG ^= (1u &lt;&lt; 5);</code></td><td>0 станет 1, 1 станет 0</td></tr><tr><td>Проверить бит 5</td><td><code>if (REG &amp; (1u &lt;&lt; 5))</code></td><td>Истина, если бит равен 1</td></tr><tr><td>Записать поле</td><td><code>REG = (REG &amp; ~МАСКА) | (значение &lt;&lt; сдвиг);</code></td><td>Сначала стираем поле, потом пишем</td></tr></tbody></table></div>
+<p><strong>Почему поле сначала стирают.</strong> Операция <code>|=</code> умеет только добавлять единицы. Если в поле было <code>10</code>, а вы сделали <code>|= 01</code>, получится <code>11</code>, а не <code>01</code>. Это самая частая ошибка новичков в регистрах.</p>
+<p>Для последнего приёма в CMSIS есть готовый макрос:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">MODIFY_REG</span><span class="y-p">(</span><span class="y-n">GPIOA</span><span class="y-o">-&gt;</span><span class="y-n">MODER</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">что_стереть</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">что_записать</span><span class="y-p">);</span></code></pre></div>
+<h3 id="zapis-polya-po-shagam">Запись поля по шагам<a aria-label="Ссылка на раздел" class="hl" href="#zapis-polya-po-shagam">#</a></h3>
+<p>Пусть в <code>MODER</code> поле PA5 (биты 11 и 10) равно <code>11</code>, а нужно <code>01</code>.</p>
+<figure><img alt="Рис. 3. Как стирается и записывается поле. Схема автора курса." decoding="async" height="640" loading="lazy" src="../img/1b2d85006d023f.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 3. Как стирается и записывается поле. Схема автора курса.</figcaption></figure>
+<p>То же в коде, строка за строкой:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">v</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">GPIOA</span><span class="y-o">-&gt;</span><span class="y-n">MODER</span><span class="y-p">;</span><span class="y-w">      </span><span class="y-cm">/* 1. прочитали                      */</span>
+<span class="y-n">v</span><span class="y-w"> </span><span class="y-o">&amp;=</span><span class="y-w"> </span><span class="y-o">~</span><span class="y-p">(</span><span class="y-mi">3u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-mi">10</span><span class="y-p">);</span><span class="y-w">               </span><span class="y-cm">/* 2-3. стёрли оба бита поля         */</span>
+<span class="y-n">v</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w">  </span><span class="y-p">(</span><span class="y-mi">1u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-mi">10</span><span class="y-p">);</span><span class="y-w">               </span><span class="y-cm">/* 4-5. вписали 01                   */</span>
+<span class="y-n">GPIOA</span><span class="y-o">-&gt;</span><span class="y-n">MODER</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">v</span><span class="y-p">;</span><span class="y-w">               </span><span class="y-cm">/* одна запись в железо              */</span></code></pre></div>
+<p><strong>Почему через переменную, а не прямо в регистре.</strong> Если написать <code>GPIOA-&gt;MODER &amp;= ...; GPIOA-&gt;MODER |= ...;</code>, между двумя записями поле на мгновение станет <code>00</code>, то есть вход. Для светодиода это незаметно. Для ножки, которая держит включённым силовой ключ, это уже опасно. <code>MODIFY_REG</code> делает одну запись, как в примере выше.</p>
+<h3 id="chisla-kotorye-udobno-uznavat">Числа, которые удобно узнавать<a aria-label="Ссылка на раздел" class="hl" href="#chisla-kotorye-udobno-uznavat">#</a></h3>
+<div class="tw"><table><thead><tr><th>Запись</th><th>Двоично</th><th>Зачем</th></tr></thead><tbody><tr><td><code>1u</code></td><td>1</td><td>Один бит</td></tr><tr><td><code>3u</code></td><td>11</td><td>Маска поля из двух битов</td></tr><tr><td><code>7u</code></td><td>111</td><td>Маска поля из трёх</td></tr><tr><td><code>0xFu</code></td><td>1111</td><td>Маска поля из четырёх, например в AFR</td></tr><tr><td><code>0xFFu</code></td><td>8 единиц</td><td>Маска байта</td></tr><tr><td><code>(1u &lt;&lt; n) - 1u</code></td><td>n единиц</td><td>Маска поля любой ширины</td></tr></tbody></table></div>
+<p><strong>Где поле для ножки n.</strong> В <code>MODER</code> на ножку два бита, значит, сдвиг <code>n * 2</code>. В <code>AFR</code> четыре бита, и ножек в регистре восемь: номер регистра <code>n / 8</code>, сдвиг <code>(n % 8) * 4</code>. Для PA10: <code>AFR[1]</code>, сдвиг 8.</p>
+<h2 id="4-imena-vmesto-chisel-cmsis">4. Имена вместо чисел: CMSIS<a aria-label="Ссылка на раздел" class="hl" href="#4-imena-vmesto-chisel-cmsis">#</a></h2>
+<p>Писать <code>0x40020018</code> неудобно и опасно. ST даёт файл <code>stm32f446xx.h</code>, где все адреса и биты уже названы. Он входит в набор <strong>CMSIS</strong>, общий стандарт для микроконтроллеров с ядром Arm.</p>
+<div class="tw"><table><thead><tr><th>Имя</th><th>Что означает</th></tr></thead><tbody><tr><td><code>GPIOA-&gt;MODER</code></td><td>Регистр MODER порта A</td></tr><tr><td><code>RCC_AHB1ENR_GPIOAEN</code></td><td>Бит GPIOAEN в регистре AHB1ENR блока RCC</td></tr><tr><td><code>GPIO_MODER_MODER5_Pos</code></td><td>Номер младшего бита поля (здесь 10)</td></tr><tr><td><code>GPIO_MODER_MODER5_Msk</code></td><td>Маска: единицы на месте всего поля</td></tr></tbody></table></div>
+<p>Имя бита строится по правилу: <strong>блок, регистр, бит</strong>, через подчёркивание. Зная это, имя можно набрать по документации и дописать клавишами Ctrl + пробел.</p>
+<p><strong>Что такое стрелка </strong><code><strong>-&gt;</strong></code><strong>.</strong> В файле описана структура, поля которой идут в том же порядке, что регистры в чипе. <code>GPIOA</code> это указатель на такую структуру по адресу <code>0x40020000</code>. Запись <code>GPIOA-&gt;BSRR</code> означает «поле BSRR структуры, лежащей по этому адресу». Компилятор сам прибавит смещение <code>0x18</code>. В готовой программе это те же команды, что и с прямым адресом.</p>
+<h3 id="gotovye-makrosy-cmsis">Готовые макросы CMSIS<a aria-label="Ссылка на раздел" class="hl" href="#gotovye-makrosy-cmsis">#</a></h3>
+<div class="tw"><table><thead><tr><th>Макрос</th><th>Что делает</th><th>Пример</th></tr></thead><tbody><tr><td><code>SET_BIT(REG, BIT)</code></td><td>Включает</td><td><code>SET_BIT(RCC-&gt;AHB1ENR, RCC_AHB1ENR_GPIOAEN)</code></td></tr><tr><td><code>CLEAR_BIT(REG, BIT)</code></td><td>Выключает</td><td><code>CLEAR_BIT(TIM2-&gt;CR1, TIM_CR1_CEN)</code></td></tr><tr><td><code>READ_BIT(REG, BIT)</code></td><td>Читает</td><td><code>if (READ_BIT(USART2-&gt;SR, USART_SR_TXE))</code></td></tr><tr><td><code>MODIFY_REG(REG, MASK, VAL)</code></td><td>Меняет поле</td><td>Раздел 3</td></tr></tbody></table></div>
+<p>Они не быстрее ручной записи. Их смысл в том, что строка читается как фраза.</p>
+<h3 id="chto-lezhit-v-fayle-stm32f446xx-h">Что лежит в файле stm32f446xx.h<a aria-label="Ссылка на раздел" class="hl" href="#chto-lezhit-v-fayle-stm32f446xx-h">#</a></h3>
+<p>Откройте его клавишей F3 на слове <code>GPIOA</code>. Там четыре части:</p>
+<ol><li>
+<strong>Список прерываний</strong> <code>IRQn_Type</code>: номера для <code>NVIC_EnableIRQ</code>.
+</li><li>
+<strong>Структуры блоков</strong> <code>GPIO_TypeDef</code>, <code>RCC_TypeDef</code> и другие. Поля идут подряд, как регистры в чипе. Пустые места заняты полями <code>RESERVED</code>.
+</li><li>
+<strong>Адреса</strong>: <code>#define GPIOA ((GPIO_TypeDef *) GPIOA_BASE)</code>.
+</li><li>
+<strong>Биты</strong>: для каждого <code>_Pos</code> (номер), <code>_Msk</code> (маска) и имя без хвоста, оно равно маске.
+</li></ol>
+<p>Файл огромный, но читать его подряд не нужно. Ctrl + O и часть имени сразу находят нужное.</p>
+<h2 id="5-kakoy-dokument-za-chto-otvechaet">5. Какой документ за что отвечает<a aria-label="Ссылка на раздел" class="hl" href="#5-kakoy-dokument-za-chto-otvechaet">#</a></h2>
+<div class="tw"><table><thead><tr><th>Документ</th><th>На какой вопрос отвечает</th><th>Для F446RE</th></tr></thead><tbody><tr><td><strong>Reference manual</strong></td><td>Какие есть регистры и как включить периферию</td><td>RM0390, 1321 страница</td></tr><tr><td><strong>Datasheet</strong></td><td>Какие функции есть у ножек, токи, предельные частоты</td><td>DS10693 (<code>stm32f446re.pdf</code>)</td></tr><tr><td><strong>Programming manual</strong></td><td>Команды и регистры ядра: SysTick, NVIC, SCB</td><td>PM0214</td></tr><tr><td><strong>User manual платы</strong></td><td>Куда подключены светодиоды, кнопки, разъёмы</td><td>UM1724</td></tr><tr><td><strong>Errata sheet</strong></td><td>Известные ошибки самого чипа</td><td>На странице чипа на st.com</td></tr></tbody></table></div>
+<p>Читать reference manual целиком не нужно. Это справочник: вы открываете одну главу под одну задачу.</p>
+<h3 id="gde-iskat-otvet-chastye-voprosy">Где искать ответ: частые вопросы<a aria-label="Ссылка на раздел" class="hl" href="#gde-iskat-otvet-chastye-voprosy">#</a></h3>
+<div class="tw"><table><thead><tr><th>Вопрос</th><th>Документ</th><th>Где внутри</th></tr></thead><tbody><tr><td>Какая ножка может быть USART2_TX?</td><td>Datasheet</td><td>Таблица Alternate function</td></tr><tr><td>Выдержит ли ножка 5 В?</td><td>Datasheet</td><td>Таблица ножек, пометка FT (five-volt tolerant)</td></tr><tr><td>Сколько тока даёт ножка?</td><td>Datasheet</td><td>Electrical characteristics, Output current</td></tr><tr><td>Какой бит включает TIM3?</td><td>Reference manual</td><td>Глава RCC, поиск <code>TIM3EN</code></td></tr><tr><td>Как работает режим PWM?</td><td>Reference manual</td><td>Глава таймера, functional description</td></tr><tr><td>Что делает команда <code>WFI</code>?</td><td>Programming manual</td><td>Глава об инструкциях</td></tr><tr><td>Почему блок ведёт себя не по описанию?</td><td>Errata sheet</td><td>Список по блокам</td></tr></tbody></table></div>
+<p><strong>Привычка, которая экономит дни.</strong> Перед работой с новым блоком откройте errata и найдите в нём этот блок. Иногда ошибка сидит не в вашей программе, а в самом чипе, и там же написан обход.</p>
+<h2 id="6-kak-nayti-nuzhnyy-bit-razbor-na-primere">6. Как найти нужный бит: разбор на примере<a aria-label="Ссылка на раздел" class="hl" href="#6-kak-nayti-nuzhnyy-bit-razbor-na-primere">#</a></h2>
+<p>Задача: «кнопка на PC13 должна читаться как вход». Пройдём весь путь.</p>
+<p><strong>Шаг 1. Куда подключена кнопка?</strong> Открываем UM1724 и ищем <code>B1 USER</code>. Ответ: ножка PC13. Значит, порт C, номер 13.</p>
+<p><strong>Шаг 2. Включить блок.</strong> В RM0390 ищем <code>GPIOCEN</code>. Находим раздел 6.3.10, регистр <code>RCC_AHB1ENR</code>, бит 2. В коде: <code>RCC_AHB1ENR_GPIOCEN</code>.</p>
+<p><strong>Шаг 3. Настроить блок.</strong> Открываем главу 7, GPIO, и внутри неё раздел <em>GPIO registers</em>. Первый регистр <code>MODER</code>: два бита на ножку, <code>00</code> значит вход.</p>
+<p><strong>Шаг 4. Найти, откуда читать.</strong> Там же находим <code>IDR</code>, <em>input data register</em>: бит 13 показывает уровень на ножке.</p>
+<p><strong>Шаг 5. Проверить смысл уровня.</strong> Кнопка замыкает ножку на землю, поэтому нажатие это 0.</p>
+<p>Любая периферия настраивается так же: <strong>включить тактирование, настроить ножки, настроить сам блок, включить его, пользоваться</strong>.</p>
+<h3 id="kak-chitat-opisanie-odnogo-registra">Как читать описание одного регистра<a aria-label="Ссылка на раздел" class="hl" href="#kak-chitat-opisanie-odnogo-registra">#</a></h3>
+<p>В описании каждого регистра всегда одни и те же части:</p>
+<div class="tw"><table><thead><tr><th>Строка в документе</th><th>Что она говорит</th></tr></thead><tbody><tr><td><em>Address offset: 0x18</em></td><td>Смещение от начала блока</td></tr><tr><td><em>Reset value: 0x0000 0000</em></td><td>Что лежит в регистре сразу после сброса</td></tr><tr><td>Таблица из 32 клеток</td><td>Где какое поле находится</td></tr><tr><td>Буквы под клетками</td><td>Что с битом можно делать</td></tr><tr><td>Список <em>Bits ...</em></td><td>Смысл каждого значения</td></tr></tbody></table></div>
+<h3 id="bukvy-pod-bitami">Буквы под битами<a aria-label="Ссылка на раздел" class="hl" href="#bukvy-pod-bitami">#</a></h3>
+<p>Это место пропускают, а потом не понимают, почему флаг не сбрасывается. Расшифровка есть в начале RM0390, раздел 1.2, с. 51.</p>
+<div class="tw"><table><thead><tr><th>Обозначение</th><th>Смысл</th><th>Что делать</th></tr></thead><tbody><tr><td><code>rw</code></td><td>Можно читать и писать</td><td>Обычная работа</td></tr><tr><td><code>r</code></td><td>Только чтение</td><td>Запись ничего не изменит</td></tr><tr><td><code>w</code></td><td>Только запись</td><td>Прочитать состояние нельзя</td></tr><tr><td><code>rc_w1</code></td><td>Сбрасывается записью <strong>единицы</strong></td><td><code>EXTI-&gt;PR = EXTI_PR_PR13;</code></td></tr><tr><td><code>rc_w0</code></td><td>Сбрасывается записью <strong>нуля</strong></td><td><code>TIM2-&gt;SR = ~TIM_SR_UIF;</code></td></tr><tr><td><code>rc_r</code></td><td>Сбрасывается самим чтением</td><td>Осторожно: окно SFRs в отладчике тоже читает</td></tr><tr><td><code>Res.</code></td><td>Зарезервирован</td><td>Оставлять значение после сброса</td></tr></tbody></table></div>
+<p><strong>Почему для </strong><code><strong>rc_w1</strong></code><strong> нельзя писать </strong><code><strong>|=</strong></code><strong>.</strong> Операция <code>|=</code> сначала читает регистр. Если там стоят ещё и чужие флаги, вы запишете им единицы и случайно сбросите их. Нужна простая запись <code>=</code> с одним битом.</p>
+<h3 id="vtoroy-primer-vklyuchit-uart">Второй пример: включить UART<a aria-label="Ссылка на раздел" class="hl" href="#vtoroy-primer-vklyuchit-uart">#</a></h3>
+<p>Первый пример был про чтение. Теперь блок посложнее. Задача: «отправить букву через USART2».</p>
+<div class="tw"><table><thead><tr><th>Шаг</th><th>Вопрос</th><th>Что находим</th><th>Код</th></tr></thead><tbody><tr><td>1</td><td>Какие ножки?</td><td>UM1724: PA2 и PA3 идут в ST-LINK</td><td></td></tr><tr><td>2</td><td>Какой номер функции?</td><td>Datasheet: USART2 на PA2 это AF7</td><td></td></tr><tr><td>3</td><td>Такт порта</td><td>RCC_AHB1ENR, <code>GPIOAEN</code></td><td><code>RCC-&gt;AHB1ENR |= ...</code></td></tr><tr><td>4</td><td>Такт USART2</td><td>RCC_APB1ENR, <code>USART2EN</code></td><td><code>RCC-&gt;APB1ENR |= ...</code></td></tr><tr><td>5</td><td>Режим ножки</td><td>MODER = 10, AFR = 7</td><td><code>MODIFY_REG(...)</code></td></tr><tr><td>6</td><td>Скорость</td><td>BRR = частота шины / скорость</td><td><code>USART2-&gt;BRR = 139;</code> при 16 МГц</td></tr><tr><td>7</td><td>Включить</td><td>CR1: <code>UE</code>, <code>TE</code></td><td><code>USART2-&gt;CR1 = ...</code></td></tr><tr><td>8</td><td>Отправить</td><td>Ждать <code>TXE</code> в SR, писать в DR</td><td><code>USART2-&gt;DR = 'A';</code></td></tr></tbody></table></div>
+<p>Обратите внимание: последовательность та же, что у кнопки. Готовый код лежит в главе 4.</p>
+<h3 id="kak-chitat-glavu-reference-manual">Как читать главу reference manual<a aria-label="Ссылка на раздел" class="hl" href="#kak-chitat-glavu-reference-manual">#</a></h3>
+<p>Глава любого блока устроена одинаково. Читайте в таком порядке:</p>
+<ol><li>
+<strong>Introduction</strong> и <strong>Main features</strong>: одна страница, что блок умеет.
+</li><li>
+<strong>Block diagram</strong>: рисунок. Найдите вход, выход и главный регистр данных.
+</li><li>
+<strong>Functional description</strong>: только раздел про ваш режим. Ищите слово <em>procedure</em> или <em>sequence</em>: там бывает готовый список шагов.
+</li><li>
+<strong>Interrupts</strong>: таблица «событие, флаг, бит разрешения».
+</li><li>
+<strong>Registers</strong>: в конце главы, открывайте по одному, когда пишете строку кода.
+</li><li>
+<strong>Register map</strong>: таблица на последней странице, все регистры блока сразу. Удобно распечатать.
+</li></ol>
+<p>Английский там простой и однообразный. Слова, которых хватит для начала:</p>
+<div class="tw"><table><thead><tr><th>Слово</th><th>Значение</th></tr></thead><tbody><tr><td><em>set / cleared</em></td><td>стал 1 / стал 0</td></tr><tr><td><em>by hardware / by software</em></td><td>это делает железо / должна сделать программа</td></tr><tr><td><em>must be kept at reset value</em></td><td>не трогать</td></tr><tr><td><em>write protected when</em></td><td>в этом состоянии запись не сработает</td></tr><tr><td><em>enable, disable</em></td><td>включить, выключить</td></tr><tr><td><em>pending</em></td><td>ждёт обработки</td></tr><tr><td><em>overrun</em></td><td>новые данные пришли раньше, чем забрали старые</td></tr></tbody></table></div>
+<h2 id="7-chtenie-izmenenie-zapis-i-preryvaniya">7. Чтение, изменение, запись и прерывания<a aria-label="Ссылка на раздел" class="hl" href="#7-chtenie-izmenenie-zapis-i-preryvaniya">#</a></h2>
+<p>Строка <code>GPIOA-&gt;ODR |= (1u &lt;&lt; 5)</code> это три действия: прочитать, изменить, записать. Между ними может сработать прерывание.</p>
+<figure><img alt="Рис. 4. Потерянное изменение и как его избежать. Схема автора курса." decoding="async" height="528" loading="lazy" src="../img/649ccb5fc285ea.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 4. Потерянное изменение и как его избежать. Схема автора курса.</figcaption></figure>
+<p>Поэтому для ножек есть <code>BSRR</code>, где одна запись меняет только нужный бит. Для регистров, у которых такого помощника нет, настройку делают один раз до включения прерываний.</p>
+<h3 id="tri-sposoba-zaschititsya">Три способа защититься<a aria-label="Ссылка на раздел" class="hl" href="#tri-sposoba-zaschititsya">#</a></h3>
+<div class="tw"><table><thead><tr><th>Способ</th><th>Когда подходит</th></tr></thead><tbody><tr><td>Регистр с отдельной записью (<code>BSRR</code>, у таймеров и UART флаги сбрасываются записью)</td><td>Всегда, если он есть</td></tr><tr><td>Менять регистр только из одного места: либо main, либо прерывание</td><td>Почти всегда можно так построить программу</td></tr><tr><td>Ненадолго запретить прерывания</td><td>Когда иначе нельзя</td></tr></tbody></table></div>
+<p>Третий способ пишется так:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">old</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">__get_PRIMASK</span><span class="y-p">();</span><span class="y-w">   </span><span class="y-cm">/* запомнить, были ли прерывания разрешены */</span>
+<span class="y-n">__disable_irq</span><span class="y-p">();</span>
+<span class="y-n">GPIOA</span><span class="y-o">-&gt;</span><span class="y-n">ODR</span><span class="y-w"> </span><span class="y-o">^=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-mi">5</span><span class="y-p">);</span><span class="y-w">          </span><span class="y-cm">/* никто не вклинится */</span>
+<span class="y-n">__set_PRIMASK</span><span class="y-p">(</span><span class="y-n">old</span><span class="y-p">);</span><span class="y-w">               </span><span class="y-cm">/* вернуть как было   */</span></code></pre></div>
+<p>Почему не просто <code>__enable_irq()</code> в конце: если функцию вызвали там, где прерывания уже были запрещены, она включила бы их раньше времени.</p>
+<h2 id="8-praktika-knopka-i-svetodiod">8. Практика: кнопка и светодиод<a aria-label="Ссылка на раздел" class="hl" href="#8-praktika-knopka-i-svetodiod">#</a></h2>
+<h3 id="podgotovka-proekta-s-cmsis">Подготовка проекта с CMSIS<a aria-label="Ссылка на раздел" class="hl" href="#podgotovka-proekta-s-cmsis">#</a></h3>
+<ol><li>
+Создайте <strong>STM32CubeIDE Empty Project</strong> для <code>STM32F446RETx</code>, имя <code>Led_button</code>.
+</li><li>
+Скопируйте в папку проекта папку <code>Код\F446RE\CMSIS</code> целиком.
+</li><li>
+Замените <code>Src\main.c</code> файлом из <code>Код\F446RE\02_led_button</code>.
+</li><li>
+Файл <code>system_stm32f4xx.c</code> переместите из <code>CMSIS</code> в <code>Src</code>. В нём функция <code>SystemInit</code>, которая включает блок дробных вычислений ещё до <code>main</code>.
+</li><li>
+Нажмите <strong>F5</strong> на проекте.
+</li><li>
+<strong>Project &gt; Properties &gt; C/C++ Build &gt; Settings &gt; Tool Settings &gt; MCU GCC Compiler</strong>. Вверху выберите <strong>Configuration: All configurations</strong>.
+</li><li>
+В <strong>Include paths</strong> добавьте <code>../CMSIS</code>.
+</li><li>
+В <strong>Preprocessor</strong> добавьте символ <code>STM32F446xx</code>. По нему общий файл <code>stm32f4xx.h</code> понимает, какой чип выбран. Регистр букв важен.
+</li><li>
+Соберите проект.
+</li></ol>
+<aside class="co co-note"><p><strong>Место для снимка.</strong> Свойства проекта, страницы Include paths и Preprocessor. Похожее окно: UM2609, рис. 124, с. 119.</p></aside>
+<h3 id="programma">Программа<a aria-label="Ссылка на раздел" class="hl" href="#programma">#</a></h3>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Кнопка B1 (PC13) включает светодиод LD2 (PA5). NUCLEO-F446RE.</span>
+<span class="y-cm"> * Теперь вместо чисел используются имена из CMSIS (stm32f446xx.h). */</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"stm32f4xx.h"</span>
+
+<span class="y-cp">#define LED_PIN  5u     </span><span class="y-cm">/* PA5  */</span>
+<span class="y-cp">#define BTN_PIN 13u     </span><span class="y-cm">/* PC13 */</span>
+
+<span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-cm">/* 1. Тактирование портов A и C */</span>
+<span class="y-w">    </span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">AHB1ENR</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w"> </span><span class="y-n">RCC_AHB1ENR_GPIOAEN</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">RCC_AHB1ENR_GPIOCEN</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">AHB1ENR</span><span class="y-p">;</span><span class="y-w">                          </span><span class="y-cm">/* ждём, пока запись дойдёт */</span>
+
+<span class="y-w">    </span><span class="y-cm">/* 2. PA5: выход. MODIFY_REG(регистр, что стереть, что записать) */</span>
+<span class="y-w">    </span><span class="y-n">MODIFY_REG</span><span class="y-p">(</span><span class="y-n">GPIOA</span><span class="y-o">-&gt;</span><span class="y-n">MODER</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_MODER_MODER5_Msk</span><span class="y-p">,</span>
+<span class="y-w">                             </span><span class="y-mi">1u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">GPIO_MODER_MODER5_Pos</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-cm">/* 3. PC13: вход. На плате уже стоит подтягивающий резистор */</span>
+<span class="y-w">    </span><span class="y-n">CLEAR_BIT</span><span class="y-p">(</span><span class="y-n">GPIOC</span><span class="y-o">-&gt;</span><span class="y-n">MODER</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_MODER_MODER13_Msk</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-cm">/* Кнопка замыкает ножку на землю: нажата, когда бит равен 0 */</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">((</span><span class="y-n">GPIOC</span><span class="y-o">-&gt;</span><span class="y-n">IDR</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">BTN_PIN</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0u</span><span class="y-p">)</span>
+<span class="y-w">            </span><span class="y-n">GPIOA</span><span class="y-o">-&gt;</span><span class="y-n">BSRR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">LED_PIN</span><span class="y-p">;</span><span class="y-w">          </span><span class="y-cm">/* зажечь  */</span>
+<span class="y-w">        </span><span class="y-k">else</span>
+<span class="y-w">            </span><span class="y-n">GPIOA</span><span class="y-o">-&gt;</span><span class="y-n">BSRR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">LED_PIN</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-mi">16u</span><span class="y-p">);</span><span class="y-w">  </span><span class="y-cm">/* погасить */</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p><strong>Зачем строка </strong><code><strong>(void)RCC-&gt;AHB1ENR;</strong></code><strong>.</strong> После включения тактирования блоку нужно немного времени. Если сразу писать в его регистры, первая запись может пропасть. Чтение того же регистра заставляет процессор дождаться завершения записи. HAL делает так же внутри <code>__HAL_RCC_GPIOA_CLK_ENABLE()</code>.</p>
+<h3 id="chto-provereno">Что проверено<a aria-label="Ссылка на раздел" class="hl" href="#chto-provereno">#</a></h3>
+<p>Код собран <code>arm-none-eabi-gcc</code> 13.2 без предупреждений, в том числе с папкой <code>CMSIS</code> из курса. В симуляторе Renode при отпущенной кнопке выход PA5 равен 0, при нажатой равен 1. На настоящей плате пример не проверялся.</p>
+<h3 id="razbor-programmy-po-strokam">Разбор программы по строкам<a aria-label="Ссылка на раздел" class="hl" href="#razbor-programmy-po-strokam">#</a></h3>
+<ol><li>
+<strong>Включаем такт двух портов</strong> одной записью: A для светодиода, C для кнопки.
+</li><li>
+<strong>PA5 делаем выходом</strong> через <code>MODIFY_REG</code>, соседние ножки не затрагиваются.
+</li><li>
+<strong>PC13 делаем входом.</strong> После сброса он и так вход, но явная запись не зависит от того, что было раньше.
+</li><li>
+<strong>В цикле читаем </strong><code><strong>IDR</strong></code> и маской оставляем один бит 13. Результат либо 0, либо <code>0x2000</code>. Поэтому сравниваем с нулём, а не с единицей: <code>== 1</code> не сработает никогда.
+</li><li>
+<strong>Пишем в </strong><code><strong>BSRR</strong></code> нужную половину: младшую, чтобы зажечь, старшую, чтобы погасить.
+</li></ol>
+<h3 id="menyaem-povedenie-pereklyuchenie-po-nazhatiyu">Меняем поведение: переключение по нажатию<a aria-label="Ссылка на раздел" class="hl" href="#menyaem-povedenie-pereklyuchenie-po-nazhatiyu">#</a></h3>
+<p>Сделаем кнопку «включил, выключил». Для этого нужно поймать момент нажатия, а не само удержание.</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">was_pressed</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">pressed</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">GPIOC</span><span class="y-o">-&gt;</span><span class="y-n">IDR</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">GPIO_IDR_ID13</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0u</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">pressed</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-o">!</span><span class="y-n">was_pressed</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-n">GPIOA</span><span class="y-o">-&gt;</span><span class="y-n">ODR</span><span class="y-w"> </span><span class="y-o">^=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1u</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-mi">5</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">was_pressed</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">pressed</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-mi">20000u</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-o">++</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w">   </span><span class="y-cm">/* пауза от дребезга */</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Переменная <code>was_pressed</code> хранит прошлое состояние. Действие происходит только при переходе «не нажата, нажата». Этот приём называется <strong>обнаружением фронта</strong>, он пригодится в каждом проекте с кнопками.</p>
+<h2 id="9-smotrim-registry-v-otladchike">9. Смотрим регистры в отладчике<a aria-label="Ссылка на раздел" class="hl" href="#9-smotrim-registry-v-otladchike">#</a></h2>
+<ol><li>
+Запустите отладку клавишей <strong>F11</strong>.
+</li><li>
+Откройте <strong>Window &gt; Show View &gt; SFRs</strong>.
+</li><li>
+В строке поиска введите <code>GPIOA</code>, раскройте <code>MODER</code>.
+</li><li>
+Выполняйте программу по шагам клавишей <strong>F6</strong> и следите, как меняются биты.
+</li></ol>
+<p>Внизу окна видны адрес, значение после сброса и права доступа, то есть те же сведения, что и в reference manual. Подробнее об этом окне в главе 6.</p>
+<aside class="co co-note"><p><strong>Место для снимка.</strong> Окно SFRs с раскрытым GPIOA. Официальный рисунок: UM2609, рис. 224, с. 204.</p></aside>
+<h2 id="10-chto-menyaetsya-na-g0-i-h7">10. Что меняется на G0 и H7<a aria-label="Ссылка на раздел" class="hl" href="#10-chto-menyaetsya-na-g0-i-h7">#</a></h2>
+<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Заголовочный файл</td><td><code>stm32f4xx.h</code></td><td><code>stm32g0xx.h</code></td><td><code>stm32h7xx.h</code></td></tr><tr><td>Символ для препроцессора</td><td><code>STM32F446xx</code></td><td><code>STM32G071xx</code></td><td><code>STM32H743xx</code></td></tr><tr><td>Reference manual</td><td>RM0390</td><td>RM0444</td><td>RM0433</td></tr><tr><td>Включение порта</td><td><code>RCC-&gt;AHB1ENR</code></td><td><code>RCC-&gt;IOPENR</code></td><td><code>RCC-&gt;AHB4ENR</code></td></tr><tr><td>Имя поля MODER</td><td><code>GPIO_MODER_MODER5</code></td><td><code>GPIO_MODER_MODE5</code></td><td><code>GPIO_MODER_MODE5</code></td></tr><tr><td>Кнопка B1 (PC13), нажата</td><td>0</td><td>0</td><td>1</td></tr><tr><td>Регистры данных UART</td><td><code>SR</code>, <code>DR</code></td><td><code>ISR</code>, <code>RDR</code>, <code>TDR</code></td><td><code>ISR</code>, <code>RDR</code>, <code>TDR</code></td></tr></tbody></table></div>
+<p>Регистры GPIO у всех трёх почти одинаковы, а RCC у каждой серии свой. Поэтому при переносе программы начинайте с главы RCC.</p>
+<h2 id="11-uprazhneniya">11. Упражнения<a aria-label="Ссылка на раздел" class="hl" href="#11-uprazhneniya">#</a></h2>
+<ol><li>
+<strong>Лёгкое.</strong> Какие биты включены в числе <code>0x0000 2001</code>?
+</li><li>
+<strong>Среднее.</strong> Сделайте так, чтобы светодиод менял состояние при каждом нажатии, а не горел только во время удержания.
+</li><li>
+<strong>Сложное.</strong> Найдите в RM0390, как включить внутреннюю подтяжку вверх на ножке PC13, и напишите строку кода.
+</li></ol>
+<p><strong>Ответы.</strong> 1: биты 13 и 0. 2: запоминайте прошлое состояние кнопки и меняйте <code>ODR</code> через <code>^=</code> только при переходе из «отпущена» в «нажата», после паузы около 20 мс от дребезга. 3: раздел 7.4.4, <code>MODIFY_REG(GPIOC-&gt;PUPDR, GPIO_PUPDR_PUPD13_Msk, 1u &lt;&lt; GPIO_PUPDR_PUPD13_Pos);</code></p>
+<h2 id="12-chastye-oshibki">12. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#12-chastye-oshibki">#</a></h2>
+<div class="tw"><table><thead><tr><th>Что видите</th><th>Почему</th><th>Что сделать</th></tr></thead><tbody><tr><td>Регистр после записи остался нулевым</td><td>Блок не тактируется</td><td>Включите его бит в RCC</td></tr><tr><td>Плата перестала подключаться к отладчику</td><td>Перезаписан весь <code>GPIOA-&gt;MODER</code>, отключены PA13 и PA14</td><td>Подключитесь в режиме <em>Connect under reset</em> и прошейте исправленную программу</td></tr><tr><td>Режим ножки не тот</td><td><code>|=</code> без стирания поля</td><td><code>MODIFY_REG</code></td></tr><tr><td><code>Please select first the target STM32F4xx device</code></td><td>Нет символа <code>STM32F446xx</code></td><td>Шаг 8 из раздела 8</td></tr><tr><td><code>stm32f4xx.h: No such file or directory</code></td><td>Нет пути к папке CMSIS</td><td>Шаг 7 из раздела 8</td></tr><tr><td>Флаг не сбрасывается</td><td>Не посмотрели на <code>rc_w1</code> или <code>rc_w0</code></td><td>Раздел 6</td></tr></tbody></table></div>
+<h2 id="13-istochniki">13. Источники<a aria-label="Ссылка на раздел" class="hl" href="#13-istochniki">#</a></h2>
+<ul><li>
+ST, RM0390 Rev 9, разделы 1.2, 2.2.2, 6.3.10, 7.4: <a href="https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf</a>
+</li><li>
+ST, UM1724 Rev 17, <em>STM32 Nucleo-64 boards (MB1136)</em>: <a href="https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf</a>
+</li><li>
+ST, UM2609 Rev 18, разделы 2.3.2 и 3.3
+</li><li>
+Заголовочные файлы: <a href="https://github.com/STMicroelectronics/cmsis_device_f4" rel="noopener noreferrer" target="_blank">https://github.com/STMicroelectronics/cmsis_device_f4</a> и <a href="https://github.com/STMicroelectronics/cmsis_core" rel="noopener noreferrer" target="_blank">https://github.com/STMicroelectronics/cmsis_core</a>, лицензия Apache 2.0
+</li></ul>
+<footer class="lf"><button type="button" class="done" data-done="m06/2.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m06/1.html"><small>Назад</small>Как устроена STM32CubeIDE 2.x: рабочее пространство, проекты, редактор</a><a class="next" href="../m06/3.html"><small>Дальше</small>Частота: дерево тактирования и его настройка в CubeMX</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-chto-takoe-registr">1. Что такое регистр</a></li><li class="l2"><a href="#chto-proishodit-kogda-vy-pishete-chislo-po-adresu">Что происходит, когда вы пишете число по адресу</a></li><li class="l2"><a href="#chem-registr-otlichaetsya-ot-peremennoy">Чем регистр отличается от переменной</a></li><li class="l2"><a href="#ustroystvo-odnoy-nozhki">Устройство одной ножки</a></li><li class="l1"><a href="#2-dvoichnye-i-shestnadcaterichnye-chisla-za-pyat-minut">2. Двоичные и шестнадцатеричные числа за пять минут</a></li><li class="l2"><a href="#kak-perevesti-chislo-samomu">Как перевести число самому</a></li><li class="l1"><a href="#3-pyat-deystviy-s-bitami">3. Пять действий с битами</a></li><li class="l2"><a href="#zapis-polya-po-shagam">Запись поля по шагам</a></li><li class="l2"><a href="#chisla-kotorye-udobno-uznavat">Числа, которые удобно узнавать</a></li><li class="l1"><a href="#4-imena-vmesto-chisel-cmsis">4. Имена вместо чисел: CMSIS</a></li><li class="l2"><a href="#gotovye-makrosy-cmsis">Готовые макросы CMSIS</a></li><li class="l2"><a href="#chto-lezhit-v-fayle-stm32f446xx-h">Что лежит в файле stm32f446xx.h</a></li><li class="l1"><a href="#5-kakoy-dokument-za-chto-otvechaet">5. Какой документ за что отвечает</a></li><li class="l2"><a href="#gde-iskat-otvet-chastye-voprosy">Где искать ответ: частые вопросы</a></li><li class="l1"><a href="#6-kak-nayti-nuzhnyy-bit-razbor-na-primere">6. Как найти нужный бит: разбор на примере</a></li><li class="l2"><a href="#kak-chitat-opisanie-odnogo-registra">Как читать описание одного регистра</a></li><li class="l2"><a href="#bukvy-pod-bitami">Буквы под битами</a></li><li class="l2"><a href="#vtoroy-primer-vklyuchit-uart">Второй пример: включить UART</a></li><li class="l2"><a href="#kak-chitat-glavu-reference-manual">Как читать главу reference manual</a></li><li class="l1"><a href="#7-chtenie-izmenenie-zapis-i-preryvaniya">7. Чтение, изменение, запись и прерывания</a></li><li class="l2"><a href="#tri-sposoba-zaschititsya">Три способа защититься</a></li><li class="l1"><a href="#8-praktika-knopka-i-svetodiod">8. Практика: кнопка и светодиод</a></li><li class="l2"><a href="#podgotovka-proekta-s-cmsis">Подготовка проекта с CMSIS</a></li><li class="l2"><a href="#programma">Программа</a></li><li class="l2"><a href="#chto-provereno">Что проверено</a></li><li class="l2"><a href="#razbor-programmy-po-strokam">Разбор программы по строкам</a></li><li class="l2"><a href="#menyaem-povedenie-pereklyuchenie-po-nazhatiyu">Меняем поведение: переключение по нажатию</a></li><li class="l1"><a href="#9-smotrim-registry-v-otladchike">9. Смотрим регистры в отладчике</a></li><li class="l1"><a href="#10-chto-menyaetsya-na-g0-i-h7">10. Что меняется на G0 и H7</a></li><li class="l1"><a href="#11-uprazhneniya">11. Упражнения</a></li><li class="l1"><a href="#12-chastye-oshibki">12. Частые ошибки</a></li><li class="l1"><a href="#13-istochniki">13. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

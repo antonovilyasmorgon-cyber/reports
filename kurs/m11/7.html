@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11.7 Логический анализатор: UART, I2C, SPI по байтам · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="11.7 Логический анализатор: UART, I2C, SPI по байтам">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">11 Измерения и ремонт</a><p>Уровень 1: основы</p><ol><li data-l="m11/1.html"><a href="../m11/1.html"><span>11.1</span>Безопасность и мультиметр: напряжение, сопротивление, прозвонка, ток</a></li><li data-l="m11/2.html"><a href="../m11/2.html"><span>11.2</span>Лабораторный блок питания: напряжение, ограничение тока, первое включение</a></li><li data-l="m11/3.html"><a href="../m11/3.html"><span>11.3</span>Проверка деталей, часть 1: резистор, конденсатор, катушка, предохранитель, диод, светодиод</a></li><li data-l="m11/4.html"><a href="../m11/4.html"><span>11.4</span>Пайка: выводные детали, SMD, снятие детали</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m11/5.html"><a href="../m11/5.html"><span>11.5</span>Осциллограф, часть 1: щуп, масштаб, синхронизация, земля щупа</a></li><li data-l="m11/6.html"><a href="../m11/6.html"><span>11.6</span>Проверка деталей, часть 2: транзистор, стабилизатор, кварц, микросхема</a></li><li data-l="m11/7.html"><a href="../m11/7.html" aria-current="page"><span>11.7</span>Логический анализатор: UART, I2C, SPI по байтам</a></li><li data-l="m11/8.html"><a href="../m11/8.html"><span>11.8</span>Осциллограф, часть 2: пульсации, редкий сбой, дребезг, фронты I2C</a></li><li data-l="m11/9.html"><a href="../m11/9.html"><span>11.9</span>Поиск неисправности на плате: порядок по шагам</a></li><li class="soon"><div><span>11.12</span>Рабочее место инженера: защита от статики, генератор сигналов, электронная нагрузка, тепловизор, измеритель LCR</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>11.10</span>Сложные поломки: короткое замыкание, плавающий дефект, перегрев, малые токи</div></li><li class="soon"><div><span>11.11</span>Большая практика: 10 поломок на одной плате</div></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">Измерения и ремонт</a><span>11.7</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>15 мин чтения</span></p>
+<h1>Логический анализатор: UART, I2C, SPI по байтам</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Урок <a href="../m11/5.html">11.5</a> (время и уровни) и уроки модуля 03 про UART, I2C и SPI</dd></div><div><dt>Что вы сможете сделать</dt><dd>Записать обмен платы с датчиком, прочитать его по байтам и по записи понять, кто виноват</dd></div><div><dt>Что понадобится</dt><dd>Для первой половины только компьютер. Для второй анализатор на 8 каналов и 24 МГц, плата NUCLEO, провода, по желанию датчик BME280</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE. Раздел 8: что меняется для G071RB и H743ZI2</dd></div><div><dt>Что проверено</dt><dd>Шесть учебных записей рассчитаны на компьютере и прочитаны программами sigrok, ответы совпали. Прошивка собрана для трёх плат, в симуляторе Renode проверены I2C с моделью BME280 и текст UART. Вывод SPI проверить там не удалось. На настоящих платах не запускалась</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-chem-on-otlichaetsya-ot-oscillografa">1. Чем он отличается от осциллографа</a></li><li class="l1"><a href="#2-programma-pulseview">2. Программа PulseView</a></li><li class="l1"><a href="#3-chastota-zapisi">3. Частота записи</a></li><li class="l1"><a href="#4-trenirovka-bez-pribora">4. Тренировка без прибора</a></li><li class="l2"><a href="#4-1-uart">4.1. UART</a></li><li class="l2"><a href="#4-2-i2c">4.2. I2C</a></li><li class="l2"><a href="#4-3-spi">4.3. SPI</a></li><li class="l1"><a href="#5-nastoyaschaya-plata">5. Настоящая плата</a></li><li class="l2"><a href="#5-1-kod-chteniya">5.1. Код чтения</a></li><li class="l1"><a href="#6-trigger-poymat-nuzhnyy-moment">6. Триггер: поймать нужный момент</a></li><li class="l1"><a href="#7-kak-po-zapisi-nayti-vinovnogo">7. Как по записи найти виновного</a></li><li class="l1"><a href="#8-drugie-platy">8. Другие платы</a></li><li class="l1"><a href="#9-praktika">9. Практика</a></li><li class="l1"><a href="#10-chastye-oshibki">10. Частые ошибки</a></li><li class="l1"><a href="#11-istochniki">11. Источники</a></li></ol></details>
+<h2 id="1-chem-on-otlichaetsya-ot-oscillografa"><span id="b-s1"></span>1. Чем он отличается от осциллографа<a aria-label="Ссылка на раздел" class="hl" href="#1-chem-on-otlichaetsya-ot-oscillografa">#</a></h2>
+<p>Осциллограф показывает форму: 3,1 В или 3,3 В, крутой фронт или пологий. Логический анализатор видит только <strong>0 или 1</strong>. Зато он записывает сразу 8 линий и долго, а программа сама превращает нули и единицы в байты.</p>
+<p class="tcap">Таблица 11.7.1. Что взять</p>
+<div class="tw"><table><thead><tr><th>Вопрос</th><th>Анализатор</th><th>Осциллограф</th></tr></thead><tbody><tr><td>Какой байт ответил датчик</td><td>Да</td><td>Трудно</td></tr><tr><td>Ответил ли он вообще</td><td>Да</td><td>Можно</td></tr><tr><td>Кто виноват: программа или датчик</td><td>Да</td><td>Редко</td></tr><tr><td>Почему иногда читается 0xFF</td><td>Начать с него</td><td>Потом фронты и уровни</td></tr><tr><td>Хватает ли напряжения</td><td>Нет</td><td>Да</td></tr></tbody></table></div>
+<figure id="p-8e7f2f06"><img alt="Дешёвый анализатор, подключённый к плате" data-kind="jpg" decoding="async" height="750" loading="lazy" src="../img/8e7f2f065642df.webp" style="max-width:min(100%,453px)" width="1000"/><figcaption>Рис. 11.7.1. Дешёвый анализатор, подключённый к плате<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/using-the-usb-logic-analyzer-with-sigrok-pulseview" rel="noopener noreferrer" target="_blank">SparkFun, Using the USB Logic Analyzer</a>, CC BY-SA 4.0</figcaption></figure>
+<p>Недорогие анализаторы «24 МГц, 8 каналов» сделаны на похожей микросхеме, и с ними работает бесплатная программа <strong>PulseView</strong> проекта sigrok.</p>
+<figure id="p-dc06e733"><img alt="Подписи каналов на корпусе" data-kind="jpg" decoding="async" height="1000" loading="lazy" src="../img/dc06e733b21500.webp" style="max-width:min(100%,317px)" width="1000"/><figcaption>Рис. 11.7.2. Подписи каналов на корпусе<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/using-the-usb-logic-analyzer-with-sigrok-pulseview" rel="noopener noreferrer" target="_blank">SparkFun, Using the USB Logic Analyzer</a>, CC BY-SA 4.0</figcaption></figure>
+<aside class="co co-warn"><p class="co-t">Осторожно. Перед подключением</p><ol><li>
+GND анализатора на GND платы. Всегда первым.
+</li><li>
+Только сигналы, на которые рассчитан вход. Для дешёвых моделей обычно до 5 В, проверьте свою инструкцию. RS-485, RS-232 и 12 В подключать нельзя.
+</li><li>
+GND анализатора соединён с землёй компьютера, поэтому правила про землю щупа из урока <a href="../m11/5.html">11.5</a> действуют и здесь.
+</li></ol></aside>
+<h2 id="2-programma-pulseview"><span id="b-s2"></span>2. Программа PulseView<a aria-label="Ссылка на раздел" class="hl" href="#2-programma-pulseview">#</a></h2>
+<ol><li>
+Скачать с <a href="https://sigrok.org/wiki/Downloads" rel="noopener noreferrer" target="_blank">sigrok.org, раздел Downloads</a> версию для Windows и установить.
+</li><li>
+Для учебных записей этого достаточно: прибор пока не нужен.
+</li><li>
+Для настоящего анализатора: подключить его, открыть программу <strong>Zadig</strong> (ставится вместе с PulseView), выбрать своё устройство и драйвер <strong>WinUSB</strong>.
+</li></ol>
+<aside class="co co-warn"><p class="co-t">Осторожно. Zadig меняет драйвер устройства</p><p>Выбирайте именно анализатор. Если по ошибке выбрать мышь, клавиатуру или ST-LINK, устройство перестанет работать, пока не вернёте прежний драйвер. Сравните список до и после подключения анализатора: новая строка и есть он.</p></aside>
+<figure id="p-e170dde4"><img alt="Выбор прибора: драйвер fx2lafw, USB, кнопка Scan" decoding="async" height="624" loading="lazy" src="../img/e170dde4751d27.webp" style="max-width:min(100%,294px)" width="388"/><figcaption>Рис. 11.7.3. Выбор прибора: драйвер fx2lafw, USB, кнопка Scan<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/using-the-usb-logic-analyzer-with-sigrok-pulseview" rel="noopener noreferrer" target="_blank">SparkFun, Using the USB Logic Analyzer</a>, CC BY-SA 4.0</figcaption></figure>
+<h2 id="3-chastota-zapisi"><span id="b-s3"></span>3. Частота записи<a aria-label="Ссылка на раздел" class="hl" href="#3-chastota-zapisi">#</a></h2>
+<p>Анализатор смотрит на линию через равные промежутки. Если смотреть слишком редко, получится неправда.</p>
+<figure><img alt="Много и мало точек" decoding="async" height="582" loading="lazy" src="../img/a6a52433360283.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 11.7.4. Много и мало точек</figcaption></figure>
+<p>Руководство PulseView требует не меньше двух точек на период и советует 3-5. Для надёжности берите <strong>не меньше 8-10 точек на один бит</strong>.</p>
+<p class="tcap">Таблица 11.7.2. Какую частоту поставить</p>
+<div class="tw"><table><thead><tr><th>Шина</th><th>Скорость</th><th>Запись, не меньше</th></tr></thead><tbody><tr><td>UART</td><td>115200</td><td>1-2 МГц</td></tr><tr><td>I2C</td><td>100 кГц</td><td>1-2 МГц</td></tr><tr><td>I2C</td><td>400 кГц</td><td>4 МГц</td></tr><tr><td>SPI</td><td>1 МГц</td><td>8-12 МГц</td></tr><tr><td>SPI</td><td>8 МГц и выше</td><td>Прибора на 24 МГц мало. Для отладки снизить скорость SPI</td></tr></tbody></table></div>
+<h2 id="4-trenirovka-bez-pribora"><span id="b-s4"></span>4. Тренировка без прибора<a aria-label="Ссылка на раздел" class="hl" href="#4-trenirovka-bez-pribora">#</a></h2>
+<p>В папке <code>Код\Урок_07_bus_demo\Записи</code> лежат шесть файлов. Их рассчитала программа, это не запись с живой платы, зато правильный ответ известен точно.</p>
+<p class="tcap">Таблица 11.7.3. Каналы во всех файлах</p>
+<div class="tw"><table><thead><tr><th>Канал</th><th>Имя</th><th>Шина</th><th>Что это</th></tr></thead><tbody><tr><td>D0</td><td>RX</td><td>UART</td><td>Передача от платы</td></tr><tr><td>D1</td><td>SDA</td><td>I2C</td><td>Данные</td></tr><tr><td>D2</td><td>SCL</td><td>I2C</td><td>Такты</td></tr><tr><td>D3</td><td>CS</td><td>SPI</td><td>Выбор устройства</td></tr><tr><td>D4</td><td>CLK</td><td>SPI</td><td>Такты (SCK)</td></tr><tr><td>D5</td><td>MOSI</td><td>SPI</td><td>От платы к устройству</td></tr><tr><td>D6</td><td>MISO</td><td>SPI</td><td>От устройства к плате</td></tr></tbody></table></div>
+<p><strong>Как открыть:</strong> значок папки, выбрать файл. Колесо мыши меняет масштаб, левая кнопка двигает.</p>
+<p><strong>Как прочитать:</strong> жёлто-зелёный значок справа открывает список протоколов (<strong>Decoder Selector</strong>). Найти нужный и щёлкнуть дважды. Внизу появится новая строка.</p>
+<h3 id="4-1-uart">4.1. UART<a aria-label="Ссылка на раздел" class="hl" href="#4-1-uart">#</a></h3>
+<p>Откройте <code>1_uart_115200.sr</code> и добавьте декодер <strong>UART</strong>.</p>
+<figure><img alt="Запись UART: внизу байты" decoding="async" height="580" loading="lazy" src="../img/684012582bdf4e.webp" style="max-width:min(100%,748px)" width="1400"/><figcaption>Рис. 11.7.5. Запись UART: внизу байты</figcaption></figure>
+<p>Байты показаны в шестнадцатеричном виде: 54 3D 32 35 2E 33 20 43 0D 0A. Это <code>T=25.3 C</code> и конец строки.</p>
+<p>Чтобы увидеть буквы, щёлкните по зелёной метке <strong>UART</strong> слева и поставьте <strong>Data format: ascii</strong>.</p>
+<figure><img alt="Настройки декодера UART" decoding="async" height="640" loading="lazy" src="../img/4d84c4539cc869.webp" style="max-width:min(100%,680px)" width="1400"/><figcaption>Рис. 11.7.6. Настройки декодера UART</figcaption></figure>
+<p>Здесь же задают скорость, <strong>Baud rate</strong>. Если она неверная, получится мусор и красные метки ошибок:</p>
+<figure><img alt="Скорость в настройках не совпадает с настоящей" decoding="async" height="640" loading="lazy" src="../img/f4b34ea40f2d36.webp" style="max-width:min(100%,748px)" width="1400"/><figcaption>Рис. 11.7.7. Скорость в настройках не совпадает с настоящей</figcaption></figure>
+<aside class="co co-tip"><p class="co-t">Совет. Как узнать неизвестную скорость</p><p>Найдите самый короткий импульс: это один бит. Включите курсоры (значок с двумя синими флажками) и поставьте их на его края. Программа покажет время и частоту. Скорость равна 1 / время. Округлите до обычной: 9600, 19200, 38400, 57600, 115200.</p></aside>
+<h3 id="4-2-i2c">4.2. I2C<a aria-label="Ссылка на раздел" class="hl" href="#4-2-i2c">#</a></h3>
+<p>Откройте <code>2_i2c_bme280_id.sr</code>, декодер <strong>I²C</strong>. Плата спрашивает у BME280 его номер.</p>
+<figure><img alt="Чтение номера датчика BME280" decoding="async" height="580" loading="lazy" src="../img/9ded3641636b8b.webp" style="max-width:min(100%,748px)" width="1400"/><figcaption>Рис. 11.7.8. Чтение номера датчика BME280</figcaption></figure>
+<p class="tcap">Таблица 11.7.4. Читаем слева направо</p>
+<div class="tw"><table><thead><tr><th>На экране</th><th>Кто говорит</th><th>Смысл</th></tr></thead><tbody><tr><td>S</td><td>Плата</td><td>Старт</td></tr><tr><td>Address write: 76, W</td><td>Плата</td><td>«Датчик 0x76, я буду писать»</td></tr><tr><td>A</td><td>Датчик</td><td>«Я здесь» (ACK)</td></tr><tr><td>Data write: D0</td><td>Плата</td><td>«Меня интересует регистр 0xD0»</td></tr><tr><td>A</td><td>Датчик</td><td>«Принято»</td></tr><tr><td>Sr</td><td>Плата</td><td>Повторный старт</td></tr><tr><td>Address read: 76, R</td><td>Плата</td><td>«Теперь читаю»</td></tr><tr><td>A</td><td>Датчик</td><td>«Готов»</td></tr><tr><td>Data read: 60</td><td>Датчик</td><td>«Там 0x60». Это правильный номер BME280</td></tr><tr><td>N, P</td><td>Плата</td><td>«Больше не надо», стоп</td></tr></tbody></table></div>
+<p>А теперь <code>3_i2c_net_otveta.sr</code>:</p>
+<figure><img alt="Никто не ответил: красная N после адреса" decoding="async" height="580" loading="lazy" src="../img/a6e55953dc2c67.webp" style="max-width:min(100%,748px)" width="1400"/><figcaption>Рис. 11.7.9. Никто не ответил: красная N после адреса</figcaption></figure>
+<p>После адреса стоит <strong>N</strong> (NACK). Устройства с адресом 0x50 на линии нет. Программа тут не виновата: она спросила правильно, ей не ответили.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Адрес 0x76 или 0xEC</p><p>Это одно и то же. HAL ждёт адрес, сдвинутый на бит влево: 0x76 &lt;&lt; 1 = 0xEC. Анализатор показывает исходный, 0x76. Если на экране 0x3B, адрес забыли сдвинуть.</p></aside>
+<h3 id="4-3-spi">4.3. SPI<a aria-label="Ссылка на раздел" class="hl" href="#4-3-spi">#</a></h3>
+<p>Откройте <code>4_spi_bme280_id.sr</code>, декодер <strong>SPI</strong> (Serial Peripheral Interface).</p>
+<figure><img alt="SPI: пока CS внизу, идут байты в обе стороны" decoding="async" height="640" loading="lazy" src="../img/3ec49c92e1e383.webp" style="max-width:min(100%,748px)" width="1400"/><figcaption>Рис. 11.7.10. SPI: пока CS внизу, идут байты в обе стороны</figcaption></figure>
+<ul><li>
+Всё происходит, пока <strong>CS = 0</strong>.
+</li><li>
+MOSI: D0, потом 00. Плата просит регистр 0xD0 и присылает пустой байт, чтобы датчик получил такты.
+</li><li>
+MISO: FF, потом 60. Первый байт мусор: датчик ещё не знал вопроса. Ответ во втором.
+</li></ul>
+<aside class="co co-err"><p class="co-t">Частая ошибка. В SPI ответ всегда позже вопроса</p><p>Оба направления идут одновременно. Ответ на первый байт приходит во время второго. Из-за этого часто читают «не тот» байт массива.</p></aside>
+<p>Если байты странные, проверьте в настройках декодера <strong>CPOL</strong> и <strong>CPHA</strong>: они должны совпадать с режимом в программе платы.</p>
+<h2 id="5-nastoyaschaya-plata"><span id="b-s8"></span>5. Настоящая плата<a aria-label="Ссылка на раздел" class="hl" href="#5-nastoyaschaya-plata">#</a></h2>
+<p>Прошивка <code>bus_demo</code> каждые 100 мс выдаёт три посылки подряд: I2C, SPI, UART.</p>
+<figure><img alt="Подключение для F446RE" decoding="async" height="836" loading="lazy" src="../img/508b45fe38f4b4.webp" style="max-width:min(100%,634px)" width="1800"/><figcaption>Рис. 11.7.11. Подключение для F446RE</figcaption></figure>
+<p class="tcap">Таблица 11.7.5. Провода</p>
+<div class="tw"><table><thead><tr><th>Анализатор</th><th>Сигнал</th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>GND</td><td>GND</td><td>GND</td><td>GND</td><td>GND</td></tr><tr><td>CH0</td><td>UART TX</td><td>D8 (PA9)</td><td>D8 (PA9)</td><td>D1 (PB6)</td></tr><tr><td>CH1</td><td>SDA</td><td>D14 (PB9)</td><td>D14 (PB9)</td><td>D14 (PB9)</td></tr><tr><td>CH2</td><td>SCL</td><td>D15 (PB8)</td><td>D15 (PB8)</td><td>D15 (PB8)</td></tr><tr><td>CH3</td><td>CS</td><td>D10 (PB6)</td><td>D10 (PB0)</td><td>D10 (PD14)</td></tr><tr><td>CH4</td><td>SCK</td><td>D13 (PA5)</td><td>D13 (PA5)</td><td>D13 (PA5)</td></tr><tr><td>CH5</td><td>MOSI</td><td>D11 (PA7)</td><td>D11 (PA7)</td><td>D11 (PB5)</td></tr><tr><td>CH6</td><td>MISO</td><td>D12 (PA6)</td><td>D12 (PA6)</td><td>D12 (PA6)</td></tr></tbody></table></div>
+<p>На корпусе каналы могут быть подписаны CH1-CH8. Тогда CH1 на корпусе это D0 в программе.</p>
+<p>Датчик BME280, если он есть: VCC на 3V3, GND на GND, SCL на D15, SDA на D14. Без датчика прошивка тоже полезна: вы увидите NACK.</p>
+<ol><li>
+Скопировать <code>F446RE_bus_demo.bin</code> на диск платы.
+</li><li>
+В PulseView выбрать прибор, 12 МГц, 5 M samples.
+</li><li>
+Нажать <strong>Run</strong>. Запись длится меньше секунды.
+</li><li>
+Добавить три декодера: UART, I²C, SPI. Каналы назначить вручную, щёлкнув по метке декодера.
+</li></ol>
+<figure id="p-6c710c16"><img alt="Кнопка Run" decoding="async" height="280" loading="lazy" src="../img/6c710c16752502.webp" style="max-width:min(100%,272px)" width="398"/><figcaption>Рис. 11.7.12. Кнопка Run<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/using-the-usb-logic-analyzer-with-sigrok-pulseview" rel="noopener noreferrer" target="_blank">SparkFun, Using the USB Logic Analyzer</a>, CC BY-SA 4.0</figcaption></figure>
+<p class="tcap">Таблица 11.7.6. Что должно быть</p>
+<div class="tw"><table><thead><tr><th></th><th>С датчиком</th><th>Без датчика</th></tr></thead><tbody><tr><td>I2C</td><td>76, D0, 76, 60</td><td>76 и N</td></tr><tr><td>UART</td><td><code>n=5 i2c=96 spi=0</code></td><td><code>n=5 i2c=-1 spi=0</code></td></tr><tr><td>SPI, MOSI</td><td>D0 00</td><td>D0 00</td></tr><tr><td>Держать B1</td><td>Адрес 50 и N</td><td>Адрес 50 и N</td></tr></tbody></table></div>
+<p>96 это 0x60 в десятичном виде. По SPI никто не подключён, поэтому <code>spi=0</code>. Соедините D11 и D12 проводом, и MISO повторит MOSI.</p>
+<h3 id="5-1-kod-chteniya">5.1. Код чтения<a aria-label="Ссылка на раздел" class="hl" href="#5-1-kod-chteniya">#</a></h3>
+<div class="code"><div class="code-h"><span>board.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">bus_i2c_id</span><span class="y-p">(</span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">address</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">id</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-cm">/* HAL ждёт адрес, сдвинутый на 1 бит влево. Анализатор покажет исходный. */</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">HAL_I2C_Mem_Read</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hi2c</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint16_t</span><span class="y-p">)(</span><span class="y-n">address</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-n">ID_REGISTER</span><span class="y-p">,</span>
+<span class="y-w">                         </span><span class="y-n">I2C_MEMADD_SIZE_8BIT</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">id</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">10</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">HAL_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">-1</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">id</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Одна строка <code>HAL_I2C_Mem_Read</code> превратилась в десять строк таблицы из раздела 4.2. Теперь вы видите, что она делает на самом деле.</p>
+<h2 id="6-trigger-poymat-nuzhnyy-moment"><span id="b-s10"></span>6. Триггер: поймать нужный момент<a aria-label="Ссылка на раздел" class="hl" href="#6-trigger-poymat-nuzhnyy-moment">#</a></h2>
+<p>Можно начать запись не сразу, а по событию. Щёлкните по метке канала и выберите спад или фронт, потом <strong>Run</strong>: программа будет ждать.</p>
+<p class="tcap">Таблица 11.7.7. На что ставить</p>
+<div class="tw"><table><thead><tr><th>Шина</th><th>Событие</th><th>Почему</th></tr></thead><tbody><tr><td>UART</td><td>Спад RX</td><td>Стартовый бит</td></tr><tr><td>I2C</td><td>Спад SDA</td><td>Старт</td></tr><tr><td>SPI</td><td>Спад CS</td><td>Начало обмена</td></tr><tr><td>Редкая ошибка</td><td>Фронт свободной ножки</td><td>Программа поднимает её в месте ошибки</td></tr></tbody></table></div>
+<aside class="co co-tip"><p class="co-t">Совет. Ножка-маячок</p><p>Поставьте <code>HAL_GPIO_WritePin(..., GPIO_PIN_SET)</code> в ту ветку, где код обнаружил ошибку, и подключите эту ножку к свободному каналу. Запись остановится рядом с причиной.</p></aside>
+<h2 id="7-kak-po-zapisi-nayti-vinovnogo"><span id="b-s11"></span>7. Как по записи найти виновного<a aria-label="Ссылка на раздел" class="hl" href="#7-kak-po-zapisi-nayti-vinovnogo">#</a></h2>
+<p class="tcap">Таблица 11.7.8. Картина и вывод</p>
+<div class="tw"><table><thead><tr><th>Что в записи</th><th>Вероятная причина</th></tr></thead><tbody><tr><td>I2C: SCL и SDA всегда 1, импульсов нет</td><td>Программа не дошла до обмена, не те ножки, не включён I2C</td></tr><tr><td>I2C: линия всегда 0</td><td>Замыкание, нет подтяжки или датчик держит SDA после сбоя</td></tr><tr><td>I2C: адрес и N</td><td>Не тот адрес, нет питания датчика, перепутаны SDA и SCL</td></tr><tr><td>I2C: всё верно, но программа видит ошибку</td><td>Искать в программе: таймаут, прерывание</td></tr><tr><td>UART: мусор и ошибки</td><td>Не та скорость или частота чипа настроена неверно</td></tr><tr><td>UART: тишина</td><td>Не та ножка, TX не подключён</td></tr><tr><td>SPI: MISO всегда FF или 00</td><td>Нет CS, датчик не запитан, обрыв MISO</td></tr><tr><td>SPI: ответ сдвинут на бит</td><td>Не тот режим CPOL/CPHA</td></tr><tr><td>Редкие лишние импульсы</td><td>Помеха или плохая земля: дальше осциллограф</td></tr></tbody></table></div>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Анализатор иногда «чинит» схему</p><p>Провод прибавляет к линии небольшую ёмкость и второй путь земли. Если при подключённом анализаторе всё заработало, проверьте GND между платой и модулем и крутизну фронтов осциллографом.</p></aside>
+<h2 id="8-drugie-platy"><span id="b-s12"></span>8. Другие платы<a aria-label="Ссылка на раздел" class="hl" href="#8-drugie-platy">#</a></h2>
+<ul><li>
+<strong>G071RB:</strong> ножки почти те же, что у F446RE. В программе другие номера функций: I2C1 это AF6, SPI1 это AF0, USART1 это AF1.
+</li><li>
+<strong>H743ZI2:</strong> UART выведен на D1, MOSI на D11 = PB5. Тактирование SPI1 по умолчанию идёт от PLL. В этой программе PLL выключен, поэтому SPI1 переведён на HSI (функция <code>clocks</code>). Без этого SPI молчит, и анализатор показывает ровные линии.
+</li></ul>
+<h2 id="9-praktika"><span id="b-s13"></span>9. Практика<a aria-label="Ссылка на раздел" class="hl" href="#9-praktika">#</a></h2>
+<aside class="co co-task"><p class="co-t">Задание. Номер 1. Секретная скорость</p><p>Откройте <code>5_zadacha_uart.sr</code>. Измерьте длину одного бита, определите скорость и прочитайте текст.</p></aside>
+<aside class="co co-task"><p class="co-t">Задание. Номер 2. Что за датчик</p><p>Откройте <code>6_zadacha_i2c.sr</code>. Какой адрес, какой регистр спросили, что ответили? По описаниям датчиков (модуль 08) предположите, что это за микросхема.</p></aside>
+<aside class="co co-task"><p class="co-t">Задание. Номер 3. Своя запись</p><p>Запишите <code>bus_demo</code>, сохраните файл и заполните для I2C таблицу «кто говорит, что говорит» сами.</p></aside>
+<details class="answer"><summary>Ответ. К заданиям 1-3</summary><div><p><strong>1.</strong> Бит длится около 26 мкс, 1 / 26 мкс ≈ 38 400. Текст: <code>SECRET: 42</code>.</p>
+<p><strong>2.</strong> Адрес 0x68, регистр 0x75, ответ 0x71. Регистр 0x75 называется WHO_AM_I у датчиков движения семейства MPU, а 0x71 отвечает MPU-9250.</p>
+<p><strong>3.</strong> Сверьтесь с таблицей из раздела 4.2.</p></div></details>
+<h2 id="10-chastye-oshibki"><span id="b-s14"></span>10. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#10-chastye-oshibki">#</a></h2>
+<p class="tcap">Таблица 11.7.9. Ошибка, признак, что делать</p>
+<div class="tw"><table><thead><tr><th>Ошибка</th><th>Что видно</th><th>Что делать</th></tr></thead><tbody><tr><td>Нет общего GND</td><td>Хаос на всех линиях</td><td>Подключить GND</td></tr><tr><td>Частота записи мала</td><td>Байты меняются от записи к записи</td><td>Поднять частоту</td></tr><tr><td>Прибор не найден</td><td>Пусто после Scan</td><td>Zadig, драйвер WinUSB, другой кабель</td></tr><tr><td>Перепутаны каналы</td><td>Декодер молчит</td><td>Назначить каналы заново</td></tr><tr><td>Запись обрывается на 24 МГц</td><td>Сообщение об ошибке</td><td>Другой порт USB или 12 МГц</td></tr><tr><td>Смотрят только на байты</td><td>Причина не видна</td><td>Приблизить: где ACK, где CS</td></tr></tbody></table></div>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Три вопроса</p><ol><li>
+После адреса стоит N. В чём не стоит копаться в первую очередь: в формуле температуры или в проводах?
+</li><li>
+SPI работает на 8 МГц, прибор пишет 24 МГц. Чем это плохо?
+</li><li>
+Анализатор показывает правильные байты, а датчик иногда не отвечает. Какой прибор следующий?
+</li></ol></aside>
+<details class="answer"><summary>Ответ. К трём вопросам</summary><div><ol><li>
+В формуле. До данных дело не дошло, проверять питание, провода и адрес.
+</li><li>
+Всего 3 точки на такт. Байты могут читаться с ошибками. На время отладки снизить SPI до 1 МГц.
+</li><li>
+Осциллограф: смотреть фронты, уровни и питание в момент сбоя (урок <a href="../m11/8.html">11.8</a>).
+</li></ol></div></details>
+<h2 id="11-istochniki"><span id="b-s15"></span>11. Источники<a aria-label="Ссылка на раздел" class="hl" href="#11-istochniki">#</a></h2>
+<ol><li>
+<a href="https://sigrok.org/doc/pulseview/0.4.2/manual.html" rel="noopener noreferrer" target="_blank">Руководство PulseView</a>: частота записи, триггеры, драйвер
+</li><li>
+<a href="https://sigrok.org/wiki/Fx2lafw" rel="noopener noreferrer" target="_blank">sigrok, fx2lafw</a>: поддерживаемые анализаторы
+</li><li>
+SparkFun, CC BY-SA 4.0: <a href="https://learn.sparkfun.com/tutorials/using-the-usb-logic-analyzer-with-sigrok-pulseview" rel="noopener noreferrer" target="_blank">USB Logic Analyzer with PulseView</a>, <a href="https://learn.sparkfun.com/tutorials/i2c" rel="noopener noreferrer" target="_blank">I2C</a>, <a href="https://learn.sparkfun.com/tutorials/serial-peripheral-interface-spi" rel="noopener noreferrer" target="_blank">SPI</a>
+</li><li>
+Снимки PulseView сделаны для этого урока по файлам из папки «Записи»
+</li><li>
+ST: <a href="https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM1724</a>, <a href="https://www.st.com/resource/en/user_manual/um2324-stm32-nucleo64-boards-mb1360-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM2324</a>, <a href="https://www.st.com/resource/en/user_manual/um2407-stm32h7-nucleo144-boards-mb1364-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM2407</a>: ножки плат
+</li></ol>
+<p><strong>Дальше:</strong> урок <a href="../m11/8.html">11.8</a>, осциллограф, часть 2.</p>
+<footer class="lf"><button type="button" class="done" data-done="m11/7.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m11/6.html"><small>Назад</small>Проверка деталей, часть 2: транзистор, стабилизатор, кварц, микросхема</a><a class="next" href="../m11/8.html"><small>Дальше</small>Осциллограф, часть 2: пульсации, редкий сбой, дребезг, фронты I2C</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-chem-on-otlichaetsya-ot-oscillografa">1. Чем он отличается от осциллографа</a></li><li class="l1"><a href="#2-programma-pulseview">2. Программа PulseView</a></li><li class="l1"><a href="#3-chastota-zapisi">3. Частота записи</a></li><li class="l1"><a href="#4-trenirovka-bez-pribora">4. Тренировка без прибора</a></li><li class="l2"><a href="#4-1-uart">4.1. UART</a></li><li class="l2"><a href="#4-2-i2c">4.2. I2C</a></li><li class="l2"><a href="#4-3-spi">4.3. SPI</a></li><li class="l1"><a href="#5-nastoyaschaya-plata">5. Настоящая плата</a></li><li class="l2"><a href="#5-1-kod-chteniya">5.1. Код чтения</a></li><li class="l1"><a href="#6-trigger-poymat-nuzhnyy-moment">6. Триггер: поймать нужный момент</a></li><li class="l1"><a href="#7-kak-po-zapisi-nayti-vinovnogo">7. Как по записи найти виновного</a></li><li class="l1"><a href="#8-drugie-platy">8. Другие платы</a></li><li class="l1"><a href="#9-praktika">9. Практика</a></li><li class="l1"><a href="#10-chastye-oshibki">10. Частые ошибки</a></li><li class="l1"><a href="#11-istochniki">11. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

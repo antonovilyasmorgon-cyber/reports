@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.4 Ветки, слияние и конфликты · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="2.4 Ветки, слияние и конфликты">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">02 Git и GitHub</a><p>Уровень 1: основы</p><ol><li data-l="m02/1.html"><a href="../m02/1.html"><span>2.1</span>Git с нуля: установка и первый коммит</a></li><li data-l="m02/2.html"><a href="../m02/2.html"><span>2.2</span>История и отмена изменений</a></li><li data-l="m02/3.html"><a href="../m02/3.html"><span>2.3</span>GitHub: свой репозиторий, push и pull</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m02/4.html"><a href="../m02/4.html" aria-current="page"><span>2.4</span>Ветки, слияние и конфликты</a></li><li data-l="m02/5.html"><a href="../m02/5.html"><span>2.5</span>Pull request и ревью</a></li><li class="soon"><div><span>2.6</span>Issues, метки, доска Projects</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>2.7</span>GitHub Actions: автосборка прошивки STM32</div></li><li class="soon"><div><span>2.8</span>Версии и релизы, submodules, поиск ошибки через bisect</div></li><li class="soon"><div><span>2.9</span>Фишки GitHub и чтение чужих STM32-проектов</div></li><li class="soon"><div><span>2.10</span>Git для электроники: платы Altium и KiCad в репозитории</div></li><li class="soon"><div><span>2.11</span>Git изнутри, хуки, подпись коммитов</div></li><li class="soon"><div><span>2.12</span>Git на работе: сервер компании, два аккаунта, спасение репозитория</div></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">Git и GitHub</a><span>2.4</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>50 мин чтения</span></p>
+<h1>Ветки, слияние и конфликты</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Главы 1–3: коммит, <code>git stash</code>, <code>git push</code>, <code>git pull</code>. Из языка C: функция, <code>if</code>, <code>static</code></dd></div><div><dt>Чему вы научитесь</dt><dd>Пробовать новое, не ломая рабочую прошивку. Соединять две работы. Разбирать конфликты в <code>main.c</code> и в <code>.ioc</code>. Переносить отдельные коммиты</dd></div><div><dt>Что будет готово</dt><dd>Прошивка, где кнопка B1 меняет период мигания, а терминал показывает состояние светодиода. Обе функции сделаны в отдельных ветках и собраны вместе</dd></div><div><dt>Что понадобится</dt><dd>Проект <code>D:\STM32\blink_f446</code> из главы 3. Плата NUCLEO-F446RE полезна, но не обязательна</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#4-1-zachem-nuzhny-vetki">4.1 Зачем нужны ветки</a></li><li class="l1"><a href="#4-2-chto-takoe-vetka">4.2 Что такое ветка</a></li><li class="l1"><a href="#4-3-sozdaem-vetku">4.3 Создаём ветку</a></li><li class="l1"><a href="#4-4-knopka-b1-pishem-kod-v-vetke">4.4 Кнопка B1: пишем код в ветке</a></li><li class="l2"><a href="#shag-1-vklyuchit-preryvanie">Шаг 1. Включить прерывание</a></li><li class="l2"><a href="#shag-2-menyat-period">Шаг 2. Менять период</a></li><li class="l1"><a href="#4-5-srochnaya-zadacha-pereklyuchaemsya">4.5 Срочная задача: переключаемся</a></li><li class="l1"><a href="#4-6-sliyanie-peremotkoy">4.6 Слияние перемоткой</a></li><li class="l1"><a href="#4-7-vtoraya-vetka-stroka-sostoyaniya">4.7 Вторая ветка: строка состояния</a></li><li class="l1"><a href="#4-8-sliyanie-dvuh-liniy">4.8 Слияние двух линий</a></li><li class="l2"><a href="#kak-git-reshaet-chto-ostavit">Как Git решает, что оставить</a></li><li class="l1"><a href="#4-9-konflikt">4.9 Конфликт</a></li><li class="l2"><a href="#proveryaem-do-kommita">Проверяем до коммита</a></li><li class="l2"><a href="#zakryvaem-konflikt">Закрываем конфликт</a></li><li class="l2"><a href="#zapasnye-vyhody">Запасные выходы</a></li><li class="l1"><a href="#4-10-konflikt-v-fayle-ioc">4.10 Конфликт в файле .ioc</a></li><li class="l2"><a href="#nastoyaschiy-sluchay">Настоящий случай</a></li><li class="l2"><a href="#pravilnyy-poryadok">Правильный порядок</a></li><li class="l2"><a href="#kak-ne-dovodit-do-etogo">Как не доводить до этого</a></li><li class="l1"><a href="#4-11-vetki-na-github">4.11 Ветки на GitHub</a></li><li class="l1"><a href="#4-12-perenesti-odin-kommit-cherry-pick">4.12 Перенести один коммит: cherry-pick</a></li><li class="l2"><a href="#kak-eto-delayut-v-zephyr">Как это делают в Zephyr</a></li><li class="l1"><a href="#4-13-vypryamit-istoriyu-rebase">4.13 Выпрямить историю: rebase</a></li><li class="l2"><a href="#navesti-poryadok-pered-sliyaniem">Навести порядок перед слиянием</a></li><li class="l1"><a href="#4-14-kak-vedut-vetki-v-nastoyaschih-proektah">4.14 Как ведут ветки в настоящих проектах</a></li><li class="l1"><a href="#4-15-to-zhe-samoe-knopkami">4.15 То же самое кнопками</a></li><li class="l1"><a href="#4-16-zadanie">4.16 Задание</a></li><li class="l1"><a href="#4-17-chastye-oshibki">4.17 Частые ошибки</a></li><li class="l1"><a href="#4-18-proverte-sebya">4.18 Проверьте себя</a></li><li class="l1"><a href="#4-19-istochniki">4.19 Источники</a></li></ol></details>
+<aside class="co co-note"><p><strong>Нет проекта из главы 3?</strong> Возьмите готовый, с историей:</p>
+<p><code>git clone /d/KURS/02_GitHub/practice/checkpoints/glava_03.bundle /d/STM32/blink_ch4</code></p>
+<p>Git запомнит этот файл как адрес проекта. Чтобы отправлять ветки на свой GitHub, замените адрес: <code>git remote set-url origin https://github.com/ваше-имя/blink_f446.git</code></p></aside><span id="b-s41"></span>
+<h2 id="4-1-zachem-nuzhny-vetki">4.1 Зачем нужны ветки<a aria-label="Ссылка на раздел" class="hl" href="#4-1-zachem-nuzhny-vetki">#</a></h2>
+<p>Прошивка мигает и пишет в терминал. Вы хотите добавить кнопку. Пока код не дописан, проект может не собираться, а плата – не работать. И как раз сейчас просят показать рабочую версию.</p>
+<p>Ветка решает эту задачу. Новую работу вы делаете в стороне, а <code>main</code> остаётся рабочим. Получилось – вливаете ветку в <code>main</code>. Не получилось – удаляете, и <code>main</code> ничего не заметит.</p>
+<figure><img alt="Рис. 1. План этой главы: две ветки и два слияния." decoding="async" height="705" loading="lazy" src="../img/bb265a6774731d.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 1. План этой главы: две ветки и два слияния.</figcaption></figure>
+<p>Ветку заводят, когда начинают:</p>
+<ul><li>
+новую функцию: кнопку, датчик, протокол;
+</li><li>
+опыт, который может не удаться: другая частота, другая библиотека;
+</li><li>
+исправление ошибки, которое нельзя смешивать с новой функцией.
+</li></ul>
+<aside class="co co-warn"><p><strong>Вторая плата – не повод для ветки.</strong> Кажется удобным держать ветки <code>f446</code> и <code>g071</code> для двух плат. Но каждое исправление придётся вносить дважды, и через месяц ветки разойдутся. Плату выбирают в настройках сборки, как это сделать, показано в главе 7.</p></aside>
+<span id="b-s42"></span>
+<h2 id="4-2-chto-takoe-vetka">4.2 Что такое ветка<a aria-label="Ссылка на раздел" class="hl" href="#4-2-chto-takoe-vetka">#</a></h2>
+<p>Ветка – это закладка, которая стоит на коммите. Внутри это файл из одной строки: хеш коммита. Ещё одна закладка, <code>HEAD</code>, помнит, на какой ветке вы сейчас.</p>
+<div class="code" data-copy="git branch
+cat .git/HEAD
+cat .git/refs/heads/main"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git branch</span>
+<span class="go">* main</span>
+<span class="ps">$ </span><span class="cmd">cat .git/HEAD</span>
+<span class="go">ref: refs/heads/main</span>
+<span class="ps">$ </span><span class="cmd">cat .git/refs/heads/main</span>
+<span class="go">624b97215d4aebc51a4c6976e8d688a9fc25e9f4</span></code></pre></div>
+<p>Новая ветка ничего не копирует. Это ещё один файл на 41 байт, поэтому ветки в Git заводят по любому поводу.</p>
+<p>Когда вы делаете коммит, вперёд сдвигается только та ветка, на которую смотрит <code>HEAD</code>. Остальные стоят на месте. На этом держится всё остальное в главе.</p>
+<span id="b-s43"></span>
+<h2 id="4-3-sozdaem-vetku">4.3 Создаём ветку<a aria-label="Ссылка на раздел" class="hl" href="#4-3-sozdaem-vetku">#</a></h2>
+<div class="code" data-copy="git switch -c button"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git switch -c button</span>
+<span class="go">Switched to a new branch 'button'</span></code></pre></div>
+<div class="code" data-copy="git branch
+cat .git/HEAD
+git log --oneline -2"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git branch</span>
+<span class="go">* button</span>
+<span class="go">  main</span>
+<span class="ps">$ </span><span class="cmd">cat .git/HEAD</span>
+<span class="go">ref: refs/heads/button</span>
+<span class="ps">$ </span><span class="cmd">git log --oneline -2</span>
+<span class="go">624b972 (HEAD -&gt; button, origin/main, origin/HEAD, main) Merge branch 'main' of https://github.com/vash-login/blink_f446</span>
+<span class="go">8141dcd README: настройки терминала</span></code></pre></div>
+<p>Обе ветки стоят на одном коммите, а <code>HEAD</code> смотрит на <code>button</code>. Следующий коммит сдвинет только её.</p>
+<div class="tw"><table><thead><tr><th>Команда</th><th>Что делает</th></tr></thead><tbody><tr><td><code>git branch</code></td><td>Показывает ветки, звёздочка стоит у текущей</td></tr><tr><td><code>git switch -c имя</code></td><td>Создаёт ветку и переходит на неё</td></tr><tr><td><code>git switch имя</code></td><td>Переходит на готовую ветку</td></tr><tr><td><code>git switch -</code></td><td>Возвращает на ветку, где вы были до этого</td></tr><tr><td><code>git branch -m новое-имя</code></td><td>Переименовывает текущую ветку</td></tr><tr><td><code>git branch -d имя</code></td><td>Удаляет ветку, если она уже влита</td></tr></tbody></table></div>
+<p>В старых статьях пишут <code>git checkout -b имя</code>. Это то же самое, что <code>git switch -c имя</code>.</p>
+<span id="b-s44"></span>
+<h2 id="4-4-knopka-b1-pishem-kod-v-vetke">4.4 Кнопка B1: пишем код в ветке<a aria-label="Ссылка на раздел" class="hl" href="#4-4-knopka-b1-pishem-kod-v-vetke">#</a></h2>
+<p>Синяя кнопка B1 соединена с выводом PC13. Пока её не трогают, на выводе 3,3 В. Нажали – стало 0. Этот спад ловит само железо и сразу вызывает вашу функцию. Такой вызов называется <strong>прерыванием</strong>.</p>
+<figure><img alt="Рис. 2. От нажатия до светодиода. Подписи слева показывают, кто за что отвечает." decoding="async" height="750" loading="lazy" src="../img/eaf8e5304cbb23.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 2. От нажатия до светодиода. Подписи слева показывают, кто за что отвечает.</figcaption></figure>
+<aside class="co co-why"><p><strong>Почему не проверять кнопку в главном цикле.</strong> Цикл почти всё время стоит в <code>HAL_Delay</code>. Короткое нажатие в этот момент он не увидит. Прерывание сработает всегда. Подробно о прерываниях рассказывает модуль 03, урок 3.2.</p></aside>
+<h3 id="shag-1-vklyuchit-preryvanie">Шаг 1. Включить прерывание<a aria-label="Ссылка на раздел" class="hl" href="#shag-1-vklyuchit-preryvanie">#</a></h3>
+<p>В CubeMX это одна галочка: <strong>System Core &gt; NVIC &gt; EXTI line[15:10] interrupts</strong>. После генерации код появится в трёх файлах. Учебный проект в CubeMX открывать не нужно, поэтому добавим эти строки сами:</p>
+<div class="code" data-copy="git diff Core/Src"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff Core/Src</span>
+<span class="go">diff --git a/Core/Src/main.c b/Core/Src/main.c</span>
+<span class="go">index 6f9e09f..0d59427 100644</span>
+<span class="go">--- a/Core/Src/main.c</span>
+<span class="go">+++ b/Core/Src/main.c</span>
+<span class="go">@@ -233,6 +233,10 @@ static void MX_GPIO_Init(void)</span>
+<span class="go">   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;</span>
+<span class="go">   HAL_GPIO_Init(LD2_GPIO_Port, &amp;GPIO_InitStruct);</span>
+<span class="go"></span>
+<span class="go">+  /* EXTI interrupt init*/</span>
+<span class="go">+  HAL_NVIC_SetPriority(EXTI15_10_IRQn, 0, 0);</span>
+<span class="go">+  HAL_NVIC_EnableIRQ(EXTI15_10_IRQn);</span>
+<span class="go">+</span>
+<span class="go"> }</span>
+<span class="go"></span>
+<span class="go"> /* USER CODE BEGIN 4 */</span>
+<span class="go">diff --git a/Core/Src/stm32f4xx_it.c b/Core/Src/stm32f4xx_it.c</span>
+<span class="go">index 69e1675..3e8097b 100644</span>
+<span class="go">--- a/Core/Src/stm32f4xx_it.c</span>
+<span class="go">+++ b/Core/Src/stm32f4xx_it.c</span>
+<span class="go">@@ -198,6 +198,20 @@ void SysTick_Handler(void)</span>
+<span class="go"> /* please refer to the startup file (startup_stm32f4xx.s).                    */</span>
+<span class="go"> /******************************************************************************/</span>
+<span class="go"></span>
+<span class="go">+/**</span>
+<span class="go">+  * @brief This function handles EXTI line[15:10] interrupts.</span>
+<span class="go">+  */</span>
+<span class="go">+void EXTI15_10_IRQHandler(void)</span>
+<span class="go">+{</span>
+<span class="go">+  /* USER CODE BEGIN EXTI15_10_IRQn 0 */</span>
+<span class="go">+</span>
+<span class="go">+  /* USER CODE END EXTI15_10_IRQn 0 */</span>
+<span class="go">+  HAL_GPIO_EXTI_IRQHandler(B1_Pin);</span>
+<span class="go">+  /* USER CODE BEGIN EXTI15_10_IRQn 1 */</span>
+<span class="go">+</span>
+<span class="go">+  /* USER CODE END EXTI15_10_IRQn 1 */</span>
+<span class="go">+}</span>
+<span class="go">+</span>
+<span class="go"> /* USER CODE BEGIN 1 */</span>
+<span class="go"></span>
+<span class="go"> /* USER CODE END 1 */</span></code></pre></div>
+<p>В <code>stm32f4xx_it.h</code> добавьте объявление <code>void EXTI15_10_IRQHandler(void);</code> рядом с остальными.</p>
+<aside class="co co-task"><p><strong>Не хочется набирать?</strong> Готовые правки главы лежат в папке <code>practice\patches</code>. Команда <code>git apply</code> вносит правку в файлы, коммит вы делаете сами:</p>
+<p><code>git apply /d/KURS/02_GitHub/practice/patches/glava_04_1_preryvanie_B1.patch</code></p>
+<p>Файл правки – это сохранённый вывод <code>git diff</code>. Так пересылают изменения без GitHub, например по почте.</p></aside>
+<div class="tw"><table><thead><tr><th>Строка</th><th>Зачем</th></tr></thead><tbody><tr><td><code>HAL_NVIC_SetPriority(…, 0, 0)</code></td><td>Приоритет прерывания. 0 – самый срочный</td></tr><tr><td><code>HAL_NVIC_EnableIRQ(…)</code></td><td>Разрешает прерывание. Без этой строки нажатие никто не заметит</td></tr><tr><td><code>EXTI15_10_IRQHandler</code></td><td>Имя менять нельзя: оно записано в таблице прерываний в startup-файле. Линии с 10 по 15 делят один обработчик</td></tr><tr><td><code>HAL_GPIO_EXTI_IRQHandler(…)</code></td><td>Проверяет, что сработала именно линия 13, сбрасывает флаг и вызывает <code>HAL_GPIO_EXTI_Callback</code></td></tr></tbody></table></div>
+<div class="code" data-copy='git commit -am "CubeMX: прерывание от кнопки B1"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -am "CubeMX: прерывание от кнопки B1"</span>
+<span class="go">[button 798775b] CubeMX: прерывание от кнопки B1</span>
+<span class="go"> 4 files changed, 20 insertions(+)</span></code></pre></div>
+<h3 id="shag-2-menyat-period">Шаг 2. Менять период<a aria-label="Ссылка на раздел" class="hl" href="#shag-2-menyat-period">#</a></h3>
+<div class="code" data-copy="git diff"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff</span>
+<span class="go">diff --git a/Core/Src/main.c b/Core/Src/main.c</span>
+<span class="go">index 0d59427..6e4f8d1 100644</span>
+<span class="go">--- a/Core/Src/main.c</span>
+<span class="go">+++ b/Core/Src/main.c</span>
+<span class="go">@@ -46,6 +46,8 @@</span>
+<span class="go"> UART_HandleTypeDef huart2;</span>
+<span class="go"></span>
+<span class="go"> /* USER CODE BEGIN PV */</span>
+<span class="go">+/* Период мигания, мс. Его меняет прерывание, поэтому volatile */</span>
+<span class="go">+static volatile uint32_t blink_period = BLINK_PERIOD_MS;</span>
+<span class="go"></span>
+<span class="go"> /* USER CODE END PV */</span>
+<span class="go"></span>
+<span class="go">@@ -114,7 +116,7 @@ int main(void)</span>
+<span class="go">   {</span>
+<span class="go">     /* Мигаем зелёным светодиодом LD2 (вывод PA5) */</span>
+<span class="go">     HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);</span>
+<span class="go">-    HAL_Delay(BLINK_PERIOD_MS);</span>
+<span class="go">+    HAL_Delay(blink_period);</span>
+<span class="go">     /* USER CODE END WHILE */</span>
+<span class="go"></span>
+<span class="go">     /* USER CODE BEGIN 3 */</span>
+<span class="go">@@ -267,6 +269,19 @@ static const char *Reset_Reason(void)</span>
+<span class="go">   return reason;</span>
+<span class="go"> }</span>
+<span class="go"></span>
+<span class="go">+/* HAL вызывает эту функцию сам, когда нажата кнопка */</span>
+<span class="go">+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)</span>
+<span class="go">+{</span>
+<span class="go">+  static const uint32_t periods[] = {BLINK_PERIOD_MS, 200, 1000};</span>
+<span class="go">+  static uint32_t i = 0;</span>
+<span class="go">+</span>
+<span class="go">+  if (GPIO_Pin == B1_Pin)</span>
+<span class="go">+  {</span>
+<span class="go">+    i = (i + 1) % 3;</span>
+<span class="go">+    blink_period = periods[i];</span>
+<span class="go">+  }</span>
+<span class="go">+}</span>
+<span class="go">+</span>
+<span class="go"> /* USER CODE END 4 */</span>
+<span class="go"></span>
+<span class="go"> /**</span></code></pre></div>
+<ul><li>
+<code>volatile</code> говорит компилятору: переменная может измениться сама. Без этого слова он вправе прочитать её один раз и дальше не проверять.
+</li><li>
+<code>static</code> внутри функции сохраняет <code>i</code> между нажатиями.
+</li><li>
+<code>(i + 1) % 3</code> идёт по кругу: 0, 1, 2, снова 0.
+</li><li>
+Функция <code>HAL_GPIO_EXTI_Callback</code> в библиотеке HAL уже есть, но пустая. Ваша её заменяет.
+</li></ul>
+<div class="code" data-copy='git commit -am "Кнопка B1 переключает период мигания"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -am "Кнопка B1 переключает период мигания"</span>
+<span class="go">[button 19f5703] Кнопка B1 переключает период мигания</span>
+<span class="go"> 1 file changed, 16 insertions(+), 1 deletion(-)</span></code></pre></div>
+<p>Соберите, прошейте и нажмите B1. Светодиод мигает чаще, после второго нажатия – реже. Теперь посмотрим на ветки:</p>
+<div class="code" data-copy="git log --oneline --graph --all -4"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --oneline --graph --all -4</span>
+<span class="go">* 19f5703 (HEAD -&gt; button) Кнопка B1 переключает период мигания</span>
+<span class="go">* 798775b CubeMX: прерывание от кнопки B1</span>
+<span class="go">*   624b972 (origin/main, origin/HEAD, main) Merge branch 'main' of https://github.com/vash-login/blink_f446</span>
+<span class="go">|\</span>
+<span class="go">| * 59f64d8 UART: причина перезапуска в приветствии</span></code></pre></div>
+<p><code>button</code> ушла вперёд на два коммита, <code>main</code> стоит на месте. Отправим ветку на GitHub, чтобы она была не только на вашем диске:</p>
+<div class="code" data-copy="git push -u origin button"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git push -u origin button</span>
+<span class="go">Enumerating objects: 22, done.</span>
+<span class="go">Counting objects: 100% (22/22), done.</span>
+<span class="go">Delta compression using up to 4 threads</span>
+<span class="go">Compressing objects: 100% (14/14), done.</span>
+<span class="go">Writing objects: 100% (14/14), 1.91 KiB | 1.91 MiB/s, done.</span>
+<span class="go">Total 14 (delta 10), reused 0 (delta 0), pack-reused 0 (from 0)</span>
+<span class="go">To https://github.com/vash-login/blink_f446.git</span>
+<span class="go"> * [new branch]      button -&gt; button</span>
+<span class="go">branch 'button' set up to track 'origin/button'.</span></code></pre></div>
+<p>Настоящий GitHub добавит в ответ ссылку <em>Create a pull request</em>. О ней глава 5.</p>
+<span id="b-s45"></span>
+<h2 id="4-5-srochnaya-zadacha-pereklyuchaemsya">4.5 Срочная задача: переключаемся<a aria-label="Ссылка на раздел" class="hl" href="#4-5-srochnaya-zadacha-pereklyuchaemsya">#</a></h2>
+<p>Кнопка работает, но одно нажатие иногда считается за два. Это <strong>дребезг</strong>: контакты при ударе несколько раз отскакивают. Лечение простое: не принимать нажатия чаще, чем раз в 200 мс.</p>
+<div class="code" data-copy="git diff"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff</span>
+<span class="go">diff --git a/Core/Src/main.c b/Core/Src/main.c</span>
+<span class="go">index 6e4f8d1..eb789b7 100644</span>
+<span class="go">--- a/Core/Src/main.c</span>
+<span class="go">+++ b/Core/Src/main.c</span>
+<span class="go">@@ -274,9 +274,13 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)</span>
+<span class="go"> {</span>
+<span class="go">   static const uint32_t periods[] = {BLINK_PERIOD_MS, 200, 1000};</span>
+<span class="go">   static uint32_t i = 0;</span>
+<span class="go">+  static uint32_t last = 0;</span>
+<span class="go">+  uint32_t now = HAL_GetTick();</span>
+<span class="go"></span>
+<span class="go">-  if (GPIO_Pin == B1_Pin)</span>
+<span class="go">+  /* Контакты дребезжат: нажатия чаще чем раз в 200 мс пропускаем */</span>
+<span class="go">+  if (GPIO_Pin == B1_Pin &amp;&amp; now - last &gt; 200)</span>
+<span class="go">   {</span>
+<span class="go">+    last = now;</span>
+<span class="go">     i = (i + 1) % 3;</span>
+<span class="go">     blink_period = periods[i];</span>
+<span class="go">   }</span></code></pre></div>
+<p>Правка ещё не проверена. И тут вас просят срочно дописать в README, как узнать номер порта. Это работа для <code>main</code>:</p>
+<div class="code" data-copy="git switch main"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git switch main</span>
+<span class="go">error: Your local changes to the following files would be overwritten by checkout:</span>
+<span class="go">        Core/Src/main.c</span>
+<span class="go">Please commit your changes or stash them before you switch branches.</span>
+<span class="go">Aborting</span></code></pre></div>
+<p>Git отказался, чтобы не потерять вашу правку: в <code>main</code> этот файл другой. Отложим правку в карман, как в главе 2:</p>
+<div class="code" data-copy='git stash push -m "защита от дребезга"
+git switch main'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git stash push -m "защита от дребезга"</span>
+<span class="go">Saved working directory and index state On button: защита от дребезга</span>
+<span class="ps">$ </span><span class="cmd">git switch main</span>
+<span class="go">Switched to branch 'main'</span>
+<span class="go">Your branch is up to date with 'origin/main'.</span></code></pre></div>
+<p>Файлы на диске сменились. Кнопки в <code>main</code> нет, там старая прошивка:</p>
+<div class="code" data-copy="grep -c blink_period Core/Src/main.c
+git log --oneline -2"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">grep -c blink_period Core/Src/main.c</span>
+<span class="go">0</span>
+<span class="ps">$ </span><span class="cmd">git log --oneline -2</span>
+<span class="go">624b972 (HEAD -&gt; main, origin/main, origin/HEAD) Merge branch 'main' of https://github.com/vash-login/blink_f446</span>
+<span class="go">8141dcd README: настройки терминала</span></code></pre></div>
+<aside class="co co-warn"><p><strong>Плата о ветках не знает.</strong> В ней осталась прошивка, которую вы залили последней. После переключения соберите проект заново и прошейте. Если <code>main.c</code> был открыт в CubeIDE, согласитесь перечитать его с диска. Не спросила – выделите проект и нажмите F5.</p></aside>
+<span id="b-s46"></span>
+<h2 id="4-6-sliyanie-peremotkoy">4.6 Слияние перемоткой<a aria-label="Ссылка на раздел" class="hl" href="#4-6-sliyanie-peremotkoy">#</a></h2>
+<p>Для README тоже заведём ветку. Она проживёт пять минут, и это нормально.</p>
+<div class="code" data-copy="git switch -c readme-port"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git switch -c readme-port</span>
+<span class="go">Switched to a new branch 'readme-port'</span></code></pre></div>
+<p>Допишите в раздел «Терминал» строку: «Номер порта: Диспетчер устройств Windows, раздел «Порты (COM и LPT)», строка STLink Virtual COM Port».</p>
+<div class="code" data-copy='git commit -am "README: как узнать номер порта"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -am "README: как узнать номер порта"</span>
+<span class="go">[readme-port 5f8d27b] README: как узнать номер порта</span>
+<span class="go"> 1 file changed, 2 insertions(+), 1 deletion(-)</span></code></pre></div>
+<p>Вливают всегда <strong>в ту ветку, на которой стоят</strong>. Поэтому сначала переходим в <code>main</code>, потом сливаем:</p>
+<div class="code" data-copy="git switch main"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git switch main</span>
+<span class="go">Switched to branch 'main'</span>
+<span class="go">Your branch is up to date with 'origin/main'.</span></code></pre></div>
+<div class="code" data-copy="git merge readme-port"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git merge readme-port</span>
+<span class="go">Updating 624b972..5f8d27b</span>
+<span class="go">Fast-forward</span>
+<span class="go"> README.md | 3 ++-</span>
+<span class="go"> 1 file changed, 2 insertions(+), 1 deletion(-)</span></code></pre></div>
+<figure><img alt="Рис. 3. Fast-forward: метка main догнала ветку." decoding="async" height="600" loading="lazy" src="../img/b5392ed9704158.webp" style="max-width:min(100%,657px)" width="1800"/><figcaption>Рис. 3. Fast-forward: метка main догнала ветку.</figcaption></figure>
+<p><strong>Fast-forward</strong> значит «перемотка вперёд». Нового коммита не появилось, Git только переставил закладку. Ветка больше не нужна:</p>
+<div class="code" data-copy="git branch -d readme-port"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git branch -d readme-port</span>
+<span class="go">Deleted branch readme-port (was 5f8d27b).</span></code></pre></div>
+<p>Удалилась только закладка. Коммит остался в <code>main</code>. Отправьте его: <code>git push</code>.</p>
+<span id="b-s47"></span>
+<h2 id="4-7-vtoraya-vetka-stroka-sostoyaniya">4.7 Вторая ветка: строка состояния<a aria-label="Ссылка на раздел" class="hl" href="#4-7-vtoraya-vetka-stroka-sostoyaniya">#</a></h2>
+<p>Пока правка кнопки лежит в кармане, сделаем вторую задачу. Прошивка будет писать в терминал, горит ли светодиод. Начинаем от <code>main</code>:</p>
+<div class="code" data-copy="git switch -c uart-status"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git switch -c uart-status</span>
+<span class="go">Switched to a new branch 'uart-status'</span></code></pre></div>
+<div class="code" data-copy="git diff"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff</span>
+<span class="go">diff --git a/Core/Src/main.c b/Core/Src/main.c</span>
+<span class="go">index 6f9e09f..4dc6f0f 100644</span>
+<span class="go">--- a/Core/Src/main.c</span>
+<span class="go">+++ b/Core/Src/main.c</span>
+<span class="go">@@ -56,6 +56,7 @@ static void MX_USART2_UART_Init(void);</span>
+<span class="go"> /* USER CODE BEGIN PFP */</span>
+<span class="go"> static void UART_Print(const char *s);</span>
+<span class="go"> static const char *Reset_Reason(void);</span>
+<span class="go">+static void Print_Status(void);</span>
+<span class="go"></span>
+<span class="go"> /* USER CODE END PFP */</span>
+<span class="go"></span>
+<span class="go">@@ -114,6 +115,7 @@ int main(void)</span>
+<span class="go">   {</span>
+<span class="go">     /* Мигаем зелёным светодиодом LD2 (вывод PA5) */</span>
+<span class="go">     HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);</span>
+<span class="go">+    Print_Status();</span>
+<span class="go">     HAL_Delay(BLINK_PERIOD_MS);</span>
+<span class="go">     /* USER CODE END WHILE */</span>
+<span class="go"></span>
+<span class="go">@@ -263,6 +265,20 @@ static const char *Reset_Reason(void)</span>
+<span class="go">   return reason;</span>
+<span class="go"> }</span>
+<span class="go"></span>
+<span class="go">+/* Строка состояния: горит ли LD2 и с каким периодом мигает */</span>
+<span class="go">+static void Print_Status(void)</span>
+<span class="go">+{</span>
+<span class="go">+  char line[40];</span>
+<span class="go">+  const char *led = "off";</span>
+<span class="go">+</span>
+<span class="go">+  if (HAL_GPIO_ReadPin(LD2_GPIO_Port, LD2_Pin) == GPIO_PIN_SET)</span>
+<span class="go">+  {</span>
+<span class="go">+    led = "on";</span>
+<span class="go">+  }</span>
+<span class="go">+  snprintf(line, sizeof(line), "LED %s, period %u ms\r\n", led, BLINK_PERIOD_MS);</span>
+<span class="go">+  UART_Print(line);</span>
+<span class="go">+}</span>
+<span class="go">+</span>
+<span class="go"> /* USER CODE END 4 */</span>
+<span class="go"></span>
+<span class="go"> /**</span></code></pre></div>
+<p><code>HAL_GPIO_ReadPin</code> читает настоящий уровень на выводе, а не то, что мы туда хотели записать. Если строка в терминале не совпадает со светодиодом, искать надо в проводах.</p>
+<div class="code" data-copy='git commit -am "UART: строка состояния после каждого мигания"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -am "UART: строка состояния после каждого мигания"</span>
+<span class="go">[uart-status 9d6f224] UART: строка состояния после каждого мигания</span>
+<span class="go"> 1 file changed, 16 insertions(+)</span></code></pre></div>
+<p>Запомните одну деталь: функция печатает <code>BLINK_PERIOD_MS</code>, то есть всегда 500. В этой ветке кнопки нет, поэтому здесь всё верно. Скоро это нас подведёт.</p>
+<p>Отправьте и эту ветку: <code>git push -u origin uart-status</code>.</p>
+<span id="b-s48"></span>
+<h2 id="4-8-sliyanie-dvuh-liniy">4.8 Слияние двух линий<a aria-label="Ссылка на раздел" class="hl" href="#4-8-sliyanie-dvuh-liniy">#</a></h2>
+<p>Возвращаемся к кнопке и достаём правку из кармана:</p>
+<div class="code" data-copy="git switch button
+git stash pop"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git switch button</span>
+<span class="go">Switched to branch 'button'</span>
+<span class="go">Your branch is up to date with 'origin/button'.</span>
+<span class="ps">$ </span><span class="cmd">git stash pop</span>
+<span class="go">On branch button</span>
+<span class="go">Your branch is up to date with 'origin/button'.</span>
+<span class="go"></span>
+<span class="go">Changes not staged for commit:</span>
+<span class="go">  (use "git add &lt;file&gt;..." to update what will be committed)</span>
+<span class="go">  (use "git restore &lt;file&gt;..." to discard changes in working directory)</span>
+<span class="go">        modified:   Core/Src/main.c</span>
+<span class="go"></span>
+<span class="go">no changes added to commit (use "git add" and/or "git commit -a")</span>
+<span class="go">Dropped refs/stash@{0} (7ca1307e256a2e79f8b5cef2f1fe9eacc3ffdf5f)</span></code></pre></div>
+<p>Проверили защиту от дребезга, делаем коммит и <code>git push</code>:</p>
+<div class="code" data-copy='git commit -am "Кнопка: защита от дребезга"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -am "Кнопка: защита от дребезга"</span>
+<span class="go">[button 8873103] Кнопка: защита от дребезга</span>
+<span class="go"> 1 file changed, 5 insertions(+), 1 deletion(-)</span></code></pre></div>
+<p>История раздвоилась. Ключ <code>--all</code> показывает все ветки сразу:</p>
+<div class="code" data-copy="git log --oneline --graph --all -8"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --oneline --graph --all -8</span>
+<span class="go">* 8873103 (HEAD -&gt; button, origin/button) Кнопка: защита от дребезга</span>
+<span class="go">* 19f5703 Кнопка B1 переключает период мигания</span>
+<span class="go">* 798775b CubeMX: прерывание от кнопки B1</span>
+<span class="go">| * 9d6f224 (origin/uart-status, uart-status) UART: строка состояния после каждого мигания</span>
+<span class="go">| * 5f8d27b (origin/main, origin/HEAD, main) README: как узнать номер порта</span>
+<span class="go">|/</span>
+<span class="go">*   624b972 Merge branch 'main' of https://github.com/vash-login/blink_f446</span>
+<span class="go">|\</span>
+<span class="go">| * 59f64d8 UART: причина перезапуска в приветствии</span>
+<span class="go">* | 8141dcd README: настройки терминала</span>
+<span class="go">|/</span></code></pre></div>
+<p>Читайте снизу вверх. От коммита <code>624b972</code> отходят две линии: слева кнопка, справа README и строка состояния.</p>
+<p>Перед слиянием посмотрим, что именно войдёт в <code>main</code>:</p>
+<div class="code" data-copy="git log --oneline main..button
+git diff --stat main...button"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --oneline main..button</span>
+<span class="go">8873103 (origin/button, button) Кнопка: защита от дребезга</span>
+<span class="go">19f5703 Кнопка B1 переключает период мигания</span>
+<span class="go">798775b CubeMX: прерывание от кнопки B1</span>
+<span class="ps">$ </span><span class="cmd">git diff --stat main...button</span>
+<span class="go"> Core/Inc/stm32f4xx_it.h |  1 +</span>
+<span class="go"> Core/Src/main.c         | 25 ++++++++++++++++++++++++-</span>
+<span class="go"> Core/Src/stm32f4xx_it.c | 14 ++++++++++++++</span>
+<span class="go"> blink_f446.ioc          |  1 +</span>
+<span class="go"> 4 files changed, 40 insertions(+), 1 deletion(-)</span></code></pre></div>
+<p>Две точки в <code>git log</code> значат «коммиты, которые есть в button и которых нет в main». Три точки в <code>git diff</code> значат «что изменилось в button с момента, когда ветки разошлись». Сливаем:</p>
+<div class="code" data-copy="git merge button"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git merge button</span>
+<span class="go">Merge made by the 'ort' strategy.</span>
+<span class="go"> Core/Inc/stm32f4xx_it.h |  1 +</span>
+<span class="go"> Core/Src/main.c         | 25 ++++++++++++++++++++++++-</span>
+<span class="go"> Core/Src/stm32f4xx_it.c | 14 ++++++++++++++</span>
+<span class="go"> blink_f446.ioc          |  1 +</span>
+<span class="go"> 4 files changed, 40 insertions(+), 1 deletion(-)</span></code></pre></div>
+<p>Перед этим откроется Блокнот с готовым сообщением. Ничего не меняйте, закройте его.</p>
+<p>Перемотка здесь невозможна: в <code>main</code> есть свой коммит про README. Поэтому Git создал <strong>коммит слияния</strong> с двумя родителями. <code>ort</code> – название способа, которым он это сделал.</p>
+<figure><img alt="Рис. 4. Коммит слияния соединяет две линии." decoding="async" height="660" loading="lazy" src="../img/cafa112a13c258.webp" style="max-width:min(100%,680px)" width="1800"/><figcaption>Рис. 4. Коммит слияния соединяет две линии.</figcaption></figure>
+<h3 id="kak-git-reshaet-chto-ostavit">Как Git решает, что оставить<a aria-label="Ссылка на раздел" class="hl" href="#kak-git-reshaet-chto-ostavit">#</a></h3>
+<p>Git находит <strong>общего предка</strong> двух веток и сравнивает с ним каждую сторону:</p>
+<div class="code" data-copy="git merge-base main button"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git merge-base main button</span>
+<span class="go">624b972…</span></code></pre></div>
+<div class="tw"><table><thead><tr><th>Строка в main</th><th>Строка в button</th><th>Что попадёт в результат</th></tr></thead><tbody><tr><td>как у предка</td><td>изменена</td><td>из <code>button</code></td></tr><tr><td>изменена</td><td>как у предка</td><td>из <code>main</code></td></tr><tr><td>изменена</td><td>изменена точно так же</td><td>это изменение</td></tr><tr><td>изменена</td><td>изменена по-другому</td><td><strong>конфликт</strong>, решает человек</td></tr></tbody></table></div>
+<p>README меняли только в <code>main</code>, код кнопки – только в <code>button</code>. Спорить не о чем, всё сложилось само.</p>
+<aside class="co co-warn"><p><strong>Слилось без конфликта – ещё не значит «работает».</strong> Git сравнивает строки и не понимает языка C. После каждого слияния собирайте прошивку и проверяйте её.</p></aside>
+<span id="b-s49"></span>
+<h2 id="4-9-konflikt">4.9 Конфликт<a aria-label="Ссылка на раздел" class="hl" href="#4-9-konflikt">#</a></h2>
+<p>Осталось влить строку состояния:</p>
+<div class="code" data-copy="git merge uart-status"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git merge uart-status</span>
+<span class="go">Auto-merging Core/Src/main.c</span>
+<span class="go">CONFLICT (content): Merge conflict in Core/Src/main.c</span>
+<span class="go">Automatic merge failed; fix conflicts and then commit the result.</span></code></pre></div>
+<p>Ничего не сломалось. Git сделал всё, что мог, и ждёт вашего решения:</p>
+<div class="code" data-copy="git status"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git status</span>
+<span class="go">On branch main</span>
+<span class="go">Your branch is ahead of 'origin/main' by 4 commits.</span>
+<span class="go">  (use "git push" to publish your local commits)</span>
+<span class="go"></span>
+<span class="go">You have unmerged paths.</span>
+<span class="go">  (fix conflicts and run "git commit")</span>
+<span class="go">  (use "git merge --abort" to abort the merge)</span>
+<span class="go"></span>
+<span class="go">Unmerged paths:</span>
+<span class="go">  (use "git add &lt;file&gt;..." to mark resolution)</span>
+<span class="go">        both modified:   Core/Src/main.c</span>
+<span class="go"></span>
+<span class="go">no changes added to commit (use "git add" and/or "git commit -a")</span></code></pre></div>
+<p>Откройте <code>Core/Src/main.c</code> и найдите в нём <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>. Первый спор – в главном цикле:</p>
+<figure><img alt="Рис. 5. Как читать метки конфликта." decoding="async" height="615" loading="lazy" src="../img/e355237b5c1309.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 5. Как читать метки конфликта.</figcaption></figure>
+<p>Каждая сторона права наполовину. Нам нужны и печать состояния, и новый период:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">    </span><span class="y-n">HAL_GPIO_TogglePin</span><span class="y-p">(</span><span class="y-n">LD2_GPIO_Port</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LD2_Pin</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">Print_Status</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">HAL_Delay</span><span class="y-p">(</span><span class="y-n">blink_period</span><span class="y-p">);</span></code></pre></div>
+<p>Второй спор – ниже, среди функций:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-o">&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span><span class="y-w"> </span><span class="y-n">HEAD</span>
+<span class="y-cm">/* HAL вызывает эту функцию сам, когда нажата кнопка */</span>
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-n">HAL_GPIO_EXTI_Callback</span><span class="y-p">(</span><span class="y-kt">uint16_t</span><span class="y-w"> </span><span class="y-n">GPIO_Pin</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-err">…</span>
+<span class="y-w">    </span><span class="y-n">blink_period</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">periods</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">];</span>
+<span class="y-w">  </span><span class="y-p">}</span>
+<span class="y-o">=======</span>
+<span class="y-cm">/* Строка состояния: горит ли LD2 и с каким периодом мигает */</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-n">Print_Status</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-err">…</span>
+<span class="y-w">  </span><span class="y-n">UART_Print</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">);</span>
+<span class="y-o">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</span><span class="y-w"> </span><span class="y-n">uart</span><span class="y-o">-</span><span class="y-n">status</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Здесь обе ветки добавили по функции в одно и то же место. Нужны обе, одна за другой. Но есть ловушка: последняя скобка <code>}</code> стоит после меток, она общая. Если просто удалить метки, у первой функции не будет конца. Поставьте после <code>}</code> блока <code>if</code> ещё одну <code>}</code> и пустую строку.</p>
+<p>Забытая скобка выглядит так:</p>
+<div class="code" data-copy="cmake --build --preset Debug"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">cmake --build --preset Debug</span>
+<span class="go">…</span>
+<span class="go">Core/Src/main.c:290:13: error: invalid storage class for function 'Print_Status'</span>
+<span class="go">Core/Src/main.c:320:1: error: expected declaration or statement at end of input</span></code></pre></div>
+<p>А забытая метка – так:</p>
+<div class="code" data-copy="cmake --build --preset Debug"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">cmake --build --preset Debug</span>
+<span class="go">…</span>
+<span class="go">Core/Src/main.c:120:1: error: version control conflict marker in file</span></code></pre></div>
+<p>Убедиться, что меток не осталось, можно и без сборки. Команда <code>git diff --check</code> называет каждую:</p>
+<div class="code" data-copy="git diff --check"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff --check</span>
+<span class="go">Core/Src/main.c:120: leftover conflict marker</span>
+<span class="go">Core/Src/main.c:122: leftover conflict marker</span>
+<span class="go">Core/Src/main.c:125: leftover conflict marker</span>
+<span class="go">Core/Src/main.c:278: leftover conflict marker</span>
+<span class="go">Core/Src/main.c:294: leftover conflict marker</span>
+<span class="go">Core/Src/main.c:307: leftover conflict marker</span></code></pre></div>
+<p>Когда всё чисто, она молчит.</p>
+<h3 id="proveryaem-do-kommita">Проверяем до коммита<a aria-label="Ссылка на раздел" class="hl" href="#proveryaem-do-kommita">#</a></h3>
+<p>Слияние ещё не закончено, и это лучший момент для проверки. Прошивка собралась без замечаний. Запускаем и нажимаем кнопку:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>LED off, period 500 ms
+LED on, period 500 ms
+LED off, period 500 ms   &lt;- нажали B1, светодиод замигал чаще
+LED on, period 500 ms
+LED off, period 500 ms
+LED on, period 500 ms
+LED off, period 500 ms   &lt;- нажали ещё раз, светодиод замигал реже
+LED on, period 500 ms</code></pre></div>
+<p>Кнопка работает, а строка врёт: в ней всегда 500. Виновата та самая деталь из раздела 4.7, печатается постоянное число.</p>
+<p>Git этого не заметил, потому что в этой строке никто не спорил. Компилятор тоже: код правильный. Заметить такое может только человек с платой. Исправляем:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-o">-</span><span class="y-w">  </span><span class="y-n">snprintf</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-s">"LED %s, period %u ms</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">led</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">BLINK_PERIOD_MS</span><span class="y-p">);</span>
+<span class="y-o">+</span><span class="y-w">  </span><span class="y-n">snprintf</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-s">"LED %s, period %lu ms</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">led</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">blink_period</span><span class="y-p">);</span></code></pre></div>
+<p><code>%lu</code> вместо <code>%u</code> нужен потому, что <code>uint32_t</code> для этого компилятора – <code>unsigned long</code>.</p>
+<figure><img alt="Рис. 6. Теперь строка показывает настоящий период. PuTTY, прошивка запущена в симуляторе Renode." decoding="async" height="376" loading="lazy" src="../img/fc9454e3028c32.webp" style="max-width:min(100%,521px)" width="830"/><figcaption>Рис. 6. Теперь строка показывает настоящий период. PuTTY, прошивка запущена в симуляторе Renode.</figcaption></figure>
+<h3 id="zakryvaem-konflikt">Закрываем конфликт<a aria-label="Ссылка на раздел" class="hl" href="#zakryvaem-konflikt">#</a></h3>
+<p><code>git add</code> говорит Git, что спор решён, <code>git commit</code> завершает слияние:</p>
+<div class="code" data-copy="git add Core/Src/main.c
+git status"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git add Core/Src/main.c</span>
+<span class="ps">$ </span><span class="cmd">git status</span>
+<span class="go">On branch main</span>
+<span class="go">Your branch is ahead of 'origin/main' by 4 commits.</span>
+<span class="go">  (use "git push" to publish your local commits)</span>
+<span class="go"></span>
+<span class="go">All conflicts fixed but you are still merging.</span>
+<span class="go">  (use "git commit" to conclude merge)</span>
+<span class="go"></span>
+<span class="go">Changes to be committed:</span>
+<span class="go">        modified:   Core/Src/main.c</span></code></pre></div>
+<div class="code" data-copy="git commit"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit</span>
+<span class="go">[main 0696ec6] Merge branch 'uart-status'</span></code></pre></div>
+<figure><img alt="Рис. 7. Готовая история в gitk. У верхнего коммита два родителя, они перечислены внизу." decoding="async" height="560" loading="lazy" src="../img/0ea2a69c0c8d41.webp" style="max-width:min(100%,702px)" width="1100"/><figcaption>Рис. 7. Готовая история в gitk. У верхнего коммита два родителя, они перечислены внизу.</figcaption></figure>
+<h3 id="zapasnye-vyhody">Запасные выходы<a aria-label="Ссылка на раздел" class="hl" href="#zapasnye-vyhody">#</a></h3>
+<p><strong>Передумали.</strong> Пока слияние не закончено, его можно отменить целиком:</p>
+<div class="code" data-copy="git merge --abort
+git status"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git merge --abort</span>
+<span class="ps">$ </span><span class="cmd">git status</span>
+<span class="go">On branch main</span>
+<span class="go">Your branch is ahead of 'origin/main' by 4 commits.</span>
+<span class="go">  (use "git push" to publish your local commits)</span>
+<span class="go"></span>
+<span class="go">nothing to commit, working tree clean</span></code></pre></div>
+<p><strong>Уже сделали коммит, но ещё не отправили.</strong> <code>git reset --hard ORIG_HEAD</code> вернёт <code>main</code> туда, где он был до слияния. Незакоммиченные правки при этом пропадут.</p>
+<p><strong>Непонятно, кто что менял.</strong> Включите показ общего предка:</p>
+<div class="code" data-copy="git config --global merge.conflictStyle zdiff3"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git config --global merge.conflictStyle zdiff3</span></code></pre></div>
+<p>В следующем конфликте появится средняя часть, строка до обеих правок:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-o">&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span><span class="y-w"> </span><span class="y-n">HEAD</span>
+<span class="y-w">    </span><span class="y-n">HAL_Delay</span><span class="y-p">(</span><span class="y-n">blink_period</span><span class="y-p">);</span>
+<span class="y-o">|||||||</span><span class="y-w"> </span><span class="y-mf">5f</span><span class="y-mi">8</span><span class="y-n">d27b</span>
+<span class="y-w">    </span><span class="y-n">HAL_Delay</span><span class="y-p">(</span><span class="y-n">BLINK_PERIOD_MS</span><span class="y-p">);</span>
+<span class="y-o">=======</span>
+<span class="y-w">    </span><span class="y-n">Print_Status</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">HAL_Delay</span><span class="y-p">(</span><span class="y-n">BLINK_PERIOD_MS</span><span class="y-p">);</span>
+<span class="y-o">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</span><span class="y-w"> </span><span class="y-n">uart</span><span class="y-o">-</span><span class="y-n">status</span></code></pre></div>
+<p>Теперь видно сразу: одна сторона заменила число на переменную, другая добавила строку. Значит, нужны оба изменения.</p>
+<p><strong>Нужен файл целиком с одной стороны.</strong> <code>git checkout --ours файл</code> берёт его из вашей ветки, <code>git checkout --theirs файл</code> – из вливаемой. Это подходит для файлов, которые потом создаст заново программа, но не для кода, который писали люди.</p>
+<aside class="co co-task"><p><strong>Как реже попадать в конфликты.</strong> Держите ветки короткими. Чаще подтягивайте в них свежий <code>main</code>: <code>git merge main</code>, стоя в своей ветке. Не меняйте оформление всего файла вместе с кодом: для Git это правка каждой строки.</p></aside>
+<span id="b-s410"></span>
+<h2 id="4-10-konflikt-v-fayle-ioc">4.10 Конфликт в файле .ioc<a aria-label="Ссылка на раздел" class="hl" href="#4-10-konflikt-v-fayle-ioc">#</a></h2>
+<p>Файл <code>.ioc</code> хранит настройки CubeMX, по одной в строке. Списки выводов и блоков в нём пронумерованы. Добавили таймер – сдвинулись номера у всех, кто ниже. Поэтому две ветки, в которых через CubeMX включили разное, почти всегда спорят.</p>
+<h3 id="nastoyaschiy-sluchay">Настоящий случай<a aria-label="Ссылка на раздел" class="hl" href="#nastoyaschiy-sluchay">#</a></h3>
+<p><a href="https://github.com/odriverobotics/ODrive" rel="noopener noreferrer" target="_blank">ODrive</a> – открытый контроллер двигателей на STM32F405, лицензия MIT. 27 февраля 2017 года автор соединял две ветки: в одной включили таймер TIM2, в другой – USB. Это слияние можно повторить у себя:</p>
+<div class="code" data-copy="git clone --filter=blob:none https://github.com/odriverobotics/ODrive.git
+cd ODrive
+git switch --detach a5a69169^1
+git merge a5a69169^2"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git clone --filter=blob:none https://github.com/odriverobotics/ODrive.git</span>
+<span class="ps">$ </span><span class="cmd">cd ODrive</span>
+<span class="ps">$ </span><span class="cmd">git switch --detach a5a69169^1</span>
+<span class="ps">$ </span><span class="cmd">git merge a5a69169^2</span>
+<span class="go">…</span>
+<span class="go">Auto-merging Odrive.ioc</span>
+<span class="go">CONFLICT (content): Merge conflict in Odrive.ioc</span>
+<span class="go">…</span>
+<span class="go">Automatic merge failed; fix conflicts and then commit the result.</span></code></pre></div>
+<p><code>^1</code> и <code>^2</code> – первый и второй родитель коммита слияния. Ключ <code>--filter=blob:none</code> скачивает старые версии файлов только по мере надобности. С ним весь проект занял 15 МБ и скачался за две секунды.</p>
+<p>Вот один из четырёх споров в этом файле:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+Mcu.IP10=TIM2
+Mcu.IP11=TIM3
+Mcu.IP12=TIM4
+Mcu.IP13=TIM8
+=======
+Mcu.IP10=TIM3
+Mcu.IP11=TIM4
+Mcu.IP12=TIM8
+Mcu.IP13=USB_DEVICE
+Mcu.IP14=USB_OTG_FS
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; a5a69169^2</code></pre></div>
+<p>Верный ответ не слева и не справа. Нужен общий список из шести блоков с новыми номерами и новым счётчиком. Автор так и сделал. А в соседнем споре взял свою сторону целиком, и счётчик выводов остался старым:</p>
+<div class="tw"><table><thead><tr><th>Версия <code>Odrive.ioc</code></th><th>Строк <code>Mcu.PinN</code></th><th>Счётчик <code>Mcu.PinsNb</code></th></tr></thead><tbody><tr><td>Своя ветка</td><td>55</td><td>55</td></tr><tr><td>Ветка с USB</td><td>58</td><td>58</td></tr><tr><td><a href="https://github.com/odriverobotics/ODrive/commit/a5a69169b3c6ce3c2bbb3f8220b7a7834a716cfb" rel="noopener noreferrer" target="_blank">После слияния</a></td><td>58</td><td><strong>55</strong></td></tr><tr><td>Через две недели, файл пересохранён в CubeMX 4.20</td><td>56</td><td>56</td></tr></tbody></table></div>
+<p>Две недели счётчик не сходился со списком, и никто этого не заметил. После пересохранения из файла пропали две записи таймера TIM8. Похоже, CubeMX прочитал первые 55 строк, а остальные отбросил. Это догадка: в истории проекта причина не записана.</p>
+<h3 id="pravilnyy-poryadok">Правильный порядок<a aria-label="Ссылка на раздел" class="hl" href="#pravilnyy-poryadok">#</a></h3>
+<p><strong>Файл .ioc не сливают руками.</strong> Его собирают заново в CubeMX:</p>
+<ol><li>
+Посмотрите, что меняла другая ветка: <code>git diff main...другая-ветка -- проект.ioc</code>. Выпишите словами, например: «включён USB, выводы PA11 и PA12».
+</li><li>
+Возьмите свой файл целиком: <code>git checkout --ours проект.ioc</code>.
+</li><li>
+Уберите метки конфликта из файлов <code>.c</code> и <code>.h</code>. Свой код между <code>USER CODE</code> соберите сами.
+</li><li>
+Откройте <code>.ioc</code> в CubeMX, повторите выписанные настройки мышью и нажмите <strong>Generate Code</strong>.
+</li><li>
+Соберите, проверьте на плате, потом <code>git add</code> и <code>git commit</code>.
+</li></ol>
+<p>Сомневаетесь в файле, который уже слили? Два числа должны совпасть:</p>
+<div class="code" data-copy="grep -c '^Mcu.Pin[0-9]' blink_f446.ioc
+grep PinsNb blink_f446.ioc"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">grep -c '^Mcu.Pin[0-9]' blink_f446.ioc</span>
+<span class="go">12</span>
+<span class="ps">$ </span><span class="cmd">grep PinsNb blink_f446.ioc</span>
+<span class="go">Mcu.PinsNb=12</span></code></pre></div>
+<h3 id="kak-ne-dovodit-do-etogo">Как не доводить до этого<a aria-label="Ссылка на раздел" class="hl" href="#kak-ne-dovodit-do-etogo">#</a></h3>
+<ul><li>
+Договоритесь, что <code>.ioc</code> в каждый момент меняет один человек.
+</li><li>
+Делайте для CubeMX отдельный коммит, как «CubeMX: прерывание от кнопки B1» в разделе 4.4. Его легко повторить с нуля.
+</li><li>
+В ODrive придумали <a href="https://github.com/odriverobotics/ODrive/blob/master/docs/developer-guide.rst" rel="noopener noreferrer" target="_blank">свой способ</a>. В ветке <code>STM32CubeMX-start</code> лежит только то, что создал CubeMX. В ветке <code>STM32CubeMX-end</code> – то же самое с правками авторов. После каждой генерации правки переносят командой <code>rebase</code>, о ней раздел 4.13.
+</li></ul>
+<span id="b-s411"></span>
+<h2 id="4-11-vetki-na-github">4.11 Ветки на GitHub<a aria-label="Ссылка на раздел" class="hl" href="#4-11-vetki-na-github">#</a></h2>
+<p>На другом компьютере чужие и свои ветки появляются после <code>git fetch</code>:</p>
+<div class="code" data-copy="git fetch"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git fetch</span>
+<span class="go">remote: Enumerating objects: 43, done.</span>
+<span class="go">remote: Counting objects: 100% (43/43), done.</span>
+<span class="go">remote: Compressing objects: 100% (34/34), done.</span>
+<span class="go">remote: Total 34 (delta 24), reused 0 (delta 0), pack-reused 0 (from 0)</span>
+<span class="go">From https://github.com/vash-login/blink_f446</span>
+<span class="go">   624b972..0696ec6  main        -&gt; origin/main</span>
+<span class="go"> * [new branch]      button      -&gt; origin/button</span>
+<span class="go"> * [new branch]      uart-status -&gt; origin/uart-status</span></code></pre></div>
+<p>Перейти на такую ветку можно сразу, Git сам свяжет её с GitHub:</p>
+<div class="code" data-copy="git switch uart-status"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git switch uart-status</span>
+<span class="go">Switched to a new branch 'uart-status'</span>
+<span class="go">branch 'uart-status' set up to track 'origin/uart-status'.</span></code></pre></div>
+<p>На сайте ветку выбирают кнопкой с её именем над списком файлов. Там же можно создать новую:</p>
+<figure id="p-da052cea"><img alt="Рис. 8. Меню веток на GitHub. Наберите новое имя, и появится строка Create branch. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="516" loading="lazy" src="../img/da052ceaf71841.webp" style="max-width:min(100%,385px)" width="618"/><figcaption>Рис. 8. Меню веток на GitHub. Наберите новое имя, и появится строка Create branch. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
+<p>Влитые ветки удаляют и у себя, и на сервере:</p>
+<div class="code" data-copy="git branch -d button uart-status
+git push origin --delete button uart-status"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git branch -d button uart-status</span>
+<span class="go">Deleted branch button (was 8873103).</span>
+<span class="go">Deleted branch uart-status (was 9d6f224).</span>
+<span class="ps">$ </span><span class="cmd">git push origin --delete button uart-status</span>
+<span class="go">To https://github.com/vash-login/blink_f446.git</span>
+<span class="go"> - [deleted]         button</span>
+<span class="go"> - [deleted]         uart-status</span></code></pre></div>
+<p>На втором компьютере закладки ещё висят. Их убирает ключ <code>--prune</code>:</p>
+<div class="code" data-copy="git fetch --prune"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git fetch --prune</span>
+<span class="go">From https://github.com/vash-login/blink_f446</span>
+<span class="go"> - [deleted]         (none)     -&gt; origin/button</span>
+<span class="go"> - [deleted]         (none)     -&gt; origin/uart-status</span></code></pre></div>
+<div class="code" data-copy="git branch -vv"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git branch -vv</span>
+<span class="go">* main        0696ec6 [origin/main] Merge branch 'uart-status'</span>
+<span class="go">  uart-status 9d6f224 [origin/uart-status: gone] UART: строка состояния после каждого мигания</span></code></pre></div>
+<p>Слово <code>gone</code> значит, что ветки на сервере больше нет. Удалите местную: <code>git branch -d uart-status</code>. Чтобы Git чистил закладки сам, выполните один раз <code>git config --global fetch.prune true</code>.</p>
+<span id="b-s412"></span>
+<h2 id="4-12-perenesti-odin-kommit-cherry-pick">4.12 Перенести один коммит: cherry-pick<a aria-label="Ссылка на раздел" class="hl" href="#4-12-perenesti-odin-kommit-cherry-pick">#</a></h2>
+<p>Добавим кнопке четвёртый режим, 100 мс. Ветка <code>fast-mode</code>, готовая правка – <code>glava_04_5_rezhim_100.patch</code>. По дороге вы заметили, что в README нет ни слова про кнопку, дописали и сделали второй коммит:</p>
+<div class="code" data-copy="git log --oneline -3"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --oneline -3</span>
+<span class="go">5cc2620 (HEAD -&gt; fast-mode) README: кнопка B1 и строка состояния</span>
+<span class="go">098254f Кнопка: четвёртый режим, 100 мс</span>
+<span class="go">0696ec6 (origin/main, origin/HEAD, main) Merge branch 'uart-status'</span></code></pre></div>
+<p>Описание кнопки нужно в <code>main</code> уже сейчас, а режим 100 мс ещё не готов. Сливать всю ветку рано. Команда <code>cherry-pick</code> («выбрать вишенку») копирует один коммит:</p>
+<div class="code" data-copy="git switch main"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git switch main</span>
+<span class="go">Switched to branch 'main'</span>
+<span class="go">Your branch is up to date with 'origin/main'.</span></code></pre></div>
+<div class="code" data-copy="git cherry-pick 5cc2620"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git cherry-pick 5cc2620</span>
+<span class="go">[main 8cec246] README: кнопка B1 и строка состояния</span>
+<span class="go"> Date: Sat Jan 2 15:09:00 2027 +0100</span>
+<span class="go"> 1 file changed, 3 insertions(+)</span></code></pre></div>
+<figure><img alt="Рис. 9. Коммит скопирован, оригинал остался на месте." decoding="async" height="495" loading="lazy" src="../img/7da1f895d9e5d5.webp" style="max-width:min(100%,657px)" width="1800"/><figcaption>Рис. 9. Коммит скопирован, оригинал остался на месте.</figcaption></figure>
+<aside class="co co-task"><p><strong>Сделали коммит не в той ветке?</strong> Частая беда, лечится так же. Перейдите в нужную ветку и скопируйте коммит: <code>git cherry-pick хеш</code>. Вернитесь в неправильную и уберите лишнее: <code>git reset --hard HEAD~1</code>. Второй шаг годится, только если коммит ещё не отправлен.</p></aside>
+<h3 id="kak-eto-delayut-v-zephyr">Как это делают в Zephyr<a aria-label="Ссылка на раздел" class="hl" href="#kak-eto-delayut-v-zephyr">#</a></h3>
+<p>Zephyr – открытая операционная система для микроконтроллеров, о ней модуль 04. Вышла версия 4.4, работа ушла дальше, и тут в драйвере CAN для STM32 нашли ошибку. Её исправили в <code>main</code>, а потом перенесли в ветку старого выпуска:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>commit ea7230ed167481c7a6b5c66e4905a5faa38e8885
+AuthorDate: Fri Oct 16 17:16:17 2026 +0800
+CommitDate: Wed Dec 16 13:44:56 2026 -0600
+
+    drivers: can: stm32: fix bxCAN RQCP clearing
+    …
+    (cherry picked from commit a4c362eac761ea54264f52bebab4df8723ece32b)</code></pre></div>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-o">-</span><span class="y-w">       </span><span class="y-n">can</span><span class="y-o">-&gt;</span><span class="y-n">TSR</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w"> </span><span class="y-n">CAN_TSR_RQCP0</span><span class="y-p">;</span>
+<span class="y-o">+</span><span class="y-w">       </span><span class="y-n">can</span><span class="y-o">-&gt;</span><span class="y-n">TSR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">CAN_TSR_RQCP0</span><span class="y-p">;</span></code></pre></div>
+<p>Последнюю строку сообщения добавляет ключ <code>-x</code>: <code>git cherry-pick -x хеш</code>. По ней видно, откуда взята правка. В ветке <code>v4.4-branch</code> такую строку имеют 386 из последних 400 коммитов.</p>
+<aside class="co co-why"><p><strong>В чём была ошибка.</strong> Флаги в регистре <code>TSR</code> сбрасываются записью единицы. Запись <code>|=</code> сначала читает регистр, а потом пишет обратно всё прочитанное. Вместе со своим флагом она сбрасывала и чужие. С такими регистрами вы встретитесь ещё не раз, поэтому смотрите в Reference Manual пометку <code>rc_w1</code>.</p></aside>
+<span id="b-s413"></span>
+<h2 id="4-13-vypryamit-istoriyu-rebase">4.13 Выпрямить историю: rebase<a aria-label="Ссылка на раздел" class="hl" href="#4-13-vypryamit-istoriyu-rebase">#</a></h2>
+<p>В ветке <code>fast-mode</code> появились ещё два коммита, и второй – мелочь про запятые в комментарии:</p>
+<div class="code" data-copy="git log --oneline --graph --all -7"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --oneline --graph --all -7</span>
+<span class="go">* d8ee5ae (HEAD -&gt; fast-mode) запятые</span>
+<span class="go">* e8f78db README: режим 100 мс</span>
+<span class="go">* 5cc2620 README: кнопка B1 и строка состояния</span>
+<span class="go">* 098254f Кнопка: четвёртый режим, 100 мс</span>
+<span class="go">| * 8cec246 (origin/main, origin/HEAD, main) README: кнопка B1 и строка состояния</span>
+<span class="go">|/</span>
+<span class="go">*   0696ec6 Merge branch 'uart-status'</span>
+<span class="go">|\</span>
+<span class="go">| * 9d6f224 UART: строка состояния после каждого мигания</span></code></pre></div>
+<p>Можно влить её как обычно, через коммит слияния. А можно сначала <strong>перенести</strong> ветку на свежий <code>main</code>, будто вы начали её только что. Это <code>rebase</code>:</p>
+<figure><img alt="Рис. 10. Rebase повторяет ваши коммиты поверх свежего main." decoding="async" height="840" loading="lazy" src="../img/872f54bc625ea6.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption>Рис. 10. Rebase повторяет ваши коммиты поверх свежего main.</figcaption></figure>
+<div class="code" data-copy="git rebase main"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git rebase main</span>
+<span class="go">warning: skipped previously applied commit 5cc2620</span>
+<span class="go">hint: use --reapply-cherry-picks to include skipped commits</span>
+<span class="go">hint: Disable this message with "git config set advice.skippedCherryPicks false"</span>
+<span class="go">Successfully rebased and updated refs/heads/fast-mode.</span></code></pre></div>
+<p>Предупреждение здесь полезное. Git увидел, что коммит про README уже есть в <code>main</code> (мы сами его туда скопировали), и пропустил его.</p>
+<h3 id="navesti-poryadok-pered-sliyaniem">Навести порядок перед слиянием<a aria-label="Ссылка на раздел" class="hl" href="#navesti-poryadok-pered-sliyaniem">#</a></h3>
+<p>Коммит «запятые» никому не интересен. Его можно приклеить к соседу:</p>
+<div class="code" data-copy="git rebase -i main"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git rebase -i main</span></code></pre></div>
+<p>Ключ <code>-i</code> открывает в Блокноте список коммитов, сверху самый старый:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>pick 6314424 # Кнопка: четвёртый режим, 100 мс
+pick b8cf1c9 # README: режим 100 мс
+pick 71ae099 # запятые</code></pre></div>
+<p>Поменяйте порядок строк и слово в начале, сохраните и закройте:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>pick 6314424 # Кнопка: четвёртый режим, 100 мс
+fixup 71ae099 # запятые
+pick b8cf1c9 # README: режим 100 мс</code></pre></div>
+<div class="tw"><table><thead><tr><th>Слово</th><th>Что будет с коммитом</th></tr></thead><tbody><tr><td><code>pick</code></td><td>Остаётся как есть</td></tr><tr><td><code>reword</code></td><td>Остаётся, но Git спросит новое сообщение</td></tr><tr><td><code>fixup</code></td><td>Приклеится к предыдущему, его сообщение пропадёт</td></tr><tr><td><code>squash</code></td><td>Приклеится к предыдущему, сообщения можно соединить</td></tr><tr><td><code>drop</code></td><td>Исчезнет</td></tr></tbody></table></div>
+<div class="code" data-copy="git log --oneline --graph --all -4"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --oneline --graph --all -4</span>
+<span class="go">* fef1e59 (HEAD -&gt; fast-mode) README: режим 100 мс</span>
+<span class="go">* 3422e51 Кнопка: четвёртый режим, 100 мс</span>
+<span class="go">* 8cec246 (origin/main, origin/HEAD, main) README: кнопка B1 и строка состояния</span>
+<span class="go">*   0696ec6 Merge branch 'uart-status'</span>
+<span class="go">|\</span></code></pre></div>
+<p>Из трёх коммитов стало два понятных. Ветка выросла прямо из <code>main</code>, поэтому слияние пройдёт перемоткой:</p>
+<div class="code" data-copy="git switch main
+git merge fast-mode
+git branch -d fast-mode"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git switch main</span>
+<span class="go">Switched to branch 'main'</span>
+<span class="go">Your branch is up to date with 'origin/main'.</span>
+<span class="ps">$ </span><span class="cmd">git merge fast-mode</span>
+<span class="go">Updating 8cec246..fef1e59</span>
+<span class="go">Fast-forward</span>
+<span class="go"> Core/Src/main.c | 6 +++---</span>
+<span class="go"> README.md       | 2 +-</span>
+<span class="go"> 2 files changed, 4 insertions(+), 4 deletions(-)</span>
+<span class="ps">$ </span><span class="cmd">git branch -d fast-mode</span>
+<span class="go">Deleted branch fast-mode (was fef1e59).</span></code></pre></div>
+<aside class="co co-warn"><p><strong>Не делайте rebase ветке, которую уже забрали другие.</strong> Старые коммиты заменяются новыми, и у коллег останется другая история. Для своей ветки, с которой никто больше не работает, rebase безопасен.</p></aside>
+<div class="tw"><table><thead><tr><th></th><th><code>git merge</code></th><th><code>git rebase</code></th></tr></thead><tbody><tr><td>История</td><td>Видно, что работа шла параллельно</td><td>Ровная линия</td></tr><tr><td>Коммиты</td><td>Не меняются</td><td>Создаются заново, хеши другие</td></tr><tr><td>Конфликт</td><td>Один раз на всё слияние</td><td>Может быть на каждом коммите</td></tr><tr><td>Когда брать</td><td>Влить готовую ветку в <code>main</code></td><td>Освежить свою ветку перед слиянием</td></tr></tbody></table></div>
+<p>Конфликт при rebase решают так же: правка, <code>git add</code>, а дальше <code>git rebase --continue</code>. Отступить: <code>git rebase --abort</code>.</p>
+<p><strong>То же самое для pull.</strong> В главе 3 при встрече двух коммитов появился лишний «Merge branch 'main' of …». С ключом <code>--rebase</code> его не будет:</p>
+<div class="code" data-copy="git pull --rebase
+git log --oneline --graph -3"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git pull --rebase</span>
+<span class="go">remote: Enumerating objects: 5, done.</span>
+<span class="go">remote: Counting objects: 100% (5/5), done.</span>
+<span class="go">remote: Compressing objects: 100% (3/3), done.</span>
+<span class="go">remote: Total 3 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)</span>
+<span class="go">From https://github.com/vash-login/blink_f446</span>
+<span class="go">   fef1e59..b7f0b63  main       -&gt; origin/main</span>
+<span class="go">Successfully rebased and updated refs/heads/main.</span>
+<span class="ps">$ </span><span class="cmd">git log --oneline --graph -3</span>
+<span class="go">* 44822fe (HEAD -&gt; main) Уточнён комментарий к BLINK_PERIOD_MS</span>
+<span class="go">* b7f0b63 (origin/main, origin/HEAD) README: пометка об учебном проекте</span>
+<span class="go">* fef1e59 README: режим 100 мс</span></code></pre></div>
+<span id="b-s414"></span>
+<h2 id="4-14-kak-vedut-vetki-v-nastoyaschih-proektah">4.14 Как ведут ветки в настоящих проектах<a aria-label="Ссылка на раздел" class="hl" href="#4-14-kak-vedut-vetki-v-nastoyaschih-proektah">#</a></h2>
+<p>Ветки любого открытого проекта видно без скачивания: <code>git ls-remote --heads адрес</code>. Вот что показала эта команда 23 декабря 2026 года:</p>
+<div class="tw"><table><thead><tr><th>Проект</th><th>Ветки</th><th>Что это значит</th></tr></thead><tbody><tr><td><a href="https://github.com/STMicroelectronics/STM32CubeF4" rel="noopener noreferrer" target="_blank">STM32CubeF4</a>, библиотека ST</td><td>одна <code>master</code></td><td>ST выкладывает готовые выпуски, работа над ними не видна</td></tr><tr><td><a href="https://github.com/betaflight/betaflight" rel="noopener noreferrer" target="_blank">Betaflight</a>, прошивка дронов</td><td><code>master</code>, <code>4.5-maintenance</code>, <code>2025.12-maintenance</code>, <code>2026.6-maintenance</code> и другие</td><td>Новое идёт в <code>master</code>. В старые выпуски переносят только исправления</td></tr><tr><td><a href="https://github.com/zephyrproject-rtos/zephyr" rel="noopener noreferrer" target="_blank">Zephyr</a></td><td><code>main</code>, <code>v3.7-branch</code>, …, <code>v4.5-branch</code> и 247 веток <code>backport-…</code></td><td>На каждый перенос исправления – своя ветка</td></tr><tr><td><a href="https://github.com/odriverobotics/ODrive" rel="noopener noreferrer" target="_blank">ODrive</a></td><td><code>master</code>, <code>devel</code>, <code>STM32CubeMX-start</code>, <code>STM32CubeMX-end</code> и другие</td><td>Код CubeMX живёт отдельно</td></tr></tbody></table></div>
+<p>Для своего проекта хватит самого простого порядка. Он называется <strong>GitHub Flow</strong>:</p>
+<ol><li>
+<code>main</code> всегда собирается и работает.
+</li><li>
+На каждую задачу – своя ветка от <code>main</code>.
+</li><li>
+Ветка живёт дни, а не месяцы.
+</li><li>
+Готово и проверено – сливаем и удаляем ветку.
+</li></ol>
+<p>Ветки для старых выпусков понадобятся, только когда прошивка уже стоит у людей.</p>
+<p><strong>Имена.</strong> Латиница, строчные буквы, дефис вместо пробела. По имени должно быть понятно, что внутри: <code>button</code>, <code>fix-uart-timeout</code>, <code>bme280-driver</code>. Имена <code>test2</code> и <code>new</code> через неделю ничего не скажут даже вам.</p>
+<span id="b-s415"></span>
+<h2 id="4-15-to-zhe-samoe-knopkami">4.15 То же самое кнопками<a aria-label="Ссылка на раздел" class="hl" href="#4-15-to-zhe-samoe-knopkami">#</a></h2>
+<div class="tw"><table><thead><tr><th>Действие</th><th>Команда</th><th>Git GUI</th><th>GitHub Desktop</th><th>CubeIDE (EGit)</th></tr></thead><tbody><tr><td>Создать ветку</td><td><code>git switch -c</code></td><td>Branch &gt; Create</td><td>Current Branch &gt; New Branch</td><td>Team &gt; Switch To</td></tr><tr><td>Перейти</td><td><code>git switch</code></td><td>Branch &gt; Checkout</td><td>Current Branch</td><td>Team &gt; Switch To</td></tr><tr><td>Влить</td><td><code>git merge</code></td><td>Merge &gt; Local Merge</td><td>Choose a branch to merge into…</td><td>Team &gt; Merge</td></tr><tr><td>Отступить</td><td><code>git merge --abort</code></td><td>Merge &gt; Abort Merge</td><td>Abort merge</td><td>Team &gt; Reset</td></tr><tr><td>Скопировать коммит</td><td><code>git cherry-pick</code></td><td>gitk: Cherry-pick this commit</td><td>History, перетащить коммит на ветку</td><td>History, Cherry Pick</td></tr><tr><td>Удалить</td><td><code>git branch -d</code></td><td>Branch &gt; Delete</td><td>Branch &gt; Delete</td><td>Git Repositories, Delete Branch</td></tr></tbody></table></div>
+<figure><img alt="Рис. 11. Конфликт в Git GUI: обе стороны раскрашены. Щелчок правой кнопкой предложит Use Local Version и Use Remote Version, то есть файл целиком с одной стороны." decoding="async" height="533" loading="lazy" src="../img/644b0573d57063.webp" style="max-width:min(100%,566px)" width="1000"/><figcaption>Рис. 11. Конфликт в Git GUI: обе стороны раскрашены. Щелчок правой кнопкой предложит Use Local Version и Use Remote Version, то есть файл целиком с одной стороны.</figcaption></figure>
+<figure id="p-160f313f"><img alt="Рис. 12. GitHub Desktop: список веток и кнопка New Branch. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="542" loading="lazy" src="../img/160f313f6d6bc3.webp" style="max-width:min(100%,566px)" width="1424"/><figcaption>Рис. 12. GitHub Desktop: список веток и кнопка New Branch. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
+<p>Если вы пишете код в VS Code, над каждым конфликтом там появятся ссылки <strong>Accept Current Change</strong>, <strong>Accept Incoming Change</strong> и <strong>Accept Both Changes</strong>. Помните про общую скобку: «принять обе» её не добавит.</p>
+<span id="b-s416"></span>
+<h2 id="4-16-zadanie">4.16 Задание<a aria-label="Ссылка на раздел" class="hl" href="#4-16-zadanie">#</a></h2>
+<ol><li>
+Повторите главу: кнопка, защита от дребезга, строка состояния, два слияния. Конфликт разберите сами.
+</li><li>
+Устройте конфликт специально. От <code>main</code> заведите ветку <code>slow-mode</code> и замените в списке периодов 1000 на 2000. Вернитесь в <code>main</code>, заведите <code>middle-mode</code> и замените 1000 на 1500. Влейте обе.
+</li><li>
+Решите, какой период оставить. Соберите прошивку и проверьте кнопку.
+</li><li>
+Повторите слияние ещё раз на другой паре веток, но отступите через <code>git merge --abort</code>.
+</li><li>
+По желанию повторите слияние ODrive из раздела 4.10 и посмотрите, как его разрешил автор: <code>git show a5a69169</code>.
+</li></ol>
+<p><strong>Как понять, что получилось</strong></p>
+<ul><li>
+<code>git log --oneline --graph</code> показывает развилки и коммиты слияния.
+</li><li>
+<code>git branch --merged</code> перечисляет влитые ветки, после уборки там только <code>main</code>.
+</li><li>
+<code>git diff --check</code> молчит, сборка идёт без предупреждений.
+</li><li>
+В терминале период меняется вместе со светодиодом.
+</li></ul>
+<span id="b-s417"></span>
+<h2 id="4-17-chastye-oshibki">4.17 Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#4-17-chastye-oshibki">#</a></h2>
+<div class="tw"><table><thead><tr><th>Что вы видите</th><th>Почему</th><th>Что делать</th></tr></thead><tbody><tr><td><code>Your local changes … would be overwritten by checkout</code></td><td>Незакоммиченная правка мешает перейти</td><td>Коммит или <code>git stash push</code></td></tr><tr><td><code>invalid reference: buton</code></td><td>Опечатка в имени ветки</td><td>Список веток: <code>git branch</code></td></tr><tr><td><code>a branch named 'button' already exists</code></td><td>Такая ветка уже есть</td><td>Перейти: <code>git switch button</code></td></tr><tr><td><code>Already up to date.</code> после <code>git merge</code></td><td>Ветка уже влита, или вы стоите не в той ветке</td><td>Проверить: <code>git branch</code></td></tr><tr><td><code>Committing is not possible because you have unmerged files</code></td><td>Конфликт не закрыт</td><td>Исправить файл, <code>git add</code>, <code>git commit</code></td></tr><tr><td><code>cannot switch branch while merging</code></td><td>Слияние не закончено</td><td>Закончить или <code>git merge --abort</code></td></tr><tr><td><code>version control conflict marker in file</code></td><td>В коде остались метки</td><td>Найти <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code></td></tr><tr><td><code>the branch 'proba' is not fully merged</code></td><td>В ветке есть коммиты, которых больше нигде нет</td><td>Посмотреть <code>git log main..proba</code>. Не нужны – <code>git branch -D proba</code></td></tr><tr><td><code>cannot delete branch … used by worktree</code></td><td>Вы стоите на этой ветке</td><td>Сначала <code>git switch main</code></td></tr><tr><td>Влили не в ту ветку</td><td>Перед слиянием не перешли в <code>main</code></td><td>Пока не было push: <code>git reset --hard ORIG_HEAD</code></td></tr><tr><td>Ветка другая, а плата работает по-старому</td><td>Прошивка в плате не меняется сама</td><td>Собрать и прошить</td></tr></tbody></table></div>
+<aside class="co co-warn"><p><code><strong>git commit -am</strong></code><strong> закроет конфликт вместе с метками.</strong> Git не проверяет, убрали ли вы их: ключ <code>-a</code> добавляет файл в том виде, в каком он есть. Сначала <code>git diff --check</code>, потом сборка и только потом коммит.</p></aside>
+<span id="b-s418"></span>
+<h2 id="4-18-proverte-sebya">4.18 Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#4-18-proverte-sebya">#</a></h2>
+<ol><li>
+Что хранится в файле <code>.git/refs/heads/main</code>?
+</li><li>
+Почему <code>git merge readme-port</code> не создал коммит слияния, а <code>git merge button</code> создал?
+</li><li>
+Обе ветки изменили одну и ту же строку одинаково. Будет ли конфликт?
+</li><li>
+Слияние прошло без конфликта, проект собрался. Что ещё нужно сделать?
+</li><li>
+Как разрешить конфликт в <code>.ioc</code>?
+</li><li>
+Чем <code>cherry-pick</code> отличается от <code>merge</code>?
+</li><li>
+Когда нельзя делать <code>rebase</code>?
+</li></ol>
+<aside class="co co-task"><p><strong>Ответы.</strong> 1. Хеш последнего коммита ветки. 2. В первом случае в <code>main</code> не было своих новых коммитов, хватило перемотки. Во втором были, и понадобился коммит с двумя родителями. 3. Нет. 4. Проверить прошивку в работе: Git сравнивает строки, а не смысл. 5. Взять одну версию целиком, повторить чужие настройки в CubeMX и сгенерировать код. 6. Копирует один коммит, а не всю ветку. 7. Когда эту ветку уже забрали другие.</p></aside>
+<p><strong>Что дальше.</strong> Сейчас вы сами решали, что влить в <code>main</code>. В главе 5 перед слиянием появится проверка: pull request, в котором код читает другой человек.</p>
+<span id="b-s419"></span>
+<h2 id="4-19-istochniki">4.19 Источники<a aria-label="Ссылка на раздел" class="hl" href="#4-19-istochniki">#</a></h2>
+<ul><li>
+Книга Pro Git, глава 3 на русском: <a href="https://git-scm.com/book/ru/v2/Ветвление-в-Git-О-ветвлении-в-двух-словах" rel="noopener noreferrer" target="_blank">что такое ветка</a>, <a href="https://git-scm.com/book/ru/v2/Ветвление-в-Git-Основы-ветвления-и-слияния" rel="noopener noreferrer" target="_blank">слияние и конфликты</a>, <a href="https://git-scm.com/book/ru/v2/Ветвление-в-Git-Работа-с-ветками" rel="noopener noreferrer" target="_blank">порядок работы с ветками</a>, <a href="https://git-scm.com/book/ru/v2/Ветвление-в-Git-Перебазирование" rel="noopener noreferrer" target="_blank">перебазирование</a>.
+</li><li>
+Документация GitHub на русском: <a href="https://docs.github.com/ru/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches" rel="noopener noreferrer" target="_blank">ветки</a>, <a href="https://docs.github.com/ru/get-started/using-github/github-flow" rel="noopener noreferrer" target="_blank">GitHub Flow</a>, <a href="https://docs.github.com/ru/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-using-the-command-line" rel="noopener noreferrer" target="_blank">конфликт в командной строке</a>.
+</li><li>
+Тренажёр с картинками, есть русский язык: <a href="https://learngitbranching.js.org/?locale=ru_RU" rel="noopener noreferrer" target="_blank">Learn Git Branching</a>.
+</li><li>
+Видео, выбраны по названию, содержание не проверено: <a href="https://www.youtube.com/watch?v=drbwpyYsMQg" rel="noopener noreferrer" target="_blank">ветки, слияние и конфликты</a>, <a href="https://www.youtube.com/watch?v=WeWxh8IanXI" rel="noopener noreferrer" target="_blank">merge-конфликты</a>, <a href="https://www.youtube.com/watch?v=U81X3PAQNvQ" rel="noopener noreferrer" target="_blank">rebase</a>.
+</li><li>
+Проекты: <a href="https://github.com/odriverobotics/ODrive" rel="noopener noreferrer" target="_blank">ODrive</a> (MIT), <a href="https://github.com/zephyrproject-rtos/zephyr/commit/ea7230ed167481c7a6b5c66e4905a5faa38e8885" rel="noopener noreferrer" target="_blank">Zephyr</a> (Apache-2.0), <a href="https://github.com/betaflight/betaflight" rel="noopener noreferrer" target="_blank">Betaflight</a>.
+</li></ul>
+<p><em>Команды выполнены по-настоящему, Git 2.56.1, вместо сайта GitHub отвечал локальный репозиторий. Слияние ODrive повторено на настоящем проекте. Все 10 новых версий прошивки собраны arm-none-eabi-gcc 13.2 без предупреждений. Кнопка и строка состояния проверены в симуляторе Renode, на плате не проверялись. Действия на сайте, в GitHub Desktop и в EGit описаны по их документации и исходникам.</em></p>
+<footer class="lf"><button type="button" class="done" data-done="m02/4.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m02/3.html"><small>Назад</small>GitHub: свой репозиторий, push и pull</a><a class="next" href="../m02/5.html"><small>Дальше</small>Pull request и ревью</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#4-1-zachem-nuzhny-vetki">4.1 Зачем нужны ветки</a></li><li class="l1"><a href="#4-2-chto-takoe-vetka">4.2 Что такое ветка</a></li><li class="l1"><a href="#4-3-sozdaem-vetku">4.3 Создаём ветку</a></li><li class="l1"><a href="#4-4-knopka-b1-pishem-kod-v-vetke">4.4 Кнопка B1: пишем код в ветке</a></li><li class="l2"><a href="#shag-1-vklyuchit-preryvanie">Шаг 1. Включить прерывание</a></li><li class="l2"><a href="#shag-2-menyat-period">Шаг 2. Менять период</a></li><li class="l1"><a href="#4-5-srochnaya-zadacha-pereklyuchaemsya">4.5 Срочная задача: переключаемся</a></li><li class="l1"><a href="#4-6-sliyanie-peremotkoy">4.6 Слияние перемоткой</a></li><li class="l1"><a href="#4-7-vtoraya-vetka-stroka-sostoyaniya">4.7 Вторая ветка: строка состояния</a></li><li class="l1"><a href="#4-8-sliyanie-dvuh-liniy">4.8 Слияние двух линий</a></li><li class="l2"><a href="#kak-git-reshaet-chto-ostavit">Как Git решает, что оставить</a></li><li class="l1"><a href="#4-9-konflikt">4.9 Конфликт</a></li><li class="l2"><a href="#proveryaem-do-kommita">Проверяем до коммита</a></li><li class="l2"><a href="#zakryvaem-konflikt">Закрываем конфликт</a></li><li class="l2"><a href="#zapasnye-vyhody">Запасные выходы</a></li><li class="l1"><a href="#4-10-konflikt-v-fayle-ioc">4.10 Конфликт в файле .ioc</a></li><li class="l2"><a href="#nastoyaschiy-sluchay">Настоящий случай</a></li><li class="l2"><a href="#pravilnyy-poryadok">Правильный порядок</a></li><li class="l2"><a href="#kak-ne-dovodit-do-etogo">Как не доводить до этого</a></li><li class="l1"><a href="#4-11-vetki-na-github">4.11 Ветки на GitHub</a></li><li class="l1"><a href="#4-12-perenesti-odin-kommit-cherry-pick">4.12 Перенести один коммит: cherry-pick</a></li><li class="l2"><a href="#kak-eto-delayut-v-zephyr">Как это делают в Zephyr</a></li><li class="l1"><a href="#4-13-vypryamit-istoriyu-rebase">4.13 Выпрямить историю: rebase</a></li><li class="l2"><a href="#navesti-poryadok-pered-sliyaniem">Навести порядок перед слиянием</a></li><li class="l1"><a href="#4-14-kak-vedut-vetki-v-nastoyaschih-proektah">4.14 Как ведут ветки в настоящих проектах</a></li><li class="l1"><a href="#4-15-to-zhe-samoe-knopkami">4.15 То же самое кнопками</a></li><li class="l1"><a href="#4-16-zadanie">4.16 Задание</a></li><li class="l1"><a href="#4-17-chastye-oshibki">4.17 Частые ошибки</a></li><li class="l1"><a href="#4-18-proverte-sebya">4.18 Проверьте себя</a></li><li class="l1"><a href="#4-19-istochniki">4.19 Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

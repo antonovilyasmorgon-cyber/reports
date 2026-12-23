@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10.5 CRC, случайные числа и номер чипа · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="10.5 CRC, случайные числа и номер чипа">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">10 Все блоки STM32</a><p>Уровень 1: основы</p><ol><li data-l="m10/1.html"><a href="../m10/1.html"><span>10.1</span>Карта возможностей: что умеют F446RE, G071RB и H743ZI2</a></li><li data-l="m10/2.html"><a href="../m10/2.html"><span>10.2</span>Сторожевые таймеры IWDG и WWDG, причина сброса</a></li><li data-l="m10/3.html"><a href="../m10/3.html"><span>10.3</span>RTC: часы, календарь, будильник, резервные регистры</a></li><li data-l="m10/5.html"><a href="../m10/5.html" aria-current="page"><span>10.5</span>CRC, случайные числа и номер чипа</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m10/4.html"><a href="../m10/4.html"><span>10.4</span>ЦАП: напряжение и синус</a></li><li data-l="m10/6.html"><a href="../m10/6.html"><span>10.6</span>Захват таймера: частота и длительность импульса</a></li><li data-l="m10/7.html"><a href="../m10/7.html"><span>10.7</span>Таймер в режиме энкодера</a></li><li data-l="m10/8.html"><a href="../m10/8.html"><span>10.8</span>Режимы сна и работа от батареи</a></li><li data-l="m10/9.html"><a href="../m10/9.html"><span>10.9</span>Компаратор, опорное напряжение и операционный усилитель</a></li><li class="soon"><div><span>10.10</span>Своя запись во flash: настройки без внешней памяти</div></li><li class="soon"><div><span>10.11</span>Таймеры TIM1 и TIM8: пары выходов, мёртвое время, аварийный вход</div></li><li class="soon"><div><span>10.12</span>CAN и CAN FD: контроллер, скорость, фильтры</div></li><li class="soon"><div><span>10.13</span>USB: виртуальный COM-порт</div></li><li class="soon"><div><span>10.14</span>SDIO и SDMMC: карта памяти на четырёх линиях</div></li><li class="soon"><div><span>10.15</span>FPU и DSP: фильтр и спектр</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>10.16</span>I2S и SAI: цифровой звук</div></li><li class="soon"><div><span>10.17</span>Quad-SPI: внешняя flash как своя память</div></li><li class="soon"><div><span>10.18</span>Встроенный загрузчик ST: прошивка по UART</div></li><li class="soon"><div><span>10.19</span>MPU: защита памяти</div></li><li class="soon"><div><span>10.20</span>Option bytes, защита от чтения, BOR и PVD</div></li><li class="soon"><div><span>10.21</span>Ethernet на NUCLEO-H743ZI2</div></li><li class="soon"><div><span>10.22</span>Особые блоки: DMA2D, LTDC, JPEG, DCMI, FMC, HRTIM, DFSDM, MDMA, HSEM, UCPD, CEC, SPDIF</div></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">Все блоки STM32</a><span>10.5</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>20 мин чтения</span></p>
+<h1>CRC, случайные числа и номер чипа</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Модуль 03: урок <a href="../m03/3.html">3.3</a> (UART и PuTTY)</dd></div><div><dt>Что у вас будет в конце</dt><dd>Проверка данных на ошибки, серийный номер прибора и случайные числа</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE. Раздел 9: что меняется на G071RB и H743ZI2</dd></div><div><dt>Что купить</dt><dd>Ничего, хватит платы и кабеля</dd></div><div><dt>Что проверено</dt><dd>Код собран для трёх плат. Для F446RE все примеры запущены в симуляторе Renode, для H743ZI2 запущены примеры 1 и 3. Номер чипа в симуляторе равен нулям, шум АЦП заменён моделью. На настоящей плате код не проверялся</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-tri-malenkih-bloka">1. Три маленьких блока</a></li><li class="l1"><a href="#2-crc-kak-poymat-oshibku">2. CRC: как поймать ошибку</a></li><li class="l2"><a href="#2-1-pochemu-prostoy-summy-malo">2.1. Почему простой суммы мало</a></li><li class="l2"><a href="#2-2-delim-vruchnuyu">2.2. Делим вручную</a></li><li class="l2"><a href="#2-3-chto-crc-32-lovit">2.3. Что CRC-32 ловит</a></li><li class="l2"><a href="#2-4-pochemu-u-vseh-raznye-crc">2.4. Почему у всех разные CRC</a></li><li class="l1"><a href="#3-blok-crc-vnutri-chipa">3. Блок CRC внутри чипа</a></li><li class="l1"><a href="#4-nomer-chipa">4. Номер чипа</a></li><li class="l1"><a href="#5-sluchaynye-chisla">5. Случайные числа</a></li><li class="l1"><a href="#6-podklyuchenie-i-nastroyka-v-cubemx">6. Подключение и настройка в CubeMX</a></li><li class="l1"><a href="#7-primery-1-i-2">7. Примеры 1 и 2</a></li><li class="l2"><a href="#7-1-crc-programmno">7.1. CRC программно</a></li><li class="l2"><a href="#7-2-crc-apparatno-na-f446">7.2. CRC аппаратно на F446</a></li><li class="l2"><a href="#7-3-proveryaem-paket">7.3. Проверяем пакет</a></li><li class="l2"><a href="#7-4-seriynyy-nomer">7.4. Серийный номер</a></li><li class="l1"><a href="#8-primer-3-brosaem-kubik">8. Пример 3: бросаем кубик</a></li><li class="l1"><a href="#9-chto-menyaetsya-na-drugih-platah">9. Что меняется на других платах</a></li><li class="l1"><a href="#10-funkcii-hal">10. Функции HAL</a></li><li class="l1"><a href="#11-chastye-oshibki">11. Частые ошибки</a></li><li class="l1"><a href="#12-ne-rabotaet-chto-proverit">12. Не работает: что проверить</a></li><li class="l1"><a href="#13-zadaniya">13. Задания</a></li><li class="l1"><a href="#14-istochniki">14. Источники</a></li></ol></details>
+<h2 id="1-tri-malenkih-bloka"><span id="b-s1"></span>1. Три маленьких блока<a aria-label="Ссылка на раздел" class="hl" href="#1-tri-malenkih-bloka">#</a></h2>
+<p>В этом уроке три задачи, которые встречаются почти в каждом приборе.</p>
+<p class="tcap">Таблица 10.5.1. Задачи урока</p>
+<div class="tw"><table><thead><tr><th>Вопрос</th><th>Блок</th><th>Пример из жизни</th></tr></thead><tbody><tr><td>Дошли ли данные без ошибок?</td><td>CRC</td><td>Пакет по радио, настройки во flash, файл прошивки</td></tr><tr><td>Какой это прибор из ста одинаковых?</td><td>UID, номер чипа</td><td>Серийный номер, адрес в сети</td></tr><tr><td>Как получить число, которое нельзя угадать?</td><td>RNG или шум АЦП</td><td>Игра, случайная пауза перед повтором, ключ шифрования</td></tr></tbody></table></div>
+<h2 id="2-crc-kak-poymat-oshibku"><span id="b-s2"></span>2. CRC: как поймать ошибку<a aria-label="Ссылка на раздел" class="hl" href="#2-crc-kak-poymat-oshibku">#</a></h2>
+<h3 id="2-1-pochemu-prostoy-summy-malo">2.1. Почему простой суммы мало<a aria-label="Ссылка на раздел" class="hl" href="#2-1-pochemu-prostoy-summy-malo">#</a></h3>
+<p>Представьте: по проводу идёт строка <code>T=23.5C</code>. Помеха изменила один бит, и пришло <code>T=33.5C</code>. Строка выглядит правильной. Приёмник не догадается, что она испорчена.</p>
+<p>Нужна контрольная цифра. Самая простая это сумма всех байтов. Но сумма не заметит, если два байта поменялись местами: <code>23</code> и <code>32</code> дают одно и то же. Не заметит она и две ошибки, которые погасили друг друга.</p>
+<p><strong>CRC</strong> (cyclic redundancy check) устроена хитрее. Данные считаются одним очень длинным числом. Его делят на заранее выбранное число, а остаток передают вместе с данными. Остаток зависит и от значений, и от порядка байтов.</p>
+<figure><img alt="Помеха изменила один бит, и CRC перестала совпадать" decoding="async" height="479" loading="lazy" src="../img/f54b355c909db5.webp" style="max-width:min(100%,725px)" width="1523"/><figcaption>Рис. 10.5.1. Помеха изменила один бит, и CRC перестала совпадать<br/>Источник: схема автора курса</figcaption></figure>
+<h3 id="2-2-delim-vruchnuyu">2.2. Делим вручную<a aria-label="Ссылка на раздел" class="hl" href="#2-2-delim-vruchnuyu">#</a></h3>
+<p>Деление здесь особенное: вместо вычитания используется операция «исключающее ИЛИ», XOR. Правило простое: одинаковые биты дают 0, разные дают 1. Заёмов из соседнего разряда нет, поэтому в железе это очень просто.</p>
+<p>Возьмём данные <code>1101</code> и делитель <code>1011</code>. Делитель принято называть <strong>полиномом</strong>. В нём 4 бита, значит, остаток займёт 3 бита. Допишем к данным три нуля и будем делить.</p>
+<div class="code"><div class="code-h"><span>Деление на бумаге</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>1101000
+1011        XOR под самой левой единицей
+-------
+0110000
+ 1011       сдвинулись к следующей единице
+-------
+0011100
+  1011
+-------
+0001010
+   1011
+-------
+0000001     остаток 001</code></pre></div>
+<p>Отправляем <code>1101</code> и остаток <code>001</code>, вместе <code>1101001</code>. Приёмник делит это число на тот же <code>1011</code>. Если ошибок нет, остаток равен нулю. Проверьте на бумаге: в последней строке получится <code>0000000</code>.</p>
+<p>CRC-32 делает то же самое, только делитель длиной 33 бита, а остаток 32 бита.</p>
+<h3 id="2-3-chto-crc-32-lovit">2.3. Что CRC-32 ловит<a aria-label="Ссылка на раздел" class="hl" href="#2-3-chto-crc-32-lovit">#</a></h3>
+<ul><li>
+Любую ошибку в одном бите.
+</li><li>
+Любую пачку подряд идущих ошибок длиной до 32 бит. Такие пачки и дают помехи.
+</li><li>
+Остальные повреждения пропускает примерно в одном случае из 4,3 миллиарда (2<sup>32</sup>).
+</li></ul>
+<aside class="co co-warn"><p class="co-t">Осторожно. CRC не защищает от человека</p><p>CRC ловит случайные ошибки. Кто угодно может изменить данные и посчитать новую CRC. Для защиты от подделки нужна подпись, это другая тема.</p></aside>
+<h3 id="2-4-pochemu-u-vseh-raznye-crc">2.4. Почему у всех разные CRC<a aria-label="Ссылка на раздел" class="hl" href="#2-4-pochemu-u-vseh-raznye-crc">#</a></h3>
+<p>CRC-32 бывает много. Чтобы результаты совпали, должны совпасть пять настроек.</p>
+<p class="tcap">Таблица 10.5.2. Настройки CRC</p>
+<div class="tw"><table><thead><tr><th>Настройка</th><th>CRC-32, как в ZIP и Ethernet</th><th>CRC-16 для Modbus, урок 3.10</th></tr></thead><tbody><tr><td>Полином</td><td><code>0x04C11DB7</code></td><td><code>0x8005</code></td></tr><tr><td>Начальное значение</td><td><code>0xFFFFFFFF</code></td><td><code>0xFFFF</code></td></tr><tr><td>Биты каждого байта переворачивают</td><td>Да</td><td>Да</td></tr><tr><td>Результат переворачивают</td><td>Да</td><td>Да</td></tr><tr><td>Результат в конце складывают XOR с числом</td><td><code>0xFFFFFFFF</code></td><td><code>0x0000</code></td></tr><tr><td>Ответ для строки <code>123456789</code></td><td><code>CBF43926</code></td><td><code>4B37</code></td></tr></tbody></table></div>
+<p>Строка <code>123456789</code> это общепринятая проверка. Если ваша функция дала число из таблицы, все пять настроек верны. Если нет, ошибка в одной из них.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Зачем начинать с единиц</p><p>Если начинать с нуля, то нули в начале данных ничего не меняют. Пакет <code>00 00 05</code> и пакет <code>05</code> получат одну CRC. С единицами в начале такой путаницы нет.</p></aside>
+<h2 id="3-blok-crc-vnutri-chipa"><span id="b-s7"></span>3. Блок CRC внутри чипа<a aria-label="Ссылка на раздел" class="hl" href="#3-blok-crc-vnutri-chipa">#</a></h2>
+<p>У F446 он совсем маленький, три регистра [1, глава 4]:</p>
+<ul><li>
+<strong>DR</strong>: сюда пишут данные и отсюда же читают результат.
+</li><li>
+<strong>CR</strong>: один бит сброса, возвращает <code>0xFFFFFFFF</code>.
+</li><li>
+<strong>IDR</strong>: ячейка на 8 бит для своих нужд. На расчёт не влияет.
+</li></ul>
+<p>Запись одного 32-битного слова обрабатывается за 4 такта. Программе на то же слово нужны 32 шага сдвига, это больше сотни тактов. На пакете из 8 байт разница незаметна. На проверке прошивки в 256 КБ она уже большая.</p>
+<p>Блок F446 умеет только целые слова, один полином и порядок «старший бит первым». А в ZIP и Ethernet порядок обратный. Поэтому в нашем коде биты каждого слова переворачивает команда процессора <code>RBIT</code>.</p>
+<p>У G071 и H743 блок умнее: есть переворот битов, свой полином длиной 7, 8, 16 или 32 бита и запись по одному байту. Им можно считать и CRC для Modbus.</p>
+<h2 id="4-nomer-chipa"><span id="b-s8"></span>4. Номер чипа<a aria-label="Ссылка на раздел" class="hl" href="#4-nomer-chipa">#</a></h2>
+<p>На заводе ST в каждый чип записывает 96 бит, которые нельзя изменить. Производитель обещает, что номер не повторяется [1, раздел 34.1].</p>
+<figure><img alt="Из чего состоит номер у F446" decoding="async" height="387" loading="lazy" src="../img/e8a119c6aa4888.webp" style="max-width:min(100%,702px)" width="1417"/><figcaption>Рис. 10.5.2. Из чего состоит номер у F446<br/>Источник: схема автора курса</figcaption></figure>
+<p>Номер не случайный. У соседних чипов с одной пластины отличается только первое слово, остальные одинаковы. Отсюда два правила.</p>
+<ol><li>
+Не берите для серийного номера одно слово из трёх: оно может повториться у чипа из другой партии.
+</li><li>
+Не используйте номер как пароль. Его прочитает любая программа.
+</li></ol>
+<p>Для наклейки 24 знака неудобны. Поэтому мы сжимаем номер в CRC-32 и получаем 8 знаков. Совпадения возможны, но редки. Вероятность, что в партии из 1000 приборов найдутся два одинаковых, равна примерно 1000 × 1000 / 2 / 4 300 000 000 = 0,012 %. Если приборов сотни тысяч, храните полный номер.</p>
+<h2 id="5-sluchaynye-chisla"><span id="b-s9"></span>5. Случайные числа<a aria-label="Ссылка на раздел" class="hl" href="#5-sluchaynye-chisla">#</a></h2>
+<p>Процессор выполняет команды одинаково при каждом запуске. Поэтому сам он случайное число придумать не может. Есть два пути.</p>
+<figure><img alt="Два способа получить случайные числа" decoding="async" height="426" loading="lazy" src="../img/83338fc59283d6.webp" style="max-width:min(100%,725px)" width="1483"/><figcaption>Рис. 10.5.3. Два способа получить случайные числа<br/>Источник: схема автора курса</figcaption></figure>
+<p><strong>Настоящий генератор, RNG.</strong> Внутри есть аналоговая схема, которая шумит. Шум превращают в биты. Блок сам следит за своим здоровьем и сообщает об ошибке, если шум пропал. Из трёх наших плат такой блок есть только у H743.</p>
+<p><strong>Формула.</strong> Берём начальное число и по формуле получаем следующее. Числа выглядят случайными, но при одинаковом начале вся цепочка повторится. Поэтому начало надо брать каждый раз разное. На F446 и G071 мы берём его из шума АЦП.</p>
+<p>Наша формула называется <strong>xorshift32</strong>. Это три сдвига и три XOR. Она перебирает все числа от 1 до 4 294 967 295 и только потом повторяется. Из нуля она не выходит: сколько ни сдвигай ноль, будет ноль.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Для паролей и ключей формула не годится</p><p>По одному числу xorshift32 можно вычислить все следующие. Для игры, мигания или паузы это неважно. Для ключей шифрования берите чип с блоком RNG и готовую криптографическую библиотеку.</p></aside>
+<h2 id="6-podklyuchenie-i-nastroyka-v-cubemx"><span id="b-s10"></span>6. Подключение и настройка в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#6-podklyuchenie-i-nastroyka-v-cubemx">#</a></h2>
+<p>Проводов нет. Плата подключена к компьютеру кабелем, PuTTY открыт на скорости 115200.</p>
+<figure id="p-5da952a5"><img alt="NUCLEO-F446RE. Для урока нужен только USB-кабель" data-kind="jpg" decoding="async" height="600" loading="lazy" src="../img/5da952a5f6d7b2.webp" style="max-width:min(100%,317px)" width="600"/><figcaption>Рис. 10.5.4. NUCLEO-F446RE. Для урока нужен только USB-кабель<br/>Источник: <a href="https://docs.zephyrproject.org/latest/boards/st/nucleo_f446re/doc/index.html" rel="noopener noreferrer" target="_blank">документация Zephyr Project</a>, Apache-2.0</figcaption></figure>
+<ol><li>
+Откройте проект из урока <a href="../m03/3.html">3.3</a>.
+</li><li>
+<strong>Computing</strong>, затем <strong>CRC</strong>, галочка <strong>Activated</strong>. Настроек у F446 нет.
+</li><li>
+На G071 и H743 поставьте <strong>Input Data Inversion Mode</strong>: Byte, <strong>Output Data Inversion Mode</strong>: Enable, <strong>Input Data Format</strong>: Bytes.
+</li><li>
+Для примера 3 на F446 и G071 включите <strong>ADC1</strong> и канал <strong>Temperature Sensor Channel</strong>.
+</li><li>
+Для примера 3 на H743 включите <strong>Security</strong>, затем <strong>RNG</strong>. На вкладке <strong>Clock Configuration</strong> выберите для RNG источник <strong>HSI48</strong>.
+</li><li>
+Нажмите <strong>GENERATE CODE</strong>.
+</li></ol>
+<p>Для номера чипа включать ничего не надо: это обычное чтение памяти.</p>
+<h2 id="7-primery-1-i-2"><span id="b-s11"></span>7. Примеры 1 и 2<a aria-label="Ссылка на раздел" class="hl" href="#7-primery-1-i-2">#</a></h2>
+<h3 id="7-1-crc-programmno">7.1. CRC программно<a aria-label="Ссылка на раздел" class="hl" href="#7-1-crc-programmno">#</a></h3>
+<div class="code"><div class="code-h"><span>crc32.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">len</span><span class="y-o">--</span><span class="y-p">)</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">crc</span><span class="y-w"> </span><span class="y-o">^=</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">data</span><span class="y-o">++</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">bit</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">bit</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-mi">8U</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">bit</span><span class="y-o">++</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">      </span><span class="y-n">crc</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">crc</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-mi">1U</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">?</span><span class="y-w"> </span><span class="y-p">((</span><span class="y-n">crc</span><span class="y-w"> </span><span class="y-o">&gt;&gt;</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">^</span><span class="y-w"> </span><span class="y-mh">0xEDB88320U</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">crc</span><span class="y-w"> </span><span class="y-o">&gt;&gt;</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">  </span><span class="y-p">}</span></code></pre></div>
+<p>Это то же деление на бумаге. Внутренний цикл смотрит на очередной бит. Единица: сдвинуть и сделать XOR с делителем. Ноль: только сдвинуть.</p>
+<p>Откуда взялось <code>0xEDB88320</code>? Это тот же полином <code>0x04C11DB7</code>, записанный задом наперёд. Так не нужно переворачивать каждый байт данных.</p>
+<h3 id="7-2-crc-apparatno-na-f446">7.2. CRC аппаратно на F446<a aria-label="Ссылка на раздел" class="hl" href="#7-2-crc-apparatno-na-f446">#</a></h3>
+<div class="code"><div class="code-h"><span>crc32.c: Crc32_Hard(), F446RE</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-n">__HAL_CRC_DR_RESET</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hcrc</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">len</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-mi">4U</span><span class="y-p">)</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">word</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">memcpy</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">word</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">data</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">4</span><span class="y-p">);</span><span class="y-w">          </span><span class="y-cm">/* данные могут лежать не по границе слова */</span>
+<span class="y-w">    </span><span class="y-n">CRC</span><span class="y-o">-&gt;</span><span class="y-n">DR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">__RBIT</span><span class="y-p">(</span><span class="y-n">word</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">data</span><span class="y-w"> </span><span class="y-o">+=</span><span class="y-w"> </span><span class="y-mi">4</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">len</span><span class="y-w">  </span><span class="y-o">-=</span><span class="y-w"> </span><span class="y-mi">4U</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-p">}</span>
+<span class="y-w">  </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-o">~</span><span class="y-n">Crc32_SoftPart</span><span class="y-p">(</span><span class="y-n">__RBIT</span><span class="y-p">(</span><span class="y-n">CRC</span><span class="y-o">-&gt;</span><span class="y-n">DR</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-n">data</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-p">);</span></code></pre></div>
+<ul><li>
+<code>memcpy</code> собирает слово из четырёх байтов. Прямое чтение <code>*(uint32_t *)data</code> на F446 обычно работает, а на G071 с нечётным адресом приведёт к HardFault.
+</li><li>
+<code>__RBIT</code> переворачивает 32 бита одной командой.
+</li><li>
+Если длина не делится на 4, остаток из 1–3 байтов досчитывает программа.
+</li><li>
+Знак <code>~</code> это последняя настройка из таблицы: XOR с <code>0xFFFFFFFF</code>.
+</li></ul>
+<h3 id="7-3-proveryaem-paket">7.3. Проверяем пакет<a aria-label="Ссылка на раздел" class="hl" href="#7-3-proveryaem-paket">#</a></h3>
+<div class="code out"><div class="code-h"><span>Вывод примера 1 (симулятор, F446RE)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>CRC-32 строки 123456789
+  программно: CBF43926
+  аппаратно:  CBF43926
+  должно быть CBF43926
+Пакет «T=23.5C»: цел
+Пакет «T=33.5C»: ИСПОРЧЕН</code></pre></div>
+<p>Программа сама перевернула один бит, как это сделала бы помеха. В настоящем приборе испорченный пакет выбрасывают и просят прислать ещё раз.</p>
+<p>Проверить своё число можно без платы. В Python: <code>import zlib; print(hex(zlib.crc32(b"123456789")))</code>.</p>
+<h3 id="7-4-seriynyy-nomer">7.4. Серийный номер<a aria-label="Ссылка на раздел" class="hl" href="#7-4-seriynyy-nomer">#</a></h3>
+<div class="code"><div class="code-h"><span>main.c: пример 2</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">uid</span><span class="y-p">[</span><span class="y-mi">3</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">HAL_GetUIDw0</span><span class="y-p">(),</span><span class="y-w"> </span><span class="y-n">HAL_GetUIDw1</span><span class="y-p">(),</span><span class="y-w"> </span><span class="y-n">HAL_GetUIDw2</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-p">};</span>
+<span class="y-w">  </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"Серийный номер прибора: SN%08lX</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">,</span>
+<span class="y-w">         </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-w"> </span><span class="y-kt">long</span><span class="y-p">)</span><span class="y-n">Crc32_Hard</span><span class="y-p">((</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-p">)</span><span class="y-n">uid</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">uid</span><span class="y-p">)));</span></code></pre></div>
+<p>В симуляторе номер чипа состоит из нулей, и получается <code>SN7BD5C66F</code>. На вашей плате числа будут другими и не изменятся ни после RESET, ни после новой прошивки. Запишите номер: по нему удобно различать несколько плат.</p>
+<h2 id="8-primer-3-brosaem-kubik"><span id="b-s16"></span>8. Пример 3: бросаем кубик<a aria-label="Ссылка на раздел" class="hl" href="#8-primer-3-brosaem-kubik">#</a></h2>
+<div class="code"><div class="code-h"><span>main.c: начальное число из шума</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">noise</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-o">++</span><span class="y-p">)</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">HAL_ADC_Start</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hadc</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">HAL_ADC_PollForConversion</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hadc</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">10</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">noise</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint8_t</span><span class="y-p">)</span><span class="y-n">HAL_ADC_GetValue</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hadc</span><span class="y-p">);</span><span class="y-w">  </span><span class="y-cm">/* младшие биты дрожат сильнее */</span>
+<span class="y-w">    </span><span class="y-n">HAL_ADC_Stop</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hadc</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-p">}</span>
+
+<span class="y-w">  </span><span class="y-n">state</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">Crc32_Hard</span><span class="y-p">(</span><span class="y-n">noise</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">noise</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-o">^</span><span class="y-w"> </span><span class="y-n">HAL_GetUIDw0</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">^</span><span class="y-w"> </span><span class="y-n">HAL_GetUIDw1</span><span class="y-p">();</span>
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">state</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0U</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">state</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1U</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w">             </span><span class="y-cm">/* из нуля формула не выберется */</span></code></pre></div>
+<p>Мы 256 раз измеряем внутренний датчик температуры. Старшие биты почти не меняются, а младшие дрожат. CRC собирает всю дрожь в одно число. Номер чипа добавлен, чтобы две платы не начали одинаково.</p>
+<p>Число превращаем в грань кубика: <code>Random_Next() % 6U + 1U</code>. Остаток от деления на 6 это 0–5, прибавляем единицу.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Небольшая неровность</p><p>2<sup>32</sup> не делится на 6 нацело. Поэтому четыре грани из шести выпадают чуть чаще, на одну миллиардную. Для кубика это неважно. Но если взять 8-битное число, перекос станет заметным: 256 = 42 × 6 + 4, четыре грани получат 43 случая, две по 42.</p></aside>
+<div class="code out"><div class="code-h"><span>Вывод примера 3 (симулятор, H743ZI2)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Источник: аппаратный генератор RNG
+Десять бросков кубика: 1 6 4 3 4 4 5 5 1 6
+60000 бросков, каждая сторона должна выпасть около 10000 раз:
+  1: 10124
+  2: 9981
+  3: 9897
+  4: 10122
+  5: 9974
+  6: 9902</code></pre></div>
+<p>Почему не ровно 10 000? Случайность и не должна быть ровной. Обычный разброс здесь около 90 в каждую сторону, это корень из 60 000 × 1/6 × 5/6. Отклонение больше 300 было бы поводом искать ошибку. Нажмите RESET: числа должны стать другими.</p>
+<h2 id="9-chto-menyaetsya-na-drugih-platah"><span id="b-s17"></span>9. Что меняется на других платах<a aria-label="Ссылка на раздел" class="hl" href="#9-chto-menyaetsya-na-drugih-platah">#</a></h2>
+<p class="tcap">Таблица 10.5.3. Отличия</p>
+<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Полином CRC</td><td>Только один</td><td>Любой: 7, 8, 16, 32 бита</td><td>Любой: 7, 8, 16, 32 бита</td></tr><tr><td>Переворот битов</td><td>Командой RBIT</td><td>В блоке</td><td>В блоке</td></tr><tr><td>Адрес номера чипа</td><td><code>0x1FFF7A10</code></td><td><code>0x1FFF7590</code></td><td><code>0x1FF1E800</code></td></tr><tr><td>Генератор RNG</td><td>Нет</td><td>Нет</td><td>Есть, нужны 48 МГц от HSI48</td></tr></tbody></table></div>
+<p>У G071 команды RBIT нет вообще, это процессор Cortex-M0+. Там функцию <code>__RBIT</code> выполняет обычный цикл, она работает, но медленно. Поэтому на G071 удобнее переворот внутри блока.</p>
+<h2 id="10-funkcii-hal"><span id="b-s18"></span>10. Функции HAL<a aria-label="Ссылка на раздел" class="hl" href="#10-funkcii-hal">#</a></h2>
+<p class="tcap">Таблица 10.5.4. Функции</p>
+<div class="tw"><table><thead><tr><th>Функция</th><th>Что делает</th></tr></thead><tbody><tr><td><code>HAL_CRC_Calculate()</code></td><td>Сбрасывает блок и считает CRC заново</td></tr><tr><td><code>HAL_CRC_Accumulate()</code></td><td>Продолжает расчёт: удобно, когда данные идут частями</td></tr><tr><td><code>HAL_CRCEx_Polynomial_Set()</code></td><td>Свой полином, только G071 и H743</td></tr><tr><td><code>HAL_GetUIDw0()</code>, <code>w1</code>, <code>w2</code></td><td>Три слова номера чипа</td></tr><tr><td><code>HAL_RNG_GenerateRandomNumber()</code></td><td>Одно случайное число, ждёт готовности</td></tr><tr><td><code>HAL_RNG_GenerateRandomNumber_IT()</code></td><td>То же через прерывание</td></tr></tbody></table></div>
+<p>Длину в <code>HAL_CRC_Calculate()</code> указывают в единицах формата. У F446 это всегда слова. У G071 и H743 с форматом Bytes это байты.</p>
+<h2 id="11-chastye-oshibki"><span id="b-s19"></span>11. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#11-chastye-oshibki">#</a></h2>
+<aside class="co co-err"><p class="co-t">Частая ошибка. CRC не совпала с компьютером</p><p>Почти всегда виноваты настройки, а не блок. Проверьте строку <code>123456789</code> и сравните с таблицей настроек.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. CRC от структуры каждый раз разная</p><p>Между полями структуры компилятор вставляет пустые байты, и в них лежит мусор. Перед заполнением обнулите структуру через <code>memset()</code>.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. CRC посчитана вместе с самой собой</p><p>CRC считают только по данным. Поле, где лежит сама CRC, в расчёт не входит.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. rand() без srand()</p><p>Функция <code>rand()</code> из C после каждого сброса даёт одну и ту же цепочку. Ей тоже нужно разное начало.</p></aside>
+<h2 id="12-ne-rabotaet-chto-proverit"><span id="b-s20"></span>12. Не работает: что проверить<a aria-label="Ссылка на раздел" class="hl" href="#12-ne-rabotaet-chto-proverit">#</a></h2>
+<p class="tcap">Таблица 10.5.5. Поиск причины</p>
+<div class="tw"><table><thead><tr><th>Что видно</th><th>Вероятная причина</th><th>Как проверить</th></tr></thead><tbody><tr><td>Аппаратная CRC всегда 0</td><td>Нет тактирования блока</td><td>Строка <code>__HAL_RCC_CRC_CLK_ENABLE()</code></td></tr><tr><td>Верно первый раз, потом нет</td><td>Блок не сброшен перед расчётом</td><td><code>Calculate</code>, а не <code>Accumulate</code>; у F446 вызов <code>__HAL_CRC_DR_RESET()</code></td></tr><tr><td>Неверно только для длины не кратной 4</td><td>Хвост потерян</td><td>Сравните длины 8 и 9 байт с программным расчётом</td></tr><tr><td>Чтение номера чипа даёт HardFault</td><td>Адрес от другого чипа</td><td>Используйте <code>HAL_GetUIDw0()</code>, а не число</td></tr><tr><td>RNG возвращает ошибку</td><td>Нет 48 МГц</td><td>Включён ли HSI48, выбран ли он для RNG</td></tr><tr><td>Кубик одинаков после каждого RESET</td><td>Начальное число не меняется</td><td>Напечатайте <code>state</code>; проверьте, что АЦП даёт разные значения</td></tr></tbody></table></div>
+<h2 id="13-zadaniya"><span id="b-s21"></span>13. Задания<a aria-label="Ссылка на раздел" class="hl" href="#13-zadaniya">#</a></h2>
+<aside class="co co-task"><p class="co-t">Задание. Задание 1</p><p>Поменяйте в пакете местами два байта. Поймает ли это CRC? А простая сумма?</p></aside>
+<aside class="co co-task"><p class="co-t">Задание. Задание 2</p><p>Сделайте случайную паузу мигания от 100 до 900 мс.</p></aside>
+<details class="answer"><summary>Ответ. Подсказки</summary><div><ol><li>
+CRC поймает: порядок байтов влияет на остаток. Сумма не заметит.
+</li><li>
+<code>HAL_Delay(100U + Random_Next() % 801U);</code>. Всего 801 вариант, от 0 до 800.
+</li></ol></div></details>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Проверьте себя</p><ol><li>
+Почему одинаковый полином ещё не даёт одинаковую CRC?
+</li><li>
+Можно ли закрыть прибор паролем из номера чипа?
+</li><li>
+Зачем в примере 3 проверка <code>state == 0</code>?
+</li></ol></aside>
+<details class="answer"><summary>Ответ. Ответы на вопросы</summary><div><ol><li>
+Есть ещё начальное значение, перевороты битов и последний XOR.
+</li><li>
+Нет. Номер читает любая программа, и часть его предсказуема.
+</li><li>
+Из нуля xorshift32 всегда даёт ноль, и кубик показывал бы только единицу.
+</li></ol></div></details>
+<p>CRC пригодится в уроке 10.10: там мы будем хранить настройки во flash и проверять, что они целы.</p>
+<h2 id="14-istochniki"><span id="b-s22"></span>14. Источники<a aria-label="Ссылка на раздел" class="hl" href="#14-istochniki">#</a></h2>
+<ol><li>
+ST, RM0390, справочное руководство STM32F446, глава 4 «CRC» и раздел 34.1 «Unique device ID». <a href="https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">st.com</a>
+</li><li>
+ST, RM0444, справочное руководство STM32G0x1, глава 14 «CRC». <a href="https://www.st.com/resource/en/reference_manual/rm0444-stm32g0x1-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">st.com</a>
+</li><li>
+ST, RM0433, справочное руководство STM32H743, главы 21 «CRC» и 34 «RNG». <a href="https://www.st.com/resource/en/reference_manual/rm0433-stm32h742-stm32h743753-and-stm32h750-value-line-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">st.com</a>
+</li><li>
+G. Marsaglia, «Xorshift RNGs», Journal of Statistical Software, 2003. <a href="https://www.jstatsoft.org/article/view/v008i14" rel="noopener noreferrer" target="_blank">jstatsoft.org</a>
+</li></ol>
+<footer class="lf"><button type="button" class="done" data-done="m10/5.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m10/4.html"><small>Назад</small>ЦАП: напряжение и синус</a><a class="next" href="../m10/6.html"><small>Дальше</small>Захват таймера: частота и длительность импульса</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-tri-malenkih-bloka">1. Три маленьких блока</a></li><li class="l1"><a href="#2-crc-kak-poymat-oshibku">2. CRC: как поймать ошибку</a></li><li class="l2"><a href="#2-1-pochemu-prostoy-summy-malo">2.1. Почему простой суммы мало</a></li><li class="l2"><a href="#2-2-delim-vruchnuyu">2.2. Делим вручную</a></li><li class="l2"><a href="#2-3-chto-crc-32-lovit">2.3. Что CRC-32 ловит</a></li><li class="l2"><a href="#2-4-pochemu-u-vseh-raznye-crc">2.4. Почему у всех разные CRC</a></li><li class="l1"><a href="#3-blok-crc-vnutri-chipa">3. Блок CRC внутри чипа</a></li><li class="l1"><a href="#4-nomer-chipa">4. Номер чипа</a></li><li class="l1"><a href="#5-sluchaynye-chisla">5. Случайные числа</a></li><li class="l1"><a href="#6-podklyuchenie-i-nastroyka-v-cubemx">6. Подключение и настройка в CubeMX</a></li><li class="l1"><a href="#7-primery-1-i-2">7. Примеры 1 и 2</a></li><li class="l2"><a href="#7-1-crc-programmno">7.1. CRC программно</a></li><li class="l2"><a href="#7-2-crc-apparatno-na-f446">7.2. CRC аппаратно на F446</a></li><li class="l2"><a href="#7-3-proveryaem-paket">7.3. Проверяем пакет</a></li><li class="l2"><a href="#7-4-seriynyy-nomer">7.4. Серийный номер</a></li><li class="l1"><a href="#8-primer-3-brosaem-kubik">8. Пример 3: бросаем кубик</a></li><li class="l1"><a href="#9-chto-menyaetsya-na-drugih-platah">9. Что меняется на других платах</a></li><li class="l1"><a href="#10-funkcii-hal">10. Функции HAL</a></li><li class="l1"><a href="#11-chastye-oshibki">11. Частые ошибки</a></li><li class="l1"><a href="#12-ne-rabotaet-chto-proverit">12. Не работает: что проверить</a></li><li class="l1"><a href="#13-zadaniya">13. Задания</a></li><li class="l1"><a href="#14-istochniki">14. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>

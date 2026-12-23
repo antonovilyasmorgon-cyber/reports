@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.9 Скрипт компоновщика, код запуска и сборка из командной строки · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?66888b4e">
+<link rel="stylesheet" href="../assets/web.css?66888b4e">
+<script>try{var t=localStorage.getItem('kurs:theme')||localStorage.getItem('theme');if(t=='dark'||t=='light')t=t;else t='';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="6.9 Скрипт компоновщика, код запуска и сборка из командной строки">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">06 CubeIDE и регистры</a><p>Уровень 1: основы</p><ol><li data-l="m06/1.html"><a href="../m06/1.html"><span>6.1</span>Как устроена STM32CubeIDE 2.x: рабочее пространство, проекты, редактор</a></li><li data-l="m06/2.html"><a href="../m06/2.html"><span>6.2</span>Регистры и биты: как читать reference manual</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m06/3.html"><a href="../m06/3.html"><span>6.3</span>Частота: дерево тактирования и его настройка в CubeMX</a></li><li data-l="m06/4.html"><a href="../m06/4.html"><span>6.4</span>Частота через регистры: 84 и 180 МГц и проверка на ножке MCO</a></li><li data-l="m06/5.html"><a href="../m06/5.html"><span>6.5</span>Сборка: настройки, Debug и Release, Build Analyzer, стек</a></li><li data-l="m06/6.html"><a href="../m06/6.html"><span>6.6</span>Отладчик целиком: от точки останова до Fault Analyzer</a></li><li data-l="m06/10.html"><a href="../m06/10.html"><span>6.10</span>CubeMX целиком: каждая вкладка и каждая функция</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m06/7.html"><a href="../m06/7.html"><span>6.7</span>Прерывания и таймер на регистрах: SysTick, EXTI, PWM</a></li><li data-l="m06/8.html"><a href="../m06/8.html"><span>6.8</span>Частота и регистры на G071RB (64 МГц) и H743ZI2 (400 МГц)</a></li><li data-l="m06/9.html"><a href="../m06/9.html" aria-current="page"><span>6.9</span>Скрипт компоновщика, код запуска и сборка из командной строки</a></li><li data-l="m06/11.html"><a href="../m06/11.html"><span>6.11</span>CubeIDE целиком: каждая функция и зачем она нужна</a></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><p class="crumb"><a href="index.html">CubeIDE и регистры</a><span>6.9</span><span class="lv" title="Уровень 3: продвинутый"><span class="vh">Уровень 3</span><i class="on"></i><i class="on"></i><i class="on"></i></span><span>30 мин чтения</span></p>
+<h1>Скрипт компоновщика, код запуска и сборка из командной строки</h1><dl class="pass"><div><dt>Что нужно знать до этой главы</dt><dd>Глава 5: секции, Build Analyzer, стек.</dd></div><div><dt>Что у вас получится</dt><dd>Номер версии по постоянному адресу, функция в RAM, свой загрузчик, который запускает вторую программу, и сборка одной командой без окон.</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-chto-proishodit-do-main">1. Что происходит до main</a></li><li class="l2"><a href="#kod-zapuska-po-strokam">Код запуска по строкам</a></li><li class="l2"><a href="#pochemu-eto-vazhno-na-praktike">Почему это важно на практике</a></li><li class="l1"><a href="#2-kak-chitat-fayl-ld">2. Как читать файл .ld</a></li><li class="l2"><a href="#chto-delaet-komponovschik">Что делает компоновщик</a></li><li class="l2"><a href="#kak-prochitat-imya-iz-skripta-v-c">Как прочитать имя из скрипта в C</a></li><li class="l2"><a href="#proveryaem-rezultat-po-faylu-map">Проверяем результат по файлу .map</a></li><li class="l1"><a href="#3-praktika-versiya-proshivki-po-postoyannomu-adresu">3. Практика: версия прошивки по постоянному адресу</a></li><li class="l2"><a href="#razbor-zachem-kazhdoe-slovo">Разбор: зачем каждое слово</a></li><li class="l2"><a href="#fayl-vnutri-proshivki">Файл внутри прошивки</a></li><li class="l1"><a href="#4-funkciya-v-ram">4. Функция в RAM</a></li><li class="l2"><a href="#kogda-i-zachem-vypolnyat-kod-iz-ram">Когда и зачем выполнять код из RAM</a></li><li class="l2"><a href="#dannye-kotorye-perezhivayut-sbros">Данные, которые переживают сброс</a></li><li class="l2"><a href="#svoya-sekciya-s-nachalnymi-znacheniyami">Своя секция с начальными значениями</a></li><li class="l1"><a href="#4a-praktika-zagruzchik-i-programma">4а. Практика: загрузчик и программа</a></li><li class="l2"><a href="#shag-1-dva-fayla-ld">Шаг 1. Два файла .ld</a></li><li class="l2"><a href="#shag-2-zagruzchik">Шаг 2. Загрузчик</a></li><li class="l2"><a href="#shag-3-programma">Шаг 3. Программа</a></li><li class="l2"><a href="#shag-4-zapusk">Шаг 4. Запуск</a></li><li class="l2"><a href="#esli-ne-rabotaet">Если не работает</a></li><li class="l1"><a href="#5-sborka-iz-komandnoy-stroki">5. Сборка из командной строки</a></li><li class="l2"><a href="#svoe-deystvie-posle-sborki">Своё действие после сборки</a></li><li class="l2"><a href="#kody-vozvrata-i-proverka-v-github">Коды возврата и проверка в GitHub</a></li><li class="l2"><a href="#poleznye-komandy-dlya-gotovogo-elf">Полезные команды для готового .elf</a></li><li class="l1"><a href="#6-uprazhneniya">6. Упражнения</a></li><li class="l1"><a href="#7-chastye-oshibki">7. Частые ошибки</a></li><li class="l1"><a href="#8-chto-provereno">8. Что проверено</a></li><li class="l1"><a href="#9-chto-dalshe">9. Что дальше</a></li><li class="l1"><a href="#10-istochniki">10. Источники</a></li></ol></details>
+<h2 id="1-chto-proishodit-do-main">1. Что происходит до main<a aria-label="Ссылка на раздел" class="hl" href="#1-chto-proishodit-do-main">#</a></h2>
+<figure><img alt="Рис. 1. Путь от сброса до main(). Схема автора курса по файлу startup_stm32f446xx.s." decoding="async" height="640" loading="lazy" src="../img/a8be12efdc7b65.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 1. Путь от сброса до main(). Схема автора курса по файлу startup_stm32f446xx.s.</figcaption></figure>
+<p>Первые восемь байт Flash самые важные. Вот они в нашей программе из главы 4:</p>
+<div class="tw"><table><thead><tr><th>Адрес</th><th>Значение</th><th>Что это</th></tr></thead><tbody><tr><td>0x0800 0000</td><td>0x20020000</td><td>Начальный адрес стека: конец RAM</td></tr><tr><td>0x0800 0004</td><td>0x0800098D</td><td>Адрес <code>Reset_Handler</code>, плюс 1</td></tr></tbody></table></div>
+<p>Единица в конце адреса говорит процессору, что команды записаны в формате Thumb. Другого Cortex-M не умеет.</p>
+<p>Дальше работает <code>startup_stm32f446xx.s</code>: вызывает <code>SystemInit</code>, копирует начальные значения <code>.data</code> в RAM, обнуляет <code>.bss</code> и вызывает <code>main</code>. Поэтому глобальная переменная без значения в C всегда равна нулю: это не волшебство, а цикл в этом файле.</p>
+<h3 id="kod-zapuska-po-strokam">Код запуска по строкам<a aria-label="Ссылка на раздел" class="hl" href="#kod-zapuska-po-strokam">#</a></h3>
+<p>Файл <code>startup_stm32f446xx.s</code> написан на ассемблере, но мысль у него простая. На C он выглядел бы так:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">Reset_Handler</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">SystemInit</span><span class="y-p">();</span><span class="y-w">                            </span><span class="y-cm">/* включить FPU, VTOR           */</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">src</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">_sidata</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">dst</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">_sdata</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">dst</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">_edata</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">dst</span><span class="y-o">++</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">src</span><span class="y-o">++</span><span class="y-p">;</span><span class="y-w">   </span><span class="y-cm">/* начальные значения в RAM      */</span>
+<span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">dst</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">_sbss</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">dst</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">_ebss</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">dst</span><span class="y-o">++</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">dst</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">__libc_init_array</span><span class="y-p">();</span><span class="y-w">                     </span><span class="y-cm">/* конструкторы C++ и библиотек */</span>
+<span class="y-w">    </span><span class="y-n">main</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Имена <code>_sidata</code>, <code>_sdata</code>, <code>_edata</code>, <code>_sbss</code>, <code>_ebss</code> в C нигде не объявлены как переменные. Их создаёт скрипт компоновщика. Вот главная связь этой главы: <strong>скрипт решает, где что лежит, и сообщает об этом коду запуска через имена.</strong></p>
+<p><strong>Откуда процессор знает, где начать.</strong> После сброса он читает два слова с адреса 0. На STM32 туда «отражается» память, которую выбрали ножкой BOOT0. Обычно это Flash, 0x0800 0000. Если BOOT0 подтянута к питанию, отражается встроенный загрузчик ST, и чип ждёт прошивку по UART или USB.</p>
+<h3 id="pochemu-eto-vazhno-na-praktike">Почему это важно на практике<a aria-label="Ссылка на раздел" class="hl" href="#pochemu-eto-vazhno-na-praktike">#</a></h3>
+<ul><li>
+Глобальная переменная получает значение до <code>main</code>. Значит, если питание «моргнуло» во время копирования, программа ещё не началась.
+</li><li>
+Большой массив с начальными значениями замедляет старт и удваивает расход: Flash и RAM.
+</li><li>
+Добавили свою секцию с начальными значениями в другой памяти: её никто не скопирует. Код запуска знает только про <code>.data</code>.
+</li></ul>
+<h2 id="2-kak-chitat-fayl-ld">2. Как читать файл .ld<a aria-label="Ссылка на раздел" class="hl" href="#2-kak-chitat-fayl-ld">#</a></h2>
+<p>В проекте лежит <code>STM32F446RETX_FLASH.ld</code>. В нём три части.</p>
+<p><strong>Запасы.</strong> Сколько RAM оставить под кучу и стек:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">_estack</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">ORIGIN</span><span class="y-p">(</span><span class="y-n">RAM</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">LENGTH</span><span class="y-p">(</span><span class="y-n">RAM</span><span class="y-p">);</span>
+<span class="y-n">_Min_Heap_Size</span><span class="y-w">  </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mh">0x200</span><span class="y-p">;</span><span class="y-w">     </span><span class="y-cm">/* 512 байт  */</span>
+<span class="y-n">_Min_Stack_Size</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mh">0x400</span><span class="y-p">;</span><span class="y-w">     </span><span class="y-cm">/* 1024 байта */</span></code></pre></div>
+<p>Это <strong>не граница</strong>, а проверка при сборке. Во время работы стек может вырасти больше, и никто его не остановит.</p>
+<p><strong>Области памяти.</strong> Какая память есть у чипа:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">MEMORY</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-n">RAM</span><span class="y-w">    </span><span class="y-p">(</span><span class="y-n">xrw</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-n">ORIGIN</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mh">0x20000000</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LENGTH</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">128</span><span class="y-n">K</span>
+<span class="y-w">  </span><span class="y-n">FLASH</span><span class="y-w">  </span><span class="y-p">(</span><span class="y-n">rx</span><span class="y-p">)</span><span class="y-w">  </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-n">ORIGIN</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mh">0x08000000</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LENGTH</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">512</span><span class="y-n">K</span>
+<span class="y-p">}</span></code></pre></div>
+<p><strong>Секции.</strong> Что куда положить:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-p">.</span><span class="y-n">data</span><span class="y-w"> </span><span class="y-o">:</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-n">_sdata</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">.;</span><span class="y-w">          </span><span class="y-cm">/* точка это текущий адрес */</span>
+<span class="y-w">  </span><span class="y-o">*</span><span class="y-p">(.</span><span class="y-n">data</span><span class="y-p">)</span>
+<span class="y-w">  </span><span class="y-o">*</span><span class="y-p">(.</span><span class="y-n">data</span><span class="y-o">*</span><span class="y-p">)</span>
+<span class="y-w">  </span><span class="y-n">_edata</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">.;</span>
+<span class="y-p">}</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-n">RAM</span><span class="y-w"> </span><span class="y-n">AT</span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-n">FLASH</span></code></pre></div>
+<p><code>&gt;RAM AT&gt; FLASH</code> читается так: работать будет в RAM, а храниться во Flash. Имена <code>_sdata</code> и <code>_edata</code> использует код запуска.</p>
+<p><code>KEEP(...)</code> запрещает выбрасывать секцию, даже если на неё никто не ссылается. Так защищена таблица прерываний.</p>
+<h3 id="chto-delaet-komponovschik">Что делает компоновщик<a aria-label="Ссылка на раздел" class="hl" href="#chto-delaet-komponovschik">#</a></h3>
+<figure><img alt="Рис. 2. От объектных файлов к адресам. Схема автора курса." decoding="async" height="672" loading="lazy" src="../img/2fb6ac7f1aa22a.webp" style="max-width:min(100%,672px)" width="1760"/><figcaption>Рис. 2. От объектных файлов к адресам. Схема автора курса.</figcaption></figure>
+<p>Компилятор кладёт каждую функцию в свою маленькую секцию: <code>.text.main</code>, <code>.text.uart_puts</code>. Компоновщик идёт по скрипту сверху вниз и для каждого правила собирает подходящие куски.</p>
+<p>Разберём правило по частям:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-p">.</span><span class="y-n">text</span><span class="y-w"> </span><span class="y-o">:</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-p">.</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">ALIGN</span><span class="y-p">(</span><span class="y-mi">4</span><span class="y-p">);</span><span class="y-w">            </span><span class="y-cm">/* выровнять адрес до кратного 4               */</span>
+<span class="y-w">  </span><span class="y-o">*</span><span class="y-p">(.</span><span class="y-n">text</span><span class="y-p">)</span><span class="y-w">                 </span><span class="y-cm">/* из всех файлов (*) секции .text             */</span>
+<span class="y-w">  </span><span class="y-o">*</span><span class="y-p">(.</span><span class="y-n">text</span><span class="y-o">*</span><span class="y-p">)</span><span class="y-w">                </span><span class="y-cm">/* и все, чьё имя начинается с .text           */</span>
+<span class="y-w">  </span><span class="y-n">KEEP</span><span class="y-p">(</span><span class="y-o">*</span><span class="y-p">(.</span><span class="y-n">init</span><span class="y-p">))</span><span class="y-w">           </span><span class="y-cm">/* не выбрасывать, даже если никто не зовёт    */</span>
+<span class="y-w">  </span><span class="y-p">.</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">ALIGN</span><span class="y-p">(</span><span class="y-mi">4</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">_etext</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">.;</span><span class="y-w">              </span><span class="y-cm">/* запомнить адрес конца под именем _etext     */</span>
+<span class="y-p">}</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-n">FLASH</span></code></pre></div>
+<div class="tw"><table><thead><tr><th>Запись</th><th>Смысл</th></tr></thead><tbody><tr><td><code>.</code></td><td>Текущий адрес. Его можно читать и двигать вперёд</td></tr><tr><td><code>*(...)</code></td><td>Звёздочка это «из любого файла». Можно назвать файл: <code>*uart.o(.text*)</code></td></tr><tr><td><code>ALIGN(4)</code></td><td>Дотянуть до кратного 4. Команды и 32-битные числа должны стоять по таким адресам</td></tr><tr><td><code>имя = .;</code></td><td>Создать имя, доступное из C</td></tr><tr><td><code>PROVIDE(end = .)</code></td><td>Создать имя, только если его нет в программе</td></tr><tr><td><code>&gt;FLASH</code></td><td>В какую область класть</td></tr><tr><td><code>AT&gt; FLASH</code></td><td>Где хранить начальную копию</td></tr><tr><td><code>ORIGIN(RAM)</code>, <code>LENGTH(RAM)</code></td><td>Начало и размер области</td></tr><tr><td><code>/DISCARD/</code></td><td>Выбросить</td></tr></tbody></table></div>
+<p><strong>Порядок правил важен.</strong> Каждый кусок достаётся первому правилу, под которое подошёл. Если ваше правило <code>*(.text.fast*)</code> стоит ниже общего <code>*(.text*)</code>, оно ничего не получит.</p>
+<h3 id="kak-prochitat-imya-iz-skripta-v-c">Как прочитать имя из скрипта в C<a aria-label="Ссылка на раздел" class="hl" href="#kak-prochitat-imya-iz-skripta-v-c">#</a></h3>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">extern</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">_ebss</span><span class="y-p">;</span><span class="y-w">                 </span><span class="y-cm">/* объявить             */</span>
+<span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">free_ram</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">_ebss</span><span class="y-p">;</span><span class="y-w">           </span><span class="y-cm">/* взять АДРЕС, не значение */</span></code></pre></div>
+<p>Имя из скрипта это только адрес. Значения у него нет. Забытый <code>&amp;</code> прочитает случайное число из памяти: самая частая ошибка с такими именами.</p>
+<h3 id="proveryaem-rezultat-po-faylu-map">Проверяем результат по файлу .map<a aria-label="Ссылка на раздел" class="hl" href="#proveryaem-rezultat-po-faylu-map">#</a></h3>
+<p>В <code>03_clock_uart</code> есть строка:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>.text.clock_start
+                0x080002e0      0x1ac  clock.o</code></pre></div>
+<p>Функция <code>clock_start</code> лежит по адресу 0x080002E0 и занимает 0x1AC = 428 байт. То же число вы видели в Build Analyzer в главе 5: он просто читает этот файл.</p>
+<p>А вот сводка секций той же программы (<code>arm-none-eabi-objdump -h</code>):</p>
+<div class="tw"><table><thead><tr><th>Секция</th><th>Размер</th><th>Адрес работы (VMA)</th><th>Адрес хранения (LMA)</th></tr></thead><tbody><tr><td><code>.isr_vector</code></td><td>452</td><td>0x0800 0000</td><td>0x0800 0000</td></tr><tr><td><code>.text</code></td><td>2100</td><td>0x0800 01C4</td><td>0x0800 01C4</td></tr><tr><td><code>.rodata</code></td><td>96</td><td>0x0800 09F8</td><td>0x0800 09F8</td></tr><tr><td><code>.data</code></td><td>4</td><td><strong>0x2000 0000</strong></td><td><strong>0x0800 0A60</strong></td></tr><tr><td><code>.bss</code></td><td>32</td><td>0x2000 0004</td><td>нет</td></tr></tbody></table></div>
+<p>Только у <code>.data</code> два разных адреса. Именно эту разницу и убирает цикл копирования в коде запуска.</p>
+<h2 id="3-praktika-versiya-proshivki-po-postoyannomu-adresu">3. Практика: версия прошивки по постоянному адресу<a aria-label="Ссылка на раздел" class="hl" href="#3-praktika-versiya-proshivki-po-postoyannomu-adresu">#</a></h2>
+<p><strong>Зачем.</strong> Прибор вернули из ремонта. Какая в нём прошивка? Если версия всегда лежит по одному адресу, её можно прочитать программатором, даже когда программа не запускается.</p>
+<figure><img alt="Рис. 3. Последние 2 КБ Flash отданы под сведения о прошивке. Схема автора курса." decoding="async" height="400" loading="lazy" src="../img/83227a3ab20f43.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 3. Последние 2 КБ Flash отданы под сведения о прошивке. Схема автора курса.</figcaption></figure>
+<p>Правки в файле <code>.ld</code>:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">Файл</span><span class="y-w"> </span><span class="y-n">STM32F446RETX_FLASH</span><span class="y-p">.</span><span class="y-n">ld</span>
+
+<span class="y-mf">1.</span><span class="y-w"> </span><span class="y-n">Блок</span><span class="y-w"> </span><span class="y-n">MEMORY</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-n">уменьшить</span><span class="y-w"> </span><span class="y-n">FLASH</span><span class="y-w"> </span><span class="y-n">на</span><span class="y-w"> </span><span class="y-mi">2</span><span class="y-w"> </span><span class="y-n">КБ</span><span class="y-w"> </span><span class="y-n">и</span><span class="y-w"> </span><span class="y-n">добавить</span><span class="y-w"> </span><span class="y-n">новую</span><span class="y-w"> </span><span class="y-n">область</span><span class="y-p">.</span>
+
+<span class="y-n">MEMORY</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-n">RAM</span><span class="y-w">     </span><span class="y-p">(</span><span class="y-n">xrw</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-n">ORIGIN</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mh">0x20000000</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LENGTH</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">128</span><span class="y-n">K</span>
+<span class="y-w">  </span><span class="y-n">FLASH</span><span class="y-w">   </span><span class="y-p">(</span><span class="y-n">rx</span><span class="y-p">)</span><span class="y-w">  </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-n">ORIGIN</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mh">0x08000000</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LENGTH</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">512</span><span class="y-n">K</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-mi">2</span><span class="y-n">K</span>
+<span class="y-w">  </span><span class="y-n">FW_INFO</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">r</span><span class="y-p">)</span><span class="y-w">   </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-n">ORIGIN</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mh">0x0807F800</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LENGTH</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">2</span><span class="y-n">K</span>
+<span class="y-p">}</span>
+
+<span class="y-mf">2.</span><span class="y-w"> </span><span class="y-n">Блок</span><span class="y-w"> </span><span class="y-n">SECTIONS</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-n">добавить</span><span class="y-w"> </span><span class="y-n">после</span><span class="y-w"> </span><span class="y-n">секции</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">data</span><span class="y-p">.</span>
+
+<span class="y-w">  </span><span class="y-p">.</span><span class="y-n">fw_info</span><span class="y-w"> </span><span class="y-o">:</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">KEEP</span><span class="y-p">(</span><span class="y-o">*</span><span class="y-p">(.</span><span class="y-n">fw_info</span><span class="y-p">))</span>
+<span class="y-w">  </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-n">FW_INFO</span></code></pre></div>
+<p>Программа:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Номер версии прошивки по постоянному адресу 0x0807F800. NUCLEO-F446RE.</span>
+<span class="y-cm"> * Нужны правки скрипта компоновщика, см. изменения_ld.txt и главу 9. */</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"stm32f4xx.h"</span>
+
+<span class="y-k">typedef</span><span class="y-w"> </span><span class="y-k">struct</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">magic</span><span class="y-p">;</span><span class="y-w">          </span><span class="y-cm">/* признак, что здесь действительно наша запись */</span>
+<span class="y-w">    </span><span class="y-kt">uint16_t</span><span class="y-w"> </span><span class="y-n">major</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">minor</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">char</span><span class="y-w">     </span><span class="y-n">date</span><span class="y-p">[</span><span class="y-mi">12</span><span class="y-p">];</span>
+<span class="y-p">}</span><span class="y-w"> </span><span class="y-n">fw_info_t</span><span class="y-p">;</span>
+
+<span class="y-cm">/* used: компилятор не выбросит переменную, даже если к ней никто не обращается */</span>
+<span class="y-n">__attribute__</span><span class="y-p">((</span><span class="y-n">section</span><span class="y-p">(</span><span class="y-s">".fw_info"</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-n">used</span><span class="y-p">))</span>
+<span class="y-k">const</span><span class="y-w"> </span><span class="y-n">fw_info_t</span><span class="y-w"> </span><span class="y-n">fw_info</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-mh">0x46574E46u</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">__DATE__</span><span class="y-w"> </span><span class="y-p">};</span>
+
+<span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">version</span><span class="y-p">;</span>
+
+<span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">version</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">fw_info</span><span class="y-p">.</span><span class="y-n">major</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-mi">100u</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">fw_info</span><span class="y-p">.</span><span class="y-n">minor</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p><strong>Проверка.</strong> После сборки найдите <code>fw_info</code> в Build Analyzer: адрес 0x0807F800. На плате откройте этот адрес в STM32CubeProgrammer. Байты нашей сборки:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>0807f800  46 4e 57 46  01 00 00 00  44 65 63 20 32 33 20 32   FNWF....Dec 23 2
+0807f810  30 32 36 00                                         026.</code></pre></div>
+<p><code>46 4e 57 46</code> это наше число 0x46574E46: младший байт хранится первым.</p>
+<aside class="co co-note"><p><strong>Плата за это.</strong> Файл <code>.bin</code> не умеет хранить пропуски. Программа занимает меньше килобайта, а <code>.bin</code> вышел 522 260 байт: промежуток заполнен. Берите <code>.hex</code> или <code>.elf</code>, они хранят адреса.</p>
+<p><strong>Сектор.</strong> Flash на F446 стирается секторами, последний занимает 128 КБ. Если программа сама захочет обновить эти 2 КБ, ей придётся стереть весь сектор.</p></aside>
+<h3 id="razbor-zachem-kazhdoe-slovo">Разбор: зачем каждое слово<a aria-label="Ссылка на раздел" class="hl" href="#razbor-zachem-kazhdoe-slovo">#</a></h3>
+<ul><li>
+<code><strong>__attribute__((section(".fw_info")))</strong></code> говорит компилятору: положи не в <code>.rodata</code>, а в секцию с этим именем.
+</li><li>
+<code><strong>used</strong></code> запрещает выбросить переменную компилятору: он видит, что её никто не читает.
+</li><li>
+<code><strong>KEEP</strong></code> запрещает то же самое компоновщику. Нужны оба: они работают на разных шагах.
+</li><li>
+<code><strong>LENGTH = 512K - 2K</strong></code> отнимает место у программы. Если она вырастет, вы получите ошибку сборки, а не испорченную версию.
+</li><li>
+<strong>Число-метка</strong> 0x46574E46 нужно, чтобы отличить настоящие сведения от стёртой памяти <code>FF FF FF FF</code>.
+</li></ul>
+<h3 id="fayl-vnutri-proshivki">Файл внутри прошивки<a aria-label="Ссылка на раздел" class="hl" href="#fayl-vnutri-proshivki">#</a></h3>
+<p>Картинку, звук или таблицу можно вставить целиком, без превращения в массив C:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">extern</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">logo_start</span><span class="y-p">[],</span><span class="y-w"> </span><span class="y-n">logo_end</span><span class="y-p">[];</span>
+<span class="y-kr">__asm</span><span class="y-p">(</span><span class="y-s">".section .rodata.logo,</span><span class="y-se">\"</span><span class="y-s">a</span><span class="y-se">\"</span><span class="y-s"> </span><span class="y-se">\n</span><span class="y-s">"</span>
+<span class="y-w">      </span><span class="y-s">".global logo_start </span><span class="y-se">\n</span><span class="y-s"> logo_start: </span><span class="y-se">\n</span><span class="y-s">"</span>
+<span class="y-w">      </span><span class="y-s">".incbin </span><span class="y-se">\"</span><span class="y-s">D:/STM32/logo.bin</span><span class="y-se">\"</span><span class="y-s"> </span><span class="y-se">\n</span><span class="y-s">"</span>
+<span class="y-w">      </span><span class="y-s">".global logo_end </span><span class="y-se">\n</span><span class="y-s"> logo_end: </span><span class="y-se">\n</span><span class="y-s">"</span>
+<span class="y-w">      </span><span class="y-s">".balign 4 </span><span class="y-se">\n</span><span class="y-s"> .previous"</span><span class="y-p">);</span>
+
+<span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">size</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-p">)(</span><span class="y-n">logo_end</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">logo_start</span><span class="y-p">);</span></code></pre></div>
+<p>Мы проверили это на файле из 10 байт <code>HELLO-LOGO</code>: он оказался в <code>.rodata</code>, разность адресов равна 10. Путь пишите с прямыми чертами. Если файл изменился, сделайте <strong>Clean</strong>: сборщик не знает, что от него зависит.</p>
+<h2 id="4-funkciya-v-ram">4. Функция в RAM<a aria-label="Ссылка на раздел" class="hl" href="#4-funkciya-v-ram">#</a></h2>
+<p>Иногда код должен работать не из Flash: например, пока Flash стирается, читать из неё нельзя.</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>__attribute__((section(".RamFunc"), noinline))
+void ram_add(uint32_t n) { x += n; }</code></pre></div>
+<p>Секция <code>.RamFunc</code> уже есть в стандартном скрипте внутри <code>.data</code>, поэтому код запуска сам скопирует функцию в RAM. В нашей пробной сборке <code>ram_add</code> получила адрес 0x20000000, а <code>main</code> остался на 0x080002A0.</p>
+<p>Для H743 тем же способом кладут буфер DMA в нужную память. В <code>MEMORY</code> добавляют область, в <code>SECTIONS</code> секцию:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">RAM_D2</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">xrw</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-n">ORIGIN</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mh">0x30000000</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LENGTH</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">288</span><span class="y-n">K</span>
+
+<span class="y-p">.</span><span class="y-n">dma_buffer</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">NOLOAD</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">:</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-o">*</span><span class="y-p">(.</span><span class="y-n">dma_buffer</span><span class="y-p">)</span>
+<span class="y-p">}</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-n">RAM_D2</span></code></pre></div>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">__attribute__</span><span class="y-p">((</span><span class="y-n">section</span><span class="y-p">(</span><span class="y-s">".dma_buffer"</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-n">aligned</span><span class="y-p">(</span><span class="y-mi">32</span><span class="y-p">)))</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">rx_buf</span><span class="y-p">[</span><span class="y-mi">256</span><span class="y-p">];</span></code></pre></div>
+<p><code>NOLOAD</code> значит, что во Flash для этой секции ничего не хранится. Код запуска её не обнуляет, это нужно сделать самим. Перед обращением включите такт SRAM1–3 в <code>RCC-&gt;AHB2ENR</code>. Область с таким именем в вашем скрипте уже может быть, тогда добавьте только секцию.</p>
+<h3 id="kogda-i-zachem-vypolnyat-kod-iz-ram">Когда и зачем выполнять код из RAM<a aria-label="Ссылка на раздел" class="hl" href="#kogda-i-zachem-vypolnyat-kod-iz-ram">#</a></h3>
+<div class="tw"><table><thead><tr><th>Причина</th><th>Пояснение</th></tr></thead><tbody><tr><td>Запись во Flash</td><td>На F446 один банк памяти. Пока он стирается, чтение останавливает ядро. Сектор 128 КБ стирается около секунды, и всё это время не работают даже прерывания</td></tr><tr><td>Постоянное время</td><td>Из RAM нет тактов ожидания, каждый проход одинаков</td></tr></tbody></table></div>
+<p>Во втором случае не ждите чуда: ART Accelerator уже прячет большую часть ожидания. На F446 код из RAM иногда даже медленнее, потому что команды и данные идут по одной шине. Меряйте, как это сделать, показано в модуле 08.</p>
+<p><strong>Проверка.</strong> В отладчике поставьте точку в <code>ram_add</code> и посмотрите <code>$pc</code> в Expressions: адрес начнётся с 0x2000.</p>
+<p><strong>Ловушка.</strong> Если такая функция вызывает другую, обычную, та останется во Flash. Проверьте в файле <code>.list</code>, нет ли внутри команд <code>bl</code> с адресами 0x0800.</p>
+<h3 id="dannye-kotorye-perezhivayut-sbros">Данные, которые переживают сброс<a aria-label="Ссылка на раздел" class="hl" href="#dannye-kotorye-perezhivayut-sbros">#</a></h3>
+<p>Секция <code>.noinit</code> это RAM, которую код запуска не обнуляет:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-p">.</span><span class="y-n">noinit</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">NOLOAD</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">:</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-p">.</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">ALIGN</span><span class="y-p">(</span><span class="y-mi">4</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-o">*</span><span class="y-p">(.</span><span class="y-n">noinit</span><span class="y-p">)</span>
+<span class="y-w">  </span><span class="y-p">.</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">ALIGN</span><span class="y-p">(</span><span class="y-mi">4</span><span class="y-p">);</span>
+<span class="y-p">}</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-n">RAM</span></code></pre></div>
+<p>Ставить её надо <strong>после</strong> <code>.bss</code>, вне имён <code>_sbss</code> и <code>_ebss</code>. В ней хранят причину сбоя, счётчик перезапусков, просьбу загрузчику «останься и жди прошивку». Готовый пример: <code>11_crash_log</code>, глава 6.</p>
+<h3 id="svoya-sekciya-s-nachalnymi-znacheniyami">Своя секция с начальными значениями<a aria-label="Ссылка на раздел" class="hl" href="#svoya-sekciya-s-nachalnymi-znacheniyami">#</a></h3>
+<p><code>NOLOAD</code> подходит для буферов. Если нужны начальные значения, их придётся скопировать самим, как это делает код запуска:</p>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">_sifast</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">LOADADDR</span><span class="y-p">(.</span><span class="y-n">fast_data</span><span class="y-p">);</span>
+<span class="y-p">.</span><span class="y-n">fast_data</span><span class="y-w"> </span><span class="y-o">:</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-p">.</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">ALIGN</span><span class="y-p">(</span><span class="y-mi">4</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">_sfast</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">.;</span>
+<span class="y-w">  </span><span class="y-o">*</span><span class="y-p">(.</span><span class="y-n">fast_data</span><span class="y-p">)</span>
+<span class="y-w">  </span><span class="y-p">.</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">ALIGN</span><span class="y-p">(</span><span class="y-mi">4</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">_efast</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">.;</span>
+<span class="y-p">}</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-n">RAM_D2</span><span class="y-w"> </span><span class="y-n">AT</span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-n">FLASH</span></code></pre></div>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">extern</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">_sifast</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">_sfast</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">_efast</span><span class="y-p">;</span>
+<span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">s</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">_sifast</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">d</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">_sfast</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">d</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">_efast</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">d</span><span class="y-o">++</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">s</span><span class="y-o">++</span><span class="y-p">;</span></code></pre></div>
+<p>Цикл ставят в самое начало <code>main</code>, до первого обращения. Для RAM_D2 перед ним включите такт этой памяти.</p>
+<h2 id="4a-praktika-zagruzchik-i-programma">4а. Практика: загрузчик и программа<a aria-label="Ссылка на раздел" class="hl" href="#4a-praktika-zagruzchik-i-programma">#</a></h2>
+<p><strong>Зачем.</strong> Прибор стоит у заказчика, программатора рядом нет. Нужна маленькая программа, которая всегда на месте и умеет принять и запустить большую. Здесь мы сделаем первую половину: две отдельные прошивки в одном чипе и передачу управления.</p>
+<figure><img alt="Рис. 4. Как поделить Flash. Схема автора курса по RM0390, глава 3." decoding="async" height="528" loading="lazy" src="../img/aae5e3641c5737.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 4. Как поделить Flash. Схема автора курса по RM0390, глава 3.</figcaption></figure>
+<p><strong>Почему программа начинается с 0x0801 0000.</strong> Flash стирается только целыми секторами. Если загрузчик и программа делят сектор, обновление программы сотрёт загрузчик. Сектора F446: четыре по 16 КБ, один 64 КБ, три по 128 КБ. Мы отдали загрузчику два первых, ещё два оставили для настроек, программа начинается с пятого.</p>
+<h3 id="shag-1-dva-fayla-ld">Шаг 1. Два файла .ld<a aria-label="Ссылка на раздел" class="hl" href="#shag-1-dva-fayla-ld">#</a></h3>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Файл STM32F446RETX_FLASH.ld, блок MEMORY
+
+  FLASH (rx) : ORIGIN = 0x08010000, LENGTH = 192K
+
+Загрузчик (09_bootloader), его собственный .ld:
+
+  FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 32K</code></pre></div>
+<p>Больше в скрипте ничего не меняется. Все адреса внутри программы сдвинутся сами.</p>
+<h3 id="shag-2-zagruzchik">Шаг 2. Загрузчик<a aria-label="Ссылка на раздел" class="hl" href="#shag-2-zagruzchik">#</a></h3>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Маленький загрузчик. NUCLEO-F446RE. Лежит в начале Flash, 0x08000000, занимает до 32 КБ.</span>
+<span class="y-cm"> * Проверяет, есть ли программа по адресу 0x08010000, и передаёт ей управление.</span>
+<span class="y-cm"> * Работает на частоте после сброса (HSI, 16 МГц) и ничего лишнего не включает. */</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"stm32f4xx.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"uart.h"</span>
+
+<span class="y-cp">#define APP_BASE  0x08010000u          </span><span class="y-cm">/* начало сектора 4 */</span>
+<span class="y-cp">#define APP_LIMIT 0x08040000u          </span><span class="y-cm">/* 192 КБ под программу */</span>
+
+<span class="y-cm">/* Первые два слова программы: начальный стек и адрес Reset_Handler */</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">app_is_valid</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">sp</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-p">)</span><span class="y-n">APP_BASE</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">pc</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-p">)(</span><span class="y-n">APP_BASE</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-mi">4u</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">sp</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-mh">0x20000000u</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-n">sp</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-mh">0x20020000u</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">sp</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-mi">7u</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">pc</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">APP_BASE</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-n">pc</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-n">APP_LIMIT</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">pc</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-mi">1u</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0u</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span><span class="y-w">                          </span><span class="y-cm">/* стёртая Flash (0xFFFFFFFF) сюда не дойдёт */</span>
+<span class="y-p">}</span>
+
+<span class="y-cm">/* naked: компилятор не добавит своих команд, поэтому смена стека безопасна */</span>
+<span class="y-n">__attribute__</span><span class="y-p">((</span><span class="y-kr">naked</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">noreturn</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-n">jump</span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">sp</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">pc</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-n">sp</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-n">pc</span><span class="y-p">;</span><span class="y-w">                </span><span class="y-cm">/* лежат в r0 и r1 */</span>
+<span class="y-w">    </span><span class="y-kr">__asm</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-p">(</span><span class="y-s">"msr msp, r0 </span><span class="y-se">\n</span><span class="y-s"> bx r1"</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">uart_init</span><span class="y-p">(</span><span class="y-mi">16000000u</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">115200u</span><span class="y-p">);</span><span class="y-w">     </span><span class="y-cm">/* HSI, делитель APB1 = 1 */</span>
+<span class="y-w">    </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">"</span><span class="y-se">\r\n</span><span class="y-s">Boot: "</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-o">!</span><span class="y-n">app_is_valid</span><span class="y-p">())</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">"no application</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w">                  </span><span class="y-cm">/* здесь мог бы быть приём новой прошивки */</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">"start application</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">((</span><span class="y-n">USART2</span><span class="y-o">-&gt;</span><span class="y-n">SR</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">USART_SR_TC</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0u</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w">   </span><span class="y-cm">/* дослать последний символ */</span>
+
+<span class="y-w">    </span><span class="y-cm">/* Вернуть чип в состояние, близкое к состоянию после сброса */</span>
+<span class="y-w">    </span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">APB1RSTR</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w"> </span><span class="y-n">RCC_APB1RSTR_USART2RST</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">APB1RSTR</span><span class="y-w"> </span><span class="y-o">&amp;=</span><span class="y-w"> </span><span class="y-o">~</span><span class="y-n">RCC_APB1RSTR_USART2RST</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">SysTick</span><span class="y-o">-&gt;</span><span class="y-n">CTRL</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-mi">8u</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-o">++</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">NVIC</span><span class="y-o">-&gt;</span><span class="y-n">ICER</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mh">0xFFFFFFFFu</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">NVIC</span><span class="y-o">-&gt;</span><span class="y-n">ICPR</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mh">0xFFFFFFFFu</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+
+<span class="y-w">    </span><span class="y-n">SCB</span><span class="y-o">-&gt;</span><span class="y-n">VTOR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">APP_BASE</span><span class="y-p">;</span><span class="y-w">              </span><span class="y-cm">/* таблица прерываний теперь у программы */</span>
+<span class="y-w">    </span><span class="y-n">__DSB</span><span class="y-p">();</span><span class="y-w"> </span><span class="y-n">__ISB</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">jump</span><span class="y-p">(</span><span class="y-o">*</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-p">)</span><span class="y-n">APP_BASE</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-p">)(</span><span class="y-n">APP_BASE</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-mi">4u</span><span class="y-p">));</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Разберём главные места.</p>
+<ol><li>
+<code><strong>app_is_valid</strong></code><strong>.</strong> Первые два слова программы это её стек и <code>Reset_Handler</code>. У настоящей программы стек лежит в RAM, а адрес запуска внутри её области и нечётный. У стёртой Flash там <code>FFFFFFFF</code>, проверка не пройдёт. Это простая защита. В серьёзном загрузчике ещё считают контрольную сумму CRC.
+</li><li>
+<strong>Уборка.</strong> Программа рассчитывает на чип «как после сброса». Поэтому загрузчик сбрасывает UART, выключает SysTick и все прерывания. Иначе первое же старое прерывание попадёт в программу, которая его не ждёт.
+</li><li>
+<code><strong>SCB-&gt;VTOR = APP_BASE</strong></code><strong>.</strong> У программы своя таблица прерываний. Без этой строки прерывания уйдут в обработчики загрузчика.
+</li><li>
+<code><strong>jump</strong></code><strong>.</strong> Две команды: поставить новый стек и прыгнуть. Они написаны на ассемблере и в функции <code>naked</code>, потому что обычная функция C сама хранит что-то в стеке, а мы его как раз меняем.
+</li></ol>
+<h3 id="shag-3-programma">Шаг 3. Программа<a aria-label="Ссылка на раздел" class="hl" href="#shag-3-programma">#</a></h3>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Программа для загрузчика 09_bootloader. NUCLEO-F446RE.</span>
+<span class="y-cm"> * Обычная программа, но в файле .ld начало FLASH сдвинуто на 0x08010000. */</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"stm32f4xx.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"clock.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"uart.h"</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">ms</span><span class="y-p">;</span>
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">SysTick_Handler</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">ms</span><span class="y-o">++</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+
+<span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-cm">/* На случай запуска без загрузчика: своя таблица прерываний */</span>
+<span class="y-w">    </span><span class="y-k">extern</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">g_pfnVectors</span><span class="y-p">[];</span>
+<span class="y-w">    </span><span class="y-n">SCB</span><span class="y-o">-&gt;</span><span class="y-n">VTOR</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-p">)</span><span class="y-n">g_pfnVectors</span><span class="y-p">;</span>
+
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">clock_init_84</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">CLOCK_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">uart_init</span><span class="y-p">(</span><span class="y-n">clock_pclk1</span><span class="y-p">(),</span><span class="y-w"> </span><span class="y-mi">115200u</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">SysTick_Config</span><span class="y-p">(</span><span class="y-n">clock_hclk</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">1000u</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">"App at 64 KB offset, HCLK = "</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-n">uart_put_u32</span><span class="y-p">(</span><span class="y-n">clock_hclk</span><span class="y-p">());</span><span class="y-w"> </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">"</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">last</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">n</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">ms</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">last</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-mi">100u</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-n">n</span><span class="y-w"> </span><span class="y-o">&lt;=</span><span class="y-w"> </span><span class="y-mi">3u</span><span class="y-p">)</span><span class="y-w">    </span><span class="y-cm">/* доказательство, что прерывания дошли */</span>
+<span class="y-w">        </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">last</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">ms</span><span class="y-p">;</span>
+<span class="y-w">            </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">"tick "</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-n">uart_put_u32</span><span class="y-p">(</span><span class="y-n">n</span><span class="y-o">++</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-n">uart_puts</span><span class="y-p">(</span><span class="y-s">"</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Она почти обычная. Первая строка <code>main</code> ставит <code>VTOR</code> ещё раз. Это нужно, если <code>SystemInit</code> или отладчик вернули старый адрес.</p>
+<h3 id="shag-4-zapusk">Шаг 4. Запуск<a aria-label="Ссылка на раздел" class="hl" href="#shag-4-zapusk">#</a></h3>
+<ol><li>
+Создайте два проекта, <code>Boot</code> и <code>App_slot</code>. В каждом поправьте <code>.ld</code>.
+</li><li>
+Прошейте <code>Boot</code> первым. Откройте PuTTY: <code>Boot: no application</code>.
+</li><li>
+Прошейте <code>App_slot</code>. CubeIDE стирает только нужные секторы, загрузчик останется на месте.
+</li><li>
+Нажмите чёрную кнопку. В симуляторе получилось так:
+</li></ol>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Boot: start application
+App at 64 KB offset, HCLK = 84000000
+tick 1
+tick 2
+tick 3</code></pre></div>
+<p>Строки <code>tick</code> доказывают, что прерывания SysTick доходят до программы, а не до загрузчика.</p>
+<p><strong>Отладка обеих сразу.</strong> В <strong>Debug Configurations &gt; Startup</strong> добавьте кнопкой <strong>Add...</strong> второй проект в <strong>Load Image and Symbols</strong>. Тогда можно пройти по шагам из загрузчика в программу.</p>
+<p><strong>Что дальше.</strong> Чтобы загрузчик обновлял программу, добавьте в него приём по UART и запись Flash. Порядок: стереть сектор, записать по словам, прочитать и сравнить, проверить CRC, запустить. Главное правило: загрузчик никогда не стирает сам себя.</p>
+<h3 id="esli-ne-rabotaet">Если не работает<a aria-label="Ссылка на раздел" class="hl" href="#esli-ne-rabotaet">#</a></h3>
+<div class="tw"><table><thead><tr><th>Симптом</th><th>Причина</th></tr></thead><tbody><tr><td><code>no application</code>, хотя программа прошита</td><td>В её <code>.ld</code> остался старый ORIGIN</td></tr><tr><td>Строка <code>App</code> есть, <code>tick</code> нет</td><td>Не поставлен <code>VTOR</code></td></tr><tr><td>Загрузчик исчез</td><td>Прошили через CubeProgrammer с полным стиранием (Full chip erase)</td></tr><tr><td>Программа падает сразу</td><td>Загрузчик оставил включённым прерывание или частоту</td></tr></tbody></table></div>
+<h2 id="5-sborka-iz-komandnoy-stroki">5. Сборка из командной строки<a aria-label="Ссылка на раздел" class="hl" href="#5-sborka-iz-komandnoy-stroki">#</a></h2>
+<p>Сборка без окон нужна для автоматической проверки, например на GitHub, или чтобы собрать много проектов разом.</p>
+<ol><li>
+<strong>Закройте CubeIDE.</strong> Пока рабочее пространство открыто, команда не сработает.
+</li><li>
+Откройте командную строку и перейдите в папку с программой. Номер версии в пути свой:
+</li></ol>
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-nb">cd</span><span class="y-w"> </span>C:<span class="y-se">\S</span>T<span class="y-se">\S</span>TM32CubeIDE_2.2.0<span class="y-se">\S</span>TM32CubeIDE
+headless-build.bat<span class="y-w"> </span>-data<span class="y-w"> </span>D:<span class="y-se">\S</span>TM32<span class="y-se">\w</span>orkspace<span class="y-w"> </span>-cleanBuild<span class="y-w"> </span>Clock_uart</code></pre></div>
+<ul><li>
+<code>-data</code> это путь к рабочему пространству.
+</li><li>
+<code>-cleanBuild</code> это имя проекта: очистить и собрать.
+</li><li>
+<code>-help</code> покажет остальные ключи.
+</li></ul>
+<p>Можно указать и конфигурацию: <code>-cleanBuild Clock_uart/Release</code>.</p>
+<h3 id="svoe-deystvie-posle-sborki">Своё действие после сборки<a aria-label="Ссылка на раздел" class="hl" href="#svoe-deystvie-posle-sborki">#</a></h3>
+<p>Создайте в корне проекта файл <code>makefile.targets</code>. Этот пример кладёт копию прошивки рядом:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>copy_target := $(BUILD_ARTIFACT_PREFIX)$(BUILD_ARTIFACT_NAME)-copy.$(BUILD_ARTIFACT_EXTENSION)
+
+main-build: $(copy_target)
+
+$(copy_target): $(BUILD_ARTIFACT)
+    cp "$&lt;" "$@"</code></pre></div>
+<p>Отступ в последней строке это <strong>табуляция</strong>, а не пробелы. Иначе make выдаст <code>missing separator</code>.</p>
+<h3 id="kody-vozvrata-i-proverka-v-github">Коды возврата и проверка в GitHub<a aria-label="Ссылка на раздел" class="hl" href="#kody-vozvrata-i-proverka-v-github">#</a></h3>
+<p>Команда завершается с кодом 0, если всё собралось, и с другим числом при ошибке. По нему сервер понимает, красить сборку в зелёный или красный.</p>
+<p>Есть и второй путь, без CubeIDE. В CubeMX выберите <strong>Toolchain: CMake</strong> или <strong>Makefile</strong>, и проект соберётся обычными командами на любом компьютере, где есть <code>arm-none-eabi-gcc</code>:</p>
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>cmake<span class="y-w"> </span>--preset<span class="y-w"> </span>Debug
+cmake<span class="y-w"> </span>--build<span class="y-w"> </span>--preset<span class="y-w"> </span>Debug</code></pre></div>
+<p>Для сервера этот путь удобнее: не нужно ставить среду с окнами. Как настроить автоматическую сборку на GitHub, показано в модуле 02_GitHub.</p>
+<h3 id="poleznye-komandy-dlya-gotovogo-elf">Полезные команды для готового .elf<a aria-label="Ссылка на раздел" class="hl" href="#poleznye-komandy-dlya-gotovogo-elf">#</a></h3>
+<div class="tw"><table><thead><tr><th>Команда</th><th>Что покажет</th></tr></thead><tbody><tr><td><code>arm-none-eabi-size app.elf</code></td><td>text, data, bss</td></tr><tr><td><code>arm-none-eabi-nm --size-sort -S app.elf</code></td><td>Функции и переменные по размеру</td></tr><tr><td><code>arm-none-eabi-objdump -h app.elf</code></td><td>Секции и их адреса</td></tr><tr><td><code>arm-none-eabi-objdump -d app.elf</code></td><td>Команды процессора</td></tr><tr><td><code>arm-none-eabi-addr2line -e app.elf 0x0800...</code></td><td>Строку C по адресу</td></tr><tr><td><code>arm-none-eabi-objcopy -O binary app.elf app.bin</code></td><td>Сделать <code>.bin</code></td></tr></tbody></table></div>
+<p>Этими командами получены все таблицы в главах 5 и 9.</p>
+<h2 id="6-uprazhneniya">6. Упражнения<a aria-label="Ссылка на раздел" class="hl" href="#6-uprazhneniya">#</a></h2>
+<ol><li>
+<strong>Лёгкое.</strong> Увеличьте <code>_Min_Stack_Size</code> до 0x20000 и соберите. Прочитайте ошибку.
+</li><li>
+<strong>Среднее.</strong> Напечатайте версию в UART, прочитав её по адресу: <code>const fw_info_t *p = (const fw_info_t *)0x0807F800;</code>
+</li><li>
+<strong>Сложное.</strong> Соберите <code>10_app_slot</code> под адрес 0x08040000 и научите загрузчик выбирать программу: если при старте нажата синяя кнопка, запускать вторую.
+</li></ol>
+<p><strong>Ответы.</strong> 1: <code>region 'RAM' overflowed</code>: 128 КБ занял один стек. 3: в загрузчике включите такт GPIOC, прочитайте PC13 и передайте в проверку нужный адрес. Для второй программы предел APP_LIMIT тоже свой: 0x08080000.</p>
+<h2 id="7-chastye-oshibki">7. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#7-chastye-oshibki">#</a></h2>
+<ul><li>
+<strong>CubeMX переписал </strong><code><strong>.ld</strong></code><strong>.</strong> Храните правки в git и сверяйте после генерации.
+</li><li>
+<strong>Область добавили, а FLASH не уменьшили.</strong> Программа вырастет и залезет на чужое место.
+</li><li>
+<strong>Забыли </strong><code><strong>KEEP</strong></code><strong> или </strong><code><strong>used</strong></code><strong>.</strong> Секция исчезла без предупреждений.
+</li><li>
+<strong>Правили не тот файл.</strong> В проекте может быть ещё <code>..._RAM.ld</code>. Какой используется, видно в <strong>MCU GCC Linker &gt; General</strong>.
+</li><li>
+<strong>Путь с пробелами в командной строке.</strong> Возьмите его в кавычки.
+</li></ul>
+<h2 id="8-chto-provereno">8. Что проверено<a aria-label="Ссылка на раздел" class="hl" href="#8-chto-provereno">#</a></h2>
+<p>Программа <code>06_linker_section</code> собрана с описанными правками, адрес и байты взяты из результата. Функция в RAM собрана, её адрес взят оттуда же. Скрипт в проверке был наш, с теми же секциями, что в стандартном файле ST. Пример для H743, команда <code>headless-build.bat</code> и <code>makefile.targets</code> взяты из руководств и не запускались. Загрузчик и программа для него запущены вместе в Renode, вывод взят оттуда. Вставка файла через <code>.incbin</code> собрана, байты в прошивке проверены. На плате ничего не проверялось.</p>
+<h2 id="9-chto-dalshe">9. Что дальше<a aria-label="Ссылка на раздел" class="hl" href="#9-chto-dalshe">#</a></h2>
+<p>Главы 10 и 11 это справочник по всем функциям CubeMX и CubeIDE. Дальше подходят:</p>
+<ul><li>
+<strong>08_Даташиты_и_оптимизация</strong>: свой драйвер по datasheet, как уменьшить и ускорить код.
+</li><li>
+<strong>04_FreeRTOS_и_Zephyr</strong>: каждой задаче свой стек, здесь пригодятся главы 5 и 9.
+</li><li>
+<strong>05_Готовые_проекты</strong>: большой проект по шагам.
+</li></ul>
+<h2 id="10-istochniki">10. Источники<a aria-label="Ссылка на раздел" class="hl" href="#10-istochniki">#</a></h2>
+<ul><li>
+ST, UM2609 Rev 18: скрипт компоновщика, стр. 63–81; сборка без окон, стр. 123; makefile.targets, стр. 125
+</li><li>
+ST, <code>startup_stm32f446xx.s</code>, репозиторий STMicroelectronics/cmsis_device_f4
+</li><li>
+ST, RM0390 Rev 9: организация Flash, глава 3; RM0433 Rev 9: память, раздел 2.3
+</li></ul>
+<footer class="lf"><button type="button" class="done" data-done="m06/9.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m06/8.html"><small>Назад</small>Частота и регистры на G071RB (64 МГц) и H743ZI2 (400 МГц)</a><a class="next" href="../m06/10.html"><small>Дальше</small>CubeMX целиком: каждая вкладка и каждая функция</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-chto-proishodit-do-main">1. Что происходит до main</a></li><li class="l2"><a href="#kod-zapuska-po-strokam">Код запуска по строкам</a></li><li class="l2"><a href="#pochemu-eto-vazhno-na-praktike">Почему это важно на практике</a></li><li class="l1"><a href="#2-kak-chitat-fayl-ld">2. Как читать файл .ld</a></li><li class="l2"><a href="#chto-delaet-komponovschik">Что делает компоновщик</a></li><li class="l2"><a href="#kak-prochitat-imya-iz-skripta-v-c">Как прочитать имя из скрипта в C</a></li><li class="l2"><a href="#proveryaem-rezultat-po-faylu-map">Проверяем результат по файлу .map</a></li><li class="l1"><a href="#3-praktika-versiya-proshivki-po-postoyannomu-adresu">3. Практика: версия прошивки по постоянному адресу</a></li><li class="l2"><a href="#razbor-zachem-kazhdoe-slovo">Разбор: зачем каждое слово</a></li><li class="l2"><a href="#fayl-vnutri-proshivki">Файл внутри прошивки</a></li><li class="l1"><a href="#4-funkciya-v-ram">4. Функция в RAM</a></li><li class="l2"><a href="#kogda-i-zachem-vypolnyat-kod-iz-ram">Когда и зачем выполнять код из RAM</a></li><li class="l2"><a href="#dannye-kotorye-perezhivayut-sbros">Данные, которые переживают сброс</a></li><li class="l2"><a href="#svoya-sekciya-s-nachalnymi-znacheniyami">Своя секция с начальными значениями</a></li><li class="l1"><a href="#4a-praktika-zagruzchik-i-programma">4а. Практика: загрузчик и программа</a></li><li class="l2"><a href="#shag-1-dva-fayla-ld">Шаг 1. Два файла .ld</a></li><li class="l2"><a href="#shag-2-zagruzchik">Шаг 2. Загрузчик</a></li><li class="l2"><a href="#shag-3-programma">Шаг 3. Программа</a></li><li class="l2"><a href="#shag-4-zapusk">Шаг 4. Запуск</a></li><li class="l2"><a href="#esli-ne-rabotaet">Если не работает</a></li><li class="l1"><a href="#5-sborka-iz-komandnoy-stroki">5. Сборка из командной строки</a></li><li class="l2"><a href="#svoe-deystvie-posle-sborki">Своё действие после сборки</a></li><li class="l2"><a href="#kody-vozvrata-i-proverka-v-github">Коды возврата и проверка в GitHub</a></li><li class="l2"><a href="#poleznye-komandy-dlya-gotovogo-elf">Полезные команды для готового .elf</a></li><li class="l1"><a href="#6-uprazhneniya">6. Упражнения</a></li><li class="l1"><a href="#7-chastye-oshibki">7. Частые ошибки</a></li><li class="l1"><a href="#8-chto-provereno">8. Что проверено</a></li><li class="l1"><a href="#9-chto-dalshe">9. Что дальше</a></li><li class="l1"><a href="#10-istochniki">10. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?66888b4e"></script>
+</body>
+</html>
