@@ -107,6 +107,7 @@ const rateText = d => { const r = CLOCK / d; return r >= 1e6 ? `${number(r / 1e6
 
 const canvas = $('plot'), g = canvas.getContext('2d');
 let frame = null, view = null, range = [-0.2, 0.2], levelShown = null;
+let goal = null, old = null;              // куда едет вид; прежняя картинка, пока она растворяется
 const PAD = { l: 62, r: 10, t: 14, b: 24 }, LANE = 26;
 
 function niceStep(span, parts) {
@@ -115,6 +116,40 @@ function niceStep(span, parts) {
 }
 
 const full = () => [-frame.trig / frame.rate, (frame.count - 1 - frame.trig) / frame.rate];
+
+// Плавный переход: step получает долю пути от 0 до 1. Новый переход с тем же именем отменяет прежний.
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), moves = {};
+function glide(name, ms, step) {
+  cancelAnimationFrame(moves[name]);
+  if (!ms || calm.matches) { step(1); return; }
+  const start = performance.now();
+  const next = now => {
+    const p = Math.min(1, Math.max(0, (now - start) / ms));
+    if (p < 1) moves[name] = requestAnimationFrame(next);
+    step(1 - (1 - p) ** 3);
+  };
+  moves[name] = requestAnimationFrame(next);
+}
+
+function setView(next, ms = 0) {
+  const was = view;
+  goal = next;
+  glide('view', ms, p => { view = p === 1 ? next : next.map((v, i) => was[i] + (v - was[i]) * p); draw(); });
+}
+
+function dissolve() {
+  if (!canvas.width || !canvas.height) return;
+  const was = document.createElement('canvas');
+  was.width = canvas.width; was.height = canvas.height;
+  was.getContext('2d').drawImage(canvas, 0, 0);
+  glide('old', 250, p => { old = p < 1 ? { was, alpha: 1 - p } : null; draw(); });
+}
+
+function settle() {                       // сразу в конец всех переходов
+  for (const name in moves) cancelAnimationFrame(moves[name]);
+  view = goal; old = null;
+  draw();
+}
 
 function draw() {
   const dpr = window.devicePixelRatio || 1, W = canvas.clientWidth, H = canvas.clientHeight;
@@ -184,18 +219,22 @@ function draw() {
   if (!frame.forced && X(0) >= PAD.l) {
     g.fillStyle = '#ff8a3d'; g.beginPath(); g.moveTo(X(0) - 5, 2); g.lineTo(X(0) + 5, 2); g.lineTo(X(0), 11); g.fill();
   }
+  if (old) { g.globalAlpha = old.alpha; g.drawImage(old.was, 0, 0, W, H); g.globalAlpha = 1; }
 }
 
-function zoom(k, px) {
+function zoom(k, px, ms) {
   if (!frame) return;
-  const [a, b] = full(), w = canvas.clientWidth - PAD.l - PAD.r, t = view[0] + (px - PAD.l) / w * (view[1] - view[0]);
-  const width = Math.min(b - a, Math.max(8 / frame.rate, (view[1] - view[0]) * k));
-  const from = Math.min(Math.max(a, t - (t - view[0]) * width / (view[1] - view[0])), b - width);
-  view = [from, from + width];
-  draw();
+  const [a, b] = full(), part = (px - PAD.l) / (canvas.clientWidth - PAD.l - PAD.r), t = view[0] + part * (view[1] - view[0]);
+  const width = Math.min(b - a, Math.max(8 / frame.rate, (goal[1] - goal[0]) * k));
+  const from = Math.min(Math.max(a, t - part * width), b - width);
+  setView([from, from + width], ms);
 }
 
-canvas.addEventListener('wheel', e => { e.preventDefault(); zoom(e.deltaY > 0 ? 1.25 : 0.8, e.offsetX); }, { passive: false });
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  const turn = e.deltaY * (e.deltaMode ? 33 : 1) / (e.ctrlKey ? 22 : 100);   // щелчок колеса 1, тачпад шлёт мелкие доли
+  zoom(1.25 ** Math.min(1, Math.max(-1, turn)), e.offsetX, 160);
+}, { passive: false });
 canvas.addEventListener('dblclick', showAll);
 const fingers = new Map();
 canvas.addEventListener('pointerdown', e => { fingers.set(e.pointerId, e.offsetX); canvas.setPointerCapture(e.pointerId); });
@@ -209,14 +248,13 @@ canvas.addEventListener('pointermove', e => {
   } else {
     const [a, b] = full(), width = view[1] - view[0];
     const from = Math.min(Math.max(a, view[0] - (now[0] - before[0]) / (canvas.clientWidth - PAD.l - PAD.r) * width), b - width);
-    view = [from, from + width];
-    draw();
+    setView([from, from + width]);
   }
 });
 for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, e => fingers.delete(e.pointerId));
 new ResizeObserver(draw).observe(canvas);
 
-function showAll() { if (frame) { view = full(); draw(); } }
+function showAll() { if (frame) setView(full(), 250); }
 
 // ---------- Показ кадра ----------
 
@@ -236,24 +274,39 @@ function showSwitches(sa, vdda) {
 
 function showFrame(f) {
   state.zeros[f.sa[2]] = f.zero;
-  const changed = showSwitches(f.sa, f.vdda);
+  const scale = range, changed = showSwitches(f.sa, f.vdda);
   const same = frame && frame.rate === f.rate && frame.trig === f.trig && frame.count === f.count;
   const first = !frame;
+  if (!same || range !== scale) dissolve();
   frame = f;
-  if (!same) view = full();
+  if (same) draw(); else setView(full());
   if (first) refresh();
-  draw();
   const m = f.volts && measure(f.volts, f.rate), quiet = !m || m.max - m.min < 24 * scaleOf(f.sa, f.vdda, f.zero).step;
-  $('freq').textContent = !quiet && m.freq ? freqText(m.freq) : '–';
-  $('period').textContent = !quiet && m.freq ? timeText(1 / m.freq) : '–';
-  $('duty').textContent = !quiet && m.freq ? (m.duty * 100).toLocaleString('ru', { maximumFractionDigits: 1 }) + ' %' : '–';
-  $('swing').textContent = m ? voltText(m.max - m.min) : '–';
-  $('mean').textContent = m ? voltText(m.mean) : '–';
-  $('rms').textContent = m ? voltText(m.rms) : '–';
+  readings = {
+    freq: !quiet && m.freq ? freqText(m.freq) : '–',
+    period: !quiet && m.freq ? timeText(1 / m.freq) : '–',
+    duty: !quiet && m.freq ? (m.duty * 100).toLocaleString('ru', { maximumFractionDigits: 1 }) + ' %' : '–',
+    swing: m ? voltText(m.max - m.min) : '–',
+    mean: m ? voltText(m.mean) : '–',
+    rms: m ? voltText(m.rms) : '–',
+  };
+  const wait = readingsAt + 250 - performance.now();
+  if (wait <= 0) showReadings(); else readingsTimer ||= setTimeout(showReadings, wait);
   if (changed && link?.config) link.config();                             // порог в вольтах тот же, код другой
 }
 
-function say(text, bad = false) { $('status').textContent = text; $('status').className = bad ? 'bad' : ''; }
+// Кадров много раз в секунду, а цифры меняем раз в 250 мс: иначе они мелькают и их не прочитать
+let readings = {}, readingsAt = 0, readingsTimer = 0;
+function showReadings() {
+  clearTimeout(readingsTimer);
+  readingsTimer = 0; readingsAt = performance.now();
+  for (const id in readings) $(id).textContent = readings[id];
+}
+
+function say(text, bad = false) {
+  if ($('status').textContent !== text) $('status').textContent = text;
+  $('status').className = bad ? 'bad' : '';
+}
 
 // ---------- Источники ----------
 
@@ -468,7 +521,7 @@ function save(blob, name) {
   a.href = URL.createObjectURL(blob); a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 }
-$('png').onclick = () => { draw(); canvas.toBlob(b => save(b, 'Осциллограмма.png')); };
+$('png').onclick = () => { settle(); canvas.toBlob(b => save(b, 'Осциллограмма.png')); };
 $('csv').onclick = () => {                              // тот же вид, что у программы: она такой файл откроет
   const n = v => String(+v.toPrecision(9)).replace('.', ','), f = frame;
   const rows = [`Отсчётов в секунду;${n(f.rate)};Запуск;${f.trig}`,

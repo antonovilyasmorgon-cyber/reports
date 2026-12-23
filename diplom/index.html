@@ -6,22 +6,51 @@
 <title>Осциллограф и логический анализатор</title>
 <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})();</script>
 <style>
-:root { color-scheme: light; --back: #ffffff; --panel: #f4f5f8; --line: #d5dae3; --text: #14213d; --soft: #5b6478; --blue: #14213d; --blue-ink: #ffffff; --btn: #ffffff; --orange: #b4480a; --head: #14213d; }
-[data-theme=dark] { color-scheme: dark; --back: #0e1320; --panel: #131a2b; --line: #263049; --text: #e8ecf5; --soft: #9aa5bb; --blue: #e8ecf5; --blue-ink: #0e1320; --btn: #171e30; --orange: #ff8a3d; --head: #e8ecf5; }
+/* плавный переход между главной и разделом, работает, если такая же строка есть на обеих страницах */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+/* цвета темы объявлены цветами: так браузер умеет плавно переводить один в другой */
+@property --back { syntax: "<color>"; inherits: true; initial-value: #14213d; }
+@property --panel { syntax: "<color>"; inherits: true; initial-value: #14213d; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: #14213d; }
+@property --text { syntax: "<color>"; inherits: true; initial-value: #14213d; }
+@property --soft { syntax: "<color>"; inherits: true; initial-value: #14213d; }
+@property --blue { syntax: "<color>"; inherits: true; initial-value: #14213d; }
+@property --blue-ink { syntax: "<color>"; inherits: true; initial-value: #14213d; }
+@property --blue-hover { syntax: "<color>"; inherits: true; initial-value: #14213d; }
+@property --btn { syntax: "<color>"; inherits: true; initial-value: #14213d; }
+@property --btn-hover { syntax: "<color>"; inherits: true; initial-value: #14213d; }
+@property --orange { syntax: "<color>"; inherits: true; initial-value: #14213d; }
+@property --head { syntax: "<color>"; inherits: true; initial-value: #14213d; }
+:root { color-scheme: light; --back: #ffffff; --panel: #f4f5f8; --line: #d5dae3; --text: #14213d; --soft: #5b6478; --blue: #14213d; --blue-ink: #ffffff; --blue-hover: #22325a; --btn: #ffffff; --btn-hover: #f4f5f8; --orange: #b4480a; --head: #14213d; }
+[data-theme=dark] { color-scheme: dark; --back: #0e1320; --panel: #131a2b; --line: #263049; --text: #e8ecf5; --soft: #9aa5bb; --blue: #e8ecf5; --blue-ink: #0e1320; --blue-hover: #ffffff; --btn: #171e30; --btn-hover: #222c45; --orange: #ff8a3d; --head: #e8ecf5; }
+/* смена темы: 0,45 с, как на главной и в курсах; остальные переходы на это время выключены */
+:root.theming { transition: .45s ease; transition-property: --back, --panel, --line, --text, --soft, --blue, --blue-ink, --blue-hover, --btn, --btn-hover, --orange, --head, color-scheme; transition-behavior: allow-discrete; }
+.theming :not(svg) { transition: none !important; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--back); color: var(--text); font: 15px/1.4 system-ui, "Segoe UI", Arial, sans-serif; }
 main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 12px; padding: 12px; min-height: calc(100vh - 57px); }
 .site { display: flex; align-items: center; justify-content: space-between; height: 57px; padding: 0 12px; border-bottom: 1px solid var(--line); }
 .site a { color: inherit; font-weight: 600; text-decoration: none; }
-.site button { border-radius: 99px; }
+.theme { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border-radius: 50%; background: none; }
+.theme svg { width: 18px; height: 18px; transition: transform .45s ease; }
+.theme:active svg { transform: rotate(40deg) scale(.9); }
+.theme .moon, [data-theme=dark] .theme .sun { display: none; }
+[data-theme=dark] .theme .moon { display: block; }
 #remote { display: none; } /* просмотр издалека: на этом хостинге нет PHP */
 h1 { font-size: 17px; margin: 0; flex: 1 1 260px; }
 .top, .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
 .left { display: flex; flex-direction: column; min-width: 0; }
-button, select, input { font: inherit; color: inherit; background: var(--btn); border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; min-height: 38px; }
-button { cursor: pointer; }
+button, select, input { font: inherit; color: inherit; background: var(--btn); border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; min-height: 38px; transition: background-color .15s ease, border-color .15s ease, opacity .2s ease, transform .15s ease; }
+button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 button.main { background: var(--blue); border-color: var(--blue); color: var(--blue-ink); }
+@media (hover: hover) {
+  button:enabled:hover, select:enabled:hover { background-color: var(--btn-hover); }
+  button.main:enabled:hover { background-color: var(--blue-hover); border-color: var(--blue-hover); }
+}
+button:enabled:not(.theme):active { transform: scale(.97); }
 button:disabled, select:disabled, input:disabled { opacity: .45; cursor: default; }
+.top button { animation: appear .25s ease; }
+@keyframes appear { from { opacity: 0; } }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
 canvas { width: 100%; flex: 1; min-height: 380px; height: 60vh; background: #10161b; border-radius: 6px; touch-action: pan-y; display: block; }
 #status { min-height: 22px; margin: 6px 2px 0; color: var(--soft); }
@@ -30,16 +59,21 @@ fieldset { border: 1px solid var(--line); border-radius: 8px; background: var(--
 legend { color: var(--head); font-weight: 600; padding: 0 4px; }
 dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; }
 dt { color: var(--soft); } dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+#device { margin-left: -24px; } /* длинное состояние остаётся в одной строке, панели при запуске не прыгают */
 label { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 8px; margin-top: 6px; color: var(--soft); }
 label > * { color: var(--text); width: 100%; }
 dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; width: min(360px, 92vw); }
 dialog::backdrop { background: #000a; }
 [hidden] { display: none !important; }
 @media (max-width: 820px) { main { grid-template-columns: minmax(0, 1fr); } canvas { height: 52vh; min-height: 320px; } }
+/* заголовок в своей строке там, где с кнопками он помещается не всегда */
+@media (max-width: 640px), (min-width: 821px) and (max-width: 980px) { h1 { flex-basis: 100%; } }
+@media (max-width: 380px) { #status { min-height: 42px; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
-<header class="site"><a href="../index.html">← На главную</a><button id="theme" type="button">Сменить тему</button></header>
+<header class="site"><a href="../index.html">← На главную</a><button class="theme" id="theme" type="button" aria-label="Сменить тему: светлая или тёмная" title="Светлая / тёмная тема"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></header>
 <main>
   <div class="left">
     <div class="top">
@@ -86,6 +120,21 @@ dialog::backdrop { background: #000a; }
   <div class="bar" style="margin-top:12px"><button class="main" value="ok">Смотреть</button><button value="">Отмена</button></div>
 </form></dialog>
 <script src="osc.js"></script>
-<script>document.getElementById('theme').onclick=function(){var r=document.documentElement,t=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}};</script>
+<script>
+(function () { // тема: выбор общий с главной и курсами
+  var r = document.documentElement, timer;
+  document.getElementById('theme').onclick = function () {
+    var t = r.dataset.theme === 'dark' ? 'light' : 'dark';
+    r.classList.add('theming');
+    r.dataset.theme = t;
+    try { localStorage.setItem('theme', t); } catch (e) {}
+    clearTimeout(timer);
+    timer = setTimeout(function () { r.classList.remove('theming'); }, 520);
+  };
+  addEventListener('pageshow', function (e) { // после «Назад» и «Вперёд» берём тему, выбранную на другой странице
+    try { var t = localStorage.getItem('theme'); if (e.persisted && t) r.dataset.theme = t; } catch (x) {}
+  });
+})();
+</script>
 </body>
 </html>
