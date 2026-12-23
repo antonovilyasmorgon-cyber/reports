@@ -6,6 +6,8 @@
     set: function (k, v) { try { localStorage.setItem('kurs:' + k, JSON.stringify(v)); } catch (e) { } }
   };
 
+  function el(t, c, x) { var e = d.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (t === 'button') e.type = 'button'; return e; }
+
   // тема: цвета перетекают плавно, выбор общий с основным сайтом (ключ theme)
   var html = d.documentElement, timer;
   $('[data-theme-toggle]').addEventListener('click', function () {
@@ -20,6 +22,48 @@
     var t; try { t = localStorage.getItem('theme'); } catch (x) { }
     if (e.persisted && t) html.dataset.theme = t;
   });
+
+  // вид текста: размер букв и шрифт. До показа страницы их ставит строка в <head>
+  var rd = $('.rd'), view = store.get('view', {}), book = false;
+  function option(box, key, title, list) {
+    var f = box.appendChild(el('fieldset')); f.appendChild(el('legend', '', title));
+    list.forEach(function (o) {
+      var l = f.appendChild(el('label')), i = l.appendChild(el('input'));
+      i.type = 'radio'; i.name = key; i.value = o[0]; i.checked = (view[key] || '') === o[0];
+      if (o[2]) i.setAttribute('aria-label', o[2]);
+      l.appendChild(el('span', key + '-' + (o[0] || 'm'), o[1]));
+    });
+    f.addEventListener('change', function (e) {
+      view[key] = e.target.value; store.set('view', view);
+      if (view[key]) html.dataset[key] = view[key]; else delete html.dataset[key];
+      wide();
+    });
+  }
+  if (rd) {
+    rd.addEventListener('toggle', function () {
+      if (!rd.open || book) return;
+      book = true; var b = rd.appendChild(el('div'));
+      option(b, 'size', 'Размер букв', [['s', 'А', 'мелкий'], ['', 'А', 'обычный'], ['l', 'А', 'крупный'], ['xl', 'А', 'очень крупный']]);
+      option(b, 'font', 'Шрифт текста', [['', 'Прямой'], ['book', 'Книжный']]);
+      option(b, 'code', 'Длинные строки кода', [['', 'Листать вбок'], ['wrap', 'Переносить']]);
+    });
+    d.addEventListener('click', function (e) { if (rd.open && !rd.contains(e.target)) rd.open = false; });
+    rd.addEventListener('keydown', function (e) { if (e.key === 'Escape') { rd.open = false; $('summary', rd).focus(); } });
+  }
+
+  // широкие таблицы: подсказка сверху, первый столбец остаётся на месте
+  function wide() {
+    var t = $$('.tw'), m = t.map(function (e) { var c = $('tr > *', e); return [e.scrollWidth - e.clientWidth, c ? c.offsetWidth : 0, e.clientWidth]; });
+    t.forEach(function (e, i) {
+      var w = m[i][0] > 6, h = e.previousElementSibling, on = h && h.classList.contains('swh');
+      e.classList.toggle('fix', w && m[i][1] < m[i][2] * .42);
+      if (w && !on) { h = el('p', 'swh', 'Листайте таблицу вбок'); h.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>'); e.before(h); }
+      else if (!w && on) h.remove();
+    });
+  }
+  var rs; wide();
+  addEventListener('resize', function () { clearTimeout(rs); rs = setTimeout(wide, 150); });
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(wide);
 
   // копирование
   function copyText(t) {
@@ -37,6 +81,15 @@
     var c = b.closest('.code');
     copyText(c.dataset.copy !== undefined ? c.dataset.copy : $('pre', c).textContent).then(function () { b.textContent = 'Скопировано'; }, function () { b.textContent = 'Не вышло'; })
       .then(function () { setTimeout(function () { b.textContent = 'Копировать'; }, 1600); });
+  });
+
+  // путь к папке с файлами урока на этом компьютере
+  d.addEventListener('click', function (e) {
+    var b = e.target.closest('.cpp'); if (!b) return;
+    var u = decodeURIComponent($('a', b.parentNode).href).replace(/^file:\/\/\/?/, '').replace(/\/$/, '');
+    if (/^[A-Z]:/i.test(u)) u = u.replace(/\//g, '\\'); else if (u[0] !== '/' && !/^https?:/.test(u)) u = '/' + u;
+    copyText(u).then(function () { b.textContent = 'Путь скопирован'; }, function () { b.textContent = 'Не вышло'; })
+      .then(function () { setTimeout(function () { b.textContent = 'Скопировать путь'; }, 1800); });
   });
 
   // пройденные уроки
@@ -85,15 +138,31 @@
   }
   if (links.length) { addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(spy); } }, { passive: true }); spy(); }
 
-  // увеличение картинок
-  var z;
+  // картинка крупно: на телефоне сразу увеличена до читаемых подписей, ещё нажатие показывает её целиком
+  var z, zi;
+  function grow(x, y) {       // x и y: доля ширины и высоты, куда нажали
+    var w = Math.min(zi.naturalWidth, Math.max(innerWidth * 2.4, 1100));
+    zi.style.width = w + 'px'; z.classList.add('full');
+    z.scrollLeft = x * w - innerWidth / 2; z.scrollTop = y * zi.offsetHeight - innerHeight / 2;
+  }
+  function shrink() { zi.style.width = ''; z.classList.remove('full'); }
+  function spot(e, im) { var r = im.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }
   d.addEventListener('click', function (e) {
     var im = e.target.closest('figure img, .card img'); if (!im) return;
     if (!z) {
-      z = d.createElement('dialog'); z.className = 'zoom'; z.setAttribute('aria-label', 'Картинка крупно'); z.innerHTML = '<img alt="">'; d.body.appendChild(z);
-      z.addEventListener('click', function () { z.close(); });
+      z = d.body.appendChild(el('dialog', 'zoom')); z.setAttribute('aria-label', 'Картинка крупно');
+      zi = z.appendChild(el('img')); z.appendChild(el('button', '', 'Закрыть'));
+      z.addEventListener('click', function (e) {
+        if (e.target !== zi) z.close(); else if (z.classList.contains('full')) shrink(); else if (zi.naturalWidth > zi.clientWidth * 1.15) grow.apply(null, spot(e, zi));
+      });
+      // «Назад» на телефоне закрывает картинку, а не страницу
+      addEventListener('popstate', function () { if (z.open) z.close(); });
+      z.addEventListener('close', function () { if (history.state && history.state.zoom) history.back(); });
     }
-    var i = $('img', z); i.src = im.src; i.alt = im.alt; z.showModal();
+    var at = spot(e, im);
+    zi.src = im.currentSrc || im.src; zi.alt = im.alt; shrink(); z.showModal(); z.scrollTo(0, 0);
+    try { history.pushState({ zoom: 1 }, ''); } catch (x) { }
+    if (innerWidth <= 860 && zi.naturalWidth > innerWidth * 1.3) grow(at[0], at[1]);
   });
 
   // поиск
@@ -105,7 +174,7 @@
       s.onload = function () {
         data = window.KURS_DATA;
         data.s.forEach(function (r) { r[4] = norm(r[3]); r[5] = norm(r[2]); });
-        data.p.forEach(function (p) { p[4] = norm(p[1]); });
+        data.p.forEach(function (p) { p[5] = p[4]; p[4] = norm(p[1]); });
         ok(data);
       };
       s.onerror = function () { wait = null; no(); }; d.head.appendChild(s);
@@ -128,11 +197,11 @@
         var t = ts[i], a = 0;
         if (r[5].indexOf(t) >= 0) a += 12;
         if (p[4].indexOf(t) >= 0) a += r[1] ? 3 : 14;
-        var x = r[4].indexOf(t); if (x >= 0) { a += 3; if (r[4].indexOf(t, x + 1) >= 0) a += 1; }
-        if (!a) return; sc += a;
+        var x = r[4].indexOf(t), n = 0; while (x >= 0 && n < 6) { n++; x = r[4].indexOf(t, x + 1); }
+        a += n && 2 + n; if (!a) return; sc += a;
       }
       if (ts.length > 1 && r[5].indexOf(full) >= 0) sc += 15; else if (ts.length > 1 && r[4].indexOf(full) >= 0) sc += 7;
-      if (p[3] === 'c') sc += 4;
+      if (p[3] === 'c') sc += 4; else if (p[5]) sc += (3 - p[5]) * 4;      // начальный уровень выше
       if (/источник|содержание/.test(r[5])) sc -= 8;
       res.push([sc, r, p]);
     });
@@ -187,6 +256,154 @@
       k = (k + (e.key === 'ArrowDown' ? 1 : -1) + hs.length) % hs.length; hs[k].classList.add('on'); hs[k].scrollIntoView({ block: 'nearest' });
     } else if (e.key === 'Enter' && hs.length && d.activeElement === inp) { e.preventDefault(); hs[Math.max(k, 0)].click(); }
   });
+
+  // задания с ответом на странице. Разметку делает quiz.py, ответы лежат в kurs:q
+  var saved = store.get('q', {}), sets = {}, qr = $('.qr'), hit = -1;
+  function plain(s) {
+    return s.toLowerCase().replace(/[’‘ʼ`´]/g, "'").replace(/[‐‑–—−]/g, '-').replace(/[µμ]/g, 'u').replace(/ω/g, 'ohm').replace(/ё/g, 'е')
+      .replace(/(\d),(\d)/g, '$1.$2').replace(/\s+/g, ' ').replace(/(\d) (?=\d{3}(\D|$))/g, '$1').replace(/(\d) (?=[a-zа-я°%])/g, '$1').replace(/ ?\/ ?/g, '/').trim().replace(/\s*[.!?;]+$/, '');
+  }
+  // «25», «25°», «25 градусов» и «25 °C» это один ответ. Ошибка только в известной другой единице: кОм вместо Ом
+  var UNITS = ' в мв мкв кв а ма мка на ом мом ком вт мвт квт ф мкф нф пф гн мгн мкгн гц кгц мгц ггц с мс мкс нс мин ч м мм см км г кг мг % °c °f к кбайт мбайт байт бит дб мач ач вч раз ';
+  function num(s) {
+    var m = /^([+-]? ?\d+(?:\.\d+)?)\s*([a-zа-я°%].*)?$/.exec(plain(s));
+    return m && [+m[1].replace(' ', ''), (m[2] || '').replace(/[\s·*.]/g, '').replace(/°с/, '°c').replace(/ohm$/, 'ом')];
+  }
+  function same(t, v) {
+    if (plain(t) === plain(v)) return true;
+    var a = num(t), b = num(v);
+    return !!a && !!b && a[0] === b[0] && (!a[1] || !b[1] || a[1] === b[1] || UNITS.indexOf(' ' + b[1] + ' ') < 0);
+  }
+  function fits(list, v) {        // среди верных есть и запись с единицей, и голое число: единицу сверяем с первой
+    var full = list.filter(function (t) { var n = num(t); return n && n[1]; });
+    return list.some(function (t) { var n = num(t); return n && !n[1] && full.length ? plain(t) === plain(v) || (num(v) || [])[1] === '' && same(t, v) : same(t, v); });
+  }
+  $$('.qz').forEach(function (z) {
+    var id = z.dataset.q, self = z.dataset.t === 'self', qs = $$('.q', z), sum = z.appendChild(el('div', 'qz-s')),
+      a = saved[id] && saved[id].v === z.dataset.v ? saved[id].a : [];
+    sum.setAttribute('role', 'status');
+    function right(q) { return q.dataset.r.split(' ').map(Number); }
+    function good(i) {        // верно ли отвечено на вопрос i, null: ответа ещё нет
+      var q = qs[i], v = a[i];
+      if (v == null) return null;
+      if (q.dataset.r) { var r = right(q); v = [].concat(v); return v.length === r.length && r.every(function (k) { return v.indexOf(k) >= 0; }); }
+      if (q.dataset.a) return fits(JSON.parse(q.dataset.a), v);
+      return v === 1;
+    }
+    function score() {
+      var r = { n: qs.length, left: 0, good: 0, bad: [] };
+      qs.forEach(function (q, i) { var g = good(i); if (g === null) r.left++; else if (g) r.good++; else r.bad.push(i + 1); });
+      return r;
+    }
+    function answer(i, v) { a[i] = v; saved[id] = { v: z.dataset.v, a: a }; store.set('q', saved); draw(i); total(); result(); }
+    function draw(i) {
+      var q = qs[i], g = good(i), has = g !== null, w = $('.q-w', q), f = $('.q-f', q), gap = $$('.gap', q), show = q.dataset.show, r, p;
+      q.classList.toggle('is-ok', g === true); q.classList.toggle('is-no', g === false);
+      if (q.dataset.r) {
+        r = right(q); p = has ? [].concat(a[i]) : [];
+        var bs = $$('.q-o button', q);
+        bs.forEach(function (b, k) {
+          b.className = !has ? '' : r.indexOf(k) >= 0 ? 'ok' : p.indexOf(k) >= 0 ? 'no' : 'off';
+          b.setAttribute('aria-pressed', p.indexOf(k) >= 0); b.setAttribute('aria-disabled', has);
+        });
+        if ($('.q-go', q)) { $('.q-go', q).hidden = has; $('.q-go', q).disabled = true; }
+        show = r.length === 1 ? bs[r[0]].textContent : '';
+      }
+      if (f) { var inp = $('input', f); inp.value = has ? a[i] : ''; inp.readOnly = has; $('button', f).hidden = has; }
+      if (w) { w.hidden = !has; $('b', w).textContent = g ? 'Верно.' : 'Неверно.' + (show && show.length < 31 ? ' Правильно: ' + show.replace(/\.$/, '') + '.' : ''); }
+      if (gap.length === 1) {      // верное слово встаёт на место пропуска
+        gap[0].innerHTML = has ? '' : '<span class="vh">пропуск</span>'; if (has) gap[0].textContent = show.replace(/^[–-]$/, '');
+        gap[0].classList.toggle('on', has); gap[0].hidden = has && !gap[0].textContent;
+      }
+      $$('.q-m button', q).forEach(function (b, k) { b.setAttribute('aria-pressed', has && a[i] === 1 - k); });
+      $$('.q-say', q).forEach(function (b) { b.hidden = !has; });
+    }
+    function total() {
+      var s = score(), n = s.n - s.left, b;
+      sum.textContent = ''; sum.hidden = !n; if (!n) return;
+      sum.appendChild(el('b', '', s.left ? 'Отвечено ' + n + ' из ' + s.n : (self ? 'Знаете ' : 'Верно ') + s.good + ' из ' + s.n));
+      if (!s.left && s.bad.length) sum.appendChild(el('span', '', (self ? 'Повторить вопросы: ' : 'Посмотрите ещё раз: ') + s.bad.join(', ')));
+      b = sum.appendChild(el('button', '', 'Начать заново'));
+      b.addEventListener('click', function () {
+        a = []; delete saved[id]; store.set('q', saved);
+        qs.forEach(function (q, i) { $$('.qa', q).forEach(function (x) { x.open = false; }); draw(i); });
+        total(); result(); z.scrollIntoView({ block: 'nearest' }); $('button,summary,input', z).focus({ preventScroll: true });
+      });
+      if (qr && !s.left) { b = sum.appendChild(el('a', '', 'К результату теста')); b.href = '#' + (qr.id = qr.id || 'itog'); }
+    }
+    sets[id] = score;
+    qs.forEach(function (q, i) {
+      var bs = $$('.q-o button', q), many = q.dataset.m !== undefined, go = $('.q-go', q), f = $('.q-f', q), qa = $('.qa > div', q);
+      var picked = function () { return bs.map(function (b, k) { return b.getAttribute('aria-pressed') === 'true' ? k : -1; }).filter(function (k) { return k >= 0; }); };
+      bs.forEach(function (b, k) {
+        b.addEventListener('click', function () {
+          if (a[i] != null) return;
+          if (!many) return answer(i, k);
+          b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); go.disabled = !picked().length;
+        });
+      });
+      if (go) go.addEventListener('click', function () { answer(i, picked()); });
+      if (f) f.addEventListener('submit', function (e) { e.preventDefault(); var v = $('input', f).value.trim(); if (v && a[i] == null) answer(i, v); });
+      if (qa) {
+        var m = qa.appendChild(el('p', 'q-m'));
+        (self ? ['Знаю', 'Повторить'] : ['Получилось', 'Не получилось']).forEach(function (t, k) { m.appendChild(el('button', '', t)).addEventListener('click', function () { answer(i, 1 - k); }); });
+      }
+      draw(i);
+    });
+    total();
+  });
+  // итог теста: какое правило подошло. Как только ответов хватает, показываем совет, остальные части можно не проходить
+  function result() {
+    if (!qr) return;
+    var parts = JSON.parse(qr.dataset.parts), rules = JSON.parse(qr.dataset.rules), wait = [], seen = {};
+    var fit = rules.some(function (r, i) {
+      var sum = 0; wait = [];
+      r.p.forEach(function (p) { var s = sets[parts[p]]; if (!s) return; s = s(); sum += s.good; seen[p] = s; if (s.left) wait.push(p); });
+      if (wait.length) return true;
+      if (r.lt === undefined && r.ge === undefined || sum < r.lt || sum >= r.ge) { hit = i; return true; }
+    });
+    var ready = fit && !wait.length, li = $$('li', qr), tr = [], t = qr.nextElementSibling;
+    if (!ready) hit = -1;
+    while (t && !t.classList.contains('tw') && !/^H\d$/.test(t.tagName)) t = t.nextElementSibling;
+    if (t && t.classList.contains('tw')) tr = $$('tbody tr', t);
+    li.forEach(function (e, i) { e.hidden = i !== hit; });
+    if (tr.length === li.length) tr.forEach(function (e, i) { e.classList.toggle('sel', i === hit); });
+    qr.classList.toggle('on', ready);
+    var name = function (p) { return p.length === 1 ? 'часть ' + p : '«' + p + '»'; };
+    $('p', qr).textContent = ready ? Object.keys(seen).map(function (p) { return name(p) + ': ' + seen[p].good + ' из ' + seen[p].n; }).join(', ').replace(/^./, function (c) { return c.toUpperCase(); }) + '.'
+      : 'Ваш результат появится здесь. Осталось ответить: ' + wait.map(name).join(', ') + '.';
+  }
+  result();
+  // подпись на кнопке «Показать ответ»
+  d.addEventListener('toggle', function (e) { var q = e.target; if (q.classList && q.classList.contains('qa')) $('summary', q).textContent = q.open ? 'Скрыть ответ' : 'Показать ответ'; }, true);
+
+  // слова и звуки, которые можно послушать: ссылка .say ведёт на запись, нажатие играет её на месте
+  var says = $$('.say'), au, now, queue = [], qb, slow = store.get('slow', false);
+  function hush() { queue = []; if (au) au.pause(); if (now) now.classList.remove('on'); now = null; if (qb) { qb.textContent = 'Слушать подряд'; qb.setAttribute('aria-pressed', false); qb = null; } }
+  function say(a, next) {
+    if (!au) au = new Audio();
+    if (now) now.classList.remove('on');
+    now = a; a.classList.add('on');
+    au.onended = function () { a.classList.remove('on'); if (next) setTimeout(function () { if (now === a) next(); }, 650); else now = null; };
+    au.onerror = function () { a.classList.remove('on'); a.classList.add('off'); a.title = 'Запись не открылась'; if (next) next(); };
+    au.src = a.getAttribute('href'); au.defaultPlaybackRate = au.playbackRate = slow ? .75 : 1;
+    var p = au.play(); if (p) p.catch(function () { });
+  }
+  function line() { var a = queue.shift(); if (!a) return hush(); a.scrollIntoView({ block: 'nearest' }); say(a, line); }
+  if (says.length) {
+    d.addEventListener('click', function (e) {
+      var a = e.target.closest('.say'); if (!a || e.ctrlKey || e.metaKey) return;
+      e.preventDefault(); var again = now === a && au && !au.paused; hush(); if (!again) say(a);
+    });
+    $$('.tw').forEach(function (t) {
+      var list = $$('.say', t); if (list.length < 4) return;
+      var bar = el('p', 'say-b'), b = bar.appendChild(el('button', '', 'Слушать подряд')), s = bar.appendChild(el('button', 'slow', 'Медленнее'));
+      b.addEventListener('click', function () { var mine = qb === b; hush(); if (mine) return; qb = b; b.textContent = 'Остановить'; b.setAttribute('aria-pressed', true); queue = list.slice(); line(); });
+      s.setAttribute('aria-pressed', slow);
+      s.addEventListener('click', function () { slow = !slow; store.set('slow', slow); $$('.say-b .slow').forEach(function (x) { x.setAttribute('aria-pressed', slow); }); if (au) au.playbackRate = slow ? .75 : 1; });
+      var h = t.previousElementSibling; (h && h.classList.contains('swh') ? h : t).before(bar);
+    });
+  }
 
   // шпаргалки
   var cf = $('[data-cheat-find]');

@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>11.6 Проверка деталей, часть 2: транзистор, стабилизатор, кварц, микросхема · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
-<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
-<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?7bdd9964">
+<link rel="stylesheet" href="../assets/web.css?7bdd9964">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="11.6 Проверка деталей, часть 2: транзистор, стабилизатор, кварц, микросхема">
 <a class="skip" href="#main">К содержанию</a>
@@ -18,97 +19,108 @@
 <button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
 </header>
 <div class="lay">
-<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
-<a class="mod" href="index.html">11 Измерения и ремонт</a><p>Уровень 1: основы</p><ol><li data-l="m11/1.html"><a href="../m11/1.html"><span>11.1</span>Безопасность и мультиметр: напряжение, сопротивление, прозвонка, ток</a></li><li data-l="m11/2.html"><a href="../m11/2.html"><span>11.2</span>Лабораторный блок питания: напряжение, ограничение тока, первое включение</a></li><li data-l="m11/3.html"><a href="../m11/3.html"><span>11.3</span>Проверка деталей, часть 1: резистор, конденсатор, катушка, предохранитель, диод, светодиод</a></li><li data-l="m11/4.html"><a href="../m11/4.html"><span>11.4</span>Пайка: выводные детали, SMD, снятие детали</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m11/5.html"><a href="../m11/5.html"><span>11.5</span>Осциллограф, часть 1: щуп, масштаб, синхронизация, земля щупа</a></li><li data-l="m11/6.html"><a href="../m11/6.html" aria-current="page"><span>11.6</span>Проверка деталей, часть 2: транзистор, стабилизатор, кварц, микросхема</a></li><li data-l="m11/7.html"><a href="../m11/7.html"><span>11.7</span>Логический анализатор: UART, I2C, SPI по байтам</a></li><li data-l="m11/8.html"><a href="../m11/8.html"><span>11.8</span>Осциллограф, часть 2: пульсации, редкий сбой, дребезг, фронты I2C</a></li><li data-l="m11/9.html"><a href="../m11/9.html"><span>11.9</span>Поиск неисправности на плате: порядок по шагам</a></li><li class="soon"><div><span>11.12</span>Рабочее место инженера: защита от статики, генератор сигналов, электронная нагрузка, тепловизор, измеритель LCR</div></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m11/10.html"><a href="../m11/10.html"><span>11.10</span>Сложные поломки: скрытое замыкание, сбой раз в час, перегрев, малые токи</a></li><li data-l="m11/11.html"><a href="../m11/11.html"><span>11.11</span>Большая практика: десять поломок на одной плате</a></li></ol></div></details></aside>
+<aside class="side" aria-label="Уроки модуля" style="--n:5"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">11 Измерения и ремонт</a><p>Уровень 1: основы</p><ol><li data-l="m11/1.html"><a href="../m11/1.html"><span>11.1</span>Безопасность и мультиметр: напряжение, сопротивление, прозвонка, ток</a></li><li data-l="m11/2.html"><a href="../m11/2.html"><span>11.2</span>Лабораторный блок питания: напряжение, ограничение тока, первое включение</a></li><li data-l="m11/3.html"><a href="../m11/3.html"><span>11.3</span>Проверка деталей, часть 1: резистор, конденсатор, катушка, предохранитель, диод, светодиод</a></li><li data-l="m11/4.html"><a href="../m11/4.html"><span>11.4</span>Пайка: выводные детали, SMD, снятие детали</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m11/5.html"><a href="../m11/5.html"><span>11.5</span>Осциллограф, часть 1: щуп, масштаб, синхронизация, земля щупа</a></li><li data-l="m11/6.html"><a href="../m11/6.html" aria-current="page"><span>11.6</span>Проверка деталей, часть 2: транзистор, стабилизатор, кварц, микросхема</a></li><li data-l="m11/7.html"><a href="../m11/7.html"><span>11.7</span>Логический анализатор: UART, I2C, SPI по байтам</a></li><li data-l="m11/8.html"><a href="../m11/8.html"><span>11.8</span>Осциллограф, часть 2: пульсации, редкий сбой, дребезг, фронты I2C</a></li><li data-l="m11/9.html"><a href="../m11/9.html"><span>11.9</span>Поиск неисправности на плате: порядок по шагам</a></li><li data-l="m11/12.html"><a href="../m11/12.html"><span>11.12</span>Рабочее место инженера: статика, генератор сигналов, тепловизор, LCR</a></li><li data-l="m11/13.html"><a href="../m11/13.html"><span>11.13</span>Электронная нагрузка своими руками: проверяем блок питания и аккумулятор</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m11/10.html"><a href="../m11/10.html"><span>11.10</span>Сложные поломки: скрытое замыкание, сбой раз в час, перегрев, малые токи</a></li><li data-l="m11/11.html"><a href="../m11/11.html"><span>11.11</span>Большая практика: десять поломок на одной плате</a></li></ol></div></details></aside>
 <main id="main"><article>
-<header class="lh"><p class="crumb"><a href="index.html">Измерения и ремонт</a><span>11.6</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>20 мин чтения</span></p>
-<h1>Проверка деталей, часть 2: транзистор, стабилизатор, кварц, микросхема</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Уроки <a href="../m11/2.html">11.2</a> (блок питания) и <a href="../m11/3.html">11.3</a> (диод и прозвонка)</dd></div><div><dt>Что вы сможете сделать</dt><dd>Проверить биполярный и полевой транзистор, стабилизатор и кварц, найти сгоревшую микросхему и сгоревшую ножку STM32</dd></div><div><dt>Что понадобится</dt><dd>Мультиметр с режимом диода, плата NUCLEO, транзистор 2N3904, резисторы 10 кОм и 330 Ом, красный светодиод, макетная плата, провода</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE. Раздел 8: что меняется для G071RB и H743ZI2</dd></div><div><dt>Что проверено</dt><dd>Прошивка собрана для трёх плат. Логика проверена на компьютере на 8 случаях с поломками. В симуляторе Renode на трёх платах получены оба ответа: «замкнуто» и «исправно» (подтяжки ножек пришлось имитировать, сам симулятор их не умеет). На настоящих платах не запускалась</dd></div></dl></header>
+<header class="lh"><div class="crumb"><a href="index.html">Измерения и ремонт</a><span>11.6</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>чтение 30 мин</span><span>практика 1 ч</span><span class="nob">можно без платы</span><details class="rd"><summary aria-label="Размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>Проверка деталей, часть 2: транзистор, стабилизатор, кварц, микросхема</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Уроки <a href="../m11/2.html">11.2</a> (блок питания) и <a href="../m11/3.html">11.3</a> (диод и прозвонка)</dd></div><div><dt>Что вы сможете сделать</dt><dd>Проверить биполярный и полевой транзистор, стабилизатор и кварц, найти сгоревшую микросхему и сгоревшую ножку STM32</dd></div><div><dt>Что понадобится</dt><dd>Мультиметр с режимом диода, плата NUCLEO, транзистор 2N3904, резисторы 10 кΩ и 330 Ω, красный светодиод, макетная плата, провода</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE. Раздел 8: что меняется для G071RB и H743ZI2</dd></div><div><dt>Практика</dt><dd>Около часа: транзистор 25 минут, ножки STM32 15 минут, карта диодов 20 минут</dd></div><div><dt>Что проверено</dt><dd>Прошивка собрана для трёх плат. Логика проверена на компьютере на 8 случаях с поломками. В симуляторе Renode на трёх платах проверены исправная плата, провод D4-GND и перемычка D5-D6: ответы такие же, как в уроке. На настоящих платах не запускалась</dd></div></dl><div class="fls"><a class="bt" href="../files/kurs-11.6.zip" download>Скачать файлы урока</a><small>ZIP, 37 КБ</small><p>Внутри: <code>Прошивки</code>, <code>board.c</code>, <code>board.h</code>, <code>host_test.c</code>, <code>main.c</code>, <code>pin_check.c</code>, <code>pin_check.h</code> и ещё 1. <span>Распаковывайте архивы в одну общую папку, например KURS на диске D: внутри те же пути, что в уроках.</span></p></div></header>
 <details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-glavnaya-mysl">1. Главная мысль</a></li><li class="l1"><a href="#2-bipolyarnyy-tranzistor">2. Биполярный транзистор</a></li><li class="l2"><a href="#2-1-shest-zamerov">2.1. Шесть замеров</a></li><li class="l2"><a href="#2-2-neizvestno-gde-kakoy-vyvod">2.2. Неизвестно, где какой вывод</a></li><li class="l2"><a href="#2-3-proverka-v-rabote">2.3. Проверка в работе</a></li><li class="l1"><a href="#3-polevoy-tranzistor-mosfet">3. Полевой транзистор (MOSFET)</a></li><li class="l1"><a href="#4-stabilizator">4. Стабилизатор</a></li><li class="l1"><a href="#5-kvarc">5. Кварц</a></li><li class="l1"><a href="#6-mikroshema">6. Микросхема</a></li><li class="l2"><a href="#6-1-gde-nozhka-1">6.1. Где ножка 1</a></li><li class="l2"><a href="#6-2-pyat-voprosov-po-poryadku">6.2. Пять вопросов по порядку</a></li><li class="l2"><a href="#6-3-zaschitnye-diody-nozhek">6.3. Защитные диоды ножек</a></li><li class="l1"><a href="#7-proshivka-proverka-nozhek-stm32">7. Прошивка: проверка ножек STM32</a></li><li class="l2"><a href="#7-1-kak-eto-rabotaet">7.1. Как это работает</a></li><li class="l1"><a href="#8-drugie-platy">8. Другие платы</a></li><li class="l1"><a href="#9-praktika">9. Практика</a></li><li class="l1"><a href="#10-chastye-oshibki">10. Частые ошибки</a></li><li class="l1"><a href="#11-istochniki">11. Источники</a></li></ol></details>
 <h2 id="1-glavnaya-mysl"><span id="b-s1"></span>1. Главная мысль<a aria-label="Ссылка на раздел" class="hl" href="#1-glavnaya-mysl">#</a></h2>
-<p>В прошлой части детали были простые: у резистора и диода два вывода. Здесь выводов три, восемь или сто. Проверить такую деталь полностью мультиметром нельзя. Зато можно быстро найти <strong>грубую поломку</strong>, а она встречается чаще всего: два вывода замкнуты или цепь оборвана.</p>
-<p class="tcap">Таблица 11.6.1. Что реально проверить</p>
+<p>В прошлой части детали были простые: у резистора и диода два вывода. Здесь выводов три, восемь или сто. Проверить такую деталь полностью мультиметром нельзя. Зато можно быстро найти <strong>грубую поломку</strong>, а она встречается чаще всего: два вывода замкнуты или цепь оборвана.</p>
+<p class="tcap"><b>Таблица 11.6.1.</b> Что реально проверить</p>
 <div class="tw"><table><thead><tr><th>Деталь</th><th>Чем проверяем</th><th>Чего так не узнать</th></tr></thead><tbody><tr><td>Биполярный транзистор</td><td>Режим диода, потом простая схема</td><td>Как он работает на большом токе</td></tr><tr><td>Полевой транзистор</td><td>Режим диода с зарядом затвора</td><td>Сопротивление открытого канала</td></tr><tr><td>Стабилизатор</td><td>Напряжение на входе и выходе под нагрузкой</td><td>Помехи, для них осциллограф</td></tr><tr><td>Кварц</td><td>Сигнал на осциллографе через MCO</td><td>Точность без частотомера</td></tr><tr><td>Микросхема</td><td>Питание, нагрев, защитные диоды ножек</td><td>Правильность всей работы</td></tr></tbody></table></div>
-<aside class="co co-warn"><p class="co-t">Осторожно. До замеров</p><p>В режимах диода и Ω питание снято, конденсаторы разряжены. Напряжение меряют только под питанием и только в режиме V.</p></aside>
+<aside class="co co-warn"><p class="co-t">Осторожно. До замеров</p><p>В режимах диода и Ω питание снято, конденсаторы разряжены. Напряжение меряют только под питанием и только в режиме V.</p></aside>
 <h2 id="2-bipolyarnyy-tranzistor"><span id="b-s2"></span>2. Биполярный транзистор<a aria-label="Ссылка на раздел" class="hl" href="#2-bipolyarnyy-tranzistor">#</a></h2>
-<figure id="p-2256cdcc"><img alt="Транзистор 2N2222 и его обозначение" decoding="async" height="662" loading="lazy" src="../img/2256cdccb45f67.webp" style="max-width:min(100%,453px)" width="942"/><figcaption>Рис. 11.6.1. Транзистор 2N2222 и его обозначение<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/transistors" rel="noopener noreferrer" target="_blank">SparkFun, Transistors</a>, CC BY-SA 4.0</figcaption></figure>
-<p>Три вывода: <strong>база (B)</strong>, <strong>коллектор (C)</strong>, <strong>эмиттер (E)</strong>. Маленький ток через базу открывает большой ток от коллектора к эмиттеру.</p>
-<figure id="p-bbecd4b4"><img alt="Обозначения NPN и PNP" decoding="async" height="541" loading="lazy" src="../img/bbecd4b421faf9.webp" style="max-width:min(100%,408px)" width="1208"/><figcaption>Рис. 11.6.2. Обозначения NPN и PNP<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/transistors" rel="noopener noreferrer" target="_blank">SparkFun, Transistors</a>, CC BY-SA 4.0</figcaption></figure>
-<p>Для мультиметра транзистор выглядит как два диода с общей точкой в базе.</p>
-<figure id="p-50e06d02"><img alt="Транзистор как два диода" decoding="async" height="539" loading="lazy" src="../img/50e06d02bf83e5.webp" style="max-width:min(100%,430px)" width="1104"/><figcaption>Рис. 11.6.3. Транзистор как два диода<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/transistors" rel="noopener noreferrer" target="_blank">SparkFun, Transistors</a>, CC BY-SA 4.0</figcaption></figure>
-<aside class="co co-note"><p class="co-t">К сведению. Это только для проверки</p><p>Два отдельных диода транзистором не станут. Усиление появляется, потому что база очень тонкая и общая для обоих переходов.</p></aside>
+<figure id="p-2256cdcc"><img alt="Транзистор 2N2222 и его обозначение" decoding="async" height="662" loading="lazy" src="../img/2256cdccb45f67.webp" style="max-width:min(100%,453px)" width="942"/><figcaption><b>Рис. 11.6.1.</b> Транзистор 2N2222 и его обозначение<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/transistors" rel="noopener noreferrer" target="_blank">SparkFun, Transistors</a>, CC BY-SA 4.0</figcaption></figure>
+<p>Три вывода: <strong>база (B)</strong>, <strong>коллектор (C)</strong>, <strong>эмиттер (E)</strong>. Маленький ток через базу открывает большой ток от коллектора к эмиттеру.</p>
+<figure id="p-bbecd4b4"><img alt="Обозначения NPN и PNP" decoding="async" height="541" loading="lazy" src="../img/bbecd4b421faf9.webp" style="max-width:min(100%,408px)" width="1208"/><figcaption><b>Рис. 11.6.2.</b> Обозначения NPN и PNP<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/transistors" rel="noopener noreferrer" target="_blank">SparkFun, Transistors</a>, CC BY-SA 4.0</figcaption></figure>
+<p>Для мультиметра транзистор выглядит как два диода с общей точкой в базе.</p>
+<figure id="p-50e06d02"><img alt="Транзистор как два диода" decoding="async" height="539" loading="lazy" src="../img/50e06d02bf83e5.webp" style="max-width:min(100%,430px)" width="1104"/><figcaption><b>Рис. 11.6.3.</b> Транзистор как два диода<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/transistors" rel="noopener noreferrer" target="_blank">SparkFun, Transistors</a>, CC BY-SA 4.0</figcaption></figure>
+<aside class="co co-note"><p class="co-t">К сведению. Это только для проверки</p><p>Два отдельных диода транзистором не станут. Усиление появляется, потому что база очень тонкая и общая для обоих переходов.</p></aside>
 <h3 id="2-1-shest-zamerov">2.1. Шесть замеров<a aria-label="Ссылка на раздел" class="hl" href="#2-1-shest-zamerov">#</a></h3>
+<aside class="co co-note"><p class="co-t">К сведению. Если платы нет</p><p><strong>Сейчас.</strong> Мультиметром делаются разделы 2.1, 2.2, 3 и 6.3. Транзистор и ненужную плату возьмите из сломанного устройства на батарейках. Устройства, которые включались прямо в розетку, не разбирайте: внутри бывают заряженные конденсаторы. Схему из раздела 2.3 соберите от двух батареек AA: их плюс вместо 3V3, минус вместо GND. Мультиметра нет: сделайте задание 4, там уже готовые замеры.</p>
+<p><strong>Запустить.</strong> Раздел 7 и задание 2 идут и без платы. Перетащите <code>F446RE_pin_check.bin</code> на файл <code>F446RE.bat</code> в папке <code>Плата_на_экране</code> (урок 1.9 <small class="soon-m">готовится</small>). В браузере откроется рисунок платы.</p>
+<p><strong>Нажать и ввести.</strong> Нажмите на рисунке B1. Потом соедините проводом D4 и GND и снова нажмите B1. Уберите провод, поставьте перемычку между D5 и D6, ещё раз B1.</p>
+<p><strong>Увидеть.</strong> Сначала все ножки <code>OK</code>, потом те строки, которые показаны в ответе к заданию 2.</p>
+<p><strong>Только на плате.</strong> Раздел 5 и задание 3.</p>
+<p>Из деталей первыми купите десяток 2N3904, набор резисторов, светодиоды и макетную плату.</p></aside>
 <p>Режим диода. Деталь отпаяна.</p>
-<p class="tcap">Таблица 11.6.2. Исправный NPN</p>
-<div class="tw"><table><thead><tr><th>Красный</th><th>Чёрный</th><th>Ждём</th><th>Если иначе</th></tr></thead><tbody><tr><td>B</td><td>E</td><td>0,6-0,75 В</td><td>0: пробит, <code>OL</code>: обрыв</td></tr><tr><td>B</td><td>C</td><td>0,6-0,75 В, чуть меньше</td><td>0: пробит, <code>OL</code>: обрыв</td></tr><tr><td>E</td><td>B</td><td><code>OL</code></td><td>Число: пробит</td></tr><tr><td>C</td><td>B</td><td><code>OL</code></td><td>Число: пробит</td></tr><tr><td>C</td><td>E</td><td><code>OL</code></td><td>Около 0: пробит, самая частая поломка</td></tr><tr><td>E</td><td>C</td><td><code>OL</code></td><td>Около 0: пробит</td></tr></tbody></table></div>
+<p class="tcap"><b>Таблица 11.6.2.</b> Исправный NPN</p>
+<div class="tw"><table><thead><tr><th>Красный</th><th>Чёрный</th><th>Ждём</th><th>Если иначе</th></tr></thead><tbody><tr><td>B</td><td>E</td><td>0,6-0,75 В</td><td>0: пробит, <code>OL</code>: обрыв</td></tr><tr><td>B</td><td>C</td><td>0,6-0,75 В, чуть меньше</td><td>0: пробит, <code>OL</code>: обрыв</td></tr><tr><td>E</td><td>B</td><td><code>OL</code></td><td>Число: пробит</td></tr><tr><td>C</td><td>B</td><td><code>OL</code></td><td>Число: пробит</td></tr><tr><td>C</td><td>E</td><td><code>OL</code></td><td>Около 0: пробит, самая частая поломка</td></tr><tr><td>E</td><td>C</td><td><code>OL</code></td><td>Около 0: пробит</td></tr></tbody></table></div>
 <p>Для <strong>PNP</strong> всё так же, но щупы наоборот: диоды видны, когда на базе <strong>чёрный</strong> щуп.</p>
 <h3 id="2-2-neizvestno-gde-kakoy-vyvod">2.2. Неизвестно, где какой вывод<a aria-label="Ссылка на раздел" class="hl" href="#2-2-neizvestno-gde-kakoy-vyvod">#</a></h3>
 <ol><li>
-Найти вывод, который даёт 0,6-0,75 В с двумя другими. Это база.
+Найти вывод, который даёт 0,6-0,75 В с двумя другими. Это база.
 </li><li>
 На базе красный щуп: NPN. Чёрный: PNP.
 </li><li>
-Из двух показаний чуть <strong>большее</strong> обычно у эмиттера.
+Из двух показаний чуть <strong>большее</strong> обычно у эмиттера.
 </li><li>
 Проверить себя по описанию детали.
 </li></ol>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Верить памяти</p><p>У 2N3904 выводы, если смотреть на плоскую сторону, идут E, B, C. У P2N2222A с фотографии выше порядок другой, C, B, E. Корпус одинаковый. Всегда открывайте описание именно своей детали.</p></aside>
-<h3 id="2-3-proverka-v-rabote">2.3. Проверка в работе<a aria-label="Ссылка на раздел" class="hl" href="#2-3-proverka-v-rabote">#</a></h3>
-<p>Два диода могут быть целы, а усиления нет. Поэтому последняя проверка делается под питанием, в самой простой схеме.</p>
-<figure><img alt="Схема: светодиод включается через транзистор" decoding="async" height="760" loading="lazy" src="../img/f71e1181f72a32.webp" style="max-width:min(100%,589px)" width="1786"/><figcaption>Рис. 11.6.4. Схема: светодиод включается через транзистор</figcaption></figure>
-<p class="tcap">Таблица 11.6.3. Соединения</p>
-<div class="tw"><table><thead><tr><th>От</th><th>Через</th><th>Куда</th></tr></thead><tbody><tr><td>3V3 платы</td><td>Резистор 330 Ω</td><td>Длинная ножка светодиода</td></tr><tr><td>Короткая ножка светодиода</td><td>Напрямую</td><td>C транзистора</td></tr><tr><td>E транзистора</td><td>Напрямую</td><td>GND платы</td></tr><tr><td>B транзистора</td><td>Резистор 10 кΩ</td><td>Свободный провод</td></tr></tbody></table></div>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Верить памяти</p><p>У 2N3904 выводы, если смотреть на плоскую сторону, идут E, B, C. У P2N2222A с рис. 11.6.1 порядок другой, C, B, E. Корпус одинаковый. Всегда открывайте описание именно своей детали.</p></aside>
+<figure id="p-ad24eb7d"><img alt="Четыре разные детали, а корпус почти один. 1: транзистор NPN. 2: транзистор PNP. 3: полевой транзистор. 4: стабилизатор. Различает их только надпись" data-kind="jpg" decoding="async" height="1232" loading="lazy" src="../img/ad24eb7d4f734c.webp" style="max-width:min(100%,657px)" width="1612"/><figcaption><b>Рис. 11.6.4.</b> Четыре разные детали, а корпус почти один. 1: транзистор NPN. 2: транзистор PNP. 3: полевой транзистор. 4: стабилизатор. Различает их только надпись<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/discrete-semiconductor-kit-identification-guide" rel="noopener noreferrer" target="_blank">SparkFun, Discrete Semiconductor Kit, четыре снимка сведены в один</a>, CC BY-SA 4.0</figcaption></figure>
+<p>Подписи английские: emitter это эмиттер, base база, collector коллектор, source исток, drain сток, gate затвор. У стабилизатора input вход, output выход, adjust подстройка.</p>
+<h3 id="2-3-proverka-v-rabote">2.3. Проверка в работе<a aria-label="Ссылка на раздел" class="hl" href="#2-3-proverka-v-rabote">#</a></h3>
+<p>Два диода могут быть целы, а усиления нет. Поэтому последняя проверка делается под питанием, в самой простой схеме.</p>
+<figure><img alt="Схема: светодиод включается через транзистор" decoding="async" height="660" loading="lazy" src="../img/11f73d5cee9629.webp" style="max-width:min(100%,589px)" width="1551"/><figcaption><b>Рис. 11.6.5.</b> Схема: светодиод включается через транзистор</figcaption></figure>
+<p class="tcap"><b>Таблица 11.6.3.</b> Соединения</p>
+<div class="tw"><table><thead><tr><th>От</th><th>Через</th><th>Куда</th></tr></thead><tbody><tr><td>3V3 платы</td><td>Резистор 330 Ω</td><td>Длинная ножка светодиода</td></tr><tr><td>Короткая ножка светодиода</td><td>Напрямую</td><td>C транзистора</td></tr><tr><td>E транзистора</td><td>Напрямую</td><td>GND платы</td></tr><tr><td>B транзистора</td><td>Резистор 10 кΩ</td><td>Свободный провод</td></tr></tbody></table></div>
 <ol><li>
-Собрать без USB, проверить прозвонкой, что 3V3 и GND не замкнуты.
+Собрать без USB, проверить прозвонкой, что 3V3 и GND не замкнуты.
 </li><li>
 Подключить USB. Провод на <strong>GND</strong>: светодиод не горит.
 </li><li>
 Провод на <strong>3V3</strong>: светодиод горит.
 </li><li>
-Измерить напряжение между C и E. У открытого 2N3904 оно должно быть небольшим, по описанию не больше 0,2 В при токе 10 мА.
+Измерить напряжение между C и E. У открытого 2N3904 оно должно быть небольшим, по описанию не больше 0,2 В при токе 10 мА.
 </li></ol>
-<p>Ток базы здесь (3,3 − 0,7) / 10 000 = 0,26 мА, а через светодиод идёт около 4 мА. Маленький ток управляет током в 15 раз больше.</p>
-<p class="tcap">Таблица 11.6.4. Что означает результат</p>
+<p>Ток базы здесь (3,3 − 0,7) / 10 000 = 0,26 мА, а через светодиод идёт около 4 мА. Маленький ток управляет током в 15 раз больше.</p>
+<p class="tcap"><b>Таблица 11.6.4.</b> Что означает результат</p>
 <div class="tw"><table><thead><tr><th>Провод на GND</th><th>Провод на 3V3</th><th>Вывод</th></tr></thead><tbody><tr><td>Не горит</td><td>Горит</td><td>Исправен</td></tr><tr><td>Горит</td><td>Горит</td><td>C и E пробиты</td></tr><tr><td>Не горит</td><td>Не горит</td><td>Обрыв, перепутаны выводы или светодиод наоборот</td></tr></tbody></table></div>
 <h2 id="3-polevoy-tranzistor-mosfet"><span id="b-s6"></span>3. Полевой транзистор (MOSFET)<a aria-label="Ссылка на раздел" class="hl" href="#3-polevoy-tranzistor-mosfet">#</a></h2>
-<p>Выводы: <strong>затвор (G)</strong>, <strong>сток (D)</strong>, <strong>исток (S)</strong>. Им управляет не ток, а <strong>напряжение</strong> на затворе. Затвор это крошечный конденсатор: зарядили, и транзистор остаётся открытым, даже когда щуп убран. На этом и построена проверка.</p>
-<p>Внутри между S и D всегда есть диод. Это не поломка, а часть устройства.</p>
-<figure><img alt="N-канальный MOSFET: пять шагов в режиме диода" decoding="async" height="709" loading="lazy" src="../img/f9fb8c1576df6b.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 11.6.5. N-канальный MOSFET: пять шагов в режиме диода</figcaption></figure>
+<p>Выводы: <strong>затвор (G)</strong>, <strong>сток (D)</strong>, <strong>исток (S)</strong>. Им управляет не ток, а <strong>напряжение</strong> на затворе. Затвор это крошечный конденсатор: зарядили, и транзистор остаётся открытым, даже когда щуп убран. На этом и построена проверка.</p>
+<p>Внутри между S и D всегда есть диод. Это не поломка, а часть устройства.</p>
+<figure><img alt="N-канальный MOSFET: пять шагов в режиме диода" decoding="async" height="643" loading="lazy" src="../img/e24c9b6411069c.webp" style="max-width:min(100%,748px)" width="1633"/><figcaption><b>Рис. 11.6.6.</b> N-канальный MOSFET: пять шагов в режиме диода</figcaption></figure>
 <ol><li>
 Красный на S, чёрный коснуться G. Затвор разряжен.
 </li><li>
 Красный на D, чёрный на S: <code>OL</code>.
 </li><li>
-Красный на S, чёрный на D: примерно 0,4-0,7 В. Это внутренний диод.
+Красный на S, чёрный на D: примерно 0,4-0,7 В. Это внутренний диод.
 </li><li>
 Чёрный держать на S, красным коснуться G. Затвор заряжен.
 </li><li>
-Красный на D, чёрный на S: теперь показание близко к нулю или заметно меньше, чем было.
+Красный на D, чёрный на S: теперь показание близко к нулю или заметно меньше, чем было.
 </li></ol>
-<p>Между G и S, а также между G и D в обе стороны должно быть <code>OL</code>.</p>
-<p class="tcap">Таблица 11.6.5. Поломки MOSFET</p>
+<p>Между G и S, а также между G и D в обе стороны должно быть <code>OL</code>.</p>
+<p class="tcap"><b>Таблица 11.6.5.</b> Поломки MOSFET</p>
 <div class="tw"><table><thead><tr><th>Показание</th><th>Вывод</th></tr></thead><tbody><tr><td>D и S: около 0 всегда, даже после разряда затвора</td><td>Пробит, самая частая поломка</td></tr><tr><td>G и S: число или писк</td><td>Пробит затвор</td></tr><tr><td>Шаг 5 даёт <code>OL</code></td><td>Возможно, исправен. Мультиметру может не хватать напряжения, чтобы открыть затвор</td></tr></tbody></table></div>
-<aside class="co co-tip"><p class="co-t">Совет. Последняя строка важна</p><p>В режиме диода мультиметр выдаёт обычно около 2-3 В, а многим MOSFET нужно 4 В и больше. Проверьте такой транзистор в схеме, прежде чем выбрасывать.</p></aside>
-<aside class="co co-warn"><p class="co-t">Осторожно. Затвор боится статики</p><p>Не трогайте его пальцем. Сначала коснитесь заземлённого корпуса, транзистор берите за корпус. На DigiKey советуют то же: разряд с пальца может пробить тонкий слой под затвором.</p></aside>
-<p>Распиновка корпуса TO-220 чаще всего G, D, S, металлическая спинка соединена с D. Но и это проверяют по описанию.</p>
+<aside class="co co-tip"><p class="co-t">Совет. Последняя строка важна</p><p>В режиме диода мультиметр выдаёт обычно около 2-3 В, а многим MOSFET нужно 4 В и больше. Проверьте такой транзистор в схеме, прежде чем выбрасывать.</p></aside>
+<aside class="co co-warn"><p class="co-t">Осторожно. Затвор боится статики</p><p>Не трогайте его пальцем. Сначала коснитесь заземлённого корпуса, транзистор берите за корпус. На DigiKey советуют то же: разряд с пальца может пробить тонкий слой под затвором.</p></aside>
+<p>Распиновка корпуса TO-220 чаще всего G, D, S, металлическая спинка соединена с D. Но и это проверяют по описанию.</p>
+<figure id="p-96e2538a"><img alt="IRLB8721 в корпусе TO-220. Лицом к надписи слева направо G, D, S, металл с отверстием это D" data-kind="jpg" decoding="async" height="626" loading="lazy" src="../img/96e2538ad99bff.webp" style="max-width:min(100%,430px)" width="1024"/><figcaption><b>Рис. 11.6.7.</b> IRLB8721 в корпусе TO-220. Лицом к надписи слева направо G, D, S, металл с отверстием это D<br/>Источник: <a href="https://learn.adafruit.com/assets/16242" rel="noopener noreferrer" target="_blank">Bill Earl, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
 <h2 id="4-stabilizator"><span id="b-s7"></span>4. Стабилизатор<a aria-label="Ссылка на раздел" class="hl" href="#4-stabilizator">#</a></h2>
-<p>Он делает из 5 В ровные 3,3 В. Проверяют его под питанием двумя замерами.</p>
-<figure><img alt="Два замера стабилизатора" decoding="async" height="703" loading="lazy" src="../img/56fc1fb4937cbf.webp" style="max-width:min(100%,634px)" width="1786"/><figcaption>Рис. 11.6.6. Два замера стабилизатора</figcaption></figure>
-<p class="tcap">Таблица 11.6.6. Что говорят два замера</p>
-<div class="tw"><table><thead><tr><th>Вход</th><th>Выход</th><th>Вероятная причина</th><th>Следующий шаг</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>Питание не пришло</td><td>Искать раньше: разъём, предохранитель, диод</td></tr><tr><td>5 В</td><td>3,3 В</td><td>Исправен</td><td>Искать дальше по схеме</td></tr><tr><td>5 В</td><td>0 В</td><td>Замыкание на выходе, вход EN выключен или стабилизатор сгорел</td><td>Снять питание, измерить Ω выход-GND</td></tr><tr><td>5 В</td><td>5 В</td><td>Пробит насквозь</td><td>Заменить. Проверить всё, что питалось от 3,3 В</td></tr><tr><td>5 В</td><td>1-3 В, греется</td><td>Перегрузка</td><td>Отключать потребителей по очереди</td></tr><tr><td>4 В</td><td>2,9 В</td><td>Входа не хватает</td><td>Проверить источник</td></tr></tbody></table></div>
-<p>Последняя строка про <strong>падение</strong>: стабилизатору нужен запас между входом и выходом. У LD1117 по описанию это около 1,05 В при токе 0,5 А. Из 4,0 В он 3,3 В не сделает, и это не поломка.</p>
+<p>Он делает из 5 В ровные 3,3 В. Проверяют его под питанием двумя замерами.</p>
+<figure><img alt="Два замера стабилизатора" decoding="async" height="610" loading="lazy" src="../img/39cd97922579be.webp" style="max-width:min(100%,634px)" width="1551"/><figcaption><b>Рис. 11.6.8.</b> Два замера стабилизатора</figcaption></figure>
+<p class="tcap"><b>Таблица 11.6.6.</b> Что говорят два замера</p>
+<div class="tw"><table><thead><tr><th>Вход</th><th>Выход</th><th>Вероятная причина</th><th>Следующий шаг</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>Питание не пришло</td><td>Искать раньше: разъём, предохранитель, диод</td></tr><tr><td>5 В</td><td>3,3 В</td><td>Исправен</td><td>Искать дальше по схеме</td></tr><tr><td>5 В</td><td>0 В</td><td>Замыкание на выходе, вход EN выключен или стабилизатор сгорел</td><td>Снять питание, измерить Ω выход-GND</td></tr><tr><td>5 В</td><td>5 В</td><td>Пробит насквозь</td><td>Заменить. Проверить всё, что питалось от 3,3 В</td></tr><tr><td>5 В</td><td>1-3 В, греется</td><td>Перегрузка</td><td>Отключать потребителей по очереди</td></tr><tr><td>4 В</td><td>2,9 В</td><td>Входа не хватает</td><td>Проверить источник</td></tr></tbody></table></div>
+<p>Последняя строка про <strong>падение</strong>: стабилизатору нужен запас между входом и выходом. У LD1117 по описанию это около 1,05 В при токе 0,5 А. Из 4,0 В он 3,3 В не сделает, и это не поломка.</p>
+<p>Горячий тоже не значит сломанный. Стабилизатор превращает лишнее напряжение в тепло: <strong>мощность = (вход − выход) × ток</strong>. На рис. 11.6.9 стабилизатор 7805 получает 12 В, выдаёт 5 В и ток 0,2 А: (12 − 5) × 0,2 = 1,4 Вт. Он исправен.</p>
+<figure id="p-a7d48c42"><img alt="Стабилизатор 7805 глазами тепловизора. Слева без радиатора 98 °C, справа с радиатором 54 °C, ток тот же" data-kind="jpg" decoding="async" height="480" loading="lazy" src="../img/a7d48c4217f7f7.webp" style="max-width:min(100%,634px)" width="1292"/><figcaption><b>Рис. 11.6.9.</b> Стабилизатор 7805 глазами тепловизора. Слева без радиатора 98 °C, справа с радиатором 54 °C, ток тот же<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/understanding-thermal-resistance" rel="noopener noreferrer" target="_blank">SparkFun, Understanding Thermal Resistance, два снимка сведены в один</a>, CC BY-SA 4.0</figcaption></figure>
 <aside class="co co-check"><p class="co-t">Проверьте себя. Кто виноват: стабилизатор или нагрузка</p><ol><li>
 Снять питание, разрядить конденсаторы.
 </li><li>
-Измерить Ω между выходом и GND.
+Измерить Ω между выходом и GND.
 </li><li>
-Почти 0: замыкание. Отпаять выход стабилизатора и повторить на <strong>плате</strong>. Осталось: виновата плата. Пропало: виноват стабилизатор.
+Почти 0: замыкание. Отпаять выход стабилизатора и повторить на <strong>плате</strong>. Осталось: виновата плата. Пропало: виноват стабилизатор.
 </li><li>
-Замыкания нет: подать на вход 5 В от лабораторного блока с ограничением 100 мА (урок <a href="../m11/2.html">11.2</a>) и измерить выход.
+Замыкания нет: подать на вход 5 В от лабораторного блока с ограничением 100 мА (урок <a href="../m11/2.html">11.2</a>) и измерить выход.
 </li></ol></aside>
-<aside class="co co-warn"><p class="co-t">Осторожно. После пробоя насквозь</p><p>Микросхемы на 3,3 В получили 5 В. STM32 рассчитан не более чем на 4,0 В по питанию. Плата может ожить после замены стабилизатора и всё равно работать с ошибками. Проверьте ножки прошивкой из раздела 7.</p></aside>
+<aside class="co co-warn"><p class="co-t">Осторожно. После пробоя насквозь</p><p>Микросхемы на 3,3 В получили 5 В. STM32 рассчитан не более чем на 4,0 В по питанию. Плата может ожить после замены стабилизатора и всё равно работать с ошибками. Проверьте ножки прошивкой из раздела 7.</p></aside>
 <h2 id="5-kvarc"><span id="b-s8"></span>5. Кварц<a aria-label="Ссылка на раздел" class="hl" href="#5-kvarc">#</a></h2>
-<p>Мультиметр покажет на кварце <code>OL</code>, и на исправном, и на сломанном. Прозвонка находит только замыкание.</p>
-<p>Щуп осциллографа прямо на ножке кварца тоже плохая идея. У щупа есть своя ёмкость, часто больше 10 пФ, а генератор рассчитан на похожую. Под щупом он может остановиться или сдвинуться по частоте. ST в AN2867 советует для таких измерений щуп с ёмкостью не больше 1 пФ.</p>
+<p>Мультиметр покажет на кварце <code>OL</code>, и на исправном, и на сломанном. Прозвонка находит только замыкание.</p>
+<p>Щуп осциллографа прямо на ножке кварца тоже плохая идея. У щупа есть своя ёмкость, часто больше 10 пФ, а генератор рассчитан на похожую. Под щупом он может остановиться или сдвинуться по частоте. ST в AN2867 советует для таких измерений щуп с ёмкостью не больше 1 пФ.</p>
 <p>Лучший способ: попросить STM32 вывести свою частоту на другую ножку. Это выход <strong>MCO</strong>.</p>
 <div class="code"><div class="code-h"><span>F446RE: частота HSE на PA8 (D7)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">show_crystal</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
 <span class="y-p">{</span>
@@ -122,47 +134,48 @@
 <span class="y-w">    </span><span class="y-p">}</span>
 <span class="y-w">    </span><span class="y-n">HAL_RCC_MCOConfig</span><span class="y-p">(</span><span class="y-n">RCC_MCO1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">RCC_MCO1SOURCE_HSE</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">RCC_MCODIV_1</span><span class="y-p">);</span>
 <span class="y-p">}</span></code></pre></div>
-<p><code>HAL_RCC_OscConfig</code> ждёт запуска и возвращает ошибку, если генератор молчит. Это уже проверка. Если всё хорошо, на D7 осциллограф покажет частоту генератора.</p>
-<p>На NUCLEO-F446RE своего кварца HSE обычно нет: 8 МГц приходят от части ST-LINK. Поэтому в примере стоит <code>BYPASS</code>, и на D7 ждём 8 МГц. Этот фрагмент только собран, в прошивку урока он не входит.</p>
-<p class="tcap">Таблица 11.6.7. Кварц не запускается, порядок проверки</p>
-<div class="tw"><table><thead><tr><th>Что проверить</th><th>Как</th></tr></thead><tbody><tr><td>Пайка обеих ножек</td><td>Глазами и лёгким прогревом с флюсом</td></tr><tr><td>Замыкание на GND</td><td>Ω с каждой ножки на GND, без питания</td></tr><tr><td>Два конденсатора рядом</td><td>На месте, номинал по схеме (обычно 6-20 пФ)</td></tr><tr><td>Настройка</td><td><code>HSE_ON</code> для кварца, <code>BYPASS</code> для внешнего сигнала</td></tr><tr><td>Сам кварц</td><td>Заменить на такой же: он боится ударов</td></tr></tbody></table></div>
+<p><code>HAL_RCC_OscConfig</code> ждёт запуска и возвращает ошибку, если генератор молчит. Это уже проверка. Если всё хорошо, на D7 осциллограф покажет частоту генератора.</p>
+<p>На NUCLEO-F446RE своего кварца HSE обычно нет: 8 МГц приходят от части ST-LINK. Поэтому в примере стоит <code>BYPASS</code>, и на D7 ждём 8 МГц. Этот фрагмент только собран, в прошивку урока он не входит.</p>
+<p class="tcap"><b>Таблица 11.6.7.</b> Кварц не запускается, порядок проверки</p>
+<div class="tw"><table><thead><tr><th>Что проверить</th><th>Как</th></tr></thead><tbody><tr><td>Пайка обеих ножек</td><td>Глазами и лёгким прогревом с флюсом</td></tr><tr><td>Замыкание на GND</td><td>Ω с каждой ножки на GND, без питания</td></tr><tr><td>Два конденсатора рядом</td><td>На месте, номинал по схеме (обычно 6-20 пФ)</td></tr><tr><td>Настройка</td><td><code>HSE_ON</code> для кварца, <code>BYPASS</code> для внешнего сигнала</td></tr><tr><td>Сам кварц</td><td>Заменить на такой же: он боится ударов</td></tr></tbody></table></div>
 <h2 id="6-mikroshema"><span id="b-s9"></span>6. Микросхема<a aria-label="Ссылка на раздел" class="hl" href="#6-mikroshema">#</a></h2>
-<figure id="p-9c57da8c"><img alt="Внутри микросхемы: кристалл и тонкие проволочки к ножкам" data-kind="jpg" decoding="async" height="652" loading="lazy" src="../img/9c57da8cfcf381.webp" style="max-width:min(100%,408px)" width="946"/><figcaption>Рис. 11.6.7. Внутри микросхемы: кристалл и тонкие проволочки к ножкам<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/integrated-circuits" rel="noopener noreferrer" target="_blank">SparkFun, Integrated Circuits</a>, CC BY-SA 4.0</figcaption></figure>
-<p>Внутри маленький кристалл. От него к ножкам идут проволочки тоньше волоса. Отсюда две главные поломки: пробит кристалл или перегорела проволочка.</p>
+<figure id="p-9c57da8c"><img alt="Внутри микросхемы: кристалл и тонкие проволочки к ножкам" data-kind="jpg" decoding="async" height="652" loading="lazy" src="../img/9c57da8cfcf381.webp" style="max-width:min(100%,408px)" width="946"/><figcaption><b>Рис. 11.6.10.</b> Внутри микросхемы: кристалл и тонкие проволочки к ножкам<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/integrated-circuits" rel="noopener noreferrer" target="_blank">SparkFun, Integrated Circuits</a>, CC BY-SA 4.0</figcaption></figure>
+<p>Внутри маленький кристалл. От него к ножкам идут проволочки тоньше волоса. Отсюда две главные поломки: пробит кристалл или перегорела проволочка.</p>
 <h3 id="6-1-gde-nozhka-1">6.1. Где ножка 1<a aria-label="Ссылка на раздел" class="hl" href="#6-1-gde-nozhka-1">#</a></h3>
-<figure id="p-c4a53e1f"><img alt="Ключ и нумерация: против часовой стрелки" decoding="async" height="185" loading="lazy" src="../img/c4a53e1f538540.webp" style="max-width:min(100%,362px)" width="456"/><figcaption>Рис. 11.6.8. Ключ и нумерация: против часовой стрелки<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/integrated-circuits" rel="noopener noreferrer" target="_blank">SparkFun, Integrated Circuits</a>, CC BY-SA 4.0</figcaption></figure>
+<figure id="p-c4a53e1f"><img alt="Ключ и нумерация: против часовой стрелки" decoding="async" height="185" loading="lazy" src="../img/c4a53e1f538540.webp" style="max-width:min(100%,362px)" width="456"/><figcaption><b>Рис. 11.6.11.</b> Ключ и нумерация: против часовой стрелки<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/integrated-circuits" rel="noopener noreferrer" target="_blank">SparkFun, Integrated Circuits</a>, CC BY-SA 4.0</figcaption></figure>
 <p>Ищите точку, вырез (Notch) или скос. От него номера идут <strong>против часовой стрелки</strong>, если смотреть сверху.</p>
-<figure id="p-e65e00fa"><img alt="Корпус QFP: точка в углу у ножки 1" decoding="async" height="408" loading="lazy" src="../img/e65e00fab268fb.webp" style="max-width:min(100%,340px)" width="552"/><figcaption>Рис. 11.6.9. Корпус QFP: точка в углу у ножки 1<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/integrated-circuits" rel="noopener noreferrer" target="_blank">SparkFun, Integrated Circuits</a>, CC BY-SA 4.0</figcaption></figure>
+<figure id="p-4d9c364b"><img alt="Ножка 1 отмечена дважды: кружком на корпусе и белой точкой на плате" data-kind="jpg" decoding="async" height="524" loading="lazy" src="../img/4d9c364bb13c11.webp" style="max-width:min(100%,362px)" width="820"/><figcaption><b>Рис. 11.6.12.</b> Ножка 1 отмечена дважды: кружком на корпусе и белой точкой на плате<br/>Источник: <a href="https://learn.adafruit.com/assets/28974" rel="noopener noreferrer" target="_blank">lady ada, Adafruit, обрезано</a>, CC BY-SA 3.0</figcaption></figure>
+<figure id="p-e65e00fa"><img alt="Корпус QFP: точка в углу у ножки 1" decoding="async" height="408" loading="lazy" src="../img/e65e00fab268fb.webp" style="max-width:min(100%,340px)" width="552"/><figcaption><b>Рис. 11.6.13.</b> Корпус QFP: точка в углу у ножки 1<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/integrated-circuits" rel="noopener noreferrer" target="_blank">SparkFun, Integrated Circuits</a>, CC BY-SA 4.0</figcaption></figure>
 <h3 id="6-2-pyat-voprosov-po-poryadku">6.2. Пять вопросов по порядку<a aria-label="Ссылка на раздел" class="hl" href="#6-2-pyat-voprosov-po-poryadku">#</a></h3>
 <ol><li>
-<strong>Есть ли питание прямо на ножках?</strong> Мерить на самой микросхеме, а не на разъёме. Между VDD и GND.
+<strong>Есть ли питание прямо на ножках?</strong> Мерить на самой микросхеме, а не на разъёме. Между VDD и GND.
 </li><li>
-<strong>Все ли GND и VDD на месте?</strong> У STM32 их несколько пар.
+<strong>Все ли GND и VDD на месте?</strong> У STM32 их несколько пар.
 </li><li>
-<strong>Не горячая ли?</strong> Подать питание с ограничением тока. Если за секунды стало горячо, внутри замыкание. Пальцем касаться осторожно и коротко, лучше тепловизором или каплей спирта: она быстрее высыхает на горячем.
+<strong>Не горячая ли?</strong> Подать питание с ограничением тока. Если за секунды стало горячо, внутри замыкание. Пальцем касаться осторожно и коротко, лучше тепловизором или каплей спирта: она быстрее высыхает на горячем. Спирт горит, поэтому капля маленькая и рядом нет огня.
 </li><li>
-<strong>Не держат ли её в сбросе?</strong> На NRST у STM32 должно быть около 3,3 В.
+<strong>Не держат ли её в сбросе?</strong> На NRST у STM32 должно быть около 3,3 В.
 </li><li>
 <strong>Отвечают ли ножки?</strong> Проверка диодов ниже.
 </li></ol>
 <h3 id="6-3-zaschitnye-diody-nozhek">6.3. Защитные диоды ножек<a aria-label="Ссылка на раздел" class="hl" href="#6-3-zaschitnye-diody-nozhek">#</a></h3>
-<p>Почти у каждой ножки внутри есть диод к GND. Он защищает от статики, а нам служит удобной точкой проверки.</p>
-<figure><img alt="Диод внутри микросхемы меряют «наоборот»: красный на GND" decoding="async" height="703" loading="lazy" src="../img/cba0dd4353a556.webp" style="max-width:min(100%,634px)" width="1786"/><figcaption>Рис. 11.6.10. Диод внутри микросхемы меряют «наоборот»: красный на GND</figcaption></figure>
+<p>Почти у каждой ножки внутри есть диод к GND. Он защищает от статики, а нам служит удобной точкой проверки.</p>
+<figure><img alt="Диод внутри микросхемы меряют «наоборот»: красный на GND" decoding="async" height="610" loading="lazy" src="../img/46a46f5474e899.webp" style="max-width:min(100%,634px)" width="1551"/><figcaption><b>Рис. 11.6.14.</b> Диод внутри микросхемы меряют «наоборот»: красный на GND</figcaption></figure>
 <ol><li>
 Питание снято, режим диода.
 </li><li>
-<strong>Красный</strong> щуп на GND и оставить там.
+<strong>Красный</strong> щуп на GND и оставить там.
 </li><li>
 <strong>Чёрным</strong> идти по ножкам, записывать показания.
 </li><li>
 Искать <strong>отличие</strong>. Одинаковые по роли ножки дают похожие числа.
 </li></ol>
-<p class="tcap">Таблица 11.6.8. Пример записи</p>
-<div class="tw"><table><thead><tr><th>Ножка</th><th>Показание</th><th>Вывод</th></tr></thead><tbody><tr><td>PA5</td><td>0,58 В</td><td>Как у соседей</td></tr><tr><td>PA6</td><td>0,57 В</td><td>Как у соседей</td></tr><tr><td>PA7</td><td>0,02 В</td><td>Замыкание на GND. Отпаять провода и повторить</td></tr><tr><td>PA8</td><td><code>OL</code></td><td>Обрыв: непропай или перегорела проволочка</td></tr><tr><td>VDD</td><td>0,3-0,5 В</td><td>Обычно, почти 0 было бы плохо</td></tr></tbody></table></div>
-<p>Числа в таблице условные. Сравнивайте со второй такой же платой: это самый надёжный эталон.</p>
+<p class="tcap"><b>Таблица 11.6.8.</b> Пример записи</p>
+<div class="tw"><table><thead><tr><th>Ножка</th><th>Показание</th><th>Вывод</th></tr></thead><tbody><tr><td>PA5</td><td>0,58 В</td><td>Как у соседей</td></tr><tr><td>PA6</td><td>0,57 В</td><td>Как у соседей</td></tr><tr><td>PA7</td><td>0,02 В</td><td>Замыкание на GND. Отпаять провода и повторить</td></tr><tr><td>PA8</td><td><code>OL</code></td><td>Обрыв: непропай или перегорела проволочка</td></tr><tr><td>VDD</td><td>0,3-0,5 В</td><td>Обычно, почти 0 было бы плохо</td></tr></tbody></table></div>
+<p>Числа в таблице условные. Сравнивайте со второй такой же платой: это самый надёжный эталон.</p>
 <h2 id="7-proshivka-proverka-nozhek-stm32"><span id="b-s13"></span>7. Прошивка: проверка ножек STM32<a aria-label="Ссылка на раздел" class="hl" href="#7-proshivka-proverka-nozhek-stm32">#</a></h2>
-<p>Сгоревшая ножка частая беда: на неё подали 12 В, её замкнули или подключили мотор напрямую. Остальной чип при этом может работать. Программа <code>pin_check</code> проверяет ножки D2-D12 изнутри.</p>
-<p><strong>Подключение:</strong> никакого. Снимите с D2-D12 все провода и платы расширения. Нужен только USB.</p>
+<p>Сгоревшая ножка частая беда: на неё подали 12 В, её замкнули или подключили мотор напрямую. Остальной чип при этом может работать. Программа <code>pin_check</code> проверяет ножки D2-D12 изнутри.</p>
+<p><strong>Подключение:</strong> никакого. Снимите с D2-D12 все провода и платы расширения. Нужен только USB.</p>
 <ol><li>
 Скопировать <code>F446RE_pin_check.bin</code> на диск платы.
 </li><li>
@@ -178,10 +191,10 @@ D4  PB5   OK
 D12 PA6   OK
 Result: all pins OK</code></pre></div>
 <h3 id="7-1-kak-eto-rabotaet">7.1. Как это работает<a aria-label="Ссылка на раздел" class="hl" href="#7-1-kak-eto-rabotaet">#</a></h3>
-<p>Внутри каждой ножки есть слабые резисторы, <strong>подтяжки</strong>. У STM32F446 это 30-50 кΩ. Ими можно проверять без риска: даже при полном замыкании ток не больше 3,3 В / 30 кОм, примерно 0,1 мА.</p>
-<p class="tcap">Таблица 11.6.9. Четыре шага</p>
+<p>Внутри каждой ножки есть слабые резисторы, <strong>подтяжки</strong>. У STM32F446 это 30-50 кΩ. Ими можно проверять без риска: даже при полном замыкании ток не больше 3,3 В / 30 кΩ, примерно 0,1 мА.</p>
+<p class="tcap"><b>Таблица 11.6.9.</b> Четыре шага</p>
 <div class="tw"><table><thead><tr><th>Шаг</th><th>Что делает</th><th>Исправная читается</th><th>Если иначе</th></tr></thead><tbody><tr><td>1</td><td>Все подтянуты вверх</td><td>1</td><td><code>STUCK LOW</code>: связь с GND</td></tr><tr><td>2</td><td>Все подтянуты вниз</td><td>0</td><td><code>STUCK HIGH</code>: связь с питанием</td></tr><tr><td>3</td><td>Одна выдаёт 0, остальные подтянуты вверх</td><td>Она 0, остальные 1</td><td><code>JOINED</code>: соединена с другой, <code>NO OUTPUT</code>: не тянет вниз</td></tr><tr><td>4</td><td>Одна выдаёт 1, остальные подтянуты вниз</td><td>Она 1</td><td><code>NO OUTPUT</code>: не тянет вверх</td></tr></tbody></table></div>
-<div class="code"><div class="code-h"><span>pin_check.c, шаг 3</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">all</span><span class="y-p">(</span><span class="y-n">count</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">MODE_PULL_UP</span><span class="y-p">);</span>
+<div class="code"><div class="code-h"><span>pin_<wbr/>check.c, шаг 3</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">all</span><span class="y-p">(</span><span class="y-n">count</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">MODE_PULL_UP</span><span class="y-p">);</span>
 <span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">count</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-o">++</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
 <span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">result</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">].</span><span class="y-n">status</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">PIN_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-k">continue</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
 <span class="y-w">    </span><span class="y-n">pin_mode</span><span class="y-p">(</span><span class="y-n">i</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">MODE_LOW</span><span class="y-p">);</span>
@@ -196,45 +209,82 @@ Result: all pins OK</code></pre></div>
 <span class="y-w">    </span><span class="y-p">}</span>
 <span class="y-w">    </span><span class="y-n">pin_mode</span><span class="y-p">(</span><span class="y-n">i</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">MODE_PULL_UP</span><span class="y-p">);</span>
 <span class="y-p">}</span></code></pre></div>
-<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему порядок именно такой</p><p>На полную силу ножка включается только после шагов 1 и 2. Если она замкнута на GND, программа узнает об этом слабой подтяжкой и не станет выдавать на неё 1. Иначе проверка сама могла бы добить ножку.</p></aside>
-<aside class="co co-warn"><p class="co-t">Осторожно. Чего программа не видит</p><p>Если перегорела проволочка между кристаллом и ножкой, изнутри всё выглядит исправным: <code>OK</code>. Поэтому подозрительную ножку проверьте и снаружи, диодом из раздела 6.3.</p></aside>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему порядок именно такой</p><p>На полную силу ножка включается только после шагов 1 и 2. Если она замкнута на GND, программа узнает об этом слабой подтяжкой и не станет выдавать на неё 1. Иначе проверка сама могла бы добить ножку.</p></aside>
+<aside class="co co-warn"><p class="co-t">Осторожно. Чего программа не видит</p><p>Если перегорела проволочка между кристаллом и ножкой, изнутри всё выглядит исправным: <code>OK</code>. Поэтому подозрительную ножку проверьте и снаружи, диодом из раздела 6.3.</p></aside>
 <h2 id="8-drugie-platy"><span id="b-s15"></span>8. Другие платы<a aria-label="Ссылка на раздел" class="hl" href="#8-drugie-platy">#</a></h2>
-<p class="tcap">Таблица 11.6.10. Какие ножки проверяет программа</p>
+<p class="tcap"><b>Таблица 11.6.10.</b> Какие ножки проверяет программа</p>
 <div class="tw"><table><thead><tr><th>Подпись</th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>D2</td><td>PA10</td><td>PA10</td><td>PG14</td></tr><tr><td>D3</td><td>PB3</td><td>PB3</td><td>PE13</td></tr><tr><td>D4</td><td>PB5</td><td>PB5</td><td>PE14</td></tr><tr><td>D5</td><td>PB4</td><td>PB4</td><td>PE11</td></tr><tr><td>D6</td><td>PB10</td><td>PB14</td><td>PE9</td></tr><tr><td>D7</td><td>PA8</td><td>PA8</td><td>PG12</td></tr><tr><td>D8</td><td>PA9</td><td>PA9</td><td>PF3</td></tr><tr><td>D9</td><td>PC7</td><td>PC7</td><td>PD15</td></tr><tr><td>D10</td><td>PB6</td><td>PB0</td><td>PD14</td></tr><tr><td>D11</td><td>PA7</td><td>PA7</td><td>PB5</td></tr><tr><td>D12</td><td>PA6</td><td>PA6</td><td>PA6</td></tr></tbody></table></div>
-<p>D13 в список не входит: на F446RE и G071RB к ней подключён светодиод, он мешает слабой подтяжке.</p>
-<p>У G071 ножка PA8 может быть контактом USB-C со своей подтяжкой вниз. Программа отключает её вызовом <code>HAL_SYSCFG_StrobeDBattpinsConfig</code>.</p>
-<p>Если странный ответ даёт только D3 на F446RE или G071RB, не спешите: эта ножка может быть соединена со ST-LINK (сигнал SWO). Сравните с диодной проверкой.</p>
+<p>D13 в список не входит: на F446RE и G071RB к ней подключён светодиод, он мешает слабой подтяжке.</p>
+<p>У G071 ножка PA8 может быть контактом USB-C со своей подтяжкой вниз. Программа отключает её вызовом <code>HAL_SYSCFG_StrobeDBattpinsConfig</code>.</p>
+<p>Если странный ответ даёт только D3 на F446RE или G071RB, не спешите: эта ножка может быть соединена со ST-LINK (сигнал SWO). Сравните с диодной проверкой.</p>
 <h2 id="9-praktika"><span id="b-s16"></span>9. Практика<a aria-label="Ссылка на раздел" class="hl" href="#9-praktika">#</a></h2>
-<aside class="co co-task"><p class="co-t">Задание. Номер 1. Транзистор</p><p>Сделайте шесть замеров 2N3904, запишите числа. Затем соберите схему из раздела 2.3.</p></aside>
-<aside class="co co-task"><p class="co-t">Задание. Номер 2. Безопасная «поломка»</p><p>Запустите <code>pin_check</code>. Соедините проводом D4 и GND, нажмите B1. Уберите провод, соедините D5 и D6, нажмите B1. Заранее напишите, что увидите.</p></aside>
-<aside class="co co-task"><p class="co-t">Задание. Номер 3. Карта диодов</p><p>Снимите питание платы и запишите показания диода для D2-D12. Сохраните лист: это эталон на случай ремонта.</p></aside>
-<details class="answer"><summary>Ответ. К заданиям 1-3</summary><div><p><strong>1.</strong> Два числа около 0,6-0,75 В и четыре раза <code>OL</code>.</p>
-<p><strong>2.</strong> <code>D4 PB5 STUCK LOW: short to GND?</code>. Потом <code>D5 ... JOINED with D6</code> и <code>D6 ... JOINED with D5</code>. Такие соединения для этой программы безопасны, она сначала пробует слабую подтяжку.</p>
-<p><strong>3.</strong> Числа у вас свои. Важно, чтобы не было нулей и <code>OL</code>.</p></div></details>
-<h2 id="10-chastye-oshibki"><span id="b-s17"></span>10. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#10-chastye-oshibki">#</a></h2>
-<p class="tcap">Таблица 11.6.11. Ошибка, признак, что делать</p>
-<div class="tw"><table><thead><tr><th>Ошибка</th><th>Что видно</th><th>Что делать</th></tr></thead><tbody><tr><td>Проверка транзистора на плате</td><td>«Лишние» показания</td><td>Отпаять, повторить</td></tr><tr><td>MOSFET не разряжен</td><td>D и S «пробиты»</td><td>Замкнуть G и S, повторить</td></tr><tr><td>Диод MOSFET приняли за пробой</td><td>0,5 В в одну сторону</td><td>Это норма</td></tr><tr><td>Меряют питание на разъёме</td><td>«Питание есть», чип молчит</td><td>Щуп на ножку микросхемы</td></tr><tr><td>Щуп на кварце</td><td>Плата зависает</td><td>Смотреть через MCO</td></tr><tr><td>Поменяли чип, не нашли причину</td><td>Новый тоже сгорел</td><td>Сначала питание и нагрузка</td></tr><tr><td><code>pin_check</code> с подключёнными модулями</td><td><code>STUCK</code> или <code>JOINED</code></td><td>Снять все провода</td></tr></tbody></table></div>
-<aside class="co co-check"><p class="co-t">Проверьте себя. Три вопроса</p><ol><li>
-NPN отпаян. Между C и E мультиметр пищит в обе стороны. Вывод?
+<aside class="co co-task"><p class="co-t">Задание 1. Транзистор</p><p>Сделайте шесть замеров 2N3904 по табл. 11.6.2, запишите числа. Затем соберите схему из раздела 2.3. Есть MOSFET: пройдите с ним пять шагов из раздела 3. Образец записи в ответе.</p></aside>
+<aside class="co co-task"><p class="co-t">Задание 2. Безопасная «поломка»</p><ol><li>
+Запустите <code>pin_check</code>, нажмите B1. Все ножки <code>OK</code>.
 </li><li>
-На входе стабилизатора 5 В, на выходе 5 В. Почему нельзя просто заменить его и успокоиться?
+Соедините проводом D4 и GND. До нажатия B1 напишите на бумаге, какая строка изменится. Подсказка в табл. 11.6.9.
 </li><li>
-<code>pin_check</code> пишет <code>D7 OK</code>, но светодиод на D7 не загорается никогда. Что проверить?
+Нажмите B1 и сравните.
+</li><li>
+Уберите провод, соедините D5 и D6 и повторите.
 </li></ol></aside>
-<details class="answer"><summary>Ответ. К трём вопросам</summary><div><ol><li>
-Пробит, заменить.
+<aside class="co co-task"><p class="co-t">Задание 3. Карта диодов</p><ol><li>
+Отключите USB, снимите с платы все провода. Режим диода.
 </li><li>
-Все детали на 3,3 В получили 5 В, их тоже надо проверить.
+Красный щуп на GND и держите там.
 </li><li>
-Сам светодиод и резистор, потом ножку снаружи: диодная проверка и напряжение на D7. Возможен обрыв между кристаллом и ножкой или непропай.
-</li></ol></div></details>
+Воткните в D2 короткий провод «папа» и коснитесь его чёрным щупом. Так щуп не соскользнёт на соседа.
+</li><li>
+Запишите число, переставьте провод в D3 и дальше до D12.
+</li></ol>
+<p>Сохраните лист: это эталон на случай ремонта.</p></aside>
+<aside class="co co-task"><p class="co-t">Задание 4. Диагноз по чужим замерам</p><p>Приборы не нужны. Шесть деталей уже измерили, первая буква это красный щуп, вторая чёрный. Для каждой напишите: исправна, сломана или что проверить дальше.</p>
+<div class="code out"><div class="code-h"><span>Режим диода, напряжение в вольтах</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>А  NPN, отпаян         B-E 0,70  B-C 0,69  остальные четыре OL
+Б  NPN, отпаян         B-E 0,69  B-C 0,00  C-B 0,00  C-E 0,69
+В  MOSFET, G разряжен  D-S 0,00  S-D 0,00
+Г  MOSFET, отпаян      до заряда D-S OL, S-D 0,52; после заряда D-S OL
+Д  стабилизатор 3,3 В  вход 5,02 В, выход 1,10 В, корпус горячий
+Е  STM32, красный GND  PB3 0,58  PB4 0,57  PB5 OL  PB6 0,58</code></pre></div></aside>
+<details class="answer"><summary>Ответ. К заданию 1</summary><div><div class="code out"><div class="code-h"><span>Образец записи, ваши числа будут немного другими</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>2N3904               IRLB8721
+красный B, чёрный E  0,71      шаг 2: D-S  OL
+красный B, чёрный C  0,70      шаг 3: S-D  0,47
+E-B  C-B  C-E  E-C   все OL    шаг 5: D-S  0,02, открыт</code></pre></div>
+<p>В схеме: провод на GND, светодиод не горит. Провод на 3V3, горит, между C и E около 0,1 В. Значит, транзистор исправен и усиливает.</p></div></details>
+<details class="answer"><summary>Ответ. К заданию 2</summary><div><div class="code out"><div class="code-h"><span>F446RE, D4 соединён с GND. Остальные строки OK</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>D4  PB5   STUCK LOW: short to GND?
+Result: check the pins above</code></pre></div>
+<div class="code out"><div class="code-h"><span>F446RE, D5 соединён с D6. Остальные строки OK</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>D5  PB4   JOINED with D6  PB10
+D6  PB10  JOINED with D5  PB4
+Result: check the pins above</code></pre></div>
+<p>Для платы это безопасно: программа сначала пробует слабую подтяжку.</p></div></details>
+<details class="answer"><summary>Ответ. К заданию 3</summary><div><div class="code out"><div class="code-h"><span>Образец листа, числа условные</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>NUCLEO-F446RE, без питания, красный на GND, дата
+D2  0,58    D5  0,57    D8  0,58    D11 0,57
+D3  0,55    D6  0,58    D9  0,58    D12 0,57
+D4  0,58    D7  0,58    D10 0,58</code></pre></div>
+<p>Важны не сами числа, а то, что они похожи. D3 может отличаться: на F446RE и G071RB эта ножка соединена ещё и со ST-LINK. Ноль или <code>OL</code> запишите отдельно и повторите замер.</p></div></details>
+<details class="answer"><summary>Ответ. К заданию 4</summary><div><p><strong>А.</strong> Грубой поломки нет. Осталась проверка в схеме, раздел 2.3.</p>
+<p><strong>Б.</strong> Пробит переход база-коллектор. Число 0,69 между C и E это целый второй переход: ток доходит до него через пробитое место. Заменить.</p>
+<p><strong>В.</strong> Пробиты сток и исток, самая частая поломка. Заменить и искать, что его сожгло.</p>
+<p><strong>Г.</strong> Скорее исправен. Внутренний диод на месте, пробоя нет, а напряжения мультиметра не хватило, чтобы открыть затвор. Проверить в схеме.</p>
+<p><strong>Д.</strong> Стабилизатор перегружен. Снять питание, измерить Ω между выходом и GND, потом отключать потребителей по одному.</p>
+<p><strong>Е.</strong> Обрыв у PB5: непропай или перегорела проволочка внутри. Прогреть пайку с флюсом и повторить.</p></div></details>
+<h2 id="10-chastye-oshibki"><span id="b-s17"></span>10. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#10-chastye-oshibki">#</a></h2>
+<p class="tcap"><b>Таблица 11.6.11.</b> Ошибка, признак, что делать</p>
+<div class="tw"><table><thead><tr><th>Ошибка</th><th>Что видно</th><th>Что делать</th></tr></thead><tbody><tr><td>Проверка транзистора на плате</td><td>«Лишние» показания</td><td>Отпаять, повторить</td></tr><tr><td>MOSFET не разряжен</td><td>D и S «пробиты»</td><td>Замкнуть G и S, повторить</td></tr><tr><td>Диод MOSFET приняли за пробой</td><td>0,5 В в одну сторону</td><td>Это норма</td></tr><tr><td>Меряют питание на разъёме</td><td>«Питание есть», чип молчит</td><td>Щуп на ножку микросхемы</td></tr><tr><td>Щуп на кварце</td><td>Плата зависает</td><td>Смотреть через MCO</td></tr><tr><td>Поменяли чип, не нашли причину</td><td>Новый тоже сгорел</td><td>Сначала питание и нагрузка</td></tr><tr><td><code>pin_check</code> с подключёнными модулями</td><td><code>STUCK</code> или <code>JOINED</code></td><td>Снять все провода</td></tr></tbody></table></div>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Три вопроса</p><div class="qz" data-q="m11/6-1" data-t="self" data-v="364b4d"><ol><li class="q">
+NPN отпаян. Между C и E мультиметр пищит в обе стороны. Вывод?
+<details class="qa"><summary>Показать ответ</summary><div>Пробит, заменить.</div></details></li><li class="q">
+На входе стабилизатора 5 В, на выходе 5 В. Почему нельзя просто заменить его и успокоиться?
+<details class="qa"><summary>Показать ответ</summary><div>Все детали на 3,3 В получили 5 В, их тоже надо проверить.</div></details></li><li class="q">
+<code>pin_check</code> пишет <code>D7 OK</code>, но светодиод на D7 не загорается никогда. Что проверить?
+<details class="qa"><summary>Показать ответ</summary><div>Сам светодиод и резистор, потом ножку снаружи: диодная проверка и напряжение на D7. Возможен обрыв между кристаллом и ножкой или непропай.</div></details></li></ol></div></aside>
+
 <h2 id="11-istochniki"><span id="b-s18"></span>11. Источники<a aria-label="Ссылка на раздел" class="hl" href="#11-istochniki">#</a></h2>
 <ol><li>
-SparkFun, CC BY-SA 4.0: <a href="https://learn.sparkfun.com/tutorials/transistors" rel="noopener noreferrer" target="_blank">Transistors</a>, <a href="https://learn.sparkfun.com/tutorials/integrated-circuits" rel="noopener noreferrer" target="_blank">Integrated Circuits</a>
+SparkFun, CC BY-SA 4.0: <a href="https://learn.sparkfun.com/tutorials/transistors" rel="noopener noreferrer" target="_blank">Transistors</a>, <a href="https://learn.sparkfun.com/tutorials/integrated-circuits" rel="noopener noreferrer" target="_blank">Integrated Circuits</a>, <a href="https://learn.sparkfun.com/tutorials/discrete-semiconductor-kit-identification-guide" rel="noopener noreferrer" target="_blank">Discrete Semiconductor Kit</a>, <a href="https://learn.sparkfun.com/tutorials/understanding-thermal-resistance" rel="noopener noreferrer" target="_blank">Understanding Thermal Resistance</a>
 </li><li>
 <a href="https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf" rel="noopener noreferrer" target="_blank">onsemi, 2N3903/2N3904</a>: напряжения открытого транзистора
 </li><li>
-<a href="https://forum.digikey.com/t/how-to-test-a-mosfet/1985" rel="noopener noreferrer" target="_blank">DigiKey, How to test a MOSFET</a>: идея с зарядом затвора и предупреждение о статике
+<a href="https://forum.digikey.com/t/how-to-test-a-mosfet/1985" rel="noopener noreferrer" target="_blank">DigiKey, How to test a MOSFET</a>: идея с зарядом затвора и предупреждение о статике
 </li><li>
 <a href="https://www.st.com/resource/en/datasheet/ld1117.pdf" rel="noopener noreferrer" target="_blank">ST LD1117</a>: падение напряжения
 </li><li>
@@ -255,6 +305,6 @@ ST: <a href="https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-bo
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?8f72f9eb"></script>
+<script src="../assets/site.js?7bdd9964"></script>
 </body>
 </html>

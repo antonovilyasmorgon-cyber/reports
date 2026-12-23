@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2.1 Git с нуля: установка и первый коммит · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
-<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
-<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?7bdd9964">
+<link rel="stylesheet" href="../assets/web.css?7bdd9964">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="2.1 Git с нуля: установка и первый коммит">
 <a class="skip" href="#main">К содержанию</a>
@@ -19,21 +20,21 @@
 </header>
 <div class="lay">
 <aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
-<a class="mod" href="index.html">02 Git и GitHub</a><p>Уровень 1: основы</p><ol><li data-l="m02/1.html"><a href="../m02/1.html" aria-current="page"><span>2.1</span>Git с нуля: установка и первый коммит</a></li><li data-l="m02/2.html"><a href="../m02/2.html"><span>2.2</span>История и отмена изменений</a></li><li data-l="m02/3.html"><a href="../m02/3.html"><span>2.3</span>GitHub: свой репозиторий, push и pull</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m02/4.html"><a href="../m02/4.html"><span>2.4</span>Ветки, слияние и конфликты</a></li><li data-l="m02/5.html"><a href="../m02/5.html"><span>2.5</span>Pull request и ревью</a></li><li data-l="m02/6.html"><a href="../m02/6.html"><span>2.6</span>Issues, метки, доска Projects</a></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>2.7</span>GitHub Actions: автосборка прошивки STM32</div></li><li class="soon"><div><span>2.8</span>Версии и релизы, submodules, поиск ошибки через bisect</div></li><li class="soon"><div><span>2.9</span>Фишки GitHub и чтение чужих STM32-проектов</div></li><li class="soon"><div><span>2.10</span>Git для электроники: платы Altium и KiCad в репозитории</div></li><li class="soon"><div><span>2.11</span>Git изнутри, хуки, подпись коммитов</div></li><li class="soon"><div><span>2.12</span>Git на работе: сервер компании, два аккаунта, спасение репозитория</div></li></ol></div></details></aside>
+<a class="mod" href="index.html">02 Git и GitHub</a><p>Уровень 1: основы</p><ol><li data-l="m02/1.html"><a href="../m02/1.html" aria-current="page"><span>2.1</span>Git с нуля: установка и первый коммит</a></li><li data-l="m02/2.html"><a href="../m02/2.html"><span>2.2</span>История и отмена изменений</a></li><li data-l="m02/3.html"><a href="../m02/3.html"><span>2.3</span>GitHub: свой репозиторий, push и pull</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m02/4.html"><a href="../m02/4.html"><span>2.4</span>Ветки, слияние и конфликты</a></li><li data-l="m02/5.html"><a href="../m02/5.html"><span>2.5</span>Pull request и ревью</a></li><li data-l="m02/6.html"><a href="../m02/6.html"><span>2.6</span>Issues, метки, доска Projects</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m02/7.html"><a href="../m02/7.html"><span>2.7</span>GitHub Actions: сборка и проверка на сервере</a></li><li data-l="m02/8.html"><a href="../m02/8.html"><span>2.8</span>Версии, релизы и поиск виновного коммита</a></li><li class="soon"><div><span>2.9</span>Фишки GitHub и чтение чужих STM32-проектов</div></li><li class="soon"><div><span>2.10</span>Git для электроники: платы Altium и KiCad в репозитории</div></li><li class="soon"><div><span>2.11</span>Git изнутри, хуки, подпись коммитов</div></li><li class="soon"><div><span>2.12</span>Git на работе: сервер компании, два аккаунта, спасение репозитория</div></li></ol></div></details></aside>
 <main id="main"><article>
-<header class="lh"><p class="crumb"><a href="index.html">Git и GitHub</a><span>2.1</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>40 мин чтения</span></p>
-<h1>Git с нуля: установка и первый коммит</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Ничего. Плата, CubeIDE и учётная запись GitHub в этой главе не нужны</dd></div><div><dt>Чему вы научитесь</dt><dd>Установить Git в Windows, превратить папку STM32-проекта в репозиторий, сохранять версии прошивки и видеть построчно, чем они отличаются</dd></div><div><dt>Что будет готово</dt><dd>Проект <code>D:\STM32\blink_f446</code> с историей из трёх версий</dd></div><div><dt>Что понадобится</dt><dd>Учебный проект из папки курса <code>02_GitHub\practice</code></dd></div></dl></header>
-<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-1-zachem-nuzhen-git">1.1 Зачем нужен Git</a></li><li class="l1"><a href="#1-2-git-i-github-v-chem-raznica">1.2 Git и GitHub: в чём разница</a></li><li class="l1"><a href="#1-3-kak-git-hranit-istoriyu">1.3 Как Git хранит историю</a></li><li class="l2"><a href="#snimki-a-ne-spisok-pravok">Снимки, а не список правок</a></li><li class="l1"><a href="#1-4-tri-mesta-gde-zhivet-fayl">1.4 Три места, где живёт файл</a></li><li class="l1"><a href="#1-5-ustanovka-git-v-windows">1.5 Установка Git в Windows</a></li><li class="l1"><a href="#1-6-git-bash-neskolko-komand-kotoryh-hvatit">1.6 Git Bash: несколько команд, которых хватит</a></li><li class="l1"><a href="#1-7-pervaya-nastroyka">1.7 Первая настройка</a></li><li class="l1"><a href="#1-8-praktika-pervyy-repozitoriy">1.8 Практика: первый репозиторий</a></li><li class="l2"><a href="#shag-0-skopiruyte-proekt">Шаг 0. Скопируйте проект</a></li><li class="l2"><a href="#shag-1-sozdayte-repozitoriy">Шаг 1. Создайте репозиторий</a></li><li class="l2"><a href="#shag-2-sprosite-chto-proishodit">Шаг 2. Спросите, что происходит</a></li><li class="l2"><a href="#shag-3-rasskazhite-git-chto-propuskat">Шаг 3. Расскажите Git, что пропускать</a></li><li class="l2"><a href="#shag-4-dobavte-fayly-v-indeks">Шаг 4. Добавьте файлы в индекс</a></li><li class="l2"><a href="#shag-5-sdelayte-kommit">Шаг 5. Сделайте коммит</a></li><li class="l2"><a href="#shag-6-izmenite-kod-i-posmotrite-raznicu">Шаг 6. Измените код и посмотрите разницу</a></li><li class="l2"><a href="#shag-7-vtoroy-kommit-i-istoriya">Шаг 7. Второй коммит и история</a></li><li class="l1"><a href="#1-9-chto-hranit-v-repozitorii-stm32-a-chto-net">1.9 Что хранить в репозитории STM32, а что нет</a></li><li class="l2"><a href="#pochemu-nelzya-hranit-debug-proverka-na-dele">Почему нельзя хранить Debug: проверка на деле</a></li><li class="l1"><a href="#1-10-kak-pisat-soobscheniya-k-kommitam">1.10 Как писать сообщения к коммитам</a></li><li class="l1"><a href="#1-11-zadanie">1.11 Задание</a></li><li class="l1"><a href="#1-12-chastye-oshibki">1.12 Частые ошибки</a></li><li class="l2"><a href="#papka-debug-uzhe-popala-v-istoriyu">Папка Debug уже попала в историю</a></li><li class="l2"><a href="#repozitoriy-sozdan-ne-tam">Репозиторий создан не там</a></li><li class="l1"><a href="#1-13-proverte-sebya">1.13 Проверьте себя</a></li><li class="l1"><a href="#1-14-istochniki">1.14 Источники</a></li></ol></details>
+<header class="lh"><div class="crumb"><a href="index.html">Git и GitHub</a><span>2.1</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>чтение 45 мин</span><span>практика 1–1,5 ч</span><span class="nob">без платы</span><details class="rd"><summary aria-label="Размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>Git с нуля: установка и первый коммит</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Ничего. Учётная запись GitHub пока не нужна. Для раздела 11 нужен ваш проект из урока <a href="../m01/4.html">1.4</a></dd></div><div><dt>Чему вы научитесь</dt><dd>Установить Git в Windows, превратить папку STM32-проекта в репозиторий, в том числе своего, сохранять версии прошивки и видеть построчно, чем они отличаются</dd></div><div><dt>Что будет готово</dt><dd>Проект <code>D:\STM32\blink_f446</code> с историей из трёх версий</dd></div><div><dt>Что понадобится</dt><dd>Компьютер с Windows. Плата не нужна. С платой увидите результат вживую</dd></div><div><dt>Практика</dt><dd>1–1,5 часа</dd></div></dl><div class="fls"><a class="bt" href="../files/kurs-02-practice.zip" download>Скачать файлы модуля 02</a><small>ZIP, 5,7 МБ</small><p>К этому уроку: Папка курса <code>02_GitHub\practice</code>: учебный проект <code>blink_f446</code> и готовый список исключений <code>templates\gitignore_stm32.txt</code>. <span>Один архив на весь модуль. Распакуйте его в папку KURS на диске D, тогда команды из уроков сработают без правки.</span></p></div></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-zachem-nuzhen-git">1. Зачем нужен Git</a></li><li class="l1"><a href="#2-git-i-github-v-chem-raznica">2. Git и GitHub: в чём разница</a></li><li class="l1"><a href="#3-kak-git-hranit-istoriyu">3. Как Git хранит историю</a></li><li class="l2"><a href="#snimki-a-ne-spisok-pravok">Снимки, а не список правок</a></li><li class="l1"><a href="#4-tri-mesta-gde-zhivet-fayl">4. Три места, где живёт файл</a></li><li class="l1"><a href="#5-ustanovka-git-v-windows">5. Установка Git в Windows</a></li><li class="l1"><a href="#6-git-bash-neskolko-komand-kotoryh-hvatit">6. Git Bash: несколько команд, которых хватит</a></li><li class="l1"><a href="#7-pervaya-nastroyka">7. Первая настройка</a></li><li class="l1"><a href="#8-praktika-pervyy-repozitoriy">8. Практика: первый репозиторий</a></li><li class="l2"><a href="#shag-0-skopiruyte-proekt">Шаг 0. Скопируйте проект</a></li><li class="l2"><a href="#shag-1-sozdayte-repozitoriy">Шаг 1. Создайте репозиторий</a></li><li class="l2"><a href="#shag-2-sprosite-chto-proishodit">Шаг 2. Спросите, что происходит</a></li><li class="l2"><a href="#shag-3-rasskazhite-git-chto-propuskat">Шаг 3. Расскажите Git, что пропускать</a></li><li class="l2"><a href="#shag-4-dobavte-fayly-v-indeks">Шаг 4. Добавьте файлы в индекс</a></li><li class="l2"><a href="#shag-5-sdelayte-kommit">Шаг 5. Сделайте коммит</a></li><li class="l2"><a href="#shag-6-izmenite-kod-i-posmotrite-raznicu">Шаг 6. Измените код и посмотрите разницу</a></li><li class="l2"><a href="#shag-7-vtoroy-kommit-i-istoriya">Шаг 7. Второй коммит и история</a></li><li class="l1"><a href="#9-chto-hranit-v-repozitorii-stm32-a-chto-net">9. Что хранить в репозитории STM32, а что нет</a></li><li class="l2"><a href="#pochemu-nelzya-hranit-debug-proverka-na-dele">Почему нельзя хранить Debug: проверка на деле</a></li><li class="l1"><a href="#10-kak-pisat-soobscheniya-k-kommitam">10. Как писать сообщения к коммитам</a></li><li class="l1"><a href="#11-vash-proekt-iz-uroka-1-4-tozhe-v-git">11. Ваш проект из урока 1.4 – тоже в Git</a></li><li class="l1"><a href="#12-zadanie">12. Задание</a></li><li class="l1"><a href="#13-chastye-oshibki">13. Частые ошибки</a></li><li class="l2"><a href="#papka-debug-uzhe-popala-v-istoriyu">Папка Debug уже попала в историю</a></li><li class="l2"><a href="#repozitoriy-sozdan-ne-tam">Репозиторий создан не там</a></li><li class="l1"><a href="#14-proverte-sebya">14. Проверьте себя</a></li><li class="l1"><a href="#15-istochniki">15. Источники</a></li></ol></details>
 <span id="b-s11"></span>
-<h2 id="1-1-zachem-nuzhen-git">1.1 Зачем нужен Git<a aria-label="Ссылка на раздел" class="hl" href="#1-1-zachem-nuzhen-git">#</a></h2>
-<p>Представьте обычный вечер с платой. Светодиод мигал. Вы добавили вывод в UART, потом обработку кнопки, потом поменяли пару галочек в CubeMX и сгенерировали код заново. Теперь не работает ничего. Что именно сломалось? Какой была рабочая версия?</p>
+<h2 id="1-zachem-nuzhen-git">1. Зачем нужен Git<a aria-label="Ссылка на раздел" class="hl" href="#1-zachem-nuzhen-git">#</a></h2>
+<p>Представьте обычный вечер с платой. Светодиод мигал. Вы добавили вывод в UART, потом обработку кнопки, потом поменяли пару галочек в CubeMX и сгенерировали код заново. Теперь не работает ничего. Что именно сломалось? Какой была рабочая версия?</p>
 <p>Без системы контроля версий люди копируют папки:</p>
 <div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>blink
 blink_2
 blink_2_работает
 blink_final
 blink_final_НЕ_ТРОГАТЬ</code></pre></div>
-<p>У этого способа пять бед:</p>
+<p>У этого способа пять бед:</p>
 <ol><li>
 Через неделю уже не помнишь, какая папка рабочая.
 </li><li>
@@ -41,97 +42,97 @@ blink_final_НЕ_ТРОГАТЬ</code></pre></div>
 </li><li>
 Нигде не записано, зачем делалась правка.
 </li><li>
-Два удачных варианта не соединить: в одном работает кнопка, в другом UART.
+Два удачных варианта не соединить: в одном работает кнопка, в другом UART.
 </li><li>
-Сломался диск, и пропало всё сразу.
+Сломался диск, и пропало всё сразу.
 </li></ol>
 <p>Git решает первые четыре проблемы. Пятую решает GitHub: он хранит копию вне вашего компьютера.</p>
-<aside class="co co-why"><p><strong>Почему для STM32 это особенно важно.</strong> CubeMX переписывает файлы проекта при каждой генерации кода. Он сохраняет только то, что стоит между пометками <code>USER CODE BEGIN</code> и <code>USER CODE END</code>. Строка, написанная на одну позицию ниже пометки, исчезнет без предупреждения. Если перед генерацией сделать коммит, Git потом покажет каждую изменённую строку и вернёт потерянное одной командой.</p></aside>
+<aside class="co co-why"><p><strong>Почему для STM32 это особенно важно.</strong> CubeMX переписывает файлы проекта при каждой генерации кода. Он сохраняет только то, что стоит между пометками <code>USER CODE BEGIN</code> и <code>USER CODE END</code>. Строка, написанная на одну позицию ниже пометки, исчезнет без предупреждения. Если перед генерацией сделать коммит, Git потом покажет каждую изменённую строку и вернёт потерянное одной командой.</p></aside>
 <span id="b-s12"></span>
-<h2 id="1-2-git-i-github-v-chem-raznica">1.2 Git и GitHub: в чём разница<a aria-label="Ссылка на раздел" class="hl" href="#1-2-git-i-github-v-chem-raznica">#</a></h2>
+<h2 id="2-git-i-github-v-chem-raznica">2. Git и GitHub: в чём разница<a aria-label="Ссылка на раздел" class="hl" href="#2-git-i-github-v-chem-raznica">#</a></h2>
 <p>Их постоянно путают, хотя это разные вещи.</p>
 <div class="tw"><table><thead><tr><th></th><th>Git</th><th>GitHub</th></tr></thead><tbody><tr><td>Что это</td><td>Программа на вашем компьютере</td><td>Сайт в интернете</td></tr><tr><td>Что делает</td><td>Сохраняет версии файлов и показывает разницу между ними</td><td>Хранит копию репозитория, показывает её другим, помогает работать вместе</td></tr><tr><td>Нужен ли интернет</td><td>Нет</td><td>Да</td></tr><tr><td>Можно ли без второго</td><td>Да, Git работает и сам по себе</td><td>Нет, внутри GitHub лежат репозитории Git</td></tr><tr><td>Чем заменить</td><td>Другие системы контроля версий: SVN, Mercurial</td><td>Другие сайты: GitLab, Codeberg, Bitbucket</td></tr></tbody></table></div>
-<p>Удобное сравнение: Git похож на сохранения в компьютерной игре, а GitHub на облако, куда эти сохранения можно отправить.</p>
-<figure><img alt="Рис. 1. Git работает у вас на компьютере, GitHub хранит копию. Команды push, pull и clone разобраны в главе 3." decoding="async" height="840" loading="lazy" src="../img/70274d1f4d60f7.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption>Рис. 1. Git работает у вас на компьютере, GitHub хранит копию. Команды <code>push</code>, <code>pull</code> и <code>clone</code> разобраны в главе 3.</figcaption></figure>
-<p>Git написал в 2005 году Линус Торвальдс, автор Linux, когда разработчикам ядра понадобился свой быстрый инструмент. Поэтому Git хорошо справляется и с одним человеком, и с тысячами авторов.</p>
+<p>Удобное сравнение: Git похож на сохранения в компьютерной игре, а GitHub на облако, куда эти сохранения можно отправить.</p>
+<figure><img alt="Рис. 1. Git работает у вас на компьютере, GitHub хранит копию. Команды push, pull и clone разобраны в уроке 2.3." decoding="async" height="840" loading="lazy" src="../img/70274d1f4d60f7.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption><b>Рис. 1.</b> Git работает у вас на компьютере, GitHub хранит копию. Команды <code>push</code>, <code>pull</code> и <code>clone</code> разобраны в уроке 2.3.</figcaption></figure>
+<p>Git написал в 2005 году Линус Торвальдс, автор Linux, когда разработчикам ядра понадобился свой быстрый инструмент. Поэтому Git хорошо справляется и с одним человеком, и с тысячами авторов.</p>
 <span id="b-s13"></span>
-<h2 id="1-3-kak-git-hranit-istoriyu">1.3 Как Git хранит историю<a aria-label="Ссылка на раздел" class="hl" href="#1-3-kak-git-hranit-istoriyu">#</a></h2>
+<h2 id="3-kak-git-hranit-istoriyu">3. Как Git хранит историю<a aria-label="Ссылка на раздел" class="hl" href="#3-kak-git-hranit-istoriyu">#</a></h2>
 <p>Здесь три новых слова. Дальше они встречаются постоянно.</p>
 <p><strong>Репозиторий</strong> – это папка проекта, за которой следит Git. От обычной папки она отличается тем, что внутри лежит скрытая папка <code>.git</code> со всеми сохранёнными версиями.</p>
-<p><strong>Коммит</strong> (commit) – это сохранённая версия всего проекта. В коммите записано:</p>
+<p><strong>Коммит</strong> (commit) – это сохранённая версия всего проекта. В коммите записано:</p>
 <ul><li>
-как выглядели все файлы в этот момент;
+как выглядели все файлы в этот момент;
 </li><li>
-кто и когда его сделал;
+кто и когда его сделал;
 </li><li>
 короткое пояснение, зачем;
 </li><li>
 какой коммит был перед ним.
 </li></ul>
-<p><strong>Хеш</strong> – это номер коммита, 40 знаков вида <code>f6a4295ad6eeafac0e55…</code> (в репозиториях нового формата SHA-256 их 64). Git вычисляет его из содержимого коммита: файлов, автора, даты, пояснения и номера предыдущего коммита. Обычно пишут только первые 7 знаков.</p>
-<aside class="co co-why"><p><strong>Почему не просто 1, 2, 3?</strong> Git работает без сервера, поэтому два человека могут сделать коммиты одновременно, и оба назвали бы свой «номером 5». Хеш вычисляется из содержимого, и случайно совпасть двум разным коммитам практически невозможно. Заодно это проверка целостности: если испортить в истории хоть один байт, хеш не сойдётся, и Git это заметит.</p>
-<p>По той же причине ваши хеши будут отличаться от хешей в этом гайде: у вас другое имя и другое время.</p></aside>
-<figure><img alt="Рис. 2. История из трёх коммитов. Это настоящие коммиты учебного проекта из раздела 1.8." decoding="async" height="705" loading="lazy" src="../img/eed238fc738837.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption>Рис. 2. История из трёх коммитов. Это настоящие коммиты учебного проекта из раздела 1.8.</figcaption></figure>
-<h3 id="snimki-a-ne-spisok-pravok">Снимки, а не список правок<a aria-label="Ссылка на раздел" class="hl" href="#snimki-a-ne-spisok-pravok">#</a></h3>
-<p>Многие думают, что Git записывает «в строке 100 было 500, стало 100». На самом деле каждый коммит – это снимок всего проекта. Если файл не изменился, Git не копирует его ещё раз, а ставит ссылку на уже сохранённый вариант.</p>
-<figure id="p-a52e604b"><img alt="Рис. 3. Пять версий проекта из трёх файлов. Пунктиром обведены файлы, которые не менялись: вместо копии хранится ссылка. Источник: книга Pro Git, лицензия CC BY-NC-SA 3.0." decoding="async" height="693" loading="lazy" src="../img/a52e604b92b970.webp" style="max-width:min(100%,657px)" width="1728"/><figcaption>Рис. 3. Пять версий проекта из трёх файлов. Пунктиром обведены файлы, которые не менялись: вместо копии хранится ссылка. Источник: книга <a href="https://git-scm.com/book/ru/v2/Введение-Что-такое-Git?" rel="noopener noreferrer" target="_blank">Pro Git</a>, лицензия CC BY-NC-SA 3.0.</figcaption></figure>
-<p>Из этого следуют две приятные вещи. Переход к любой старой версии происходит быстро, потому что её не нужно собирать из сотен правок. А разницу между любыми двумя версиями Git вычисляет в тот момент, когда вы её просите.</p>
-<aside class="co co-note"><p><strong>Главное правило безопасности.</strong> То, что попало в коммит, почти всегда можно вернуть. То, что в коммит не попало, Git вернуть не сможет. Поэтому коммиты делают часто: заработал светодиод – коммит, заработала кнопка – ещё один.</p></aside>
+<p><strong>Хеш</strong> – это номер коммита, 40 знаков вида <code>f6a4295ad6eeafac0e55…</code> (в репозиториях нового формата SHA-256 их 64). Git вычисляет его из содержимого коммита: файлов, автора, даты, пояснения и номера предыдущего коммита. Обычно пишут только первые 7 знаков.</p>
+<aside class="co co-why"><p><strong>Почему не просто 1, 2, 3?</strong> Git работает без сервера, поэтому два человека могут сделать коммиты одновременно, и оба назвали бы свой «номером 5». Хеш вычисляется из содержимого, и случайно совпасть двум разным коммитам практически невозможно. Заодно это проверка целостности: если испортить в истории хоть один байт, хеш не сойдётся, и Git это заметит.</p>
+<p>По той же причине ваши хеши будут отличаться от хешей в этом гайде: у вас другое имя и другое время.</p></aside>
+<figure><img alt="Рис. 2. История из трёх коммитов. Это настоящие коммиты учебного проекта из раздела 8." decoding="async" height="705" loading="lazy" src="../img/eed238fc738837.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption><b>Рис. 2.</b> История из трёх коммитов. Это настоящие коммиты учебного проекта из раздела 8.</figcaption></figure>
+<h3 id="snimki-a-ne-spisok-pravok">Снимки, а не список правок<a aria-label="Ссылка на раздел" class="hl" href="#snimki-a-ne-spisok-pravok">#</a></h3>
+<p>Многие думают, что Git записывает «в строке 100 было 500, стало 100». На самом деле каждый коммит – это снимок всего проекта. Если файл не изменился, Git не копирует его ещё раз, а ставит ссылку на уже сохранённый вариант.</p>
+<figure><img alt="Рис. 3. Те же три коммита внутри. Файл blink_f446.ioc сохранён один раз, в остальных снимках стоит ссылка на него." decoding="async" height="750" loading="lazy" src="../img/db40a157bd052d.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption><b>Рис. 3.</b> Те же три коммита внутри. Файл <code>blink_f446.ioc</code> сохранён один раз, в остальных снимках стоит ссылка на него.</figcaption></figure>
+<p>Из этого следуют две приятные вещи. Переход к любой старой версии происходит быстро, потому что её не нужно собирать из сотен правок. А разницу между любыми двумя версиями Git вычисляет в тот момент, когда вы её просите.</p>
+<aside class="co co-note"><p><strong>Главное правило безопасности.</strong> То, что попало в коммит, почти всегда можно вернуть. То, что в коммит не попало, Git вернуть не сможет. Поэтому коммиты делают часто: заработал светодиод – коммит, заработала кнопка – ещё один.</p></aside>
 <span id="b-s14"></span>
-<h2 id="1-4-tri-mesta-gde-zhivet-fayl">1.4 Три места, где живёт файл<a aria-label="Ссылка на раздел" class="hl" href="#1-4-tri-mesta-gde-zhivet-fayl">#</a></h2>
+<h2 id="4-tri-mesta-gde-zhivet-fayl">4. Три места, где живёт файл<a aria-label="Ссылка на раздел" class="hl" href="#4-tri-mesta-gde-zhivet-fayl">#</a></h2>
 <p>Почти все команды Git перемещают файлы между тремя местами. Поэтому сначала схема, потом команды.</p>
-<figure><img alt="Рис. 4. Файл проходит три места: рабочая папка, индекс, репозиторий." decoding="async" height="750" loading="lazy" src="../img/34585c61a784aa.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption>Рис. 4. Файл проходит три места: рабочая папка, индекс, репозиторий.</figcaption></figure>
-<p><strong>Рабочая папка</strong> – обычные файлы на диске. Их вы открываете в CubeIDE.</p>
-<p><strong>Индекс</strong> (по-английски <em>index</em> или <em>staging area</em>) – список того, что войдёт в следующий коммит. Файл попадает туда командой <code>git add</code>.</p>
-<p><strong>Репозиторий</strong> – готовые коммиты в папке <code>.git</code>. Новый коммит создаёт команда <code>git commit</code>.</p>
-<p>Представьте групповое фото. Рабочая папка – это все люди в комнате. <code>git add</code> – вы ставите нужных людей перед камерой. <code>git commit</code> – нажимаете на кнопку.</p>
-<aside class="co co-why"><p><strong>Зачем нужен индекс, почему не сохранять сразу всё?</strong> Чтобы один коммит описывал одно дело. Допустим, вы исправили ошибку в <code>main.c</code>, а в <code>stm32f4xx_it.c</code> осталась временная отладка. Через индекс вы сохраните только исправление. Когда через месяц понадобится понять, как чинили ошибку, в коммите не будет ничего лишнего.</p></aside>
-<p>У каждого файла есть состояние. Git Bash подсвечивает его цветом.</p>
+<figure><img alt="Рис. 4. Файл проходит три места: рабочая папка, индекс, репозиторий." decoding="async" height="750" loading="lazy" src="../img/34585c61a784aa.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption><b>Рис. 4.</b> Файл проходит три места: рабочая папка, индекс, репозиторий.</figcaption></figure>
+<p><strong>Рабочая папка</strong> – обычные файлы на диске. Их вы открываете в CubeIDE.</p>
+<p><strong>Индекс</strong> (по-английски <em>index</em> или <em>staging area</em>) – список того, что войдёт в следующий коммит. Файл попадает туда командой <code>git add</code>.</p>
+<p><strong>Репозиторий</strong> – готовые коммиты в папке <code>.git</code>. Новый коммит создаёт команда <code>git commit</code>.</p>
+<p>Представьте групповое фото. Рабочая папка – это все люди в комнате. <code>git add</code> – вы ставите нужных людей перед камерой. <code>git commit</code> – нажимаете на кнопку.</p>
+<aside class="co co-why"><p><strong>Зачем нужен индекс, почему не сохранять сразу всё?</strong> Чтобы один коммит описывал одно дело. Допустим, вы исправили ошибку в <code>main.c</code>, а в <code>stm32f4xx_it.c</code> осталась временная отладка. Через индекс вы сохраните только исправление. Когда через месяц понадобится понять, как чинили ошибку, в коммите не будет ничего лишнего.</p></aside>
+<p>У каждого файла есть состояние. Git Bash подсвечивает его цветом.</p>
 <div class="tw"><table><thead><tr><th>Состояние</th><th>Что значит</th><th>Цвет в <code>git status</code></th></tr></thead><tbody><tr><td>untracked, неотслеживаемый</td><td>Файл новый, Git о нём ещё ничего не хранит</td><td>красный</td></tr><tr><td>modified, изменённый</td><td>Файл есть в истории, но вы его поправили</td><td>красный</td></tr><tr><td>staged, в индексе</td><td>Файл добавлен и войдёт в следующий коммит</td><td>зелёный</td></tr><tr><td>committed, сохранённый</td><td>Файл такой же, как в последнем коммите</td><td>не показывается</td></tr></tbody></table></div>
 <span id="b-s15"></span>
-<h2 id="1-5-ustanovka-git-v-windows">1.5 Установка Git в Windows<a aria-label="Ссылка на раздел" class="hl" href="#1-5-ustanovka-git-v-windows">#</a></h2>
-<p><strong>Шаг 1.</strong> Откройте страницу <a href="https://git-scm.com/install/windows" rel="noopener noreferrer" target="_blank">https://git-scm.com/install/windows</a> и нажмите <strong>Click here to download</strong>.</p>
-<figure><img alt="Рис. 5. Официальная страница загрузки, снимок от 23.12.2026." decoding="async" height="1046" loading="lazy" src="../img/c6798604f472fe.webp" style="max-width:min(100%,634px)" width="1504"/><figcaption>Рис. 5. Официальная страница загрузки, снимок от 23.12.2026.</figcaption></figure>
-<aside class="co co-note"><p>На снимке видны два номера: 2.98.0 и 2.56.1. Это не ошибка. Первый – свежая версия исходного кода Git, второй – готовая сборка для Windows, она выходит позже. Вам нужна сборка для Windows, какой бы номер там ни стоял. Все команды этого гайда проверены на версии 2.56.1.</p></aside>
-<p><strong>Шаг 2.</strong> Запустите скачанный файл. Установщик задаст много вопросов. Большинство ответов уже выбраны правильно, изменить нужно только два: редактор и имя ветки.</p>
-<figure><img alt="Рис. 6. Первое изменение: в списке вместо Vim выберите Notepad, то есть Блокнот." decoding="async" height="332" loading="lazy" src="../img/0d9ad2bb09bf92.webp" style="max-width:min(100%,566px)" width="799"/><figcaption>Рис. 6. Первое изменение: в списке вместо Vim выберите Notepad, то есть Блокнот.</figcaption></figure>
-<figure><img alt="Рис. 7. Второе изменение: выберите нижний пункт, в поле должно стоять main." decoding="async" height="402" loading="lazy" src="../img/a3cc226b90318a.webp" style="max-width:min(100%,566px)" width="799"/><figcaption>Рис. 7. Второе изменение: выберите нижний пункт, в поле должно стоять main.</figcaption></figure>
-<p>На остальных экранах просто нажимайте <strong>Next</strong>. В таблице объяснено, что они значат, выделены два экрана с изменениями.</p>
-<p>Экраны установщика Git for Windows 2.56.1. В другой версии порядок может немного отличаться.</p>
-<div class="tw"><table><thead><tr><th>Экран установщика</th><th>Что выбрать</th><th>Почему</th></tr></thead><tbody><tr><td>Select Components</td><td>Оставить как есть</td><td>Появится пункт <em>Open Git Bash here</em> в меню Проводника</td></tr><tr><td><strong>Choosing the default editor used by Git</strong></td><td><strong>Use Notepad as Git's default editor</strong></td><td>По умолчанию стоит Vim. Это мощный, но непривычный редактор, новичку трудно из него даже выйти</td></tr><tr><td><strong>Adjusting the name of the initial branch in new repositories</strong></td><td><strong>Override the default branch name for new repositories</strong>, в поле <code>main</code></td><td>На GitHub главная ветка называется <code>main</code>. Если имена совпадают, меньше путаницы</td></tr><tr><td>Adjusting your PATH environment</td><td>Git from the command line and also from 3rd-party software</td><td>Тогда Git найдут и другие программы, например VS Code</td></tr><tr><td>Choosing the SSH executable</td><td>Use bundled OpenSSH</td><td>Пригодится для входа на GitHub по ключу. Экран появляется, только если в системе уже есть OpenSSH или сохранённые сеансы PuTTY</td></tr><tr><td>Choosing HTTPS transport backend</td><td>Use the native Windows Secure Channel library</td><td>Git будет доверять тем же сертификатам, что и Windows</td></tr><tr><td>Configuring the line ending conversions</td><td>Checkout Windows-style, commit Unix-style line endings</td><td>Объяснение ниже</td></tr><tr><td>Configuring the terminal emulator</td><td>Use MinTTY</td><td>Удобное окно, понимает русские буквы</td></tr><tr><td>Choose the default behavior of <code>git pull</code></td><td>Merge</td><td>Подробно в главе 3</td></tr><tr><td>Choose a credential helper</td><td>Git Credential Manager</td><td>Запомнит вход на GitHub, пароль не придётся вводить каждый раз</td></tr><tr><td>Configuring extra options</td><td>Enable file system caching</td><td>Git работает быстрее</td></tr></tbody></table></div>
-<figure><img alt="Рис. 8. Остальные экраны: здесь всё оставляем как есть. Снимки сделаны с настоящего установщика, запущенного в Linux через Wine, поэтому рамка окна и шрифт немного отличаются от Windows." decoding="async" height="1779" loading="lazy" src="../img/d157eeed19eeb7.webp" style="max-width:min(100%,748px)" width="1626"/><figcaption>Рис. 8. Остальные экраны: здесь всё оставляем как есть. Снимки сделаны с настоящего установщика, запущенного в Linux через Wine, поэтому рамка окна и шрифт немного отличаются от Windows.</figcaption></figure>
-<aside class="co co-why"><p><strong>Что такое «окончания строк».</strong> В конце каждой строки текстового файла стоит невидимый знак. Windows ставит два символа (CR и LF), Linux и macOS один (LF). Без преобразования Git считал бы, что изменилась каждая строка файла, хотя видимых отличий нет. С выбранной настройкой в истории всегда хранится вариант LF, а на диске Windows лежит привычный CRLF.</p></aside>
-<p><strong>Шаг 3.</strong> Проверьте результат. Нажмите «Пуск», наберите <em>Git Bash</em>, откройте программу и введите команду:</p>
+<h2 id="5-ustanovka-git-v-windows">5. Установка Git в Windows<a aria-label="Ссылка на раздел" class="hl" href="#5-ustanovka-git-v-windows">#</a></h2>
+<p><strong>Шаг 1.</strong> Откройте страницу <a href="https://git-scm.com/install/windows" rel="noopener noreferrer" target="_blank">https://git-scm.com/install/windows</a> и нажмите <strong>Click here to download</strong>.</p>
+<figure><img alt="Рис. 5. Официальная страница загрузки, снимок от 23.12.2026." decoding="async" height="1046" loading="lazy" src="../img/c6798604f472fe.webp" style="max-width:min(100%,634px)" width="1504"/><figcaption><b>Рис. 5.</b> Официальная страница загрузки, снимок от 23.12.2026.</figcaption></figure>
+<aside class="co co-note"><p>На снимке видны два номера: 2.98.0 и 2.56.1. Это не ошибка. Первый – свежая версия исходного кода Git, второй – готовая сборка для Windows, она выходит позже. Вам нужна сборка для Windows, какой бы номер там ни стоял. Все команды этого гайда проверены на версии 2.56.1.</p></aside>
+<p><strong>Шаг 2.</strong> Запустите скачанный файл. Установщик задаст много вопросов. Большинство ответов уже выбраны правильно, изменить нужно только два: редактор и имя ветки.</p>
+<figure><img alt="Рис. 6. Первое изменение: в списке вместо Vim выберите Notepad, то есть Блокнот." decoding="async" height="332" loading="lazy" src="../img/0d9ad2bb09bf92.webp" style="max-width:min(100%,566px)" width="799"/><figcaption><b>Рис. 6.</b> Первое изменение: в списке вместо Vim выберите Notepad, то есть Блокнот.</figcaption></figure>
+<figure><img alt="Рис. 7. Второе изменение: выберите нижний пункт, в поле должно стоять main." decoding="async" height="402" loading="lazy" src="../img/a3cc226b90318a.webp" style="max-width:min(100%,566px)" width="799"/><figcaption><b>Рис. 7.</b> Второе изменение: выберите нижний пункт, в поле должно стоять main.</figcaption></figure>
+<p>На остальных экранах просто нажимайте <strong>Next</strong>. В таблице объяснено, что они значат, выделены два экрана с изменениями.</p>
+<p>Экраны установщика Git for Windows 2.56.1. В другой версии порядок может немного отличаться.</p>
+<div class="tw"><table><thead><tr><th>Экран установщика</th><th>Что выбрать</th><th>Почему</th></tr></thead><tbody><tr><td>Select Components</td><td>Оставить как есть</td><td>Появится пункт <em>Open Git Bash here</em> в меню Проводника</td></tr><tr><td><strong>Choosing the default editor used by Git</strong></td><td><strong>Use Notepad as Git's default editor</strong></td><td>По умолчанию стоит Vim. Это мощный, но непривычный редактор, новичку трудно из него даже выйти</td></tr><tr><td><strong>Adjusting the name of the initial branch in new repositories</strong></td><td><strong>Override the default branch name for new repositories</strong>, в поле <code>main</code></td><td>На GitHub главная ветка называется <code>main</code>. Если имена совпадают, меньше путаницы</td></tr><tr><td>Adjusting your PATH environment</td><td>Git from the command line and also from 3rd-party software</td><td>Тогда Git найдут и другие программы, например VS Code</td></tr><tr><td>Choosing the SSH executable</td><td>Use bundled OpenSSH</td><td>Пригодится для входа на GitHub по ключу. Экран появляется, только если в системе уже есть OpenSSH или сохранённые сеансы PuTTY</td></tr><tr><td>Choosing HTTPS transport backend</td><td>Use the native Windows Secure Channel library</td><td>Git будет доверять тем же сертификатам, что и Windows</td></tr><tr><td>Configuring the line ending conversions</td><td>Checkout Windows-style, commit Unix-style line endings</td><td>Объяснение ниже</td></tr><tr><td>Configuring the terminal emulator</td><td>Use MinTTY</td><td>Удобное окно, понимает русские буквы</td></tr><tr><td>Choose the default behavior of <code>git pull</code></td><td>Merge</td><td>Подробно в уроке <a href="../m02/3.html">2.3</a></td></tr><tr><td>Choose a credential helper</td><td>Git Credential Manager</td><td>Запомнит вход на GitHub, пароль не придётся вводить каждый раз</td></tr><tr><td>Configuring extra options</td><td>Enable file system caching</td><td>Git работает быстрее</td></tr></tbody></table></div>
+<figure><img alt="Рис. 8. Остальные экраны: здесь всё оставляем как есть. Снимки сделаны с настоящего установщика, запущенного в Linux через Wine, поэтому рамка окна и шрифт немного отличаются от Windows." decoding="async" height="1779" loading="lazy" src="../img/d157eeed19eeb7.webp" style="max-width:min(100%,748px)" width="1626"/><figcaption><b>Рис. 8.</b> Остальные экраны: здесь всё оставляем как есть. Снимки сделаны с настоящего установщика, запущенного в Linux через Wine, поэтому рамка окна и шрифт немного отличаются от Windows.</figcaption></figure>
+<aside class="co co-why"><p><strong>Что такое «окончания строк».</strong> В конце каждой строки текстового файла стоит невидимый знак. Windows ставит два символа (CR и LF), Linux и macOS один (LF). Без преобразования Git считал бы, что изменилась каждая строка файла, хотя видимых отличий нет. С выбранной настройкой в истории всегда хранится вариант LF, а на диске Windows лежит привычный CRLF.</p></aside>
+<p><strong>Шаг 3.</strong> Проверьте результат. Нажмите «Пуск», наберите <em>Git Bash</em>, откройте программу и введите команду:</p>
 <div class="code" data-copy="git --version"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git --version</span>
 <span class="go">git version 2.56.1.windows.2</span></code></pre></div>
 <p>Если вы видите номер версии, Git установлен.</p>
-<aside class="co co-note"><p><strong>Как читать примеры.</strong> Строка с символом <code>$</code> – это то, что вводите вы. Сам <code>$</code> набирать не нужно, его печатает терминал. Строки без <code>$</code> – ответ программы.</p></aside>
+<aside class="co co-note"><p><strong>Как читать примеры.</strong> Строка с символом <code>$</code> – это то, что вводите вы. Сам <code>$</code> набирать не нужно, его печатает терминал. Строки без <code>$</code> – ответ программы.</p></aside>
 <span id="b-s16"></span>
-<h2 id="1-6-git-bash-neskolko-komand-kotoryh-hvatit">1.6 Git Bash: несколько команд, которых хватит<a aria-label="Ссылка на раздел" class="hl" href="#1-6-git-bash-neskolko-komand-kotoryh-hvatit">#</a></h2>
-<p>Git Bash – это окно, в котором команды набирают текстом. У Git есть и программы с кнопками, до них мы дойдём в главе 3. Начинаем с команд по трём причинам: они одинаковы на любом компьютере, все инструкции в интернете написаны ими, а сообщения об ошибках видны целиком.</p>
+<h2 id="6-git-bash-neskolko-komand-kotoryh-hvatit">6. Git Bash: несколько команд, которых хватит<a aria-label="Ссылка на раздел" class="hl" href="#6-git-bash-neskolko-komand-kotoryh-hvatit">#</a></h2>
+<p>Git Bash – это окно, в котором команды набирают текстом. У Git есть и программы с кнопками, до них мы дойдём в уроке <a href="../m02/3.html">2.3</a>. Начинаем с команд по трём причинам: они одинаковы на любом компьютере, все инструкции в интернете написаны ими, а сообщения об ошибках видны целиком.</p>
 <p>Перед каждой командой Git Bash печатает строку-приглашение:</p>
 <div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>student@MYPC MINGW64 /d/STM32/blink_f446 (main)
 $</code></pre></div>
-<p>Здесь <code>student</code> – имя пользователя Windows, <code>MYPC</code> – имя компьютера, <code>MINGW64</code> – служебное слово, на него можно не смотреть. Дальше идёт текущая папка, а в скобках текущая ветка Git. Скобки появляются только внутри репозитория. Это удобная подсказка.</p>
+<p>Здесь <code>student</code> – имя пользователя Windows, <code>MYPC</code> – имя компьютера, <code>MINGW64</code> – служебное слово, на него можно не смотреть. Дальше идёт текущая папка, а в скобках текущая ветка Git. Скобки появляются только внутри репозитория. Это удобная подсказка.</p>
 <div class="tw"><table><thead><tr><th>Команда</th><th>Что делает</th></tr></thead><tbody><tr><td><code>pwd</code></td><td>Показать, в какой папке вы сейчас находитесь</td></tr><tr><td><code>ls</code></td><td>Показать файлы. <code>ls -a</code> покажет и скрытые, например <code>.git</code></td></tr><tr><td><code>cd /d/STM32</code></td><td>Перейти в папку <code>D:\STM32</code></td></tr><tr><td><code>cd ..</code></td><td>Подняться на папку выше</td></tr><tr><td><code>mkdir test</code></td><td>Создать папку <code>test</code></td></tr><tr><td><code>cp -r откуда куда</code></td><td>Скопировать папку целиком</td></tr><tr><td><code>clear</code></td><td>Очистить окно</td></tr></tbody></table></div>
-<p>Пути записываются иначе, чем в Проводнике: <code>D:\STM32\blink_f446</code> превращается в <code>/d/STM32/blink_f446</code>. Git пришёл из мира Linux, а там нет букв дисков и используется прямая черта.</p>
+<p>Пути записываются иначе, чем в Проводнике: <code>D:\STM32\blink_f446</code> превращается в <code>/d/STM32/blink_f446</code>. Git пришёл из мира Linux, а там нет букв дисков и используется прямая черта.</p>
 <p><strong>Приёмы, которые экономят время:</strong></p>
 <ul><li>
-Клавиша <strong>Tab</strong> дописывает имена. Наберите <code>cd /d/STM32/bl</code> и нажмите Tab.
+Клавиша <strong>Tab</strong> дописывает имена. Наберите <code>cd /d/STM32/bl</code> и нажмите Tab.
 </li><li>
 Стрелка <strong>вверх</strong> возвращает прошлые команды.
 </li><li>
-Вставить текст: щёлкните правой кнопкой мыши и выберите <strong>Paste</strong> или нажмите <strong>Shift+Insert</strong>. Привычное Ctrl+V здесь по умолчанию не работает.
+Вставить текст: щёлкните правой кнопкой мыши и выберите <strong>Paste</strong> или нажмите <strong>Shift+Insert</strong>. Привычное Ctrl+V здесь по умолчанию не работает.
 </li><li>
 <strong>Ctrl+C</strong> прерывает команду.
 </li><li>
-Если текст не поместился и внизу стоит двоеточие, листайте пробелом, а для выхода нажмите <strong>q</strong>.
+Если текст не поместился и внизу стоит двоеточие, листайте пробелом, а для выхода нажмите <strong>q</strong>.
 </li><li>
-В Проводнике щёлкните правой кнопкой по папке и выберите <strong>Open Git Bash here</strong>. Окно сразу откроется в нужном месте. В Windows 11 этот пункт может прятаться под «Показать дополнительные параметры».
+В Проводнике щёлкните правой кнопкой по папке и выберите <strong>Open Git Bash here</strong>. Окно сразу откроется в нужном месте. В Windows 11 этот пункт может прятаться под «Показать дополнительные параметры».
 </li></ul>
 <span id="b-s17"></span>
-<h2 id="1-7-pervaya-nastroyka">1.7 Первая настройка<a aria-label="Ссылка на раздел" class="hl" href="#1-7-pervaya-nastroyka">#</a></h2>
-<p>Эти команды выполняют один раз на каждом компьютере. Подставьте своё имя и адрес почты:</p>
+<h2 id="7-pervaya-nastroyka">7. Первая настройка<a aria-label="Ссылка на раздел" class="hl" href="#7-pervaya-nastroyka">#</a></h2>
+<p>Эти команды выполняют один раз на каждом компьютере. Подставьте своё имя и адрес почты:</p>
 <div class="code" data-copy='git config --global user.name "Ivan Petrov"
 git config --global user.email "ivan@example.com"
 git config --global init.defaultBranch main
@@ -152,16 +153,17 @@ git config --global gui.encoding utf-8'><div class="code-h"><span>Термина
 <span class="go">core.editor=notepad</span>
 <span class="go">core.quotepath=false</span>
 <span class="go">gui.encoding=utf-8</span></code></pre></div>
-<aside class="co co-warn"><p><strong>Имя и почта будут видны всем.</strong> Если вы выложите проект в открытый доступ, подпись увидит любой человек. Вместо имени можно указать псевдоним. А настоящую почту GitHub умеет заменять служебным адресом, это описано в главе 3. Поменять уже сделанные коммиты сложно, поэтому подумайте об этом заранее.</p></aside>
-<p>Настройку <code>core.quotepath</code> часто пропускают, а потом удивляются. Вот один и тот же файл «схема платы.txt» до неё и после:</p>
+<aside class="co co-warn"><p><strong>Имя и почта будут видны всем.</strong> Если вы выложите проект в открытый доступ, подпись увидит любой человек. Вместо имени можно указать псевдоним. А настоящую почту GitHub умеет заменять служебным адресом, это описано в уроке <a href="../m02/3.html">2.3</a>. Поменять уже сделанные коммиты сложно, поэтому подумайте об этом заранее.</p></aside>
+<p>Настройку <code>core.quotepath</code> часто пропускают, а потом удивляются. Вот один и тот же файл «схема платы.txt» до неё и после:</p>
 <div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>?? "\321\201\321\205\320\265\320\274\320\260 \320\277\320\273\320\260\321\202\321\213.txt"
 ?? "схема платы.txt"</code></pre></div>
+<aside class="co co-note"><p><strong>Здесь удобно прерваться.</strong> Git стоит и настроен. Дальше – первый репозиторий, на него нужно минут сорок.</p></aside>
 <span id="b-s18"></span>
-<h2 id="1-8-praktika-pervyy-repozitoriy">1.8 Практика: первый репозиторий<a aria-label="Ссылка на раздел" class="hl" href="#1-8-praktika-pervyy-repozitoriy">#</a></h2>
-<p>Работать будем с учебным проектом <code>blink_f446</code>: зелёный светодиод LD2 на плате NUCLEO-F446RE мигает раз в полсекунды. Файлы разложены так же, как в проекте CubeMX.</p>
-<aside class="co co-note"><p>Проект собран компилятором <code>arm-none-eabi-gcc</code> без ошибок и предупреждений и запущен в симуляторе Renode: светодиод переключается каждые 0,5 секунды. На настоящей плате он пока не проверялся. Для этой главы плата не нужна.</p></aside>
+<h2 id="8-praktika-pervyy-repozitoriy">8. Практика: первый репозиторий<a aria-label="Ссылка на раздел" class="hl" href="#8-praktika-pervyy-repozitoriy">#</a></h2>
+<p>Работать будем с учебным проектом <code>blink_f446</code>: зелёный светодиод LD2 на плате NUCLEO-F446RE мигает раз в полсекунды. Файлы разложены так же, как в проекте CubeMX.</p>
+<aside class="co co-note"><p>Проект собран компилятором <code>arm-none-eabi-gcc</code> без ошибок и предупреждений и запущен в симуляторе Renode: светодиод переключается каждые 0,5 секунды. На настоящей плате он пока не проверялся. Для этого урока плата не нужна.</p></aside>
 <h3 id="shag-0-skopiruyte-proekt">Шаг 0. Скопируйте проект<a aria-label="Ссылка на раздел" class="hl" href="#shag-0-skopiruyte-proekt">#</a></h3>
-<p>Рабочие проекты курса лежат в <code>D:\STM32</code>, без русских букв и пробелов в пути: на них иногда спотыкаются программы сборки. Оригинал в <code>practice</code> не трогайте, он пригодится, если захочется начать заново.</p>
+<p>Рабочие проекты курса лежат в <code>D:\STM32</code>, без русских букв и пробелов в пути: на них иногда спотыкаются программы сборки. Оригинал в <a class="fl" href="../files/kurs-02-practice.zip" download title="Скачать архив с этими файлами"><code>practice</code></a> не трогайте, он пригодится, если захочется начать заново.</p>
 <div class="code" data-copy="mkdir -p /d/STM32
 cp -r /d/KURS/02_GitHub/practice/blink_f446 /d/STM32/
 cd /d/STM32/blink_f446
@@ -182,11 +184,11 @@ ls -a"><div class="code-h"><span>Терминал</span><button class="copy" typ
 <p>Пока это обычная папка. Git честно об этом говорит:</p>
 <div class="code" data-copy="git status"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git status</span>
 <span class="go">fatal: not a git repository (or any of the parent directories): .git</span></code></pre></div>
-<p>«Это не репозиторий Git, ни здесь, ни в папках выше». Запомните это сообщение: обычно оно означает, что вы просто находитесь не в той папке.</p>
+<p>«Это не репозиторий Git, ни здесь, ни в папках выше». Запомните это сообщение: обычно оно означает, что вы просто находитесь не в той папке.</p>
 <h3 id="shag-1-sozdayte-repozitoriy">Шаг 1. Создайте репозиторий<a aria-label="Ссылка на раздел" class="hl" href="#shag-1-sozdayte-repozitoriy">#</a></h3>
 <div class="code" data-copy="git init"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git init</span>
 <span class="go">Initialized empty Git repository in D:/STM32/blink_f446/.git/</span></code></pre></div>
-<p>В папке появилась скрытая папка <code>.git</code>:</p>
+<p>В папке появилась скрытая папка <code>.git</code>:</p>
 <div class="code" data-copy="ls .git"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">ls .git</span>
 <span class="go">HEAD</span>
 <span class="go">config</span>
@@ -195,7 +197,7 @@ ls -a"><div class="code-h"><span>Терминал</span><button class="copy" typ
 <span class="go">info</span>
 <span class="go">objects</span>
 <span class="go">refs</span></code></pre></div>
-<p>Главное в ней – <code>objects</code>, где лежат все сохранённые версии файлов, и <code>refs</code>, где записано, на какие коммиты указывают ветки. Руками там ничего менять не нужно.</p>
+<p>Главное в ней – <code>objects</code>, где лежат все сохранённые версии файлов, и <code>refs</code>, где записано, на какие коммиты указывают ветки. Руками там ничего менять не нужно.</p>
 <aside class="co co-warn"><p>Если удалить папку <code>.git</code>, файлы проекта останутся, но вся история исчезнет.</p></aside>
 <h3 id="shag-2-sprosite-chto-proishodit">Шаг 2. Спросите, что происходит<a aria-label="Ссылка на раздел" class="hl" href="#shag-2-sprosite-chto-proishodit">#</a></h3>
 <p><code>git status</code> – самая полезная команда. Она ничего не меняет, поэтому её можно вводить сколько угодно раз.</p>
@@ -222,16 +224,16 @@ ls -a"><div class="code-h"><span>Терминал</span><button class="copy" typ
 </li><li>
 <em>No commits yet</em> – сохранённых версий пока нет;
 </li><li>
-<em>Untracked files</em> – список файлов, о которых Git ещё ничего не хранит;
+<em>Untracked files</em> – список файлов, о которых Git ещё ничего не хранит;
 </li><li>
-в скобках Git сам подсказывает следующую команду.
+в скобках Git сам подсказывает следующую команду.
 </li></ul>
-<p>В списке есть <code>Debug/</code>. Это папка с результатами сборки, и хранить её не нужно.</p>
+<p>В списке есть <code>Debug/</code>. Это папка с результатами сборки, и хранить её не нужно.</p>
 <h3 id="shag-3-rasskazhite-git-chto-propuskat">Шаг 3. Расскажите Git, что пропускать<a aria-label="Ссылка на раздел" class="hl" href="#shag-3-rasskazhite-git-chto-propuskat">#</a></h3>
-<p>Список исключений лежит в файле с именем <code>.gitignore</code>. Имя начинается с точки, расширения нет. Готовый файл для STM32 есть в папке <code>practice/templates</code>:</p>
+<p>Список исключений лежит в файле с именем <code>.gitignore</code>. Имя начинается с точки, расширения нет. Готовый файл для STM32 есть в папке <code>practice/templates</code>:</p>
 <div class="code" data-copy="cp /d/KURS/02_GitHub/practice/templates/gitignore_stm32.txt .gitignore"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">cp /d/KURS/02_GitHub/practice/templates/gitignore_stm32.txt .gitignore</span></code></pre></div>
 <p>Внутри вот что:</p>
-<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code># ---------- Результаты сборки ----------
+<div class="code"><div class="code-h"><span>.gitignore</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code># ---------- Результаты сборки ----------
 # Компилятор создаёт их заново при каждой сборке, хранить их незачем
 Debug/
 Release/
@@ -247,7 +249,7 @@ language.settings.xml
 *.log
 *.bak
 *.tmp</code></pre></div>
-<p>Строка, которая заканчивается косой чертой, означает папку. Звёздочка заменяет любые символы: <code>*.log</code> – все файлы с расширением log. Решётка начинает комментарий. Почему список именно такой, разобрано в разделе 1.9.</p>
+<p>Строка, которая заканчивается косой чертой, означает папку. Звёздочка заменяет любые символы: <code>*.log</code> – все файлы с расширением log. Решётка начинает комментарий. Почему список именно такой, разобрано в разделе 9.</p>
 <p>Снова <code>git status</code>:</p>
 <div class="code" data-copy="git status"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git status</span>
 <span class="go">On branch main</span>
@@ -270,7 +272,7 @@ language.settings.xml
 <div class="code" data-copy="git check-ignore -v Debug/blink_f446.elf"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git check-ignore -v Debug/blink_f446.elf</span>
 <span class="go">.gitignore:3:Debug/        Debug/blink_f446.elf</span></code></pre></div>
 <p>Ответ читается так: файл скрыт правилом <code>Debug/</code> из строки 3 файла <code>.gitignore</code>.</p>
-<h3 id="shag-4-dobavte-fayly-v-indeks">Шаг 4. Добавьте файлы в индекс<a aria-label="Ссылка на раздел" class="hl" href="#shag-4-dobavte-fayly-v-indeks">#</a></h3>
+<h3 id="shag-4-dobavte-fayly-v-indeks">Шаг 4. Добавьте файлы в индекс<a aria-label="Ссылка на раздел" class="hl" href="#shag-4-dobavte-fayly-v-indeks">#</a></h3>
 <p>Сначала один файл, чтобы увидеть разницу:</p>
 <div class="code" data-copy="git add .gitignore
 git status"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git add .gitignore</span>
@@ -292,7 +294,7 @@ git status"><div class="code-h"><span>Терминал</span><button class="copy
 <span class="go">        STM32F446RETX_FLASH.ld</span>
 <span class="go">        blink_f446.ioc</span>
 <span class="go">        cmake/</span></code></pre></div>
-<p>Список разделился на две части. <em>Changes to be committed</em> – это индекс, то, что войдёт в коммит. <em>Untracked files</em> – всё остальное. Теперь добавим и остальное. Точка означает «всё в текущей папке»:</p>
+<p>Список разделился на две части. <em>Changes to be committed</em> – это индекс, то, что войдёт в коммит. <em>Untracked files</em> – всё остальное. Теперь добавим и остальное. Точка означает «всё в текущей папке»:</p>
 <div class="code" data-copy="git add ."><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git add .</span></code></pre></div>
 <div class="code" data-copy="git status"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git status</span>
 <span class="go">On branch main</span>
@@ -324,14 +326,14 @@ git status"><div class="code-h"><span>Терминал</span><button class="copy
 <span class="go">… (ещё 56 строк)</span>
 <span class="go"> create mode 100644 cmake/gcc-arm-none-eabi.cmake</span>
 <span class="go"> create mode 100644 cmake/stm32cubemx/CMakeLists.txt</span></code></pre></div>
-<p>После <code>-m</code> в кавычках стоит сообщение (<em>message</em>). В ответе видно имя ветки, начало хеша <code>f6a4295</code> и статистика: сохранено 64 файла. Строк больше 73 тысяч, но почти все они из библиотек ST, своего кода здесь немного.</p>
+<p>После <code>-m</code> в кавычках стоит сообщение (<em>message</em>). В ответе видно имя ветки, начало хеша <code>f6a4295</code> и статистика: сохранено 64 файла. Строк больше 73 тысяч, но почти все они из библиотек ST, своего кода здесь немного.</p>
 <div class="code" data-copy="git status"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git status</span>
 <span class="go">On branch main</span>
 <span class="go">nothing to commit, working tree clean</span></code></pre></div>
-<p><em>Working tree clean</em> – всё сохранено. Это состояние, к которому стоит возвращаться перед каждым рискованным шагом, например перед генерацией кода в CubeMX.</p>
-<h3 id="shag-6-izmenite-kod-i-posmotrite-raznicu">Шаг 6. Измените код и посмотрите разницу<a aria-label="Ссылка на раздел" class="hl" href="#shag-6-izmenite-kod-i-posmotrite-raznicu">#</a></h3>
-<p>Откройте <code>Core/Src/main.c</code> в любом редакторе и найдите в функции <code>main</code> бесконечный цикл. Замените 500 на 100 и сохраните файл:</p>
-<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span>
+<p><em>Working tree clean</em> – всё сохранено. Это состояние, к которому стоит возвращаться перед каждым рискованным шагом, например перед генерацией кода в CubeMX.</p>
+<h3 id="shag-6-izmenite-kod-i-posmotrite-raznicu">Шаг 6. Измените код и посмотрите разницу<a aria-label="Ссылка на раздел" class="hl" href="#shag-6-izmenite-kod-i-posmotrite-raznicu">#</a></h3>
+<p>Откройте <code>Core/Src/main.c</code> в любом редакторе и найдите в функции <code>main</code> бесконечный цикл. Замените 500 на 100 и сохраните файл:</p>
+<div class="code"><div class="code-h"><span>Core/<wbr/>Src/<wbr/>main.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">)</span>
 <span class="y-w">  </span><span class="y-p">{</span>
 <span class="y-w">    </span><span class="y-n">HAL_GPIO_TogglePin</span><span class="y-p">(</span><span class="y-n">LD2_GPIO_Port</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LD2_Pin</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-cm">/* переключить вывод светодиода */</span>
 <span class="y-w">    </span><span class="y-n">HAL_Delay</span><span class="y-p">(</span><span class="y-mi">100</span><span class="y-p">);</span><span class="y-w">                             </span><span class="y-cm">/* пауза 100 миллисекунд */</span></code></pre></div>
@@ -361,8 +363,8 @@ git status"><div class="code-h"><span>Терминал</span><button class="copy
 <span class="go">     /* USER CODE BEGIN 3 */</span></code></pre></div>
 <p>Как это читать:</p>
 <div class="tw"><table><thead><tr><th>Строка</th><th>Значение</th></tr></thead><tbody><tr><td><code>--- a/…</code> и <code>+++ b/…</code></td><td>Старый и новый вариант файла</td></tr><tr><td><code>@@ -97,7 +97,7 @@ int main(void)</code></td><td>Показан кусок с 97-й строки, длиной 7 строк, внутри функции <code>main</code></td></tr><tr><td>Строка с минусом, красная</td><td>Так было</td></tr><tr><td>Строка с плюсом, зелёная</td><td>Так стало</td></tr><tr><td>Строки без знака</td><td>Соседние строки для ориентира, они не менялись</td></tr></tbody></table></div>
-<aside class="co co-task"><p><strong>Полезная привычка.</strong> Перед каждым коммитом смотрите <code>git diff</code>. Так находят забытую отладку и случайно стёртые строки.</p></aside>
-<h3 id="shag-7-vtoroy-kommit-i-istoriya">Шаг 7. Второй коммит и история<a aria-label="Ссылка на раздел" class="hl" href="#shag-7-vtoroy-kommit-i-istoriya">#</a></h3>
+<aside class="co co-task"><p><strong>Полезная привычка.</strong> Перед каждым коммитом смотрите <code>git diff</code>. Так находят забытую отладку и случайно стёртые строки.</p></aside>
+<h3 id="shag-7-vtoroy-kommit-i-istoriya">Шаг 7. Второй коммит и история<a aria-label="Ссылка на раздел" class="hl" href="#shag-7-vtoroy-kommit-i-istoriya">#</a></h3>
 <div class="code" data-copy='git add Core/Src/main.c
 git commit -m "Ускорено мигание LD2: 100 мс вместо 500"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git add Core/Src/main.c</span>
 <span class="ps">$ </span><span class="cmd">git commit -m "Ускорено мигание LD2: 100 мс вместо 500"</span>
@@ -372,7 +374,7 @@ git commit -m "Ускорено мигание LD2: 100 мс вместо 500"'>
 <div class="code" data-copy="git log --oneline"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --oneline</span>
 <span class="go">b98cf12 Ускорено мигание LD2: 100 мс вместо 500</span>
 <span class="go">f6a4295 Первая рабочая версия: мигает LD2</span></code></pre></div>
-<p>Команда <code>git log</code> без <code>--oneline</code> покажет ещё автора и дату. А <code>git show</code> расскажет о последнем коммите. С ключом <code>--stat</code> – коротко, без текста правок:</p>
+<p>Команда <code>git log</code> без <code>--oneline</code> покажет ещё автора и дату. А <code>git show</code> расскажет о последнем коммите. С ключом <code>--stat</code> – коротко, без текста правок:</p>
 <div class="code" data-copy="git show --stat"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git show --stat</span>
 <span class="go">commit b98cf129d0f2356de1e4f4cf38306ea2f201bd5c</span>
 <span class="go">Author: Ivan Petrov &lt;ivan@example.com&gt;</span>
@@ -382,21 +384,21 @@ git commit -m "Ускорено мигание LD2: 100 мс вместо 500"'>
 <span class="go"></span>
 <span class="go"> Core/Src/main.c | 2 +-</span>
 <span class="go"> 1 file changed, 1 insertion(+), 1 deletion(-)</span></code></pre></div>
-<p>Историю можно смотреть и в окне. Вместе с Git ставится программа gitk, она запускается прямо из папки проекта:</p>
+<p>Историю можно смотреть и в окне. Вместе с Git ставится программа gitk, она запускается прямо из папки проекта:</p>
 <div class="code" data-copy="gitk"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">gitk</span></code></pre></div>
-<figure><img alt="Рис. 9. Программа gitk с историей учебного проекта после задания из раздела 1.11. Вверху список коммитов, внизу разница: красным удалённая строка, зелёным добавленные." decoding="async" height="640" loading="lazy" src="../img/09accafccb0248.webp" style="max-width:min(100%,725px)" width="1296"/><figcaption>Рис. 9. Программа gitk с историей учебного проекта после задания из раздела 1.11. Вверху список коммитов, внизу разница: красным удалённая строка, зелёным добавленные.</figcaption></figure>
+<figure><img alt="Рис. 9. Программа gitk с историей учебного проекта после задания из раздела 12. Вверху список коммитов, внизу разница: красным удалённая строка, зелёным добавленные." decoding="async" height="640" loading="lazy" src="../img/09accafccb0248.webp" style="max-width:min(100%,725px)" width="1296"/><figcaption><b>Рис. 9.</b> Программа gitk с историей учебного проекта после задания из раздела 12. Вверху список коммитов, внизу разница: красным удалённая строка, зелёным добавленные.</figcaption></figure>
 <span id="b-s19"></span>
-<h2 id="1-9-chto-hranit-v-repozitorii-stm32-a-chto-net">1.9 Что хранить в репозитории STM32, а что нет<a aria-label="Ссылка на раздел" class="hl" href="#1-9-chto-hranit-v-repozitorii-stm32-a-chto-net">#</a></h2>
-<p>Правило простое: <strong>храним то, что написано или настроено человеком, и то, без чего проект не соберётся. Не храним то, что программа создаст заново.</strong></p>
+<h2 id="9-chto-hranit-v-repozitorii-stm32-a-chto-net">9. Что хранить в репозитории STM32, а что нет<a aria-label="Ссылка на раздел" class="hl" href="#9-chto-hranit-v-repozitorii-stm32-a-chto-net">#</a></h2>
+<p>Правило простое: <strong>храним то, что написано или настроено человеком, и то, без чего проект не соберётся. Не храним то, что программа создаст заново.</strong></p>
 <div class="tw"><table><thead><tr><th>Файл или папка</th><th>Хранить?</th><th>Почему</th></tr></thead><tbody><tr><td><code>*.ioc</code></td><td>Да</td><td>Настройки CubeMX: выводы, частоты, периферия. Самый важный файл после кода</td></tr><tr><td><code>Core/</code></td><td>Да</td><td>Ваш код и код, созданный CubeMX</td></tr><tr><td><code>Drivers/</code></td><td>Да</td><td>Библиотека HAL. С ней проект соберётся через год на любом компьютере, даже если в CubeMX уже другая версия</td></tr><tr><td><code>*.ld</code></td><td>Да</td><td>Карта памяти для компоновщика. Без неё сборка остановится</td></tr><tr><td><code>.project</code>, <code>.cproject</code></td><td>Да</td><td>Проект CubeIDE: по ним среда узнаёт список файлов и ключи компилятора</td></tr><tr><td><code>.mxproject</code></td><td>Да</td><td>Записки CubeMX о том, что он создал в прошлый раз</td></tr><tr><td><code>CMakeLists.txt</code>, <code>CMakePresets.json</code>, <code>cmake/</code></td><td>Да</td><td>Правила сборки, если проект создан для CMake</td></tr><tr><td><code>*.launch</code></td><td>По желанию</td><td>Настройки отладки. Удобно, если вы одни; в команде у каждого могут быть свои</td></tr><tr><td><code>Debug/</code>, <code>Release/</code>, <code>build/</code></td><td>Нет</td><td>Результаты сборки</td></tr><tr><td><code>.metadata/</code></td><td>Нет</td><td>Личные настройки рабочего пространства CubeIDE</td></tr><tr><td><code>language.settings.xml</code></td><td>Нет</td><td>Меняется сам на каждом компьютере</td></tr></tbody></table></div>
-<p>Так делают и другие. Вот два открытых репозитория с настоящими проектами CubeMX, и в обоих сохранены <code>.ioc</code>, <code>.project</code>, <code>.cproject</code>, <code>.mxproject</code>, <code>Core/</code>, <code>Drivers/</code> и файлы <code>.ld</code>, а <code>Debug/</code> и <code>.metadata/</code> исключены:</p>
+<p>Так делают и другие. Вот два открытых репозитория с настоящими проектами CubeMX, и в обоих сохранены <code>.ioc</code>, <code>.project</code>, <code>.cproject</code>, <code>.mxproject</code>, <code>Core/</code>, <code>Drivers/</code> и файлы <code>.ld</code>, а <code>Debug/</code> и <code>.metadata/</code> исключены:</p>
 <ul><li>
 <a href="https://github.com/STM32World/firmware/tree/master/mcustm32f405_blink" rel="noopener noreferrer" target="_blank">STM32World/firmware, проект mcustm32f405_blink</a>;
 </li><li>
-<a href="https://github.com/cnoviello/mastering-stm32-2nd/tree/master/Nucleo-F446RE" rel="noopener noreferrer" target="_blank">примеры к книге Mastering STM32 для NUCLEO-F446RE</a>.
+<a href="https://github.com/cnoviello/mastering-stm32-2nd/tree/master/Nucleo-F446RE" rel="noopener noreferrer" target="_blank">примеры к книге Mastering STM32 для NUCLEO-F446RE</a>.
 </li></ul>
 <h3 id="pochemu-nelzya-hranit-debug-proverka-na-dele">Почему нельзя хранить Debug: проверка на деле<a aria-label="Ссылка на раздел" class="hl" href="#pochemu-nelzya-hranit-debug-proverka-na-dele">#</a></h3>
-<p>Возьмём учебный проект и 20 раз изменим одно число в <code>HAL_Delay</code>, каждый раз пересобирая прошивку и делая коммит. Вот что записал Git в последнем коммите, если папка <code>Debug</code> не исключена:</p>
+<p>Возьмём учебный проект и 20 раз изменим одно число в <code>HAL_Delay</code>, каждый раз пересобирая прошивку и делая коммит. Вот что записал Git в последнем коммите, если папка <code>Debug</code> не исключена:</p>
 <div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code> Core/Src/main.c       |   2 +-
  Debug/Core/Src/main.o | Bin 1129980 -&gt; 1129980 bytes
  Debug/blink_f446.bin  | Bin 8800 -&gt; 8800 bytes
@@ -404,43 +406,87 @@ git commit -m "Ускорено мигание LD2: 100 мс вместо 500"'>
  Debug/blink_f446.list |   4 ++--
  5 files changed, 3 insertions(+), 3 deletions(-)</code></pre></div>
 <p>Измерено на учебном проекте. Чем больше прошивка, тем сильнее разница.</p>
-<div class="tw"><table><thead><tr><th></th><th>С папкой <code>Debug</code></th><th>Без неё</th></tr></thead><tbody><tr><td>Файлов в коммите из-за одного числа</td><td>5</td><td>1</td></tr><tr><td>Размер истории после 20 коммитов</td><td>26,6 МБ</td><td>1,2 МБ</td></tr><tr><td>После сжатия командой <code>git gc</code></td><td>4,4 МБ</td><td>0,5 МБ</td></tr></tbody></table></div>
-<p>Дело не только в размере. Полезная правка теряется среди мусора, а посмотреть разницу внутри <code>.elf</code> нельзя: это не текст.</p>
-<aside class="co co-warn"><p><strong>Осторожно с готовыми шаблонами.</strong> У GitHub есть <a href="https://github.com/github/gitignore/blob/main/Global/STM32CubeIDE.gitignore" rel="noopener noreferrer" target="_blank">официальный шаблон для STM32CubeIDE</a>. Он хороший, но в нём есть строка <code>*.a</code>. Она скрывает все готовые библиотеки, в том числе математическую библиотеку ARM для обработки сигналов:</p>
+<div class="tw"><table><thead><tr><th></th><th>С папкой <code>Debug</code></th><th>Без неё</th></tr></thead><tbody><tr><td>Файлов в коммите из-за одного числа</td><td>5</td><td>1</td></tr><tr><td>Размер истории после 20 коммитов</td><td>26,6 МБ</td><td>1,2 МБ</td></tr><tr><td>После сжатия командой <code>git gc</code></td><td>4,4 МБ</td><td>0,5 МБ</td></tr></tbody></table></div>
+<p>Дело не только в размере. Полезная правка теряется среди мусора, а посмотреть разницу внутри <code>.elf</code> нельзя: это не текст.</p>
+<aside class="co co-warn"><p><strong>Осторожно с готовыми шаблонами.</strong> У GitHub есть <a href="https://github.com/github/gitignore/blob/main/Global/STM32CubeIDE.gitignore" rel="noopener noreferrer" target="_blank">официальный шаблон для STM32CubeIDE</a>. Он хороший, но в нём есть строка <code>*.a</code>. Она скрывает все готовые библиотеки, в том числе математическую библиотеку ARM для обработки сигналов:</p>
 <p><code>.gitignore:38:*.a   Drivers/CMSIS/Lib/GCC/libarm_cortexM4lf_math.a</code></p>
-<p>У вас проект будет собираться, а у того, кто его скачает, нет. Если берёте этот шаблон, удалите строку <code>*.a</code>.</p></aside>
+<p>У вас проект будет собираться, а у того, кто его скачает, нет. Если берёте этот шаблон, удалите строку <code>*.a</code>.</p></aside>
 <span id="b-s110"></span>
-<h2 id="1-10-kak-pisat-soobscheniya-k-kommitam">1.10 Как писать сообщения к коммитам<a aria-label="Ссылка на раздел" class="hl" href="#1-10-kak-pisat-soobscheniya-k-kommitam">#</a></h2>
-<p>Сообщение пишут для себя через полгода. Хорошее сообщение отвечает на вопрос «что изменилось и зачем», не заставляя открывать код.</p>
+<h2 id="10-kak-pisat-soobscheniya-k-kommitam">10. Как писать сообщения к коммитам<a aria-label="Ссылка на раздел" class="hl" href="#10-kak-pisat-soobscheniya-k-kommitam">#</a></h2>
+<p>Сообщение пишут для себя через полгода. Хорошее сообщение отвечает на вопрос «что изменилось и зачем», не заставляя открывать код.</p>
 <div class="tw"><table><thead><tr><th>Плохо</th><th>Хорошо</th></tr></thead><tbody><tr><td><code>правки</code></td><td><code>Исправлен дребезг кнопки B1: пауза 20 мс</code></td></tr><tr><td><code>fix</code></td><td><code>UART: скорость 115200 вместо 9600, терминал показывал мусор</code></td></tr><tr><td><code>asdf</code></td><td><code>CubeMX: включён I2C1 на PB8 и PB9</code></td></tr><tr><td><code>работает!!!</code></td><td><code>Первая версия с чтением температуры по I2C</code></td></tr></tbody></table></div>
 <p><strong>Простые правила:</strong></p>
 <ul><li>
-один коммит – одно дело;
+один коммит – одно дело;
 </li><li>
 первая строка короткая, примерно до 50–70 знаков;
 </li><li>
-в начале можно назвать место: <code>UART:</code>, <code>CubeMX:</code>, <code>Кнопка:</code>;
+в начале можно назвать место: <code>UART:</code>, <code>CubeMX:</code>, <code>Кнопка:</code>;
 </li><li>
-если нужно объяснить причину, наберите <code>git commit</code> без <code>-m</code>. Откроется Блокнот: первая строка – заголовок, потом пустая строка, потом подробности.
+если нужно объяснить причину, наберите <code>git commit</code> без <code>-m</code>. Откроется Блокнот: первая строка – заголовок, потом пустая строка, потом подробности.
 </li></ul>
-<p>Для себя пишите по-русски. В открытых проектах принят английский и глагол в начале. Вот настоящие сообщения из <a href="https://github.com/MaJerle/stm32-usart-uart-dma-rx-tx" rel="noopener noreferrer" target="_blank">репозитория с примерами UART и DMA для STM32</a>:</p>
+<p>Для себя пишите по-русски. В открытых проектах принят английский и глагол в начале. Вот настоящие сообщения из <a href="https://github.com/MaJerle/stm32-usart-uart-dma-rx-tx" rel="noopener noreferrer" target="_blank">репозитория с примерами UART и DMA для STM32</a>:</p>
 <div class="tw"><table><thead><tr><th>Хеш</th><th>Сообщение</th><th>Перевод</th></tr></thead><tbody><tr><td><code>59a07ba</code></td><td>Update README.md</td><td>Обновлён README.md</td></tr><tr><td><code>16951f3</code></td><td>add STM32C5xx drivers</td><td>добавлены драйверы STM32C5xx</td></tr><tr><td><code>2472d29</code></td><td>fix the syscalls/sysmem</td><td>исправлены syscalls и sysmem</td></tr><tr><td><code>5619b89</code></td><td>Remove entering/exiting debug messages</td><td>Удалены отладочные сообщения о входе и выходе</td></tr><tr><td><code>1234afc</code></td><td>Commit re-generated .ioc</td><td>Сохранён заново созданный .ioc</td></tr><tr><td><code>040df05</code></td><td>First working project with U5 - HAL DMA TX and RX</td><td>Первый рабочий проект для U5: передача и приём по DMA</td></tr></tbody></table></div>
 <p>Для начала хватит пяти глаголов: <em>Add</em> – добавить, <em>Fix</em> – исправить, <em>Update</em> – обновить, <em>Remove</em> – удалить, <em>Rename</em> – переименовать.</p>
+<span id="b-s1own"></span>
+<h2 id="11-vash-proekt-iz-uroka-1-4-tozhe-v-git">11. Ваш проект из урока 1.4 – тоже в Git<a aria-label="Ссылка на раздел" class="hl" href="#11-vash-proekt-iz-uroka-1-4-tozhe-v-git">#</a></h2>
+<p>На учебном проекте вы потренировались. Теперь то же самое для своего: <code>L04_Blink</code> из урока <a href="../m01/4.html">1.4</a> лежит в <code>D:\STM32\01_Base</code>. Сохраните файлы в CubeIDE и откройте Git Bash:</p>
+<div class="code" data-copy="cd /d/STM32/01_Base/L04_Blink
+ls -A"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">cd /d/STM32/01_Base/L04_Blink</span>
+<span class="ps">$ </span><span class="cmd">ls -A</span>
+<span class="go">.cproject</span>
+<span class="go">.mxproject</span>
+<span class="go">.project</span>
+<span class="go">.settings</span>
+<span class="go">Core</span>
+<span class="go">Debug</span>
+<span class="go">Drivers</span>
+<span class="go">'L04_Blink Debug.launch'</span>
+<span class="go">L04_Blink.ioc</span>
+<span class="go">STM32F446RETX_FLASH.ld</span>
+<span class="go">STM32F446RETX_RAM.ld</span></code></pre></div>
+<p>Файлов с точкой в начале в учебном проекте не было. Их создали CubeIDE и CubeMX. <code>.project</code>, <code>.cproject</code> и <code>.settings</code> описывают проект для CubeIDE, <code>.mxproject</code> нужен CubeMX. Сохраняем всё, кроме <code>Debug</code>.</p>
+<p>Создаём репозиторий, кладём в него тот же <code>.gitignore</code> и проверяем, что <code>Debug</code> скрыта:</p>
+<div class="code" data-copy="git init
+cp /d/KURS/02_GitHub/practice/templates/gitignore_stm32.txt .gitignore
+git check-ignore -v Debug"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git init</span>
+<span class="go">Initialized empty Git repository in D:/STM32/01_Base/L04_Blink/.git/</span>
+<span class="ps">$ </span><span class="cmd">cp /d/KURS/02_GitHub/practice/templates/gitignore_stm32.txt .gitignore</span>
+<span class="ps">$ </span><span class="cmd">git check-ignore -v Debug</span>
+<span class="go">.gitignore:3:Debug/ Debug</span></code></pre></div>
+<p>Первый коммит:</p>
+<div class="code" data-copy='git add .
+git commit -m "Урок 1.4: светодиод, кнопка и строка в PuTTY"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git add .</span>
+<span class="ps">$ </span><span class="cmd">git commit -m "Урок 1.4: светодиод, кнопка и строка в PuTTY"</span>
+<span class="go">[main (root-commit) 87d9ecc] Урок 1.4: светодиод, кнопка и строка в PuTTY</span>
+<span class="go"> 67 files changed, 73921 insertions(+)</span>
+<span class="go"> create mode 100644 .cproject</span>
+<span class="go"> create mode 100644 .gitignore</span>
+<span class="go"> create mode 100644 .mxproject</span>
+<span class="go"> create mode 100644 .project</span>
+<span class="go"> create mode 100644 .settings/org.eclipse.core.resources.prefs</span>
+<span class="go"> create mode 100644 .settings/stm32cubeide.project.prefs</span>
+<span class="go">… (ещё 60 строк)</span>
+<span class="go"> create mode 100644 STM32F446RETX_RAM.ld</span></code></pre></div>
+<p>Файлов у вас может быть больше или меньше: это зависит от версии библиотеки и от того, что включено в CubeMX.</p>
+<p><strong>Как пользоваться этим каждый день</strong></p>
+<div class="tw"><table><thead><tr><th>Когда</th><th>Что сделать</th></tr></thead><tbody><tr><td>Перед <strong>GENERATE CODE</strong> в CubeMX</td><td>Коммит. Если CubeMX сотрёт ваш код, его можно будет вернуть</td></tr><tr><td>Заработало новое</td><td><code>git diff</code>, <code>git add .</code>, <code>git commit -m "…"</code></td></tr><tr><td>Закончили урок</td><td><code>git status</code> должен ответить <code>working tree clean</code></td></tr></tbody></table></div>
+<p>Так же поступайте с каждым следующим проектом курса. Одна папка с файлом <code>.ioc</code> – один репозиторий.</p>
 <span id="b-s111"></span>
-<h2 id="1-11-zadanie">1.11 Задание<a aria-label="Ссылка на раздел" class="hl" href="#1-11-zadanie">#</a></h2>
-<p>Сделайте сами, без подсказок, потом сверьтесь с ответом.</p>
+<h2 id="12-zadanie">12. Задание<a aria-label="Ссылка на раздел" class="hl" href="#12-zadanie">#</a></h2>
+<p>Начните с того места, где закончился раздел 8: в <code>D:\STM32\blink_f446</code> два коммита, <code>git status</code> чистый. Сделайте сами, потом сверьтесь с ответом.</p>
 <ol><li>
-В <code>main.c</code> поставьте паузу 250 мс и добавьте над строкой с <code>HAL_GPIO_TogglePin</code> комментарий «Мигаем зелёным светодиодом LD2 (вывод PA5)».
+В <code>main.c</code> поставьте паузу 250 мс и добавьте над строкой с <code>HAL_GPIO_TogglePin</code> комментарий «Мигаем зелёным светодиодом LD2 (вывод PA5)».
 </li><li>
-Создайте в папке проекта файл <code>notes.log</code> с любым текстом. Проверьте, что <code>git status</code> его не видит. Каким правилом он скрыт?
+Создайте в папке проекта файл <code>notes.log</code> с любым текстом. Проверьте, что <code>git status</code> его не видит. Каким правилом он скрыт?
 </li><li>
-Посмотрите разницу, добавьте <code>main.c</code> в индекс и сделайте третий коммит.
+Посмотрите разницу, добавьте <code>main.c</code> в индекс и сделайте третий коммит.
 </li><li>
-Выведите короткую историю. В ней должно быть три строки.
+Выведите короткую историю. В ней должно быть три строки.
 </li><li>
-Откройте <code>gitk</code> и найдите в нём все три коммита.
+Откройте <code>gitk</code> и найдите в нём все три коммита.
 </li></ol>
-<aside class="co co-task"><p><strong>Ответ.</strong> Разница и коммит должны выглядеть так, хеши у вас будут другие:</p></aside>
+<details class="answer"><summary>Ответ 1 и 3</summary><div><p>Разница после первого пункта:</p>
 <div class="code" data-copy="git diff"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff</span>
 <span class="go">diff --git a/Core/Src/main.c b/Core/Src/main.c</span>
 <span class="go">index 7700928..ef22ce7 100644</span>
@@ -457,6 +503,7 @@ git commit -m "Ускорено мигание LD2: 100 мс вместо 500"'>
 <span class="go">     /* USER CODE END WHILE */</span>
 <span class="go"> </span>
 <span class="go">     /* USER CODE BEGIN 3 */</span></code></pre></div>
+<p>Коммит. Хеши у вас будут другие:</p>
 <div class="code" data-copy='git add Core/Src/main.c
 git commit -m "Период мигания 250 мс, добавлен комментарий"
 git log --oneline'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git add Core/Src/main.c</span>
@@ -466,12 +513,16 @@ git log --oneline'><div class="code-h"><span>Терминал</span><button clas
 <span class="ps">$ </span><span class="cmd">git log --oneline</span>
 <span class="go">c1a5f86 Период мигания 250 мс, добавлен комментарий</span>
 <span class="go">b98cf12 Ускорено мигание LD2: 100 мс вместо 500</span>
-<span class="go">f6a4295 Первая рабочая версия: мигает LD2</span></code></pre></div>
-<p>Файл <code>notes.log</code> скрыт правилом <code>*.log</code>. Проверить это можно командой <code>git check-ignore -v notes.log</code>.</p>
+<span class="go">f6a4295 Первая рабочая версия: мигает LD2</span></code></pre></div></div></details>
+<details class="answer"><summary>Ответ 2</summary><div><p><code>git status</code> файл не показывает. Какое правило его скрыло, скажет <code>check-ignore</code>:</p>
+<div class="code" data-copy="git check-ignore -v notes.log"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git check-ignore -v notes.log</span>
+<span class="go">.gitignore:14:*.log notes.log</span></code></pre></div>
+<p>Правило <code>*.log</code> стоит в строке 14 файла <code>.gitignore</code>.</p></div></details>
+<details class="answer"><summary>Ответ 4 и 5</summary><div><p>Три строки <code>git log --oneline</code> видны в ответе 1 и 3, внизу. В gitk те же три коммита стоят друг под другом, верхний – последний. Щёлкните по любому: снизу появится его разница.</p></div></details>
 <span id="b-s112"></span>
-<h2 id="1-12-chastye-oshibki">1.12 Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#1-12-chastye-oshibki">#</a></h2>
-<div class="tw"><table><thead><tr><th>Что вы видите</th><th>Почему</th><th>Что делать</th></tr></thead><tbody><tr><td><code>bash: git: command not found</code></td><td>Git не установлен, или окно открыто до установки</td><td>Закройте и снова откройте Git Bash</td></tr><tr><td><code>fatal: not a git repository</code></td><td>Вы не в папке проекта</td><td><code>pwd</code>, затем <code>cd</code> в нужную папку</td></tr><tr><td><code>Author identity unknown</code></td><td>Не заданы имя и почта</td><td>Раздел 1.7</td></tr><tr><td><code>error: pathspec 'версия' did not match any file(s)</code></td><td>Сообщение из нескольких слов написано без кавычек</td><td><code>git commit -m "Первая версия"</code></td></tr><tr><td><code>warning: … LF will be replaced by CRLF</code></td><td>Git предупреждает о преобразовании окончаний строк</td><td>Ничего, это не ошибка</td></tr><tr><td><code>nothing to commit, working tree clean</code></td><td>Изменений нет, или файл не сохранён в редакторе</td><td>Сохраните файл, проверьте <code>git status</code></td></tr><tr><td><code>no changes added to commit</code></td><td>Забыт <code>git add</code></td><td>Добавьте файлы и повторите коммит</td></tr><tr><td><code>Unable to create '…/.git/index.lock': File exists</code></td><td>Другая программа сейчас работает с этим репозиторием, или прошлая команда оборвалась</td><td>Закройте CubeIDE и другие окна Git. Если не помогло, удалите файл <code>.git/index.lock</code></td></tr><tr><td>Открылось окно, где не работают клавиши, внизу <code>~</code></td><td>Это Vim</td><td>Наберите <code>:q!</code> и нажмите Enter</td></tr><tr><td>Правила не действуют, а файл называется <code>.gitignore.txt</code></td><td>Блокнот добавил расширение</td><td><code>mv .gitignore.txt .gitignore</code></td></tr></tbody></table></div>
-<h3 id="papka-debug-uzhe-popala-v-istoriyu">Папка Debug уже попала в историю<a aria-label="Ссылка на раздел" class="hl" href="#papka-debug-uzhe-popala-v-istoriyu">#</a></h3>
+<h2 id="13-chastye-oshibki">13. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#13-chastye-oshibki">#</a></h2>
+<div class="tw"><table><thead><tr><th>Что вы видите</th><th>Почему</th><th>Что делать</th></tr></thead><tbody><tr><td><code>bash: git: command not found</code></td><td>Git не установлен, или окно открыто до установки</td><td>Закройте и снова откройте Git Bash</td></tr><tr><td><code>fatal: not a git repository</code></td><td>Вы не в папке проекта</td><td><code>pwd</code>, затем <code>cd</code> в нужную папку</td></tr><tr><td><code>Author identity unknown</code></td><td>Не заданы имя и почта</td><td>Раздел 7</td></tr><tr><td><code>error: pathspec 'версия' did not match any file(s)</code></td><td>Сообщение из нескольких слов написано без кавычек</td><td><code>git commit -m "Первая версия"</code></td></tr><tr><td><code>warning: … LF will be replaced by CRLF</code></td><td>Git предупреждает о преобразовании окончаний строк</td><td>Ничего, это не ошибка</td></tr><tr><td><code>nothing to commit, working tree clean</code></td><td>Изменений нет, или файл не сохранён в редакторе</td><td>Сохраните файл, проверьте <code>git status</code></td></tr><tr><td><code>no changes added to commit</code></td><td>Забыт <code>git add</code></td><td>Добавьте файлы и повторите коммит</td></tr><tr><td><code>Unable to create '…/.git/index.lock': File exists</code></td><td>Другая программа сейчас работает с этим репозиторием, или прошлая команда оборвалась</td><td>Закройте CubeIDE и другие окна Git. Если не помогло, удалите файл <code>.git/index.lock</code></td></tr><tr><td>Открылось окно, где не работают клавиши, внизу <code>~</code></td><td>Это Vim</td><td>Наберите <code>:q!</code> и нажмите Enter</td></tr><tr><td>Правила не действуют, а файл называется <code>.gitignore.txt</code></td><td>Блокнот добавил расширение</td><td><code>mv .gitignore.txt .gitignore</code></td></tr></tbody></table></div>
+<h3 id="papka-debug-uzhe-popala-v-istoriyu">Папка Debug уже попала в историю<a aria-label="Ссылка на раздел" class="hl" href="#papka-debug-uzhe-popala-v-istoriyu">#</a></h3>
 <p><code>.gitignore</code> действует только на новые файлы. Если <code>Debug</code> уже сохранена, уберите её из учёта. Ключ <code>--cached</code> значит «только из Git, на диске оставить»:</p>
 <div class="code" data-copy='git rm -r --cached Debug
 git add .gitignore
@@ -491,48 +542,48 @@ ls Debug'><div class="code-h"><span>Терминал</span><button class="copy" 
 <span class="go">fw.map</span></code></pre></div>
 <p>Последняя команда показывает, что сами файлы на месте.</p>
 <h3 id="repozitoriy-sozdan-ne-tam">Репозиторий создан не там<a aria-label="Ссылка на раздел" class="hl" href="#repozitoriy-sozdan-ne-tam">#</a></h3>
-<p>Если набрать <code>git init</code> в <code>D:\</code> или <code>D:\STM32</code>, Git начнёт следить за всеми проектами сразу. Правильно так: <strong>один проект – один репозиторий</strong>, папка <code>.git</code> лежит рядом с файлом <code>.ioc</code>. Исправить просто: удалите лишнюю папку <code>.git</code> в неверном месте. Перед удалением убедитесь командой <code>git log</code>, что в ней нет нужных коммитов.</p>
+<p>Если набрать <code>git init</code> в <code>D:\</code> или <code>D:\STM32</code>, Git начнёт следить за всеми проектами сразу. Правильно так: <strong>один проект – один репозиторий</strong>, папка <code>.git</code> лежит рядом с файлом <code>.ioc</code>. Исправить просто: удалите лишнюю папку <code>.git</code> в неверном месте. Перед удалением убедитесь командой <code>git log</code>, что в ней нет нужных коммитов.</p>
 <span id="b-s113"></span>
-<h2 id="1-13-proverte-sebya">1.13 Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#1-13-proverte-sebya">#</a></h2>
-<ol><li>
+<h2 id="14-proverte-sebya">14. Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#14-proverte-sebya">#</a></h2>
+<div class="qz" data-q="m02/1-1" data-t="self" data-v="94dee3"><ol><li class="q">
 Чем Git отличается от GitHub?
-</li><li>
-Что делает <code>git add</code> и почему без него коммит будет пустым?
-</li><li>
-Вы сделали коммит, а потом изменили файл. Где лежит новая версия, а где старая?
-</li><li>
+<details class="qa"><summary>Показать ответ</summary><div>Git – программа на компьютере, которая хранит версии. GitHub – сайт, где лежат копии репозиториев.</div></details></li><li class="q">
+Что делает <code>git add</code> и почему без него коммит будет пустым?
+<details class="qa"><summary>Показать ответ</summary><div>Кладёт файл в индекс, то есть в список для следующего коммита; коммит берёт только то, что в индексе.</div></details></li><li class="q">
+Вы сделали коммит, а потом изменили файл. Где лежит новая версия, а где старая?
+<details class="qa"><summary>Показать ответ</summary><div>Новая в рабочей папке, старая в репозитории, внутри <code>.git</code>.</div></details></li><li class="q">
 Почему файл <code>.ioc</code> хранить нужно, а <code>.elf</code> нет?
-</li><li>
-Какой командой посмотреть, что вы изменили с последнего коммита?
-</li></ol>
-<aside class="co co-task"><p><strong>Ответы.</strong> 1. Git – программа на компьютере, которая хранит версии. GitHub – сайт, где лежат копии репозиториев. 2. Кладёт файл в индекс, то есть в список для следующего коммита; коммит берёт только то, что в индексе. 3. Новая в рабочей папке, старая в репозитории, внутри <code>.git</code>. 4. <code>.ioc</code> настроен вами, заново его никто не создаст. <code>.elf</code> получится сам при следующей сборке. 5. <code>git diff</code>.</p></aside>
-<p><strong>Что дальше.</strong> В главе 2 вы научитесь возвращать старые версии: отменять правку, убирать файл из индекса, исправлять неудачный коммит и спасать то, что кажется потерянным.</p>
+<details class="qa"><summary>Показать ответ</summary><div><code>.ioc</code> настроен вами, заново его никто не создаст. <code>.elf</code> получится сам при следующей сборке.</div></details></li><li class="q">
+Какой командой посмотреть, что вы изменили с последнего коммита?
+<details class="qa"><summary>Показать ответ</summary><div><code>git diff</code>.</div></details></li></ol></div>
+
+<p><strong>Что дальше.</strong> По маршруту курса дальше урок <a href="../m01/5.html">1.5</a>, язык C: массивы, указатели, структуры. После каждого урока делайте коммит, пока этого достаточно. К Git вернёмся в уроке <a href="../m02/2.html">2.2</a>: научимся возвращать старые версии, исправлять неудачный коммит и спасать то, что кажется потерянным.</p>
 <span id="b-s114"></span>
-<h2 id="1-14-istochniki">1.14 Источники<a aria-label="Ссылка на раздел" class="hl" href="#1-14-istochniki">#</a></h2>
+<h2 id="15-istochniki">15. Источники<a aria-label="Ссылка на раздел" class="hl" href="#15-istochniki">#</a></h2>
 <ul><li>
-Книга <a href="https://git-scm.com/book/ru/v2" rel="noopener noreferrer" target="_blank">Pro Git на русском</a>, главы 1 и 2. Бесплатная, лучший учебник по Git.
+Книга <a href="https://git-scm.com/book/ru/v2" rel="noopener noreferrer" target="_blank">Pro Git на русском</a>, первые две главы. Бесплатная, лучший учебник по Git.
 </li><li>
 <a href="https://git-scm.com/install/windows" rel="noopener noreferrer" target="_blank">Страница загрузки Git для Windows</a>, <a href="https://github.com/git-for-windows/git/releases/tag/v2.56.1.windows.2" rel="noopener noreferrer" target="_blank">выпуск 2.56.1</a> и <a href="https://github.com/git-for-windows/build-extra/blob/main/installer/install.iss" rel="noopener noreferrer" target="_blank">исходный код установщика</a>.
 </li><li>
-<a href="https://docs.github.com/ru/get-started/git-basics/set-up-git" rel="noopener noreferrer" target="_blank">Настройка Git</a> и <a href="https://docs.github.com/ru/get-started/git-basics/ignoring-files" rel="noopener noreferrer" target="_blank">игнорирование файлов</a> в документации GitHub.
+<a href="https://docs.github.com/ru/get-started/git-basics/set-up-git" rel="noopener noreferrer" target="_blank">Настройка Git</a> и <a href="https://docs.github.com/ru/get-started/git-basics/ignoring-files" rel="noopener noreferrer" target="_blank">игнорирование файлов</a> в документации GitHub.
 </li><li>
 <a href="https://github.com/github/gitignore" rel="noopener noreferrer" target="_blank">Шаблоны .gitignore</a> от GitHub.
 </li><li>
 Проекты CubeMX: <a href="https://github.com/STM32World/firmware" rel="noopener noreferrer" target="_blank">STM32World/firmware</a>, <a href="https://github.com/cnoviello/mastering-stm32-2nd" rel="noopener noreferrer" target="_blank">mastering-stm32-2nd</a>.
 </li><li>
-Библиотека HAL и CMSIS в учебном проекте: <a href="https://github.com/STMicroelectronics" rel="noopener noreferrer" target="_blank">STMicroelectronics на GitHub</a>.
+Библиотека HAL и CMSIS в учебном проекте: <a href="https://github.com/STMicroelectronics" rel="noopener noreferrer" target="_blank">STMicroelectronics на GitHub</a>.
 </li></ul>
-<p><em>Все ответы Git в этой главе получены настоящими командами: Git 2.56.1, учебный проект blink_f446. Команды выполнялись в Linux с настройками как в Windows, поэтому мелкие детали у вас могут отличаться. Схемы без указания источника нарисованы для этого курса.</em></p>
+<p><em>Все ответы Git в этом уроке получены настоящими командами: Git 2.56.1, учебный проект blink_f446. Команды выполнялись в Linux с настройками как в Windows, поэтому мелкие детали у вас могут отличаться. Схемы без указания источника нарисованы для этого курса.</em></p>
 <footer class="lf"><button type="button" class="done" data-done="m02/1.html">Отметить пройденным</button>
 <p></p></footer>
-<nav class="nb" aria-label="Соседние уроки"><a class="next" href="../m02/2.html"><small>Дальше</small>История и отмена изменений</a><a class="rn" href="../road.html#b2"><small>Дальше по маршруту, готовится</small>1.5 Язык C, часть 2: массивы, указатели, структуры, биты, volatile</a></nav>
+<nav class="nb" aria-label="Соседние уроки"><a class="next" href="../m02/2.html"><small>Дальше</small>История и отмена изменений</a><a class="rn" href="../m01/5.html"><small>Дальше по маршруту</small>1.5 Язык C, часть 2: массивы, указатели, структуры, биты, volatile</a></nav>
 </article></main>
-<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-1-zachem-nuzhen-git">1.1 Зачем нужен Git</a></li><li class="l1"><a href="#1-2-git-i-github-v-chem-raznica">1.2 Git и GitHub: в чём разница</a></li><li class="l1"><a href="#1-3-kak-git-hranit-istoriyu">1.3 Как Git хранит историю</a></li><li class="l2"><a href="#snimki-a-ne-spisok-pravok">Снимки, а не список правок</a></li><li class="l1"><a href="#1-4-tri-mesta-gde-zhivet-fayl">1.4 Три места, где живёт файл</a></li><li class="l1"><a href="#1-5-ustanovka-git-v-windows">1.5 Установка Git в Windows</a></li><li class="l1"><a href="#1-6-git-bash-neskolko-komand-kotoryh-hvatit">1.6 Git Bash: несколько команд, которых хватит</a></li><li class="l1"><a href="#1-7-pervaya-nastroyka">1.7 Первая настройка</a></li><li class="l1"><a href="#1-8-praktika-pervyy-repozitoriy">1.8 Практика: первый репозиторий</a></li><li class="l2"><a href="#shag-0-skopiruyte-proekt">Шаг 0. Скопируйте проект</a></li><li class="l2"><a href="#shag-1-sozdayte-repozitoriy">Шаг 1. Создайте репозиторий</a></li><li class="l2"><a href="#shag-2-sprosite-chto-proishodit">Шаг 2. Спросите, что происходит</a></li><li class="l2"><a href="#shag-3-rasskazhite-git-chto-propuskat">Шаг 3. Расскажите Git, что пропускать</a></li><li class="l2"><a href="#shag-4-dobavte-fayly-v-indeks">Шаг 4. Добавьте файлы в индекс</a></li><li class="l2"><a href="#shag-5-sdelayte-kommit">Шаг 5. Сделайте коммит</a></li><li class="l2"><a href="#shag-6-izmenite-kod-i-posmotrite-raznicu">Шаг 6. Измените код и посмотрите разницу</a></li><li class="l2"><a href="#shag-7-vtoroy-kommit-i-istoriya">Шаг 7. Второй коммит и история</a></li><li class="l1"><a href="#1-9-chto-hranit-v-repozitorii-stm32-a-chto-net">1.9 Что хранить в репозитории STM32, а что нет</a></li><li class="l2"><a href="#pochemu-nelzya-hranit-debug-proverka-na-dele">Почему нельзя хранить Debug: проверка на деле</a></li><li class="l1"><a href="#1-10-kak-pisat-soobscheniya-k-kommitam">1.10 Как писать сообщения к коммитам</a></li><li class="l1"><a href="#1-11-zadanie">1.11 Задание</a></li><li class="l1"><a href="#1-12-chastye-oshibki">1.12 Частые ошибки</a></li><li class="l2"><a href="#papka-debug-uzhe-popala-v-istoriyu">Папка Debug уже попала в историю</a></li><li class="l2"><a href="#repozitoriy-sozdan-ne-tam">Репозиторий создан не там</a></li><li class="l1"><a href="#1-13-proverte-sebya">1.13 Проверьте себя</a></li><li class="l1"><a href="#1-14-istochniki">1.14 Источники</a></li></ol></aside>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-zachem-nuzhen-git">1. Зачем нужен Git</a></li><li class="l1"><a href="#2-git-i-github-v-chem-raznica">2. Git и GitHub: в чём разница</a></li><li class="l1"><a href="#3-kak-git-hranit-istoriyu">3. Как Git хранит историю</a></li><li class="l2"><a href="#snimki-a-ne-spisok-pravok">Снимки, а не список правок</a></li><li class="l1"><a href="#4-tri-mesta-gde-zhivet-fayl">4. Три места, где живёт файл</a></li><li class="l1"><a href="#5-ustanovka-git-v-windows">5. Установка Git в Windows</a></li><li class="l1"><a href="#6-git-bash-neskolko-komand-kotoryh-hvatit">6. Git Bash: несколько команд, которых хватит</a></li><li class="l1"><a href="#7-pervaya-nastroyka">7. Первая настройка</a></li><li class="l1"><a href="#8-praktika-pervyy-repozitoriy">8. Практика: первый репозиторий</a></li><li class="l2"><a href="#shag-0-skopiruyte-proekt">Шаг 0. Скопируйте проект</a></li><li class="l2"><a href="#shag-1-sozdayte-repozitoriy">Шаг 1. Создайте репозиторий</a></li><li class="l2"><a href="#shag-2-sprosite-chto-proishodit">Шаг 2. Спросите, что происходит</a></li><li class="l2"><a href="#shag-3-rasskazhite-git-chto-propuskat">Шаг 3. Расскажите Git, что пропускать</a></li><li class="l2"><a href="#shag-4-dobavte-fayly-v-indeks">Шаг 4. Добавьте файлы в индекс</a></li><li class="l2"><a href="#shag-5-sdelayte-kommit">Шаг 5. Сделайте коммит</a></li><li class="l2"><a href="#shag-6-izmenite-kod-i-posmotrite-raznicu">Шаг 6. Измените код и посмотрите разницу</a></li><li class="l2"><a href="#shag-7-vtoroy-kommit-i-istoriya">Шаг 7. Второй коммит и история</a></li><li class="l1"><a href="#9-chto-hranit-v-repozitorii-stm32-a-chto-net">9. Что хранить в репозитории STM32, а что нет</a></li><li class="l2"><a href="#pochemu-nelzya-hranit-debug-proverka-na-dele">Почему нельзя хранить Debug: проверка на деле</a></li><li class="l1"><a href="#10-kak-pisat-soobscheniya-k-kommitam">10. Как писать сообщения к коммитам</a></li><li class="l1"><a href="#11-vash-proekt-iz-uroka-1-4-tozhe-v-git">11. Ваш проект из урока 1.4 – тоже в Git</a></li><li class="l1"><a href="#12-zadanie">12. Задание</a></li><li class="l1"><a href="#13-chastye-oshibki">13. Частые ошибки</a></li><li class="l2"><a href="#papka-debug-uzhe-popala-v-istoriyu">Папка Debug уже попала в историю</a></li><li class="l2"><a href="#repozitoriy-sozdan-ne-tam">Репозиторий создан не там</a></li><li class="l1"><a href="#14-proverte-sebya">14. Проверьте себя</a></li><li class="l1"><a href="#15-istochniki">15. Источники</a></li></ol></aside>
 </div>
 <dialog class="sd" aria-label="Поиск">
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?8f72f9eb"></script>
+<script src="../assets/site.js?7bdd9964"></script>
 </body>
 </html>

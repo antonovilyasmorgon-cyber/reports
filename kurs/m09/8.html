@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>9.8 Большой проект, этапы 4-6: CAN, RS-485, USB, память, Ethernet · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
-<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
-<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?7bdd9964">
+<link rel="stylesheet" href="../assets/web.css?7bdd9964">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="9.8 Большой проект, этапы 4-6: CAN, RS-485, USB, память, Ethernet">
 <a class="skip" href="#main">К содержанию</a>
@@ -21,206 +22,196 @@
 <aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
 <a class="mod" href="index.html">09 Altium и платы</a><p>Уровень 1: основы</p><ol><li data-l="m09/1.html"><a href="../m09/1.html"><span>9.1</span>Как читать схему и зачем нужна каждая деталь</a></li><li data-l="m09/2.html"><a href="../m09/2.html"><span>9.2</span>Делители и фильтры: что это, зачем и как считать</a></li><li data-l="m09/3.html"><a href="../m09/3.html"><span>9.3</span>Altium с нуля: проект, библиотеки, схема</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m09/4.html"><a href="../m09/4.html"><span>9.4</span>Расстановка: где и почему стоит каждая деталь</a></li><li data-l="m09/5.html"><a href="../m09/5.html"><span>9.5</span>Правила и трассировка: ширина, зазоры, земля, пары</a></li><li data-l="m09/6.html"><a href="../m09/6.html"><span>9.6</span>Проверка и заказ: DRC, Gerber, BOM</a></li><li data-l="m09/10.html"><a href="../m09/10.html"><span>9.10</span>Плата, которую легко собрать и проверить: DFM, контрольные точки, панели</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m09/7.html"><a href="../m09/7.html"><span>9.7</span>Большой проект, этапы 1-3: задача, питание, микроконтроллер</a></li><li data-l="m09/8.html"><a href="../m09/8.html" aria-current="page"><span>9.8</span>Большой проект, этапы 4-6: CAN, RS-485, USB, память, Ethernet</a></li><li data-l="m09/9.html"><a href="../m09/9.html"><span>9.9</span>Большой проект, этапы 7-9: плата, ошибки и третья версия</a></li><li data-l="m09/11.html"><a href="../m09/11.html"><span>9.11</span>Четыре слоя, корпуса QFN и BGA, антенна Wi-Fi</a></li></ol><p>Дополнительно</p><ol><li data-l="m09/luchshie-gaydy-po-razvodke.html"><a href="../m09/luchshie-gaydy-po-razvodke.html"><span>+</span>Лучшие гайды по разводке плат: что читать и когда</a></li></ol></div></details></aside>
 <main id="main"><article>
-<header class="lh"><p class="crumb"><a href="index.html">Altium и платы</a><span>9.8</span><span class="lv" title="Уровень 3: продвинутый"><span class="vh">Уровень 3</span><i class="on"></i><i class="on"></i><i class="on"></i></span><span>25 мин чтения</span></p>
-<h1>Большой проект, этапы 4-6: CAN, RS-485, USB, память, Ethernet</h1><dl class="pass"><div><dt>Что нужно знать до урока</dt><dd>урок <a href="../m09/7.html">9.7</a>, UART и SPI из модуля 03</dd></div><div><dt>Что получится</dt><dd>вы сможете нарисовать и проверить схему каждого интерфейса</dd></div><div><dt>Проект</dt><dd>CNCU-01, конвертер Ethernet-CAN, исходники Altium, GPL-3.0</dd></div></dl></header>
+<header class="lh"><div class="crumb"><a href="index.html">Altium и платы</a><span>9.8</span><span class="lv" title="Уровень 3: продвинутый"><span class="vh">Уровень 3</span><i class="on"></i><i class="on"></i><i class="on"></i></span><span>чтение 25 мин</span><span>практика 1 ч</span><details class="rd"><summary aria-label="Размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>Большой проект, этапы 4-6: CAN, RS-485, USB, память, Ethernet</h1><dl class="pass"><div><dt>Что нужно знать до урока</dt><dd>уроки <a href="../m09/7.html">9.7</a>, <a href="../m03/3.html">3.3</a> (UART) и <a href="../m03/8.html">3.8</a> (SPI)</dd></div><div><dt>Что получится</dt><dd>вы сможете нарисовать и проверить схему каждого интерфейса</dd></div><div><dt>Практика</dt><dd>Около часа: пять задач</dd></div><div><dt>Проект</dt><dd>CNCU-01, конвертер Ethernet-CAN, исходники Altium, GPL-3.0</dd></div></dl></header>
 <details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#kak-razbirat-lyuboy-interfeys">Как разбирать любой интерфейс</a></li><li class="l1"><a href="#etap-4-shiny-dlya-vneshnego-oborudovaniya">Этап 4. Шины для внешнего оборудования</a></li><li class="l2"><a href="#can-zachem-otdelnaya-mikroshema">CAN: зачем отдельная микросхема</a></li><li class="l2"><a href="#proverka-can">Проверка CAN</a></li><li class="l2"><a href="#rs-485-te-zhe-dva-provoda-drugie-pravila">RS-485: те же два провода, другие правила</a></li><li class="l2"><a href="#rs-232-na-tom-zhe-razeme">RS-232 на том же разъёме</a></li><li class="l1"><a href="#etap-5-svyaz-s-pk-pamyat-indikaciya">Этап 5. Связь с ПК, память, индикация</a></li><li class="l2"><a href="#usb">USB</a></li><li class="l2"><a href="#dve-mikroshemy-pamyati-na-odnoy-spi">Две микросхемы памяти на одной SPI</a></li><li class="l2"><a href="#microsd">MicroSD</a></li><li class="l2"><a href="#svetodiody-i-pischalka">Светодиоды и пищалка</a></li><li class="l1"><a href="#etap-6-ethernet">Этап 6. Ethernet</a></li><li class="l2"><a href="#kto-chto-delaet">Кто что делает</a></li><li class="l2"><a href="#rmii-pochemu-50-mgc">RMII: почему 50 МГц</a></li><li class="l2"><a href="#nozhki-kotorye-chitayut-rezistory">Ножки, которые читают резисторы</a></li><li class="l2"><a href="#ostalnaya-obvyazka-phy">Остальная обвязка PHY</a></li><li class="l2"><a href="#ot-mikroshemy-do-kabelya">От микросхемы до кабеля</a></li><li class="l2"><a href="#proverka-ethernet-po-shagam">Проверка Ethernet по шагам</a></li><li class="l1"><a href="#chto-dolzhno-byt-gotovo-k-koncu-etapa-6">Что должно быть готово к концу этапа 6</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
 <h2 id="kak-razbirat-lyuboy-interfeys"><span id="b-s1"></span>Как разбирать любой интерфейс<a aria-label="Ссылка на раздел" class="hl" href="#kak-razbirat-lyuboy-interfeys">#</a></h2>
-<p>К этому моменту плата запускается и прошивается. Теперь к ней по одному добавляют узлы. Каждый узел мы проверяем одними и теми же вопросами:</p>
+<p>К этому моменту плата запускается и прошивается. Теперь к ней по одному добавляют узлы. Каждый узел мы проверяем одними и теми же вопросами:</p>
 <ol><li>
-Какие уровни у микроконтроллера и какие на линии? Нужна ли микросхема между ними?
+Какие уровни у микроконтроллера и какие на линии? Нужна ли микросхема между ними?
 </li><li>
 Что происходит, когда линия молчит?
 </li><li>
 Что придёт снаружи: статика, чужое питание, перепутанные провода?
 </li><li>
-Какие резисторы нужны на концах линии и почему такие?
+Какие резисторы нужны на концах линии и почему такие?
 </li><li>
 Как это проверить, пока остальное ещё не готово?
 </li></ol>
-<p>Расчёты в уроке сделаны по даташитам. Сам прибор мы не собирали.</p>
+<p>Расчёты в уроке сделаны по даташитам. Сам прибор мы не собирали.</p>
 <h2 id="etap-4-shiny-dlya-vneshnego-oborudovaniya"><span id="b-s2"></span>Этап 4. Шины для внешнего оборудования<a aria-label="Ссылка на раздел" class="hl" href="#etap-4-shiny-dlya-vneshnego-oborudovaniya">#</a></h2>
 <h3 id="can-zachem-otdelnaya-mikroshema">CAN: зачем отдельная микросхема<a aria-label="Ссылка на раздел" class="hl" href="#can-zachem-otdelnaya-mikroshema">#</a></h3>
-<p>Контроллер CAN уже есть внутри STM32F407. Он выдаёт обычные 0 и 1 на ножку PA12. Но по длинному кабелю рядом с моторами такой сигнал не дойдёт. Приёмопередатчик превращает его в разницу напряжений между двумя проводами, CANH и CANL.</p>
-<figure><img alt="Слева уровни на проводах CAN. Справа напряжение покоя RS-485, о нём ниже" decoding="async" height="522" loading="lazy" src="../img/89fb45b46d79c9.webp" style="max-width:min(100%,725px)" width="1388"/><figcaption>Рис. 9.8.1. Слева уровни на проводах CAN. Справа напряжение покоя RS-485, о нём ниже</figcaption></figure>
-<p>Помеха наводится на оба провода одинаково, а приёмник смотрит только на разницу. Поэтому помеха вычитается. Когда передают 0, провода расходятся примерно на 2 В. Когда передают 1, их никто не трогает, и они сходятся.</p>
-<p>Отсюда главное свойство CAN: ноль сильнее единицы. Если два узла заговорили одновременно, ноль победит, а проигравший увидит это и замолчит. Данные не портятся.</p>
-<figure id="p-c1a6db55"><img alt="Узел CAN" decoding="async" height="702" loading="lazy" src="../img/c1a6db559b313c.webp" style="max-width:min(100%,680px)" width="1800"/><figcaption>Рис. 9.8.2. Узел CAN<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
-<p class="tcap">Таблица 9.8.1. Зачем каждая деталь в узле CAN</p>
-<div class="tw"><table><thead><tr><th>Деталь</th><th>Что делает</th><th>Подробнее</th></tr></thead><tbody><tr><td>D3, SN65HVD230</td><td>Приёмопередатчик на 3,3 В</td><td>Можно подключать прямо к STM32</td></tr><tr><td>C8, 100 нФ</td><td>Питание микросхемы</td><td>В момент переключения она берёт десятки миллиампер</td></tr><tr><td>R3, 0 или 10 кОм</td><td>Выбор скорости фронта на ножке RS</td><td>См. ниже</td></tr><tr><td>R9 120 Ом и X3</td><td>Резистор на конце линии, включается перемычкой</td><td>Нужен только на двух крайних узлах</td></tr><tr><td>VD5, SP0503</td><td>Защита от статики</td><td>Для машины не подходит, см. ниже</td></tr><tr><td>X5, DB9</td><td>Разъём: 2 CANL, 7 CANH, 3 земля</td><td>Обычная распайка для CAN</td></tr></tbody></table></div>
-<p><strong>Ножка RS управляет тремя режимами.</strong> Соединили с землёй: фронты самые быстрые, для 1 Мбит/с. Поставили 10-100 кОм на землю: фронты плавнее и помех меньше, но для быстрых шин не подходит. Подали 3,3 В: микросхема только слушает и почти не ест ток. Здесь RS идёт на PE12 через R3, поэтому режимом управляет программа. При R3 = 0 Ом доступны быстрый режим и сон, при 10 кОм плавный режим и сон.</p>
-<p><strong>Зачем 120 Ом.</strong> У кабеля CAN волновое сопротивление около 120 Ом. Когда фронт доходит до конца кабеля, а там ничего нет, он отражается обратно, как волна от стены. Резистор 120 Ом «поглощает» волну. Концов два, поэтому резисторов два. Их можно проверить мультиметром: выключите питание и измерьте между CANH и CANL. Должно быть 60 Ом. Видите 120, значит, одного не хватает. Видите 40, лишний третий.</p>
-<figure id="p-9ce15ae0"><img alt="Готовая плата CAN. Слева место для клемм CANH и CANL, справа внизу перемычка TERM: она включает резистор на конце линии, как X3 на CNCU-01" data-kind="jpg" decoding="async" height="728" loading="lazy" src="../img/9ce15ae04e2185.webp" style="max-width:min(100%,430px)" width="970"/><figcaption>Рис. 9.8.3. Готовая плата CAN. Слева место для клемм CANH и CANL, справа внизу перемычка TERM: она включает резистор на конце линии, как X3 на CNCU-01<br/>Источник: <a href="https://learn.adafruit.com/assets/123286" rel="noopener noreferrer" target="_blank">Liz Clark, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
-<p class="tcap">Таблица 9.8.2. Скорость CAN и длина шины, ориентир</p>
-<div class="tw"><table><thead><tr><th>Скорость</th><th>Длина</th></tr></thead><tbody><tr><td>1 Мбит/с</td><td>до 40 м</td></tr><tr><td>500 кбит/с</td><td>до 100 м</td></tr><tr><td>250 кбит/с</td><td>до 250 м</td></tr><tr><td>125 кбит/с</td><td>до 500 м</td></tr></tbody></table></div>
-<p>Длина ограничена, потому что за время одного бита сигнал должен дойти до дальнего узла и вернуться.</p>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Защита CAN, которой хватит только от статики</p><p>SP0503 начинает открываться чуть выше 5,5 В. В машине и на станке на провод CAN легко попадает 12 или 24 В: перетёрлась изоляция, ошиблись при монтаже. Тогда этот диод будет проводить ток постоянно и сгорит. SN65HVD230 тоже не выживет, его предел на шине от -4 до +16 В.</p>
-<p>Одной заменой диода не обойтись. Диод для CAN на 24 В, например <a href="https://www.onsemi.com/download/data-sheet/pdf/nup2105l-d.pdf" rel="noopener noreferrer" target="_blank">NUP2105L</a>, держит при импульсе до 40-44 В. Значит, и микросхема нужна с высоким пределом на шине, например из семейства <a href="https://www.ti.com/product/TCAN1042HV" rel="noopener noreferrer" target="_blank">TCAN1042HV</a> (питание 5 В, логика 3,3 В). Такая пара подходит для 24 В. Перед заказом сверьте пределы обеих по даташиту.</p></aside>
-<p><strong>Лишнее питание в разъёме.</strong> На X5 выведены ещё 5 В (контакт 9) и 3,3 В (контакт 1). Удобно для своих модулей. Но в чужом кабеле CAN контакт 9 часто служит входом внешнего питания, и там может быть 24 В. Они придут прямо на шину 5 В платы. Если питание наружу не нужно, не выводите его.</p>
+<p>Контроллер CAN уже есть внутри STM32F407. Он выдаёт обычные 0 и 1 на ножку PA12. Но по длинному кабелю рядом с моторами такой сигнал не дойдёт. Приёмопередатчик превращает его в разницу напряжений между двумя проводами, CANH и CANL.</p>
+<figure><img alt="Слева уровни на проводах CAN. Справа напряжение покоя RS-485, о нём ниже" decoding="async" height="522" loading="lazy" src="../img/a5da4ab3bed61e.webp" style="max-width:min(100%,725px)" width="1388"/><figcaption><b>Рис. 9.8.1.</b> Слева уровни на проводах CAN. Справа напряжение покоя RS-485, о нём ниже</figcaption></figure>
+<p>Помеха наводится на оба провода одинаково, а приёмник смотрит только на разницу. Поэтому помеха вычитается. Когда передают 0, провода расходятся примерно на 2 В. Когда передают 1, их никто не трогает, и они сходятся.</p>
+<p>Отсюда главное свойство CAN: ноль сильнее единицы. Если два узла заговорили одновременно, ноль победит, а проигравший увидит это и замолчит. Данные не портятся.</p>
+<figure id="p-4d067784"><img alt="Узел CAN" decoding="async" height="702" loading="lazy" src="../img/4d067784432109.webp" style="max-width:min(100%,680px)" width="1800"/><figcaption><b>Рис. 9.8.2.</b> Узел CAN<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p class="tcap"><b>Таблица 9.8.1.</b> Зачем каждая деталь в узле CAN</p>
+<div class="tw"><table><thead><tr><th>Деталь</th><th>Что делает</th><th>Подробнее</th></tr></thead><tbody><tr><td>D3, SN65HVD230</td><td>Приёмопередатчик на 3,3 В</td><td>Можно подключать прямо к STM32</td></tr><tr><td>C8, 100 нФ</td><td>Питание микросхемы</td><td>В момент переключения она берёт десятки миллиампер</td></tr><tr><td>R3, 0 или 10 кОм</td><td>Выбор скорости фронта на ножке RS</td><td>См. ниже</td></tr><tr><td>R9 120 Ом и X3</td><td>Резистор на конце линии, включается перемычкой</td><td>Нужен только на двух крайних узлах</td></tr><tr><td>VD5, SP0503</td><td>Защита от статики</td><td>Для машины не подходит, см. ниже</td></tr><tr><td>X5, DB9</td><td>Разъём: 2 CANL, 7 CANH, 3 земля</td><td>Обычная распайка для CAN</td></tr></tbody></table></div>
+<p><strong>Ножка RS управляет тремя режимами.</strong> Соединили с землёй: фронты самые быстрые, для 1 Мбит/с. Поставили 10-100 кОм на землю: фронты плавнее и помех меньше, но для быстрых шин не подходит. Подали 3,3 В: микросхема только слушает и почти не ест ток. Здесь RS идёт на PE12 через R3, поэтому режимом управляет программа. При R3 = 0 Ом доступны быстрый режим и сон, при 10 кОм плавный режим и сон.</p>
+<p><strong>Зачем 120 Ом.</strong> У кабеля CAN волновое сопротивление около 120 Ом. Когда фронт доходит до конца кабеля, а там ничего нет, он отражается обратно, как волна от стены. Резистор 120 Ом «поглощает» волну. Концов два, поэтому резисторов два. Их можно проверить мультиметром: выключите питание и измерьте между CANH и CANL. Должно быть 60 Ом. Видите 120, значит, одного не хватает. Видите 40, лишний третий.</p>
+<figure id="p-9aacc349"><img alt="Готовая плата CAN. Слева место для клемм CANH и CANL, справа внизу перемычка TERM: она включает резистор на конце линии, как X3 на CNCU-01" data-kind="jpg" decoding="async" height="728" loading="lazy" src="../img/9aacc3490c68c6.webp" style="max-width:min(100%,430px)" width="970"/><figcaption><b>Рис. 9.8.3.</b> Готовая плата CAN. Слева место для клемм CANH и CANL, справа внизу перемычка TERM: она включает резистор на конце линии, как X3 на CNCU-01<br/>Источник: <a href="https://learn.adafruit.com/assets/123286" rel="noopener noreferrer" target="_blank">Liz Clark, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
+<p class="tcap"><b>Таблица 9.8.2.</b> Скорость CAN и длина шины, ориентир</p>
+<div class="tw"><table><thead><tr><th>Скорость</th><th>Длина</th></tr></thead><tbody><tr><td>1 Мбит/с</td><td>до 40 м</td></tr><tr><td>500 кбит/с</td><td>до 100 м</td></tr><tr><td>250 кбит/с</td><td>до 250 м</td></tr><tr><td>125 кбит/с</td><td>до 500 м</td></tr></tbody></table></div>
+<p>Длина ограничена, потому что за время одного бита сигнал должен дойти до дальнего узла и вернуться.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Защита CAN, которой хватит только от статики</p><p>SP0503 начинает открываться чуть выше 5,5 В. В машине и на станке на провод CAN легко попадает 12 или 24 В: перетёрлась изоляция, ошиблись при монтаже. Тогда этот диод будет проводить ток постоянно и сгорит. SN65HVD230 тоже не выживет, его предел на шине от -4 до +16 В.</p>
+<p>Одной заменой диода не обойтись. Диод для CAN на 24 В, например <a href="https://www.onsemi.com/download/data-sheet/pdf/nup2105l-d.pdf" rel="noopener noreferrer" target="_blank">NUP2105L</a>, держит при импульсе до 40-44 В. Значит, и микросхема нужна с высоким пределом на шине, например из семейства <a href="https://www.ti.com/product/TCAN1042HV" rel="noopener noreferrer" target="_blank">TCAN1042HV</a> (питание 5 В, логика 3,3 В). Такая пара подходит для 24 В. Перед заказом сверьте пределы обеих по даташиту.</p></aside>
+<p><strong>Лишнее питание в разъёме.</strong> На X5 выведены ещё 5 В (контакт 9) и 3,3 В (контакт 1). Удобно для своих модулей. Но в чужом кабеле CAN контакт 9 часто служит входом внешнего питания, и там может быть 24 В. Они придут прямо на шину 5 В платы. Если питание наружу не нужно, не выводите его.</p>
 <h3 id="proverka-can">Проверка CAN<a aria-label="Ссылка на раздел" class="hl" href="#proverka-can">#</a></h3>
 <ol><li>
-Включите в CubeMX режим Loopback. Контроллер принимает сам от себя, провода не нужны. Так проверяется программа.
+Включите в CubeMX режим Loopback. Контроллер принимает сам от себя, провода не нужны. Так проверяется программа.
 </li><li>
-Переключите в Normal, подключите второй узел или USB-CAN адаптер. CAN не может передавать в пустоту: кто-то должен ответить битом ACK. Один узел на столе всегда покажет ошибку, это нормально.
+Переключите в Normal, подключите второй узел или USB-CAN адаптер. CAN не может передавать в пустоту: кто-то должен ответить битом ACK. Один узел на столе всегда покажет ошибку, это нормально.
 </li><li>
-Нет связи? Измерьте 60 Ом, проверьте скорость, потом поменяйте CANH и CANL.
+Нет связи? Измерьте 60 Ом, проверьте скорость, потом поменяйте CANH и CANL.
 </li></ol>
 <h3 id="rs-485-te-zhe-dva-provoda-drugie-pravila">RS-485: те же два провода, другие правила<a aria-label="Ссылка на раздел" class="hl" href="#rs-485-te-zhe-dva-provoda-drugie-pravila">#</a></h3>
-<figure id="p-a715c9b4"><img alt="Узел RS-485" decoding="async" height="900" loading="lazy" src="../img/a715c9b404baaf.webp" style="max-width:min(100%,544px)" width="1500"/><figcaption>Рис. 9.8.4. Узел RS-485<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
-<p>RS-485 это UART, который передают разницей напряжений. Отличие от CAN: здесь нет встроенного разрешения споров. В каждый момент говорит кто-то один, а кто именно, решает протокол, например Modbus.</p>
-<figure id="p-50e4d285"><img alt="Выводы A и B шины RS-485 и микросхема, которая превращает UART в эту пару. Остальная часть платы приглушена" data-kind="jpg" decoding="async" height="600" loading="lazy" src="../img/50e4d285248624.webp" style="max-width:min(100%,340px)" width="600"/><figcaption>Рис. 9.8.5. Выводы A и B шины RS-485 и микросхема, которая превращает UART в эту пару. Остальная часть платы приглушена<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/ast-can485-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: JamesBM)</a>, CC BY-SA 4.0</figcaption></figure>
+<figure id="p-a249005a"><img alt="Узел RS-485" decoding="async" height="900" loading="lazy" src="../img/a249005a5971f4.webp" style="max-width:min(100%,544px)" width="1500"/><figcaption><b>Рис. 9.8.4.</b> Узел RS-485<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p>RS-485 это UART, который передают разницей напряжений. Отличие от CAN: здесь нет встроенного разрешения споров. В каждый момент говорит кто-то один, а кто именно, решает протокол, например Modbus.</p>
+<figure id="p-f82b2fca"><img alt="Выводы A и B шины RS-485 и микросхема, которая превращает UART в эту пару. Остальная часть платы приглушена" data-kind="jpg" decoding="async" height="600" loading="lazy" src="../img/f82b2fca59b25a.webp" style="max-width:min(100%,340px)" width="600"/><figcaption><b>Рис. 9.8.5.</b> Выводы A и B шины RS-485 и микросхема, которая превращает UART в эту пару. Остальная часть платы приглушена<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/ast-can485-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: JamesBM)</a>, CC BY-SA 4.0</figcaption></figure>
 <ul><li>
-<strong>DE и RE соединены</strong> и управляются одной ножкой PE2. 1 это передача, 0 это приём.
+<strong>DE и RE соединены</strong> и управляются одной ножкой PE2. 1 это передача, 0 это приём.
 </li><li>
-<strong>R11 10 кОм на землю.</strong> Пока МК загружается, его ножка висит в воздухе. Без R11 микросхема могла бы включить передачу и заглушить всю шину. С R11 она молчит и слушает.
+<strong>R11 10 кОм на землю.</strong> Пока МК загружается, его ножка висит в воздухе. Без R11 микросхема могла бы включить передачу и заглушить всю шину. С R11 она молчит и слушает.
 </li><li>
-<strong>R10 10 кОм вверх на RO.</strong> Во время передачи приёмник отключён и RO висит. Подтяжка даёт единицу, и UART не видит ложный старт-бит.
+<strong>R10 10 кОм вверх на RO.</strong> Во время передачи приёмник отключён и RO висит. Подтяжка даёт единицу, и UART не видит ложный старт-бит.
 </li><li>
-<strong>R21 120 Ом и перемычка X6.</strong> Согласование конца линии, как в CAN.
+<strong>R21 120 Ом и перемычка X6.</strong> Согласование конца линии, как в CAN.
 </li><li>
-<strong>R20 и R22 по 560 Ом.</strong> Смещение. О нём подробно.
+<strong>R20 и R22 по 560 Ом.</strong> Смещение. О нём подробно.
 </li></ul>
-<p><strong>Зачем смещение.</strong> Когда все молчат, линию никто не держит. ST3485 видит единицу, если A выше B больше чем на 200 мВ. В тишине там около нуля, и любая помеха превращается в мусорные байты. Резисторы слегка растягивают провода: A к 3,3 В, B к земле.</p>
-<div class="code"><div class="code-h"><span>Напряжение покоя между A и B</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Один резистор 120 Ом:   3,3 × 120 / (560 + 120 + 560) = 0,319 В   хватает
+<p><strong>Зачем смещение.</strong> Когда все молчат, линию никто не держит. ST3485 видит единицу, если A выше B больше чем на 200 мВ. В тишине там около нуля, и любая помеха превращается в мусорные байты. Резисторы слегка растягивают провода: A к 3,3 В, B к земле.</p>
+<div class="code"><div class="code-h"><span>Напряжение покоя между A и B</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Один резистор 120 Ом:   3,3 × 120 / (560 + 120 + 560) = 0,319 В   хватает
 Два резистора, 60 Ом:   3,3 ×  60 / (560 +  60 + 560) = 0,168 В   меньше 0,2 В</code></pre></div>
-<p>В собранной шине резисторов два, и смещения не хватает. Чтобы получить 200 мВ на 60 Ом, нужны R20 и R22 не больше 465 Ом, с запасом 390 Ом. Ещё один вариант: взять приёмник, который считает нулевое напряжение единицей. В даташитах это называется true fail-safe. ST3485E обещает единицу только для оборванной линии. Смещение ставят в одном месте шины, а не на каждом узле.</p>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Буквы A и B у разных производителей значат разное</p><p>На схеме провод вывода B подписан «Data+(B)» и RS485_P, хотя в тишине выше напряжение на A. Это не каприз автора. В Modbus плюсовой провод называют B, а у микросхем плюсовой вход называют A. <a href="https://en.wikipedia.org/wiki/RS485" rel="noopener noreferrer" target="_blank">Путаница известная</a>. Не верьте буквам. Измерьте напряжение в тишине: где больше, там плюс. Если связи нет, первым делом поменяйте провода местами. Прибор от этого не сгорит.</p></aside>
+<p>В собранной шине резисторов два, и смещения не хватает. Чтобы получить 200 мВ на 60 Ом, нужны R20 и R22 не больше 465 Ом, с запасом 390 Ом. Ещё один вариант: взять приёмник, который считает нулевое напряжение единицей. В даташитах это называется true fail-safe. ST3485E обещает единицу только для оборванной линии. Смещение ставят в одном месте шины, а не на каждом узле.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Буквы A и B у разных производителей значат разное</p><p>На схеме провод вывода B подписан «Data+(B)» и RS485_P, хотя в тишине выше напряжение на A. Это не каприз автора. В Modbus плюсовой провод называют B, а у микросхем плюсовой вход называют A. <a href="https://en.wikipedia.org/wiki/RS485" rel="noopener noreferrer" target="_blank">Путаница известная</a>. Не верьте буквам. Измерьте напряжение в тишине: где больше, там плюс. Если связи нет, первым делом поменяйте провода местами. Прибор от этого не сгорит.</p></aside>
 <h3 id="rs-232-na-tom-zhe-razeme">RS-232 на том же разъёме<a aria-label="Ссылка на раздел" class="hl" href="#rs-232-na-tom-zhe-razeme">#</a></h3>
-<figure id="p-d6860157"><img alt="Узел RS-232" decoding="async" height="771" loading="lazy" src="../img/d68601577808c0.webp" style="max-width:min(100%,589px)" width="1800"/><figcaption>Рис. 9.8.6. Узел RS-232<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
-<p>RS-232 передаёт по одному проводу в каждую сторону, уровнями примерно ±5 В и выше. D9 делает такие напряжения из 3,3 В сама. Конденсаторы C17, C18, C20 и C31 работают насосом: заряжаются и складываются.</p>
-<figure id="p-0a60e4f1"><img alt="Готовый преобразователь RS-232. Коричневые детали вокруг микросхемы MAX3243 это конденсаторы, они и работают насосом" data-kind="jpg" decoding="async" height="728" loading="lazy" src="../img/0a60e4f19786c4.webp" style="max-width:min(100%,385px)" width="970"/><figcaption>Рис. 9.8.7. Готовый преобразователь RS-232. Коричневые детали вокруг микросхемы MAX3243 это конденсаторы, они и работают насосом<br/>Источник: <a href="https://learn.adafruit.com/assets/131806" rel="noopener noreferrer" target="_blank">Liz Clark, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
-<p>Обе микросхемы, D6 и D9, сидят на одном USART2 и одном разъёме X7. Это сделано нарочно: на плату паяют <strong>или</strong> одну, <strong>или</strong> другую. Так одна разводка годится для двух заказчиков. В Altium для этого есть Variants: в одном проекте хранятся два списка деталей. Напишите об этом на схеме крупно. Если впаять обе, их выходы будут бороться друг с другом.</p>
-<h2 id="etap-5-svyaz-s-pk-pamyat-indikaciya"><span id="b-s7"></span>Этап 5. Связь с ПК, память, индикация<a aria-label="Ссылка на раздел" class="hl" href="#etap-5-svyaz-s-pk-pamyat-indikaciya">#</a></h2>
+<figure id="p-b87262ad"><img alt="Узел RS-232" decoding="async" height="771" loading="lazy" src="../img/b87262add16cac.webp" style="max-width:min(100%,589px)" width="1800"/><figcaption><b>Рис. 9.8.6.</b> Узел RS-232<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p>RS-232 передаёт по одному проводу в каждую сторону, уровнями примерно ±5 В и выше. D9 делает такие напряжения из 3,3 В сама. Конденсаторы C17, C18, C20 и C31 работают насосом: заряжаются и складываются.</p>
+<figure id="p-12cb5c2e"><img alt="Готовый преобразователь RS-232. Коричневые детали вокруг микросхемы MAX3243 это конденсаторы, они и работают насосом" data-kind="jpg" decoding="async" height="728" loading="lazy" src="../img/12cb5c2e2159da.webp" style="max-width:min(100%,385px)" width="970"/><figcaption><b>Рис. 9.8.7.</b> Готовый преобразователь RS-232. Коричневые детали вокруг микросхемы MAX3243 это конденсаторы, они и работают насосом<br/>Источник: <a href="https://learn.adafruit.com/assets/131806" rel="noopener noreferrer" target="_blank">Liz Clark, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
+<p>Обе микросхемы, D6 и D9, сидят на одном USART2 и одном разъёме X7. Это сделано нарочно: на плату паяют <strong>или</strong> одну, <strong>или</strong> другую. Так одна разводка годится для двух заказчиков. В Altium для этого есть Variants: в одном проекте хранятся два списка деталей. Напишите об этом на схеме крупно. Если впаять обе, их выходы будут бороться друг с другом.</p>
+<h2 id="etap-5-svyaz-s-pk-pamyat-indikaciya"><span id="b-s7"></span>Этап 5. Связь с ПК, память, индикация<a aria-label="Ссылка на раздел" class="hl" href="#etap-5-svyaz-s-pk-pamyat-indikaciya">#</a></h2>
 <h3 id="usb">USB<a aria-label="Ссылка на раздел" class="hl" href="#usb">#</a></h3>
-<figure id="p-0e51991a"><img alt="USB и микросхема FT230XS" decoding="async" height="606" loading="lazy" src="../img/0e51991ac79e8d.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 9.8.8. USB и микросхема FT230XS<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
-<figure id="p-cc490bd4"><img alt="Готовый переходник USB-UART на микросхеме FTDI. Он делает то же, что этот узел на CNCU-01" data-kind="jpg" decoding="async" height="426" loading="lazy" src="../img/cc490bd42f5766.webp" style="max-width:min(100%,385px)" width="601"/><figcaption>Рис. 9.8.9. Готовый переходник USB-UART на микросхеме FTDI. Он делает то же, что этот узел на CNCU-01<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/sparkfun-usb-to-serial-uart-boards-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: .Brent.)</a>, CC BY-SA 4.0</figcaption></figure>
+<figure id="p-0345a1e6"><img alt="USB и микросхема FT230XS" decoding="async" height="606" loading="lazy" src="../img/0345a1e6213a91.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 9.8.8.</b> USB и микросхема FT230XS<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<figure id="p-82a8a4ee"><img alt="Готовый переходник USB-UART на микросхеме FTDI. Он делает то же, что этот узел на CNCU-01" data-kind="jpg" decoding="async" height="426" loading="lazy" src="../img/82a8a4eecd9743.webp" style="max-width:min(100%,385px)" width="601"/><figcaption><b>Рис. 9.8.9.</b> Готовый переходник USB-UART на микросхеме FTDI. Он делает то же, что этот узел на CNCU-01<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/sparkfun-usb-to-serial-uart-boards-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: .Brent.)</a>, CC BY-SA 4.0</figcaption></figure>
 <ul><li>
-<strong>F2, 0,5 А.</strong> Защищает порт компьютера от замыкания на вашей плате.
+<strong>F2, 0,5 А.</strong> Защищает порт компьютера от замыкания на вашей плате.
 </li><li>
-<strong>VD2.</strong> Защита от статики. Стоит сразу у разъёма, чтобы разряд не успел пройти дальше.
+<strong>VD2.</strong> Защита от статики. Стоит сразу у разъёма, чтобы разряд не успел пройти дальше.
 </li><li>
-<strong>R6 и R7 по 27 Ом, C4 и C5 по 47 пФ.</strong> Значения из даташита FT230X. Резисторы дополняют выход микросхемы до сопротивления линии, конденсаторы скругляют фронты. Для другой микросхемы номиналы другие. У многих STM32 резисторы внешние не нужны вовсе.
+<strong>R6 и R7 по 27 Ом, C4 и C5 по 47 пФ.</strong> Значения из даташита FT230X. Резисторы дополняют выход микросхемы до сопротивления линии, конденсаторы скругляют фронты. Для другой микросхемы номиналы другие. У многих STM32 резисторы внешние не нужны вовсе.
 </li><li>
-<strong>VCCIO соединён с выходом 3V3OUT.</strong> Он задаёт уровни на TXD и RXD, чтобы они подходили STM32.
+<strong>VCCIO соединён с выходом 3V3OUT.</strong> Он задаёт уровни на TXD и RXD, чтобы они подходили STM32.
 </li><li>
-<strong>TX соединён с RX, а RX с TX.</strong> Выход одного идёт на вход другого.
+<strong>TX соединён с RX, а RX с TX.</strong> Выход одного идёт на вход другого.
 </li></ul>
-<p>Даташит просит ещё ферритовую бусину на входе питания и 100 нФ рядом с 4,7 мкФ. Здесь стоит только C1 10 мкФ, мелкого конденсатора на VCC нет.</p>
-<aside class="co co-warn"><p class="co-t">Осторожно. Питание через чужую ножку</p><p>Плата включена от 24 В, кабель USB вынут. Тогда у D4 питания нет, а STM32 держит на её входе 3,3 В. Ток потечёт через защитный диод внутри D4 и попробует запитать её. Иногда это незаметно, иногда микросхема зависает и ПК её не видит. Простое решение: резистор 1 кОм последовательно с линией TX от МК. Он ограничит ток парой миллиампер.</p></aside>
+<p>Даташит просит ещё ферритовую бусину на входе питания и 100 нФ рядом с 4,7 мкФ. Здесь стоит только C1 10 мкФ, мелкого конденсатора на VCC нет.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Питание через чужую ножку</p><p>Плата включена от 24 В, кабель USB вынут. Тогда у D4 питания нет, а STM32 держит на её входе 3,3 В. Ток потечёт через защитный диод внутри D4 и попробует запитать её. Иногда это незаметно, иногда микросхема зависает и ПК её не видит. Простое решение: резистор 1 кОм последовательно с линией TX от МК. Он ограничит ток парой миллиампер.</p></aside>
 <h3 id="dve-mikroshemy-pamyati-na-odnoy-spi">Две микросхемы памяти на одной SPI<a aria-label="Ссылка на раздел" class="hl" href="#dve-mikroshemy-pamyati-na-odnoy-spi">#</a></h3>
-<figure id="p-4e0d27d2"><img alt="Модуль с flash-памятью W25Q16 на 2 МБ, столько же стоит на CNCU-01. Память справа, слева от неё преобразователь уровней" data-kind="jpg" decoding="async" height="728" loading="lazy" src="../img/4e0d27d22708ec.webp" style="max-width:min(100%,340px)" width="970"/><figcaption>Рис. 9.8.10. Модуль с flash-памятью W25Q16 на 2 МБ, столько же стоит на CNCU-01. Память справа, слева от неё преобразователь уровней<br/>Источник: <a href="https://learn.adafruit.com/assets/123221" rel="noopener noreferrer" target="_blank">Liz Clark, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
-<figure id="p-ef8a7aa1"><img alt="Flash и EEPROM на общей шине SPI1" decoding="async" height="1775" loading="lazy" src="../img/ef8a7aa1fb7ecf.webp" style="max-width:min(100%,340px)" width="1050"/><figcaption>Рис. 9.8.11. Flash и EEPROM на общей шине SPI1<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
-<p>Зачем две? Flash большая, 2 МБ, но стирается блоками. EEPROM маленькая, 32 КБ, зато меняет отдельные байты и выдерживает намного больше перезаписей. Журнал пишут во flash, настройки в EEPROM.</p>
-<p>SCK, MOSI и MISO у них общие, CS у каждой свой. <strong>R1 и R2 по 100 кОм</strong> тянут CS вверх. Пока МК загружается, обе микросхемы должны спать. Иначе обе ответят сразу и выходы MISO столкнутся.</p>
-<p><strong>HOLD и W</strong> выведены на МК. HOLD ставит обмен на паузу, W защищает от записи. Если они не нужны, их соединяют с 3,3 В, но не оставляют висеть.</p>
+<figure id="p-5b7ac2ab"><img alt="Модуль с flash-памятью W25Q16 на 2 МБ, столько же стоит на CNCU-01. Память справа, слева от неё преобразователь уровней" data-kind="jpg" decoding="async" height="728" loading="lazy" src="../img/5b7ac2ab22b7d3.webp" style="max-width:min(100%,340px)" width="970"/><figcaption><b>Рис. 9.8.10.</b> Модуль с flash-памятью W25Q16 на 2 МБ, столько же стоит на CNCU-01. Память справа, слева от неё преобразователь уровней<br/>Источник: <a href="https://learn.adafruit.com/assets/123221" rel="noopener noreferrer" target="_blank">Liz Clark, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
+<figure id="p-aa667f6d"><img alt="Flash и EEPROM на общей шине SPI1" decoding="async" height="1775" loading="lazy" src="../img/aa667f6da78e4e.webp" style="max-width:min(100%,340px)" width="1050"/><figcaption><b>Рис. 9.8.11.</b> Flash и EEPROM на общей шине SPI1<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p>Зачем две? Flash большая, 2 МБ, но стирается блоками. EEPROM маленькая, 32 КБ, зато меняет отдельные байты и выдерживает намного больше перезаписей. Журнал пишут во flash, настройки в EEPROM.</p>
+<p>SCK, MOSI и MISO у них общие, CS у каждой свой. <strong>R1 и R2 по 100 кОм</strong> тянут CS вверх. Пока МК загружается, обе микросхемы должны спать. Иначе обе ответят сразу и выходы MISO столкнутся.</p>
+<p><strong>HOLD и W</strong> выведены на МК. HOLD ставит обмен на паузу, W защищает от записи. Если они не нужны, их соединяют с 3,3 В, но не оставляют висеть.</p>
 <h3 id="microsd">MicroSD<a aria-label="Ссылка на раздел" class="hl" href="#microsd">#</a></h3>
-<figure id="p-c998b9c2"><img alt="MicroSD на шине SDIO" decoding="async" height="760" loading="lazy" src="../img/c998b9c2b489aa.webp" style="max-width:min(100%,544px)" width="1500"/><figcaption>Рис. 9.8.12. MicroSD на шине SDIO<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
-<p>Четыре линии данных вместо одной, поэтому быстрее, чем через SPI. <strong>Подтяжки 10 кОм</strong> на D0-D3 и CMD нужны по стандарту: до выбора режима карта эти линии не держит. D1 и D2 подтягивают, даже если используют одну линию данных. На CLK подтяжка не нужна, но и не мешает.</p>
-<figure id="p-ec825d84"><img alt="Готовый модуль microSD. Внизу жёлтый танталовый конденсатор: запас энергии для карты. Вывод CD сообщает, что карта вставлена" data-kind="jpg" decoding="async" height="587" loading="lazy" src="../img/ec825d84142cdd.webp" style="max-width:min(100%,408px)" width="956"/><figcaption>Рис. 9.8.13. Готовый модуль microSD. Внизу жёлтый танталовый конденсатор: запас энергии для карты. Вывод CD сообщает, что карта вставлена<br/>Источник: <a href="https://learn.adafruit.com/assets/9891" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
-<p>При записи карта рывком берёт до 100-200 мА. Поэтому рядом с разъёмом кроме 100 нФ нужны 10 мкФ. Здесь их нет, это ещё один пункт в список улучшений. Ещё нет контакта «карта вставлена», и программа узнаёт об этом только по ошибке.</p>
-<h3 id="svetodiody-i-pischalka">Светодиоды и пищалка<a aria-label="Ссылка на раздел" class="hl" href="#svetodiody-i-pischalka">#</a></h3>
-<figure id="p-1566284b"><img alt="Три светодиода и пищалка" decoding="async" height="729" loading="lazy" src="../img/1566284bf1b805.webp" style="max-width:min(100%,544px)" width="1500"/><figcaption>Рис. 9.8.14. Три светодиода и пищалка<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
-<p><strong>Светодиоды</strong> включены к 3,3 В и зажигаются нулём. Ток: (3,3 - 2,0) / 130 = 10 мА. Для ножки STM32 это допустимо. Для индикатора хватит и 2-3 мА, тогда резистор 470 Ом, а плата будет холоднее.</p>
-<p><strong>Пищалка</strong> берёт 80 мА, для ножки МК это слишком много. Поэтому стоит транзистор VT1.</p>
+<figure id="p-abfcd5d1"><img alt="MicroSD на шине SDIO" decoding="async" height="760" loading="lazy" src="../img/abfcd5d13af2ec.webp" style="max-width:min(100%,544px)" width="1500"/><figcaption><b>Рис. 9.8.12.</b> MicroSD на шине SDIO<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p>Четыре линии данных вместо одной, поэтому быстрее, чем через SPI. <strong>Подтяжки 10 кОм</strong> на D0-D3 и CMD нужны по стандарту: до выбора режима карта эти линии не держит. D1 и D2 подтягивают, даже если используют одну линию данных. На CLK подтяжка не нужна, но и не мешает.</p>
+<figure id="p-bb6ad7c7"><img alt="Готовый модуль microSD. Внизу жёлтый танталовый конденсатор: запас энергии для карты. Вывод CD сообщает, что карта вставлена" data-kind="jpg" decoding="async" height="587" loading="lazy" src="../img/bb6ad7c7013800.webp" style="max-width:min(100%,408px)" width="956"/><figcaption><b>Рис. 9.8.13.</b> Готовый модуль microSD. Внизу жёлтый танталовый конденсатор: запас энергии для карты. Вывод CD сообщает, что карта вставлена<br/>Источник: <a href="https://learn.adafruit.com/assets/9891" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
+<p>При записи карта рывком берёт до 100-200 мА. Поэтому рядом с разъёмом кроме 100 нФ нужны 10 мкФ. Здесь их нет, это ещё один пункт в список улучшений. Ещё нет контакта «карта вставлена», и программа узнаёт об этом только по ошибке.</p>
+<h3 id="svetodiody-i-pischalka">Светодиоды и пищалка<a aria-label="Ссылка на раздел" class="hl" href="#svetodiody-i-pischalka">#</a></h3>
+<figure id="p-ec1830ba"><img alt="Три светодиода и пищалка" decoding="async" height="729" loading="lazy" src="../img/ec1830bab846e8.webp" style="max-width:min(100%,544px)" width="1500"/><figcaption><b>Рис. 9.8.14.</b> Три светодиода и пищалка<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p><strong>Светодиоды</strong> включены к 3,3 В и зажигаются нулём. Ток: (3,3 - 2,0) / 130 = 10 мА. Для ножки STM32 это допустимо. Для индикатора хватит и 2-3 мА, тогда резистор 470 Ом, а плата будет холоднее.</p>
+<p><strong>Пищалка</strong> берёт 80 мА, для ножки МК это слишком много. Поэтому стоит транзистор VT1.</p>
 <div class="code"><div class="code-h"><span>Хватает ли тока базы</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Ток базы:            (3,3 - 0,7) / 1000 = 2,6 мА
 Нужное усиление:     80 / 2,6 = 31
 У MMBT3904 при 100 мА гарантировано 30, при 50 мА 60</code></pre></div>
-<p>Это почти граница. Большинство экземпляров откроется, но неудачный будет греться и пищать тише. Для ключа берут ток базы в 10-20 раз меньше тока нагрузки, то есть 4-8 мА. Значит, R39 лучше 470 Ом. Второй недочёт: у пищалки есть катушка, а обратного диода нет. При выключении катушка даёт всплеск. Диод параллельно пищалке, катодом к 5 В, его снимает.</p>
+<p>Это почти граница. Большинство экземпляров откроется, но неудачный будет греться и пищать тише. Для ключа берут ток базы в 10-20 раз меньше тока нагрузки, то есть 4-8 мА. Значит, R39 лучше 470 Ом. Второй недочёт: у пищалки есть катушка, а обратного диода нет. При выключении катушка даёт всплеск. Диод параллельно пищалке, катодом к 5 В, его снимает.</p>
 <h2 id="etap-6-ethernet"><span id="b-s12"></span>Этап 6. Ethernet<a aria-label="Ссылка на раздел" class="hl" href="#etap-6-ethernet">#</a></h2>
-<p>Это самый сложный узел на плате. Но и он разбирается на части.</p>
+<p>Это самый сложный узел на плате. Но и он разбирается на части.</p>
 <h3 id="kto-chto-delaet">Кто что делает<a aria-label="Ссылка на раздел" class="hl" href="#kto-chto-delaet">#</a></h3>
 <ul><li>
-<strong>MAC</strong> внутри STM32F407 собирает и проверяет кадры. Это цифровая часть.
+<strong>MAC</strong> внутри STM32F407 собирает и проверяет кадры. Это цифровая часть.
 </li><li>
-<strong>PHY</strong>, микросхема DP83848, превращает биты в сигнал для кабеля и обратно.
+<strong>PHY</strong>, микросхема DP83848, превращает биты в сигнал для кабеля и обратно.
 </li><li>
-<strong>Трансформатор</strong> внутри разъёма отделяет плату от кабеля. Между двумя устройствами в сети нет прямого соединения по току, поэтому разница земель не страшна.
+<strong>Трансформатор</strong> внутри разъёма отделяет плату от кабеля. Между двумя устройствами в сети нет прямого соединения по току, поэтому разница земель не страшна.
 </li></ul>
-<figure id="p-3f3c9ecf"><img alt="Микросхема PHY" decoding="async" height="1623" loading="lazy" src="../img/3f3c9ecf4421ca.webp" style="max-width:min(100%,634px)" width="1800"/><figcaption>Рис. 9.8.15. Микросхема PHY<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
-<h3 id="rmii-pochemu-50-mgc">RMII: почему 50 МГц<a aria-label="Ссылка на раздел" class="hl" href="#rmii-pochemu-50-mgc">#</a></h3>
-<p>Между MAC и PHY есть два варианта шины. MII это 16 проводов и 25 МГц. RMII это 9 проводов и 50 МГц. Скорость одинаковая: 2 бита × 50 МГц = 100 Мбит/с. В корпусе на 100 ножек берут RMII, чтобы сэкономить выводы.</p>
-<p class="tcap">Таблица 9.8.3. Девять проводов RMII</p>
-<div class="tw"><table><thead><tr><th>Сигнал</th><th>Вывод МК</th><th>Смысл</th></tr></thead><tbody><tr><td>REF_CLK</td><td>PA1</td><td>50 МГц, общие часы для обеих микросхем</td></tr><tr><td>TXD0, TXD1</td><td>PB12, PB13</td><td>Два бита от МК к PHY</td></tr><tr><td>TX_EN</td><td>PB11</td><td>«Сейчас передаю»</td></tr><tr><td>RXD0, RXD1</td><td>PC4, PC5</td><td>Два бита от PHY к МК</td></tr><tr><td>CRS_DV</td><td>PA7</td><td>«На приёме есть данные»</td></tr><tr><td>MDC, MDIO</td><td>PC1, PA2</td><td>Медленная шина настройки: читать состояние и скорость</td></tr></tbody></table></div>
-<p>Главное требование RMII: обе микросхемы работают от одних часов. Здесь генератор BQ3 на 50 МГц подаёт сигнал сразу на ножку X1 микросхемы PHY и на PA1.</p>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Конденсатор 15 пФ на питании генератора</p><p>Рядом с BQ3 стоит C45, 15 пФ между 3,3 В и землёй. Для питания это почти ничего, нужно 10-100 нФ. Откуда 15 пФ? В <a href="https://www.mouser.lt/pdfDocs/cfps-73.pdf" rel="noopener noreferrer" target="_blank">даташите генератора</a> есть число 15 пФ, но это нагрузка на <strong>выходе</strong>, при которой его проверяли. Похоже, число взяли не из той строки. Это наша догадка. Проверяйте, к какой ножке относится число в даташите.</p></aside>
+<figure id="p-0e44c53f"><img alt="Микросхема PHY" decoding="async" height="1623" loading="lazy" src="../img/0e44c53fceab52.webp" style="max-width:min(100%,634px)" width="1800"/><figcaption><b>Рис. 9.8.15.</b> Микросхема PHY<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<h3 id="rmii-pochemu-50-mgc">RMII: почему 50 МГц<a aria-label="Ссылка на раздел" class="hl" href="#rmii-pochemu-50-mgc">#</a></h3>
+<p>Между MAC и PHY есть два варианта шины. MII это 16 проводов и 25 МГц. RMII это 9 проводов и 50 МГц. Скорость одинаковая: 2 бита × 50 МГц = 100 Мбит/с. В корпусе на 100 ножек берут RMII, чтобы сэкономить выводы.</p>
+<p class="tcap"><b>Таблица 9.8.3.</b> Девять проводов RMII</p>
+<div class="tw"><table><thead><tr><th>Сигнал</th><th>Вывод МК</th><th>Смысл</th></tr></thead><tbody><tr><td>REF_CLK</td><td>PA1</td><td>50 МГц, общие часы для обеих микросхем</td></tr><tr><td>TXD0, TXD1</td><td>PB12, PB13</td><td>Два бита от МК к PHY</td></tr><tr><td>TX_EN</td><td>PB11</td><td>«Сейчас передаю»</td></tr><tr><td>RXD0, RXD1</td><td>PC4, PC5</td><td>Два бита от PHY к МК</td></tr><tr><td>CRS_DV</td><td>PA7</td><td>«На приёме есть данные»</td></tr><tr><td>MDC, MDIO</td><td>PC1, PA2</td><td>Медленная шина настройки: читать состояние и скорость</td></tr></tbody></table></div>
+<p>Главное требование RMII: обе микросхемы работают от одних часов. Здесь генератор BQ3 на 50 МГц подаёт сигнал сразу на ножку X1 микросхемы PHY и на PA1.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Конденсатор 15 пФ на питании генератора</p><p>Рядом с BQ3 стоит C45, 15 пФ между 3,3 В и землёй. Для питания это почти ничего, нужно 10-100 нФ. Откуда 15 пФ? В <a href="https://www.mouser.lt/pdfDocs/cfps-73.pdf" rel="noopener noreferrer" target="_blank">даташите генератора</a> есть число 15 пФ, но это нагрузка на <strong>выходе</strong>, при которой его проверяли. Похоже, число взяли не из той строки. Это наша догадка. Проверяйте, к какой ножке относится число в даташите.</p></aside>
 <h3 id="nozhki-kotorye-chitayut-rezistory">Ножки, которые читают резисторы<a aria-label="Ссылка на раздел" class="hl" href="#nozhki-kotorye-chitayut-rezistory">#</a></h3>
-<p>У PHY мало ножек. Поэтому часть из них работает дважды. В момент сброса микросхема смотрит, куда они подтянуты, и запоминает настройку. Потом эти же ножки становятся обычными сигналами. Это называется strap.</p>
+<p>У PHY мало ножек. Поэтому часть из них работает дважды. В момент сброса микросхема смотрит, куда они подтянуты, и запоминает настройку. Потом эти же ножки становятся обычными сигналами. Это называется strap.</p>
 <ul><li>
-<strong>R46 на MII_MODE</strong> включает RMII. Без него PHY будет ждать MII и связь не заработает.
+<strong>R46 на MII_MODE</strong> включает RMII. Без него PHY будет ждать MII и связь не заработает.
 </li><li>
-<strong>R47 на PHYAD0</strong> задаёт адрес 1. Этот же адрес должен стоять в CubeMX. Неверный адрес это самая частая причина «PHY не отвечает».
+<strong>R47 на PHYAD0</strong> задаёт адрес 1. Этот же адрес должен стоять в CubeMX. Неверный адрес это самая частая причина «PHY не отвечает».
 </li><li>
-<strong>R48-R50, R52</strong> задают автоматический выбор скорости и режим светодиодов.
+<strong>R48-R50, R52</strong> задают автоматический выбор скорости и режим светодиодов.
 </li></ul>
-<p>Из-за strap нельзя вешать на эти ножки что попало. Светодиод с резистором тоже подтягивает и может поменять настройку.</p>
+<p>Из-за strap нельзя вешать на эти ножки что попало. Светодиод с резистором тоже подтягивает и может поменять настройку.</p>
 <h3 id="ostalnaya-obvyazka-phy">Остальная обвязка PHY<a aria-label="Ссылка на раздел" class="hl" href="#ostalnaya-obvyazka-phy">#</a></h3>
 <ul><li>
-<strong>RBIAS</strong>: R44 + R51 + R53 = 4700 + 150 + 18 = 4868 Ом. Даташит требует 4,87 кОм с точностью 1 %. От него зависит размах сигнала в кабеле. Готового номинала не было, поэтому собрали из трёх.
+<strong>RBIAS</strong>: R44 + R51 + R53 = 4700 + 150 + 18 = 4868 Ом. Даташит требует 4,87 кОм с точностью 1 %. От него зависит размах сигнала в кабеле. Готового номинала не было, поэтому собрали из трёх.
 </li><li>
-<strong>PFB</strong>: внутри PHY есть свой стабилизатор. Его выход PFBOUT надо снаружи соединить с входами PFBIN1 и PFBIN2 и поставить C52, C54, C46, C47.
+<strong>PFB</strong>: внутри PHY есть свой стабилизатор. Его выход PFBOUT надо снаружи соединить с входами PFBIN1 и PFBIN2 и поставить C52, C54, C46, C47.
 </li><li>
-<strong>R45 1,5 кОм</strong> подтягивает MDIO. Линия двусторонняя, как в I2C.
+<strong>R45 1,5 кОм</strong> подтягивает MDIO. Линия двусторонняя, как в I2C.
 </li><li>
 <strong>E_NRST</strong> на PB10: МК сам сбрасывает PHY после включения. Полезно, потому что генератор должен успеть запуститься.
 </li></ul>
 <h3 id="ot-mikroshemy-do-kabelya">От микросхемы до кабеля<a aria-label="Ссылка на раздел" class="hl" href="#ot-mikroshemy-do-kabelya">#</a></h3>
-<figure id="p-b8abe837"><img alt="Резисторы, защита и разъём RJ45 с трансформатором" decoding="async" height="1793" loading="lazy" src="../img/b8abe8373837cd.webp" style="max-width:min(100%,589px)" width="1500"/><figcaption>Рис. 9.8.16. Резисторы, защита и разъём RJ45 с трансформатором<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
-<p><strong>R58, R61, R63, R65 по 51 Ом.</strong> Даташит просит 49,9 Ом с каждого провода к 3,3 В. Вдвоём они дают около 100 Ом между проводами пары, столько же, сколько у кабеля. Ставят их рядом с PHY. 51 Ом отличается на 2 %, это допустимо.</p>
-<p><strong>Средние точки CTT и CTR</strong> соединены с 3,3 В, у каждой свой конденсатор 100 нФ. Через них PHY получает ток для передачи.</p>
-<p><strong>SHLD и земля.</strong> Металл разъёма соединён с землёй платы через R68 1 МОм и C53 100 пФ на 1000 В. Статику и высокие частоты конденсатор пропускает, а постоянный ток между корпусами почти не течёт.</p>
-<p><strong>VD8</strong> защищает пары от статики. Ёмкость такого диода висит прямо на линии и сглаживает фронты. У серии SP050x в описании указано 30 пФ, для пар Ethernet это много. Берите диоды, в даташите которых написано Ethernet и ёмкость единицы пикофарад.</p>
-<aside class="co co-note"><p class="co-t">К сведению. Одно место, которое мы не смогли проверить</p><p>Вывод 8 разъёма, CG, соединён с обычной землёй. TI в <a href="https://ti.com/lit/pdf/snla079" rel="noopener noreferrer" target="_blank">AN-1469</a> советует вести такие цепи на землю корпуса. Внутреннюю схему именно этого разъёма мы прочитать не смогли, поэтому не говорим, ошибка это или нет. Перед повторением проверьте чертёж своего разъёма.</p></aside>
+<figure id="p-c88d22db"><img alt="Резисторы, защита и разъём RJ45 с трансформатором" decoding="async" height="1793" loading="lazy" src="../img/c88d22dbb93fde.webp" style="max-width:min(100%,589px)" width="1500"/><figcaption><b>Рис. 9.8.16.</b> Резисторы, защита и разъём RJ45 с трансформатором<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p><strong>R58, R61, R63, R65 по 51 Ом.</strong> Даташит просит 49,9 Ом с каждого провода к 3,3 В. Вдвоём они дают около 100 Ом между проводами пары, столько же, сколько у кабеля. Ставят их рядом с PHY. 51 Ом отличается на 2 %, это допустимо.</p>
+<p><strong>Средние точки CTT и CTR</strong> соединены с 3,3 В, у каждой свой конденсатор 100 нФ. Через них PHY получает ток для передачи.</p>
+<p><strong>SHLD и земля.</strong> Металл разъёма соединён с землёй платы через R68 1 МОм и C53 100 пФ на 1000 В. Статику и высокие частоты конденсатор пропускает, а постоянный ток между корпусами почти не течёт.</p>
+<p><strong>VD8</strong> защищает пары от статики. Ёмкость такого диода висит прямо на линии и сглаживает фронты. У серии SP050x в описании указано 30 пФ, для пар Ethernet это много. Берите диоды, в даташите которых написано Ethernet и ёмкость единицы пикофарад.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Одно место, которое мы не смогли проверить</p><p>Вывод 8 разъёма, CG, соединён с обычной землёй. TI в <a href="https://ti.com/lit/pdf/snla079" rel="noopener noreferrer" target="_blank">AN-1469</a> советует вести такие цепи на землю корпуса. Внутреннюю схему именно этого разъёма мы прочитать не смогли, поэтому не говорим, ошибка это или нет. Перед повторением проверьте чертёж своего разъёма.</p></aside>
 <h3 id="proverka-ethernet-po-shagam">Проверка Ethernet по шагам<a aria-label="Ссылка на раздел" class="hl" href="#proverka-ethernet-po-shagam">#</a></h3>
 <ol><li>
-Измерьте 3,3 В и PFBOUT на PHY. Второе должно быть около 1,8 В.
+Измерьте 3,3 В и PFBOUT на PHY. Второе должно быть около 1,8 В.
 </li><li>
-Осциллографом найдите 50 МГц на PA1. Нет часов, дальше идти бессмысленно.
+Осциллографом найдите 50 МГц на PA1. Нет часов, дальше идти бессмысленно.
 </li><li>
-Прочитайте по MDIO регистры 2 и 3. Это номер микросхемы. Если пришло 0xFFFF, неверен адрес, нет сброса или нет часов.
+Прочитайте по MDIO регистры 2 и 3. Это номер микросхемы. Если пришло 0xFFFF, неверен адрес, нет сброса или нет часов.
 </li><li>
 Вставьте кабель. Загорелся Link, значит, аналоговая часть работает.
 </li><li>
-Дайте плате постоянный IP и сделайте <code>ping</code>. Без DHCP причин для ошибки меньше.
+Дайте плате постоянный IP и сделайте <code>ping</code>. Без DHCP причин для ошибки меньше.
 </li><li>
-Потом веб-страница и CAN.
+Потом веб-страница и CAN.
 </li></ol>
-<figure id="p-a5977435"><img alt="Готовая плата Ethernet на микросхеме W5500. У разъёма подписаны два светодиода: Link горит, когда кабель подключён, Act мигает при обмене" data-kind="jpg" decoding="async" height="479" loading="lazy" src="../img/a5977435a9a61a.webp" style="max-width:min(100%,453px)" width="1024"/><figcaption>Рис. 9.8.17. Готовая плата Ethernet на микросхеме W5500. У разъёма подписаны два светодиода: Link горит, когда кабель подключён, Act мигает при обмене<br/>Источник: <a href="https://learn.adafruit.com/assets/34317" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
-<p>Автор шёл так же: в первой версии он сначала добился ping, потом тестовой страницы, и только потом добавлял остальное. Прошивка построена на FreeRTOS и LwIP: одна задача отвечает за веб-сервер, другая следит за кабелем.</p>
-<h2 id="chto-dolzhno-byt-gotovo-k-koncu-etapa-6"><span id="b-s19"></span>Что должно быть готово к концу этапа 6<a aria-label="Ссылка на раздел" class="hl" href="#chto-dolzhno-byt-gotovo-k-koncu-etapa-6">#</a></h2>
-<p class="tcap">Таблица 9.8.4. Список для проверки схемы перед платой</p>
-<div class="tw"><table><thead><tr><th>Проверить</th><th>Где искали ошибку у нас</th></tr></thead><tbody><tr><td>У каждой ножки питания есть конденсатор нужного номинала</td><td>C45 15 пФ, нет мелкого конденсатора у FT230XS</td></tr><tr><td>Ни один вход не висит в воздухе при загрузке</td><td>BOOT0</td></tr><tr><td>TX и RX соединены накрест</td><td>здесь верно</td></tr><tr><td>Защита на каждом внешнем разъёме подходит по напряжению</td><td>CAN</td></tr><tr><td>Strap-ножки подтянуты как надо, адрес записан</td><td>адрес PHY 1</td></tr><tr><td>Ключи открываются с запасом</td><td>VT1</td></tr><tr><td>Метки цепей разные по обе стороны резистора</td><td>USB_P и USB_N</td></tr><tr><td>ERC в Altium без ошибок, предупреждения прочитаны</td><td>-</td></tr></tbody></table></div>
-<aside class="co co-task"><p class="co-t">Задание. Задание</p><ol><li>
-Между CANH и CANL у собранной шины 120 Ом. Что не так?
-</li><li>
-Посчитайте смещение RS-485, если R20 = R22 = 390 Ом и резисторов 120 Ом два.
-</li><li>
-Почему нельзя оставить RS-232 и RS-485 впаянными одновременно?
-</li><li>
+<figure id="p-55681ffa"><img alt="Готовая плата Ethernet на микросхеме W5500. У разъёма подписаны два светодиода: Link горит, когда кабель подключён, Act мигает при обмене" data-kind="jpg" decoding="async" height="479" loading="lazy" src="../img/55681ffacec4e7.webp" style="max-width:min(100%,453px)" width="1024"/><figcaption><b>Рис. 9.8.17.</b> Готовая плата Ethernet на микросхеме W5500. У разъёма подписаны два светодиода: Link горит, когда кабель подключён, Act мигает при обмене<br/>Источник: <a href="https://learn.adafruit.com/assets/34317" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
+<p>Автор шёл так же: в первой версии он сначала добился ping, потом тестовой страницы, и только потом добавлял остальное. Прошивка построена на FreeRTOS и LwIP: одна задача отвечает за веб-сервер, другая следит за кабелем.</p>
+<h2 id="chto-dolzhno-byt-gotovo-k-koncu-etapa-6"><span id="b-s19"></span>Что должно быть готово к концу этапа 6<a aria-label="Ссылка на раздел" class="hl" href="#chto-dolzhno-byt-gotovo-k-koncu-etapa-6">#</a></h2>
+<p class="tcap"><b>Таблица 9.8.4.</b> Список для проверки схемы перед платой</p>
+<div class="tw"><table><thead><tr><th>Проверить</th><th>Где искали ошибку у нас</th></tr></thead><tbody><tr><td>У каждой ножки питания есть конденсатор нужного номинала</td><td>C45 15 пФ, нет мелкого конденсатора у FT230XS</td></tr><tr><td>Ни один вход не висит в воздухе при загрузке</td><td>BOOT0</td></tr><tr><td>TX и RX соединены накрест</td><td>здесь верно</td></tr><tr><td>Защита на каждом внешнем разъёме подходит по напряжению</td><td>CAN</td></tr><tr><td>Strap-ножки подтянуты как надо, адрес записан</td><td>адрес PHY 1</td></tr><tr><td>Ключи открываются с запасом</td><td>VT1</td></tr><tr><td>Метки цепей разные по обе стороны резистора</td><td>USB_P и USB_N</td></tr><tr><td>ERC в Altium без ошибок, предупреждения прочитаны</td><td>-</td></tr></tbody></table></div>
+<aside class="co co-task"><p class="co-t">Задание</p><ol><li>
+Между CANH и CANL у собранной шины 120 Ом. Что не так?
+<details class="qa"><summary>Показать решение</summary><div>Нет одного из двух резисторов на концах.</div></details></li><li>
+Посчитайте смещение RS-485, если R20 = R22 = 390 Ом и резисторов 120 Ом два.
+<details class="qa"><summary>Показать решение</summary><div>3,3 × 60 / (390 + 60 + 390) = 0,236 В. Больше 0,2 В, хватает.</div></details></li><li>
+Почему нельзя оставить RS-232 и RS-485 впаянными одновременно?
+<details class="qa"><summary>Показать решение</summary><div>Выходы RO и R1OUT оба соединены с PD6 и будут мешать друг другу. На разъёме тоже встретятся ±5 В и линия RS-485.</div></details></li><li>
 МК читает из PHY по MDIO только 0xFFFF. Назовите три причины.
-</li><li>
-Поставьте вместо пищалки реле на 5 В, 70 мА. Какие детали нужны?
-</li></ol></aside>
-<details class="answer"><summary>Ответ. Ответы</summary><div><ol><li>
-Нет одного из двух резисторов на концах.
-</li><li>
-3,3 × 60 / (390 + 60 + 390) = 0,236 В. Больше 0,2 В, хватает.
-</li><li>
-Выходы RO и R1OUT оба соединены с PD6 и будут мешать друг другу. На разъёме тоже встретятся ±5 В и линия RS-485.
-</li><li>
-Неверный адрес, PHY в сбросе, нет 50 МГц. Ещё возможна потерянная подтяжка R45.
-</li><li>
-Транзистор, резистор базы около 470 Ом, резистор база-земля 10 кОм и обратный диод параллельно катушке.
-</li></ol></div></details>
+<details class="qa"><summary>Показать решение</summary><div>Неверный адрес, PHY в сбросе, нет 50 МГц. Ещё возможна потерянная подтяжка R45.</div></details></li><li>
+Поставьте вместо пищалки реле на 5 В, 70 мА. Какие детали нужны?
+<details class="qa"><summary>Показать решение</summary><div>Транзистор, резистор базы около 470 Ом, резистор база-земля 10 кОм и обратный диод параллельно катушке.</div></details></li></ol></aside>
+
 <h2 id="istochniki"><span id="b-s20"></span>Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
 <ul><li>
 <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">CNCU-01</a>, GPL-3.0, и <a href="https://habr.com/ru/post/464043/" rel="noopener noreferrer" target="_blank">статья автора</a>.
 </li><li>
-<a href="https://ti.com/lit/pdf/snla079" rel="noopener noreferrer" target="_blank">TI AN-1469, разводка DP83848</a>, <a href="https://www.farnell.com/datasheets/1788494.pdf" rel="noopener noreferrer" target="_blank">даташит ST3485E</a>, <a href="https://www.onsemi.com/download/data-sheet/pdf/nup2105l-d.pdf" rel="noopener noreferrer" target="_blank">NUP2105L</a>, <a href="https://static6.arrow.com/aropdfconversion/5f3eea4aee7516cb6291980d4e87097302b60013/mmbt3904.pdf" rel="noopener noreferrer" target="_blank">MMBT3904</a>.
+<a href="https://ti.com/lit/pdf/snla079" rel="noopener noreferrer" target="_blank">TI AN-1469, разводка DP83848</a>, <a href="https://www.farnell.com/datasheets/1788494.pdf" rel="noopener noreferrer" target="_blank">даташит ST3485E</a>, <a href="https://www.onsemi.com/download/data-sheet/pdf/nup2105l-d.pdf" rel="noopener noreferrer" target="_blank">NUP2105L</a>, <a href="https://www.diodes.com/assets/Datasheets/ds30036.pdf" rel="noopener noreferrer" target="_blank">MMBT3904</a>.
 </li><li>
 <a href="https://en.wikipedia.org/wiki/RS485" rel="noopener noreferrer" target="_blank">Полярность RS-485</a>.
 </li><li>
 Графики уровней нарисованы нами, форма сигнала CAN упрощена.
 </li><li>
-Фото: уроки <a href="https://learn.sparkfun.com" rel="noopener noreferrer" target="_blank">SparkFun</a> (CC BY-SA 4.0) и <a href="https://learn.adafruit.com" rel="noopener noreferrer" target="_blank">Adafruit</a> (CC BY-SA 3.0). Автор и ссылка стоят под каждым снимком.
+Фото: уроки <a href="https://learn.sparkfun.com" rel="noopener noreferrer" target="_blank">SparkFun</a> (CC BY-SA 4.0) и <a href="https://learn.adafruit.com" rel="noopener noreferrer" target="_blank">Adafruit</a> (CC BY-SA 3.0). Автор и ссылка стоят под каждым снимком.
 </li></ul>
 <footer class="lf"><button type="button" class="done" data-done="m09/8.html">Отметить пройденным</button>
 <p></p></footer>
@@ -232,6 +223,6 @@
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?8f72f9eb"></script>
+<script src="../assets/site.js?7bdd9964"></script>
 </body>
 </html>

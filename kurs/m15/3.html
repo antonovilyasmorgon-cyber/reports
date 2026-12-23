@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>15.3 Выводы, кнопка, прерывания и таймер · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
-<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
-<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?7bdd9964">
+<link rel="stylesheet" href="../assets/web.css?7bdd9964">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="15.3 Выводы, кнопка, прерывания и таймер">
 <a class="skip" href="#main">К содержанию</a>
@@ -18,38 +19,42 @@
 <button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
 </header>
 <div class="lay">
-<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<aside class="side" aria-label="Уроки модуля" style="--n:6"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
 <a class="mod" href="index.html">15 ESP32</a><p>Уровень 1: основы</p><ol><li data-l="m15/1.html"><a href="../m15/1.html"><span>15.1</span>Что такое ESP32: чип, модуль, плата, запуск</a></li><li data-l="m15/2.html"><a href="../m15/2.html"><span>15.2</span>Установка ESP-IDF и первая программа</a></li><li data-l="m15/3.html"><a href="../m15/3.html" aria-current="page"><span>15.3</span>Выводы, кнопка, прерывания и таймер</a></li><li data-l="m15/4.html"><a href="../m15/4.html"><span>15.4</span>UART и свои команды</a></li><li data-l="m15/5.html"><a href="../m15/5.html"><span>15.5</span>Измеряем напряжение и управляем яркостью: АЦП и ШИМ</a></li></ol><p>Уровень 2: практика</p><ol><li class="soon"><div><span>15.6</span>I2C и SPI: датчик BME280</div></li><li class="soon"><div><span>15.7</span>FreeRTOS на двух ядрах</div></li><li class="soon"><div><span>15.8</span>Память: разделы flash, NVS, файлы</div></li><li class="soon"><div><span>15.9</span>Wi-Fi</div></li><li class="soon"><div><span>15.10</span>HTTP: страница на плате и запросы наружу</div></li><li class="soon"><div><span>15.11</span>MQTT</div></li><li class="soon"><div><span>15.12</span>Bluetooth LE</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>15.13</span>Обновление по воздуху (OTA)</div></li><li class="soon"><div><span>15.14</span>Глубокий сон и питание от батареи</div></li><li class="soon"><div><span>15.15</span>Безопасность: TLS, подпись, шифрование flash</div></li><li class="soon"><div><span>15.16</span>Поиск ошибок: Guru Meditation, дамп, JTAG</div></li><li class="soon"><div><span>15.17</span>ESP32 вместе с STM32</div></li><li class="soon"><div><span>15.18</span>Другие чипы: S3, C3, C6 и перенос программы</div></li></ol><p>Большой проект: климатическая станция</p><ol><li class="soon"><div><span>15.Э1</span>Каркас: светодиод состояния и кнопка</div></li><li class="soon"><div><span>15.Э2</span>Датчик BME280</div></li><li class="soon"><div><span>15.Э3</span>Логика: порог, гистерезис, реле</div></li><li class="soon"><div><span>15.Э4</span>Задачи FreeRTOS</div></li><li class="soon"><div><span>15.Э5</span>Настройки в NVS и команды</div></li><li class="soon"><div><span>15.Э6</span>Wi-Fi и первая настройка с телефона</div></li><li class="soon"><div><span>15.Э7</span>Веб-страница и JSON</div></li><li class="soon"><div><span>15.Э8</span>MQTT</div></li><li class="soon"><div><span>15.Э9</span>Обновление по воздуху</div></li><li class="soon"><div><span>15.Э10</span>Связь с STM32 по Modbus</div></li><li class="soon"><div><span>15.Э11</span>Надёжность</div></li></ol></div></details></aside>
 <main id="main"><article>
-<header class="lh"><p class="crumb"><a href="index.html">ESP32</a><span>15.3</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>30 мин чтения</span></p>
-<h1>Выводы, кнопка, прерывания и таймер</h1><dl class="pass"><div><dt>Что знать до урока</dt><dd>Урок 15.2. Урок 5 модуля 01, если незнакомы указатели и структуры</dd></div><div><dt>Что понадобится</dt><dd>Плата ESP32. Кнопка BOOT и светодиод уже есть, на ESP32-DevKitC светодиод из урока 15.2</dd></div><div><dt>Что получится</dt><dd>Кнопка переключает три режима мигания. Дребезг не мешает, а программа нигде не стоит и не ждёт зря</dd></div><div><dt>Как проверено</dt><dd>Обе программы собраны в ESP-IDF 6.1.1. Вторая запущена в эмуляторе QEMU: нажатия с дребезгом подавала проверочная программа, в том числе из настоящего прерывания. На плате с пальцем и кнопкой не проверялись</dd></div></dl></header>
+<header class="lh"><div class="crumb"><a href="index.html">ESP32</a><span>15.3</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>чтение 50 мин</span><span>практика 2,5 ч</span><span class="nob">можно без платы</span><details class="rd"><summary aria-label="Размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>Выводы, кнопка, прерывания и таймер</h1><dl class="pass"><div><dt>Что знать до урока</dt><dd>Урок <a href="../m15/2.html">15.2</a>. <a href="../m01/5.html">Урок 5 модуля 01</a>, если незнакомы указатели и структуры</dd></div><div><dt>Что понадобится</dt><dd>Плата ESP32. Кнопка BOOT и светодиод уже есть, на ESP32-DevKitC светодиод из урока <a href="../m15/2.html">15.2</a></dd></div><div><dt>Что получится</dt><dd>Кнопка переключает три режима мигания. Дребезг не мешает, а программа нигде не стоит и не ждёт зря</dd></div><div><dt>Практика</dt><dd>Около 2,5 часа: две программы, четыре задания</dd></div><div><dt>Как проверено</dt><dd>Все программы, и примеры, и решения, собраны в ESP-IDF 6.1.1 и запущены в эмуляторе QEMU. Нажатия с дребезгом подавала выдуманная кнопка, в том числе из настоящего прерывания. На плате с пальцем и кнопкой не проверялись</dd></div></dl><div class="fls"><a class="bt" href="../files/kurs-15.3.zip" download>Скачать файлы урока</a><small>ZIP, 19 КБ</small><p>15.3_button_simple и 15.3_button. Кнопка без платы: «Код/без_платы». Ответы на задания: папка «Решения». <span>Распаковывайте архивы в одну общую папку, например KURS на диске D: внутри те же пути, что в уроках.</span></p></div></header>
 <details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#o-chem-etot-urok">О чём этот урок</a></li><li class="l1"><a href="#vyvod-kak-vhod">Вывод как вход</a></li><li class="l2"><a href="#pochemu-vhod-nelzya-ostavlyat-visyaschim">Почему вход нельзя оставлять висящим</a></li><li class="l2"><a href="#rezhimy-vyvoda">Режимы вывода</a></li><li class="l1"><a href="#shag-1-samyy-prostoy-sposob-opros">Шаг 1. Самый простой способ: опрос</a></li><li class="l1"><a href="#chto-takoe-preryvanie">Что такое прерывание</a></li><li class="l2"><a href="#pravila-dlya-obrabotchika">Правила для обработчика</a></li><li class="l1"><a href="#drebezg">Дребезг</a></li><li class="l1"><a href="#taymery-esp32-kakoy-vzyat">Таймеры ESP32: какой взять</a></li><li class="l1"><a href="#shag-2-programma-bez-ozhidaniy">Шаг 2. Программа без ожиданий</a></li><li class="l2"><a href="#razbor-nachalo-fayla">Разбор: начало файла</a></li><li class="l2"><a href="#razbor-obrabotchik-preryvaniya">Разбор: обработчик прерывания</a></li><li class="l2"><a href="#razbor-proverka-posle-tishiny">Разбор: проверка после тишины</a></li><li class="l2"><a href="#razbor-miganie">Разбор: мигание</a></li><li class="l2"><a href="#razbor-app-main">Разбор: app_main</a></li><li class="l1"><a href="#proveryaem">Проверяем</a></li><li class="l1"><a href="#kak-eto-sdelano-u-espressif">Как это сделано у Espressif</a></li><li class="l1"><a href="#spravochnik-po-gpio">Справочник по GPIO</a></li><li class="l1"><a href="#uprazhneniya">Упражнения</a></li><li class="l1"><a href="#chastye-oshibki">Частые ошибки</a></li><li class="l1"><a href="#chto-zapomnit">Что запомнить</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
-<h2 id="o-chem-etot-urok"><span id="b-s1"></span>О чём этот урок<a aria-label="Ссылка на раздел" class="hl" href="#o-chem-etot-urok">#</a></h2>
-<p>В прошлом уроке плата только говорила. Теперь она будет слушать. Мы прочитаем кнопку, и на этом простом примере разберём три вещи, на которых держатся почти все программы для микроконтроллеров:</p>
+<h2 id="o-chem-etot-urok"><span id="b-s1"></span>О чём этот урок<a aria-label="Ссылка на раздел" class="hl" href="#o-chem-etot-urok">#</a></h2>
+<p>В прошлом уроке плата только говорила. Теперь она будет слушать. Мы прочитаем кнопку, и на этом простом примере разберём три вещи, на которых держатся почти все программы для микроконтроллеров:</p>
 <ul><li>
 <strong>прерывание</strong>: чип сам сообщает, что что-то случилось;
 </li><li>
-<strong>таймер</strong>: действие в нужный момент без ожидания;
+<strong>таймер</strong>: действие в нужный момент без ожидания;
 </li><li>
 <strong>очередь</strong>: одна часть программы передаёт сообщение другой.
 </li></ul>
 <h2 id="vyvod-kak-vhod"><span id="b-s2"></span>Вывод как вход<a aria-label="Ссылка на раздел" class="hl" href="#vyvod-kak-vhod">#</a></h2>
 <h3 id="pochemu-vhod-nelzya-ostavlyat-visyaschim">Почему вход нельзя оставлять висящим<a aria-label="Ссылка на раздел" class="hl" href="#pochemu-vhod-nelzya-ostavlyat-visyaschim">#</a></h3>
-<p>Вход измеряет напряжение и отвечает: 1 или 0. У ESP32 напряжение выше 0,75 от питания (около 2,5 В) – точно единица, ниже 0,25 (около 0,8 В) – точно ноль. Между ними ответ может быть любым.</p>
-<p>А если к выводу ничего не подключено? Ток в него почти не идёт, поэтому провод ловит помехи, как антенна. Вход покажет то 1, то 0, иногда в ответ на поднесённую руку. Про такой вывод говорят «висит в воздухе».</p>
-<figure><img alt="Без подтяжки отпущенная кнопка оставляет вывод висеть в воздухе" decoding="async" height="741" loading="lazy" src="../img/ce754a4d7672cb.webp" style="max-width:min(100%,748px)" width="1786"/><figcaption>Рис. 15.3.1. Без подтяжки отпущенная кнопка оставляет вывод висеть в воздухе</figcaption></figure>
-<p>Кнопка умеет одно: соединять вывод с землёй. Нажали – 0. А отпустили – вывод опять висит. Поэтому нужен резистор к питанию, <strong>подтяжка вверх</strong> (pull-up). Он мягко держит единицу. Нажатая кнопка легко его пересиливает, потому что у неё почти нет сопротивления.</p>
-<p>Такой резистор есть внутри чипа, около 45 кОм, его включают в программе. Бывает и подтяжка вниз.</p>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Подтяжки нет у выводов 34, 35, 36 и 39</p><p>Программа попросит её включить, но включать нечего. Для кнопки на таком выводе поставьте внешний резистор 10 кОм к 3V3.</p></aside>
-<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему нажатая кнопка – это ноль</p><p>Так сложилось: землю проще провести к кнопке, чем питание, а случайное замыкание земли на корпус ничего не сожжёт. Привыкнуть легко: «нажата» пишем в программе как <code>уровень == 0</code>.</p></aside>
+<p>Вход измеряет напряжение и отвечает: 1 или 0. У ESP32 напряжение выше 0,75 от питания (около 2,5 В) – точно единица, ниже 0,25 (около 0,8 В) – точно ноль. Между ними ответ может быть любым.</p>
+<p>А если к выводу ничего не подключено? Ток в него почти не идёт, поэтому провод ловит помехи, как антенна. Вход покажет то 1, то 0, иногда в ответ на поднесённую руку. Про такой вывод говорят «висит в воздухе».</p>
+<figure><img alt="Без подтяжки отпущенная кнопка оставляет вывод висеть в воздухе" decoding="async" height="741" loading="lazy" src="../img/ce754a4d7672cb.webp" style="max-width:min(100%,748px)" width="1786"/><figcaption><b>Рис. 15.3.1.</b> Без подтяжки отпущенная кнопка оставляет вывод висеть в воздухе</figcaption></figure>
+<p>Кнопка умеет одно: соединять вывод с землёй. Нажали – 0. А отпустили – вывод опять висит. Поэтому нужен резистор к питанию, <strong>подтяжка вверх</strong> (pull-up). Он мягко держит единицу. Нажатая кнопка легко его пересиливает, потому что у неё почти нет сопротивления.</p>
+<p>Такой резистор есть внутри чипа, около 45 кОм, его включают в программе. Бывает и подтяжка вниз.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Подтяжки нет у выводов 34, 35, 36 и 39</p><p>Программа попросит её включить, но включать нечего. Для кнопки на таком выводе поставьте внешний резистор 10 кОм к 3V3.</p></aside>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему нажатая кнопка – это ноль</p><p>Так сложилось: землю проще провести к кнопке, чем питание, а случайное замыкание земли на корпус ничего не сожжёт. Привыкнуть легко: «нажата» пишем в программе как <code>уровень == 0</code>.</p></aside>
 <h3 id="rezhimy-vyvoda">Режимы вывода<a aria-label="Ссылка на раздел" class="hl" href="#rezhimy-vyvoda">#</a></h3>
-<p class="tcap">Таблица 15.3.1. Каким бывает вывод</p>
+<p class="tcap"><b>Таблица 15.3.1.</b> Каким бывает вывод</p>
 <div class="tw"><table><thead><tr><th>Режим</th><th>Когда нужен</th></tr></thead><tbody><tr><td><code>GPIO_MODE_INPUT</code></td><td>кнопка, датчик с выходом 0 или 1</td></tr><tr><td><code>GPIO_MODE_OUTPUT</code></td><td>светодиод, транзистор</td></tr><tr><td><code>GPIO_MODE_OUTPUT_OD</code></td><td>открытый сток: вывод умеет только прижать провод к земле или отпустить. Нужен для шины I2C и реле, которое включается нулём (урок <a href="../m07/1.html">7.1</a>)</td></tr><tr><td><code>GPIO_MODE_INPUT_OUTPUT</code></td><td>выход, который можно ещё и прочитать</td></tr><tr><td><code>GPIO_MODE_INPUT_OUTPUT_OD</code></td><td>открытый сток и чтение вместе, так работает линия I2C</td></tr><tr><td><code>GPIO_MODE_DISABLE</code></td><td>вывод отключён</td></tr></tbody></table></div>
-<aside class="co co-note"><p class="co-t">К сведению. Почему gpio_get_level на обычном выходе всегда даёт 0</p><p>В режиме <code>GPIO_MODE_OUTPUT</code> входная часть вывода выключена, читать нечем. Хотите читать то, что выставили, берите <code>GPIO_MODE_INPUT_OUTPUT</code>.</p></aside>
+<aside class="co co-note"><p class="co-t">К сведению. Почему gpio_get_level на обычном выходе всегда даёт 0</p><p>В режиме <code>GPIO_MODE_OUTPUT</code> входная часть вывода выключена, читать нечем. Хотите читать то, что выставили, берите <code>GPIO_MODE_INPUT_OUTPUT</code>.</p></aside>
+<aside class="co co-note"><p class="co-t">К сведению. Если платы нет</p><p><strong>Запустить.</strong> Откройте папку «Код/без_платы» и скопируйте из неё папку <code>components</code> в свой проект, рядом с папкой <code>main</code>. В ней выдуманная кнопка. Выполните <code>idf.py reconfigure</code>, чтобы сборка её заметила, затем <code>idf.py qemu monitor</code>. Саму программу менять не нужно.</p>
+<p><strong>Нажать и ввести.</strong> Щёлкните в окно монитора и нажимайте клавиши: <code>1</code> – короткое нажатие BOOT, <code>2</code> – долгое, полторы секунды. <code>3</code> и <code>4</code> – то же для второй кнопки из задания 4. <code>5</code> включает и выключает сообщения о светодиоде.</p>
+<p><strong>Увидеть.</strong> В шаге 1 нажмите сначала <code>5</code>, потом <code>1</code>: появятся строки «светодиод горит» и «погас». В шаге 2 на каждое нажатие приходит одна строка «Нажатие на … мс, режим …», как в разделе «Проверяем». Дребезг у выдуманной кнопки тоже есть.</p>
+<p><strong>Только на плате.</strong> Сам свет и дребезг вашей кнопки. Когда появится плата, удалите папку <code>components</code> и снова выполните <code>idf.py reconfigure</code>.</p></aside>
 <h2 id="shag-1-samyy-prostoy-sposob-opros"><span id="b-s5"></span>Шаг 1. Самый простой способ: опрос<a aria-label="Ссылка на раздел" class="hl" href="#shag-1-samyy-prostoy-sposob-opros">#</a></h2>
-<p>Подключать ничего не нужно: кнопка <strong>BOOT</strong> уже соединена с GPIO0, и на плате у неё есть своя подтяжка.</p>
-<figure id="p-4e8132e9"><img alt="Обычные кнопки на макетной плате. Если захотите свою вместо BOOT: одна ножка на вывод, другая на GND" data-kind="jpg" decoding="async" height="549" loading="lazy" src="../img/4e8132e97c4ddf.webp" style="max-width:min(100%,453px)" width="880"/><figcaption>Рис. 15.3.2. Обычные кнопки на макетной плате. Если захотите свою вместо BOOT: одна ножка на вывод, другая на GND<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/button-and-switch-basics" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: jimblom)</a>, CC BY-SA 4.0</figcaption></figure>
-<div class="code"><div class="code-h"><span>15.3_button_simple/main/main.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;stdbool.h&gt;</span>
+<p>Подключать ничего не нужно: кнопка <strong>BOOT</strong> уже соединена с GPIO0, и на плате у неё есть своя подтяжка.</p>
+<figure id="p-4e8132e9"><img alt="Обычные кнопки на макетной плате. Если захотите свою вместо BOOT: одна ножка на вывод, другая на GND" data-kind="jpg" decoding="async" height="549" loading="lazy" src="../img/4e8132e97c4ddf.webp" style="max-width:min(100%,453px)" width="880"/><figcaption><b>Рис. 15.3.2.</b> Обычные кнопки на макетной плате. Если захотите свою вместо BOOT: одна ножка на вывод, другая на GND<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/button-and-switch-basics" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: jimblom)</a>, CC BY-SA 4.0</figcaption></figure>
+<div class="code"><div class="code-h"><span>15.3_<wbr/>button_<wbr/>simple/<wbr/>main/<wbr/>main.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;stdbool.h&gt;</span>
 <span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"freertos/FreeRTOS.h"</span>
 <span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"freertos/task.h"</span>
 <span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"driver/gpio.h"</span>
@@ -79,63 +84,63 @@
 <span class="y-w">        </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-mi">10</span><span class="y-p">));</span>
 <span class="y-w">    </span><span class="y-p">}</span>
 <span class="y-p">}</span></code></pre></div>
-<p>Что нового по сравнению с мигалкой:</p>
+<p>Что нового по сравнению с мигалкой:</p>
 <ul><li>
-<code>.pull_up_en = GPIO_PULLUP_ENABLE</code> включает внутреннюю подтяжку. На плате уже есть внешняя, вместе они не мешают друг другу. Зато программа будет работать и с кнопкой, у которой резистора нет.
+<code>.pull_up_en = GPIO_PULLUP_ENABLE</code> включает внутреннюю подтяжку. На плате уже есть внешняя, вместе они не мешают друг другу. Зато программа будет работать и с кнопкой, у которой резистора нет.
 </li><li>
-Полей <code>.pull_down_en</code> и <code>.intr_type</code> здесь нет. В C поля, которые не указали при таком заполнении, становятся нулями, а ноль у них значит «выключено».
+Полей <code>.pull_down_en</code> и <code>.intr_type</code> здесь нет. В C поля, которые не указали при таком заполнении, становятся нулями, а ноль у них значит «выключено».
 </li><li>
-<code>gpio_get_level(BTN_GPIO) == 0</code> сравнивает уровень с нулём. Получается <code>true</code>, когда кнопка нажата.
+<code>gpio_get_level(BTN_GPIO) == 0</code> сравнивает уровень с нулём. Получается <code>true</code>, когда кнопка нажата.
 </li><li>
-<code>vTaskDelay</code> на 10 мс: проверяем кнопку 100 раз в секунду. Человек не заметит задержки, а ядро 99 % времени свободно.
+<code>vTaskDelay</code> на 10 мс: проверяем кнопку 100 раз в секунду. Человек не заметит задержки, а ядро 99 % времени свободно.
 </li></ul>
 <p>Запустите: пока держите BOOT, светодиод горит.</p>
-<p>Это <strong>опрос</strong> (polling): программа снова и снова спрашивает «нажата?». Способ хороший, и для одной кнопки его хватит. Но у него есть пределы.</p>
-<p class="tcap">Таблица 15.3.2. Опрос и прерывание</p>
-<div class="tw"><table><thead><tr><th></th><th>Опрос</th><th>Прерывание</th></tr></thead><tbody><tr><td>Кто начинает</td><td>программа спрашивает</td><td>чип сообщает сам</td></tr><tr><td>Короткий импульс, 1 мс</td><td>легко пропустить</td><td>не пропустит</td></tr><tr><td>Чип спит</td><td>не заметит</td><td>может проснуться</td></tr><tr><td>Сложность</td><td>просто</td><td>есть строгие правила</td></tr><tr><td>Подходит для</td><td>кнопок, медленных датчиков</td><td>энкодера, счётчика воды, сигнала «данные готовы», пробуждения</td></tr></tbody></table></div>
+<p>Это <strong>опрос</strong> (polling): программа снова и снова спрашивает «нажата?». Способ хороший, и для одной кнопки его хватит. Но у него есть пределы.</p>
+<p class="tcap"><b>Таблица 15.3.2.</b> Опрос и прерывание</p>
+<div class="tw"><table><thead><tr><th></th><th>Опрос</th><th>Прерывание</th></tr></thead><tbody><tr><td>Кто начинает</td><td>программа спрашивает</td><td>чип сообщает сам</td></tr><tr><td>Короткий импульс, 1 мс</td><td>легко пропустить</td><td>не пропустит</td></tr><tr><td>Чип спит</td><td>не заметит</td><td>может проснуться</td></tr><tr><td>Сложность</td><td>просто</td><td>есть строгие правила</td></tr><tr><td>Подходит для</td><td>кнопок, медленных датчиков</td><td>энкодера, счётчика воды, сигнала «данные готовы», пробуждения</td></tr></tbody></table></div>
 <h2 id="chto-takoe-preryvanie"><span id="b-s6"></span>Что такое прерывание<a aria-label="Ссылка на раздел" class="hl" href="#chto-takoe-preryvanie">#</a></h2>
-<p>Представьте, что вы читаете книгу и ждёте курьера. Опрос – каждую минуту подходить к двери. Прерывание – дверной звонок. Вы кладёте закладку, открываете дверь и возвращаетесь на ту же строку.</p>
-<p>У чипа так же. На выводе изменился уровень, ядро бросает текущую работу, запоминает место и выполняет короткую функцию, <strong>обработчик прерывания</strong> (ISR, interrupt service routine). Потом возвращается туда, где остановилось. Прерванная программа ничего не замечает.</p>
-<p class="tcap">Таблица 15.3.3. На что можно реагировать</p>
+<p>Представьте, что вы читаете книгу и ждёте курьера. Опрос – каждую минуту подходить к двери. Прерывание – дверной звонок. Вы кладёте закладку, открываете дверь и возвращаетесь на ту же строку.</p>
+<p>У чипа так же. На выводе изменился уровень, ядро бросает текущую работу, запоминает место и выполняет короткую функцию, <strong>обработчик прерывания</strong> (ISR, interrupt service routine). Потом возвращается туда, где остановилось. Прерванная программа ничего не замечает.</p>
+<p class="tcap"><b>Таблица 15.3.3.</b> На что можно реагировать</p>
 <div class="tw"><table><thead><tr><th>Значение <code>.intr_type</code></th><th>Когда срабатывает</th></tr></thead><tbody><tr><td><code>GPIO_INTR_POSEDGE</code></td><td>уровень поднялся: 0 → 1</td></tr><tr><td><code>GPIO_INTR_NEGEDGE</code></td><td>уровень упал: 1 → 0</td></tr><tr><td><code>GPIO_INTR_ANYEDGE</code></td><td>любое изменение</td></tr><tr><td><code>GPIO_INTR_LOW_LEVEL</code></td><td>всё время, пока 0</td></tr><tr><td><code>GPIO_INTR_HIGH_LEVEL</code></td><td>всё время, пока 1</td></tr><tr><td><code>GPIO_INTR_DISABLE</code></td><td>никогда</td></tr></tbody></table></div>
 <h3 id="pravila-dlya-obrabotchika">Правила для обработчика<a aria-label="Ссылка на раздел" class="hl" href="#pravila-dlya-obrabotchika">#</a></h3>
 <p>Пока он работает, всё остальное на этом ядре стоит. Отсюда правила.</p>
 <ol><li>
 <strong>Быстро.</strong> Счёт идёт на микросекунды: запомнил, передал, вышел.
 </li><li>
-<strong>Не ждать.</strong> Никаких <code>vTaskDelay</code>. Ждать умеет задача, а обработчик задачей не является, и усыпить его нельзя.
+<strong>Не ждать.</strong> Никаких <code>vTaskDelay</code>. Ждать умеет задача, а обработчик задачей не является, и усыпить его нельзя.
 </li><li>
-<strong>Не писать в журнал.</strong> <code>ESP_LOGI</code> и <code>printf</code> могут ждать, пока порт освободится, а ждать нельзя.
+<strong>Не писать в журнал.</strong> <code>ESP_LOGI</code> и <code>printf</code> могут ждать, пока порт освободится, а ждать нельзя.
 </li><li>
-<strong>Из FreeRTOS только функции с окончанием </strong><code><strong>FromISR</strong></code>, например <code>xQueueSendFromISR</code>.
+<strong>Из FreeRTOS только функции с окончанием </strong><code><strong>FromISR</strong></code>, например <code>xQueueSendFromISR</code>.
 </li></ol>
-<p>Что будет, если нарушить? Мы проверили. Добавили <code>ESP_LOGI</code> в обработчик, и вот ответ:</p>
+<p>Что будет, если нарушить? Мы проверили. Добавили <code>ESP_LOGI</code> в обработчик, и вот ответ:</p>
 <div class="code out"><div class="code-h"><span>Журнал из обработчика прерывания</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>I (2456) button: Готово. Нажимайте BOOT
 
 abort() was called at PC 0x40082953 on core 0
 
 Backtrace: 0x400865b9:0x3ffb1050 0x40086581:0x3ffb1070 ...</code></pre></div>
-<p>По адресу <code>0x40082953</code> монитор покажет функцию <code>lock_acquire_generic</code>: журнал пытался взять замок, а в прерывании это запрещено. С <code>vTaskDelay</code> не лучше:</p>
-<div class="code out"><div class="code-h"><span>Ожидание в обработчике прерывания</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>assert failed: prvSelectHighestPriorityTaskSMP tasks.c:3642
+<p>По адресу <code>0x40082953</code> монитор покажет функцию <code>lock_acquire_generic</code>: журнал пытался взять замок, а в прерывании это запрещено. С <code>vTaskDelay</code> не лучше:</p>
+<div class="code out"><div class="code-h"><span>Ожидание в обработчике прерывания</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>assert failed: prvSelectHighestPriorityTaskSMP tasks.c:3642
 (xTaskScheduled == ( ( BaseType_t ) 1 ))</code></pre></div>
-<p>Оба раза плата перезагрузилась от одного нажатия. Запомните эти два сообщения: за ними почти всегда стоит лишнее действие в прерывании.</p>
+<p>Оба раза плата перезагрузилась от одного нажатия. Запомните эти два сообщения: за ними почти всегда стоит лишнее действие в прерывании.</p>
 <h2 id="drebezg"><span id="b-s8"></span>Дребезг<a aria-label="Ссылка на раздел" class="hl" href="#drebezg">#</a></h2>
-<p>Кнопка внутри – две железки. При нажатии они ударяются и несколько миллисекунд подпрыгивают. Для пальца это одно нажатие, для чипа – пять или десять. Это называется <strong>дребезг контактов</strong>.</p>
-<figure><img alt="Дребезг и как мы от него избавляемся" decoding="async" height="817" loading="lazy" src="../img/8e14074391692a.webp" style="max-width:min(100%,748px)" width="1786"/><figcaption>Рис. 15.3.3. Дребезг и как мы от него избавляемся</figcaption></figure>
-<p>Опрос раз в 10 мс часто проскакивает мимо дребезга случайно. Прерывание не пропустит ничего, поэтому с ним нужен способ борьбы.</p>
-<p>Наш способ виден на рис. 15.3.3. Каждое изменение на выводе заводит таймер на 30 мс <strong>заново</strong>. Пока контакт прыгает, таймер не успевает дойти до конца. Как только 30 мс ничего не менялось, уровню можно верить.</p>
-<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему 30 мс</p><p>У большинства кнопок дребезг длится до 5–10 мс, у старых и дешёвых бывает 20. Берём с запасом. Больше 50 мс уже плохо: быстрые двойные нажатия начнут сливаться. Задержку в 30 мс человек не чувствует.</p></aside>
-<p>Другие способы: поставить конденсатор около 100 нФ параллельно кнопке или считать одинаковые ответы подряд при опросе (так сделано в уроке <a href="../m03/1.html">3.1</a>). Таймер хорош тем, что не требует деталей и не занимает программу между нажатиями.</p>
+<p>Кнопка внутри – две железки. При нажатии они ударяются и несколько миллисекунд подпрыгивают. Для пальца это одно нажатие, для чипа – пять или десять. Это называется <strong>дребезг контактов</strong>.</p>
+<figure><img alt="Дребезг и как мы от него избавляемся" decoding="async" height="817" loading="lazy" src="../img/8e14074391692a.webp" style="max-width:min(100%,748px)" width="1786"/><figcaption><b>Рис. 15.3.3.</b> Дребезг и как мы от него избавляемся</figcaption></figure>
+<p>Опрос раз в 10 мс часто проскакивает мимо дребезга случайно. Прерывание не пропустит ничего, поэтому с ним нужен способ борьбы.</p>
+<p>Наш способ виден на рис. 15.3.3. Каждое изменение на выводе заводит таймер на 30 мс <strong>заново</strong>. Пока контакт прыгает, таймер не успевает дойти до конца. Как только 30 мс ничего не менялось, уровню можно верить.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему 30 мс</p><p>У большинства кнопок дребезг длится до 5–10 мс, у старых и дешёвых бывает 20. Берём с запасом. Больше 50 мс уже плохо: быстрые двойные нажатия начнут сливаться. Задержку в 30 мс человек не чувствует.</p></aside>
+<p>Другие способы: поставить конденсатор около 100 нФ параллельно кнопке или считать одинаковые ответы подряд при опросе (так сделано в уроке <a href="../m03/1.html">3.1</a>). Таймер хорош тем, что не требует деталей и не занимает программу между нажатиями.</p>
 <h2 id="taymery-esp32-kakoy-vzyat"><span id="b-s9"></span>Таймеры ESP32: какой взять<a aria-label="Ссылка на раздел" class="hl" href="#taymery-esp32-kakoy-vzyat">#</a></h2>
-<p>В ESP-IDF время отмеряют четырьмя способами.</p>
-<p class="tcap">Таблица 15.3.4. Чем отмерить время</p>
-<div class="tw"><table><thead><tr><th>Способ</th><th>Точность</th><th>Когда брать</th></tr></thead><tbody><tr><td><code>vTaskDelay</code></td><td>10 мс (один тик)</td><td>задаче нужно просто подождать</td></tr><tr><td><code>esp_timer</code></td><td>около 1 мкс, на деле десятки мкс</td><td>вызвать функцию через заданное время или регулярно. Берём его</td></tr><tr><td>Таймер FreeRTOS</td><td>10 мс</td><td>программу надо перенести на другой чип, где нет <code>esp_timer</code> (урок 5 модуля 04)</td></tr><tr><td><code>gptimer</code></td><td>доли мкс</td><td>нужен отдельный таймер в железе, например ровные импульсы для шагового мотора</td></tr></tbody></table></div>
-<p><code>esp_timer</code> устроен так. В чипе идёт один 64-битный счётчик. ESP-IDF помнит, какой вызов ближайший, и ставит на него будильник. Поэтому таймеров можно создать сколько угодно: хоть двадцать.</p>
-<p>Функция, которую вызывает <code>esp_timer</code>, работает не в прерывании, а в особой задаче с высоким приоритетом. Поэтому правила мягче: обычные функции FreeRTOS можно. Но задерживаться нельзя и здесь, иначе опоздают все остальные таймеры.</p>
+<p>В ESP-IDF время отмеряют четырьмя способами.</p>
+<p class="tcap"><b>Таблица 15.3.4.</b> Чем отмерить время</p>
+<div class="tw"><table><thead><tr><th>Способ</th><th>Точность</th><th>Когда брать</th></tr></thead><tbody><tr><td><code>vTaskDelay</code></td><td>10 мс (один тик)</td><td>задаче нужно просто подождать</td></tr><tr><td><code>esp_timer</code></td><td>около 1 мкс, на деле десятки мкс</td><td>вызвать функцию через заданное время или регулярно. Берём его</td></tr><tr><td>Таймер FreeRTOS</td><td>10 мс</td><td>программу надо перенести на другой чип, где нет <code>esp_timer</code> (<a href="../m04/5.html">урок 5 модуля 04</a>)</td></tr><tr><td><code>gptimer</code></td><td>доли мкс</td><td>нужен отдельный таймер в железе, например ровные импульсы для шагового мотора</td></tr></tbody></table></div>
+<p><code>esp_timer</code> устроен так. В чипе идёт один 64-битный счётчик. ESP-IDF помнит, какой вызов ближайший, и ставит на него будильник. Поэтому таймеров можно создать сколько угодно: хоть двадцать.</p>
+<p>Функция, которую вызывает <code>esp_timer</code>, работает не в прерывании, а в особой задаче с высоким приоритетом. Поэтому правила мягче: обычные функции FreeRTOS можно. Но задерживаться нельзя и здесь, иначе опоздают все остальные таймеры.</p>
 <h2 id="shag-2-programma-bez-ozhidaniy"><span id="b-s10"></span>Шаг 2. Программа без ожиданий<a aria-label="Ссылка на раздел" class="hl" href="#shag-2-programma-bez-ozhidaniy">#</a></h2>
 <p>План такой:</p>
-<figure><img alt="Кто что делает. Каждое следующее звено медленнее, но может больше" decoding="async" height="665" loading="lazy" src="../img/4d535991408b68.webp" style="max-width:min(100%,748px)" width="1786"/><figcaption>Рис. 15.3.4. Кто что делает. Каждое следующее звено медленнее, но может больше</figcaption></figure>
-<div class="code"><div class="code-h"><span>15.3_button/main/main.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;stdbool.h&gt;</span>
+<figure><img alt="Кто что делает. Каждое следующее звено медленнее, но может больше" decoding="async" height="665" loading="lazy" src="../img/4d535991408b68.webp" style="max-width:min(100%,748px)" width="1786"/><figcaption><b>Рис. 15.3.4.</b> Кто что делает. Каждое следующее звено медленнее, но может больше</figcaption></figure>
+<div class="code"><div class="code-h"><span>15.3_<wbr/>button/<wbr/>main/<wbr/>main.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;stdbool.h&gt;</span>
 <span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;stdint.h&gt;</span>
 <span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"freertos/FreeRTOS.h"</span>
 <span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"freertos/queue.h"</span>
@@ -234,13 +239,13 @@ Backtrace: 0x400865b9:0x3ffb1050 0x40086581:0x3ffb1070 ...</code></pre></div>
 <span class="y-w">    </span><span class="y-p">}</span>
 <span class="y-p">}</span></code></pre></div>
 <h3 id="razbor-nachalo-fayla">Разбор: начало файла<a aria-label="Ссылка на раздел" class="hl" href="#razbor-nachalo-fayla">#</a></h3>
-<p class="tcap">Таблица 15.3.5. Новые подключения</p>
+<p class="tcap"><b>Таблица 15.3.5.</b> Новые подключения</p>
 <div class="tw"><table><thead><tr><th>Файл</th><th>Зачем</th></tr></thead><tbody><tr><td><code>&lt;stdint.h&gt;</code></td><td>типы с точным размером: <code>uint64_t</code>, <code>int64_t</code></td></tr><tr><td><code>"freertos/queue.h"</code></td><td>очереди</td></tr><tr><td><code>"esp_attr.h"</code></td><td>пометка <code>IRAM_ATTR</code></td></tr><tr><td><code>"esp_timer.h"</code></td><td>таймер</td></tr></tbody></table></div>
-<p><code>DEBOUNCE_US 30000</code> – это 30 мс в микросекундах. Окончание <code>_US</code> в имени не украшение: <code>esp_timer</code> считает в микросекундах, а <code>vTaskDelay</code> в тиках, и перепутать их легко. С единицей в имени ошибка видна сразу.</p>
-<p><code>static QueueHandle_t s_events;</code> – <strong>описатель</strong> (handle) очереди, что-то вроде номерка в гардеробе. Самой очередью владеет FreeRTOS, у нас только номерок. Буквы <code>s_</code> в начале – договорённость: переменная общая для всего файла.</p>
+<p><code>DEBOUNCE_US 30000</code> – это 30 мс в микросекундах. Окончание <code>_US</code> в имени не украшение: <code>esp_timer</code> считает в микросекундах, а <code>vTaskDelay</code> в тиках, и перепутать их легко. С единицей в имени ошибка видна сразу.</p>
+<p><code>static QueueHandle_t s_events;</code> – <strong>описатель</strong> (handle) очереди, что-то вроде номерка в гардеробе. Самой очередью владеет FreeRTOS, у нас только номерок. Буквы <code>s_</code> в начале – договорённость: переменная общая для всего файла.</p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">uint64_t</span><span class="y-w"> </span><span class="y-n">MODE_US</span><span class="y-p">[]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-mi">1000000</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">300000</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">80000</span><span class="y-w"> </span><span class="y-p">};</span>
 <span class="y-cp">#define MODE_COUNT  (sizeof(MODE_US) / sizeof(MODE_US[0]))</span></code></pre></div>
-<p>Массив с тремя скоростями. <code>sizeof(MODE_US)</code> – размер всего массива в байтах, 24. Делим на размер одного числа, 8, и получаем 3. Добавите четвёртую скорость, и <code>MODE_COUNT</code> станет 4 сам. Если бы мы написали <code>#define MODE_COUNT 3</code>, про него легко забыть.</p>
+<p>Массив с тремя скоростями. <code>sizeof(MODE_US)</code> – размер всего массива в байтах, 24. Делим на размер одного числа, 8, и получаем 3. Добавите четвёртую скорость, и <code>MODE_COUNT</code> станет 4 сам. Если бы мы написали <code>#define MODE_COUNT 3</code>, про него легко забыть.</p>
 <h3 id="razbor-obrabotchik-preryvaniya">Разбор: обработчик прерывания<a aria-label="Ссылка на раздел" class="hl" href="#razbor-obrabotchik-preryvaniya">#</a></h3>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-n">IRAM_ATTR</span><span class="y-w"> </span><span class="y-nf">btn_isr</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">arg</span><span class="y-p">)</span>
 <span class="y-p">{</span>
@@ -250,11 +255,11 @@ Backtrace: 0x400865b9:0x3ffb1050 0x40086581:0x3ffb1070 ...</code></pre></div>
 <ul><li>
 <code>void *arg</code> – указатель на что угодно. ESP-IDF передаёт сюда то, что мы укажем при подключении обработчика. Нам не нужно, но функция обязана иметь именно такой вид.
 </li><li>
-<code>esp_timer_stop</code> останавливает прошлый отсчёт. Если таймер не шёл, функция вернёт ошибку, и это нормально. Поэтому здесь нет <code>ESP_ERROR_CHECK</code>: он бы перезагрузил плату на первом же нажатии.
+<code>esp_timer_stop</code> останавливает прошлый отсчёт. Если таймер не шёл, функция вернёт ошибку, и это нормально. Поэтому здесь нет <code>ESP_ERROR_CHECK</code>: он бы перезагрузил плату на первом же нажатии.
 </li><li>
-<code>esp_timer_start_once</code> заводит отсчёт один раз на 30 мс.
+<code>esp_timer_start_once</code> заводит отсчёт один раз на 30 мс.
 </li></ul>
-<aside class="co co-why"><p class="co-t">Зачем это нужно. Нужна ли пометка IRAM_ATTR</p><p>Она кладёт функцию в быструю память внутри чипа (урок <a href="../m15/1.html">15.1</a>). Мы подключаем прерывания с флагом 0. В этом случае, пока идёт запись во flash, прерывание просто подождёт, и пометка необязательна, об этом прямо сказано в описании <code>gpio_isr_handler_add</code>. Мы её оставили, потому что обработчик так вызывается быстрее. Обязательной она станет, если указать <code>ESP_INTR_FLAG_IRAM</code>. Тогда внутри чипа должны лежать и сам обработчик, и всё, что он вызывает и читает.</p></aside>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Нужна ли пометка IRAM_ATTR</p><p>Она кладёт функцию в быструю память внутри чипа (урок <a href="../m15/1.html">15.1</a>). Мы подключаем прерывания с флагом 0. В этом случае, пока идёт запись во flash, прерывание просто подождёт, и пометка необязательна, об этом прямо сказано в описании <code>gpio_isr_handler_add</code>. Мы её оставили, потому что обработчик так вызывается быстрее. Обязательной она станет, если указать <code>ESP_INTR_FLAG_IRAM</code>. Тогда внутри чипа должны лежать и сам обработчик, и всё, что он вызывает и читает.</p></aside>
 <h3 id="razbor-proverka-posle-tishiny">Разбор: проверка после тишины<a aria-label="Ссылка на раздел" class="hl" href="#razbor-proverka-posle-tishiny">#</a></h3>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">debounce_cb</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">arg</span><span class="y-p">)</span>
 <span class="y-p">{</span>
@@ -268,15 +273,15 @@ Backtrace: 0x400865b9:0x3ffb1050 0x40086581:0x3ffb1070 ...</code></pre></div>
 <span class="y-w">    </span><span class="y-n">was_pressed</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">pressed</span><span class="y-p">;</span>
 <span class="y-p">}</span></code></pre></div>
 <ul><li>
-<code>static bool was_pressed</code> внутри функции – переменная, которая не исчезает между вызовами. <code>false</code> ей присваивается один раз при старте.
+<code>static bool was_pressed</code> внутри функции – переменная, которая не исчезает между вызовами. <code>false</code> ей присваивается один раз при старте.
 </li><li>
-<code>pressed &amp;&amp; !was_pressed</code> читается так: «сейчас нажата, а раньше не была». Это момент нажатия. Без него отпускание тоже вызвало бы реакцию, ведь таймер срабатывает и после него.
+<code>pressed &amp;&amp; !was_pressed</code> читается так: «сейчас нажата, а раньше не была». Это момент нажатия. Без него отпускание тоже вызвало бы реакцию, ведь таймер срабатывает и после него.
 </li><li>
-<code>esp_timer_get_time()</code> – сколько микросекунд прошло от старта. Число 64-битное: 32-битного хватило бы на 71 минуту, а этого – на сотни тысяч лет.
+<code>esp_timer_get_time()</code> – сколько микросекунд прошло от старта. Число 64-битное: 32-битного хватило бы на 71 минуту, а этого – на сотни тысяч лет.
 </li><li>
-<code>xQueueSend(s_events, &amp;now, 0)</code> кладёт <strong>копию</strong> числа в очередь. <code>&amp;now</code> – адрес, откуда копировать. Последний ноль – сколько ждать, если очередь полна. Не ждём: мы в задаче таймера, задерживать её нельзя. Лишнее нажатие просто пропадёт.
+<code>xQueueSend(s_events, &amp;now, 0)</code> кладёт <strong>копию</strong> числа в очередь. <code>&amp;now</code> – адрес, откуда копировать. Последний ноль – сколько ждать, если очередь полна. Не ждём: мы в задаче таймера, задерживать её нельзя. Лишнее нажатие просто пропадёт.
 </li></ul>
-<aside class="co co-why"><p class="co-t">Зачем это нужно. Зачем очередь, если можно сразу сменить режим</p><p>Можно, в такой маленькой программе это сработает. Но представьте, что нажатие должно записать настройку во flash или отправить сообщение по Wi-Fi. Это десятки миллисекунд, и всё это время стоят все таймеры. С очередью колбэк таймера всегда короткий, а долгую работу делает задача. Кроме того, <code>mode</code> меняет только одна задача, и не нужно думать, что будет, если двое изменят его одновременно.</p></aside>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Зачем очередь, если можно сразу сменить режим</p><p>Можно, в такой маленькой программе это сработает. Но представьте, что нажатие должно записать настройку во flash или отправить сообщение по Wi-Fi. Это десятки миллисекунд, и всё это время стоят все таймеры. С очередью колбэк таймера всегда короткий, а долгую работу делает задача. Кроме того, <code>mode</code> меняет только одна задача, и не нужно думать, что будет, если двое изменят его одновременно.</p></aside>
 <h3 id="razbor-miganie">Разбор: мигание<a aria-label="Ссылка на раздел" class="hl" href="#razbor-miganie">#</a></h3>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">blink_cb</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">arg</span><span class="y-p">)</span>
 <span class="y-p">{</span>
@@ -286,20 +291,20 @@ Backtrace: 0x400865b9:0x3ffb1050 0x40086581:0x3ffb1070 ...</code></pre></div>
 <span class="y-p">}</span></code></pre></div>
 <p>Каждый вызов переключает светодиод. Когда вызывать, решает таймер. Здесь нет ни цикла, ни ожидания.</p>
 <h3 id="razbor-app-main">Разбор: app_main<a aria-label="Ссылка на раздел" class="hl" href="#razbor-app-main">#</a></h3>
-<p><code>xQueueCreate(8, sizeof(int64_t))</code> создаёт очередь на 8 чисел. Если памяти не хватило, вернётся ноль, и <code>configASSERT(s_events)</code> остановит программу. Восемь выбрано с запасом: столько раз нажать, пока <code>app_main</code> занят, человек не успеет.</p>
+<p><code>xQueueCreate(8, sizeof(int64_t))</code> создаёт очередь на 8 чисел. Если памяти не хватило, вернётся ноль, и <code>configASSERT(s_events)</code> остановит программу. Восемь выбрано с запасом: столько раз нажать, пока <code>app_main</code> занят, человек не успеет.</p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">esp_timer_create_args_t</span><span class="y-w"> </span><span class="y-n">debounce_args</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
 <span class="y-w">    </span><span class="y-p">.</span><span class="y-n">callback</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">debounce_cb</span><span class="y-p">,</span>
 <span class="y-w">    </span><span class="y-p">.</span><span class="y-n">name</span><span class="y-w">     </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"debounce"</span><span class="y-p">,</span>
 <span class="y-p">};</span>
 <span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_timer_create</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">debounce_args</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">s_debounce</span><span class="y-p">));</span></code></pre></div>
-<p><code>.callback</code> – какую функцию вызвать. Имя функции без скобок значит «сама функция», а не «вызвать сейчас». <code>.name</code> нужен только для отладки. <code>esp_timer_create</code> создаёт таймер, но не запускает его. Описатель она кладёт в <code>s_debounce</code>, для этого ей и дают адрес через <code>&amp;</code>.</p>
+<p><code>.callback</code> – какую функцию вызвать. Имя функции без скобок значит «сама функция», а не «вызвать сейчас». <code>.name</code> нужен только для отладки. <code>esp_timer_create</code> создаёт таймер, но не запускает его. Описатель она кладёт в <code>s_debounce</code>, для этого ей и дают адрес через <code>&amp;</code>.</p>
 <p><code>esp_timer_start_periodic(s_blink, MODE_US[0])</code> запускает мигание: вызывать каждую секунду, пока не остановят.</p>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Порядок в app_main не случайный</p><p>Прерывание включаем последним. Если включить его до создания таймера, первое же дрожание кнопки вызовет <code>btn_isr</code>, а <code>s_debounce</code> ещё пуст. Правило: сначала создать всё, чем пользуется обработчик, потом включать прерывание.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Порядок в app_main не случайный</p><p>Прерывание включаем последним. Если включить его до создания таймера, первое же дрожание кнопки вызовет <code>btn_isr</code>, а <code>s_debounce</code> ещё пуст. Правило: сначала создать всё, чем пользуется обработчик, потом включать прерывание.</p></aside>
 <p>Три вызова включают прерывание:</p>
 <ol><li>
-<code>.intr_type = GPIO_INTR_ANYEDGE</code> в настройке вывода: реагировать на любое изменение. На нажатие и отпускание, потому что дребезжат оба.
+<code>.intr_type = GPIO_INTR_ANYEDGE</code> в настройке вывода: реагировать на любое изменение. На нажатие и отпускание, потому что дребезжат оба.
 </li><li>
-<code>gpio_install_isr_service(0)</code> ставит общий обработчик для всех выводов. У чипа одно прерывание на все GPIO, и эта служба выясняет, какой вывод сработал. Вызывать один раз на программу.
+<code>gpio_install_isr_service(0)</code> ставит общий обработчик для всех выводов. У чипа одно прерывание на все GPIO, и эта служба выясняет, какой вывод сработал. Вызывать один раз на программу.
 </li><li>
 <code>gpio_isr_handler_add(BTN_GPIO, btn_isr, NULL)</code> говорит: для этого вывода вызывать <code>btn_isr</code>. <code>NULL</code> – то, что придёт в <code>arg</code>.
 </li></ol>
@@ -312,62 +317,301 @@ Backtrace: 0x400865b9:0x3ffb1050 0x40086581:0x3ffb1070 ...</code></pre></div>
 <span class="y-w">             </span><span class="y-n">pressed_at</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">1000</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-p">)(</span><span class="y-n">mode</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">));</span>
 <span class="y-p">}</span></code></pre></div>
 <ul><li>
-<code>xQueueReceive</code> с <code>portMAX_DELAY</code> спит, пока в очереди пусто, хоть сутки. Процессор при этом свободен. Пришло сообщение – задача просыпается сразу.
+<code>xQueueReceive</code> с <code>portMAX_DELAY</code> спит, пока в очереди пусто, хоть сутки. Процессор при этом свободен. Пришло сообщение – задача просыпается сразу.
 </li><li>
 <code>%</code> – остаток от деления. Номера идут 0, 1, 2, 0, 1, 2. После последнего режима снова первый.
 </li><li>
 <code>esp_timer_restart</code> меняет период работающего таймера.
 </li><li>
-<code>%lld</code> – формат для 64-битного числа. С обычным <code>%d</code> напечаталась бы ерунда. <code>(unsigned)</code> приводит размер числа к тому, что ждёт <code>%u</code>.
+<code>%lld</code> – формат для 64-битного числа. С обычным <code>%d</code> напечаталась бы ерунда. <code>(unsigned)</code> приводит размер числа к тому, что ждёт <code>%u</code>.
 </li></ul>
 <h2 id="proveryaem"><span id="b-s16"></span>Проверяем<a aria-label="Ссылка на раздел" class="hl" href="#proveryaem">#</a></h2>
-<p>Прошейте и нажимайте BOOT:</p>
-<div class="code out"><div class="code-h"><span>Монитор: три нажатия с дребезгом и одна помеха</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>I (2420) button: Готово. Нажимайте BOOT
+<p>Прошейте и нажимайте BOOT:</p>
+<div class="code out"><div class="code-h"><span>Монитор: три нажатия с дребезгом и одна помеха</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>I (2420) button: Готово. Нажимайте BOOT
 I (2960) button: Нажатие на 621 мс, режим 2
 I (3660) button: Нажатие на 1322 мс, режим 3
 I (3910) button: Нажатие на 1573 мс, режим 1</code></pre></div>
-<p>Это вывод из эмулятора. Проверочная программа подала три нажатия с дребезгом и одну помеху длиной 5 мс. Получилось ровно три сообщения.</p>
-<p>Обратите внимание на время. В скобках 2960, а в тексте 621. Журнал и <code>esp_timer</code> начинают отсчёт в разные моменты: журнал – от включения, <code>esp_timer</code> – позже, когда запустилась ESP-IDF. Сравнивать можно только числа из одного источника.</p>
-<aside class="co co-tip"><p class="co-t">Совет. Не держите BOOT при включении питания</p><p>GPIO0 в момент старта выбирает режим записи (урок <a href="../m15/1.html">15.1</a>). Если плата «не запускается», проверьте, не прижата ли кнопка.</p></aside>
-<h2 id="kak-eto-sdelano-u-espressif"><span id="b-s17"></span>Как это сделано у Espressif<a aria-label="Ссылка на раздел" class="hl" href="#kak-eto-sdelano-u-espressif">#</a></h2>
-<p>В примере <code>examples/peripherals/gpio/generic_gpio</code> обработчик сразу кладёт номер вывода в очередь:</p>
-<div class="code"><div class="code-h"><span>gpio_example_main.c, ESP-IDF, Apache-2.0</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-n">IRAM_ATTR</span><span class="y-w"> </span><span class="y-nf">gpio_isr_handler</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">arg</span><span class="y-p">)</span>
+<p>Это вывод из эмулятора. Проверочная программа подала три нажатия с дребезгом и одну помеху длиной 5 мс. Получилось ровно три сообщения.</p>
+<p>Обратите внимание на время. В скобках 2960, а в тексте 621. Журнал и <code>esp_timer</code> начинают отсчёт в разные моменты: журнал – от включения, <code>esp_timer</code> – позже, когда запустилась ESP-IDF. Сравнивать можно только числа из одного источника.</p>
+<aside class="co co-tip"><p class="co-t">Совет. Не держите BOOT при включении питания</p><p>GPIO0 в момент старта выбирает режим записи (урок <a href="../m15/1.html">15.1</a>). Если плата «не запускается», проверьте, не прижата ли кнопка.</p></aside>
+<h2 id="kak-eto-sdelano-u-espressif"><span id="b-s17"></span>Как это сделано у Espressif<a aria-label="Ссылка на раздел" class="hl" href="#kak-eto-sdelano-u-espressif">#</a></h2>
+<p>В примере <code>examples/peripherals/gpio/generic_gpio</code> обработчик сразу кладёт номер вывода в очередь:</p>
+<div class="code"><div class="code-h"><span>gpio_<wbr/>example_<wbr/>main.c, ESP-IDF, Apache-2.0</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-n">IRAM_ATTR</span><span class="y-w"> </span><span class="y-nf">gpio_isr_handler</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">arg</span><span class="y-p">)</span>
 <span class="y-p">{</span>
 <span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">gpio_num</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-n">arg</span><span class="y-p">;</span>
 <span class="y-w">    </span><span class="y-n">xQueueSendFromISR</span><span class="y-p">(</span><span class="y-n">gpio_evt_queue</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">gpio_num</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">);</span>
 <span class="y-p">}</span></code></pre></div>
-<p>Сравните с нашим:</p>
+<p>Сравните с нашим:</p>
 <ul><li>
 Номер вывода передают через <code>arg</code>. Так один обработчик обслуживает много выводов. Хороший приём, если кнопок несколько.
 </li><li>
-<code>xQueueSendFromISR</code> вместо <code>xQueueSend</code>, потому что это прерывание. Наш <code>debounce_cb</code> работает в задаче, поэтому у нас обычная.
+<code>xQueueSendFromISR</code> вместо <code>xQueueSend</code>, потому что это прерывание. Наш <code>debounce_cb</code> работает в задаче, поэтому у нас обычная.
 </li><li>
-Борьбы с дребезгом нет. Пример показывает сигнал от другого вывода, а он не дребезжит. Возьмёте этот код для кнопки – получите пять нажатий вместо одного.
+Борьбы с дребезгом нет. Пример показывает сигнал от другого вывода, а он не дребезжит. Возьмёте этот код для кнопки – получите пять нажатий вместо одного.
 </li></ul>
 <h2 id="spravochnik-po-gpio"><span id="b-s18"></span>Справочник по GPIO<a aria-label="Ссылка на раздел" class="hl" href="#spravochnik-po-gpio">#</a></h2>
-<p class="tcap">Таблица 15.3.6. Функции, которые пригодятся</p>
-<div class="tw"><table><thead><tr><th>Функция</th><th>Что делает</th></tr></thead><tbody><tr><td><code>gpio_config(&amp;cfg)</code></td><td>настроить один или несколько выводов</td></tr><tr><td><code>gpio_reset_pin(n)</code></td><td>вернуть вывод в исходное состояние</td></tr><tr><td><code>gpio_set_level(n, 0 или 1)</code></td><td>выставить уровень</td></tr><tr><td><code>gpio_get_level(n)</code></td><td>прочитать уровень</td></tr><tr><td><code>gpio_set_direction(n, режим)</code></td><td>сменить режим на ходу</td></tr><tr><td><code>gpio_set_pull_mode(n, режим)</code></td><td>сменить подтяжку на ходу</td></tr><tr><td><code>gpio_set_drive_capability(n, сила)</code></td><td>сила выхода: от <code>GPIO_DRIVE_CAP_0</code> до <code>_3</code>. По умолчанию 2</td></tr><tr><td><code>gpio_set_intr_type(n, тип)</code></td><td>сменить условие прерывания</td></tr><tr><td><code>gpio_intr_enable(n)</code>, <code>gpio_intr_disable(n)</code></td><td>включить или выключить прерывание вывода</td></tr><tr><td><code>gpio_isr_handler_remove(n)</code></td><td>убрать обработчик</td></tr><tr><td><code>gpio_hold_en(n)</code>, <code>gpio_hold_dis(n)</code></td><td>заморозить уровень, чтобы он не пропал во сне (урок 15.14)</td></tr></tbody></table></div>
+<p class="tcap"><b>Таблица 15.3.6.</b> Функции, которые пригодятся</p>
+<div class="tw"><table><thead><tr><th>Функция</th><th>Что делает</th></tr></thead><tbody><tr><td><code>gpio_config(&amp;cfg)</code></td><td>настроить один или несколько выводов</td></tr><tr><td><code>gpio_reset_pin(n)</code></td><td>вернуть вывод в исходное состояние</td></tr><tr><td><code>gpio_set_level(n, 0 или 1)</code></td><td>выставить уровень</td></tr><tr><td><code>gpio_get_level(n)</code></td><td>прочитать уровень</td></tr><tr><td><code>gpio_set_direction(n, режим)</code></td><td>сменить режим на ходу</td></tr><tr><td><code>gpio_set_pull_mode(n, режим)</code></td><td>сменить подтяжку на ходу</td></tr><tr><td><code>gpio_set_drive_capability(n, сила)</code></td><td>сила выхода: от <code>GPIO_DRIVE_CAP_0</code> до <code>_3</code>. По умолчанию 2</td></tr><tr><td><code>gpio_set_intr_type(n, тип)</code></td><td>сменить условие прерывания</td></tr><tr><td><code>gpio_intr_enable(n)</code>, <code>gpio_intr_disable(n)</code></td><td>включить или выключить прерывание вывода</td></tr><tr><td><code>gpio_isr_handler_remove(n)</code></td><td>убрать обработчик</td></tr><tr><td><code>gpio_hold_en(n)</code>, <code>gpio_hold_dis(n)</code></td><td>заморозить уровень, чтобы он не пропал во сне (урок 15.14 <small class="soon-m">готовится</small>)</td></tr></tbody></table></div>
 <h2 id="uprazhneniya"><span id="b-s19"></span>Упражнения<a aria-label="Ссылка на раздел" class="hl" href="#uprazhneniya">#</a></h2>
-<aside class="co co-task"><p class="co-t">Задание. Задания</p><ol><li>
-Сделайте длинное нажатие: если кнопку держали больше секунды, мигание останавливается, следующее нажатие включает его снова.
+<p>Сначала попробуйте сами, потом сверьтесь с ответом. Готовые проекты лежат в папке «Решения» рядом с уроком. Как и примеры, их копируют в <code>D:\ESP32</code> и собирают командой <code>idf.py -p COM5 flash monitor</code>. Нет платы – добавьте в проект папку <code>components</code> из «Код/без_платы», как в рамке «Если платы нет».</p>
+<aside class="co co-task"><p class="co-t">Задание 1. Длинное нажатие</p><p>В проекте <code>15.3_button</code> научите кнопку длинному нажатию. Держали больше секунды – мигание останавливается и светодиод гаснет. Следующее нажатие, любое, включает мигание снова.</p>
+<p><strong>Подсказка.</strong> Запоминайте время нажатия в <code>debounce_cb</code>, а при отпускании считайте разность. В очередь кладите структуру с полем «длинное или нет». Остановить мигание: <code>esp_timer_stop(s_blink)</code>.</p></aside>
+<details class="answer"><summary>Ответ 1. Длинное нажатие</summary><div><p><strong>Как рассуждать.</strong> Короткое нажатие от длинного отличается временем. Узнать его можно, только когда кнопку отпустили. Поэтому:</p>
+<ol><li>
+при нажатии запоминаем время;
 </li><li>
-Добавьте счётчик: каждые 10 секунд печатать, сколько было нажатий. Подумайте, кому считать и кому печатать.
+при отпускании вычитаем и получаем, сколько держали;
 </li><li>
-Уменьшите <code>DEBOUNCE_US</code> до 100 и понажимайте. Сколько сообщений приходит от одного нажатия?
+в очередь отправляем уже не время, а целое сообщение: сколько держали и длинное ли нажатие.
+</li></ol>
+<p>Сообщение из нескольких частей в C описывают структурой:</p>
+<div class="code"><div class="code-h"><span>Решения/<wbr/>15.3_<wbr/>task1_<wbr/>long_<wbr/>press/<wbr/>main/<wbr/>main.c: сообщение и проверка кнопки</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#define LONG_US      1000000        </span><span class="y-c1">// держали дольше секунды – нажатие длинное</span>
+
+<span class="y-c1">// Сообщение о нажатии. Отправляем, когда кнопку уже отпустили</span>
+<span class="y-k">typedef</span><span class="y-w"> </span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">int64_t</span><span class="y-w"> </span><span class="y-n">held_us</span><span class="y-p">;</span><span class="y-w">                    </span><span class="y-c1">// сколько её держали</span>
+<span class="y-w">    </span><span class="y-kt">bool</span><span class="y-w">    </span><span class="y-n">is_long</span><span class="y-p">;</span><span class="y-w">                    </span><span class="y-c1">// дольше LONG_US?</span>
+<span class="y-p">}</span><span class="y-w"> </span><span class="y-n">press_t</span><span class="y-p">;</span>
+<span class="y-c1">// ...</span>
+<span class="y-c1">// 30 мс изменений не было. Теперь уровню можно верить.</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">debounce_cb</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">arg</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">bool</span><span class="y-w">    </span><span class="y-n">was_pressed</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">false</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">int64_t</span><span class="y-w"> </span><span class="y-n">down_at</span><span class="y-p">;</span><span class="y-w">                     </span><span class="y-c1">// когда нажали</span>
+<span class="y-w">    </span><span class="y-kt">bool</span><span class="y-w">    </span><span class="y-n">pressed</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">gpio_get_level</span><span class="y-p">(</span><span class="y-n">BTN_GPIO</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-kt">int64_t</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">esp_timer_get_time</span><span class="y-p">();</span>
+
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">pressed</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-o">!</span><span class="y-n">was_pressed</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w">              </span><span class="y-c1">// нажали: запоминаем время</span>
+<span class="y-w">        </span><span class="y-n">down_at</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-o">!</span><span class="y-n">pressed</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-n">was_pressed</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w">              </span><span class="y-c1">// отпустили: сколько держали?</span>
+<span class="y-w">        </span><span class="y-n">press_t</span><span class="y-w"> </span><span class="y-n">press</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-p">.</span><span class="y-n">held_us</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">down_at</span><span class="y-p">,</span>
+<span class="y-w">            </span><span class="y-p">.</span><span class="y-n">is_long</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">down_at</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-n">LONG_US</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">};</span>
+<span class="y-w">        </span><span class="y-n">xQueueSend</span><span class="y-p">(</span><span class="y-n">s_events</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">press</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">was_pressed</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">pressed</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<ul><li>
+<code>static int64_t down_at</code> не исчезает между вызовами. Нажатие и отпускание – это два разных вызова функции, и число должно дожить от одного до другого.
 </li><li>
-Подключите вторую кнопку к GPIO4, пусть она листает режимы назад.
-</li></ol></aside>
-<details class="answer"><summary>Ответ. Подсказки</summary><div><ol><li>
-Запоминайте время нажатия в <code>debounce_cb</code>, а при отпускании считайте разность. В очередь кладите структуру с полем «короткое или длинное». Остановить мигание: <code>esp_timer_stop(s_blink)</code>.
+<code>!pressed &amp;&amp; was_pressed</code> – «сейчас отпущена, а раньше была нажата».
 </li><li>
-Считает <code>app_main</code> при каждом сообщении. Вместо <code>portMAX_DELAY</code> поставьте ожидание <code>pdMS_TO_TICKS(10000)</code>: если <code>xQueueReceive</code> вернула <code>pdFALSE</code>, десять секунд никто не нажимал.
+<code>{ .held_us = ..., .is_long = ... }</code> заполняет структуру по именам полей, как <code>gpio_config_t</code> в уроке <a href="../m15/2.html">15.2</a>.
+</li></ul>
+<p>Очередь должна знать новый размер сообщения. Забудете его поменять, и она скопирует только часть структуры:</p>
+<div class="code"><div class="code-h"><span>В app_<wbr/>main</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">    </span><span class="y-n">s_events</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">xQueueCreate</span><span class="y-p">(</span><span class="y-mi">8</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">press_t</span><span class="y-p">));</span></code></pre></div>
+<p>Теперь главный цикл. Мигание либо идёт, либо стоит, это помнит переменная <code>blinking</code>:</p>
+<div class="code"><div class="code-h"><span>Конец app_<wbr/>main</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">    </span><span class="y-kt">size_t</span><span class="y-w">  </span><span class="y-n">mode</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">bool</span><span class="y-w">    </span><span class="y-n">blinking</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">true</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">press_t</span><span class="y-w"> </span><span class="y-n">press</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-nb">true</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">xQueueReceive</span><span class="y-p">(</span><span class="y-n">s_events</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">press</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">portMAX_DELAY</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Держали %lld мс"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">press</span><span class="y-p">.</span><span class="y-n">held_us</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">1000</span><span class="y-p">);</span>
+
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-o">!</span><span class="y-n">blinking</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w">                        </span><span class="y-c1">// стояли: любое нажатие запускает</span>
+<span class="y-w">            </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_timer_start_periodic</span><span class="y-p">(</span><span class="y-n">s_blink</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">MODE_US</span><span class="y-p">[</span><span class="y-n">mode</span><span class="y-p">]));</span>
+<span class="y-w">            </span><span class="y-n">blinking</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">true</span><span class="y-p">;</span>
+<span class="y-w">            </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Снова мигаем, режим %u"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-p">)(</span><span class="y-n">mode</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">));</span>
+<span class="y-w">        </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">press</span><span class="y-p">.</span><span class="y-n">is_long</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w">             </span><span class="y-c1">// длинное: остановить и погасить</span>
+<span class="y-w">            </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_timer_stop</span><span class="y-p">(</span><span class="y-n">s_blink</span><span class="y-p">));</span>
+<span class="y-w">            </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">gpio_set_level</span><span class="y-p">(</span><span class="y-n">LED_GPIO</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">));</span>
+<span class="y-w">            </span><span class="y-n">blinking</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">false</span><span class="y-p">;</span>
+<span class="y-w">            </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Мигание остановлено"</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w">                                </span><span class="y-c1">// короткое: следующий режим</span>
+<span class="y-w">            </span><span class="y-n">mode</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">mode</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">%</span><span class="y-w"> </span><span class="y-n">MODE_COUNT</span><span class="y-p">;</span>
+<span class="y-w">            </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_timer_restart</span><span class="y-p">(</span><span class="y-n">s_blink</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">MODE_US</span><span class="y-p">[</span><span class="y-n">mode</span><span class="y-p">]));</span>
+<span class="y-w">            </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Режим %u"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-p">)(</span><span class="y-n">mode</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">));</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-p">}</span></code></pre></div>
+<p><strong>Зачем переменная blinking.</strong> <code>esp_timer_stop</code> для стоящего таймера и <code>esp_timer_start_periodic</code> для идущего возвращают ошибку, а <code>ESP_ERROR_CHECK</code> от ошибки перезагружает плату. Поэтому сначала смотрим, в каком мы состоянии, и только потом действуем.</p>
+<p>После остановки светодиод гасим сами. Иначе он замрёт как получится: в половине случаев горящим.</p>
+<p><strong>Что увидите:</strong></p>
+<div class="code out"><div class="code-h"><span>Монитор. Нажали: коротко, коротко, долго, коротко, долго, долго</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>I (2694) button: Готово. Нажимайте BOOT
+I (3974) button: Держали 190 мс
+I (3974) button: Режим 2
+I (5484) button: Держали 190 мс
+I (5484) button: Режим 3
+I (8324) button: Держали 1540 мс
+I (8324) button: Мигание остановлено
+I (9974) button: Держали 190 мс
+I (9974) button: Снова мигаем, режим 3
+I (12814) button: Держали 1539 мс
+I (12814) button: Мигание остановлено
+I (15824) button: Держали 1540 мс
+I (15824) button: Снова мигаем, режим 3</code></pre></div>
+<p><strong>Как сделать, чтобы длинное нажатие срабатывало сразу.</strong> Здесь прибор отвечает, когда вы отпустили кнопку. Удобнее, когда он отвечает ровно через секунду, пока палец ещё на ней: человек видит, что можно отпускать. Для этого при нажатии запускают второй таймер на секунду, а при отпускании его останавливают. Так сделано в большом проекте.</p></div></details>
+<aside class="co co-task"><p class="co-t">Задание 2. Сколько было нажатий</p><p>В проекте <code>15.3_button</code> каждые 10 секунд печатайте, сколько за это время было нажатий. Подумайте, кому считать и кому печатать.</p>
+<p><strong>Подсказка.</strong> Считает и печатает <code>app_main</code>. Вместо <code>portMAX_DELAY</code> нужно ожидание с пределом. Но просто поставить 10 секунд мало: подумайте, что будет, если нажимать каждые 5 секунд.</p></aside>
+<details class="answer"><summary>Ответ 2. Сколько было нажатий</summary><div><p><strong>Кому считать и кому печатать?</strong> Обоим делам место в <code>app_main</code>. Нажатия и так приходят туда, значит, счётчик меняет одна задача, и делить его ни с кем не надо.</p>
+<p><strong>Первая мысль</strong> – поставить в <code>xQueueReceive</code> ожидание 10 секунд и печатать, когда никто не нажал. Но если нажимать раз в пять секунд, ожидание каждый раз начнётся заново, и отчёта не будет никогда. Поэтому помним, <strong>в какой момент</strong> печатать, и ждём ровно столько, сколько до него осталось.</p>
+<div class="code"><div class="code-h"><span>Решения/<wbr/>15.3_<wbr/>task2_<wbr/>counter/<wbr/>main/<wbr/>main.c: конец app_<wbr/>main</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#define REPORT_US    10000000LL     </span><span class="y-c1">// отчёт раз в 10 секунд</span>
+<span class="y-c1">// ...</span>
+<span class="y-w">    </span><span class="y-kt">size_t</span><span class="y-w">  </span><span class="y-n">mode</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">int</span><span class="y-w">     </span><span class="y-n">count</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w">          </span><span class="y-c1">// нажатий с прошлого отчёта</span>
+<span class="y-w">    </span><span class="y-c1">// Когда печатать следующий отчёт</span>
+<span class="y-w">    </span><span class="y-kt">int64_t</span><span class="y-w"> </span><span class="y-n">report_at</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">esp_timer_get_time</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">REPORT_US</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">int64_t</span><span class="y-w"> </span><span class="y-n">pressed_at</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-nb">true</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-kt">int64_t</span><span class="y-w"> </span><span class="y-n">left_ms</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">report_at</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">esp_timer_get_time</span><span class="y-p">())</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">1000</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">left_ms</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">left_ms</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-c1">// Ждём нажатия, но не дольше, чем осталось до отчёта</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">xQueueReceive</span><span class="y-p">(</span><span class="y-n">s_events</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">pressed_at</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-n">left_ms</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">count</span><span class="y-o">++</span><span class="y-p">;</span>
+<span class="y-w">            </span><span class="y-n">mode</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">mode</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">%</span><span class="y-w"> </span><span class="y-n">MODE_COUNT</span><span class="y-p">;</span>
+<span class="y-w">            </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_timer_restart</span><span class="y-p">(</span><span class="y-n">s_blink</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">MODE_US</span><span class="y-p">[</span><span class="y-n">mode</span><span class="y-p">]));</span>
+<span class="y-w">            </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Нажатие на %lld мс, режим %u"</span><span class="y-p">,</span>
+<span class="y-w">                     </span><span class="y-n">pressed_at</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">1000</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-p">)(</span><span class="y-n">mode</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">));</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">esp_timer_get_time</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-n">report_at</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"За 10 секунд нажатий: %d"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">count</span><span class="y-p">);</span>
+<span class="y-w">            </span><span class="y-n">count</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">            </span><span class="y-n">report_at</span><span class="y-w"> </span><span class="y-o">+=</span><span class="y-w"> </span><span class="y-n">REPORT_US</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-p">}</span></code></pre></div>
+<ul><li>
+<code>xQueueReceive</code> возвращает <code>pdTRUE</code>, если сообщение пришло, и <code>pdFALSE</code>, если время вышло. Поэтому её можно поставить прямо в <code>if</code>.
 </li><li>
-Зависит от кнопки: обычно от 2 до 10. Если всегда одно, вам попалась хорошая кнопка.
+<code>pdMS_TO_TICKS(left_ms) + 1</code>: пересчёт в тики отбрасывает остаток. Без единицы последние миллисекунды цикл крутился бы без ожидания.
 </li><li>
-Для второй кнопки нужен свой таймер дребезга и свой <code>was_pressed</code>. Удобно сделать структуру «кнопка» и передавать её через <code>arg</code>.
-</li></ol></div></details>
+<code>report_at += REPORT_US</code>, а не «сейчас плюс десять секунд». Так отчёты идут ровно раз в 10 секунд, даже если один немного опоздал.
+</li><li>
+<code>LL</code> в числе <code>10000000LL</code> делает его 64-битным, как и время.
+</li></ul>
+<p><strong>Что увидите:</strong></p>
+<div class="code out"><div class="code-h"><span>Монитор: четыре нажатия, потом тишина, потом ещё семь</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>I (3868) button: Нажатие на 1228 мс, режим 2
+I (5358) button: Нажатие на 2717 мс, режим 3
+I (6868) button: Нажатие на 4227 мс, режим 1
+I (8358) button: Нажатие на 5717 мс, режим 2
+I (12778) button: За 10 секунд нажатий: 4
+I (22778) button: За 10 секунд нажатий: 0
+I (22858) button: Нажатие на 20217 мс, режим 3
+...
+I (28868) button: Нажатие на 26227 мс, режим 3
+I (32778) button: За 10 секунд нажатий: 7</code></pre></div>
+<p><strong>Этот приём пригодится.</strong> «Жди сообщения, но не дольше, чем до следующего дела» – обычный способ научить одну задачу двум делам. В большом проекте так одна задача и слушает кнопку, и раз в секунду обновляет светодиод.</p></div></details>
+<aside class="co co-task"><p class="co-t">Задание 3. Без паузы на дребезг</p><p>В проекте <code>15.3_button</code> уменьшите <code>DEBOUNCE_US</code> до 100 и понажимайте. Сколько сообщений приходит от одного нажатия?</p>
+<p><strong>Подсказка.</strong> Обычно от 2 до 10. Если всегда одно, вам попалась хорошая кнопка.</p></aside>
+<details class="answer"><summary>Ответ 3. Без паузы на дребезг</summary><div><p>Замените одну строку: <code>#define DEBOUNCE_US 100</code>. Число сообщений зависит от вашей кнопки: чем дольше она дребезжит, тем больше лишних.</p>
+<p>У нас кнопка выдуманная, та самая, что в папке «Код/без_платы». При нажатии её контакт дважды подпрыгивает, при отпускании тоже дважды. Нажали два раза. Вот что вышло с паузой 100 мкс:</p>
+<div class="code out"><div class="code-h"><span>DEBOUNCE_<wbr/>US = 100: два нажатия</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>I (3959) button: Нажатие на 1101 мс, режим 2
+I (3979) button: Нажатие на 1121 мс, режим 3
+I (3999) button: Нажатие на 1141 мс, режим 1
+I (4159) button: Нажатие на 1301 мс, режим 2
+I (4179) button: Нажатие на 1321 мс, режим 3
+I (6959) button: Нажатие на 4100 мс, режим 1
+I (6979) button: Нажатие на 4120 мс, режим 2
+I (6999) button: Нажатие на 4140 мс, режим 3
+I (7159) button: Нажатие на 4301 мс, режим 1
+I (7179) button: Нажатие на 4320 мс, режим 2</code></pre></div>
+<p>Из каждого нажатия получилось пять. Режим при этом перескакивает, и в нужный попадёшь только случайно. Заметьте, что лишние сообщения приходят и при <strong>отпускании</strong>: контакт прыгает оба раза.</p>
+<p>И тот же опыт с 30 мс:</p>
+<div class="code out"><div class="code-h"><span>DEBOUNCE_<wbr/>US = 30000: те же два нажатия</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>I (4236) button: Нажатие на 1197 мс, режим 2
+I (7236) button: Нажатие на 4196 мс, режим 3</code></pre></div>
+<p>Два нажатия – два сообщения. Верните 30000.</p></div></details>
+<aside class="co co-task"><p class="co-t">Задание 4. Вторая кнопка</p><p>Подключите вторую кнопку к GPIO4. Пусть BOOT листает режимы вперёд, а она назад.</p>
+<p><strong>Подсказка.</strong> Второй кнопке нужен свой таймер и своё <code>was_pressed</code>. Удобно собрать всё это в структуру и передавать её адрес через <code>arg</code>.</p></aside>
+<details class="answer"><summary>Ответ 4. Вторая кнопка</summary><div><p><strong>Подключение.</strong> Нужна одна кнопка и два провода.</p>
+<figure><img alt="Вторая кнопка" decoding="async" height="589" loading="lazy" src="../img/4f7ff1844af293.webp" style="max-width:min(100%,680px)" width="1786"/><figcaption><b>Рис. 15.3.5.</b> Вторая кнопка</figcaption></figure>
+<p class="tcap"><b>Таблица 15.3.7.</b> Провода второй кнопки</p>
+<div class="tw"><table><thead><tr><th>Кнопка</th><th>ESP32</th><th>Зачем</th></tr></thead><tbody><tr><td>одна ножка</td><td>GPIO4</td><td>этот вывод читает программа</td></tr><tr><td>ножка наискосок от неё</td><td>GND</td><td>при нажатии прижимает вывод к нулю</td></tr></tbody></table></div>
+<p>У кнопки четыре ножки, и они попарно соединены внутри. Две ножки по диагонали всегда из разных пар. Резистор не нужен, подтяжка включена в программе.</p>
+<p><strong>Как рассуждать.</strong> Для второй кнопки нужно всё то же, что для первой: вывод, таймер, <code>was_pressed</code>. Можно скопировать функции и дописать к именам двойку. Но тогда каждую ошибку придётся исправлять дважды. Лучше собрать всё, что относится к одной кнопке, в структуру, а функциям передавать, с какой кнопкой они работают.</p>
+<div class="code"><div class="code-h"><span>Решения/<wbr/>15.3_<wbr/>task4_<wbr/>two_<wbr/>buttons/<wbr/>main/<wbr/>main.c: кнопка как структура</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-c1">// Всё, что нужно знать об одной кнопке</span>
+<span class="y-k">typedef</span><span class="y-w"> </span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">gpio_num_t</span><span class="y-w">         </span><span class="y-n">gpio</span><span class="y-p">;</span><span class="y-w">            </span><span class="y-c1">// её вывод: нажата = 0</span>
+<span class="y-w">    </span><span class="y-kt">int</span><span class="y-w">                </span><span class="y-n">step</span><span class="y-p">;</span><span class="y-w">            </span><span class="y-c1">// куда листает: 1 вперёд, -1 назад</span>
+<span class="y-w">    </span><span class="y-kt">bool</span><span class="y-w">               </span><span class="y-n">was_pressed</span><span class="y-p">;</span><span class="y-w">     </span><span class="y-c1">// была ли нажата в прошлый раз</span>
+<span class="y-w">    </span><span class="y-n">esp_timer_handle_t</span><span class="y-w"> </span><span class="y-n">debounce</span><span class="y-p">;</span><span class="y-w">        </span><span class="y-c1">// её собственный отсчёт тишины</span>
+<span class="y-p">}</span><span class="y-w"> </span><span class="y-n">button_t</span><span class="y-p">;</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-n">button_t</span><span class="y-w"> </span><span class="y-n">s_buttons</span><span class="y-p">[]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">gpio</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">GPIO_NUM_0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">step</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-w"> </span><span class="y-p">},</span><span class="y-w">  </span><span class="y-c1">// BOOT на плате</span>
+<span class="y-w">    </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">gpio</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">GPIO_NUM_4</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">step</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">-1</span><span class="y-w"> </span><span class="y-p">},</span><span class="y-w"> </span><span class="y-c1">// вторая кнопка: GPIO4 и GND</span>
+<span class="y-p">};</span>
+<span class="y-cp">#define BUTTON_COUNT  (sizeof(s_buttons) / sizeof(s_buttons[0]))</span></code></pre></div>
+<p>Теперь пригодился <code>arg</code>, который раньше стоял без дела. ESP-IDF хранит этот указатель и отдаёт его нашей функции при каждом вызове:</p>
+<div class="code"><div class="code-h"><span>Одни и те же функции для любой кнопки</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-c1">// Прерывание: на кнопке что-то изменилось. На какой именно, говорит arg</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-n">IRAM_ATTR</span><span class="y-w"> </span><span class="y-nf">btn_isr</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">arg</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">button_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">b</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">arg</span><span class="y-p">;</span>
+
+<span class="y-w">    </span><span class="y-n">esp_timer_stop</span><span class="y-p">(</span><span class="y-n">b</span><span class="y-o">-&gt;</span><span class="y-n">debounce</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">esp_timer_start_once</span><span class="y-p">(</span><span class="y-n">b</span><span class="y-o">-&gt;</span><span class="y-n">debounce</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">DEBOUNCE_US</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-c1">// 30 мс изменений не было. Теперь уровню можно верить.</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">debounce_cb</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">arg</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">button_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">b</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">arg</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">bool</span><span class="y-w"> </span><span class="y-n">pressed</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">gpio_get_level</span><span class="y-p">(</span><span class="y-n">b</span><span class="y-o">-&gt;</span><span class="y-n">gpio</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">pressed</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-o">!</span><span class="y-n">b</span><span class="y-o">-&gt;</span><span class="y-n">was_pressed</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">xQueueSend</span><span class="y-p">(</span><span class="y-n">s_events</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">b</span><span class="y-o">-&gt;</span><span class="y-n">step</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">b</span><span class="y-o">-&gt;</span><span class="y-n">was_pressed</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">pressed</span><span class="y-p">;</span>
+<span class="y-p">}</span>
+
+<span class="y-c1">// Настроить вывод, таймер и прерывание одной кнопки</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">button_start</span><span class="y-p">(</span><span class="y-n">button_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">b</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">esp_timer_create_args_t</span><span class="y-w"> </span><span class="y-n">debounce_args</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">callback</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">debounce_cb</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">arg</span><span class="y-w">      </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">b</span><span class="y-p">,</span><span class="y-w">                  </span><span class="y-c1">// придёт в debounce_cb</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">name</span><span class="y-w">     </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"debounce"</span><span class="y-p">,</span>
+<span class="y-w">    </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_timer_create</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">debounce_args</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">b</span><span class="y-o">-&gt;</span><span class="y-n">debounce</span><span class="y-p">));</span>
+
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">gpio_config_t</span><span class="y-w"> </span><span class="y-n">btn</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">pin_bit_mask</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1ULL</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">b</span><span class="y-o">-&gt;</span><span class="y-n">gpio</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">mode</span><span class="y-w">         </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">GPIO_MODE_INPUT</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">pull_up_en</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">GPIO_PULLUP_ENABLE</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">intr_type</span><span class="y-w">    </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">GPIO_INTR_ANYEDGE</span><span class="y-p">,</span>
+<span class="y-w">    </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">gpio_config</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">btn</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">gpio_isr_handler_add</span><span class="y-p">(</span><span class="y-n">b</span><span class="y-o">-&gt;</span><span class="y-n">gpio</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">btn_isr</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">b</span><span class="y-p">));</span>
+<span class="y-p">}</span></code></pre></div>
+<ul><li>
+<code>button_t *b = arg;</code> – «считай этот адрес адресом кнопки». Указатель <code>void *</code> в C превращается в любой другой без лишних слов.
+</li><li>
+<code>b-&gt;gpio</code> – поле структуры, до которой дошли по указателю.
+</li></ul>
+<div class="code"><div class="code-h"><span>Конец app_<wbr/>main</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">gpio_install_isr_service</span><span class="y-p">(</span><span class="y-mi">0</span><span class="y-p">));</span><span class="y-w">       </span><span class="y-c1">// один раз на все кнопки</span>
+<span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">size_t</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">BUTTON_COUNT</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-o">++</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">button_start</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">s_buttons</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">]);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+
+<span class="y-w">    </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Готово. BOOT листает вперёд, кнопка на GPIO4 – назад"</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">mode</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">step</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-nb">true</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">xQueueReceive</span><span class="y-p">(</span><span class="y-n">s_events</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">step</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">portMAX_DELAY</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">mode</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">mode</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">step</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">MODE_COUNT</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">%</span><span class="y-w"> </span><span class="y-n">MODE_COUNT</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_timer_restart</span><span class="y-p">(</span><span class="y-n">s_blink</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">MODE_US</span><span class="y-p">[</span><span class="y-n">mode</span><span class="y-p">]));</span>
+<span class="y-w">        </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"%s, режим %d"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">step</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-w"> </span><span class="y-o">?</span><span class="y-w"> </span><span class="y-s">"Вперёд"</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"Назад"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">mode</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span></code></pre></div>
+<ul><li>
+<code>gpio_install_isr_service</code> вызываем один раз, она общая для всех выводов.
+</li><li>
+<code>(mode + step + MODE_COUNT) % MODE_COUNT</code>: шаг назад от нулевого режима даёт −1, а остаток от деления −1 в C тоже отрицательный. Прибавили <code>MODE_COUNT</code>, и число снова в порядке: (0 − 1 + 3) % 3 = 2.
+</li><li>
+<code>MODE_COUNT</code> теперь приведён к <code>int</code>. Раньше он был беззнаковым, и −1 рядом с ним превратилась бы в огромное число.
+</li></ul>
+<p><strong>Что увидите:</strong></p>
+<div class="code out"><div class="code-h"><span>Монитор: три раза вперёд, четыре раза назад</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>I (3869) button: Вперёд, режим 2
+I (5359) button: Вперёд, режим 3
+I (6849) button: Вперёд, режим 1
+I (8369) button: Назад, режим 3
+I (9859) button: Назад, режим 2
+I (11349) button: Назад, режим 1
+I (12869) button: Назад, режим 3</code></pre></div>
+<p>Третья кнопка добавляется одной строкой в <code>s_buttons</code>.</p></div></details>
 <h2 id="chastye-oshibki"><span id="b-s20"></span>Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#chastye-oshibki">#</a></h2>
-<p class="tcap">Таблица 15.3.7. Признак и причина</p>
+<p class="tcap"><b>Таблица 15.3.8.</b> Признак и причина</p>
 <div class="tw"><table><thead><tr><th>Что видите</th><th>В чём дело</th></tr></thead><tbody><tr><td>Одно нажатие считается много раз</td><td>дребезг: нет таймера или он слишком короткий</td></tr><tr><td>Срабатывает само</td><td>вход без подтяжки или длинный провод рядом с мотором</td></tr><tr><td><code>abort() was called</code> сразу после нажатия</td><td>в обработчике есть <code>ESP_LOGI</code> или <code>printf</code></td></tr><tr><td><code>assert failed: prvSelectHighestPriorityTask...</code></td><td>в обработчике есть ожидание</td></tr><tr><td><code>ESP_ERR_INVALID_STATE</code> при запуске</td><td><code>gpio_install_isr_service</code> вызвали дважды</td></tr><tr><td>Нажатия не приходят</td><td>забыли <code>gpio_isr_handler_add</code> или <code>.intr_type</code></td></tr><tr><td>В числе времени ерунда</td><td><code>%d</code> вместо <code>%lld</code></td></tr></tbody></table></div>
 <h2 id="chto-zapomnit"><span id="b-s21"></span>Что запомнить<a aria-label="Ссылка на раздел" class="hl" href="#chto-zapomnit">#</a></h2>
 <ul><li>
@@ -375,11 +619,11 @@ I (3910) button: Нажатие на 1573 мс, режим 1</code></pre></div>
 </li><li>
 Обработчик прерывания: быстро, без ожидания, без журнала.
 </li><li>
-От дребезга спасает «верю, если 30 мс ничего не менялось».
+От дребезга спасает «верю, если 30 мс ничего не менялось».
 </li><li>
 Прерывание включают последним, когда всё остальное готово.
 </li><li>
-Цепочка «прерывание → таймер → очередь → задача» пригодится почти в каждом проекте. В большом проекте кнопка сделана так же.
+Цепочка «прерывание → таймер → очередь → задача» пригодится почти в каждом проекте. В большом проекте кнопка сделана так же.
 </li></ul>
 <h2 id="istochniki"><span id="b-s22"></span>Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
 <ul><li>
@@ -401,6 +645,6 @@ I (3910) button: Нажатие на 1573 мс, режим 1</code></pre></div>
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?8f72f9eb"></script>
+<script src="../assets/site.js?7bdd9964"></script>
 </body>
 </html>

@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2.2 История и отмена изменений · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
-<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
-<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?7bdd9964">
+<link rel="stylesheet" href="../assets/web.css?7bdd9964">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="2.2 История и отмена изменений">
 <a class="skip" href="#main">К содержанию</a>
@@ -19,29 +20,30 @@
 </header>
 <div class="lay">
 <aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
-<a class="mod" href="index.html">02 Git и GitHub</a><p>Уровень 1: основы</p><ol><li data-l="m02/1.html"><a href="../m02/1.html"><span>2.1</span>Git с нуля: установка и первый коммит</a></li><li data-l="m02/2.html"><a href="../m02/2.html" aria-current="page"><span>2.2</span>История и отмена изменений</a></li><li data-l="m02/3.html"><a href="../m02/3.html"><span>2.3</span>GitHub: свой репозиторий, push и pull</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m02/4.html"><a href="../m02/4.html"><span>2.4</span>Ветки, слияние и конфликты</a></li><li data-l="m02/5.html"><a href="../m02/5.html"><span>2.5</span>Pull request и ревью</a></li><li data-l="m02/6.html"><a href="../m02/6.html"><span>2.6</span>Issues, метки, доска Projects</a></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>2.7</span>GitHub Actions: автосборка прошивки STM32</div></li><li class="soon"><div><span>2.8</span>Версии и релизы, submodules, поиск ошибки через bisect</div></li><li class="soon"><div><span>2.9</span>Фишки GitHub и чтение чужих STM32-проектов</div></li><li class="soon"><div><span>2.10</span>Git для электроники: платы Altium и KiCad в репозитории</div></li><li class="soon"><div><span>2.11</span>Git изнутри, хуки, подпись коммитов</div></li><li class="soon"><div><span>2.12</span>Git на работе: сервер компании, два аккаунта, спасение репозитория</div></li></ol></div></details></aside>
+<a class="mod" href="index.html">02 Git и GitHub</a><p>Уровень 1: основы</p><ol><li data-l="m02/1.html"><a href="../m02/1.html"><span>2.1</span>Git с нуля: установка и первый коммит</a></li><li data-l="m02/2.html"><a href="../m02/2.html" aria-current="page"><span>2.2</span>История и отмена изменений</a></li><li data-l="m02/3.html"><a href="../m02/3.html"><span>2.3</span>GitHub: свой репозиторий, push и pull</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m02/4.html"><a href="../m02/4.html"><span>2.4</span>Ветки, слияние и конфликты</a></li><li data-l="m02/5.html"><a href="../m02/5.html"><span>2.5</span>Pull request и ревью</a></li><li data-l="m02/6.html"><a href="../m02/6.html"><span>2.6</span>Issues, метки, доска Projects</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m02/7.html"><a href="../m02/7.html"><span>2.7</span>GitHub Actions: сборка и проверка на сервере</a></li><li data-l="m02/8.html"><a href="../m02/8.html"><span>2.8</span>Версии, релизы и поиск виновного коммита</a></li><li class="soon"><div><span>2.9</span>Фишки GitHub и чтение чужих STM32-проектов</div></li><li class="soon"><div><span>2.10</span>Git для электроники: платы Altium и KiCad в репозитории</div></li><li class="soon"><div><span>2.11</span>Git изнутри, хуки, подпись коммитов</div></li><li class="soon"><div><span>2.12</span>Git на работе: сервер компании, два аккаунта, спасение репозитория</div></li></ol></div></details></aside>
 <main id="main"><article>
-<header class="lh"><p class="crumb"><a href="index.html">Git и GitHub</a><span>2.2</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>50 мин чтения</span></p>
-<h1>История и отмена изменений</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Глава 1: репозиторий, индекс, коммит, <code>git status</code>, <code>git diff</code></dd></div><div><dt>Чему вы научитесь</dt><dd>Находить в истории нужную правку, отменять изменения на любом шаге, возвращать «потерянные» коммиты, спасать код, стёртый CubeMX</dd></div><div><dt>Что будет готово</dt><dd>Прошивка, которая пишет в терминал дату сборки и частоту ядра, и история из 13 коммитов</dd></div><div><dt>Что понадобится</dt><dd>Проект <code>D:\STM32\blink_f446</code> из главы 1. Плата не нужна</dd></div></dl></header>
-<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#2-1-karta-otmeny">2.1 Карта отмены</a></li><li class="l1"><a href="#2-2-chitaem-istoriyu">2.2 Читаем историю</a></li><li class="l1"><a href="#2-3-kak-nazvat-kommit">2.3 Как назвать коммит</a></li><li class="l1"><a href="#2-4-otmenit-pravku-v-fayle-restore">2.4 Отменить правку в файле: restore</a></li><li class="l1"><a href="#2-5-ubrat-fayl-iz-indeksa-restore-staged">2.5 Убрать файл из индекса: restore --staged</a></li><li class="l1"><a href="#2-6-ispravit-posledniy-kommit-amend">2.6 Исправить последний коммит: amend</a></li><li class="l1"><a href="#2-7-otmenit-staryy-kommit-revert">2.7 Отменить старый коммит: revert</a></li><li class="l2"><a href="#ischem-vinovnika">Ищем виновника</a></li><li class="l2"><a href="#otmenyaem">Отменяем</a></li><li class="l2"><a href="#tak-delayut-v-nastoyaschih-proektah">Так делают в настоящих проектах</a></li><li class="l1"><a href="#2-8-sdvinut-vetku-nazad-reset">2.8 Сдвинуть ветку назад: reset</a></li><li class="l2"><a href="#soedinit-melkie-kommity-v-odin">Соединить мелкие коммиты в один</a></li><li class="l2"><a href="#kogda-kakoy-vid">Когда какой вид</a></li><li class="l1"><a href="#2-9-vernut-poteryannyy-kommit-reflog">2.9 Вернуть потерянный коммит: reflog</a></li><li class="l1"><a href="#2-10-otlozhit-nezakonchennoe-stash">2.10 Отложить незаконченное: stash</a></li><li class="l1"><a href="#2-11-zaglyanut-v-staruyu-versiyu">2.11 Заглянуть в старую версию</a></li><li class="l1"><a href="#2-12-cubemx-ster-vash-kod">2.12 CubeMX стёр ваш код</a></li><li class="l2"><a href="#kak-eto-vyglyadit">Как это выглядит</a></li><li class="l2"><a href="#kak-vernut-tolko-svoe">Как вернуть только своё</a></li><li class="l1"><a href="#2-13-kto-i-zachem-napisal-etu-stroku">2.13 Кто и зачем написал эту строку</a></li><li class="l2"><a href="#primer-pochemu-flash-latency-2">Пример: почему FLASH_LATENCY_2</a></li><li class="l1"><a href="#2-14-ubrat-lishnie-fayly-clean">2.14 Убрать лишние файлы: clean</a></li><li class="l1"><a href="#2-15-tablica-chto-sluchilos-i-chto-delat">2.15 Таблица: что случилось и что делать</a></li><li class="l1"><a href="#2-16-zadanie">2.16 Задание</a></li><li class="l1"><a href="#2-17-chastye-oshibki">2.17 Частые ошибки</a></li><li class="l1"><a href="#2-18-proverte-sebya">2.18 Проверьте себя</a></li><li class="l1"><a href="#2-19-istochniki">2.19 Источники</a></li></ol></details>
-<aside class="co co-note"><p><strong>Нет проекта из главы 1 или хотите, чтобы хеши совпали с текстом?</strong> Готовый проект с историей лежит в одном файле. Скачайте его в новую папку так же, как скачивают проекты с GitHub:</p>
+<header class="lh"><div class="crumb"><a href="index.html">Git и GitHub</a><span>2.2</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>чтение 55 мин</span><span>практика 1,5–2 ч</span><span class="nob">без платы</span><details class="rd"><summary aria-label="Размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>История и отмена изменений</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Урок <a href="../m02/1.html">2.1</a>: репозиторий, индекс, коммит, <code>git status</code>, <code>git diff</code></dd></div><div><dt>Чему вы научитесь</dt><dd>Находить в истории нужную правку, отменять изменения на любом шаге, возвращать «потерянные» коммиты, спасать код, стёртый CubeMX</dd></div><div><dt>Что будет готово</dt><dd>Прошивка, которая пишет в терминал дату сборки и частоту ядра, и история из 13 коммитов</dd></div><div><dt>Что понадобится</dt><dd>Проект <code>D:\STM32\blink_f446</code> из урока <a href="../m02/1.html">2.1</a>. Плата не нужна. С платой увидите результат вживую</dd></div><div><dt>Практика</dt><dd>1,5–2 часа</dd></div><div><dt>Как читать</dt><dd>Главное – разделы 1–7 и таблица в разделе 15. Разделы 8–14 прочитайте, когда понадобятся. Раздел 10 нужен для урока <a href="../m02/4.html">2.4</a></dd></div></dl><div class="fls"><a class="bt" href="../files/kurs-02-practice.zip" download>Скачать файлы модуля 02</a><small>ZIP, 5,7 МБ</small><p>К этому уроку: Папка курса <code>02_GitHub\practice</code>: <code>checkpoints\glava_01.bundle</code> – проект на начало урока, <code>glava_02.bundle</code> – на конец. <span>Один архив на весь модуль. Распакуйте его в папку KURS на диске D, тогда команды из уроков сработают без правки.</span></p></div></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-karta-otmeny">1. Карта отмены</a></li><li class="l1"><a href="#2-chitaem-istoriyu">2. Читаем историю</a></li><li class="l1"><a href="#3-kak-nazvat-kommit">3. Как назвать коммит</a></li><li class="l1"><a href="#4-otmenit-pravku-v-fayle-restore">4. Отменить правку в файле: restore</a></li><li class="l1"><a href="#5-ubrat-fayl-iz-indeksa-restore-staged">5. Убрать файл из индекса: restore --staged</a></li><li class="l1"><a href="#6-ispravit-posledniy-kommit-amend">6. Исправить последний коммит: amend</a></li><li class="l1"><a href="#7-otmenit-staryy-kommit-revert">7. Отменить старый коммит: revert</a></li><li class="l2"><a href="#ischem-vinovnika">Ищем виновника</a></li><li class="l2"><a href="#otmenyaem">Отменяем</a></li><li class="l2"><a href="#tak-delayut-v-nastoyaschih-proektah">Так делают в настоящих проектах</a></li><li class="l1"><a href="#8-sdvinut-vetku-nazad-reset-mozhno-pozzhe">8. Сдвинуть ветку назад: reset (можно позже)</a></li><li class="l2"><a href="#soedinit-melkie-kommity-v-odin">Соединить мелкие коммиты в один</a></li><li class="l2"><a href="#kogda-kakoy-vid">Когда какой вид</a></li><li class="l1"><a href="#9-vernut-poteryannyy-kommit-reflog-mozhno-pozzhe">9. Вернуть потерянный коммит: reflog (можно позже)</a></li><li class="l1"><a href="#10-otlozhit-nezakonchennoe-stash-mozhno-pozzhe">10. Отложить незаконченное: stash (можно позже)</a></li><li class="l1"><a href="#11-zaglyanut-v-staruyu-versiyu-mozhno-pozzhe">11. Заглянуть в старую версию (можно позже)</a></li><li class="l1"><a href="#12-cubemx-ster-vash-kod-mozhno-pozzhe">12. CubeMX стёр ваш код (можно позже)</a></li><li class="l2"><a href="#kak-eto-vyglyadit">Как это выглядит</a></li><li class="l2"><a href="#kak-vernut-tolko-svoe">Как вернуть только своё</a></li><li class="l1"><a href="#13-kto-i-zachem-napisal-etu-stroku-mozhno-pozzhe">13. Кто и зачем написал эту строку (можно позже)</a></li><li class="l2"><a href="#primer-pochemu-flash-latency-2">Пример: почему FLASH_LATENCY_2</a></li><li class="l1"><a href="#14-ubrat-lishnie-fayly-clean-mozhno-pozzhe">14. Убрать лишние файлы: clean (можно позже)</a></li><li class="l1"><a href="#15-tablica-chto-sluchilos-i-chto-delat">15. Таблица: что случилось и что делать</a></li><li class="l1"><a href="#16-zadanie">16. Задание</a></li><li class="l1"><a href="#17-chastye-oshibki">17. Частые ошибки</a></li><li class="l1"><a href="#18-proverte-sebya">18. Проверьте себя</a></li><li class="l1"><a href="#19-istochniki">19. Источники</a></li></ol></details>
+<aside class="co co-note"><p><strong>Нет проекта из урока <a href="../m02/1.html">2.1</a> или хотите, чтобы хеши совпали с текстом?</strong> Готовый проект с историей лежит в одном файле. Скачайте его в новую папку так же, как скачивают проекты с GitHub:</p>
 <p><code>git clone /d/KURS/02_GitHub/practice/checkpoints/glava_01.bundle /d/STM32/blink_ch2</code></p>
-<p>В той же папке есть <code>glava_02.bundle</code>: это результат этой главы, чтобы сравнить со своим.</p></aside><span id="b-s21"></span>
-<h2 id="2-1-karta-otmeny">2.1 Карта отмены<a aria-label="Ссылка на раздел" class="hl" href="#2-1-karta-otmeny">#</a></h2>
-<p>В Git нет одной кнопки «Отменить». Вместо неё несколько команд, и в этом путаются чаще всего. Разобраться просто, если сначала ответить на вопрос: <strong>где сейчас лежит правка?</strong></p>
-<figure><img alt="Рис. 1. Чем отменять правку, зависит от того, куда она успела дойти." decoding="async" height="960" loading="lazy" src="../img/fd03f6bc917ca4.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 1. Чем отменять правку, зависит от того, куда она успела дойти.</figcaption></figure>
+<p>В той же папке есть <code>glava_02.bundle</code>: это результат этого урока, чтобы сравнить со своим.</p>
+<p><strong>Нет платы?</strong> Прошивку из этого урока можно запустить на экране: соберите проект и перетащите <code>build\Debug\blink_f446.elf</code> на файл <code>F446RE.bat</code> в папке <code>Плата_на_экране</code>. Там видно светодиод, работает кнопка B1 и окно терминала. Как поставить эту папку, расскажет урок 1.9, он готовится.</p></aside><span id="b-s21"></span>
+<h2 id="1-karta-otmeny">1. Карта отмены<a aria-label="Ссылка на раздел" class="hl" href="#1-karta-otmeny">#</a></h2>
+<p>В Git нет одной кнопки «Отменить». Вместо неё несколько команд, и в этом путаются чаще всего. Разобраться просто, если сначала ответить на вопрос: <strong>где сейчас лежит правка?</strong></p>
+<figure><img alt="Рис. 1. Чем отменять правку, зависит от того, куда она успела дойти." decoding="async" height="960" loading="lazy" src="../img/fd03f6bc917ca4.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 1.</b> Чем отменять правку, зависит от того, куда она успела дойти.</figcaption></figure>
 <ul><li>
-Правка только в файле, вы ничего не добавляли в индекс. Поможет <code>git restore</code>.
+Правка только в файле, вы ничего не добавляли в индекс. Поможет <code>git restore</code>.
 </li><li>
-Файл уже в индексе, но коммита ещё нет. Поможет <code>git restore --staged</code>.
+Файл уже в индексе, но коммита ещё нет. Поможет <code>git restore --staged</code>.
 </li><li>
 Коммит уже сделан. Тут есть выбор: <code>amend</code>, <code>revert</code> или <code>reset</code>.
 </li></ul>
-<p>Дальше каждая команда разобрана на учебном проекте. Повторяйте шаги у себя: в диффах строки с плюсом показывают, что нужно дописать в файл, а строки с минусом, что стереть.</p>
-<aside class="co co-note"><p><strong>Можно не бояться.</strong> Всё, что попало в коммит, вернуть можно даже после самых грубых ошибок, это показано в разделе 2.9. По-настоящему опасны только три команды из этой главы: <code>git restore</code>, <code>git reset --hard</code> и <code>git clean -f</code>. Они стирают то, что ещё не сохранено в коммит.</p></aside>
+<p>Дальше каждая команда разобрана на учебном проекте. Повторяйте шаги у себя: в диффах строки с плюсом показывают, что нужно дописать в файл, а строки с минусом, что стереть.</p>
+<aside class="co co-note"><p><strong>Можно не бояться.</strong> Всё, что попало в коммит, вернуть можно даже после самых грубых ошибок, это показано в разделе 9. По-настоящему опасны только три команды из этого урока: <code>git restore</code>, <code>git reset --hard</code> и <code>git clean -f</code>. Они стирают то, что ещё не сохранено в коммит.</p></aside>
 <span id="b-s22"></span>
-<h2 id="2-2-chitaem-istoriyu">2.2 Читаем историю<a aria-label="Ссылка на раздел" class="hl" href="#2-2-chitaem-istoriyu">#</a></h2>
-<p>Прежде чем что-то отменять, нужно найти, что именно. Начнём с полной истории:</p>
+<h2 id="2-chitaem-istoriyu">2. Читаем историю<a aria-label="Ссылка на раздел" class="hl" href="#2-chitaem-istoriyu">#</a></h2>
+<p>Прежде чем что-то отменять, нужно найти, что именно. Начнём с полной истории:</p>
 <div class="code" data-copy="git log"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log</span>
 <span class="go">commit c1a5f86f2271a2ee8542d0c34ae7f47f91c81823</span>
 <span class="go">Author: Ivan Petrov &lt;ivan@example.com&gt;</span>
@@ -60,18 +62,18 @@
 <span class="go">Date:   Mon Dec 28 10:03:00 2026 +0100</span>
 <span class="go"></span>
 <span class="go">    Первая рабочая версия: мигает LD2</span></code></pre></div>
-<p>У каждого коммита здесь полный хеш, автор, дата и сообщение. Если история длинная, она не поместится на экран: листайте пробелом, выход по клавише <code>q</code>.</p>
-<p>У команды <code>git log</code> много ключей. На практике хватает этих:</p>
+<p>У каждого коммита здесь полный хеш, автор, дата и сообщение. Если история длинная, она не поместится на экран: листайте пробелом, выход по клавише <code>q</code>.</p>
+<p>У команды <code>git log</code> много ключей. На практике хватает этих:</p>
 <div class="tw"><table><thead><tr><th>Команда</th><th>Что покажет</th></tr></thead><tbody><tr><td><code>git log --oneline</code></td><td>По одной строке на коммит</td></tr><tr><td><code>git log -5</code></td><td>Последние пять коммитов</td></tr><tr><td><code>git log --stat</code></td><td>Какие файлы менялись и сколько строк</td></tr><tr><td><code>git log -p</code></td><td>Полный текст правок</td></tr><tr><td><code>git log -- Core/Src/main.c</code></td><td>Только коммиты, где менялся этот файл</td></tr><tr><td><code>git log --grep="UART"</code></td><td>Поиск по сообщениям</td></tr><tr><td><code>git log -S"HAL_Delay(100)"</code></td><td>Коммиты, где этот текст появился или исчез</td></tr><tr><td><code>git log --since="2 weeks ago"</code></td><td>За последние две недели</td></tr></tbody></table></div>
-<p>Ключи можно соединять. Самый полезный из них <code>-S</code>, он ищет по коду. Спросим, когда в проекте появилась и когда пропала пауза 100 мс:</p>
+<p>Ключи можно соединять. Самый полезный из них <code>-S</code>, он ищет по коду. Спросим, когда в проекте появилась и когда пропала пауза 100 мс:</p>
 <div class="code" data-copy='git log --oneline -S"HAL_Delay(100)"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --oneline -S"HAL_Delay(100)"</span>
 <span class="go">c1a5f86 Период мигания 250 мс, добавлен комментарий</span>
 <span class="go">b98cf12 Ускорено мигание LD2: 100 мс вместо 500</span></code></pre></div>
-<p>Ответ читается снизу вверх: в <code>b98cf12</code> строка появилась, в <code>c1a5f86</code> исчезла. Когда в проекте сотни коммитов, это спасает вечер.</p>
-<p>Посмотреть старый файл можно, ничего не переключая. Пишем хеш, двоеточие и путь к файлу:</p>
+<p>Ответ читается снизу вверх: в <code>b98cf12</code> строка появилась, в <code>c1a5f86</code> исчезла. Когда в проекте сотни коммитов, это спасает вечер.</p>
+<p>Посмотреть старый файл можно, ничего не переключая. Пишем хеш, двоеточие и путь к файлу:</p>
 <div class="code" data-copy="git show b98cf12:Core/Src/main.c | grep HAL_Delay"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git show b98cf12:Core/Src/main.c | grep HAL_Delay</span>
 <span class="go">    HAL_Delay(100);</span></code></pre></div>
-<p>А так сравнивают две любые версии. Сначала старая, потом новая:</p>
+<p>А так сравнивают две любые версии. Сначала старая, потом новая:</p>
 <div class="code" data-copy="git diff --stat f6a4295 c1a5f86
 git diff f6a4295 c1a5f86"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff --stat f6a4295 c1a5f86</span>
 <span class="go"> Core/Src/main.c | 3 ++-</span>
@@ -92,23 +94,24 @@ git diff f6a4295 c1a5f86"><div class="code-h"><span>Терминал</span><butt
 <span class="go">     /* USER CODE END WHILE */</span>
 <span class="go"> </span>
 <span class="go">     /* USER CODE BEGIN 3 */</span></code></pre></div>
-<p>У <code>git diff</code> три вида, и новички часто удивляются, почему он ничего не показал:</p>
+<p>У <code>git diff</code> три вида, и новички часто удивляются, почему он ничего не показал:</p>
 <div class="tw"><table><thead><tr><th>Команда</th><th>Что с чем сравнивает</th></tr></thead><tbody><tr><td><code>git diff</code></td><td>Файлы на диске с индексом. После <code>git add</code> покажет пустоту</td></tr><tr><td><code>git diff --staged</code></td><td>Индекс с последним коммитом. Это то, что войдёт в следующий коммит</td></tr><tr><td><code>git diff A B</code></td><td>Два коммита между собой</td></tr></tbody></table></div>
 <span id="b-s23"></span>
-<h2 id="2-3-kak-nazvat-kommit">2.3 Как назвать коммит<a aria-label="Ссылка на раздел" class="hl" href="#2-3-kak-nazvat-kommit">#</a></h2>
+<h2 id="3-kak-nazvat-kommit">3. Как назвать коммит<a aria-label="Ссылка на раздел" class="hl" href="#3-kak-nazvat-kommit">#</a></h2>
 <p>Почти все команды отмены просят указать коммит. Способов три.</p>
 <p><strong>По хешу.</strong> Хватает первых семи знаков: <code>b98cf12</code>.</p>
 <p><strong>По имени ветки.</strong> <code>main</code> означает последний коммит этой ветки.</p>
 <p><strong>По расстоянию от HEAD.</strong> <code>HEAD</code> – это место, где вы сейчас находитесь, обычно последний коммит. <code>HEAD~1</code> на шаг раньше, <code>HEAD~2</code> на два шага.</p>
-<figure><img alt="Рис. 2. HEAD и отсчёт назад." decoding="async" height="495" loading="lazy" src="../img/7ab668608b45aa.webp" style="max-width:min(100%,657px)" width="1800"/><figcaption>Рис. 2. HEAD и отсчёт назад.</figcaption></figure>
-<p>Волна <code>~</code> на клавиатуре слева от единицы, в английской раскладке, вместе с Shift.</p>
-<aside class="co co-why"><p><strong>Что такое ветка на самом деле.</strong> Это маленький текстовый файл, в котором записан номер коммита. А <code>HEAD</code> – файл, в котором записано имя ветки. Можно убедиться самим:</p>
+<figure><img alt="Рис. 2. HEAD и отсчёт назад." decoding="async" height="495" loading="lazy" src="../img/7ab668608b45aa.webp" style="max-width:min(100%,657px)" width="1800"/><figcaption><b>Рис. 2.</b> HEAD и отсчёт назад.</figcaption></figure>
+<p>Волна <code>~</code> на клавиатуре слева от единицы, в английской раскладке, вместе с Shift.</p>
+<aside class="co co-why"><p><strong>Что такое ветка на самом деле.</strong> Это маленький текстовый файл, в котором записан номер коммита. А <code>HEAD</code> – файл, в котором записано имя ветки. Можно убедиться самим:</p>
 <p><code>cat .git/HEAD</code> ответит <code>ref: refs/heads/main</code></p>
 <p><code>cat .git/refs/heads/main</code> ответит <code>c1a5f86f2271a2ee8542d0c34ae7f47f91c81823</code></p>
-<p>Новый коммит просто меняет число в этом файле. Команда <code>git reset</code>, которая ниже, тоже просто меняет это число. Поэтому Git работает мгновенно, а «удалённые» коммиты на самом деле остаются на диске.</p></aside>
+<p>Новый коммит просто меняет число в этом файле. Команда <code>git reset</code>, которая ниже, тоже просто меняет это число. Поэтому Git работает мгновенно, а «удалённые» коммиты на самом деле остаются на диске.</p></aside>
+<aside class="co co-note"><p><strong>Здесь удобно прерваться.</strong> Историю читать вы умеете. Дальше – отмена, от простой к сложной.</p></aside>
 <span id="b-s24"></span>
-<h2 id="2-4-otmenit-pravku-v-fayle-restore">2.4 Отменить правку в файле: restore<a aria-label="Ссылка на раздел" class="hl" href="#2-4-otmenit-pravku-v-fayle-restore">#</a></h2>
-<p>Представьте: пока вы отвечали на звонок, по клавиатуре прошёл кот. Прошивка не собирается, а что испорчено, неясно. Спрашиваем Git:</p>
+<h2 id="4-otmenit-pravku-v-fayle-restore">4. Отменить правку в файле: restore<a aria-label="Ссылка на раздел" class="hl" href="#4-otmenit-pravku-v-fayle-restore">#</a></h2>
+<p>Представьте: пока вы отвечали на звонок, по клавиатуре прошёл кот. Прошивка не собирается, а что испорчено, неясно. Спрашиваем Git:</p>
 <div class="code" data-copy="git diff"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff</span>
 <span class="go">diff --git a/Core/Src/main.c b/Core/Src/main.c</span>
 <span class="go">index ef22ce7..14ece94 100644</span>
@@ -124,18 +127,18 @@ git diff f6a4295 c1a5f86"><div class="code-h"><span>Терминал</span><butt
 <span class="go">   /* USER CODE BEGIN 2 */</span>
 <span class="go"> </span>
 <span class="go">   /* USER CODE END 2 */</span></code></pre></div>
-<p>Видно, что пропала строка <code>MX_GPIO_Init()</code> и появились лишние буквы. Ничего ценного здесь нет, поэтому возвращаем файл:</p>
+<p>Видно, что пропала строка <code>MX_GPIO_Init()</code> и появились лишние буквы. Ничего ценного здесь нет, поэтому возвращаем файл:</p>
 <div class="code" data-copy="git restore Core/Src/main.c
 git status"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git restore Core/Src/main.c</span>
 <span class="ps">$ </span><span class="cmd">git status</span>
 <span class="go">On branch main</span>
 <span class="go">nothing to commit, working tree clean</span></code></pre></div>
-<p>Команда <code>git restore .</code> с точкой сделает то же со всеми файлами проекта.</p>
-<aside class="co co-warn"><p><strong>Эта отмена необратима.</strong> <code>git restore</code> записывает поверх файла сохранённую версию. Правки, которых не было в коммите, пропадают, и Git их не вернёт. Поэтому сначала <code>git diff</code>, потом <code>git restore</code>.</p></aside>
-<aside class="co co-task"><p><strong>Последняя надежда для CubeIDE.</strong> Среда CubeIDE построена на Eclipse, а Eclipse хранит свои копии файлов при каждом сохранении. По умолчанию это 7 дней и до 50 версий одного файла. Щёлкните файл правой кнопкой и выберите <strong>Compare With</strong>, затем <strong>Local History</strong>. Срок и число версий меняются в <strong>Window &gt; Preferences &gt; General &gt; Workspace &gt; Local History</strong>. Это работает и без Git, но только для файлов, которые вы правили в самой CubeIDE.</p></aside>
+<p>Команда <code>git restore .</code> с точкой сделает то же со всеми файлами проекта.</p>
+<aside class="co co-warn"><p><strong>Эта отмена необратима.</strong> <code>git restore</code> записывает поверх файла сохранённую версию. Правки, которых не было в коммите, пропадают, и Git их не вернёт. Поэтому сначала <code>git diff</code>, потом <code>git restore</code>.</p></aside>
+<aside class="co co-task"><p><strong>Последняя надежда для CubeIDE.</strong> Среда CubeIDE построена на Eclipse, а Eclipse хранит свои копии файлов при каждом сохранении. По умолчанию это 7 дней и до 50 версий одного файла. Щёлкните файл правой кнопкой и выберите <strong>Compare With</strong>, затем <strong>Local History</strong>. Срок и число версий меняются в <strong>Window &gt; Preferences &gt; General &gt; Workspace &gt; Local History</strong>. Это работает и без Git, но только для файлов, которые вы правили в самой CubeIDE.</p></aside>
 <span id="b-s25"></span>
-<h2 id="2-5-ubrat-fayl-iz-indeksa-restore-staged">2.5 Убрать файл из индекса: restore --staged<a aria-label="Ссылка на раздел" class="hl" href="#2-5-ubrat-fayl-iz-indeksa-restore-staged">#</a></h2>
-<p>Вы создали файл <code>test_adc.c</code> для опытов, а потом по привычке набрали <code>git add .</code> с точкой. Файл оказался в списке на сохранение:</p>
+<h2 id="5-ubrat-fayl-iz-indeksa-restore-staged">5. Убрать файл из индекса: restore --staged<a aria-label="Ссылка на раздел" class="hl" href="#5-ubrat-fayl-iz-indeksa-restore-staged">#</a></h2>
+<p>Вы создали файл <code>test_adc.c</code> для опытов, а потом по привычке набрали <code>git add .</code> с точкой. Файл оказался в списке на сохранение:</p>
 <div class="code" data-copy="git add .
 git status"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git add .</span>
 <span class="ps">$ </span><span class="cmd">git status</span>
@@ -143,7 +146,7 @@ git status"><div class="code-h"><span>Терминал</span><button class="copy
 <span class="go">Changes to be committed:</span>
 <span class="go">  (use "git restore --staged &lt;file&gt;..." to unstage)</span>
 <span class="go">        new file:   Core/Src/test_adc.c</span></code></pre></div>
-<p>Git сам подсказывает нужную команду в скобках:</p>
+<p>Git сам подсказывает нужную команду в скобках:</p>
 <div class="code" data-copy="git restore --staged Core/Src/test_adc.c
 git status"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git restore --staged Core/Src/test_adc.c</span>
 <span class="ps">$ </span><span class="cmd">git status</span>
@@ -153,20 +156,20 @@ git status"><div class="code-h"><span>Терминал</span><button class="copy
 <span class="go">        Core/Src/test_adc.c</span>
 <span class="go"></span>
 <span class="go">nothing added to commit but untracked files present (use "git add" to track)</span></code></pre></div>
-<p>Файл снова <em>untracked</em>. С ним ничего не случилось, он лежит на диске, просто не войдёт в коммит. Больше он нам не нужен, удалите его: <code>rm Core/Src/test_adc.c</code>.</p>
-<p>Одно слово <code>--staged</code> меняет всё: без него команда стирает правки, с ним только убирает файл из списка.</p>
+<p>Файл снова <em>untracked</em>. С ним ничего не случилось, он лежит на диске, просто не войдёт в коммит. Больше он нам не нужен, удалите его: <code>rm Core/Src/test_adc.c</code>.</p>
+<p>Одно слово <code>--staged</code> меняет всё: без него команда стирает правки, с ним только убирает файл из списка.</p>
 <span id="b-s26"></span>
-<h2 id="2-6-ispravit-posledniy-kommit-amend">2.6 Исправить последний коммит: amend<a aria-label="Ссылка на раздел" class="hl" href="#2-6-ispravit-posledniy-kommit-amend">#</a></h2>
-<p>Теперь полезная правка. Число 250 в <code>HAL_Delay(250)</code> лучше вынести наверх и дать ему имя, чтобы не искать его по всему коду. Найдите в <code>main.c</code> блок <code>USER CODE BEGIN PD</code> и добавьте строку:</p>
-<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* USER CODE BEGIN PD */</span>
+<h2 id="6-ispravit-posledniy-kommit-amend">6. Исправить последний коммит: amend<a aria-label="Ссылка на раздел" class="hl" href="#6-ispravit-posledniy-kommit-amend">#</a></h2>
+<p>Теперь полезная правка. Число 250 в <code>HAL_Delay(250)</code> лучше вынести наверх и дать ему имя, чтобы не искать его по всему коду. Найдите в <code>main.c</code> блок <code>USER CODE BEGIN PD</code> и добавьте строку:</p>
+<div class="code"><div class="code-h"><span>Core/<wbr/>Src/<wbr/>main.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* USER CODE BEGIN PD */</span>
 <span class="y-cp">#define BLINK_PERIOD_MS  250</span></code></pre></div>
-<p>В главном цикле напишите <code>HAL_Delay(BLINK_PERIOD_MS);</code> и сохраните версию:</p>
+<p>В главном цикле напишите <code>HAL_Delay(BLINK_PERIOD_MS);</code> и сохраните версию:</p>
 <div class="code" data-copy='git add Core/Src/main.c
 git commit -m "Период мигания вынесен в канстанту"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git add Core/Src/main.c</span>
 <span class="ps">$ </span><span class="cmd">git commit -m "Период мигания вынесен в канстанту"</span>
 <span class="go">[main 71701ae] Период мигания вынесен в канстанту</span>
 <span class="go"> 1 file changed, 2 insertions(+), 1 deletion(-)</span></code></pre></div>
-<p>В сообщении опечатка: «канстанту». Исправляем прямо в последнем коммите, отдельный коммит с поправкой не нужен:</p>
+<p>В сообщении опечатка: «канстанту». Исправляем прямо в последнем коммите, отдельный коммит с поправкой не нужен:</p>
 <div class="code" data-copy='git commit --amend -m "Период мигания вынесен в константу"
 git log --oneline -2'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit --amend -m "Период мигания вынесен в константу"</span>
 <span class="go">[main b681c12] Период мигания вынесен в константу</span>
@@ -175,21 +178,21 @@ git log --oneline -2'><div class="code-h"><span>Терминал</span><button c
 <span class="ps">$ </span><span class="cmd">git log --oneline -2</span>
 <span class="go">b681c12 Период мигания вынесен в константу</span>
 <span class="go">c1a5f86 Период мигания 250 мс, добавлен комментарий</span></code></pre></div>
-<p>Второй частый случай: сообщение хорошее, но что-то забыли. Допустим, у константы нет пояснения. Дописываем комментарий, добавляем файл и присоединяем его к тому же коммиту. Ключ <code>--no-edit</code> значит «сообщение не менять»:</p>
-<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#define BLINK_PERIOD_MS  250   </span><span class="y-cm">/* пауза между переключениями LD2, мс */</span></code></pre></div>
+<p>Второй частый случай: сообщение хорошее, но что-то забыли. Допустим, у константы нет пояснения. Дописываем комментарий, добавляем файл и присоединяем его к тому же коммиту. Ключ <code>--no-edit</code> значит «сообщение не менять»:</p>
+<div class="code"><div class="code-h"><span>Core/<wbr/>Src/<wbr/>main.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#define BLINK_PERIOD_MS  250   </span><span class="y-cm">/* пауза между переключениями LD2, мс */</span></code></pre></div>
 <div class="code" data-copy="git add Core/Src/main.c
 git commit --amend --no-edit"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git add Core/Src/main.c</span>
 <span class="ps">$ </span><span class="cmd">git commit --amend --no-edit</span>
 <span class="go">[main d39801f] Период мигания вынесен в константу</span>
 <span class="go"> Date: Tue Dec 29 18:15:00 2026 +0100</span>
 <span class="go"> 1 file changed, 2 insertions(+), 1 deletion(-)</span></code></pre></div>
-<p>Обратите внимание на номера: <code>71701ae</code>, потом <code>b681c12</code>, потом <code>d39801f</code>. Коммит нельзя изменить, ведь хеш вычисляется из содержимого. Git каждый раз делает новый коммит, а ветку переставляет на него.</p>
-<figure><img alt="Рис. 3. Команда amend не правит коммит, а заменяет его новым." decoding="async" height="630" loading="lazy" src="../img/cc441fa9e0e8ae.webp" style="max-width:min(100%,680px)" width="1800"/><figcaption>Рис. 3. Команда amend не правит коммит, а заменяет его новым.</figcaption></figure>
-<aside class="co co-warn"><p><strong>Правило для amend и reset.</strong> Меняйте только то, что ещё не отправлено на GitHub. Если коммит уже у других людей, вы подмените его у себя, а у них останется старый, и истории разойдутся. Для отправленных коммитов есть <code>git revert</code>.</p></aside>
+<p>Обратите внимание на номера: <code>71701ae</code>, потом <code>b681c12</code>, потом <code>d39801f</code>. Коммит нельзя изменить, ведь хеш вычисляется из содержимого. Git каждый раз делает новый коммит, а ветку переставляет на него.</p>
+<figure><img alt="Рис. 3. Команда amend не правит коммит, а заменяет его новым." decoding="async" height="630" loading="lazy" src="../img/cc441fa9e0e8ae.webp" style="max-width:min(100%,680px)" width="1800"/><figcaption><b>Рис. 3.</b> Команда amend не правит коммит, а заменяет его новым.</figcaption></figure>
+<aside class="co co-warn"><p><strong>Правило для amend и reset.</strong> Меняйте только то, что ещё не отправлено на GitHub. Если коммит уже у других людей, вы подмените его у себя, а у них останется старый, и истории разойдутся. Для отправленных коммитов есть <code>git revert</code>.</p></aside>
 <span id="b-s27"></span>
-<h2 id="2-7-otmenit-staryy-kommit-revert">2.7 Отменить старый коммит: revert<a aria-label="Ссылка на раздел" class="hl" href="#2-7-otmenit-staryy-kommit-revert">#</a></h2>
+<h2 id="7-otmenit-staryy-kommit-revert">7. Отменить старый коммит: revert<a aria-label="Ссылка на раздел" class="hl" href="#7-otmenit-staryy-kommit-revert">#</a></h2>
 <p>Здесь нужна история подлиннее. Сделаем три коммита, один из них будет ошибочным.</p>
-<p><strong>Первый.</strong> Прошивка здоровается через UART. На плате NUCLEO этот UART выведен в тот же USB-кабель, поэтому текст виден в PuTTY.</p>
+<p><strong>Первый.</strong> Прошивка здоровается через UART. На плате NUCLEO этот UART выведен в тот же USB-кабель, поэтому текст виден в PuTTY.</p>
 <div class="code" data-copy="git diff"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff</span>
 <span class="go">diff --git a/Core/Src/main.c b/Core/Src/main.c</span>
 <span class="go">index d253fb2..3609851 100644</span>
@@ -210,8 +213,8 @@ git commit -m "UART: приветствие при старте"'><div class="co
 <span class="ps">$ </span><span class="cmd">git commit -m "UART: приветствие при старте"</span>
 <span class="go">[main bc22298] UART: приветствие при старте</span>
 <span class="go"> 1 file changed, 3 insertions(+)</span></code></pre></div>
-<p><code>sizeof(hello) - 1</code> – это длина строки без завершающего нуля, а 100 – сколько миллисекунд ждать, если передача застряла.</p>
-<p><strong>Второй, ошибочный.</strong> В CubeMX для USART2 поставили скорость 9600. Такая правка меняет сразу два файла: <code>main.c</code> и <code>.ioc</code>. Чтобы повторить её без CubeMX, внесите обе правки вручную, <code>.ioc</code> тоже обычный текстовый файл. Вот что должно получиться:</p>
+<p><code>sizeof(hello) - 1</code> – это длина строки без завершающего нуля, а 100 – сколько миллисекунд ждать, если передача застряла.</p>
+<p><strong>Второй, ошибочный.</strong> В CubeMX для USART2 поставили скорость 9600. Такая правка меняет сразу два файла: <code>main.c</code> и <code>.ioc</code>. Чтобы повторить её без CubeMX, внесите обе правки вручную, <code>.ioc</code> тоже обычный текстовый файл. Вот что должно получиться:</p>
 <div class="code" data-copy="git show bd97e16"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git show bd97e16</span>
 <span class="go">commit bd97e16f06bb0e0391b2b2b3dae78bacdf87ee07</span>
 <span class="go">Author: Ivan Petrov &lt;ivan@example.com&gt;</span>
@@ -252,15 +255,15 @@ git commit -m "CubeMX: скорость USART2 9600"'><div class="code-h"><span>
 <span class="ps">$ </span><span class="cmd">git commit -m "CubeMX: скорость USART2 9600"</span>
 <span class="go">[main bd97e16] CubeMX: скорость USART2 9600</span>
 <span class="go"> 2 files changed, 3 insertions(+), 2 deletions(-)</span></code></pre></div>
-<p><strong>Третий, снова хороший.</strong> В приветствие добавлены дата и время сборки. По ним сразу видно, та ли прошивка сейчас на плате. <code>__DATE__</code> и <code>__TIME__</code> подставляет компилятор:</p>
-<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-k">static</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-n">hello</span><span class="y-p">[]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"blink_f446, build "</span><span class="y-w"> </span><span class="y-n">__DATE__</span><span class="y-w"> </span><span class="y-s">" "</span><span class="y-w"> </span><span class="y-n">__TIME__</span><span class="y-w"> </span><span class="y-s">"</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">;</span></code></pre></div>
+<p><strong>Третий, снова хороший.</strong> В приветствие добавлены дата и время сборки. По ним сразу видно, та ли прошивка сейчас на плате. <code>__DATE__</code> и <code>__TIME__</code> подставляет компилятор:</p>
+<div class="code"><div class="code-h"><span>Core/<wbr/>Src/<wbr/>main.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-k">static</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-n">hello</span><span class="y-p">[]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"blink_f446, build "</span><span class="y-w"> </span><span class="y-n">__DATE__</span><span class="y-w"> </span><span class="y-s">" "</span><span class="y-w"> </span><span class="y-n">__TIME__</span><span class="y-w"> </span><span class="y-s">"</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">;</span></code></pre></div>
 <div class="code" data-copy='git add Core/Src/main.c
 git commit -m "UART: в приветствии дата и время сборки"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git add Core/Src/main.c</span>
 <span class="ps">$ </span><span class="cmd">git commit -m "UART: в приветствии дата и время сборки"</span>
 <span class="go">[main 6abc557] UART: в приветствии дата и время сборки</span>
 <span class="go"> 1 file changed, 1 insertion(+), 1 deletion(-)</span></code></pre></div>
 <h3 id="ischem-vinovnika">Ищем виновника<a aria-label="Ссылка на раздел" class="hl" href="#ischem-vinovnika">#</a></h3>
-<p>Прошиваем плату, а в PuTTY пусто или мусор вместо текста. PuTTY слушает на скорости 115200, раньше всё работало. Значит, что-то сломалось недавно:</p>
+<p>Прошиваем плату, а в PuTTY пусто или мусор вместо текста. PuTTY слушает на скорости 115200, раньше всё работало. Значит, что-то сломалось недавно:</p>
 <div class="code" data-copy="git log --oneline -5"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --oneline -5</span>
 <span class="go">6abc557 UART: в приветствии дата и время сборки</span>
 <span class="go">bd97e16 CubeMX: скорость USART2 9600</span>
@@ -271,14 +274,14 @@ git commit -m "UART: в приветствии дата и время сборк
 <div class="code" data-copy='git log --oneline -S"BaudRate = 9600"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --oneline -S"BaudRate = 9600"</span>
 <span class="go">bd97e16 CubeMX: скорость USART2 9600</span></code></pre></div>
 <h3 id="otmenyaem">Отменяем<a aria-label="Ссылка на раздел" class="hl" href="#otmenyaem">#</a></h3>
-<p>Вернуться к версии до ошибки нельзя, пропадёт хороший третий коммит. Нужно отменить только второй:</p>
+<p>Вернуться к версии до ошибки нельзя, пропадёт хороший третий коммит. Нужно отменить только второй:</p>
 <div class="code" data-copy="git revert --no-edit bd97e16"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git revert --no-edit bd97e16</span>
 <span class="go">Auto-merging Core/Src/main.c</span>
 <span class="go">[main 5c82af4] Revert "CubeMX: скорость USART2 9600"</span>
 <span class="go"> Date: Tue Dec 29 19:23:00 2026 +0100</span>
 <span class="go"> 2 files changed, 2 insertions(+), 3 deletions(-)</span></code></pre></div>
-<p>Git создал новый коммит, в котором та же правка сделана наоборот. Заметьте, что вернулись оба файла сразу: и <code>main.c</code>, и <code>.ioc</code>. При ручной отмене про <code>.ioc</code> легко забыть, и CubeMX при следующей генерации снова поставит 9600.</p>
-<figure><img alt="Рис. 4. Revert добавляет обратную правку и не трогает остальное." decoding="async" height="600" loading="lazy" src="../img/c55eb1ebfc9b7c.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption>Рис. 4. Revert добавляет обратную правку и не трогает остальное.</figcaption></figure>
+<p>Git создал новый коммит, в котором та же правка сделана наоборот. Заметьте, что вернулись оба файла сразу: и <code>main.c</code>, и <code>.ioc</code>. При ручной отмене про <code>.ioc</code> легко забыть, и CubeMX при следующей генерации снова поставит 9600.</p>
+<figure><img alt="Рис. 4. Revert добавляет обратную правку и не трогает остальное." decoding="async" height="600" loading="lazy" src="../img/c55eb1ebfc9b7c.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption><b>Рис. 4.</b> Revert добавляет обратную правку и не трогает остальное.</figcaption></figure>
 <div class="code" data-copy="git log --oneline -5"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --oneline -5</span>
 <span class="go">5c82af4 Revert "CubeMX: скорость USART2 9600"</span>
 <span class="go">6abc557 UART: в приветствии дата и время сборки</span>
@@ -286,8 +289,8 @@ git commit -m "UART: в приветствии дата и время сборк
 <span class="go">bc22298 UART: приветствие при старте</span>
 <span class="go">d39801f Период мигания вынесен в константу</span></code></pre></div>
 <p>Ключ <code>--no-edit</code> принимает готовое сообщение. Без него откроется Блокнот, где стоит дописать причину отмены.</p>
-<h3 id="tak-delayut-v-nastoyaschih-proektah">Так делают в настоящих проектах<a aria-label="Ссылка на раздел" class="hl" href="#tak-delayut-v-nastoyaschih-proektah">#</a></h3>
-<p><a href="https://github.com/libopencm3/libopencm3" rel="noopener noreferrer" target="_blank">libopencm3</a> – открытая библиотека для STM32, её пишут с 2009 года. В 2016 году туда случайно попал неготовый коммит. Авторы не стали переписывать историю, а сделали revert и объяснили причину:</p>
+<h3 id="tak-delayut-v-nastoyaschih-proektah">Так делают в настоящих проектах<a aria-label="Ссылка на раздел" class="hl" href="#tak-delayut-v-nastoyaschih-proektah">#</a></h3>
+<p><a href="https://github.com/libopencm3/libopencm3" rel="noopener noreferrer" target="_blank">libopencm3</a> – открытая библиотека для STM32, её пишут с 2009 года. В 2016 году туда случайно попал неготовый коммит. Авторы не стали переписывать историю, а сделали revert и объяснили причину:</p>
 <div class="code" data-copy='git log -1 --format="%h, %as%n%n%B" 2c1757d2'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log -1 --format="%h, %as%n%n%B" 2c1757d2</span>
 <span class="go">2c1757d2, 2016-03-30</span>
 <span class="go"></span>
@@ -297,19 +300,20 @@ git commit -m "UART: в приветствии дата и время сборк
 <span class="go"></span>
 <span class="go">This commit was not meant to land yet, it should have gone for review, and</span>
 <span class="go">doesn't yet include all the parts it should touch.</span></code></pre></div>
-<p>«Этот коммит не должен был попасть сюда сейчас, сначала его нужно было показать на проверку, и в нём ещё не все части». Через много лет понятно, что произошло и почему.</p>
+<p>«Этот коммит не должен был попасть сюда сейчас, сначала его нужно было показать на проверку, и в нём ещё не все части». Через много лет понятно, что произошло и почему.</p>
+<aside class="co co-note"><p><strong>Главная часть закончена.</strong> Для своего проекта этого хватит. Можно перейти к таблице в разделе 15 и к заданию, а разделы 8–14 прочитать потом.</p></aside>
 <span id="b-s28"></span>
-<h2 id="2-8-sdvinut-vetku-nazad-reset">2.8 Сдвинуть ветку назад: reset<a aria-label="Ссылка на раздел" class="hl" href="#2-8-sdvinut-vetku-nazad-reset">#</a></h2>
-<p><code>git reset</code> переставляет ветку на более ранний коммит. Коммиты после него выпадают из истории. Главный вопрос в том, что станет с правками из этих коммитов. На него отвечает ключ:</p>
-<figure><img alt="Рис. 5. Три вида reset. Во всех случаях команда git reset … HEAD~1." decoding="async" height="840" loading="lazy" src="../img/3ee7465c3c3c4f.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption>Рис. 5. Три вида reset. Во всех случаях команда git reset … HEAD~1.</figcaption></figure>
-<h3 id="soedinit-melkie-kommity-v-odin">Соединить мелкие коммиты в один<a aria-label="Ссылка на раздел" class="hl" href="#soedinit-melkie-kommity-v-odin">#</a></h3>
-<p>Вы дописывали обработчик ошибок и сохранялись после каждой мелочи. Чтобы повторить, внесите правки из <code>Error_Handler</code>, показанные ниже, в три приёма и каждый раз делайте <code>git commit -am "ошибка"</code>. Вышло некрасиво:</p>
+<h2 id="8-sdvinut-vetku-nazad-reset-mozhno-pozzhe">8. Сдвинуть ветку назад: reset (можно позже)<a aria-label="Ссылка на раздел" class="hl" href="#8-sdvinut-vetku-nazad-reset-mozhno-pozzhe">#</a></h2>
+<p><code>git reset</code> переставляет ветку на более ранний коммит. Коммиты после него выпадают из истории. Главный вопрос в том, что станет с правками из этих коммитов. На него отвечает ключ:</p>
+<figure><img alt="Рис. 5. Три вида reset. Во всех случаях команда git reset … HEAD~1." decoding="async" height="840" loading="lazy" src="../img/3ee7465c3c3c4f.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption><b>Рис. 5.</b> Три вида reset. Во всех случаях команда git reset … HEAD~1.</figcaption></figure>
+<h3 id="soedinit-melkie-kommity-v-odin">Соединить мелкие коммиты в один<a aria-label="Ссылка на раздел" class="hl" href="#soedinit-melkie-kommity-v-odin">#</a></h3>
+<p>Вы дописывали обработчик ошибок и сохранялись после каждой мелочи. Чтобы повторить, внесите правки из <code>Error_Handler</code>, показанные ниже, в три приёма и каждый раз делайте <code>git commit -am "ошибка"</code>. Вышло некрасиво:</p>
 <div class="code" data-copy="git log --oneline -4"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --oneline -4</span>
 <span class="go">38d847b ой</span>
 <span class="go">9f7b860 ошибка 2</span>
 <span class="go">ac7ed26 ошибка</span>
 <span class="go">5c82af4 Revert "CubeMX: скорость USART2 9600"</span></code></pre></div>
-<p>Отступаем на три коммита назад и сохраняем все правки в индексе:</p>
+<p>Отступаем на три коммита назад и сохраняем все правки в индексе:</p>
 <div class="code" data-copy="git reset --soft HEAD~3
 git status
 git log --oneline -1"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git reset --soft HEAD~3</span>
@@ -320,7 +324,7 @@ git log --oneline -1"><div class="code-h"><span>Терминал</span><button c
 <span class="go">        modified:   Core/Src/main.c</span>
 <span class="ps">$ </span><span class="cmd">git log --oneline -1</span>
 <span class="go">5c82af4 Revert "CubeMX: скорость USART2 9600"</span></code></pre></div>
-<p>Код в файле не изменился, осталось сделать один нормальный коммит:</p>
+<p>Код в файле не изменился, осталось сделать один нормальный коммит:</p>
 <div class="code" data-copy='git commit -m "Error_Handler: частое мигание при ошибке"
 git log --oneline -2'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -m "Error_Handler: частое мигание при ошибке"</span>
 <span class="go">[main 88a2c49] Error_Handler: частое мигание при ошибке</span>
@@ -354,18 +358,18 @@ git log --oneline -2'><div class="code-h"><span>Терминал</span><button c
 <span class="go">   }</span>
 <span class="go">   /* USER CODE END Error_Handler_Debug */</span>
 <span class="go"> }</span></code></pre></div>
-<aside class="co co-why"><p><strong>Почему здесь цикл for, а не HAL_Delay.</strong> <code>HAL_Delay</code> ждёт, пока прерывание SysTick прибавит нужное число миллисекунд. А строкой выше <code>__disable_irq()</code> выключает все прерывания, и <code>HAL_Delay</code> не закончится никогда. Пустой цикл считает сам, прерывания ему не нужны. Слово <code>volatile</code> не даёт компилятору выбросить цикл как бесполезный.</p></aside>
+<aside class="co co-why"><p><strong>Почему здесь цикл for, а не HAL_Delay.</strong> <code>HAL_Delay</code> ждёт, пока прерывание SysTick прибавит нужное число миллисекунд. А строкой выше <code>__disable_irq()</code> выключает все прерывания, и <code>HAL_Delay</code> не закончится никогда. Пустой цикл считает сам, прерывания ему не нужны. Слово <code>volatile</code> не даёт компилятору выбросить цикл как бесполезный.</p></aside>
 <h3 id="kogda-kakoy-vid">Когда какой вид<a aria-label="Ссылка на раздел" class="hl" href="#kogda-kakoy-vid">#</a></h3>
 <ul><li>
-<code>--soft</code>: соединить несколько коммитов в один или переделать последний.
+<code>--soft</code>: соединить несколько коммитов в один или переделать последний.
 </li><li>
-<code>--mixed</code>: то же, но правки выходят и из индекса. Удобно, если хотите разложить их по разным коммитам. Работает, если ключ не указан.
+<code>--mixed</code>: то же, но правки выходят и из индекса. Удобно, если хотите разложить их по разным коммитам. Работает, если ключ не указан.
 </li><li>
-<code>--hard</code>: выбросить коммиты вместе с правками и вернуть папку в точности к старому состоянию.
+<code>--hard</code>: выбросить коммиты вместе с правками и вернуть папку в точности к старому состоянию.
 </li></ul>
-<aside class="co co-warn"><p><code>git reset --hard</code> стирает и несохранённые правки в файлах. Перед ним всегда смотрите <code>git status</code>.</p></aside>
+<aside class="co co-warn"><p><code>git reset --hard</code> стирает и несохранённые правки в файлах. Перед ним всегда смотрите <code>git status</code>.</p></aside>
 <span id="b-s29"></span>
-<h2 id="2-9-vernut-poteryannyy-kommit-reflog">2.9 Вернуть потерянный коммит: reflog<a aria-label="Ссылка на раздел" class="hl" href="#2-9-vernut-poteryannyy-kommit-reflog">#</a></h2>
+<h2 id="9-vernut-poteryannyy-kommit-reflog-mozhno-pozzhe">9. Вернуть потерянный коммит: reflog (можно позже)<a aria-label="Ссылка на раздел" class="hl" href="#9-vernut-poteryannyy-kommit-reflog-mozhno-pozzhe">#</a></h2>
 <p>Теперь сделаем ошибку нарочно. Вы хотели убрать что-то другое, но набрали:</p>
 <div class="code" data-copy="git reset --hard HEAD~1
 git log --oneline -3"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git reset --hard HEAD~1</span>
@@ -374,7 +378,7 @@ git log --oneline -3"><div class="code-h"><span>Терминал</span><button c
 <span class="go">5c82af4 Revert "CubeMX: скорость USART2 9600"</span>
 <span class="go">6abc557 UART: в приветствии дата и время сборки</span>
 <span class="go">bd97e16 CubeMX: скорость USART2 9600</span></code></pre></div>
-<p>Коммита с обработчиком ошибок в истории нет, в файле его тоже нет. Но Git записывает каждое перемещение <code>HEAD</code> в журнал:</p>
+<p>Коммита с обработчиком ошибок в истории нет, в файле его тоже нет. Но Git записывает каждое перемещение <code>HEAD</code> в журнал:</p>
 <div class="code" data-copy="git reflog -12"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git reflog -12</span>
 <span class="go">5c82af4 HEAD@{0}: reset: moving to HEAD~1</span>
 <span class="go">88a2c49 HEAD@{1}: commit: Error_Handler: частое мигание при ошибке</span>
@@ -388,20 +392,21 @@ git log --oneline -3"><div class="code-h"><span>Терминал</span><button c
 <span class="go">bc22298 HEAD@{9}: commit: UART: приветствие при старте</span>
 <span class="go">d39801f HEAD@{10}: commit (amend): Период мигания вынесен в константу</span>
 <span class="go">b681c12 HEAD@{11}: commit (amend): Период мигания вынесен в константу</span></code></pre></div>
-<p>Читаем сверху вниз. Последнее действие – наш <code>reset</code>. Перед ним коммит <code>88a2c49</code>, тот самый. Возвращаемся на него:</p>
+<p>Читаем сверху вниз. Последнее действие – наш <code>reset</code>. Перед ним коммит <code>88a2c49</code>, тот самый. Возвращаемся на него:</p>
 <div class="code" data-copy="git reset --hard 88a2c49
 git log --oneline -2"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git reset --hard 88a2c49</span>
 <span class="go">HEAD is now at 88a2c49 Error_Handler: частое мигание при ошибке</span>
 <span class="ps">$ </span><span class="cmd">git log --oneline -2</span>
 <span class="go">88a2c49 Error_Handler: частое мигание при ошибке</span>
 <span class="go">5c82af4 Revert "CubeMX: скорость USART2 9600"</span></code></pre></div>
-<p>В журнале видны и три мелких коммита, и опечатка из раздела 2.6. Они никуда не делись, просто на них не указывает ни одна ветка.</p>
-<aside class="co co-note"><p><strong>Сколько это хранится.</strong> По умолчанию записи о таких оторванных коммитах живут 30 дней, потом Git может удалить их при уборке. Журнал есть только на вашем компьютере, на GitHub он не попадает. И он помнит только коммиты: правки, которых в коммитах не было, через <code>reflog</code> не вернуть.</p></aside>
+<p>В журнале видны и три мелких коммита, и опечатка из раздела 6. Они никуда не делись, просто на них не указывает ни одна ветка.</p>
+<aside class="co co-note"><p><strong>Сколько это хранится.</strong> По умолчанию записи о таких оторванных коммитах живут 30 дней, потом Git может удалить их при уборке. Журнал есть только на вашем компьютере, на GitHub он не попадает. И он помнит только коммиты: правки, которых в коммитах не было, через <code>reflog</code> не вернуть.</p></aside>
 <span id="b-s210"></span>
-<h2 id="2-10-otlozhit-nezakonchennoe-stash">2.10 Отложить незаконченное: stash<a aria-label="Ссылка на раздел" class="hl" href="#2-10-otlozhit-nezakonchennoe-stash">#</a></h2>
-<p>Вы начали выводить в терминал частоту ядра: добавили <code>#include &lt;stdio.h&gt;</code> в блок <code>USER CODE BEGIN Includes</code> и массив <code>char text[32];</code> после приветствия. И тут приходит срочная просьба: светодиод должен мигать с паузой 500 мс. Сохранять в коммит полуготовый код не хочется, терять тоже.</p>
+<h2 id="10-otlozhit-nezakonchennoe-stash-mozhno-pozzhe">10. Отложить незаконченное: stash (можно позже)<a aria-label="Ссылка на раздел" class="hl" href="#10-otlozhit-nezakonchennoe-stash-mozhno-pozzhe">#</a></h2>
+<p><em>Понадобится в уроке <a href="../m02/4.html">2.4</a>.</em></p>
+<p>Вы начали выводить в терминал частоту ядра: добавили <code>#include &lt;stdio.h&gt;</code> в блок <code>USER CODE BEGIN Includes</code> и массив <code>char text[32];</code> после приветствия. И тут приходит срочная просьба: светодиод должен мигать с паузой 500 мс. Сохранять в коммит полуготовый код не хочется, терять тоже.</p>
 <p>Для этого есть «полка»:</p>
-<figure><img alt="Рис. 6. Полка для незаконченной работы." decoding="async" height="540" loading="lazy" src="../img/7b8219a5dd3c91.webp" style="max-width:min(100%,657px)" width="1800"/><figcaption>Рис. 6. Полка для незаконченной работы.</figcaption></figure>
+<figure><img alt="Рис. 6. Полка для незаконченной работы." decoding="async" height="540" loading="lazy" src="../img/7b8219a5dd3c91.webp" style="max-width:min(100%,657px)" width="1800"/><figcaption><b>Рис. 6.</b> Полка для незаконченной работы.</figcaption></figure>
 <div class="code" data-copy='git stash push -m "вывод частоты, не дописано"
 git status --short
 git stash list'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git stash push -m "вывод частоты, не дописано"</span>
@@ -409,11 +414,11 @@ git stash list'><div class="code-h"><span>Терминал</span><button class="
 <span class="ps">$ </span><span class="cmd">git status --short</span>
 <span class="ps">$ </span><span class="cmd">git stash list</span>
 <span class="go">stash@{0}: On main: вывод частоты, не дописано</span></code></pre></div>
-<p>Между первой и третьей командой <code>git status --short</code> не вывел ничего: папка чистая. Меняем 250 на 500 и сохраняем срочную правку:</p>
+<p>Между первой и третьей командой <code>git status --short</code> не вывел ничего: папка чистая. Меняем 250 на 500 и сохраняем срочную правку:</p>
 <div class="code" data-copy='git commit -am "Период мигания 500 мс, как в задании"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -am "Период мигания 500 мс, как в задании"</span>
 <span class="go">[main d8f7529] Период мигания 500 мс, как в задании</span>
 <span class="go"> 1 file changed, 1 insertion(+), 1 deletion(-)</span></code></pre></div>
-<p>Ключ <code>-a</code> добавляет в индекс все изменённые файлы, которые Git уже знает. Новые файлы он не берёт, для них по-прежнему нужен <code>git add</code>.</p>
+<p>Ключ <code>-a</code> добавляет в индекс все изменённые файлы, которые Git уже знает. Новые файлы он не берёт, для них по-прежнему нужен <code>git add</code>.</p>
 <p>Возвращаем начатое:</p>
 <div class="code" data-copy="git stash pop"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git stash pop</span>
 <span class="go">Auto-merging Core/Src/main.c</span>
@@ -425,7 +430,7 @@ git stash list'><div class="code-h"><span>Терминал</span><button class="
 <span class="go"></span>
 <span class="go">no changes added to commit (use "git add" and/or "git commit -a")</span>
 <span class="go">Dropped refs/stash@{0} (a911bc2ffaa928f3f887f3f7d1e83c214fac1430)</span></code></pre></div>
-<p><em>Auto-merging</em> означает, что Git соединил отложенный код с новой версией файла сам. Дописываем то, что начали:</p>
+<p><em>Auto-merging</em> означает, что Git соединил отложенный код с новой версией файла сам. Дописываем то, что начали:</p>
 <div class="code" data-copy="git diff"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff</span>
 <span class="go">diff --git a/Core/Src/main.c b/Core/Src/main.c</span>
 <span class="go">index d11d373..7819496 100644</span>
@@ -454,18 +459,18 @@ git stash list'><div class="code-h"><span>Терминал</span><button class="
 <div class="code" data-copy='git commit -am "UART: частота ядра в приветствии"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -am "UART: частота ядра в приветствии"</span>
 <span class="go">[main b7405c1] UART: частота ядра в приветствии</span>
 <span class="go"> 1 file changed, 6 insertions(+)</span></code></pre></div>
-<p><code>snprintf</code> собирает строку из текста и числа, <code>HAL_RCC_GetSysClockFreq()</code> возвращает частоту ядра в герцах. Если тактирование настроено неверно, вы увидите это в первой же строке терминала.</p>
-<aside class="co co-task"><p><strong>Полезно знать.</strong> Прошивка после этого коммита выросла с 9,5 до 13,5 КБ, то есть на 4 КБ. Это цена <code>snprintf</code>. Если прошивка внезапно перестала помещаться в память, пройдите по истории и посмотрите размер после каждого коммита. В главе 7 это будет делать сервер.</p></aside>
+<p><code>snprintf</code> собирает строку из текста и числа, <code>HAL_RCC_GetSysClockFreq()</code> возвращает частоту ядра в герцах. Если тактирование настроено неверно, вы увидите это в первой же строке терминала.</p>
+<aside class="co co-task"><p><strong>Полезно знать.</strong> Прошивка после этого коммита выросла с 9,5 до 13,5 КБ, то есть на 4 КБ. Это цена <code>snprintf</code>. Если прошивка внезапно перестала помещаться в память, пройдите по истории и посмотрите размер после каждого коммита. В уроке <a href="../m02/7.html">2.7</a> это будет делать сервер.</p></aside>
 <span id="b-s211"></span>
-<h2 id="2-11-zaglyanut-v-staruyu-versiyu">2.11 Заглянуть в старую версию<a aria-label="Ссылка на раздел" class="hl" href="#2-11-zaglyanut-v-staruyu-versiyu">#</a></h2>
-<p>Нужно проверить, была ли ошибка в старой прошивке. Переключаем на неё всю папку проекта:</p>
+<h2 id="11-zaglyanut-v-staruyu-versiyu-mozhno-pozzhe">11. Заглянуть в старую версию (можно позже)<a aria-label="Ссылка на раздел" class="hl" href="#11-zaglyanut-v-staruyu-versiyu-mozhno-pozzhe">#</a></h2>
+<p>Нужно проверить, была ли ошибка в старой прошивке. Переключаем на неё всю папку проекта:</p>
 <div class="code" data-copy="git switch --detach b98cf12
 git status"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git switch --detach b98cf12</span>
 <span class="go">HEAD is now at b98cf12 Ускорено мигание LD2: 100 мс вместо 500</span>
 <span class="ps">$ </span><span class="cmd">git status</span>
 <span class="go">HEAD detached at b98cf12</span>
 <span class="go">nothing to commit, working tree clean</span></code></pre></div>
-<p>Файлы на диске стали такими, какими были в том коммите. Проект можно открыть, собрать и прошить в плату. Надпись <em>HEAD detached</em> говорит, что вы не на ветке, а просто смотрите старый коммит. Новые коммиты здесь не делайте. Посмотрели и вернулись:</p>
+<p>Файлы на диске стали такими, какими были в том коммите. Проект можно открыть, собрать и прошить в плату. Надпись <em>HEAD detached</em> говорит, что вы не на ветке, а просто смотрите старый коммит. Новые коммиты здесь не делайте. Посмотрели и вернулись:</p>
 <div class="code" data-copy="git switch main"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git switch main</span>
 <span class="go">Previous HEAD position was b98cf12 Ускорено мигание LD2: 100 мс вместо 500</span>
 <span class="go">Switched to branch 'main'</span></code></pre></div>
@@ -476,17 +481,17 @@ git restore Core/Src/main.c"><div class="code-h"><span>Терминал</span><b
 <span class="ps">$ </span><span class="cmd">git status --short</span>
 <span class="go"> M Core/Src/main.c</span>
 <span class="ps">$ </span><span class="cmd">git restore Core/Src/main.c</span></code></pre></div>
-<p>Первая команда положила в рабочую папку старый <code>main.c</code>. Если он подходит, сохраните его коммитом. Здесь мы только посмотрели, поэтому последняя команда вернула свежий.</p>
-<aside class="co co-why"><p><strong>Почему в интернете пишут git checkout.</strong> Раньше одна команда <code>checkout</code> и переключала ветки, и возвращала файлы. Это путало людей, и в 2019 году её разделили на <code>git switch</code> и <code>git restore</code>. Старая команда работает до сих пор, поэтому полезно уметь переводить:</p>
+<p>Первая команда положила в рабочую папку старый <code>main.c</code>. Если он подходит, сохраните его коммитом. Здесь мы только посмотрели, поэтому последняя команда вернула свежий.</p>
+<aside class="co co-why"><p><strong>Почему в интернете пишут git checkout.</strong> Раньше одна команда <code>checkout</code> и переключала ветки, и возвращала файлы. Это путало людей, и в 2019 году её разделили на <code>git switch</code> и <code>git restore</code>. Старая команда работает до сих пор, поэтому полезно уметь переводить:</p>
 <p><code>git checkout main</code> – это <code>git switch main</code></p>
 <p><code>git checkout b98cf12</code> – это <code>git switch --detach b98cf12</code></p>
 <p><code>git checkout -- main.c</code> – это <code>git restore main.c</code></p></aside>
 <span id="b-s212"></span>
-<h2 id="2-12-cubemx-ster-vash-kod">2.12 CubeMX стёр ваш код<a aria-label="Ссылка на раздел" class="hl" href="#2-12-cubemx-ster-vash-kod">#</a></h2>
-<p>Самая частая беда в STM32-проектах. CubeMX при каждой генерации пишет <code>main.c</code> заново. Из старого файла он переносит только то, что стоит между пометками <code>USER CODE BEGIN</code> и <code>USER CODE END</code>.</p>
-<figure><img alt="Рис. 7. Зелёным отмечены места, где ваш код в безопасности." decoding="async" height="960" loading="lazy" src="../img/af3a0a6659922f.webp" style="max-width:min(100%,680px)" width="1800"/><figcaption>Рис. 7. Зелёным отмечены места, где ваш код в безопасности.</figcaption></figure>
+<h2 id="12-cubemx-ster-vash-kod-mozhno-pozzhe">12. CubeMX стёр ваш код (можно позже)<a aria-label="Ссылка на раздел" class="hl" href="#12-cubemx-ster-vash-kod-mozhno-pozzhe">#</a></h2>
+<p>Самая частая беда в STM32-проектах. CubeMX при каждой генерации пишет <code>main.c</code> заново. Из старого файла он переносит только то, что стоит между пометками <code>USER CODE BEGIN</code> и <code>USER CODE END</code>.</p>
+<figure><img alt="Рис. 7. Зелёным отмечены места, где ваш код в безопасности." decoding="async" height="960" loading="lazy" src="../img/af3a0a6659922f.webp" style="max-width:min(100%,680px)" width="1800"/><figcaption><b>Рис. 7.</b> Зелёным отмечены места, где ваш код в безопасности.</figcaption></figure>
 <h3 id="kak-eto-vyglyadit">Как это выглядит<a aria-label="Ссылка на раздел" class="hl" href="#kak-eto-vyglyadit">#</a></h3>
-<p>В проекте два раза повторяется длинный вызов <code>HAL_UART_Transmit</code>. Заменим его короткой функцией. Но поставим её не туда: сразу после <code>MX_GPIO_Init</code>, перед пометкой <code>USER CODE BEGIN 4</code>.</p>
+<p>В проекте два раза повторяется длинный вызов <code>HAL_UART_Transmit</code>. Заменим его короткой функцией. Но поставим её не туда: сразу после <code>MX_GPIO_Init</code>, перед пометкой <code>USER CODE BEGIN 4</code>.</p>
 <div class="code" data-copy="git diff"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff</span>
 <span class="go">diff --git a/Core/Src/main.c b/Core/Src/main.c</span>
 <span class="go">index 7819496..66e6bd6 100644</span>
@@ -541,7 +546,7 @@ git restore Core/Src/main.c"><div class="code-h"><span>Терминал</span><b
 <div class="code" data-copy='git commit -am "UART: вывод строк через функцию UART_Print"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -am "UART: вывод строк через функцию UART_Print"</span>
 <span class="go">[main d930720] UART: вывод строк через функцию UART_Print</span>
 <span class="go"> 1 file changed, 11 insertions(+), 4 deletions(-)</span></code></pre></div>
-<p>Всё собирается и работает. Теперь в CubeMX для вывода PA5 выбирают начальный уровень High, чтобы LD2 горел, пока идёт запуск, и нажимают <strong>GENERATE CODE</strong>. Смотрим, что изменилось:</p>
+<p>Всё собирается и работает. Теперь в CubeMX для вывода PA5 выбирают начальный уровень High, чтобы LD2 горел, пока идёт запуск, и нажимают <strong>GENERATE CODE</strong>. Смотрим, что изменилось:</p>
 <div class="code" data-copy="git status --short
 git diff Core/Src/main.c"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git status --short</span>
 <span class="go"> M Core/Src/main.c</span>
@@ -573,13 +578,13 @@ git diff Core/Src/main.c"><div class="code-h"><span>Терминал</span><butt
 <span class="go"> /* USER CODE BEGIN 4 */</span>
 <span class="go"> </span>
 <span class="go"> /* USER CODE END 4 */</span></code></pre></div>
-<p>Первый кусок – то, что мы просили. Второй – наша функция, которой больше нет. А сборка отвечает так:</p>
+<p>Первый кусок – то, что мы просили. Второй – наша функция, которой больше нет. А сборка отвечает так:</p>
 <div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>main.c:57:13: warning: 'UART_Print' used but never defined
 main.c:97: undefined reference to `UART_Print'
 collect2: error: ld returned 1 exit status</code></pre></div>
-<aside class="co co-note"><p>Стирание здесь повторено вручную: изменена одна настройка и удалена функция, которая стояла вне пометок. Чтобы пройти этот шаг у себя, сделайте то же самое в <code>main.c</code>. В самом CubeMX учебный проект не открывайте, его файл <code>.ioc</code> подготовлен для тренировки с Git.</p></aside>
+<aside class="co co-note"><p>Стирание здесь повторено вручную: изменена одна настройка и удалена функция, которая стояла вне пометок. Чтобы пройти этот шаг у себя, сделайте то же самое в <code>main.c</code>. В самом CubeMX учебный проект не открывайте, его файл <code>.ioc</code> подготовлен для тренировки с Git.</p></aside>
 <h3 id="kak-vernut-tolko-svoe">Как вернуть только своё<a aria-label="Ссылка на раздел" class="hl" href="#kak-vernut-tolko-svoe">#</a></h3>
-<p><code>git restore Core/Src/main.c</code> вернул бы весь файл, но тогда пропадёт и новая настройка PA5. Ключ <code>-p</code> показывает правки по одной и про каждую спрашивает, отменить ли её. Первую оставляем, буква <code>n</code>. Вторую отменяем, буква <code>y</code>:</p>
+<p><code>git restore Core/Src/main.c</code> вернул бы весь файл, но тогда пропадёт и новая настройка PA5. Ключ <code>-p</code> показывает правки по одной и про каждую спрашивает, отменить ли её. Первую оставляем, буква <code>n</code>. Вторую отменяем, буква <code>y</code>:</p>
 <div class="code" data-copy="git restore -p Core/Src/main.c"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git restore -p Core/Src/main.c</span>
 <span class="go">diff --git a/Core/Src/main.c b/Core/Src/main.c</span>
 <span class="go">index 66e6bd6..e75c9b2 100644</span>
@@ -644,16 +649,16 @@ collect2: error: ld returned 1 exit status</code></pre></div>
 <span class="go">[main 6220421] CubeMX: LD2 горит при запуске, UART_Print перенесена в USER CODE 4</span>
 <span class="go"> 2 files changed, 4 insertions(+), 4 deletions(-)</span></code></pre></div>
 <p>Вот что теперь пишет прошивка:</p>
-<figure><img alt="Рис. 8. Готовая прошивка в PuTTY 0.85. Прошивка запущена в симуляторе Renode, на плате пока не проверялась. Снимок обрезан снизу." decoding="async" height="150" loading="lazy" src="../img/019065bf2ece41.webp" style="max-width:min(100%,612px)" width="830"/><figcaption>Рис. 8. Готовая прошивка в PuTTY 0.85. Прошивка запущена в симуляторе Renode, на плате пока не проверялась. Снимок обрезан снизу.</figcaption></figure>
-<aside class="co co-task"><p><strong>Порядок работы с CubeMX.</strong> Выучите его, и потерянного кода больше не будет:</p>
+<figure><img alt="Рис. 8. Готовая прошивка в PuTTY 0.85. Прошивка запущена в симуляторе Renode, на плате пока не проверялась. Снимок обрезан снизу." decoding="async" height="150" loading="lazy" src="../img/019065bf2ece41.webp" style="max-width:min(100%,612px)" width="830"/><figcaption><b>Рис. 8.</b> Готовая прошивка в PuTTY 0.85. Прошивка запущена в симуляторе Renode, на плате пока не проверялась. Снимок обрезан снизу.</figcaption></figure>
+<aside class="co co-task"><p><strong>Порядок работы с CubeMX.</strong> Выучите его, и потерянного кода больше не будет:</p>
 <p>1. <code>git status</code> должен ответить <em>working tree clean</em>. Если нет, сделайте коммит.</p>
-<p>2. Поменяйте настройки в CubeMX и сгенерируйте код.</p>
-<p>3. <code>git diff</code>: красных строк с вашим кодом быть не должно.</p>
-<p>4. Соберите проект и сделайте отдельный коммит, например «CubeMX: включён I2C1».</p></aside>
-<p>Есть и вторая ловушка: править руками числа, которые CubeMX написал сам, например <code>huart2.Init.BaudRate = 115200</code>. После генерации вернётся значение из <code>.ioc</code>. Такие настройки меняйте в CubeMX, а не в коде.</p>
+<p>2. Поменяйте настройки в CubeMX и сгенерируйте код.</p>
+<p>3. <code>git diff</code>: красных строк с вашим кодом быть не должно.</p>
+<p>4. Соберите проект и сделайте отдельный коммит, например «CubeMX: включён I2C1».</p></aside>
+<p>Есть и вторая ловушка: править руками числа, которые CubeMX написал сам, например <code>huart2.Init.BaudRate = 115200</code>. После генерации вернётся значение из <code>.ioc</code>. Такие настройки меняйте в CubeMX, а не в коде.</p>
 <span id="b-s213"></span>
-<h2 id="2-13-kto-i-zachem-napisal-etu-stroku">2.13 Кто и зачем написал эту строку<a aria-label="Ссылка на раздел" class="hl" href="#2-13-kto-i-zachem-napisal-etu-stroku">#</a></h2>
-<p>Команда <code>git blame</code> показывает для каждой строки последний коммит, который её менял. Слово blame значит «винить», но чаще команда нужна не для поиска виноватых, а чтобы понять причину.</p>
+<h2 id="13-kto-i-zachem-napisal-etu-stroku-mozhno-pozzhe">13. Кто и зачем написал эту строку (можно позже)<a aria-label="Ссылка на раздел" class="hl" href="#13-kto-i-zachem-napisal-etu-stroku-mozhno-pozzhe">#</a></h2>
+<p>Команда <code>git blame</code> показывает для каждой строки последний коммит, который её менял. Слово blame значит «винить», но чаще команда нужна не для поиска виноватых, а чтобы понять причину.</p>
 <div class="code" data-copy="git blame -s -L '/USER CODE BEGIN 2/,/USER CODE END 2/' Core/Src/main.c"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git blame -s -L '/USER CODE BEGIN 2/,/USER CODE END 2/' Core/Src/main.c</span>
 <span class="go">^f6a4295  95)   /* USER CODE BEGIN 2 */</span>
 <span class="go">bc22298c  96)   /* Приветствие в терминал: USART2, 115200 бит/с */</span>
@@ -665,9 +670,9 @@ collect2: error: ld returned 1 exit status</code></pre></div>
 <span class="go">d930720c 102)   UART_Print(text);</span>
 <span class="go">b7405c19 103) </span>
 <span class="go">^f6a4295 104)   /* USER CODE END 2 */</span></code></pre></div>
-<p>Строки с <code>^f6a4295</code> не менялись с первого коммита. Увидели непонятную строку, скопировали хеш, набрали <code>git show</code>, прочитали объяснение. Для этого и нужны хорошие сообщения.</p>
+<p>Строки с <code>^f6a4295</code> не менялись с первого коммита. Увидели непонятную строку, скопировали хеш, набрали <code>git show</code>, прочитали объяснение. Для этого и нужны хорошие сообщения.</p>
 <h3 id="primer-pochemu-flash-latency-2">Пример: почему FLASH_LATENCY_2<a aria-label="Ссылка на раздел" class="hl" href="#primer-pochemu-flash-latency-2">#</a></h3>
-<p>В нашем <code>SystemClock_Config</code> есть странная константа <code>FLASH_LATENCY_2</code>. Откуда двойка? Посмотрим, как это объясняют в библиотеке libopencm3. Ищем, когда там появились настройки для 84 МГц:</p>
+<p>В нашем <code>SystemClock_Config</code> есть странная константа <code>FLASH_LATENCY_2</code>. Откуда двойка? Посмотрим, как это объясняют в библиотеке libopencm3. Ищем, когда там появились настройки для 84 МГц:</p>
 <div class="code" data-copy='git log --oneline -S"84MHZ" -- include/libopencm3/stm32/f4/rcc.h'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --oneline -S"84MHZ" -- include/libopencm3/stm32/f4/rcc.h</span>
 <span class="go">07ee71cf stm32f4: rcc: Add 84Mhz, max speed for f401</span></code></pre></div>
 <p>Смотрим этот коммит. Здесь он показан не полностью:</p>
@@ -691,12 +696,12 @@ collect2: error: ld returned 1 exit status</code></pre></div>
 <span class="go">+       .apb1_frequency = 42000000,</span>
 <span class="go">+       .apb2_frequency = 84000000,</span>
 <span class="go">+   },</span></code></pre></div>
-<p>Перевод: «В первом варианте стояло 5 циклов ожидания, но по справочнику и по мнению других проверяющих для этих режимов достаточно двух».</p>
-<p>Флеш-память медленнее ядра. На 84 МГц ядро при чтении из неё должно ждать два лишних такта. Это и есть двойка. Сравните остальные числа с нашим <code>main.c</code>: <code>PLLM = 16</code>, <code>PLLN = 336</code>, <code>PLLP_DIV4</code>, шина APB1 делится на 2 и работает на 42 МГц. Совпадает всё, что задаёт частоту ядра. Так история чужого проекта объясняет вашу собственную настройку.</p>
-<aside class="co co-task"><p>Попробуйте сами. Скачайте проект командой <code>git clone https://github.com/libopencm3/libopencm3.git</code> в папку <code>D:\STM32</code> и повторите поиск. Про <code>clone</code> подробно в главе 3.</p></aside>
+<p>Перевод: «В первом варианте стояло 5 циклов ожидания, но по справочнику и по мнению других проверяющих для этих режимов достаточно двух».</p>
+<p>Флеш-память медленнее ядра. На 84 МГц ядро при чтении из неё должно ждать два лишних такта. Это и есть двойка. Сравните остальные числа с нашим <code>main.c</code>: <code>PLLM = 16</code>, <code>PLLN = 336</code>, <code>PLLP_DIV4</code>, шина APB1 делится на 2 и работает на 42 МГц. Совпадает всё, что задаёт частоту ядра. Так история чужого проекта объясняет вашу собственную настройку.</p>
+<aside class="co co-task"><p>Попробуйте сами. Скачайте проект командой <code>git clone https://github.com/libopencm3/libopencm3.git</code> в папку <code>D:\STM32</code> и повторите поиск. Про <code>clone</code> подробно в уроке <a href="../m02/3.html">2.3</a>.</p></aside>
 <span id="b-s214"></span>
-<h2 id="2-14-ubrat-lishnie-fayly-clean">2.14 Убрать лишние файлы: clean<a aria-label="Ссылка на раздел" class="hl" href="#2-14-ubrat-lishnie-fayly-clean">#</a></h2>
-<p>После опытов в папке копятся файлы, о которых Git не знает. <code>git clean</code> удаляет их. Ключ <code>-n</code> ничего не трогает и только показывает, что будет удалено:</p>
+<h2 id="14-ubrat-lishnie-fayly-clean-mozhno-pozzhe">14. Убрать лишние файлы: clean (можно позже)<a aria-label="Ссылка на раздел" class="hl" href="#14-ubrat-lishnie-fayly-clean-mozhno-pozzhe">#</a></h2>
+<p>После опытов в папке копятся файлы, о которых Git не знает. <code>git clean</code> удаляет их. Ключ <code>-n</code> ничего не трогает и только показывает, что будет удалено:</p>
 <div class="code" data-copy="git clean -n
 git clean -xdn"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git clean -n</span>
 <span class="go">Would remove Core/Src/test_adc.c</span>
@@ -704,47 +709,50 @@ git clean -xdn"><div class="code-h"><span>Терминал</span><button class="
 <span class="go">Would remove Core/Src/test_adc.c</span>
 <span class="go">Would remove Debug/</span>
 <span class="go">Would remove notes.log</span></code></pre></div>
-<p>Во второй команде добавлены <code>-d</code> (папки тоже) и <code>-x</code> (и то, что скрыто в <code>.gitignore</code>). Она уберёт и <code>Debug/</code>: удобно, если сборка ведёт себя странно и хочется начать с чистой папки. Удаляет ключ <code>-f</code>:</p>
+<p>Во второй команде добавлены <code>-d</code> (папки тоже) и <code>-x</code> (и то, что скрыто в <code>.gitignore</code>). Она уберёт и <code>Debug/</code>: удобно, если сборка ведёт себя странно и хочется начать с чистой папки. Удаляет ключ <code>-f</code>:</p>
 <div class="code" data-copy="git clean -f"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git clean -f</span>
 <span class="go">Removing Core/Src/test_adc.c</span></code></pre></div>
-<aside class="co co-warn"><p><code>git clean</code> удаляет мимо Корзины. Всегда сначала запускайте его с ключом <code>-n</code>.</p></aside>
+<aside class="co co-warn"><p><code>git clean</code> удаляет мимо Корзины. Всегда сначала запускайте его с ключом <code>-n</code>.</p></aside>
 <span id="b-s215"></span>
-<h2 id="2-15-tablica-chto-sluchilos-i-chto-delat">2.15 Таблица: что случилось и что делать<a aria-label="Ссылка на раздел" class="hl" href="#2-15-tablica-chto-sluchilos-i-chto-delat">#</a></h2>
+<h2 id="15-tablica-chto-sluchilos-i-chto-delat">15. Таблица: что случилось и что делать<a aria-label="Ссылка на раздел" class="hl" href="#15-tablica-chto-sluchilos-i-chto-delat">#</a></h2>
 <div class="tw"><table><thead><tr><th>Что случилось</th><th>Команда</th><th>Опасно?</th></tr></thead><tbody><tr><td>Испортили файл, хочу как в последнем коммите</td><td><code>git restore файл</code></td><td>Да, правки пропадут</td></tr><tr><td>Испортили всё</td><td><code>git restore .</code></td><td>Да</td></tr><tr><td>Лишний файл попал в <code>git add</code></td><td><code>git restore --staged файл</code></td><td>Нет</td></tr><tr><td>Опечатка в последнем сообщении</td><td><code>git commit --amend -m "…"</code></td><td>Нет, если не отправлен</td></tr><tr><td>Забыли файл в последнем коммите</td><td><code>git add файл</code>, <code>git commit --amend --no-edit</code></td><td>Нет, если не отправлен</td></tr><tr><td>Ошибочный коммит в середине истории</td><td><code>git revert хеш</code></td><td>Нет</td></tr><tr><td>Много мелких коммитов</td><td><code>git reset --soft HEAD~3</code>, <code>git commit</code></td><td>Нет, если не отправлены</td></tr><tr><td>Последний коммит не нужен вместе с правками</td><td><code>git reset --hard HEAD~1</code></td><td>Да</td></tr><tr><td>Пропал коммит</td><td><code>git reflog</code>, <code>git reset --hard хеш</code></td><td>Проверьте <code>git status</code></td></tr><tr><td>Нужно срочно переключиться, а код не готов</td><td><code>git stash push</code>, потом <code>git stash pop</code></td><td>Нет</td></tr><tr><td>Хочу посмотреть старую версию</td><td><code>git switch --detach хеш</code>, потом <code>git switch main</code></td><td>Нет</td></tr><tr><td>Нужен один старый файл</td><td><code>git restore --source=хеш файл</code></td><td>Да, заменит текущий</td></tr><tr><td>CubeMX стёр часть кода</td><td><code>git diff</code>, <code>git restore -p файл</code></td><td>Отвечайте внимательно</td></tr></tbody></table></div>
 <span id="b-s216"></span>
-<h2 id="2-16-zadanie">2.16 Задание<a aria-label="Ссылка на раздел" class="hl" href="#2-16-zadanie">#</a></h2>
-<p>Сделайте копию проекта и тренируйтесь на ней. История лежит внутри папки, поэтому скопируется вместе с файлами:</p>
+<h2 id="16-zadanie">16. Задание<a aria-label="Ссылка на раздел" class="hl" href="#16-zadanie">#</a></h2>
+<p>Сделайте копию проекта и тренируйтесь на ней. История лежит внутри папки, поэтому скопируется вместе с файлами:</p>
 <div class="code" data-copy="cp -r /d/STM32/blink_f446 /d/STM32/blink_trening
 cd /d/STM32/blink_trening"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">cp -r /d/STM32/blink_f446 /d/STM32/blink_trening</span>
 <span class="ps">$ </span><span class="cmd">cd /d/STM32/blink_trening</span></code></pre></div>
 <ol><li>
-Найдите коммит, в котором впервые появилось имя <code>BLINK_PERIOD_MS</code>.
+Найдите коммит, в котором впервые появилось имя <code>BLINK_PERIOD_MS</code>.
 </li><li>
-Поставьте период 50 мс, сделайте коммит и отмените его через <code>revert</code>. Проверьте, что в файле снова 500.
+Поставьте период 50 мс, сделайте коммит и отмените его через <code>revert</code>. Проверьте, что в файле снова 500.
 </li><li>
-Выбросьте два последних коммита через <code>reset --hard</code>, а потом верните их.
+Выбросьте два последних коммита через <code>reset --hard</code>, а потом верните их. Это по разделам 8 и 9.
 </li><li>
-Попробуйте отменить через <code>revert</code> старый коммит <code>c1a5f86</code>. Что ответит Git и как вернуть всё назад?
+Попробуйте отменить через <code>revert</code> старый коммит <code>c1a5f86</code>. Что ответит Git и как вернуть всё назад?
 </li></ol>
-<p><strong>Ответы</strong></p>
-<p>К пункту 1:</p>
+<details class="answer"><summary>Ответ 1</summary><div><p>Ключ <code>-S</code> ищет коммиты, где менялось число таких слов в коде (раздел 13):</p>
 <div class="code" data-copy='git log --oneline -S"BLINK_PERIOD_MS"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --oneline -S"BLINK_PERIOD_MS"</span>
-<span class="go">d39801f Период мигания вынесен в константу</span></code></pre></div>
-<p>К пункту 2:</p>
-<div class="code" data-copy='git revert --no-edit HEAD
-grep "define BLINK" Core/Src/main.c'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git revert --no-edit HEAD</span>
+<span class="go">d39801f Период мигания вынесен в константу</span></code></pre></div></div></details>
+<details class="answer"><summary>Ответ 2</summary><div><div class="code" data-copy='git commit -am "Очень быстрое мигание, 50 мс"
+git revert --no-edit HEAD
+grep "define BLINK" Core/Src/main.c'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -am "Очень быстрое мигание, 50 мс"</span>
+<span class="go">[main d03f52f] Очень быстрое мигание, 50 мс</span>
+<span class="go"> 1 file changed, 1 insertion(+), 1 deletion(-)</span>
+<span class="ps">$ </span><span class="cmd">git revert --no-edit HEAD</span>
 <span class="go">[main 848d2ce] Revert "Очень быстрое мигание, 50 мс"</span>
 <span class="go"> Date: Wed Dec 30 19:02:00 2026 +0100</span>
 <span class="go"> 1 file changed, 1 insertion(+), 1 deletion(-)</span>
 <span class="ps">$ </span><span class="cmd">grep "define BLINK" Core/Src/main.c</span>
-<span class="go">#define BLINK_PERIOD_MS  500   /* пауза между переключениями LD2, мс */</span></code></pre></div>
-<p>К пункту 3. Сначала выбрасываем, потом возвращаем:</p>
+<span class="go">#define BLINK_PERIOD_MS  500   /* пауза между переключениями LD2, мс */</span></code></pre></div></div></details>
+<details class="answer"><summary>Ответ 3</summary><div><p>Сначала выбрасываем:</p>
 <div class="code" data-copy="git reset --hard HEAD~2
 git log --oneline -2"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git reset --hard HEAD~2</span>
 <span class="go">HEAD is now at 6220421 CubeMX: LD2 горит при запуске, UART_Print перенесена в USER CODE 4</span>
 <span class="ps">$ </span><span class="cmd">git log --oneline -2</span>
 <span class="go">6220421 CubeMX: LD2 горит при запуске, UART_Print перенесена в USER CODE 4</span>
 <span class="go">d930720 UART: вывод строк через функцию UART_Print</span></code></pre></div>
+<p>Потом возвращаем:</p>
 <div class="code" data-copy="git reset --hard HEAD@{1}
 git log --oneline -3"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git reset --hard HEAD@{1}</span>
 <span class="go">HEAD is now at 848d2ce Revert "Очень быстрое мигание, 50 мс"</span>
@@ -752,8 +760,8 @@ git log --oneline -3"><div class="code-h"><span>Терминал</span><button c
 <span class="go">848d2ce Revert "Очень быстрое мигание, 50 мс"</span>
 <span class="go">d03f52f Очень быстрое мигание, 50 мс</span>
 <span class="go">6220421 CubeMX: LD2 горит при запуске, UART_Print перенесена в USER CODE 4</span></code></pre></div>
-<p>Запись <code>HEAD@{1}</code> значит «там, где HEAD был одно действие назад». Удобно, когда ошибка сделана только что.</p>
-<p>К пункту 4. Git не справится сам, потому что ту же строку потом меняли другие коммиты. Это называется конфликт:</p>
+<p>Запись <code>HEAD@{1}</code> значит «там, где HEAD был одно действие назад». Удобно, когда ошибка сделана только что.</p></div></details>
+<details class="answer"><summary>Ответ 4</summary><div><p>Git не справится сам: ту же строку потом меняли другие коммиты. Это называется конфликт.</p>
 <div class="code" data-copy="git revert --no-edit c1a5f86"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git revert --no-edit c1a5f86</span>
 <span class="go">Auto-merging Core/Src/main.c</span>
 <span class="go">CONFLICT (content): Merge conflict in Core/Src/main.c</span>
@@ -771,27 +779,28 @@ git status"><div class="code-h"><span>Терминал</span><button class="copy
 <span class="ps">$ </span><span class="cmd">git status</span>
 <span class="go">On branch main</span>
 <span class="go">nothing to commit, working tree clean</span></code></pre></div>
-<p>Разрешать конфликты вы научитесь в главе 4. После тренировки папку <code>blink_trening</code> можно удалить.</p>
+<p>Разрешать конфликты вы научитесь в уроке <a href="../m02/4.html">2.4</a>.</p></div></details>
+<p>После тренировки папку <code>blink_trening</code> можно удалить.</p>
 <span id="b-s217"></span>
-<h2 id="2-17-chastye-oshibki">2.17 Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#2-17-chastye-oshibki">#</a></h2>
-<div class="tw"><table><thead><tr><th>Что вы видите</th><th>Почему</th><th>Что делать</th></tr></thead><tbody><tr><td><code>error: pathspec 'main.c' did not match any file(s)</code></td><td>Указан не весь путь</td><td>Скопируйте путь из <code>git status</code>: <code>Core/Src/main.c</code></td></tr><tr><td><code>fatal: ambiguous argument 'HEAD~50'</code></td><td>В истории меньше 50 коммитов</td><td>Проверьте <code>git log --oneline</code></td></tr><tr><td><code>error: Your local changes … would be overwritten by checkout</code></td><td>Несохранённые правки мешают переключиться</td><td>Коммит или <code>git stash push</code></td></tr><tr><td><code>HEAD detached at …</code></td><td>Вы смотрите старый коммит</td><td><code>git switch main</code></td></tr><tr><td><code>CONFLICT (content): Merge conflict</code></td><td>Те же строки менялись позже</td><td><code>git revert --abort</code>, разбор в главе 4</td></tr><tr><td><code>git diff</code> пустой, хотя файл изменён</td><td>Файл уже в индексе или не сохранён в редакторе</td><td><code>git diff --staged</code></td></tr><tr><td>Открылся Блокнот с непонятным текстом</td><td>Git ждёт сообщение к коммиту</td><td>Допишите, сохраните, закройте окно</td></tr><tr><td>После <code>git stash pop</code> полка не пустая</td><td>Был конфликт, Git сохранил копию</td><td>Исправьте файл, потом <code>git stash drop</code></td></tr></tbody></table></div>
+<h2 id="17-chastye-oshibki">17. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#17-chastye-oshibki">#</a></h2>
+<div class="tw"><table><thead><tr><th>Что вы видите</th><th>Почему</th><th>Что делать</th></tr></thead><tbody><tr><td><code>error: pathspec 'main.c' did not match any file(s)</code></td><td>Указан не весь путь</td><td>Скопируйте путь из <code>git status</code>: <code>Core/Src/main.c</code></td></tr><tr><td><code>fatal: ambiguous argument 'HEAD~50'</code></td><td>В истории меньше 50 коммитов</td><td>Проверьте <code>git log --oneline</code></td></tr><tr><td><code>error: Your local changes … would be overwritten by checkout</code></td><td>Несохранённые правки мешают переключиться</td><td>Коммит или <code>git stash push</code></td></tr><tr><td><code>HEAD detached at …</code></td><td>Вы смотрите старый коммит</td><td><code>git switch main</code></td></tr><tr><td><code>CONFLICT (content): Merge conflict</code></td><td>Те же строки менялись позже</td><td><code>git revert --abort</code>, разбор в уроке <a href="../m02/4.html">2.4</a></td></tr><tr><td><code>git diff</code> пустой, хотя файл изменён</td><td>Файл уже в индексе или не сохранён в редакторе</td><td><code>git diff --staged</code></td></tr><tr><td>Открылся Блокнот с непонятным текстом</td><td>Git ждёт сообщение к коммиту</td><td>Допишите, сохраните, закройте окно</td></tr><tr><td>После <code>git stash pop</code> полка не пустая</td><td>Был конфликт, Git сохранил копию</td><td>Исправьте файл, потом <code>git stash drop</code></td></tr></tbody></table></div>
 <span id="b-s218"></span>
-<h2 id="2-18-proverte-sebya">2.18 Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#2-18-proverte-sebya">#</a></h2>
-<ol><li>
+<h2 id="18-proverte-sebya">18. Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#18-proverte-sebya">#</a></h2>
+<div class="qz" data-q="m02/2-1" data-t="self" data-v="b7a5f3"><ol><li class="q">
 Чем <code>git restore файл</code> отличается от <code>git restore --staged файл</code>?
-</li><li>
-Почему после <code>amend</code> у коммита другой хеш?
-</li><li>
-Коммит уже на GitHub, а в нём ошибка. Что выбрать: <code>reset</code> или <code>revert</code>?
-</li><li>
-Вы набрали <code>git reset --hard HEAD~1</code> и пожалели. Что делать?
-</li><li>
-Почему функцию нужно ставить внутрь <code>USER CODE</code>, даже если проект и так собирается?
-</li></ol>
-<aside class="co co-task"><p><strong>Ответы.</strong> 1. Первая стирает правки в файле, вторая только убирает файл из индекса. 2. Хеш вычисляется из содержимого, а содержимое изменилось: это новый коммит. 3. <code>revert</code>: он ничего не переписывает, а добавляет обратную правку. 4. <code>git reflog</code>, найти хеш, <code>git reset --hard хеш</code>. 5. При следующей генерации CubeMX перенесёт только код между пометками, остальное сотрёт.</p></aside>
-<p><strong>Что дальше.</strong> В главе 3 проект отправится на GitHub: регистрация, первый push, README и копия на втором компьютере.</p>
+<details class="qa"><summary>Показать ответ</summary><div>Первая стирает правки в файле, вторая только убирает файл из индекса.</div></details></li><li class="q">
+Почему после <code>amend</code> у коммита другой хеш?
+<details class="qa"><summary>Показать ответ</summary><div>Хеш вычисляется из содержимого, а содержимое изменилось: это новый коммит.</div></details></li><li class="q">
+Коммит уже на GitHub, а в нём ошибка. Что выбрать: <code>reset</code> или <code>revert</code>?
+<details class="qa"><summary>Показать ответ</summary><div><code>revert</code>: он ничего не переписывает, а добавляет обратную правку.</div></details></li><li class="q">
+Раздел 9. Вы набрали <code>git reset --hard HEAD~1</code> и пожалели. Что делать?
+<details class="qa"><summary>Показать ответ</summary><div><code>git reflog</code>, найти хеш, <code>git reset --hard хеш</code>.</div></details></li><li class="q">
+Раздел 12. Почему функцию нужно ставить внутрь <code>USER CODE</code>, даже если проект и так собирается?
+<details class="qa"><summary>Показать ответ</summary><div>При следующей генерации CubeMX перенесёт только код между пометками, остальное сотрёт.</div></details></li></ol></div>
+
+<p><strong>Что дальше.</strong> В уроке <a href="../m02/3.html">2.3</a> проект отправится на GitHub: регистрация, первый push, README и копия на втором компьютере.</p>
 <span id="b-s219"></span>
-<h2 id="2-19-istochniki">2.19 Источники<a aria-label="Ссылка на раздел" class="hl" href="#2-19-istochniki">#</a></h2>
+<h2 id="19-istochniki">19. Источники<a aria-label="Ссылка на раздел" class="hl" href="#19-istochniki">#</a></h2>
 <ul><li>
 Книга <a href="https://git-scm.com/book/ru/v2" rel="noopener noreferrer" target="_blank">Pro Git на русском</a>: разделы <a href="https://git-scm.com/book/ru/v2/Основы-Git-Операции-отмены" rel="noopener noreferrer" target="_blank">«Операции отмены»</a>, <a href="https://git-scm.com/book/ru/v2/Основы-Git-Просмотр-истории-коммитов" rel="noopener noreferrer" target="_blank">«Просмотр истории коммитов»</a>, <a href="https://git-scm.com/book/ru/v2/Инструменты-Git-Раскрытие-тайн-reset" rel="noopener noreferrer" target="_blank">«Раскрытие тайн reset»</a>.
 </li><li>
@@ -801,17 +810,17 @@ Eclipse: <a href="https://help.eclipse.org/latest/topic/org.eclipse.platform.doc
 </li><li>
 Библиотека <a href="https://github.com/libopencm3/libopencm3" rel="noopener noreferrer" target="_blank">libopencm3</a>, коммиты <code>2c1757d2</code> и <code>07ee71cf</code>. Лицензия LGPL-3.0.
 </li></ul>
-<p><em>Все ответы Git в этой главе получены настоящими командами: Git 2.56.1, учебный проект blink_f446. Прошивка каждого из 13 коммитов собрана компилятором arm-none-eabi-gcc 13.2 без ошибок и предупреждений. Последняя версия запущена в симуляторе Renode, на настоящей плате не проверялась. Схемы нарисованы для этого курса.</em></p>
+<p><em>Все ответы Git в этом уроке получены настоящими командами: Git 2.56.1, учебный проект blink_f446. Прошивка каждого из 13 коммитов собрана компилятором arm-none-eabi-gcc 13.2 без ошибок и предупреждений. Последняя версия запущена в симуляторе Renode, на настоящей плате не проверялась. Схемы нарисованы для этого курса.</em></p>
 <footer class="lf"><button type="button" class="done" data-done="m02/2.html">Отметить пройденным</button>
 <p></p></footer>
 <nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m02/1.html"><small>Назад</small>Git с нуля: установка и первый коммит</a><a class="next" href="../m02/3.html"><small>Дальше</small>GitHub: свой репозиторий, push и pull</a></nav>
 </article></main>
-<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#2-1-karta-otmeny">2.1 Карта отмены</a></li><li class="l1"><a href="#2-2-chitaem-istoriyu">2.2 Читаем историю</a></li><li class="l1"><a href="#2-3-kak-nazvat-kommit">2.3 Как назвать коммит</a></li><li class="l1"><a href="#2-4-otmenit-pravku-v-fayle-restore">2.4 Отменить правку в файле: restore</a></li><li class="l1"><a href="#2-5-ubrat-fayl-iz-indeksa-restore-staged">2.5 Убрать файл из индекса: restore --staged</a></li><li class="l1"><a href="#2-6-ispravit-posledniy-kommit-amend">2.6 Исправить последний коммит: amend</a></li><li class="l1"><a href="#2-7-otmenit-staryy-kommit-revert">2.7 Отменить старый коммит: revert</a></li><li class="l2"><a href="#ischem-vinovnika">Ищем виновника</a></li><li class="l2"><a href="#otmenyaem">Отменяем</a></li><li class="l2"><a href="#tak-delayut-v-nastoyaschih-proektah">Так делают в настоящих проектах</a></li><li class="l1"><a href="#2-8-sdvinut-vetku-nazad-reset">2.8 Сдвинуть ветку назад: reset</a></li><li class="l2"><a href="#soedinit-melkie-kommity-v-odin">Соединить мелкие коммиты в один</a></li><li class="l2"><a href="#kogda-kakoy-vid">Когда какой вид</a></li><li class="l1"><a href="#2-9-vernut-poteryannyy-kommit-reflog">2.9 Вернуть потерянный коммит: reflog</a></li><li class="l1"><a href="#2-10-otlozhit-nezakonchennoe-stash">2.10 Отложить незаконченное: stash</a></li><li class="l1"><a href="#2-11-zaglyanut-v-staruyu-versiyu">2.11 Заглянуть в старую версию</a></li><li class="l1"><a href="#2-12-cubemx-ster-vash-kod">2.12 CubeMX стёр ваш код</a></li><li class="l2"><a href="#kak-eto-vyglyadit">Как это выглядит</a></li><li class="l2"><a href="#kak-vernut-tolko-svoe">Как вернуть только своё</a></li><li class="l1"><a href="#2-13-kto-i-zachem-napisal-etu-stroku">2.13 Кто и зачем написал эту строку</a></li><li class="l2"><a href="#primer-pochemu-flash-latency-2">Пример: почему FLASH_LATENCY_2</a></li><li class="l1"><a href="#2-14-ubrat-lishnie-fayly-clean">2.14 Убрать лишние файлы: clean</a></li><li class="l1"><a href="#2-15-tablica-chto-sluchilos-i-chto-delat">2.15 Таблица: что случилось и что делать</a></li><li class="l1"><a href="#2-16-zadanie">2.16 Задание</a></li><li class="l1"><a href="#2-17-chastye-oshibki">2.17 Частые ошибки</a></li><li class="l1"><a href="#2-18-proverte-sebya">2.18 Проверьте себя</a></li><li class="l1"><a href="#2-19-istochniki">2.19 Источники</a></li></ol></aside>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-karta-otmeny">1. Карта отмены</a></li><li class="l1"><a href="#2-chitaem-istoriyu">2. Читаем историю</a></li><li class="l1"><a href="#3-kak-nazvat-kommit">3. Как назвать коммит</a></li><li class="l1"><a href="#4-otmenit-pravku-v-fayle-restore">4. Отменить правку в файле: restore</a></li><li class="l1"><a href="#5-ubrat-fayl-iz-indeksa-restore-staged">5. Убрать файл из индекса: restore --staged</a></li><li class="l1"><a href="#6-ispravit-posledniy-kommit-amend">6. Исправить последний коммит: amend</a></li><li class="l1"><a href="#7-otmenit-staryy-kommit-revert">7. Отменить старый коммит: revert</a></li><li class="l2"><a href="#ischem-vinovnika">Ищем виновника</a></li><li class="l2"><a href="#otmenyaem">Отменяем</a></li><li class="l2"><a href="#tak-delayut-v-nastoyaschih-proektah">Так делают в настоящих проектах</a></li><li class="l1"><a href="#8-sdvinut-vetku-nazad-reset-mozhno-pozzhe">8. Сдвинуть ветку назад: reset (можно позже)</a></li><li class="l2"><a href="#soedinit-melkie-kommity-v-odin">Соединить мелкие коммиты в один</a></li><li class="l2"><a href="#kogda-kakoy-vid">Когда какой вид</a></li><li class="l1"><a href="#9-vernut-poteryannyy-kommit-reflog-mozhno-pozzhe">9. Вернуть потерянный коммит: reflog (можно позже)</a></li><li class="l1"><a href="#10-otlozhit-nezakonchennoe-stash-mozhno-pozzhe">10. Отложить незаконченное: stash (можно позже)</a></li><li class="l1"><a href="#11-zaglyanut-v-staruyu-versiyu-mozhno-pozzhe">11. Заглянуть в старую версию (можно позже)</a></li><li class="l1"><a href="#12-cubemx-ster-vash-kod-mozhno-pozzhe">12. CubeMX стёр ваш код (можно позже)</a></li><li class="l2"><a href="#kak-eto-vyglyadit">Как это выглядит</a></li><li class="l2"><a href="#kak-vernut-tolko-svoe">Как вернуть только своё</a></li><li class="l1"><a href="#13-kto-i-zachem-napisal-etu-stroku-mozhno-pozzhe">13. Кто и зачем написал эту строку (можно позже)</a></li><li class="l2"><a href="#primer-pochemu-flash-latency-2">Пример: почему FLASH_LATENCY_2</a></li><li class="l1"><a href="#14-ubrat-lishnie-fayly-clean-mozhno-pozzhe">14. Убрать лишние файлы: clean (можно позже)</a></li><li class="l1"><a href="#15-tablica-chto-sluchilos-i-chto-delat">15. Таблица: что случилось и что делать</a></li><li class="l1"><a href="#16-zadanie">16. Задание</a></li><li class="l1"><a href="#17-chastye-oshibki">17. Частые ошибки</a></li><li class="l1"><a href="#18-proverte-sebya">18. Проверьте себя</a></li><li class="l1"><a href="#19-istochniki">19. Источники</a></li></ol></aside>
 </div>
 <dialog class="sd" aria-label="Поиск">
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?8f72f9eb"></script>
+<script src="../assets/site.js?7bdd9964"></script>
 </body>
 </html>

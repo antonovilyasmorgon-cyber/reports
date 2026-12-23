@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>6.4 Частота через регистры: 84 и 180 МГц и проверка на ножке MCO · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
-<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
-<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?7bdd9964">
+<link rel="stylesheet" href="../assets/web.css?7bdd9964">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="6.4 Частота через регистры: 84 и 180 МГц и проверка на ножке MCO">
 <a class="skip" href="#main">К содержанию</a>
@@ -21,37 +22,37 @@
 <aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
 <a class="mod" href="index.html">06 CubeIDE и регистры</a><p>Уровень 1: основы</p><ol><li data-l="m06/1.html"><a href="../m06/1.html"><span>6.1</span>Как устроена STM32CubeIDE 2.x: рабочее пространство, проекты, редактор</a></li><li data-l="m06/2.html"><a href="../m06/2.html"><span>6.2</span>Регистры и биты: как читать reference manual</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m06/3.html"><a href="../m06/3.html"><span>6.3</span>Частота: дерево тактирования и его настройка в CubeMX</a></li><li data-l="m06/4.html"><a href="../m06/4.html" aria-current="page"><span>6.4</span>Частота через регистры: 84 и 180 МГц и проверка на ножке MCO</a></li><li data-l="m06/5.html"><a href="../m06/5.html"><span>6.5</span>Сборка: настройки, Debug и Release, Build Analyzer, стек</a></li><li data-l="m06/6.html"><a href="../m06/6.html"><span>6.6</span>Отладчик целиком: от точки останова до Fault Analyzer</a></li><li data-l="m06/10.html"><a href="../m06/10.html"><span>6.10</span>CubeMX целиком: каждая вкладка и каждая функция</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m06/7.html"><a href="../m06/7.html"><span>6.7</span>Прерывания и таймер на регистрах: SysTick, EXTI, PWM</a></li><li data-l="m06/8.html"><a href="../m06/8.html"><span>6.8</span>Частота и регистры на G071RB (64 МГц) и H743ZI2 (400 МГц)</a></li><li data-l="m06/9.html"><a href="../m06/9.html"><span>6.9</span>Скрипт компоновщика, код запуска и сборка из командной строки</a></li><li data-l="m06/11.html"><a href="../m06/11.html"><span>6.11</span>CubeIDE целиком: каждая функция и зачем она нужна</a></li></ol></div></details></aside>
 <main id="main"><article>
-<header class="lh"><p class="crumb"><a href="index.html">CubeIDE и регистры</a><span>6.4</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>30 мин чтения</span></p>
-<h1>Частота через регистры: 84 и 180 МГц и проверка на ножке MCO</h1><p class="lead">Модуль 06, CubeIDE и регистры</p><dl class="pass"><div><dt>Что нужно знать до этой главы</dt><dd>Глава 3: что такое PLL, шины и такты ожидания. PuTTY из модуля 01_База.</dd></div><div><dt>Что у вас получится</dt><dd>Программа без HAL сама разгоняет чип, печатает свои частоты в PuTTY и выводит частоту на ножку.</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE</dd></div></dl></header>
+<header class="lh"><div class="crumb"><a href="index.html">CubeIDE и регистры</a><span>6.4</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>чтение 30 мин</span><details class="rd"><summary aria-label="Размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>Частота через регистры: 84 и 180 МГц и проверка на ножке MCO</h1><p class="lead">Модуль 06, CubeIDE и регистры</p><dl class="pass"><div><dt>Что нужно знать до этой главы</dt><dd>Глава 3: что такое PLL, шины и такты ожидания. PuTTY из модуля 01_База.</dd></div><div><dt>Что у вас получится</dt><dd>Программа без HAL сама разгоняет чип, печатает свои частоты в PuTTY и выводит частоту на ножку.</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE</dd></div></dl><div class="fls"><a class="bt" href="../files/kurs-06.zip" download>Скачать файлы модуля 06</a><small>ZIP, 636 КБ</small><p>К этому уроку: <code>Код\F446RE\03_clock_uart</code>: <code>main.c</code>, <code>clock.c</code>, <code>uart.c</code>. <span>Один архив на весь модуль, второй раз скачивать не нужно.</span></p></div></header>
 <details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-poryadok-vazhnee-chisel">1. Порядок важнее чисел</a></li><li class="l2"><a href="#chto-budet-esli-pereputat-poryadok">Что будет, если перепутать порядок</a></li><li class="l1"><a href="#2-kakie-registry-nuzhny">2. Какие регистры нужны</a></li><li class="l2"><a href="#schitaem-znacheniya-rukami">Считаем значения руками</a></li><li class="l1"><a href="#3-kod-nastroyki">3. Код настройки</a></li><li class="l2"><a href="#razbor">Разбор</a></li><li class="l2"><a href="#over-drive-dopolnitelnyy-shag-dlya-180-mgc">Over-drive: дополнительный шаг для 180 МГц</a></li><li class="l2"><a href="#pochemu-taymaut-schitayut-ciklami">Почему таймаут считают циклами</a></li><li class="l1"><a href="#4-pechat-v-putty">4. Печать в PuTTY</a></li><li class="l2"><a href="#kak-rabotaet-peredacha">Как работает передача</a></li><li class="l1"><a href="#5-zapusk">5. Запуск</a></li><li class="l2"><a href="#esli-v-putty-pusto">Если в PuTTY пусто</a></li><li class="l1"><a href="#6-nastoyaschaya-proverka-nozhka-mco">6. Настоящая проверка: ножка MCO</a></li><li class="l2"><a href="#sobiraem-izmerenie">Собираем измерение</a></li><li class="l1"><a href="#7-chto-provereno">7. Что проверено</a></li><li class="l1"><a href="#8-otlichiya-g0-i-h7-korotko">8. Отличия G0 и H7 коротко</a></li><li class="l1"><a href="#9-uprazhneniya">9. Упражнения</a></li><li class="l2"><a href="#razbor-slozhnogo-uprazhneniya-smena-chastoty-na-hodu">Разбор сложного упражнения: смена частоты на ходу</a></li><li class="l1"><a href="#10-chastye-oshibki">10. Частые ошибки</a></li><li class="l1"><a href="#11-istochniki">11. Источники</a></li></ol></details>
 <h2 id="1-poryadok-vazhnee-chisel">1. Порядок важнее чисел<a aria-label="Ссылка на раздел" class="hl" href="#1-poryadok-vazhnee-chisel">#</a></h2>
-<p>Если поднять частоту раньше, чем подготовлена Flash, процессор прочитает неверную команду и программа упадёт. Поэтому порядок такой.</p>
-<figure><img alt="Рис. 1. Порядок повышения частоты. Схема автора курса по RM0390, разделы 3.4.1 и 5.1.3." decoding="async" height="480" loading="lazy" src="../img/c1354c45989ccb.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 1. Порядок повышения частоты. Схема автора курса по RM0390, разделы 3.4.1 и 5.1.3.</figcaption></figure>
+<p>Если поднять частоту раньше, чем подготовлена Flash, процессор прочитает неверную команду и программа упадёт. Поэтому порядок такой.</p>
+<figure><img alt="Рис. 1. Порядок повышения частоты. Схема автора курса по RM0390, разделы 3.4.1 и 5.1.3." decoding="async" height="480" loading="lazy" src="../img/c1354c45989ccb.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption><b>Рис. 1.</b> Порядок повышения частоты. Схема автора курса по RM0390, разделы 3.4.1 и 5.1.3.</figcaption></figure>
 <p>Почему именно так:</p>
 <ol><li>
-<strong>Напряжение первым.</strong> Режим VOS можно менять, только пока PLL выключена, а процессор работает от HSI или HSE.
+<strong>Напряжение первым.</strong> Режим VOS можно менять, только пока PLL выключена, а процессор работает от HSI или HSE.
 </li><li>
 <strong>PLL настраивают выключенной.</strong> Пока она работает, поля M, N, P менять нельзя.
 </li><li>
-<strong>Flash до переключения.</strong> Лишнее ожидание на 16 МГц безвредно. Нехватка ожидания на 84 МГц опасна.
+<strong>Flash до переключения.</strong> Лишнее ожидание на 16 МГц безвредно. Нехватка ожидания на 84 МГц опасна.
 </li><li>
-<strong>Делители шин до переключения.</strong> Иначе APB1 на мгновение получит 84 МГц при пределе 45.
+<strong>Делители шин до переключения.</strong> Иначе APB1 на мгновение получит 84 МГц при пределе 45.
 </li><li>
 <strong>Дождаться </strong><code><strong>PLLRDY</strong></code><strong>.</strong> PLL нужно время, чтобы частота установилась.
 </li><li>
-<strong>Переключить и проверить.</strong> <code>SW</code> это ваша просьба, <code>SWS</code> это ответ железа. Проверять надо <code>SWS</code>.
+<strong>Переключить и проверить.</strong> <code>SW</code> это ваша просьба, <code>SWS</code> это ответ железа. Проверять надо <code>SWS</code>.
 </li></ol>
 <h3 id="chto-budet-esli-pereputat-poryadok">Что будет, если перепутать порядок<a aria-label="Ссылка на раздел" class="hl" href="#chto-budet-esli-pereputat-poryadok">#</a></h3>
 <div class="tw"><table><thead><tr><th>Ошибка</th><th>Что увидите</th></tr></thead><tbody><tr><td>Сначала SW, потом такты ожидания</td><td>HardFault или «странная» программа сразу после переключения</td></tr><tr><td>Сначала SW, потом делитель APB1</td><td>Обычно работает, но шина мгновение перегружена. Коварно: сбой бывает редко</td></tr><tr><td>M, N, P меняют при включённой PLL</td><td>Запись не принимается, остаются старые числа</td></tr><tr><td>Не ждут <code>PLLRDY</code></td><td>Чип не переключится, <code>SWS</code> останется прежним</td></tr><tr><td>VOS меняют при работающей PLL</td><td>Новое напряжение не применится</td></tr></tbody></table></div>
-<p>Первые две строки объясняют, почему нельзя рассуждать «у меня работает, значит, верно». Нарушение пределов проявляется не сразу: на другой плате, в жару, при слабом питании.</p>
+<p>Первые две строки объясняют, почему нельзя рассуждать «у меня работает, значит, верно». Нарушение пределов проявляется не сразу: на другой плате, в жару, при слабом питании.</p>
 <h2 id="2-kakie-registry-nuzhny">2. Какие регистры нужны<a aria-label="Ссылка на раздел" class="hl" href="#2-kakie-registry-nuzhny">#</a></h2>
 <div class="tw"><table><thead><tr><th>Регистр</th><th>Что в нём берём</th><th>Раздел RM0390</th></tr></thead><tbody><tr><td><code>RCC-&gt;CR</code></td><td><code>HSION</code>, <code>PLLON</code> и флаги готовности <code>HSIRDY</code>, <code>PLLRDY</code></td><td>6.3.1</td></tr><tr><td><code>RCC-&gt;PLLCFGR</code></td><td>M, N, P, Q, R и источник</td><td>6.3.2</td></tr><tr><td><code>RCC-&gt;CFGR</code></td><td>Выбор источника <code>SW</code>, ответ <code>SWS</code>, делители шин, выход MCO</td><td>6.3.3</td></tr><tr><td><code>PWR-&gt;CR</code>, <code>PWR-&gt;CSR</code></td><td>Напряжение <code>VOS</code>, over-drive</td><td>5.4</td></tr><tr><td><code>FLASH-&gt;ACR</code></td><td>Такты ожидания, кэш, предвыборка</td><td>3.8.1</td></tr></tbody></table></div>
-<p><strong>Подвох с P.</strong> В поле <code>PLLP</code> пишется не сам делитель, а код: <code>00</code> это 2, <code>01</code> это 4, <code>10</code> это 6, <code>11</code> это 8. Отсюда формула <code>P / 2 - 1</code> в коде.</p>
+<p><strong>Подвох с P.</strong> В поле <code>PLLP</code> пишется не сам делитель, а код: <code>00</code> это 2, <code>01</code> это 4, <code>10</code> это 6, <code>11</code> это 8. Отсюда формула <code>P / 2 - 1</code> в коде.</p>
 <h3 id="schitaem-znacheniya-rukami">Считаем значения руками<a aria-label="Ссылка на раздел" class="hl" href="#schitaem-znacheniya-rukami">#</a></h3>
-<p>Проверим, что именно попадёт в <code>PLLCFGR</code> для 84 МГц.</p>
+<p>Проверим, что именно попадёт в <code>PLLCFGR</code> для 84 МГц.</p>
 <div class="tw"><table><thead><tr><th>Поле</th><th>Биты</th><th>Нужно</th><th>Пишем</th><th>Вклад</th></tr></thead><tbody><tr><td>PLLM</td><td>5–0</td><td>16</td><td>16</td><td><code>0x00000010</code></td></tr><tr><td>PLLN</td><td>14–6</td><td>336</td><td>336 &lt;&lt; 6</td><td><code>0x00005400</code></td></tr><tr><td>PLLP</td><td>17–16</td><td>4</td><td>1 &lt;&lt; 16</td><td><code>0x00010000</code></td></tr><tr><td>PLLSRC</td><td>22</td><td>HSI</td><td>0</td><td>0</td></tr><tr><td>PLLQ</td><td>27–24</td><td>7</td><td>7 &lt;&lt; 24</td><td><code>0x07000000</code></td></tr><tr><td>PLLR</td><td>30–28</td><td>2</td><td>2 &lt;&lt; 28</td><td><code>0x20000000</code></td></tr></tbody></table></div>
-<p>Сумма: <code>0x27015410</code>. Это число вы увидите в SFRs, в <code>RCC &gt; PLLCFGR</code>. Поле R здесь не используется, но значения 0 и 1 для него запрещены, поэтому оставляем 2.</p>
-<p>Для <code>CFGR</code> после переключения: <code>SW = 10</code>, <code>SWS = 10</code>, <code>PPRE1 = 100</code> (деление на 2). Вместе <code>0x0000100A</code>. Если в SFRs видите <code>...8</code> в конце вместо <code>...A</code>, значит, <code>SWS</code> готово, а <code>SW</code> нет: такого не бывает, проверьте, тот ли регистр открыт. Если в конце <code>2</code>, просьбу записали, а железо не согласилось: PLL не готова.</p>
+<p>Сумма: <code>0x27015410</code>. Это число вы увидите в SFRs, в <code>RCC &gt; PLLCFGR</code>. Поле R здесь не используется, но значения 0 и 1 для него запрещены, поэтому оставляем 2.</p>
+<p>Для <code>CFGR</code> после переключения: <code>SW = 10</code>, <code>SWS = 10</code>, <code>PPRE1 = 100</code> (деление на 2). Вместе <code>0x0000100A</code>. Если в SFRs видите <code>...8</code> в конце вместо <code>...A</code>, значит, <code>SWS</code> готово, а <code>SW</code> нет: такого не бывает, проверьте, тот ли регистр открыт. Если в конце <code>2</code>, просьбу записали, а железо не согласилось: PLL не готова.</p>
 <h2 id="3-kod-nastroyki">3. Код настройки<a aria-label="Ссылка на раздел" class="hl" href="#3-kod-nastroyki">#</a></h2>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Настройка частоты STM32F446 через регистры. Разделы RM0390: 3.4.1, 5.1.3, 6.2, 6.3 */</span>
 <span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"stm32f4xx.h"</span>
@@ -181,12 +182,12 @@
 <span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-nf">clock_pclk1</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">apb_div</span><span class="y-p">((</span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">CFGR</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">RCC_CFGR_PPRE1_Msk</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">&gt;&gt;</span><span class="y-w"> </span><span class="y-n">RCC_CFGR_PPRE1_Pos</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-p">}</span>
 <span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-nf">clock_pclk2</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">apb_div</span><span class="y-p">((</span><span class="y-n">RCC</span><span class="y-o">-&gt;</span><span class="y-n">CFGR</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">RCC_CFGR_PPRE2_Msk</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">&gt;&gt;</span><span class="y-w"> </span><span class="y-n">RCC_CFGR_PPRE2_Pos</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-p">}</span></code></pre></div>
 <h3 id="razbor">Разбор<a aria-label="Ссылка на раздел" class="hl" href="#razbor">#</a></h3>
-<p><code><strong>wait_for</strong></code><strong> вместо бесконечного цикла.</strong> Можно было написать <code>while (!(RCC-&gt;CR &amp; RCC_CR_PLLRDY)) { }</code>. Если PLL настроена неверно, такая программа замрёт навсегда и ничего не объяснит. Наша функция ждёт ограниченное время и возвращает код ошибки, по которому видно, на каком шаге всё остановилось.</p>
-<p><strong>Шаг 0: сначала вернуться на HSI.</strong> Тогда функцию можно вызвать и второй раз, для смены частоты во время работы.</p>
-<p><code><strong>SystemCoreClock</strong></code> это общая переменная CMSIS с частотой ядра. Её читают HAL, FreeRTOS и отладчик. Если её не обновить, <code>HAL_Delay</code> и тики FreeRTOS будут считать время неверно.</p>
-<p><strong>Функции </strong><code><strong>clock_sysclk</strong></code><strong> и другие</strong> ничего не помнят, а каждый раз вычисляют ответ по регистрам. Поэтому они покажут правду, даже если настройка не удалась.</p>
-<h3 id="over-drive-dopolnitelnyy-shag-dlya-180-mgc">Over-drive: дополнительный шаг для 180 МГц<a aria-label="Ссылка на раздел" class="hl" href="#over-drive-dopolnitelnyy-shag-dlya-180-mgc">#</a></h3>
-<p>До 168 МГц хватает обычного режима. Выше ядру нужен over-drive, усиленный режим питания. Он включается в два приёма, и каждый надо дождаться:</p>
+<p><code><strong>wait_for</strong></code><strong> вместо бесконечного цикла.</strong> Можно было написать <code>while (!(RCC-&gt;CR &amp; RCC_CR_PLLRDY)) { }</code>. Если PLL настроена неверно, такая программа замрёт навсегда и ничего не объяснит. Наша функция ждёт ограниченное время и возвращает код ошибки, по которому видно, на каком шаге всё остановилось.</p>
+<p><strong>Шаг 0: сначала вернуться на HSI.</strong> Тогда функцию можно вызвать и второй раз, для смены частоты во время работы.</p>
+<p><code><strong>SystemCoreClock</strong></code> это общая переменная CMSIS с частотой ядра. Её читают HAL, FreeRTOS и отладчик. Если её не обновить, <code>HAL_Delay</code> и тики FreeRTOS будут считать время неверно.</p>
+<p><strong>Функции </strong><code><strong>clock_sysclk</strong></code><strong> и другие</strong> ничего не помнят, а каждый раз вычисляют ответ по регистрам. Поэтому они покажут правду, даже если настройка не удалась.</p>
+<h3 id="over-drive-dopolnitelnyy-shag-dlya-180-mgc">Over-drive: дополнительный шаг для 180 МГц<a aria-label="Ссылка на раздел" class="hl" href="#over-drive-dopolnitelnyy-shag-dlya-180-mgc">#</a></h3>
+<p>До 168 МГц хватает обычного режима. Выше ядру нужен over-drive, усиленный режим питания. Он включается в два приёма, и каждый надо дождаться:</p>
 <ol><li>
 <code>PWR-&gt;CR |= ODEN</code>, ждать <code>ODRDY</code> в <code>PWR-&gt;CSR</code>.
 </li><li>
@@ -194,11 +195,11 @@
 </li></ol>
 <p>Делать это нужно после включения PLL, но до переключения на неё. Во время второго шага чип может ненадолго притормозить, это нормально.</p>
 <h3 id="pochemu-taymaut-schitayut-ciklami">Почему таймаут считают циклами<a aria-label="Ссылка на раздел" class="hl" href="#pochemu-taymaut-schitayut-ciklami">#</a></h3>
-<p>В <code>wait_for</code> нет миллисекунд: в этот момент SysTick ещё не настроен, а сама частота вот-вот изменится. Поэтому функция просто считает попытки. Точность здесь не важна: PLL запускается за доли миллисекунды, а предел взят с большим запасом.</p>
-<h2 id="4-pechat-v-putty">4. Печать в PuTTY<a aria-label="Ссылка на раздел" class="hl" href="#4-pechat-v-putty">#</a></h2>
-<p>USART2 подключён к шине APB1. Скорость задаёт один регистр:</p>
+<p>В <code>wait_for</code> нет миллисекунд: в этот момент SysTick ещё не настроен, а сама частота вот-вот изменится. Поэтому функция просто считает попытки. Точность здесь не важна: PLL запускается за доли миллисекунды, а предел взят с большим запасом.</p>
+<h2 id="4-pechat-v-putty">4. Печать в PuTTY<a aria-label="Ссылка на раздел" class="hl" href="#4-pechat-v-putty">#</a></h2>
+<p>USART2 подключён к шине APB1. Скорость задаёт один регистр:</p>
 <aside class="co co-note"><p>BRR = частота шины / скорость = 42 000 000 / 115 200 ≈ 365</p></aside>
-<p>Настоящая скорость будет 42 000 000 / 365 = 115 068 бод. Ошибка 0,1 %, UART терпит примерно до 2 %.</p>
+<p>Настоящая скорость будет 42 000 000 / 365 = 115 068 бод. Ошибка 0,1 %, UART терпит примерно до 2 %.</p>
 <figure id="p-5e3f1c55"><img alt="Фото 1. На NUCLEO переходник USB-UART уже есть внутри ST-LINK, поэтому провода не нужны. Если на плате его нет, переходник подключают отдельно, как здесь: TX одной стороны идёт на RX другой. Землю тоже надо соединить. На фото она общая через компьютер. Фото: SparkFun Electronics, CC BY-SA 4.0, обрезано." data-kind="jpg" decoding="async" height="629" loading="lazy" src="../img/5e3f1c55f8fc27.webp" style="max-width:min(100%,521px)" width="1000"/><figcaption>Фото 1. На NUCLEO переходник USB-UART уже есть внутри ST-LINK, поэтому провода не нужны. Если на плате его нет, переходник подключают отдельно, как здесь: TX одной стороны идёт на RX другой. Землю тоже надо соединить. На фото она общая через компьютер. Фото: <a href="https://learn.sparkfun.com/tutorials/micromod-stm32-processor-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>, обрезано.</figcaption></figure>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* USART2 на ножках PA2 (TX) и PA3 (RX): виртуальный COM-порт платы NUCLEO-F446RE */</span>
 <span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"stm32f4xx.h"</span>
@@ -285,17 +286,17 @@
 <span class="y-w">    </span><span class="y-p">}</span>
 <span class="y-p">}</span></code></pre></div>
 <h3 id="kak-rabotaet-peredacha">Как работает передача<a aria-label="Ссылка на раздел" class="hl" href="#kak-rabotaet-peredacha">#</a></h3>
-<p>У UART два регистра на один адрес <code>DR</code>. Запись кладёт байт в <strong>буфер передачи</strong>, откуда он уходит в <strong>сдвиговый регистр</strong> и бит за битом на ножку.</p>
+<p>У UART два регистра на один адрес <code>DR</code>. Запись кладёт байт в <strong>буфер передачи</strong>, откуда он уходит в <strong>сдвиговый регистр</strong> и бит за битом на ножку.</p>
 <div class="tw"><table><thead><tr><th>Флаг</th><th>Значит</th><th>Для чего</th></tr></thead><tbody><tr><td><code>TXE</code></td><td>Буфер свободен, можно класть следующий байт</td><td>Обычная печать</td></tr><tr><td><code>TC</code></td><td>Всё ушло, на линии тишина</td><td>Перед сменой частоты, сном, переключением RS-485</td></tr><tr><td><code>RXNE</code></td><td>Пришёл байт</td><td>Приём</td></tr><tr><td><code>ORE</code></td><td>Байт пришёл, а прошлый не забрали</td><td>Потеря данных</td></tr></tbody></table></div>
-<p>Частая ошибка: ждать <code>TXE</code> и сразу менять частоту. Последний байт ещё едет по проводу и испортится. Нужен <code>TC</code>.</p>
-<p><strong>Откуда ошибка 0,1 %.</strong> В <code>BRR</code> помещается только целое число. 42 000 000 / 115 200 = 364,58, мы берём 365. Чем выше скорость и ниже частота шины, тем грубее шаг. На 16 МГц и 921 600 бод вышло бы 17,36, округляем до 17, ошибка уже 2,1 %. Такая связь может сбоить.</p>
+<p>Частая ошибка: ждать <code>TXE</code> и сразу менять частоту. Последний байт ещё едет по проводу и испортится. Нужен <code>TC</code>.</p>
+<p><strong>Откуда ошибка 0,1 %.</strong> В <code>BRR</code> помещается только целое число. 42 000 000 / 115 200 = 364,58, мы берём 365. Чем выше скорость и ниже частота шины, тем грубее шаг. На 16 МГц и 921 600 бод вышло бы 17,36, округляем до 17, ошибка уже 2,1 %. Такая связь может сбоить.</p>
 <h2 id="5-zapusk">5. Запуск<a aria-label="Ссылка на раздел" class="hl" href="#5-zapusk">#</a></h2>
 <ol><li>
-Подготовьте пустой проект с CMSIS, как в главе 2, раздел 8. Имя: <code>Clock_uart</code>.
+Подготовьте пустой проект с CMSIS, как в главе 2, раздел 8. Имя: <code>Clock_uart</code>.
 </li><li>
 Скопируйте в <code>Src</code> файлы <code>main.c</code>, <code>clock.c</code>, <code>clock.h</code>, <code>uart.c</code>, <code>uart.h</code>. Обновите проект клавишей F5.
 </li><li>
-Узнайте номер порта: Диспетчер устройств, раздел «Порты (COM и LPT)», строка <strong>STMicroelectronics STLink Virtual COM Port</strong>.
+Узнайте номер порта: Диспетчер устройств, раздел «Порты (COM и LPT)», строка <strong>STMicroelectronics STLink Virtual COM Port</strong>.
 </li><li>
 Откройте PuTTY: <strong>Serial</strong>, свой COM-порт, скорость <strong>115200</strong>.
 </li><li>
@@ -307,67 +308,67 @@ SYSCLK = 84000000 Hz
 HCLK   = 84000000 Hz
 PCLK1  = 42000000 Hz
 PCLK2  = 84000000 Hz</code></pre></div>
-<p>Поставьте <code>USE_180_MHZ</code> равным 1 и соберите снова. Текст останется читаемым, потому что скорость UART пересчитывается от новой частоты:</p>
+<p>Поставьте <code>USE_180_MHZ</code> равным 1 и соберите снова. Текст останется читаемым, потому что скорость UART пересчитывается от новой частоты:</p>
 <div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>SYSCLK = 180000000 Hz
 HCLK   = 180000000 Hz
 PCLK1  = 45000000 Hz
 PCLK2  = 90000000 Hz</code></pre></div>
-<p>Светодиод в обоих случаях мигает одинаково: SysTick тоже пересчитан. Если бы пауза была сделана пустым циклом, как в главе 1, она бы сократилась.</p>
-<h3 id="esli-v-putty-pusto">Если в PuTTY пусто<a aria-label="Ссылка на раздел" class="hl" href="#esli-v-putty-pusto">#</a></h3>
-<p>Идите по порядку, от компьютера к чипу:</p>
+<p>Светодиод в обоих случаях мигает одинаково: SysTick тоже пересчитан. Если бы пауза была сделана пустым циклом, как в главе 1, она бы сократилась.</p>
+<h3 id="esli-v-putty-pusto">Если в PuTTY пусто<a aria-label="Ссылка на раздел" class="hl" href="#esli-v-putty-pusto">#</a></h3>
+<p>Идите по порядку, от компьютера к чипу:</p>
 <ol><li>
 Тот ли COM-порт? Выдерните плату: порт должен исчезнуть из диспетчера устройств.
 </li><li>
 Не занят ли порт другой программой? PuTTY скажет <em>Unable to open serial port</em>.
 </li><li>
-Мигает ли светодиод? Если нет, программа не дошла до цикла. Остановите её и посмотрите, где стоит.
+Мигает ли светодиод? Если нет, программа не дошла до цикла. Остановите её и посмотрите, где стоит.
 </li><li>
 Мигает, но пусто: нажмите чёрную кнопку. Текст печатается один раз при старте.
 </li><li>
-Мусор: скорость в PuTTY 115200? Если да, смотрите в главе 3 раздел о неверной частоте.
+Мусор: скорость в PuTTY 115200? Если да, смотрите в главе 3 раздел о неверной частоте.
 </li><li>
-Всё ещё пусто: в SFRs проверьте <code>USART2 &gt; CR1</code>: биты <code>UE</code> и <code>TE</code>. И <code>GPIOA &gt; AFRL</code>: у ножки 2 должно быть 7.
+Всё ещё пусто: в SFRs проверьте <code>USART2 &gt; CR1</code>: биты <code>UE</code> и <code>TE</code>. И <code>GPIOA &gt; AFRL</code>: у ножки 2 должно быть 7.
 </li></ol>
-<p>Если переходник USB-UART у вас отдельный, его можно проверить и без платы:</p>
-<figure id="p-3db86555"><img alt="Фото 2. Проверка петлёй: провод соединяет TX и RX. Откройте порт в PuTTY и нажмите несколько клавиш. Буквы вернулись на экран: кабель, драйвер и переходник исправны. Фото: SparkFun Electronics, CC BY-SA 4.0." data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/3db865553e226f.webp" style="max-width:min(100%,430px)" width="1000"/><figcaption>Фото 2. Проверка петлёй: провод соединяет TX и RX. Откройте порт в PuTTY и нажмите несколько клавиш. Буквы вернулись на экран: кабель, драйвер и переходник исправны. Фото: <a href="https://learn.sparkfun.com/tutorials/serial-basic-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>.</figcaption></figure>
+<p>Если переходник USB-UART у вас отдельный, его можно проверить и без платы:</p>
+<figure id="p-3db86555"><img alt="Фото 2. Проверка петлёй: провод соединяет TX и RX. Откройте порт в PuTTY и нажмите несколько клавиш. Буквы вернулись на экран: кабель, драйвер и переходник исправны. Фото: SparkFun Electronics, CC BY-SA 4.0." data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/3db865553e226f.webp" style="max-width:min(100%,430px)" width="1000"/><figcaption>Фото 2. Проверка петлёй: провод соединяет TX и RX. Откройте порт в PuTTY и нажмите несколько клавиш. Буквы вернулись на экран: кабель, драйвер и переходник исправны. Фото: <a href="https://learn.sparkfun.com/tutorials/serial-basic-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>.</figcaption></figure>
 <h2 id="6-nastoyaschaya-proverka-nozhka-mco">6. Настоящая проверка: ножка MCO<a aria-label="Ссылка на раздел" class="hl" href="#6-nastoyaschaya-proverka-nozhka-mco">#</a></h2>
-<p>Печать показывает, что <strong>записано</strong> в регистрах. Увидеть, что происходит на самом деле, можно на ножке <strong>MCO</strong>: чип выводит на неё свою частоту.</p>
+<p>Печать показывает, что <strong>записано</strong> в регистрах. Увидеть, что происходит на самом деле, можно на ножке <strong>MCO</strong>: чип выводит на неё свою частоту.</p>
 <p>Функция <code>clock_mco1_pll_div4()</code> выводит частоту PLL, делённую на 4, на ножку <strong>PA8</strong> (разъём CN9, подпись D7).</p>
-<div class="tw"><table><thead><tr><th>Режим</th><th>На PA8</th></tr></thead><tbody><tr><td>84 МГц</td><td>21 МГц</td></tr><tr><td>180 МГц</td><td>45 МГц</td></tr></tbody></table></div>
-<p>Делить нужно потому, что ножка не рассчитана больше чем на 100 МГц. Недорогой логический анализатор обычно делает 24 миллиона замеров в секунду, для сигнала 21 МГц этого мало. Нужен осциллограф с полосой от 50 МГц. Если есть только логический анализатор, выведите HSI, делённый на 5: <code>MCO1 = 00</code>, <code>MCO1PRE = 111</code>, получится 3,2 МГц.</p>
-<figure id="p-01e2827b"><img alt="Фото 3. Недорогой логический анализатор подключён к плате. На корпусе написано 24MHz: он смотрит на вход 24 миллиона раз в секунду. При сигнале 21 МГц это примерно один замер за период, и картинка будет неверной. При 3,2 МГц выходит 7 замеров за период, этого хватает. Фото: SparkFun Electronics, CC BY-SA 4.0." data-kind="jpg" decoding="async" height="750" loading="lazy" src="../img/01e2827bfc21f5.webp" style="max-width:min(100%,430px)" width="1000"/><figcaption>Фото 3. Недорогой логический анализатор подключён к плате. На корпусе написано 24MHz: он смотрит на вход 24 миллиона раз в секунду. При сигнале 21 МГц это примерно один замер за период, и картинка будет неверной. При 3,2 МГц выходит 7 замеров за период, этого хватает. Фото: <a href="https://learn.sparkfun.com/tutorials/using-the-usb-logic-analyzer-with-sigrok-pulseview" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>.</figcaption></figure>
-<p>В CubeMX то же самое включается в <strong>RCC &gt; Master Clock Output 1</strong>, а источник и делитель выбираются в Clock Configuration.</p>
+<div class="tw"><table><thead><tr><th>Режим</th><th>На PA8</th></tr></thead><tbody><tr><td>84 МГц</td><td>21 МГц</td></tr><tr><td>180 МГц</td><td>45 МГц</td></tr></tbody></table></div>
+<p>Делить нужно потому, что ножка не рассчитана больше чем на 100 МГц. Недорогой логический анализатор обычно делает 24 миллиона замеров в секунду, для сигнала 21 МГц этого мало. Нужен осциллограф с полосой от 50 МГц. Если есть только логический анализатор, выведите HSI, делённый на 5: <code>MCO1 = 00</code>, <code>MCO1PRE = 111</code>, получится 3,2 МГц.</p>
+<figure id="p-01e2827b"><img alt="Фото 3. Недорогой логический анализатор подключён к плате. На корпусе написано 24MHz: он смотрит на вход 24 миллиона раз в секунду. При сигнале 21 МГц это примерно один замер за период, и картинка будет неверной. При 3,2 МГц выходит 7 замеров за период, этого хватает. Фото: SparkFun Electronics, CC BY-SA 4.0." data-kind="jpg" decoding="async" height="750" loading="lazy" src="../img/01e2827bfc21f5.webp" style="max-width:min(100%,430px)" width="1000"/><figcaption>Фото 3. Недорогой логический анализатор подключён к плате. На корпусе написано 24MHz: он смотрит на вход 24 миллиона раз в секунду. При сигнале 21 МГц это примерно один замер за период, и картинка будет неверной. При 3,2 МГц выходит 7 замеров за период, этого хватает. Фото: <a href="https://learn.sparkfun.com/tutorials/using-the-usb-logic-analyzer-with-sigrok-pulseview" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>.</figcaption></figure>
+<p>В CubeMX то же самое включается в <strong>RCC &gt; Master Clock Output 1</strong>, а источник и делитель выбираются в Clock Configuration.</p>
 <h3 id="sobiraem-izmerenie">Собираем измерение<a aria-label="Ссылка на раздел" class="hl" href="#sobiraem-izmerenie">#</a></h3>
-<figure><img alt="Рис. 2. От PLL до осциллографа. Схема автора курса." decoding="async" height="400" loading="lazy" src="../img/384a0a39c1b6bc.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption>Рис. 2. От PLL до осциллографа. Схема автора курса.</figcaption></figure>
+<figure><img alt="Рис. 2. От PLL до осциллографа. Схема автора курса." decoding="async" height="400" loading="lazy" src="../img/384a0a39c1b6bc.webp" style="max-width:min(100%,672px)" width="1600"/><figcaption><b>Рис. 2.</b> От PLL до осциллографа. Схема автора курса.</figcaption></figure>
 <ol><li>
 В <code>main.c</code> после <code>clock_init_84()</code> вызовите <code>clock_mco1_pll_div4()</code>, если вызова ещё нет.
 </li><li>
 Щуп на <strong>D7</strong> (это PA8), земля щупа на любой <strong>GND</strong>.
 </li><li>
-На осциллографе развёртка около 20 нс на клетку, делитель щупа 10×.
+На осциллографе развёртка около 20 нс на клетку, делитель щупа 10×.
 </li><li>
-Должна быть частота 21 МГц. Сигнал будет похож на скруглённую волну, а не на прямоугольник: полосы прибора не хватает на крутые фронты. Для измерения частоты это не мешает.
+Должна быть частота 21 МГц. Сигнал будет похож на скруглённую волну, а не на прямоугольник: полосы прибора не хватает на крутые фронты. Для измерения частоты это не мешает.
 </li></ol>
 <p>Щуп подключают так:</p>
-<figure id="p-265cc45e"><img alt="Фото 4. Щуп подключён к плате: крючок на сигнале, зажим на земле. На экране другой сигнал, около 430 Гц, но подключают точно так же. На щупе написано 100MHz, для 21 МГц этого хватит. Фото: SparkFun Electronics, CC BY-SA 4.0." data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/265cc45e180df6.webp" style="max-width:min(100%,498px)" width="1000"/><figcaption>Фото 4. Щуп подключён к плате: крючок на сигнале, зажим на земле. На экране другой сигнал, около 430 Гц, но подключают точно так же. На щупе написано 100MHz, для 21 МГц этого хватит. Фото: <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>.</figcaption></figure>
-<figure id="p-dddf5fa5"><img alt="Фото 5. Переключатель 1X и 10X на щупе. Ставьте 10X: так щуп меньше нагружает ножку, и фронты видны лучше. В настройках канала на осциллографе тоже должно стоять 10X, иначе напряжение покажется в десять раз меньше. Фото: SparkFun Electronics, CC BY-SA 4.0." data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/dddf5fa5502977.webp" style="max-width:min(100%,408px)" width="1000"/><figcaption>Фото 5. Переключатель 1X и 10X на щупе. Ставьте 10X: так щуп меньше нагружает ножку, и фронты видны лучше. В настройках канала на осциллографе тоже должно стоять 10X, иначе напряжение покажется в десять раз меньше. Фото: <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>.</figcaption></figure>
-<p><strong>Проверка без приборов.</strong> Напечатайте время: пусть программа выводит точку раз в секунду, а вы засеките 60 точек по телефону. Если вышло 60 секунд с точностью до одной, частота верна в пределах 2 %. Если 5 минут, чип работает на 16 МГц.</p>
+<figure id="p-265cc45e"><img alt="Фото 4. Щуп подключён к плате: крючок на сигнале, зажим на земле. На экране другой сигнал, около 430 Гц, но подключают точно так же. На щупе написано 100MHz, для 21 МГц этого хватит. Фото: SparkFun Electronics, CC BY-SA 4.0." data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/265cc45e180df6.webp" style="max-width:min(100%,498px)" width="1000"/><figcaption>Фото 4. Щуп подключён к плате: крючок на сигнале, зажим на земле. На экране другой сигнал, около 430 Гц, но подключают точно так же. На щупе написано 100MHz, для 21 МГц этого хватит. Фото: <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>.</figcaption></figure>
+<figure id="p-dddf5fa5"><img alt="Фото 5. Переключатель 1X и 10X на щупе. Ставьте 10X: так щуп меньше нагружает ножку, и фронты видны лучше. В настройках канала на осциллографе тоже должно стоять 10X, иначе напряжение покажется в десять раз меньше. Фото: SparkFun Electronics, CC BY-SA 4.0." data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/dddf5fa5502977.webp" style="max-width:min(100%,408px)" width="1000"/><figcaption>Фото 5. Переключатель 1X и 10X на щупе. Ставьте 10X: так щуп меньше нагружает ножку, и фронты видны лучше. В настройках канала на осциллографе тоже должно стоять 10X, иначе напряжение покажется в десять раз меньше. Фото: <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>.</figcaption></figure>
+<p><strong>Проверка без приборов.</strong> Напечатайте время: пусть программа выводит точку раз в секунду, а вы засеките 60 точек по телефону. Если вышло 60 секунд с точностью до одной, частота верна в пределах 2 %. Если 5 минут, чип работает на 16 МГц.</p>
 <h2 id="7-chto-provereno">7. Что проверено<a aria-label="Ссылка на раздел" class="hl" href="#7-chto-provereno">#</a></h2>
-<p>Код собран <code>arm-none-eabi-gcc</code> 13.2 без предупреждений. В симуляторе Renode оба режима вернули <code>Clock status: 0</code> и напечатали частоты, показанные выше. Симулятор повторяет поведение регистров, но не настоящие частоты и напряжение. Значит, числа и порядок записи проверены, а работа на плате и сигнал на PA8 нет.</p>
-<h2 id="8-otlichiya-g0-i-h7-korotko">8. Отличия G0 и H7 коротко<a aria-label="Ссылка на раздел" class="hl" href="#8-otlichiya-g0-i-h7-korotko">#</a></h2>
-<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Итог</td><td>84 (до 180) МГц</td><td>64 МГц</td><td>400 МГц (до 480 на ревизии V)</td></tr><tr><td>Поле M</td><td>Пишется само число</td><td>Число минус 1</td><td>Само число</td></tr><tr><td>Поле N</td><td>Само число</td><td>Само число</td><td>Число минус 1</td></tr><tr><td>Выход PLL</td><td>Включён всегда</td><td>Нужен бит <code>PLLREN</code></td><td>Нужен бит <code>DIVP1EN</code></td></tr><tr><td>Где такты ожидания</td><td><code>FLASH-&gt;ACR</code></td><td><code>FLASH-&gt;ACR</code></td><td><code>FLASH-&gt;ACR</code> и ещё <code>WRHIGHFREQ</code></td></tr></tbody></table></div>
-<p>Полный код с разбором в главе 8.</p>
+<p>Код собран <code>arm-none-eabi-gcc</code> 13.2 без предупреждений. В симуляторе Renode оба режима вернули <code>Clock status: 0</code> и напечатали частоты, показанные выше. Симулятор повторяет поведение регистров, но не настоящие частоты и напряжение. Значит, числа и порядок записи проверены, а работа на плате и сигнал на PA8 нет.</p>
+<h2 id="8-otlichiya-g0-i-h7-korotko">8. Отличия G0 и H7 коротко<a aria-label="Ссылка на раздел" class="hl" href="#8-otlichiya-g0-i-h7-korotko">#</a></h2>
+<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Итог</td><td>84 (до 180) МГц</td><td>64 МГц</td><td>400 МГц (до 480 на ревизии V)</td></tr><tr><td>Поле M</td><td>Пишется само число</td><td>Число минус 1</td><td>Само число</td></tr><tr><td>Поле N</td><td>Само число</td><td>Само число</td><td>Число минус 1</td></tr><tr><td>Выход PLL</td><td>Включён всегда</td><td>Нужен бит <code>PLLREN</code></td><td>Нужен бит <code>DIVP1EN</code></td></tr><tr><td>Где такты ожидания</td><td><code>FLASH-&gt;ACR</code></td><td><code>FLASH-&gt;ACR</code></td><td><code>FLASH-&gt;ACR</code> и ещё <code>WRHIGHFREQ</code></td></tr></tbody></table></div>
+<p>Полный код с разбором в главе 8.</p>
 <h2 id="9-uprazhneniya">9. Упражнения<a aria-label="Ссылка на раздел" class="hl" href="#9-uprazhneniya">#</a></h2>
 <ol><li>
 <strong>Лёгкое.</strong> Выведите на PA8 частоту HSI без деления. Какие значения полей нужны?
-</li><li>
-<strong>Среднее.</strong> Добавьте функцию <code>clock_init_100()</code> на 100 МГц. Сколько нужно тактов ожидания и какой делитель APB1?
-</li><li>
-<strong>Сложное.</strong> Меняйте частоту с 84 на 180 МГц по нажатию кнопки. Не забудьте заново вызвать <code>SysTick_Config</code> и <code>uart_init</code>.
-</li></ol>
-<p><strong>Ответы.</strong> 1: <code>MCO1 = 00</code>, <code>MCO1PRE = 000</code>. 2: например, M = 8, N = 100, P = 2; 3 такта ожидания; APB1 / 4 = 25 МГц (при делителе 2 вышло бы 50, это выше предела 45); APB2 / 2 = 50 МГц. 3: перед сменой дождитесь флага <code>TC</code> в <code>USART2-&gt;SR</code>, чтобы последний символ ушёл целиком.</p>
+<details class="qa"><summary>Показать решение</summary><div><code>MCO1 = 00</code>, <code>MCO1PRE = 000</code>.</div></details></li><li>
+<strong>Среднее.</strong> Добавьте функцию <code>clock_init_100()</code> на 100 МГц. Сколько нужно тактов ожидания и какой делитель APB1?
+<details class="qa"><summary>Показать решение</summary><div>Например, M = 8, N = 100, P = 2; 3 такта ожидания; APB1 / 4 = 25 МГц (при делителе 2 вышло бы 50, это выше предела 45); APB2 / 2 = 50 МГц.</div></details></li><li>
+<strong>Сложное.</strong> Меняйте частоту с 84 на 180 МГц по нажатию кнопки. Не забудьте заново вызвать <code>SysTick_Config</code> и <code>uart_init</code>.
+<details class="qa"><summary>Показать решение</summary><div>Перед сменой дождитесь флага <code>TC</code> в <code>USART2-&gt;SR</code>, чтобы последний символ ушёл целиком.</div></details></li></ol>
+
 <h3 id="razbor-slozhnogo-uprazhneniya-smena-chastoty-na-hodu">Разбор сложного упражнения: смена частоты на ходу<a aria-label="Ссылка на раздел" class="hl" href="#razbor-slozhnogo-uprazhneniya-smena-chastoty-na-hodu">#</a></h3>
-<p>Главное здесь не сама частота, а то, что от неё зависит. Перед сменой надо дождаться конца передачи, после смены заново настроить всё, что считает время.</p>
+<p>Главное здесь не сама частота, а то, что от неё зависит. Перед сменой надо дождаться конца передачи, после смены заново настроить всё, что считает время.</p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">set_clock</span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">fast</span><span class="y-p">)</span>
 <span class="y-p">{</span>
 <span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">((</span><span class="y-n">USART2</span><span class="y-o">-&gt;</span><span class="y-n">SR</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">USART_SR_TC</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0u</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w">     </span><span class="y-cm">/* последний символ ушёл */</span>
@@ -376,18 +377,18 @@ PCLK2  = 90000000 Hz</code></pre></div>
 <span class="y-w">    </span><span class="y-n">uart_init</span><span class="y-p">(</span><span class="y-n">clock_pclk1</span><span class="y-p">(),</span><span class="y-w"> </span><span class="y-mi">115200u</span><span class="y-p">);</span><span class="y-w">               </span><span class="y-cm">/* новый BRR             */</span>
 <span class="y-w">    </span><span class="y-n">SysTick_Config</span><span class="y-p">(</span><span class="y-n">clock_hclk</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">1000u</span><span class="y-p">);</span><span class="y-w">            </span><span class="y-cm">/* снова ровно 1 мс      */</span>
 <span class="y-p">}</span></code></pre></div>
-<p>Мы проверили переходы 84, 180 и снова 84 в симуляторе. Напечаталось:</p>
+<p>Мы проверили переходы 84, 180 и снова 84 в симуляторе. Напечаталось:</p>
 <div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>SYSCLK = 84000000
 SYSCLK = 180000000
 SYSCLK = 84000000</code></pre></div>
 <p>Так делают приборы на батарейке: тихая работа на низкой частоте, рывок на высокой, когда есть что считать.</p>
 <h2 id="10-chastye-oshibki">10. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#10-chastye-oshibki">#</a></h2>
-<div class="tw"><table><thead><tr><th>Код или симптом</th><th>Что случилось</th><th>Что проверить</th></tr></thead><tbody><tr><td><code>Clock status: 1</code></td><td>PLL не запустилась</td><td>M, N, P в допустимых пределах</td></tr><tr><td><code>Clock status: 2</code></td><td>Over-drive не включился</td><td>Тактирование PWR, питание выше 2,1 В</td></tr><tr><td>HardFault сразу после переключения</td><td>Мало тактов ожидания Flash</td><td>Таблица 5 в RM0390</td></tr><tr><td>Мусор в терминале</td><td>В <code>uart_init</code> передана не та шина</td><td>USART2 на PCLK1, USART1 на PCLK2</td></tr><tr><td><code>SW</code> изменился, а частота нет</td><td>Не дождались <code>SWS</code></td><td>Шаг 6</td></tr><tr><td>Отладчик теряет связь на 180 МГц</td><td>Слабый контакт или длинный провод</td><td>Снизить <em>Frequency</em> в настройках отладчика</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Код или симптом</th><th>Что случилось</th><th>Что проверить</th></tr></thead><tbody><tr><td><code>Clock status: 1</code></td><td>PLL не запустилась</td><td>M, N, P в допустимых пределах</td></tr><tr><td><code>Clock status: 2</code></td><td>Over-drive не включился</td><td>Тактирование PWR, питание выше 2,1 В</td></tr><tr><td>HardFault сразу после переключения</td><td>Мало тактов ожидания Flash</td><td>Таблица 5 в RM0390</td></tr><tr><td>Мусор в терминале</td><td>В <code>uart_init</code> передана не та шина</td><td>USART2 на PCLK1, USART1 на PCLK2</td></tr><tr><td><code>SW</code> изменился, а частота нет</td><td>Не дождались <code>SWS</code></td><td>Шаг 6</td></tr><tr><td>Отладчик теряет связь на 180 МГц</td><td>Слабый контакт или длинный провод</td><td>Снизить <em>Frequency</em> в настройках отладчика</td></tr></tbody></table></div>
 <h2 id="11-istochniki">11. Источники<a aria-label="Ссылка на раздел" class="hl" href="#11-istochniki">#</a></h2>
 <ul><li>
 ST, RM0390 Rev 9: разделы 3.4.1, 3.8.1, 5.1.3, 5.4, 6.2.10, 6.3.1–6.3.3, 25.6.3
 </li><li>
-ST, UM1724 Rev 17: разделы 7.9 и 7.10
+ST, UM1724 Rev 17: разделы 7.9 и 7.10
 </li><li>
 ST, UM1718 Rev 51: раздел 4.10
 </li><li>
@@ -403,6 +404,6 @@ ST, UM1718 Rev 51: раздел 4.10
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?8f72f9eb"></script>
+<script src="../assets/site.js?7bdd9964"></script>
 </body>
 </html>

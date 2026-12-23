@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>11.8 Осциллограф, часть 2: пульсации, редкий сбой, дребезг, фронты I2C · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
-<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
-<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?7bdd9964">
+<link rel="stylesheet" href="../assets/web.css?7bdd9964">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="11.8 Осциллограф, часть 2: пульсации, редкий сбой, дребезг, фронты I2C">
 <a class="skip" href="#main">К содержанию</a>
@@ -18,80 +19,80 @@
 <button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
 </header>
 <div class="lay">
-<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
-<a class="mod" href="index.html">11 Измерения и ремонт</a><p>Уровень 1: основы</p><ol><li data-l="m11/1.html"><a href="../m11/1.html"><span>11.1</span>Безопасность и мультиметр: напряжение, сопротивление, прозвонка, ток</a></li><li data-l="m11/2.html"><a href="../m11/2.html"><span>11.2</span>Лабораторный блок питания: напряжение, ограничение тока, первое включение</a></li><li data-l="m11/3.html"><a href="../m11/3.html"><span>11.3</span>Проверка деталей, часть 1: резистор, конденсатор, катушка, предохранитель, диод, светодиод</a></li><li data-l="m11/4.html"><a href="../m11/4.html"><span>11.4</span>Пайка: выводные детали, SMD, снятие детали</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m11/5.html"><a href="../m11/5.html"><span>11.5</span>Осциллограф, часть 1: щуп, масштаб, синхронизация, земля щупа</a></li><li data-l="m11/6.html"><a href="../m11/6.html"><span>11.6</span>Проверка деталей, часть 2: транзистор, стабилизатор, кварц, микросхема</a></li><li data-l="m11/7.html"><a href="../m11/7.html"><span>11.7</span>Логический анализатор: UART, I2C, SPI по байтам</a></li><li data-l="m11/8.html"><a href="../m11/8.html" aria-current="page"><span>11.8</span>Осциллограф, часть 2: пульсации, редкий сбой, дребезг, фронты I2C</a></li><li data-l="m11/9.html"><a href="../m11/9.html"><span>11.9</span>Поиск неисправности на плате: порядок по шагам</a></li><li class="soon"><div><span>11.12</span>Рабочее место инженера: защита от статики, генератор сигналов, электронная нагрузка, тепловизор, измеритель LCR</div></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m11/10.html"><a href="../m11/10.html"><span>11.10</span>Сложные поломки: скрытое замыкание, сбой раз в час, перегрев, малые токи</a></li><li data-l="m11/11.html"><a href="../m11/11.html"><span>11.11</span>Большая практика: десять поломок на одной плате</a></li></ol></div></details></aside>
+<aside class="side" aria-label="Уроки модуля" style="--n:5"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">11 Измерения и ремонт</a><p>Уровень 1: основы</p><ol><li data-l="m11/1.html"><a href="../m11/1.html"><span>11.1</span>Безопасность и мультиметр: напряжение, сопротивление, прозвонка, ток</a></li><li data-l="m11/2.html"><a href="../m11/2.html"><span>11.2</span>Лабораторный блок питания: напряжение, ограничение тока, первое включение</a></li><li data-l="m11/3.html"><a href="../m11/3.html"><span>11.3</span>Проверка деталей, часть 1: резистор, конденсатор, катушка, предохранитель, диод, светодиод</a></li><li data-l="m11/4.html"><a href="../m11/4.html"><span>11.4</span>Пайка: выводные детали, SMD, снятие детали</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m11/5.html"><a href="../m11/5.html"><span>11.5</span>Осциллограф, часть 1: щуп, масштаб, синхронизация, земля щупа</a></li><li data-l="m11/6.html"><a href="../m11/6.html"><span>11.6</span>Проверка деталей, часть 2: транзистор, стабилизатор, кварц, микросхема</a></li><li data-l="m11/7.html"><a href="../m11/7.html"><span>11.7</span>Логический анализатор: UART, I2C, SPI по байтам</a></li><li data-l="m11/8.html"><a href="../m11/8.html" aria-current="page"><span>11.8</span>Осциллограф, часть 2: пульсации, редкий сбой, дребезг, фронты I2C</a></li><li data-l="m11/9.html"><a href="../m11/9.html"><span>11.9</span>Поиск неисправности на плате: порядок по шагам</a></li><li data-l="m11/12.html"><a href="../m11/12.html"><span>11.12</span>Рабочее место инженера: статика, генератор сигналов, тепловизор, LCR</a></li><li data-l="m11/13.html"><a href="../m11/13.html"><span>11.13</span>Электронная нагрузка своими руками: проверяем блок питания и аккумулятор</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m11/10.html"><a href="../m11/10.html"><span>11.10</span>Сложные поломки: скрытое замыкание, сбой раз в час, перегрев, малые токи</a></li><li data-l="m11/11.html"><a href="../m11/11.html"><span>11.11</span>Большая практика: десять поломок на одной плате</a></li></ol></div></details></aside>
 <main id="main"><article>
-<header class="lh"><p class="crumb"><a href="index.html">Измерения и ремонт</a><span>11.8</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>15 мин чтения</span></p>
-<h1>Осциллограф, часть 2: пульсации, редкий сбой, дребезг, фронты I2C</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Урок <a href="../m11/5.html">11.5</a> (щуп, масштаб, синхронизация). Для раздела 5 полезен урок <a href="../m11/7.html">11.7</a></dd></div><div><dt>Что вы сможете сделать</dt><dd>Измерить шум питания без самообмана, поймать редкий импульс, посчитать дребезг кнопки, проверить подтяжки I2C</dd></div><div><dt>Что понадобится</dt><dd>Осциллограф с двумя каналами, два щупа, плата NUCLEO, кнопка, провода, по желанию датчик I2C</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE. Раздел 7: что меняется для G071RB и H743ZI2</dd></div><div><dt>Что проверено</dt><dd>Прошивка собрана для трёх плат. В симуляторе Renode на трёх платах проверен счётчик редких импульсов, на F446RE и H743ZI2 проверен подсчёт дребезга. Для G071RB подсчёт дребезга не проверен: симулятор не поддерживает её прерывания от ножек. На настоящих платах не запускалась</dd></div></dl></header>
+<header class="lh"><div class="crumb"><a href="index.html">Измерения и ремонт</a><span>11.8</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>чтение 15 мин</span><details class="rd"><summary aria-label="Размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>Осциллограф, часть 2: пульсации, редкий сбой, дребезг, фронты I2C</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Урок <a href="../m11/5.html">11.5</a> (щуп, масштаб, синхронизация). Для раздела 5 полезен урок <a href="../m11/7.html">11.7</a></dd></div><div><dt>Что вы сможете сделать</dt><dd>Измерить шум питания без самообмана, поймать редкий импульс, посчитать дребезг кнопки, проверить подтяжки I2C</dd></div><div><dt>Что понадобится</dt><dd>Осциллограф с двумя каналами, два щупа, плата NUCLEO, кнопка, провода, по желанию датчик I2C</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE. Раздел 7: что меняется для G071RB и H743ZI2</dd></div><div><dt>Что проверено</dt><dd>Прошивка собрана для трёх плат. В симуляторе Renode на трёх платах проверен счётчик редких импульсов, на F446RE и H743ZI2 проверен подсчёт дребезга. Для G071RB подсчёт дребезга не проверен: симулятор не поддерживает её прерывания от ножек. На настоящих платах не запускалась</dd></div></dl><div class="fls"><a class="bt" href="../files/kurs-11.8.zip" download>Скачать файлы урока</a><small>ZIP, 44 КБ</small><p>Внутри: <code>Прошивки</code>, <code>board.c</code>, <code>board.h</code>, <code>main.c</code>, <code>ПРОЧТИ.txt</code>. <span>Распаковывайте архивы в одну общую папку, например KURS на диске D: внутри те же пути, что в уроках.</span></p></div></header>
 <details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-chetyre-chastyh-zadachi">1. Четыре частых задачи</a></li><li class="l1"><a href="#2-pulsacii-pitaniya">2. Пульсации питания</a></li><li class="l2"><a href="#2-1-nastroyka">2.1. Настройка</a></li><li class="l2"><a href="#2-2-mnogo-eto-ili-malo">2.2. Много это или мало</a></li><li class="l2"><a href="#2-3-vklyuchenie-i-provaly">2.3. Включение и провалы</a></li><li class="l1"><a href="#3-proshivka-i-podklyuchenie">3. Прошивка и подключение</a></li><li class="l1"><a href="#4-redkiy-impuls">4. Редкий импульс</a></li><li class="l2"><a href="#4-1-kak-sdelan-sboy">4.1. Как сделан сбой</a></li><li class="l1"><a href="#5-drebezg-knopki">5. Дребезг кнопки</a></li><li class="l1"><a href="#6-fronty-i2c">6. Фронты I2C</a></li><li class="l2"><a href="#6-1-dekoder-v-oscillografe">6.1. Декодер в осциллографе</a></li><li class="l1"><a href="#7-drugie-platy">7. Другие платы</a></li><li class="l1"><a href="#8-praktika">8. Практика</a></li><li class="l1"><a href="#9-chastye-oshibki">9. Частые ошибки</a></li><li class="l1"><a href="#10-istochniki">10. Источники</a></li></ol></details>
 <h2 id="1-chetyre-chastyh-zadachi"><span id="b-s1"></span>1. Четыре частых задачи<a aria-label="Ссылка на раздел" class="hl" href="#1-chetyre-chastyh-zadachi">#</a></h2>
-<p>В уроке <a href="../m11/5.html">11.5</a> сигнал был ровный и повторялся. В жизни ищут другое: мелкую рябь на питании, один плохой импульс из тысяч, дрожание кнопки, слишком медленный фронт. Для каждой задачи своя настройка.</p>
-<p class="tcap">Таблица 11.8.1. Настройка под задачу</p>
+<p>В уроке <a href="../m11/5.html">11.5</a> сигнал был ровный и повторялся. В жизни ищут другое: мелкую рябь на питании, один плохой импульс из тысяч, дрожание кнопки, слишком медленный фронт. Для каждой задачи своя настройка.</p>
+<p class="tcap"><b>Таблица 11.8.1.</b> Настройка под задачу</p>
 <div class="tw"><table><thead><tr><th>Задача</th><th>Вход</th><th>Щуп</th><th>Синхронизация</th></tr></thead><tbody><tr><td>Рябь питания</td><td>AC</td><td>1X или 10X с пружинкой</td><td>Auto</td></tr><tr><td>Включение питания</td><td>DC</td><td>10X</td><td>Single, фронт, половина напряжения</td></tr><tr><td>Редкий импульс</td><td>DC</td><td>10X</td><td>Pulse (по длине), Normal</td></tr><tr><td>Дребезг кнопки</td><td>DC</td><td>10X</td><td>Single, спад</td></tr><tr><td>Фронты I2C</td><td>DC</td><td>10X</td><td>Edge, спад SDA</td></tr></tbody></table></div>
 <h2 id="2-pulsacii-pitaniya"><span id="b-s2"></span>2. Пульсации питания<a aria-label="Ссылка на раздел" class="hl" href="#2-pulsacii-pitaniya">#</a></h2>
-<p>Питание 3,3 В никогда не бывает идеально ровным. На нём есть <strong>пульсации</strong> от преобразователя и короткие провалы, когда микросхема резко берёт ток. Их размер обычно от единиц до десятков милливольт.</p>
+<p>Питание 3,3 В никогда не бывает идеально ровным. На нём есть <strong>пульсации</strong> от преобразователя и короткие провалы, когда микросхема резко берёт ток. Их размер обычно от единиц до десятков милливольт.</p>
 <h3 id="2-1-nastroyka">2.1. Настройка<a aria-label="Ссылка на раздел" class="hl" href="#2-1-nastroyka">#</a></h3>
 <ol><li>
-Вход <strong>AC</strong>: постоянные 3,3 В исчезнут, останется рябь.
+Вход <strong>AC</strong>: постоянные 3,3 В исчезнут, останется рябь.
 </li><li>
-Масштаб 10-20 мВ/клетка.
+Масштаб 10-20 мВ/клетка.
 </li><li>
-Включить ограничение полосы <strong>BW Limit 20 MHz</strong>. Оно убирает высокочастотный мусор и оставляет саму рябь.
+Включить ограничение полосы <strong>BW Limit 20 MHz</strong>. Оно убирает высокочастотный мусор и оставляет саму рябь.
 </li><li>
-Щуп ставить прямо на <strong>керамический конденсатор</strong> рядом с микросхемой.
+Щуп ставить прямо на <strong>керамический конденсатор</strong> рядом с микросхемой.
 </li><li>
 Вместо длинного зажима взять <strong>пружинку</strong> из комплекта щупа.
 </li></ol>
-<figure><img alt="Длинный провод земли сам создаёт помехи" decoding="async" height="673" loading="lazy" src="../img/53277b4dbb9bc0.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 11.8.1. Длинный провод земли сам создаёт помехи</figcaption></figure>
-<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему 1X здесь может быть лучше</p><p>Щуп 10X делит сигнал на 10, а собственный шум осциллографа остаётся. Рябь 5 мВ превращается в 0,5 мВ и тонет. Analog Devices в AN-1144 советует для слабых пульсаций щуп 1X или коаксиальный кабель. Минус 1X: быстрых выбросов он не покажет.</p></aside>
-<aside class="co co-check"><p class="co-t">Проверьте себя. Проверка на самообман</p><p>Не снимая пружинку с GND, поставьте на GND и остриё. Должна быть ровная линия. Всё, что вы видите сейчас, это шум самого измерения. Если он 15 мВ, то «пульсации 20 мВ» ничего не значат.</p></aside>
+<figure><img alt="Длинный провод земли сам создаёт помехи" decoding="async" height="673" loading="lazy" src="../img/53277b4dbb9bc0.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption><b>Рис. 11.8.1.</b> Длинный провод земли сам создаёт помехи</figcaption></figure>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему 1X здесь может быть лучше</p><p>Щуп 10X делит сигнал на 10, а собственный шум осциллографа остаётся. Рябь 5 мВ превращается в 0,5 мВ и тонет. Analog Devices в AN-1144 советует для слабых пульсаций щуп 1X или коаксиальный кабель. Минус 1X: быстрых выбросов он не покажет.</p></aside>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Проверка на самообман</p><p>Не снимая пружинку с GND, поставьте на GND и остриё. Должна быть ровная линия. Всё, что вы видите сейчас, это шум самого измерения. Если он 15 мВ, то «пульсации 20 мВ» ничего не значат.</p></aside>
 <h3 id="2-2-mnogo-eto-ili-malo">2.2. Много это или мало<a aria-label="Ссылка на раздел" class="hl" href="#2-2-mnogo-eto-ili-malo">#</a></h3>
-<p>Точного числа для всех нет: смотрите описание микросхемы. Грубый ориентир для цифровой схемы на 3,3 В:</p>
-<p class="tcap">Таблица 11.8.2. Оценка размаха, ориентир</p>
-<div class="tw"><table><thead><tr><th>Размах</th><th>Что думать</th></tr></thead><tbody><tr><td>До 30 мВ</td><td>Обычно хорошо</td></tr><tr><td>30-100 мВ</td><td>Для цифры часто терпимо, для АЦП и радио плохо</td></tr><tr><td>Больше 100 мВ</td><td>Искать причину: конденсаторы, перегрузка, длинные провода</td></tr></tbody></table></div>
+<p>Точного числа для всех нет: смотрите описание микросхемы. Грубый ориентир для цифровой схемы на 3,3 В:</p>
+<p class="tcap"><b>Таблица 11.8.2.</b> Оценка размаха, ориентир</p>
+<div class="tw"><table><thead><tr><th>Размах</th><th>Что думать</th></tr></thead><tbody><tr><td>До 30 мВ</td><td>Обычно хорошо</td></tr><tr><td>30-100 мВ</td><td>Для цифры часто терпимо, для АЦП и радио плохо</td></tr><tr><td>Больше 100 мВ</td><td>Искать причину: конденсаторы, перегрузка, длинные провода</td></tr></tbody></table></div>
 <p>Посмотрите ещё на частоту ряби:</p>
 <ul><li>
-<strong>100 Гц</strong>: сетевой блок питания, высох входной конденсатор.
+<strong>100 Гц</strong>: сетевой блок питания, высох входной конденсатор.
 </li><li>
 <strong>Сотни кГц, несколько МГц</strong>: импульсный преобразователь.
 </li><li>
-<strong>Совпадает с работой программы</strong>: нагрузка, например Wi-Fi или мотор.
+<strong>Совпадает с работой программы</strong>: нагрузка, например Wi-Fi или мотор.
 </li></ul>
-<h3 id="2-3-vklyuchenie-i-provaly">2.3. Включение и провалы<a aria-label="Ссылка на раздел" class="hl" href="#2-3-vklyuchenie-i-provaly">#</a></h3>
-<p>Иногда плата сбрасывается в момент включения мотора или передачи по Wi-Fi. Мультиметр покажет 3,3 В: провал длится доли миллисекунды.</p>
+<h3 id="2-3-vklyuchenie-i-provaly">2.3. Включение и провалы<a aria-label="Ссылка на раздел" class="hl" href="#2-3-vklyuchenie-i-provaly">#</a></h3>
+<p>Иногда плата сбрасывается в момент включения мотора или передачи по Wi-Fi. Мультиметр покажет 3,3 В: провал длится доли миллисекунды.</p>
 <ol><li>
-Вход <strong>DC</strong>, 1 В/клетка, 1 мс/клетка.
+Вход <strong>DC</strong>, 1 В/клетка, 1 мс/клетка.
 </li><li>
-Синхронизация: <strong>спад</strong>, уровень <strong>3,0 В</strong>, режим <strong>Single</strong>.
+Синхронизация: <strong>спад</strong>, уровень <strong>3,0 В</strong>, режим <strong>Single</strong>.
 </li><li>
-Нажать <strong>SINGLE</strong> и включить нагрузку.
+Нажать <strong>SINGLE</strong> и включить нагрузку.
 </li><li>
-Если картинка появилась, питание опускалось ниже 3,0 В. Измерить глубину и длину курсорами.
+Если картинка появилась, питание опускалось ниже 3,0 В. Измерить глубину и длину курсорами.
 </li></ol>
-<p>Чтобы увидеть включение, поставьте <strong>фронт</strong> и уровень 1,6 В. Хорошее питание растёт плавно, без ступенек и без выброса заметно выше 3,3 В.</p>
-<figure id="p-1c1cd124"><img alt="Курсоры: разность напряжений ΔV" decoding="async" height="480" loading="lazy" src="../img/1c1cd12491f52a.webp" style="max-width:min(100%,498px)" width="800"/><figcaption>Рис. 11.8.2. Курсоры: разность напряжений ΔV<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">SparkFun, How to Use an Oscilloscope</a>, CC BY-SA 4.0</figcaption></figure>
-<h2 id="3-proshivka-i-podklyuchenie"><span id="b-s6"></span>3. Прошивка и подключение<a aria-label="Ссылка на раздел" class="hl" href="#3-proshivka-i-podklyuchenie">#</a></h2>
-<p>Прошивка <code>glitch_demo</code> даёт материал для разделов 4 и 5: на D12 сигнал 1 кГц, где раз в две секунды один импульс испорчен, а на D7 подключается ваша кнопка.</p>
-<figure><img alt="Подключение кнопки и двух щупов" decoding="async" height="703" loading="lazy" src="../img/0e4ad5091026da.webp" style="max-width:min(100%,634px)" width="1786"/><figcaption>Рис. 11.8.3. Подключение кнопки и двух щупов</figcaption></figure>
-<p class="tcap">Таблица 11.8.3. Соединения</p>
+<p>Чтобы увидеть включение, поставьте <strong>фронт</strong> и уровень 1,6 В. Хорошее питание растёт плавно, без ступенек и без выброса заметно выше 3,3 В.</p>
+<figure id="p-1c1cd124"><img alt="Курсоры: разность напряжений ΔV" decoding="async" height="480" loading="lazy" src="../img/1c1cd12491f52a.webp" style="max-width:min(100%,498px)" width="800"/><figcaption><b>Рис. 11.8.2.</b> Курсоры: разность напряжений ΔV<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope" rel="noopener noreferrer" target="_blank">SparkFun, How to Use an Oscilloscope</a>, CC BY-SA 4.0</figcaption></figure>
+<h2 id="3-proshivka-i-podklyuchenie"><span id="b-s6"></span>3. Прошивка и подключение<a aria-label="Ссылка на раздел" class="hl" href="#3-proshivka-i-podklyuchenie">#</a></h2>
+<p>Прошивка <code>glitch_demo</code> даёт материал для разделов 4 и 5: на D12 сигнал 1 кГц, где раз в две секунды один импульс испорчен, а на D7 подключается ваша кнопка.</p>
+<figure><img alt="Подключение кнопки и двух щупов" decoding="async" height="703" loading="lazy" src="../img/0e4ad5091026da.webp" style="max-width:min(100%,634px)" width="1786"/><figcaption><b>Рис. 11.8.3.</b> Подключение кнопки и двух щупов</figcaption></figure>
+<p class="tcap"><b>Таблица 11.8.3.</b> Соединения</p>
 <div class="tw"><table><thead><tr><th>Что</th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Канал 1, остриё</td><td>D12 (PA6)</td><td>D12 (PA6)</td><td>D12 (PA6)</td></tr><tr><td>Канал 2, остриё, и один контакт кнопки</td><td>D7 (PA8)</td><td>D7 (PA8)</td><td>D7 (PG12)</td></tr><tr><td>Другой контакт кнопки и оба зажима земли</td><td>GND</td><td>GND</td><td>GND</td></tr></tbody></table></div>
-<p>Резистор кнопке не нужен: внутренняя подтяжка держит D7 на 3,3 В, а кнопка замыкает на GND. Синяя кнопка B1 на плате для опыта не подходит, её дребезг может сглаживать конденсатор.</p>
+<p>Резистор кнопке не нужен: внутренняя подтяжка держит D7 на 3,3 В, а кнопка замыкает на GND. Синяя кнопка B1 на плате для опыта не подходит, её дребезг может сглаживать конденсатор.</p>
 <h2 id="4-redkiy-impuls"><span id="b-s7"></span>4. Редкий импульс<a aria-label="Ссылка на раздел" class="hl" href="#4-redkiy-impuls">#</a></h2>
-<p>Каждый импульс на D12 длится 500 мкс. Один из 2000 длится всего 10 мкс. С обычной синхронизацией вы его почти не увидите: экран занят правильными импульсами.</p>
-<figure><img alt="Синхронизация по фронту и по длине импульса" decoding="async" height="636" loading="lazy" src="../img/ea450838aaf0a7.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 11.8.4. Синхронизация по фронту и по длине импульса</figcaption></figure>
+<p>Каждый импульс на D12 длится 500 мкс. Один из 2000 длится всего 10 мкс. С обычной синхронизацией вы его почти не увидите: экран занят правильными импульсами.</p>
+<figure><img alt="Синхронизация по фронту и по длине импульса" decoding="async" height="636" loading="lazy" src="../img/ea450838aaf0a7.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption><b>Рис. 11.8.4.</b> Синхронизация по фронту и по длине импульса</figcaption></figure>
 <ol><li>
-Канал 1: DC, 1 В/клетка, 200 мкс/клетка.
+Канал 1: DC, 1 В/клетка, 200 мкс/клетка.
 </li><li>
-TRIGGER, тип <strong>Pulse</strong> (у некоторых фирм Pulse Width или Glitch).
+TRIGGER, тип <strong>Pulse</strong> (у некоторых фирм Pulse Width или Glitch).
 </li><li>
-Полярность положительная, условие <strong>меньше 100 мкс</strong>, уровень 1,6 В.
+Полярность положительная, условие <strong>меньше 100 мкс</strong>, уровень 1,6 В.
 </li><li>
 Режим <strong>Normal</strong>.
 </li><li>
-Примерно раз в две секунды картинка обновляется, в центре стоит короткий импульс.
+Примерно раз в две секунды картинка обновляется, в центре стоит короткий импульс.
 </li></ol>
-<p>В терминале (115200) в этот же момент появляется <code>rare pulse #1</code>, <code>#2</code> и так далее. Так можно убедиться, что вы поймали именно его.</p>
-<aside class="co co-tip"><p class="co-t">Совет. Нет синхронизации по длине</p><p>Включите <strong>послесвечение</strong> (DISPLAY, Persist, бесконечно) и подождите минуту. Обычные импульсы лягут друг на друга, а редкий останется отдельной линией.</p></aside>
+<p>В терминале (115200) в этот же момент появляется <code>rare pulse #1</code>, <code>#2</code> и так далее. Так можно убедиться, что вы поймали именно его.</p>
+<aside class="co co-tip"><p class="co-t">Совет. Нет синхронизации по длине</p><p>Включите <strong>послесвечение</strong> (DISPLAY, Persist, бесконечно) и подождите минуту. Обычные импульсы лягут друг на друга, а редкий останется отдельной линией.</p></aside>
 <h3 id="4-1-kak-sdelan-sboy">4.1. Как сделан сбой<a aria-label="Ссылка на раздел" class="hl" href="#4-1-kak-sdelan-sboy">#</a></h3>
 <div class="code"><div class="code-h"><span>board.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">TIM3_IRQHandler</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
 <span class="y-p">{</span>
@@ -106,22 +107,22 @@ TRIGGER, тип <strong>Pulse</strong> (у некоторых фирм Pulse Wid
 <span class="y-w">        </span><span class="y-n">TIM3</span><span class="y-o">-&gt;</span><span class="y-n">CCR1</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">normal_ccr</span><span class="y-p">;</span>
 <span class="y-w">    </span><span class="y-p">}</span>
 <span class="y-p">}</span></code></pre></div>
-<p>Прерывание приходит раз в период и задаёт длину <strong>следующего</strong> импульса. Новое число таймер берёт только на границе периода: это режим preload. Без него импульс мог бы испортиться посередине. Кстати, настоящие редкие сбои часто появляются именно так.</p>
+<p>Прерывание приходит раз в период и задаёт длину <strong>следующего</strong> импульса. Новое число таймер берёт только на границе периода: это режим preload. Без него импульс мог бы испортиться посередине. Кстати, настоящие редкие сбои часто появляются именно так.</p>
 <h2 id="5-drebezg-knopki"><span id="b-s9"></span>5. Дребезг кнопки<a aria-label="Ссылка на раздел" class="hl" href="#5-drebezg-knopki">#</a></h2>
 <p>Металлический контакт при нажатии несколько раз подпрыгивает. Для человека нажатие одно, для микроконтроллера их пять.</p>
-<figure><img alt="Одно нажатие, увиденное вблизи" decoding="async" height="618" loading="lazy" src="../img/1f411ec9206143.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 11.8.5. Одно нажатие, увиденное вблизи</figcaption></figure>
+<figure><img alt="Одно нажатие, увиденное вблизи" decoding="async" height="618" loading="lazy" src="../img/1f411ec9206143.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption><b>Рис. 11.8.5.</b> Одно нажатие, увиденное вблизи</figcaption></figure>
 <ol><li>
-Канал 2: DC, 1 В/клетка, 500 мкс/клетка.
+Канал 2: DC, 1 В/клетка, 500 мкс/клетка.
 </li><li>
-Синхронизация: CH2, <strong>спад</strong>, 1,6 В, режим <strong>Single</strong>.
+Синхронизация: CH2, <strong>спад</strong>, 1,6 В, режим <strong>Single</strong>.
 </li><li>
 Нажать <strong>SINGLE</strong> на приборе, потом кнопку.
 </li><li>
 Измерить курсорами время от первого спада до последнего.
 </li><li>
-Повторить 10 раз и записать <strong>самое большое</strong> время.
+Повторить 10 раз и записать <strong>самое большое</strong> время.
 </li></ol>
-<p>В терминале программа считает сама:</p>
+<p>В терминале программа считает сама:</p>
 <div class="code"><div class="code-h"><span>Пример из симулятора</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>pressed   edges: 5
 released  edges: 3</code></pre></div>
 <p>Пять переключений вместо одного: без защиты счётчик нажатий ошибся бы.</p>
@@ -131,64 +132,56 @@ released  edges: 3</code></pre></div>
 <span class="y-w">    </span><span class="y-n">level</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-p">;</span>
 <span class="y-w">    </span><span class="y-n">reported_edges</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">edges</span><span class="y-p">;</span>
 <span class="y-p">}</span></code></pre></div>
-<p>Идея простая: прерывание только запоминает время последнего переключения. Нажатие засчитывается, когда <strong>20 мс</strong> всё спокойно. Ваше измерение покажет, хватает ли этого: пауза должна быть в несколько раз больше самого долгого дребезга.</p>
+<p>Идея простая: прерывание только запоминает время последнего переключения. Нажатие засчитывается, когда <strong>20 мс</strong> всё спокойно. Ваше измерение покажет, хватает ли этого: пауза должна быть в несколько раз больше самого долгого дребезга.</p>
 <p>Попробуйте ещё нажимать медленно, сбоку, старой кнопкой. Числа будут сильно отличаться. По одному удачному нажатию паузу не выбирают.</p>
 <h2 id="6-fronty-i2c"><span id="b-s10"></span>6. Фронты I2C<a aria-label="Ссылка на раздел" class="hl" href="#6-fronty-i2c">#</a></h2>
-<p>У I2C линию вниз тянет микросхема, а вверх только <strong>резистор подтяжки</strong>. Он заряжает ёмкость проводов, поэтому фронт получается плавным.</p>
-<figure><img alt="Чем больше резистор, тем медленнее фронт" decoding="async" height="703" loading="lazy" src="../img/e42c2609107070.webp" style="max-width:min(100%,680px)" width="1786"/><figcaption>Рис. 11.8.6. Чем больше резистор, тем медленнее фронт</figcaption></figure>
-<p>Время от 30 % до 70 % считается так:</p>
+<p>У I2C линию вниз тянет микросхема, а вверх только <strong>резистор подтяжки</strong>. Он заряжает ёмкость проводов, поэтому фронт получается плавным.</p>
+<figure><img alt="Чем больше резистор, тем медленнее фронт" decoding="async" height="703" loading="lazy" src="../img/e42c2609107070.webp" style="max-width:min(100%,680px)" width="1786"/><figcaption><b>Рис. 11.8.6.</b> Чем больше резистор, тем медленнее фронт</figcaption></figure>
+<p>Время от 30 % до 70 % считается так:</p>
 <p><strong>t = 0,85 × R × C</strong></p>
-<p>Для 4,7 кОм и 100 пФ: 0,85 × 4700 × 100·10⁻¹² = 0,4 мкс.</p>
-<p class="tcap">Таблица 11.8.4. Сколько разрешено по стандарту I2C</p>
-<div class="tw"><table><thead><tr><th>Режим</th><th>Не больше</th><th>Какая подтяжка подходит при 100 пФ</th></tr></thead><tbody><tr><td>Standard, 100 кГц</td><td>1000 нс</td><td>10 кОм уже почти на пределе</td></tr><tr><td>Fast, 400 кГц</td><td>300 нс</td><td>2,2 кОм подходит, 4,7 кОм нет</td></tr></tbody></table></div>
+<p>Для 4,7 кОм и 100 пФ: 0,85 × 4700 × 100·10⁻¹² = 0,4 мкс.</p>
+<p class="tcap"><b>Таблица 11.8.4.</b> Сколько разрешено по стандарту I2C</p>
+<div class="tw"><table><thead><tr><th>Режим</th><th>Не больше</th><th>Какая подтяжка подходит при 100 пФ</th></tr></thead><tbody><tr><td>Standard, 100 кГц</td><td>1000 нс</td><td>10 кОм уже почти на пределе</td></tr><tr><td>Fast, 400 кГц</td><td>300 нс</td><td>2,2 кОм подходит, 4,7 кОм нет</td></tr></tbody></table></div>
 <p><strong>Как измерить:</strong></p>
 <ol><li>
-Плата с датчиком и любая программа из уроков I2C, например <code>bus_demo</code> из урока <a href="../m11/7.html">11.7</a>.
+Плата с датчиком и любая программа из уроков I2C, например <code>bus_demo</code> из урока <a href="../m11/7.html">11.7</a>.
 </li><li>
 Канал 1 на SCL, щуп только <strong>10X</strong>: ёмкость щупа 1X сама замедлит фронт.
 </li><li>
-1 В/клетка, 1 мкс/клетка, синхронизация по фронту.
+1 В/клетка, 1 мкс/клетка, синхронизация по фронту.
 </li><li>
-Измерить время от 1,0 В до 2,3 В (30 % и 70 % от 3,3 В).
+Измерить время от 1,0 В до 2,3 В (30 % и 70 % от 3,3 В).
 </li></ol>
-<p class="tcap">Таблица 11.8.5. Что видно и что делать</p>
-<div class="tw"><table><thead><tr><th>Картина</th><th>Причина</th><th>Решение</th></tr></thead><tbody><tr><td>Пила, до 3,3 В не доходит</td><td>Подтяжка слабая, провода длинные</td><td>4,7 или 2,2 кОм, провода короче</td></tr><tr><td>Ноль не ниже 0,4 В</td><td>Подтяжка слишком сильная</td><td>Увеличить резистор</td></tr><tr><td>Ступенька на спаде</td><td>Две микросхемы тянут одновременно</td><td>Часто нормально: момент ACK</td></tr><tr><td>Короткие иголки на SDA при фронте SCL</td><td>Наводка между проводами</td><td>Развести провода, добавить GND между ними</td></tr></tbody></table></div>
-<aside class="co co-warn"><p class="co-t">Осторожно. Несколько модулей</p><p>На каждом модуле обычно свои подтяжки, и они складываются параллельно. Четыре модуля по 4,7 кОм дают 1,2 кОм, это 2,8 мА. Стандарт рассчитан на 3 мА, дальше ноль перестаёт быть нулём.</p></aside>
-<h3 id="6-1-dekoder-v-oscillografe">6.1. Декодер в осциллографе<a aria-label="Ссылка на раздел" class="hl" href="#6-1-dekoder-v-oscillografe">#</a></h3>
-<p>Многие осциллографы умеют сами подписывать байты: кнопка <strong>DECODE</strong> или <strong>BUS</strong>, протокол I2C, указать каналы и уровень 1,6 В. Удобно тем, что байт и форма видны вместе. Для длинной записи всё равно лучше анализатор из урока <a href="../m11/7.html">11.7</a>.</p>
+<p class="tcap"><b>Таблица 11.8.5.</b> Что видно и что делать</p>
+<div class="tw"><table><thead><tr><th>Картина</th><th>Причина</th><th>Решение</th></tr></thead><tbody><tr><td>Пила, до 3,3 В не доходит</td><td>Подтяжка слабая, провода длинные</td><td>4,7 или 2,2 кОм, провода короче</td></tr><tr><td>Ноль не ниже 0,4 В</td><td>Подтяжка слишком сильная</td><td>Увеличить резистор</td></tr><tr><td>Ступенька на спаде</td><td>Две микросхемы тянут одновременно</td><td>Часто нормально: момент ACK</td></tr><tr><td>Короткие иголки на SDA при фронте SCL</td><td>Наводка между проводами</td><td>Развести провода, добавить GND между ними</td></tr></tbody></table></div>
+<aside class="co co-warn"><p class="co-t">Осторожно. Несколько модулей</p><p>На каждом модуле обычно свои подтяжки, и они складываются параллельно. Четыре модуля по 4,7 кОм дают 1,2 кОм, это 2,8 мА. Стандарт рассчитан на 3 мА, дальше ноль перестаёт быть нулём.</p></aside>
+<h3 id="6-1-dekoder-v-oscillografe">6.1. Декодер в осциллографе<a aria-label="Ссылка на раздел" class="hl" href="#6-1-dekoder-v-oscillografe">#</a></h3>
+<p>Многие осциллографы умеют сами подписывать байты: кнопка <strong>DECODE</strong> или <strong>BUS</strong>, протокол I2C, указать каналы и уровень 1,6 В. Удобно тем, что байт и форма видны вместе. Для длинной записи всё равно лучше анализатор из урока <a href="../m11/7.html">11.7</a>.</p>
 <h2 id="7-drugie-platy"><span id="b-s12"></span>7. Другие платы<a aria-label="Ссылка на раздел" class="hl" href="#7-drugie-platy">#</a></h2>
 <ul><li>
-<strong>G071RB:</strong> D7 = PA8. В прошивке отключена её вторая роль, контакт USB-C. Прерывание называется <code>EXTI4_15</code>, а фронт и спад приходят в две разные функции HAL.
+<strong>G071RB:</strong> D7 = PA8. В прошивке отключена её вторая роль, контакт USB-C. Прерывание называется <code>EXTI4_15</code>, а фронт и спад приходят в две разные функции HAL.
 </li><li>
-<strong>H743ZI2:</strong> D7 = PG12, прерывание <code>EXTI15_10</code>. Таймер считает с частотой 64 МГц.
+<strong>H743ZI2:</strong> D7 = PG12, прерывание <code>EXTI15_10</code>. Таймер считает с частотой 64 МГц.
 </li></ul>
 <h2 id="8-praktika"><span id="b-s13"></span>8. Практика<a aria-label="Ссылка на раздел" class="hl" href="#8-praktika">#</a></h2>
-<aside class="co co-task"><p class="co-t">Задание. Номер 1. Шум питания</p><p>Измерьте размах ряби 3V3 длинной землёй и пружинкой. Затем остриё на GND. Запишите три числа.</p></aside>
-<aside class="co co-task"><p class="co-t">Задание. Номер 2. Поймать сбой</p><p>Поймайте короткий импульс на D12 и измерьте его длину. Сравните номер с терминалом.</p></aside>
-<aside class="co co-task"><p class="co-t">Задание. Номер 3. Паспорт кнопки</p><p>Десять нажатий: длина дребезга по осциллографу, число <code>edges</code> по терминалу. Какую паузу вы выберете?</p></aside>
-<details class="answer"><summary>Ответ. К заданиям 1-3</summary><div><p><strong>1.</strong> С длинной землёй число больше, иногда в разы. Третье число: шум измерения, меньше него измерить нельзя.</p>
-<p><strong>2.</strong> Около 10 мкс.</p>
-<p><strong>3.</strong> Пауза в 3-5 раз больше худшего случая. Для большинства маленьких кнопок хватает 10-20 мс, но решает ваше измерение.</p></div></details>
+<aside class="co co-task"><p class="co-t">Задание 1. Шум питания</p><p>Измерьте размах ряби 3V3 длинной землёй и пружинкой. Затем остриё на GND. Запишите три числа.</p><details class="qa"><summary>Показать решение</summary><div>С длинной землёй число больше, иногда в разы. Третье число: шум измерения, меньше него измерить нельзя.</div></details></aside>
+<aside class="co co-task"><p class="co-t">Задание 2. Поймать сбой</p><p>Поймайте короткий импульс на D12 и измерьте его длину. Сравните номер с терминалом.</p><details class="qa"><summary>Показать решение</summary><div>Около 10 мкс.</div></details></aside>
+<aside class="co co-task"><p class="co-t">Задание 3. Паспорт кнопки</p><p>Десять нажатий: длина дребезга по осциллографу, число <code>edges</code> по терминалу. Какую паузу вы выберете?</p><details class="qa"><summary>Показать решение</summary><div>Пауза в 3-5 раз больше худшего случая. Для большинства маленьких кнопок хватает 10-20 мс, но решает ваше измерение.</div></details></aside>
+
 <h2 id="9-chastye-oshibki"><span id="b-s14"></span>9. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#9-chastye-oshibki">#</a></h2>
-<p class="tcap">Таблица 11.8.6. Ошибка, признак, что делать</p>
-<div class="tw"><table><thead><tr><th>Ошибка</th><th>Что видно</th><th>Что делать</th></tr></thead><tbody><tr><td>Рябь меряют длинной землёй</td><td>100 мВ «пульсаций»</td><td>Пружинка, 20 МГц</td></tr><tr><td>Провал ищут в режиме AC</td><td>Уровень неизвестен</td><td>DC, спад, 3,0 В</td></tr><tr><td>Single уже сработал раньше</td><td>Старая картинка</td><td>Нажать SINGLE перед опытом</td></tr><tr><td>Редкий импульс при медленной развёртке</td><td>Не виден совсем</td><td>Pulse или Persist, быстрее развёртка</td></tr><tr><td>Фронт I2C щупом 1X</td><td>Хуже, чем на самом деле</td><td>10X</td></tr><tr><td>Поймали один случай и сделали вывод</td><td>Завтра иначе</td><td>Повторить 10 раз</td></tr></tbody></table></div>
-<aside class="co co-check"><p class="co-t">Проверьте себя. Три вопроса</p><ol><li>
-Остриё и земля щупа стоят на GND, на экране 12 мВ. На питании 14 мВ. Какие пульсации у питания?
-</li><li>
-Плата сбрасывается при включении мотора. Какой уровень и режим поставить?
-</li><li>
-I2C на 400 кГц, фронт 0,7 мкс. Что изменить?
-</li></ol></aside>
-<details class="answer"><summary>Ответ. К трём вопросам</summary><div><ol><li>
-Неизвестно: почти всё это шум измерения. Нужны пружинка и ограничение полосы.
-</li><li>
-DC, спад, 3,0 В, Single.
-</li><li>
-Уменьшить подтяжку и укоротить провода либо перейти на 100 кГц: для него 0,7 мкс допустимо.
-</li></ol></div></details>
+<p class="tcap"><b>Таблица 11.8.6.</b> Ошибка, признак, что делать</p>
+<div class="tw"><table><thead><tr><th>Ошибка</th><th>Что видно</th><th>Что делать</th></tr></thead><tbody><tr><td>Рябь меряют длинной землёй</td><td>100 мВ «пульсаций»</td><td>Пружинка, 20 МГц</td></tr><tr><td>Провал ищут в режиме AC</td><td>Уровень неизвестен</td><td>DC, спад, 3,0 В</td></tr><tr><td>Single уже сработал раньше</td><td>Старая картинка</td><td>Нажать SINGLE перед опытом</td></tr><tr><td>Редкий импульс при медленной развёртке</td><td>Не виден совсем</td><td>Pulse или Persist, быстрее развёртка</td></tr><tr><td>Фронт I2C щупом 1X</td><td>Хуже, чем на самом деле</td><td>10X</td></tr><tr><td>Поймали один случай и сделали вывод</td><td>Завтра иначе</td><td>Повторить 10 раз</td></tr></tbody></table></div>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Три вопроса</p><div class="qz" data-q="m11/8-1" data-t="self" data-v="e8fe39"><ol><li class="q">
+Остриё и земля щупа стоят на GND, на экране 12 мВ. На питании 14 мВ. Какие пульсации у питания?
+<details class="qa"><summary>Показать ответ</summary><div>Неизвестно: почти всё это шум измерения. Нужны пружинка и ограничение полосы.</div></details></li><li class="q">
+Плата сбрасывается при включении мотора. Какой уровень и режим поставить?
+<details class="qa"><summary>Показать ответ</summary><div>DC, спад, 3,0 В, Single.</div></details></li><li class="q">
+I2C на 400 кГц, фронт 0,7 мкс. Что изменить?
+<details class="qa"><summary>Показать ответ</summary><div>Уменьшить подтяжку и укоротить провода либо перейти на 100 кГц: для него 0,7 мкс допустимо.</div></details></li></ol></div></aside>
+
 <h2 id="10-istochniki"><span id="b-s15"></span>10. Источники<a aria-label="Ссылка на раздел" class="hl" href="#10-istochniki">#</a></h2>
 <ol><li>
-<a href="https://www.analog.com/en/resources/app-notes/an-1144.html" rel="noopener noreferrer" target="_blank">Analog Devices, AN-1144</a>: измерение пульсаций, 1X, 20 МГц, короткая земля
+<a href="https://www.analog.com/en/resources/app-notes/an-1144.html" rel="noopener noreferrer" target="_blank">Analog Devices, AN-1144</a>: измерение пульсаций, 1X, 20 МГц, короткая земля
 </li><li>
 <a href="https://blog.teledynelecroy.com/2021/07/how-to-test-noisy-power-supply-outputs.html" rel="noopener noreferrer" target="_blank">Teledyne LeCroy, How to Test Noisy Power Supply Outputs</a>
 </li><li>
@@ -198,7 +191,7 @@ DC, спад, 3,0 В, Single.
 </li><li>
 ST: <a href="https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM1724</a>, <a href="https://www.st.com/resource/en/user_manual/um2324-stm32-nucleo64-boards-mb1360-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM2324</a>, <a href="https://www.st.com/resource/en/user_manual/um2407-stm32h7-nucleo144-boards-mb1364-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM2407</a>: ножки плат
 </li></ol>
-<p>Границы в таблице пульсаций это учебный ориентир, а не норма из стандарта.</p>
+<p>Границы в таблице пульсаций это учебный ориентир, а не норма из стандарта.</p>
 <p><strong>Дальше:</strong> урок <a href="../m11/9.html">11.9</a>, поиск неисправности по шагам.</p>
 <footer class="lf"><button type="button" class="done" data-done="m11/8.html">Отметить пройденным</button>
 <p></p></footer>
@@ -210,6 +203,6 @@ ST: <a href="https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-bo
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?8f72f9eb"></script>
+<script src="../assets/site.js?7bdd9964"></script>
 </body>
 </html>

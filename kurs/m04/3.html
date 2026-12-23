@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>4.3 Очереди: как задачи передают друг другу данные · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
-<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
-<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?7bdd9964">
+<link rel="stylesheet" href="../assets/web.css?7bdd9964">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="4.3 Очереди: как задачи передают друг другу данные">
 <a class="skip" href="#main">К содержанию</a>
@@ -21,23 +22,23 @@
 <aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
 <a class="mod" href="index.html">04 FreeRTOS и Zephyr</a><p>Уровень 1: основы</p><ol><li data-l="m04/1.html"><a href="../m04/1.html"><span>4.1</span>Зачем нужна RTOS и первые две задачи FreeRTOS</a></li><li data-l="m04/2.html"><a href="../m04/2.html"><span>4.2</span>Планировщик, приоритеты и стек задачи</a></li><li data-l="m04/3.html"><a href="../m04/3.html" aria-current="page"><span>4.3</span>Очереди: как задачи передают друг другу данные</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m04/4.html"><a href="../m04/4.html"><span>4.4</span>Прерывания, семафоры и мьютексы</a></li><li data-l="m04/5.html"><a href="../m04/5.html"><span>4.5</span>Таймеры, группы событий, память и сторож</a></li><li data-l="m04/6.html"><a href="../m04/6.html"><span>4.6</span>Прибор на FreeRTOS: термометр с командами</a></li><li class="soon"><div><span>4.7</span>FreeRTOS на NUCLEO-G071RB и NUCLEO-H743ZI2</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>4.8</span>Ошибки FreeRTOS и как их искать</div></li><li class="soon"><div><span>4.9</span>Zephyr с нуля</div></li><li class="soon"><div><span>4.10</span>Тот же прибор на Zephyr и перенос между платами</div></li><li class="soon"><div><span>4.11</span>Какие ещё бывают RTOS и как выбрать</div></li></ol></div></details></aside>
 <main id="main"><article>
-<header class="lh"><p class="crumb"><a href="index.html">FreeRTOS и Zephyr</a><span>4.3</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>25 мин чтения</span></p>
-<h1>Очереди: как задачи передают друг другу данные</h1><p class="lead">Почему общая переменная и общий порт портят данные и как очередь решает обе проблемы</p><dl class="pass"><div><dt>Перед уроком</dt><dd>Уроки 1 и 2: вы создаёте задачи, выбираете приоритеты и измеряете стек</dd></div><div><dt>После урока</dt><dd>У вас работает журнал событий: одни задачи сообщают, что случилось, другая печатает, и ничего не путается</dd></div></dl></header>
-<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#chemu-vy-nauchites">Чему вы научитесь</a></li><li class="l1"><a href="#1-problema-pervaya-odin-port-na-dvoih">1. Проблема первая: один порт на двоих</a></li><li class="l1"><a href="#2-problema-vtoraya-porvannye-dannye">2. Проблема вторая: порванные данные</a></li><li class="l1"><a href="#3-chto-takoe-ochered">3. Что такое очередь</a></li><li class="l1"><a href="#4-proekt-zhurnal-sobytiy">4. Проект: журнал событий</a></li><li class="l2"><a href="#chto-nastroit-v-cubemx">Что настроить в CubeMX</a></li><li class="l2"><a href="#soobschenie">Сообщение</a></li><li class="l2"><a href="#otpraviteli">Отправители</a></li><li class="l2"><a href="#chitatel">Читатель</a></li><li class="l2"><a href="#proverka-pri-zapuske">Проверка при запуске</a></li><li class="l2"><a href="#chto-poluchilos">Что получилось</a></li><li class="l1"><a href="#5-chto-u-ocheredi-vnutri">5. Что у очереди внутри</a></li><li class="l1"><a href="#6-kogda-ochered-polna">6. Когда очередь полна</a></li><li class="l1"><a href="#7-komandy-zadache">7. Команды задаче</a></li><li class="l1"><a href="#8-razbor-chuzhogo-proekta">8. Разбор чужого проекта</a></li><li class="l1"><a href="#9-shpargalka-po-funkciyam">9. Шпаргалка по функциям</a></li><li class="l1"><a href="#10-drugie-mikroshemy-g0-i-h7">10. Другие микросхемы: G0 и H7</a></li><li class="l1"><a href="#11-zadaniya">11. Задания</a></li><li class="l2"><a href="#otvety">Ответы</a></li><li class="l1"><a href="#12-chastye-oshibki">12. Частые ошибки</a></li><li class="l1"><a href="#13-chto-vy-teper-znaete">13. Что вы теперь знаете</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
-<h2 id="chemu-vy-nauchites">Чему вы научитесь<a aria-label="Ссылка на раздел" class="hl" href="#chemu-vy-nauchites">#</a></h2>
+<header class="lh"><div class="crumb"><a href="index.html">FreeRTOS и Zephyr</a><span>4.3</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>чтение 25 мин</span><details class="rd"><summary aria-label="Размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>Очереди: как задачи передают друг другу данные</h1><p class="lead">Почему общая переменная и общий порт портят данные и как очередь решает обе проблемы</p><dl class="pass"><div><dt>Перед уроком</dt><dd>Уроки <a href="../m04/1.html">4.1</a> и <a href="../m04/2.html">4.2</a>: вы создаёте задачи, выбираете приоритеты и измеряете стек</dd></div><div><dt>После урока</dt><dd>У вас работает журнал событий: одни задачи сообщают, что случилось, другая печатает, и ничего не путается</dd></div></dl><div class="fls"><a class="bt" href="../files/kurs-4.3.zip" download>Скачать файлы урока</a><small>ZIP, 103 КБ</small><p>Внутри: <code>L03a_two_printers</code>, <code>L03b_torn_clock</code>, <code>L03c_queue_log</code>, <code>L03d_queue_full</code>, <code>L03e_commands</code>, <code>Готовые_прошивки</code>, <code>README.txt</code>. Библиотеки ST и FreeRTOS добавит CubeMX по шагам урока. <span>Распаковывайте архивы в одну общую папку, например KURS на диске D: внутри те же пути, что в уроках.</span></p></div></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#chemu-vy-nauchites">Чему вы научитесь</a></li><li class="l1"><a href="#1-problema-pervaya-odin-port-na-dvoih">1. Проблема первая: один порт на двоих</a></li><li class="l1"><a href="#2-problema-vtoraya-porvannye-dannye">2. Проблема вторая: порванные данные</a></li><li class="l1"><a href="#3-chto-takoe-ochered">3. Что такое очередь</a></li><li class="l1"><a href="#4-proekt-zhurnal-sobytiy">4. Проект: журнал событий</a></li><li class="l2"><a href="#chto-nastroit-v-cubemx">Что настроить в CubeMX</a></li><li class="l2"><a href="#soobschenie">Сообщение</a></li><li class="l2"><a href="#otpraviteli">Отправители</a></li><li class="l2"><a href="#chitatel">Читатель</a></li><li class="l2"><a href="#proverka-pri-zapuske">Проверка при запуске</a></li><li class="l2"><a href="#chto-poluchilos">Что получилось</a></li><li class="l1"><a href="#5-chto-u-ocheredi-vnutri">5. Что у очереди внутри</a></li><li class="l1"><a href="#6-kogda-ochered-polna">6. Когда очередь полна</a></li><li class="l1"><a href="#7-komandy-zadache">7. Команды задаче</a></li><li class="l1"><a href="#8-razbor-chuzhogo-proekta">8. Разбор чужого проекта</a></li><li class="l1"><a href="#9-shpargalka-po-funkciyam">9. Шпаргалка по функциям</a></li><li class="l1"><a href="#10-drugie-mikroshemy-g0-i-h7">10. Другие микросхемы: G0 и H7</a></li><li class="l1"><a href="#11-zadaniya">11. Задания</a></li><li class="l1"><a href="#12-chastye-oshibki">12. Частые ошибки</a></li><li class="l1"><a href="#13-chto-vy-teper-znaete">13. Что вы теперь знаете</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
+<p><strong>Практика:</strong> примерно 3–4 часа. Нужны плата NUCLEO-F446RE, кабель USB и PuTTY.</p><h2 id="chemu-vy-nauchites">Чему вы научитесь<a aria-label="Ссылка на раздел" class="hl" href="#chemu-vy-nauchites">#</a></h2>
 <ul><li>
 Замечать места, где две задачи мешают друг другу.
 </li><li>
-Передавать сообщения из задачи в задачу через очередь.
+Передавать сообщения из задачи в задачу через очередь.
 </li><li>
-Выбирать длину очереди и решать, что делать, когда она полна.
+Выбирать длину очереди и решать, что делать, когда она полна.
 </li><li>
-Управлять задачей с помощью команд.
+Управлять задачей с помощью команд.
 </li></ul>
-<aside class="co co-tip"><p><strong>Что проверено. </strong>Пять проектов урока и ответы на задания собраны arm-none-eabi-gcc 13.2 и запущены в симуляторе Renode. Начиная с этого урока, порт в симуляторе передаёт символ за 87 мкс, как на настоящей плате при скорости 115200.</p>
-<p><strong>Что не проверено.</strong> На настоящей плате и в самом CubeMX проекты не запускались.</p></aside>
+<aside class="co co-tip"><p><strong>Что проверено. </strong>Пять проектов урока и ответы на задания собраны arm-none-eabi-gcc 13.2 и запущены в симуляторе Renode. Начиная с этого урока, порт в симуляторе передаёт символ за 87 мкс, как на настоящей плате при скорости 115200.</p>
+<p><strong>Что не проверено.</strong> На настоящей плате и в самом CubeMX проекты не запускались.</p></aside>
 <h2 id="1-problema-pervaya-odin-port-na-dvoih">1. Проблема первая: один порт на двоих<a aria-label="Ссылка на раздел" class="hl" href="#1-problema-pervaya-odin-port-na-dvoih">#</a></h2>
-<p>В проекте <code>L03a_two_printers</code> две задачи с одинаковым приоритетом раз в полсекунды печатают по строке. Одна про температуру, другая про дверь. Каждая ставит в начало строки свой номер.</p>
+<p>В проекте <a class="fl" href="../files/kurs-4.3.zip" download title="Скачать архив с этими файлами"><code>L03a_two_printers</code></a> две задачи с одинаковым приоритетом раз в полсекунды печатают по строке. Одна про температуру, другая про дверь. Каждая ставит в начало строки свой номер.</p>
 <p><em>Файл </em><code>L03a_two_printers/main.c</code><em>, задача температуры. Задача двери такая же</em></p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">StartTempTask</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">argument</span><span class="y-p">)</span>
 <span class="y-p">{</span>
@@ -50,27 +51,27 @@
 <span class="y-w">    </span><span class="y-n">osDelay</span><span class="y-p">(</span><span class="y-mi">500</span><span class="y-p">);</span>
 <span class="y-w">  </span><span class="y-p">}</span>
 <span class="y-p">}</span></code></pre></div>
-<p>Ждём, что каждый номер появится дважды. А получаем вот что:</p>
+<p>Ждём, что каждый номер появится дважды. А получаем вот что:</p>
 <p class="fnote"><em>Вывод программы, симулятор</em></p>
 <div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code> 1: THE DOOR IS CLOSED NOW
  2: temperature is 23.5 C
  3: THE DOOR IS CLOSED NOW
  4: temperature is 23.5 C</code></pre></div>
-<p><strong>Половина строк пропала</strong>, и программа об этом промолчала. Что случилось:</p>
+<p><strong>Половина строк пропала</strong>, и программа об этом промолчала. Что случилось:</p>
 <ol><li>
-Первая задача начала передачу. Строка из 27 символов уходит 2,3 мс.
+Первая задача начала передачу. Строка из 27 символов уходит 2,3 мс.
 </li><li>
-Через 1 мс пришёл тик, и планировщик отдал процессор второй задаче.
+Через 1 мс пришёл тик, и планировщик отдал процессор второй задаче.
 </li><li>
-Вторая вызвала <code>HAL_UART_Transmit</code>. Порт занят, поэтому функция сразу вернула <code>HAL_BUSY</code> и ничего не отправила.
+Вторая вызвала <code>HAL_UART_Transmit</code>. Порт занят, поэтому функция сразу вернула <code>HAL_BUSY</code> и ничего не отправила.
 </li><li>
-Ответ функции мы не проверили, и строка потерялась.
+Ответ функции мы не проверили, и строка потерялась.
 </li></ol>
-<p>Другие способы печати не теряют строки, а смешивают буквы. Поставьте в проекте <code>BY_REGISTERS</code> равным 1. Теперь задачи пишут прямо в регистр порта, без проверок HAL:</p>
-<figure><img alt="Две задачи пишут в порт напрямую, PuTTY для Linux, прошивка в симуляторе" decoding="async" height="266" loading="lazy" src="../img/caede159e6be79.webp" style="max-width:min(100%,544px)" width="634"/><figcaption><em>Две задачи пишут в порт напрямую, PuTTY для Linux, прошивка в симуляторе</em></figcaption></figure>
-<figure><img alt="Каждую миллисекунду в провод пишет другая задача" decoding="async" height="459" loading="lazy" src="../img/9b0b015a2d2fb3.webp" style="max-width:min(100%,771px)" width="1530"/><figcaption><em>Каждую миллисекунду в провод пишет другая задача</em></figcaption></figure>
+<p>Другие способы печати не теряют строки, а смешивают буквы. Поставьте в проекте <code>BY_REGISTERS</code> равным 1. Теперь задачи пишут прямо в регистр порта, без проверок HAL:</p>
+<figure><img alt="Две задачи пишут в порт напрямую, PuTTY для Linux, прошивка в симуляторе" decoding="async" height="266" loading="lazy" src="../img/caede159e6be79.webp" style="max-width:min(100%,544px)" width="634"/><figcaption><b>Рис. 1.</b> Две задачи пишут в порт напрямую, PuTTY для Linux, прошивка в симуляторе</figcaption></figure>
+<figure><img alt="Каждую миллисекунду в провод пишет другая задача" decoding="async" height="459" loading="lazy" src="../img/9b0b015a2d2fb3.webp" style="max-width:min(100%,771px)" width="1530"/><figcaption><b>Рис. 2.</b> Каждую миллисекунду в провод пишет другая задача</figcaption></figure>
 <h2 id="2-problema-vtoraya-porvannye-dannye">2. Проблема вторая: порванные данные<a aria-label="Ссылка на раздел" class="hl" href="#2-problema-vtoraya-porvannye-dannye">#</a></h2>
-<p>В проекте <code>L03b_torn_clock</code> часы лежат в глобальной переменной. Одна задача их переводит, другая читает:</p>
+<p>В проекте <a class="fl" href="../files/kurs-4.3.zip" download title="Скачать архив с этими файлами"><code>L03b_torn_clock</code></a> часы лежат в глобальной переменной. Одна задача их переводит, другая читает:</p>
 <p><em>Файл </em><code>L03b_torn_clock/main.c</code><em>, задача часов</em></p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">StartClockTask</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">argument</span><span class="y-p">)</span>
 <span class="y-p">{</span>
@@ -84,41 +85,43 @@
 <span class="y-w">    </span><span class="y-n">clock_now</span><span class="y-p">.</span><span class="y-n">total</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-p">;</span>
 <span class="y-w">  </span><span class="y-p">}</span>
 <span class="y-p">}</span></code></pre></div>
-<p>Представьте момент, когда 18:06:59 превращается в 18:07:00. Секунды уже новые, а минуты ещё старые. Если именно тут проснётся вторая задача, она увидит 18:06:00. Часы на миг ушли на минуту назад.</p>
-<figure><img alt="Неверное время, пойманное программой. PuTTY для Linux, прошивка в симуляторе" decoding="async" height="222" loading="lazy" src="../img/4ddc445281c6b2.webp" style="max-width:min(100%,680px)" width="835"/><figcaption><em>Неверное время, пойманное программой. PuTTY для Linux, прошивка в симуляторе</em></figcaption></figure>
-<p>В опыте часы сильно ускорены, поэтому ошибка видна за секунду. В настоящем приборе время меняется раз в секунду, и такое совпадение будет очень редким. На столе вы его не поймаете, а у заказчика оно случится. Это и делает ошибку опасной.</p>
-<aside class="co co-why"><p><strong>Когда общая переменная допустима. </strong>Можно, если это одно число не больше 32 бит, пишет его одна задача, а остальные только читают. Такое число процессор записывает за одно действие, и порвать его нельзя. Так сделана <code>led_period_ms</code> в уроке 1. Не забудьте слово <code>volatile</code>.</p></aside>
-<p>У общей переменной есть и третья слабость: она помнит только последнее значение. Нажали кнопку дважды, пока читатель был занят, и первое нажатие исчезло.</p>
+<p>Представьте момент, когда 18:06:59 превращается в 18:07:00. Секунды уже новые, а минуты ещё старые. Если именно тут проснётся вторая задача, она увидит 18:06:00. Часы на миг ушли на минуту назад.</p>
+<figure><img alt="Неверное время, пойманное программой. PuTTY для Linux, прошивка в симуляторе" decoding="async" height="222" loading="lazy" src="../img/4ddc445281c6b2.webp" style="max-width:min(100%,680px)" width="835"/><figcaption><b>Рис. 3.</b> Неверное время, пойманное программой. PuTTY для Linux, прошивка в симуляторе</figcaption></figure>
+<p>В опыте часы сильно ускорены, поэтому ошибка видна за секунду. В настоящем приборе время меняется раз в секунду, и такое совпадение будет очень редким. На столе вы его не поймаете, а у заказчика оно случится. Это и делает ошибку опасной.</p>
+<aside class="co co-why"><p><strong>Когда общая переменная допустима. </strong>Можно, если это одно число не больше 32 бит, пишет его одна задача, а остальные только читают. Такое число процессор записывает за одно действие, и порвать его нельзя. Так сделана <code>led_period_ms</code> в уроке <a href="../m04/1.html">4.1</a>. Не забудьте слово <code>volatile</code>.</p></aside>
+<p>У общей переменной есть и третья слабость: она помнит только последнее значение. Нажали кнопку дважды, пока читатель был занят, и первое нажатие исчезло.</p>
 <h2 id="3-chto-takoe-ochered">3. Что такое очередь<a aria-label="Ссылка на раздел" class="hl" href="#3-chto-takoe-ochered">#</a></h2>
-<p>Очередь – это лоток, куда задачи кладут одинаковые по размеру сообщения. Читатель забирает их в том же порядке.</p>
-<figure><img alt="Как работает очередь" decoding="async" height="814" loading="lazy" src="../img/3a4121d81c5ba9.webp" style="max-width:min(100%,771px)" width="1800"/><figcaption><em>Как работает очередь</em></figcaption></figure>
+<p>Очередь похожа на конвейер. С одной стороны на него кладут, с другой снимают. Обогнать соседа нельзя, а тот, кто снимает, ждёт, пока подъедет следующая вещь.</p>
+<figure id="p-181bdae2"><img alt="Настоящий конвейер: плата едет в печь. Фото: SparkFun, CC BY-SA 4.0" data-kind="jpg" decoding="async" height="795" loading="lazy" src="../img/181bdae2363ef9.webp" style="max-width:min(100%,453px)" width="1200"/><figcaption><b>Рис. 4.</b> Настоящий конвейер: плата едет в печь. Фото: <a href="https://learn.sparkfun.com/tutorials/electronics-assembly" rel="noopener noreferrer" target="_blank"><em>SparkFun</em></a><em>, </em><a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank"><em>CC BY-SA 4.0</em></a></figcaption></figure>
+<p>В программе вместо вещей едут сообщения. Все они одинаковые по размеру, и читатель забирает их в том же порядке.</p>
+<figure><img alt="Как работает очередь" decoding="async" height="814" loading="lazy" src="../img/3a4121d81c5ba9.webp" style="max-width:min(100%,771px)" width="1800"/><figcaption><b>Рис. 5.</b> Как работает очередь</figcaption></figure>
 <p>Четыре свойства, ради которых её придумали:</p>
 <ul><li>
-<strong>Копия.</strong> Очередь копирует сообщение к себе целиком. Порвать его нельзя.
+<strong>Копия.</strong> Очередь копирует сообщение к себе целиком. Порвать его нельзя.
 </li><li>
 <strong>Порядок.</strong> Первым пришёл, первым вышел. По-английски FIFO, first in, first out.
 </li><li>
 <strong>Сон.</strong> Читатель спит, пока пусто. Процессор не тратится на проверку «ну что там?».
 </li><li>
-<strong>Много отправителей.</strong> Хоть десять задач могут класть в одну очередь.
+<strong>Много отправителей.</strong> Хоть десять задач могут класть в одну очередь.
 </li></ul>
 <h2 id="4-proekt-zhurnal-sobytiy">4. Проект: журнал событий<a aria-label="Ссылка на раздел" class="hl" href="#4-proekt-zhurnal-sobytiy">#</a></h2>
-<p>Сделаем то, чего не смог проект A. Две задачи сообщают о событиях, а порт трогает только <code>printTask</code>:</p>
+<p>Сделаем то, чего не смог проект A. Две задачи сообщают о событиях, а порт трогает только <code>printTask</code>:</p>
 <div class="tw"><table><thead><tr><th>Задача</th><th>Приоритет</th><th>Что делает</th></tr></thead><tbody><tr><td><code>clockTask</code></td><td><code>osPriorityAboveNormal</code></td><td>раз в секунду кладёт сообщение «прошла секунда»</td></tr><tr><td><code>buttonTask</code></td><td><code>osPriorityAboveNormal</code></td><td>следит за кнопкой B1 и кладёт сообщение «нажали»</td></tr><tr><td><code>printTask</code></td><td><code>osPriorityBelowNormal</code></td><td>забирает сообщения и печатает</td></tr></tbody></table></div>
-<p>Печать самая медленная и наименее срочная, поэтому приоритет у неё ниже всех.</p>
-<h3 id="chto-nastroit-v-cubemx">Что настроить в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#chto-nastroit-v-cubemx">#</a></h3>
+<p>Печать самая медленная и наименее срочная, поэтому приоритет у неё ниже всех.</p>
+<h3 id="chto-nastroit-v-cubemx">Что настроить в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#chto-nastroit-v-cubemx">#</a></h3>
 <ol><li>
-Сохраните проект из урока 1 под именем <code>L03c_queue_log</code>.
+Сохраните проект из урока <a href="../m04/1.html">4.1</a> под именем <a class="fl" href="../files/kurs-4.3.zip" download title="Скачать архив с этими файлами"><code>L03c_queue_log</code></a>.
 </li><li>
-<strong>FREERTOS → Tasks and Queues</strong>: сделайте три задачи из таблицы. Стек <code>printTask</code> 256 слов, у остальных 128.
+<strong>FREERTOS → Tasks and Queues</strong>: сделайте три задачи из таблицы. Стек <code>printTask</code> 256 слов, у остальных 128.
 </li><li>
-Ниже, в таблице <strong>Queues</strong>, нажмите <strong>Add</strong>. Queue Name <code>logQueue</code>, Queue Size <code>16</code>, Item Size <code>Message_t</code>.
+Ниже, в таблице <strong>Queues</strong>, нажмите <strong>Add</strong>. Queue Name <code>logQueue</code>, Queue Size <code>16</code>, Item Size <code>Message_t</code>.
 </li><li>
 Нажмите <strong>Generate Code</strong>.
 </li></ol>
-<aside class="co co-warn"><p><strong>Проверьте одну строку после генерации. </strong>Разные версии CubeMX <a href="https://community.st.com/stm32cubemx-mcus-29/cubemx-custom-queue-sizes-in-freertos-146507" rel="noopener noreferrer" target="_blank">по-разному понимают поле Item Size</a>. В <code>main.c</code> должно получиться <code>osMessageQueueNew (16, sizeof(Message_t), &amp;logQueue_attributes)</code>. Если слова <code>sizeof</code> нет, впишите в поле <code>sizeof(Message_t)</code>. Если <code>sizeof</code> получилось дважды, верните просто <code>Message_t</code>: иначе очередь будет хранить 4 байта вместо 12.</p></aside>
+<aside class="co co-warn"><p><strong>Проверьте одну строку после генерации. </strong>Разные версии CubeMX <a href="https://community.st.com/stm32cubemx-mcus-29/cubemx-custom-queue-sizes-in-freertos-146507" rel="noopener noreferrer" target="_blank">по-разному понимают поле Item Size</a>. В <code>main.c</code> должно получиться <code>osMessageQueueNew (16, sizeof(Message_t), &amp;logQueue_attributes)</code>. Если слова <code>sizeof</code> нет, впишите в поле <code>sizeof(Message_t)</code>. Если <code>sizeof</code> получилось дважды, верните просто <code>Message_t</code>: иначе очередь будет хранить 4 байта вместо 12.</p></aside>
 <h3 id="soobschenie">Сообщение<a aria-label="Ссылка на раздел" class="hl" href="#soobschenie">#</a></h3>
-<p>Сначала придумаем «бланк», который все заполняют одинаково. Его пишут в блоке <code>USER CODE BEGIN PTD</code>, до создания очереди:</p>
+<p>Сначала придумаем «бланк», который все заполняют одинаково. Его пишут в блоке <code>USER CODE BEGIN PTD</code>, до создания очереди:</p>
 <p><em>Файл </em><code>L03c_queue_log/main.c</code><em>, тип сообщения</em></p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Что случилось */</span>
 <span class="y-k">typedef</span><span class="y-w"> </span><span class="y-k">enum</span>
@@ -155,7 +158,7 @@
 <span class="y-w">    </span><span class="y-n">was</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-p">;</span>
 <span class="y-w">  </span><span class="y-p">}</span>
 <span class="y-p">}</span></code></pre></div>
-<p>Функция <code>osMessageQueuePut</code> получает четыре вещи: в какую очередь, <strong>адрес</strong> сообщения (поэтому <code>&amp;msg</code>), приоритет сообщения и сколько миллисекунд ждать свободное место. Приоритет сообщения FreeRTOS не использует, пишите 0.</p>
+<p>Функция <code>osMessageQueuePut</code> получает четыре вещи: в какую очередь, <strong>адрес</strong> сообщения (поэтому <code>&amp;msg</code>), приоритет сообщения и сколько миллисекунд ждать свободное место. Приоритет сообщения FreeRTOS не использует, пишите 0.</p>
 <h3 id="chitatel">Читатель<a aria-label="Ссылка на раздел" class="hl" href="#chitatel">#</a></h3>
 <p><em>Файл </em><code>L03c_queue_log/main.c</code><em>, задача печати</em></p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">StartPrintTask</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">argument</span><span class="y-p">)</span>
@@ -183,9 +186,9 @@
 <span class="y-w">    </span><span class="y-p">}</span>
 <span class="y-w">  </span><span class="y-p">}</span>
 <span class="y-p">}</span></code></pre></div>
-<p><code>osWaitForever</code> значит «ждать сколько угодно». Пока очередь пуста, задача спит и не тратит ни микросекунды.</p>
+<p><code>osWaitForever</code> значит «ждать сколько угодно». Пока очередь пуста, задача спит и не тратит ни микросекунды.</p>
 <h3 id="proverka-pri-zapuske">Проверка при запуске<a aria-label="Ссылка на раздел" class="hl" href="#proverka-pri-zapuske">#</a></h3>
-<p>Очередь может не создаться, если не хватило памяти. А из-за поля Item Size она может получиться не того размера. Одна проверка ловит оба случая:</p>
+<p>Очередь может не создаться, если не хватило памяти. А из-за поля Item Size она может получиться не того размера. Одна проверка ловит оба случая:</p>
 <p><em>Файл </em><code>L03c_queue_log/main.c</code><em>, блок RTOS_QUEUES</em></p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Проверка: очередь создалась и размер элемента правильный */</span>
 <span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">osMessageQueueGetMsgSize</span><span class="y-p">(</span><span class="y-n">logQueueHandle</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">Message_t</span><span class="y-p">))</span>
@@ -194,14 +197,14 @@
 <span class="y-w">  </span><span class="y-n">Error_Handler</span><span class="y-p">();</span>
 <span class="y-p">}</span></code></pre></div>
 <h3 id="chto-poluchilos">Что получилось<a aria-label="Ссылка на раздел" class="hl" href="#chto-poluchilos">#</a></h3>
-<figure><img alt="Журнал событий в PuTTY для Linux, прошивка в симуляторе" decoding="async" height="266" loading="lazy" src="../img/77264899e8e0a0.webp" style="max-width:min(100%,544px)" width="635"/><figcaption><em>Журнал событий в PuTTY для Linux, прошивка в симуляторе</em></figcaption></figure>
-<p>А теперь трудный случай: секунда и кнопка в одну и ту же миллисекунду. Оба сообщения встали в очередь, <code>printTask</code> напечатала их по одному:</p>
-<figure><img alt="Два события одновременно" decoding="async" height="544" loading="lazy" src="../img/46f6a953e9b02e.webp" style="max-width:min(100%,771px)" width="1530"/><figcaption><em>Два события одновременно</em></figcaption></figure>
-<aside class="co co-tip"><p><strong>Правило одного хозяина. </strong>Один порт, экран или карта памяти, и одна задача, которая с ними работает. Остальные просят её через очередь. В книге FreeRTOS такая задача называется gatekeeper, «привратник» (глава 8).</p></aside>
-<h2 id="5-chto-u-ocheredi-vnutri">5. Что у очереди внутри<a aria-label="Ссылка на раздел" class="hl" href="#5-chto-u-ocheredi-vnutri">#</a></h2>
-<p>Очередь – это кусок памяти, разбитый на одинаковые места. Вот она, прочитанная из ОЗУ во время работы проекта D:</p>
-<figure><img alt="Очередь в памяти" decoding="async" height="637" loading="lazy" src="../img/fb4f4bb059e6c3.webp" style="max-width:min(100%,771px)" width="1530"/><figcaption><em>Очередь в памяти</em></figcaption></figure>
-<p>Прочитанные сообщения никто не стирает, их просто перестают считать. Когда места закончатся, запись начнётся сверху. Поэтому такую память называют кольцевым буфером. Вот как это записано в самой FreeRTOS:</p>
+<figure><img alt="Журнал событий в PuTTY для Linux, прошивка в симуляторе" decoding="async" height="266" loading="lazy" src="../img/77264899e8e0a0.webp" style="max-width:min(100%,544px)" width="635"/><figcaption><b>Рис. 6.</b> Журнал событий в PuTTY для Linux, прошивка в симуляторе</figcaption></figure>
+<p>А теперь трудный случай: секунда и кнопка в одну и ту же миллисекунду. Оба сообщения встали в очередь, <code>printTask</code> напечатала их по одному:</p>
+<figure><img alt="Два события одновременно" decoding="async" height="544" loading="lazy" src="../img/46f6a953e9b02e.webp" style="max-width:min(100%,771px)" width="1530"/><figcaption><b>Рис. 7.</b> Два события одновременно</figcaption></figure>
+<aside class="co co-tip"><p><strong>Правило одного хозяина. </strong>Один порт, экран или карта памяти, и одна задача, которая с ними работает. Остальные просят её через очередь. В книге FreeRTOS такая задача называется gatekeeper, «привратник» (глава 8).</p></aside>
+<h2 id="5-chto-u-ocheredi-vnutri">5. Что у очереди внутри<a aria-label="Ссылка на раздел" class="hl" href="#5-chto-u-ocheredi-vnutri">#</a></h2>
+<p>Очередь – это кусок памяти, разбитый на одинаковые места. Вот она, прочитанная из ОЗУ во время работы проекта D:</p>
+<figure><img alt="Очередь в памяти" decoding="async" height="637" loading="lazy" src="../img/fb4f4bb059e6c3.webp" style="max-width:min(100%,771px)" width="1530"/><figcaption><b>Рис. 8.</b> Очередь в памяти</figcaption></figure>
+<p>Прочитанные сообщения никто не стирает, их просто перестают считать. Когда места закончатся, запись начнётся сверху. Поэтому такую память называют кольцевым буфером. Вот как это записано в самой FreeRTOS:</p>
 <p><em>Файл </em><code>queue.c</code><em> из FreeRTOS 10.3.1, функция prvCopyDataToQueue, сокращено, комментарии мои</em></p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">memcpy</span><span class="y-p">(</span><span class="y-n">pxQueue</span><span class="y-o">-&gt;</span><span class="y-n">pcWriteTo</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">pvItemToQueue</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">pxQueue</span><span class="y-o">-&gt;</span><span class="y-n">uxItemSize</span><span class="y-p">);</span><span class="y-w">  </span><span class="y-cm">/* скопировать сообщение */</span>
 <span class="y-n">pxQueue</span><span class="y-o">-&gt;</span><span class="y-n">pcWriteTo</span><span class="y-w"> </span><span class="y-o">+=</span><span class="y-w"> </span><span class="y-n">pxQueue</span><span class="y-o">-&gt;</span><span class="y-n">uxItemSize</span><span class="y-p">;</span><span class="y-w">                       </span><span class="y-cm">/* перейти к следующему месту */</span>
@@ -210,16 +213,16 @@
 <span class="y-w">  </span><span class="y-n">pxQueue</span><span class="y-o">-&gt;</span><span class="y-n">pcWriteTo</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">pxQueue</span><span class="y-o">-&gt;</span><span class="y-n">pcHead</span><span class="y-p">;</span><span class="y-w">                          </span><span class="y-cm">/* вернуться в начало */</span>
 <span class="y-p">}</span></code></pre></div>
 <p>На время копирования FreeRTOS не даёт другим задачам вмешаться. Поэтому сообщение не порвётся.</p>
-<p><strong>Сколько это стоит.</strong> Сама очередь занимает 80 байт, плюс место под сообщения, плюс 8 байт служебных. Для <code>logQueue</code> это 80 + 16 × 12 + 8 = 280 байт кучи.</p>
+<p><strong>Сколько это стоит.</strong> Сама очередь занимает 80 байт, плюс место под сообщения, плюс 8 байт служебных. Для <code>logQueue</code> это 80 + 16 × 12 + 8 = 280 байт кучи.</p>
 <h2 id="6-kogda-ochered-polna">6. Когда очередь полна<a aria-label="Ссылка на раздел" class="hl" href="#6-kogda-ochered-polna">#</a></h2>
-<p>Бывает, что отправитель быстрее читателя. В проекте <code>L03d_queue_full</code> раз в 300 мс приходит пачка из 12 сообщений, а мест всего 8. Читатель тратит на каждое 20 мс. Попробуем три ответа на вопрос «сколько ждать место?»:</p>
-<figure><img alt="Три способа ждать" decoding="async" height="850" loading="lazy" src="../img/e41a4ced850469.webp" style="max-width:min(100%,771px)" width="1530"/><figcaption><em>Три способа ждать</em></figcaption></figure>
-<div class="tw"><table><thead><tr><th>Ожидание</th><th>Что происходит</th><th>Когда подходит</th></tr></thead><tbody><tr><td><code>0</code></td><td>Место не нашлось, сообщение потеряно. В опыте 16 из 48</td><td>Данные быстро устаревают. В прерываниях можно только так</td></tr><tr><td><code>15</code> мс</td><td>Часть сообщений дождалась места. Потеряно 8</td><td>Нужен компромисс</td></tr><tr><td><code>osWaitForever</code></td><td>Не потеряно ничего, но отправитель стоял до 20 мс</td><td>Терять нельзя, а отправителю некуда спешить</td></tr></tbody></table></div>
-<aside class="co co-warn"><p><strong>Считайте потери. </strong>Если вы выбрали 0 или короткое ожидание, проверяйте ответ <code>osMessageQueuePut</code> и увеличивайте счётчик потерь. Прибор, который теряет данные молча, чинить очень трудно.</p></aside>
-<p><strong>Какую длину выбрать.</strong> Подумайте, сколько сообщений может прийти подряд, пока читатель занят, и добавьте запас. Для кнопок и редких событий хватает 8–16.</p>
-<p>Длинная очередь спасает только от коротких всплесков. Если читатель в среднем медленнее отправителя, переполнится любая. Тогда нужно ускорять читателя или слать реже.</p>
+<p>Бывает, что отправитель быстрее читателя. В проекте <a class="fl" href="../files/kurs-4.3.zip" download title="Скачать архив с этими файлами"><code>L03d_queue_full</code></a> раз в 300 мс приходит пачка из 12 сообщений, а мест всего 8. Читатель тратит на каждое 20 мс. Попробуем три ответа на вопрос «сколько ждать место?»:</p>
+<figure><img alt="Три способа ждать" decoding="async" height="850" loading="lazy" src="../img/e41a4ced850469.webp" style="max-width:min(100%,771px)" width="1530"/><figcaption><b>Рис. 9.</b> Три способа ждать</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Ожидание</th><th>Что происходит</th><th>Когда подходит</th></tr></thead><tbody><tr><td><code>0</code></td><td>Место не нашлось, сообщение потеряно. В опыте 16 из 48</td><td>Данные быстро устаревают. В прерываниях можно только так</td></tr><tr><td><code>15</code> мс</td><td>Часть сообщений дождалась места. Потеряно 8</td><td>Нужен компромисс</td></tr><tr><td><code>osWaitForever</code></td><td>Не потеряно ничего, но отправитель стоял до 20 мс</td><td>Терять нельзя, а отправителю некуда спешить</td></tr></tbody></table></div>
+<aside class="co co-warn"><p><strong>Считайте потери. </strong>Если вы выбрали 0 или короткое ожидание, проверяйте ответ <code>osMessageQueuePut</code> и увеличивайте счётчик потерь. Прибор, который теряет данные молча, чинить очень трудно.</p></aside>
+<p><strong>Какую длину выбрать.</strong> Подумайте, сколько сообщений может прийти подряд, пока читатель занят, и добавьте запас. Для кнопок и редких событий хватает 8–16.</p>
+<p>Длинная очередь спасает только от коротких всплесков. Если читатель в среднем медленнее отправителя, переполнится любая. Тогда нужно ускорять читателя или слать реже.</p>
 <h2 id="7-komandy-zadache">7. Команды задаче<a aria-label="Ссылка на раздел" class="hl" href="#7-komandy-zadache">#</a></h2>
-<p>Очередь работает и в другую сторону: задача может получать команды. В проекте <code>L03e_commands</code> кнопка переключает режимы светодиода: медленно, быстро, выключен.</p>
+<p>Очередь работает и в другую сторону: задача может получать команды. В проекте <a class="fl" href="../files/kurs-4.3.zip" download title="Скачать архив с этими файлами"><code>L03e_commands</code></a> кнопка переключает режимы светодиода: медленно, быстро, выключен.</p>
 <p><em>Файл </em><code>L03e_commands/main.c</code><em>, задача светодиода</em></p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">StartLedTask</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">argument</span><span class="y-p">)</span>
 <span class="y-p">{</span>
@@ -243,9 +246,9 @@
 <span class="y-w">  </span><span class="y-p">}</span>
 <span class="y-p">}</span></code></pre></div>
 <p>Посмотрите на хитрость: <code>osDelay</code> здесь нет. Паузой служит само ожидание команды. Команда не пришла за полпериода, значит пора мигнуть. Пришла, значит меняем режим <strong>сразу</strong>.</p>
-<p>В уроке 1 новая скорость включалась только после окончания старой паузы. Здесь команда будит задачу в ту же миллисекунду. Так устроены многие задачи в настоящих приборах: спят, ждут команду и заодно делают регулярную работу.</p>
+<p>В уроке <a href="../m04/1.html">4.1</a> новая скорость включалась только после окончания старой паузы. Здесь команда будит задачу в ту же миллисекунду. Так устроены многие задачи в настоящих приборах: спят, ждут команду и заодно делают регулярную работу.</p>
 <h2 id="8-razbor-chuzhogo-proekta">8. Разбор чужого проекта<a aria-label="Ссылка на раздел" class="hl" href="#8-razbor-chuzhogo-proekta">#</a></h2>
-<p>Канал STM32World выкладывает свои пробы на GitHub. В проекте <a href="https://github.com/lbthomsen/blackpill/tree/master/foodfight" rel="noopener noreferrer" target="_blank">foodfight</a> одиннадцать задач «дерутся» за один общий ресурс. Каждый победитель кладёт свой номер в очередь:</p>
+<p>Канал STM32World выкладывает свои пробы на GitHub. В проекте <a href="https://github.com/lbthomsen/blackpill/tree/master/foodfight" rel="noopener noreferrer" target="_blank">foodfight</a> одиннадцать задач «дерутся» за один общий ресурс. Каждый победитель кладёт свой номер в очередь:</p>
 <p class="fnote"><em>blackpill/foodfight/Core/Src/main.c, MIT License, © Lars Boegild Thomsen, сокращено</em></p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">infoQueueHandle</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">osMessageQueueNew</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">16</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-kt">uint8_t</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">infoQueue_attributes</span><span class="y-p">);</span>
 <span class="y-p">...</span>
@@ -258,42 +261,35 @@
 <span class="y-w">    </span><span class="y-n">osDelay</span><span class="y-p">(</span><span class="y-mi">1000</span><span class="y-p">);</span>
 <span class="y-w">    </span><span class="y-n">osMutexRelease</span><span class="y-p">(</span><span class="y-n">oneMutexHandle</span><span class="y-p">);</span>
 <span class="y-p">}</span></code></pre></div>
-<p>Проект собран без изменений и запущен в симуляторе. Через 17 секунд он замолчал навсегда:</p>
+<p>Проект собран без изменений и запущен в симуляторе. Через 17 секунд он замолчал навсегда:</p>
 <p class="fnote"><em>Последние строки вывода, симулятор</em></p>
 <div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>FT 0 got mutex number 16, waited 0s
 FT 0 releasing mutex
 FT 0 Trying to acquire mutex
 FT 0 got mutex number 17, waited 0s</code></pre></div>
-<p>Попробуйте найти причину сами, а потом сверьтесь:</p>
+<p>Попробуйте найти причину сами, а потом сверьтесь:</p>
 <ol><li>
-<strong>Очередь никто не читает.</strong> Во всём проекте нет ни одного <code>osMessageQueueGet</code>. Шестнадцать мест заполнились, семнадцатое сообщение ждёт место вечно (<code>osWaitForever</code>). В памяти симулятора видно: занято 16 из 16.
+<strong>Очередь никто не читает.</strong> Во всём проекте нет ни одного <code>osMessageQueueGet</code>. Шестнадцать мест заполнились, семнадцатое сообщение ждёт место вечно (<code>osWaitForever</code>). В памяти симулятора видно: занято 16 из 16.
 </li><li>
-<strong>Задача заснула с чужой вещью в руках.</strong> Она держит общий ресурс (мьютекс, о нём в уроке 4), поэтому остальные десять тоже ждут вечно.
+<strong>Задача заснула с чужой вещью в руках.</strong> Она держит общий ресурс (мьютекс, о нём в уроке <a href="../m04/4.html">4.4</a>), поэтому остальные десять тоже ждут вечно.
 </li><li>
-<strong>Разный размер.</strong> Очередь создана под <code>uint8_t</code>, а кладут <code>uint32_t</code>. Скопируется только один байт из четырёх. Номера здесь от 0 до 9, поэтому повезло. С номером 300 вышло бы 44.
+<strong>Разный размер.</strong> Очередь создана под <code>uint8_t</code>, а кладут <code>uint32_t</code>. Скопируется только один байт из четырёх. Номера здесь от 0 до 9, поэтому повезло. С номером 300 вышло бы 44.
 </li></ol>
-<p>Это учебный набросок автора, и тем он полезен: такие же ошибки легко сделать самому.</p>
+<p>Это учебный набросок автора, и тем он полезен: такие же ошибки легко сделать самому.</p>
 <h2 id="9-shpargalka-po-funkciyam">9. Шпаргалка по функциям<a aria-label="Ссылка на раздел" class="hl" href="#9-shpargalka-po-funkciyam">#</a></h2>
 <div class="tw"><table><thead><tr><th>Что сделать</th><th>CMSIS-RTOS2 (в уроках)</th><th>Родной FreeRTOS</th></tr></thead><tbody><tr><td>Создать</td><td><code>osMessageQueueNew(длина, размер, ...)</code></td><td><code>xQueueCreate(длина, размер)</code></td></tr><tr><td>Положить</td><td><code>osMessageQueuePut(q, &amp;msg, 0, мс)</code></td><td><code>xQueueSend(q, &amp;msg, тики)</code></td></tr><tr><td>Забрать</td><td><code>osMessageQueueGet(q, &amp;msg, NULL, мс)</code></td><td><code>xQueueReceive(q, &amp;msg, тики)</code></td></tr><tr><td>Сколько лежит</td><td><code>osMessageQueueGetCount(q)</code></td><td><code>uxQueueMessagesWaiting(q)</code></td></tr><tr><td>Сколько свободно</td><td><code>osMessageQueueGetSpace(q)</code></td><td><code>uxQueueSpacesAvailable(q)</code></td></tr><tr><td>Посмотреть и не забрать</td><td>нет</td><td><code>xQueuePeek(q, &amp;msg, тики)</code></td></tr><tr><td>Заменить старое новым</td><td>нет</td><td><code>xQueueOverwrite(q, &amp;msg)</code>, длина 1</td></tr></tbody></table></div>
 <p>Ответы <code>osMessageQueuePut</code> и <code>osMessageQueueGet</code>: <code>osOK</code> получилось, <code>osErrorResource</code> нет места или пусто при ожидании 0, <code>osErrorTimeout</code> не дождались.</p>
-<h2 id="10-drugie-mikroshemy-g0-i-h7">10. Другие микросхемы: G0 и H7<a aria-label="Ссылка на раздел" class="hl" href="#10-drugie-mikroshemy-g0-i-h7">#</a></h2>
-<p>Код и настройки очередей одинаковы на всех трёх платах. Отличается только память.</p>
+<h2 id="10-drugie-mikroshemy-g0-i-h7">10. Другие микросхемы: G0 и H7<a aria-label="Ссылка на раздел" class="hl" href="#10-drugie-mikroshemy-g0-i-h7">#</a></h2>
+<p>Код и настройки очередей одинаковы на всех трёх платах. Отличается только память.</p>
 <ul><li>
-<strong>G071RB.</strong> ОЗУ 36 КБ, и длинные очереди заметны. Делайте сообщения короче: <code>uint8_t</code> для типа и <code>uint16_t</code> для числа сожмут <code>Message_t</code> с 12 до 8 байт.
+<strong>G071RB.</strong> ОЗУ 36 КБ, и длинные очереди заметны. Делайте сообщения короче: <code>uint8_t</code> для типа и <code>uint16_t</code> для числа сожмут <code>Message_t</code> с 12 до 8 байт.
 </li><li>
-<strong>H743ZI2.</strong> Памяти много. Между задачами очередь работает так же. Осторожность нужна, когда данные кладёт DMA мимо процессора: об этом в уроке 7.
+<strong>H743ZI2.</strong> Памяти много. Между задачами очередь работает так же. Осторожность нужна, когда данные кладёт DMA мимо процессора: об этом в уроке 4.7 <small class="soon-m">готовится</small>.
 </li></ul>
 <h2 id="11-zadaniya">11. Задания<a aria-label="Ссылка на раздел" class="hl" href="#11-zadaniya">#</a></h2>
 <ol><li>
-<strong>Простое.</strong> Добавьте в проект C третьего отправителя: <code>ledTask</code> переключает светодиод каждые 700 мс и пишет в журнал <code>LED is on</code> или <code>LED is off</code>.
-</li><li>
-<strong>Среднее.</strong> Почините часы из проекта B с помощью очереди. Счётчик <code>wrong</code> должен стать нулём.
-</li><li>
-<strong>Сложнее.</strong> В проекте D ожидание равно 0. Какая самая маленькая длина очереди обойдётся без потерь? Сначала посчитайте, потом проверьте. Можно ли обойтись на одно место меньше, ничего не меняя в <code>sendTask</code>?
-</li></ol>
-<h3 id="otvety">Ответы<a aria-label="Ссылка на раздел" class="hl" href="#otvety">#</a></h3>
-<p><strong>1.</strong> Три шага: новый тип, новая задача, новая ветка в <code>switch</code>. Порт в новой задаче не трогаем.</p>
-<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* в MsgType_t */</span><span class="y-w">        </span><span class="y-n">MSG_LED</span>
+<strong>Простое.</strong> Добавьте в проект C третьего отправителя: <code>ledTask</code> переключает светодиод каждые 700 мс и пишет в журнал <code>LED is on</code> или <code>LED is off</code>.
+<details class="qa"><summary>Показать решение</summary><div><p>Три шага: новый тип, новая задача, новая ветка в <code>switch</code>. Порт в новой задаче не трогаем.</p><div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* в MsgType_t */</span><span class="y-w">        </span><span class="y-n">MSG_LED</span>
 
 <span class="y-cm">/* новая задача, приоритет osPriorityNormal */</span>
 <span class="y-n">Message_t</span><span class="y-w"> </span><span class="y-n">msg</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">type</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">MSG_LED</span><span class="y-w"> </span><span class="y-p">};</span>
@@ -310,51 +306,58 @@ FT 0 got mutex number 17, waited 0s</code></pre></div>
 <span class="y-k">case</span><span class="y-w"> </span><span class="y-no">MSG_LED</span><span class="y-p">:</span>
 <span class="y-w">  </span><span class="y-n">snprintf</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-s">"%6lu ms: LED is %s</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">,</span>
 <span class="y-w">           </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-w"> </span><span class="y-kt">long</span><span class="y-p">)</span><span class="y-n">msg</span><span class="y-p">.</span><span class="y-n">time_ms</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">msg</span><span class="y-p">.</span><span class="y-n">value</span><span class="y-w"> </span><span class="y-o">?</span><span class="y-w"> </span><span class="y-s">"on"</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"off"</span><span class="y-p">);</span>
-<span class="y-w">  </span><span class="y-k">break</span><span class="y-p">;</span></code></pre></div>
-<p><strong>2.</strong> Создайте очередь <code>clockQueue</code> длиной 1 с размером <code>Clock_t</code>. Глобальную переменную уберите, пусть <code>clockTask</code> меняет свою локальную и отправляет её. Показывающая задача вместо чтения переменной ждёт сообщение. В симуляторе вышло <code>wrong 0 times of 1000</code>.</p>
-<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* clockTask, в конце цикла */</span>
+<span class="y-w">  </span><span class="y-k">break</span><span class="y-p">;</span></code></pre></div></div></details></li><li>
+<strong>Среднее.</strong> Почините часы из проекта B с помощью очереди. Счётчик <code>wrong</code> должен стать нулём.
+<details class="qa"><summary>Показать решение</summary><div><p>Создайте очередь <code>clockQueue</code> длиной 1 с размером <code>Clock_t</code>. Глобальную переменную уберите, пусть <code>clockTask</code> меняет свою локальную и отправляет её. Показывающая задача вместо чтения переменной ждёт сообщение. В симуляторе вышло <code>wrong 0 times of 1000</code>.</p><div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* clockTask, в конце цикла */</span>
 <span class="y-n">osMessageQueuePut</span><span class="y-p">(</span><span class="y-n">clockQueueHandle</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">clock_now</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">osWaitForever</span><span class="y-p">);</span>
 
 <span class="y-cm">/* showTask, вместо now = clock_now; */</span>
-<span class="y-n">osMessageQueueGet</span><span class="y-p">(</span><span class="y-n">clockQueueHandle</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">now</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">osWaitForever</span><span class="y-p">);</span></code></pre></div>
-<p><strong>3.</strong> Приоритеты равны, поэтому читатель не вклинится, пока отправитель не положит всю пачку. Нужно 12 мест. С очередью на 11 мест теряется по одному сообщению из пачки, всего 4. Но если поднять приоритет <code>slowTask</code> до <code>osPriorityAboveNormal</code>, она заберёт первое сообщение сразу, и хватит одиннадцати. Все три варианта проверены в симуляторе.</p>
+<span class="y-n">osMessageQueueGet</span><span class="y-p">(</span><span class="y-n">clockQueueHandle</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">now</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">osWaitForever</span><span class="y-p">);</span></code></pre></div></div></details></li><li>
+<strong>Сложнее.</strong> В проекте D ожидание равно 0. Какая самая маленькая длина очереди обойдётся без потерь? Сначала посчитайте, потом проверьте. Можно ли обойтись на одно место меньше, ничего не меняя в <code>sendTask</code>?
+<details class="qa"><summary>Показать решение</summary><div><p>Приоритеты равны, поэтому читатель не вклинится, пока отправитель не положит всю пачку. Нужно 12 мест. С очередью на 11 мест теряется по одному сообщению из пачки, всего 4. Но если поднять приоритет <code>slowTask</code> до <code>osPriorityAboveNormal</code>, она заберёт первое сообщение сразу, и хватит одиннадцати. Все три варианта проверены в симуляторе.</p></div></details></li></ol>
+
+
+
+
+
+
 <h2 id="12-chastye-oshibki">12. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#12-chastye-oshibki">#</a></h2>
-<div class="tw"><table><thead><tr><th>Что видно</th><th>Причина</th><th>Что сделать</th></tr></thead><tbody><tr><td>Программа замолкает через некоторое время</td><td>Очередь полна, отправитель ждёт вечно, читателя нет или он спит</td><td>Проверить, что очередь кто-то читает. Поставить конечное ожидание</td></tr><tr><td>В сообщении мусор или обрезанные числа</td><td>Размер элемента не равен размеру того, что кладут</td><td>Везде писать <code>sizeof(тип сообщения)</code>, добавить проверку из раздела 4</td></tr><tr><td>Сообщений нет совсем, ошибок тоже</td><td>Очередь не создалась, не хватило кучи. <code>osMessageQueuePut</code> отвечает <code>osErrorParameter</code>, но ответ никто не смотрит</td><td>Добавить проверку из раздела 4, увеличить кучу</td></tr><tr><td>Все строки в журнале одинаковые</td><td>В очередь положили указатель на одну и ту же переменную</td><td>Класть само сообщение, а не его адрес</td></tr><tr><td>Из прерывания ничего не приходит</td><td>В прерывании указали ожидание больше 0</td><td>В прерывании ждать нельзя, ставьте 0 (урок 4)</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Что видно</th><th>Причина</th><th>Что сделать</th></tr></thead><tbody><tr><td>Программа замолкает через некоторое время</td><td>Очередь полна, отправитель ждёт вечно, читателя нет или он спит</td><td>Проверить, что очередь кто-то читает. Поставить конечное ожидание</td></tr><tr><td>В сообщении мусор или обрезанные числа</td><td>Размер элемента не равен размеру того, что кладут</td><td>Везде писать <code>sizeof(тип сообщения)</code>, добавить проверку из раздела 4</td></tr><tr><td>Сообщений нет совсем, ошибок тоже</td><td>Очередь не создалась, не хватило кучи. <code>osMessageQueuePut</code> отвечает <code>osErrorParameter</code>, но ответ никто не смотрит</td><td>Добавить проверку из раздела 4, увеличить кучу</td></tr><tr><td>Все строки в журнале одинаковые</td><td>В очередь положили указатель на одну и ту же переменную</td><td>Класть само сообщение, а не его адрес</td></tr><tr><td>Из прерывания ничего не приходит</td><td>В прерывании указали ожидание больше 0</td><td>В прерывании ждать нельзя, ставьте 0 (урок <a href="../m04/4.html">4.4</a>)</td></tr></tbody></table></div>
 <h2 id="13-chto-vy-teper-znaete">13. Что вы теперь знаете<a aria-label="Ссылка на раздел" class="hl" href="#13-chto-vy-teper-znaete">#</a></h2>
 <ul><li>
-Общий порт и общая структура без защиты портят данные, причём редко и незаметно.
+Общий порт и общая структура без защиты портят данные, причём редко и незаметно.
 </li><li>
-Очередь копирует сообщения, хранит порядок и усыпляет того, кому пока нечего делать.
+Очередь копирует сообщения, хранит порядок и усыпляет того, кому пока нечего делать.
 </li><li>
-У каждого порта один хозяин, остальные просят его через очередь.
+У каждого порта один хозяин, остальные просят его через очередь.
 </li><li>
-Ожидание с тайм-аутом заменяет <code>osDelay</code> и делает задачу отзывчивой.
+Ожидание с тайм-аутом заменяет <code>osDelay</code> и делает задачу отзывчивой.
 </li></ul>
-<p>На этом первый уровень закончен: задачи, планировщик, стек и очереди. Этого уже хватает для простого прибора.</p>
-<p>Дальше: <strong>урок 4</strong>, уровень 2. Семафоры, мьютексы и уведомления, правильная работа с прерываниями.</p>
+<p>На этом первый уровень закончен: задачи, планировщик, стек и очереди. Этого уже хватает для простого прибора.</p>
+<p>Дальше: <strong>урок <a href="../m04/4.html">4.4</a></strong>, уровень 2. Семафоры, мьютексы и уведомления, правильная работа с прерываниями.</p>
 <h2 id="istochniki">Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
 <ul><li>
-DigiKey, <a href="https://www.youtube.com/watch?v=pHJ3lxOoWeI" rel="noopener noreferrer" target="_blank">Introduction to RTOS, часть 5, очереди</a>, на английском. С самого начала объясняется беда с глобальной переменной, в конце есть своё задание.
+DigiKey, <a href="https://www.youtube.com/watch?v=pHJ3lxOoWeI" rel="noopener noreferrer" target="_blank">Introduction to RTOS, часть 5, очереди</a>, на английском. С самого начала объясняется беда с глобальной переменной, в конце есть своё задание.
 </li><li>
-STM32World, <a href="https://www.youtube.com/watch?v=3Kevk3l6vPs" rel="noopener noreferrer" target="_blank">Tutorial #27, FreeRTOS</a>, на английском. Очередь создают в CubeMX с 27-й минуты.
+STM32World, <a href="https://www.youtube.com/watch?v=3Kevk3l6vPs" rel="noopener noreferrer" target="_blank">Tutorial #27, FreeRTOS</a>, на английском. Очередь создают в CubeMX с 27-й минуты.
 </li><li>
-Книга <a href="https://github.com/FreeRTOS/FreeRTOS-Kernel-Book" rel="noopener noreferrer" target="_blank">Mastering the FreeRTOS Real Time Kernel</a>, глава 5 про очереди и раздел 8.4 про задачу-привратника.
+Книга <a href="https://github.com/FreeRTOS/FreeRTOS-Kernel-Book" rel="noopener noreferrer" target="_blank">Mastering the FreeRTOS Real Time Kernel</a>, глава 5 про очереди и раздел 8.4 про задачу-привратника.
 </li><li>
-Исходный код FreeRTOS 10.3.1: <a href="https://github.com/STMicroelectronics/stm32-mw-freertos/blob/v10.3.1_20261016/Source/queue.c" rel="noopener noreferrer" target="_blank">queue.c</a> и обёртка <a href="https://github.com/STMicroelectronics/stm32-mw-freertos/blob/v10.3.1_20261016/Source/CMSIS_RTOS_V2/cmsis_os2.c" rel="noopener noreferrer" target="_blank">cmsis_os2.c</a>.
+Исходный код FreeRTOS 10.3.1: <a href="https://github.com/STMicroelectronics/stm32-mw-freertos/blob/v10.3.1_20261016/Source/queue.c" rel="noopener noreferrer" target="_blank">queue.c</a> и обёртка <a href="https://github.com/STMicroelectronics/stm32-mw-freertos/blob/v10.3.1_20261016/Source/CMSIS_RTOS_V2/cmsis_os2.c" rel="noopener noreferrer" target="_blank">cmsis_os2.c</a>.
 </li><li>
-Форум ST: <a href="https://community.st.com/stm32cubemx-mcus-29/freertos-queue-size-item-size-156486" rel="noopener noreferrer" target="_blank">размер элемента очереди в CubeMX</a>.
+Форум ST: <a href="https://community.st.com/stm32cubemx-mcus-29/freertos-queue-size-item-size-156486" rel="noopener noreferrer" target="_blank">размер элемента очереди в CubeMX</a>.
 </li></ul>
-<p>Видео разобраны по субтитрам, без картинки. Факты сверены с исходным кодом FreeRTOS 10.3.1.</p>
+<p>Видео разобраны по субтитрам, без картинки. Факты сверены с исходным кодом FreeRTOS 10.3.1.</p>
 <footer class="lf"><button type="button" class="done" data-done="m04/3.html">Отметить пройденным</button>
 <p></p></footer>
-<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m04/2.html"><small>Назад</small>Планировщик, приоритеты и стек задачи</a><a class="next" href="../m04/4.html"><small>Дальше</small>Прерывания, семафоры и мьютексы</a><a class="rn" href="../m02/4.html"><small>Дальше по маршруту</small>2.4 Ветки, слияние, конфликты</a></nav>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m04/2.html"><small>Назад</small>Планировщик, приоритеты и стек задачи</a><a class="next" href="../m04/4.html"><small>Дальше</small>Прерывания, семафоры и мьютексы</a><a class="rn" href="../m02/4.html"><small>Дальше по маршруту</small>2.4 Ветки, слияние и конфликты</a></nav>
 </article></main>
-<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#chemu-vy-nauchites">Чему вы научитесь</a></li><li class="l1"><a href="#1-problema-pervaya-odin-port-na-dvoih">1. Проблема первая: один порт на двоих</a></li><li class="l1"><a href="#2-problema-vtoraya-porvannye-dannye">2. Проблема вторая: порванные данные</a></li><li class="l1"><a href="#3-chto-takoe-ochered">3. Что такое очередь</a></li><li class="l1"><a href="#4-proekt-zhurnal-sobytiy">4. Проект: журнал событий</a></li><li class="l2"><a href="#chto-nastroit-v-cubemx">Что настроить в CubeMX</a></li><li class="l2"><a href="#soobschenie">Сообщение</a></li><li class="l2"><a href="#otpraviteli">Отправители</a></li><li class="l2"><a href="#chitatel">Читатель</a></li><li class="l2"><a href="#proverka-pri-zapuske">Проверка при запуске</a></li><li class="l2"><a href="#chto-poluchilos">Что получилось</a></li><li class="l1"><a href="#5-chto-u-ocheredi-vnutri">5. Что у очереди внутри</a></li><li class="l1"><a href="#6-kogda-ochered-polna">6. Когда очередь полна</a></li><li class="l1"><a href="#7-komandy-zadache">7. Команды задаче</a></li><li class="l1"><a href="#8-razbor-chuzhogo-proekta">8. Разбор чужого проекта</a></li><li class="l1"><a href="#9-shpargalka-po-funkciyam">9. Шпаргалка по функциям</a></li><li class="l1"><a href="#10-drugie-mikroshemy-g0-i-h7">10. Другие микросхемы: G0 и H7</a></li><li class="l1"><a href="#11-zadaniya">11. Задания</a></li><li class="l2"><a href="#otvety">Ответы</a></li><li class="l1"><a href="#12-chastye-oshibki">12. Частые ошибки</a></li><li class="l1"><a href="#13-chto-vy-teper-znaete">13. Что вы теперь знаете</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#chemu-vy-nauchites">Чему вы научитесь</a></li><li class="l1"><a href="#1-problema-pervaya-odin-port-na-dvoih">1. Проблема первая: один порт на двоих</a></li><li class="l1"><a href="#2-problema-vtoraya-porvannye-dannye">2. Проблема вторая: порванные данные</a></li><li class="l1"><a href="#3-chto-takoe-ochered">3. Что такое очередь</a></li><li class="l1"><a href="#4-proekt-zhurnal-sobytiy">4. Проект: журнал событий</a></li><li class="l2"><a href="#chto-nastroit-v-cubemx">Что настроить в CubeMX</a></li><li class="l2"><a href="#soobschenie">Сообщение</a></li><li class="l2"><a href="#otpraviteli">Отправители</a></li><li class="l2"><a href="#chitatel">Читатель</a></li><li class="l2"><a href="#proverka-pri-zapuske">Проверка при запуске</a></li><li class="l2"><a href="#chto-poluchilos">Что получилось</a></li><li class="l1"><a href="#5-chto-u-ocheredi-vnutri">5. Что у очереди внутри</a></li><li class="l1"><a href="#6-kogda-ochered-polna">6. Когда очередь полна</a></li><li class="l1"><a href="#7-komandy-zadache">7. Команды задаче</a></li><li class="l1"><a href="#8-razbor-chuzhogo-proekta">8. Разбор чужого проекта</a></li><li class="l1"><a href="#9-shpargalka-po-funkciyam">9. Шпаргалка по функциям</a></li><li class="l1"><a href="#10-drugie-mikroshemy-g0-i-h7">10. Другие микросхемы: G0 и H7</a></li><li class="l1"><a href="#11-zadaniya">11. Задания</a></li><li class="l1"><a href="#12-chastye-oshibki">12. Частые ошибки</a></li><li class="l1"><a href="#13-chto-vy-teper-znaete">13. Что вы теперь знаете</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
 </div>
 <dialog class="sd" aria-label="Поиск">
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?8f72f9eb"></script>
+<script src="../assets/site.js?7bdd9964"></script>
 </body>
 </html>

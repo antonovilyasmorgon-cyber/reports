@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>9.4 Расстановка: где и почему стоит каждая деталь · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
-<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
-<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?7bdd9964">
+<link rel="stylesheet" href="../assets/web.css?7bdd9964">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="9.4 Расстановка: где и почему стоит каждая деталь">
 <a class="skip" href="#main">К содержанию</a>
@@ -21,21 +22,22 @@
 <aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
 <a class="mod" href="index.html">09 Altium и платы</a><p>Уровень 1: основы</p><ol><li data-l="m09/1.html"><a href="../m09/1.html"><span>9.1</span>Как читать схему и зачем нужна каждая деталь</a></li><li data-l="m09/2.html"><a href="../m09/2.html"><span>9.2</span>Делители и фильтры: что это, зачем и как считать</a></li><li data-l="m09/3.html"><a href="../m09/3.html"><span>9.3</span>Altium с нуля: проект, библиотеки, схема</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m09/4.html"><a href="../m09/4.html" aria-current="page"><span>9.4</span>Расстановка: где и почему стоит каждая деталь</a></li><li data-l="m09/5.html"><a href="../m09/5.html"><span>9.5</span>Правила и трассировка: ширина, зазоры, земля, пары</a></li><li data-l="m09/6.html"><a href="../m09/6.html"><span>9.6</span>Проверка и заказ: DRC, Gerber, BOM</a></li><li data-l="m09/10.html"><a href="../m09/10.html"><span>9.10</span>Плата, которую легко собрать и проверить: DFM, контрольные точки, панели</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m09/7.html"><a href="../m09/7.html"><span>9.7</span>Большой проект, этапы 1-3: задача, питание, микроконтроллер</a></li><li data-l="m09/8.html"><a href="../m09/8.html"><span>9.8</span>Большой проект, этапы 4-6: CAN, RS-485, USB, память, Ethernet</a></li><li data-l="m09/9.html"><a href="../m09/9.html"><span>9.9</span>Большой проект, этапы 7-9: плата, ошибки и третья версия</a></li><li data-l="m09/11.html"><a href="../m09/11.html"><span>9.11</span>Четыре слоя, корпуса QFN и BGA, антенна Wi-Fi</a></li></ol><p>Дополнительно</p><ol><li data-l="m09/luchshie-gaydy-po-razvodke.html"><a href="../m09/luchshie-gaydy-po-razvodke.html"><span>+</span>Лучшие гайды по разводке плат: что читать и когда</a></li></ol></div></details></aside>
 <main id="main"><article>
-<header class="lh"><p class="crumb"><a href="index.html">Altium и платы</a><span>9.4</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>20 мин чтения</span></p>
-<h1>Расстановка: где и почему стоит каждая деталь</h1><dl class="pass"><div><dt>Что нужно знать до урока</dt><dd>уроки <a href="../m09/1.html">9.1</a> и <a href="../m09/2.html">9.2</a></dd></div><div><dt>Что получится</dt><dd>порядок расстановки, по которому можно собрать свою плату, и умение видеть слабые места чужой</dd></div><div><dt>Плата для примеров</dt><dd>CNCU-01, Ethernet-CAN на STM32F407, автор Михаил Бережанов, GPL-3.0</dd></div></dl></header>
-<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#glavnaya-mysl">Главная мысль</a></li><li class="l1"><a href="#poryadok-rasstanovki">Порядок расстановки</a></li><li class="l1"><a href="#dva-chisla-kotorye-obyasnyayut-pochti-vse-pravila">Два числа, которые объясняют почти все правила</a></li><li class="l1"><a href="#pravilo-1-delite-platu-na-zony">Правило 1. Делите плату на зоны</a></li><li class="l1"><a href="#pravilo-2-razvyazyvayuschiy-kondensator-stoit-u-svoey-nozhki">Правило 2. Развязывающий конденсатор стоит у своей ножки</a></li><li class="l1"><a href="#pravilo-3-kvarc-vplotnuyu-k-mikrokontrolleru">Правило 3. Кварц вплотную к микроконтроллеру</a></li><li class="l1"><a href="#pravilo-4-preobrazovatel-pitaniya-sobirayut-po-datashitu">Правило 4. Преобразователь питания собирают по даташиту</a></li><li class="l1"><a href="#pravilo-5-detali-zaschity-stoyat-u-razema">Правило 5. Детали защиты стоят у разъёма</a></li><li class="l1"><a href="#pravilo-6-dumayte-o-teple-i-o-rukah">Правило 6. Думайте о тепле и о руках</a></li><li class="l1"><a href="#pravilo-7-ostavte-mesto-dlya-zhizni-platy">Правило 7. Оставьте место для жизни платы</a></li><li class="l1"><a href="#proverka-rasstanovki-pered-trassirovkoy">Проверка расстановки перед трассировкой</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
+<header class="lh"><div class="crumb"><a href="index.html">Altium и платы</a><span>9.4</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>чтение 35 мин</span><span>практика 4 ч</span><span class="nob">без платы</span><details class="rd"><summary aria-label="Размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>Расстановка: где и почему стоит каждая деталь</h1><dl class="pass"><div><dt>Что нужно знать до урока</dt><dd>уроки <a href="../m09/1.html">9.1</a>-<a href="../m09/3.html">9.3</a></dd></div><div><dt>Что понадобится</dt><dd>Плата не нужна. Компьютер с Altium Designer, карандаш</dd></div><div><dt>Что получится</dt><dd>ваша плата STM32_Mini с расставленными деталями и умение видеть слабые места чужой</dd></div><div><dt>Практика</dt><dd>Около 4 часов: расставить STM32_Mini по шести шагам, переделать её под другой разъём, два задания с карандашом</dd></div><div><dt>Платы для примеров</dt><dd>CNCU-01, Ethernet-CAN на STM32F407, автор Михаил Бережанов, GPL-3.0, и ваша STM32_Mini из урока <a href="../m09/3.html">9.3</a></dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#glavnaya-mysl">Главная мысль</a></li><li class="l1"><a href="#poryadok-rasstanovki">Порядок расстановки</a></li><li class="l1"><a href="#dva-chisla-kotorye-obyasnyayut-pochti-vse-pravila">Два числа, которые объясняют почти все правила</a></li><li class="l1"><a href="#pravilo-1-delite-platu-na-zony">Правило 1. Делите плату на зоны</a></li><li class="l1"><a href="#pravilo-2-razvyazyvayuschiy-kondensator-stoit-u-svoey-nozhki">Правило 2. Развязывающий конденсатор стоит у своей ножки</a></li><li class="l1"><a href="#pravilo-3-kvarc-vplotnuyu-k-mikrokontrolleru">Правило 3. Кварц вплотную к микроконтроллеру</a></li><li class="l1"><a href="#pravilo-4-preobrazovatel-pitaniya-sobirayut-po-datashitu">Правило 4. Преобразователь питания собирают по даташиту</a></li><li class="l1"><a href="#pravilo-5-detali-zaschity-stoyat-u-razema">Правило 5. Детали защиты стоят у разъёма</a></li><li class="l1"><a href="#pravilo-6-dumayte-o-teple-i-o-rukah">Правило 6. Думайте о тепле и о руках</a></li><li class="l1"><a href="#pravilo-7-ostavte-mesto-dlya-zhizni-platy">Правило 7. Оставьте место для жизни платы</a></li><li class="l1"><a href="#proverka-rasstanovki-pered-trassirovkoy">Проверка расстановки перед трассировкой</a></li><li class="l1"><a href="#vasha-plata-rasstavlyaem-stm32-mini">Ваша плата: расставляем STM32_Mini</a></li><li class="l2"><a href="#kak-postavit-detal-tochno">Как поставить деталь точно</a></li><li class="l2"><a href="#shag-1-kontur-vinty-razemy">Шаг 1. Контур, винты, разъёмы</a></li><li class="l2"><a href="#shag-2-povernut-mikrokontroller">Шаг 2. Повернуть микроконтроллер</a></li><li class="l2"><a href="#shag-3-kondensatory-pitaniya-i-kvarc">Шаг 3. Конденсаторы питания и кварц</a></li><li class="l2"><a href="#shag-4-pitanie-po-hodu-toka">Шаг 4. Питание по ходу тока</a></li><li class="l2"><a href="#shag-5-vse-ostalnoe">Шаг 5. Всё остальное</a></li><li class="l2"><a href="#shag-6-sverit-koordinaty">Шаг 6. Сверить координаты</a></li><li class="l2"><a href="#sem-voprosov-chto-u-nas-vyshlo">Семь вопросов: что у нас вышло</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
 <h2 id="glavnaya-mysl"><span id="b-s1"></span>Главная мысль<a aria-label="Ссылка на раздел" class="hl" href="#glavnaya-mysl">#</a></h2>
-<p>Хорошая расстановка делает большую часть работы. Если детали стоят правильно, дорожки получаются короткими почти сами. Если неправильно, никакая аккуратная разводка плату не спасёт. Опытные разработчики переставляют детали по многу раз и только потом ведут первую дорожку.</p>
-<p>Все расстояния в уроке измерены нами по файлу платы CNCU-01 из репозитория автора. Это настоящая плата, поэтому на ней видны и удачные решения, и спорные.</p>
+<p>Хорошая расстановка делает большую часть работы. Если детали стоят правильно, дорожки получаются короткими почти сами. Если неправильно, никакая аккуратная разводка плату не спасёт. Опытные разработчики переставляют детали по многу раз и только потом ведут первую дорожку.</p>
+<p>Урок состоит из двух частей. Сначала семь правил на настоящей плате CNCU-01: на ней видны и удачные решения, и спорные. Потом те же правила на вашей плате STM32_Mini, по шагам, с координатами и картинками для сверки.</p>
+<p>Расстояния на CNCU-01 измерены нами по файлу платы из репозитория автора.</p>
 <h2 id="poryadok-rasstanovki"><span id="b-s2"></span>Порядок расстановки<a aria-label="Ссылка на раздел" class="hl" href="#poryadok-rasstanovki">#</a></h2>
 <ol><li>
-<strong>Контур и крепёж.</strong> Размер корпуса, отверстия под винты.
+<strong>Контур и крепёж.</strong> Размер корпуса, отверстия под винты.
 </li><li>
 <strong>Разъёмы.</strong> Их место диктует корпус: кабель должен подходить снаружи.
 </li><li>
-<strong>Главная микросхема.</strong> Обычно ближе к центру, повёрнутая так, чтобы её ножки смотрели на свои разъёмы.
+<strong>Главная микросхема.</strong> Обычно ближе к центру, повёрнутая так, чтобы её ножки смотрели на свои разъёмы.
 </li><li>
-<strong>Развязывающие конденсаторы и кварц.</strong> Вплотную к микросхеме, до всего остального.
+<strong>Развязывающие конденсаторы и кварц.</strong> Вплотную к микросхеме, до всего остального.
 </li><li>
 <strong>Питание.</strong> Отдельной группой, рядом со входом питания.
 </li><li>
@@ -43,178 +45,283 @@
 </li><li>
 <strong>Мелочи.</strong> Светодиоды, кнопки, перемычки, контрольные точки.
 </li></ol>
-<aside class="co co-tip"><p class="co-t">Совет. Как это сделать в Altium</p><ul><li>
-<strong>Tools » Cross Select Mode</strong>: выделяете блок на схеме, и те же детали выделяются на плате.
+<aside class="co co-tip"><p class="co-t">Совет. Как это сделать в Altium</p><ul><li>
+<strong>Tools » Cross Select Mode</strong>: выделяете блок на схеме, и те же детали выделяются на плате.
 </li><li>
-<strong>Tools » Component Placement » Arrange Components Inside Area</strong>: собирает выделенные детали в указанный прямоугольник.
+<strong>Tools » Component Placement » Arrange Components Inside Area</strong>: собирает выделенные детали в указанный прямоугольник.
 </li><li>
 Во время перетаскивания <strong>пробел</strong> поворачивает деталь, <strong>L</strong> переносит на другую сторону.
 </li><li>
-Тонкие линии между площадками (ratsnest) показывают, что с чем соединится. Чем меньше они перекрещиваются, тем лучше стоит деталь.
+Тонкие линии между площадками (ratsnest) показывают, что с чем соединится. Чем меньше они перекрещиваются, тем лучше стоит деталь.
 </li></ul></aside>
 <h2 id="dva-chisla-kotorye-obyasnyayut-pochti-vse-pravila"><span id="b-s3"></span>Два числа, которые объясняют почти все правила<a aria-label="Ссылка на раздел" class="hl" href="#dva-chisla-kotorye-obyasnyayut-pochti-vse-pravila">#</a></h2>
 <ol><li>
 <strong>Каждый миллиметр дорожки это примерно 0,2-0,3 нГн индуктивности.</strong> Пока ток постоянный, она не заметна. Когда ток скачет, на ней возникает напряжение L × ΔI / Δt.
 </li><li>
-<strong>Излучает петля.</strong> Ток выходит, проходит по дорожке и возвращается по земле. Чем больше площадь между путём туда и обратно, тем сильнее помеха. Петля в четыре раза меньше даёт помеху в четыре раза слабее.
+<strong>Излучает петля.</strong> Ток выходит, проходит по дорожке и возвращается по земле. Чем больше площадь между путём туда и обратно, тем сильнее помеха. Петля в четыре раза меньше даёт помеху в четыре раза слабее.
 </li></ol>
-<p><strong>Пример.</strong> Ключ преобразователя включает 1 А за 50 нс. На 10 мм дорожки (2,5 нГн) возникнет 2,5 × 1 / 50 = 0,05 В. На 60 мм уже 0,3 В, и это в земле, от которой отсчитывает сигналы вся плата.</p>
-<p>Отсюда вывод: сначала ставим рядом то, где ток меняется быстро, а медленные цепи пусть идут далеко.</p>
+<p><strong>Пример.</strong> Ключ преобразователя включает 1 А за 50 нс. На 10 мм дорожки (2,5 нГн) возникнет 2,5 × 1 / 50 = 0,05 В. На 60 мм уже 0,3 В, и это в земле, от которой отсчитывает сигналы вся плата.</p>
+<p>Отсюда вывод: сначала ставим рядом то, где ток меняется быстро, а медленные цепи пусть идут далеко.</p>
 <h2 id="pravilo-1-delite-platu-na-zony"><span id="b-s4"></span>Правило 1. Делите плату на зоны<a aria-label="Ссылка на раздел" class="hl" href="#pravilo-1-delite-platu-na-zony">#</a></h2>
-<figure id="p-94ffef49"><img alt="Зоны на плате CNCU-01. Рамки проведены нами приблизительно" decoding="async" height="1584" loading="lazy" src="../img/94ffef49e5aa8e.webp" style="max-width:min(100%,589px)" width="1700"/><figcaption>Рис. 9.4.1. Зоны на плате CNCU-01. Рамки проведены нами приблизительно<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
-<p>На рис. 9.4.1 питание стоит внизу справа, Ethernet вверху справа у своего разъёма, разъёмы CAN и RS-232 на противоположных краях, а микроконтроллер между ними.</p>
-<p><strong>Зачем.</strong> Преобразователь питания шумит. Ethernet и кварц чувствительны к шуму. Если развести их по разным углам, шумный ток не пойдёт под чувствительными дорожками.</p>
-<p><strong>Как проверить себя.</strong> Мысленно проведите путь тока от разъёма питания до самого дальнего потребителя и обратно по земле. Он не должен проходить под кварцем, АЦП и антенной.</p>
-<h2 id="pravilo-2-razvyazyvayuschiy-kondensator-stoit-u-svoey-nozhki"><span id="b-s5"></span>Правило 2. Развязывающий конденсатор стоит у своей ножки<a aria-label="Ссылка на раздел" class="hl" href="#pravilo-2-razvyazyvayuschiy-kondensator-stoit-u-svoey-nozhki">#</a></h2>
-<figure><img alt="Порядок имеет значение: ток должен прийти сначала к конденсатору" decoding="async" height="556" loading="lazy" src="../img/aa2a10d70710ca.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 9.4.2. Порядок имеет значение: ток должен прийти сначала к конденсатору</figcaption></figure>
-<p>Любой миллиметр дорожки это дополнительная индуктивность. Она мешает конденсатору быстро отдать ток. ST в <a href="https://www.st.com/resource/ja/application_note/dm00115714-getting-started-with-stm32f4xxxx-mcu-hardware-development-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">AN4488</a> советует ставить конденсаторы как можно ближе к выводам, в том числе с обратной стороны платы под ними.</p>
-<figure id="p-5c6ecd02"><img alt="Конденсаторы у STM32F407 на плате CNCU-01. Расстояния по прямой, часть деталей стоит на нижней стороне" decoding="async" height="1487" loading="lazy" src="../img/5c6ecd027f19c3.webp" style="max-width:min(100%,566px)" width="1530"/><figcaption>Рис. 9.4.3. Конденсаторы у STM32F407 на плате CNCU-01. Расстояния по прямой, часть деталей стоит на нижней стороне<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<figure id="p-fa414efa"><img alt="Зоны на плате CNCU-01. Рамки проведены нами приблизительно" decoding="async" height="1584" loading="lazy" src="../img/fa414efa0f9962.webp" style="max-width:min(100%,589px)" width="1700"/><figcaption><b>Рис. 9.4.1.</b> Зоны на плате CNCU-01. Рамки проведены нами приблизительно<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p>На рис. 9.4.1 питание стоит внизу справа, Ethernet вверху справа у своего разъёма, разъёмы CAN и RS-232 на противоположных краях, а микроконтроллер между ними.</p>
+<p><strong>Зачем.</strong> Преобразователь питания шумит. Ethernet и кварц чувствительны к шуму. Если развести их по разным углам, шумный ток не пойдёт под чувствительными дорожками.</p>
+<p><strong>Как проверить себя.</strong> Мысленно проведите путь тока от разъёма питания до самого дальнего потребителя и обратно по земле. Он не должен проходить под кварцем, АЦП и антенной.</p>
+<h2 id="pravilo-2-razvyazyvayuschiy-kondensator-stoit-u-svoey-nozhki"><span id="b-s5"></span>Правило 2. Развязывающий конденсатор стоит у своей ножки<a aria-label="Ссылка на раздел" class="hl" href="#pravilo-2-razvyazyvayuschiy-kondensator-stoit-u-svoey-nozhki">#</a></h2>
+<figure><img alt="Порядок имеет значение: ток должен прийти сначала к конденсатору" decoding="async" height="556" loading="lazy" src="../img/d7e6a5101fa15f.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 9.4.2.</b> Порядок имеет значение: ток должен прийти сначала к конденсатору</figcaption></figure>
+<p>Любой миллиметр дорожки это дополнительная индуктивность. Она мешает конденсатору быстро отдать ток. ST в <a href="https://www.st.com/resource/en/application_note/an4488-getting-started-with-stm32f4xxxx-mcu-hardware-development-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">AN4488</a> советует ставить конденсаторы как можно ближе к выводам, в том числе с обратной стороны платы под ними.</p>
+<figure id="p-e9ade540"><img alt="Конденсаторы у STM32F407 на плате CNCU-01. Расстояния по прямой, часть деталей стоит на нижней стороне" decoding="async" height="1487" loading="lazy" src="../img/e9ade5408b51b9.webp" style="max-width:min(100%,566px)" width="1530"/><figcaption><b>Рис. 9.4.3.</b> Конденсаторы у STM32F407 на плате CNCU-01. Расстояния по прямой, часть деталей стоит на нижней стороне<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
 <ul><li>
-C21 стоит в 2,3 мм от вывода питания 75, C33 в 3,1 мм от вывода 50. Это хорошо.
+C21 стоит в 2,3 мм от вывода питания 75, C33 в 3,1 мм от вывода 50. Это хорошо.
 </li><li>
-<strong>C32 и C34, по 2,2 мкФ</strong>, это особые конденсаторы VCAP. Они обслуживают внутренний стабилизатор ядра, без них STM32F407 не заработает. C32 стоит в 2,9 мм от ножки, а C34 в 8 мм. Второй стоило придвинуть.
+<strong>C32 и C34, по 2,2 мкФ</strong>, это особые конденсаторы VCAP. Они обслуживают внутренний стабилизатор ядра, без них STM32F407 не заработает. C32 стоит в 2,9 мм от ножки, а C34 в 8 мм. Второй стоило придвинуть.
 </li></ul>
-<aside class="co co-why"><p class="co-t">Зачем это нужно. Сколько миллиметров это «близко»</p><p>Точной границы нет. Ориентир: до 2-3 мм от ножки, широкая короткая дорожка и своё отверстие в землю рядом с конденсатором. Самый маленький номинал ставят ближе всего.</p></aside>
-<figure id="p-0ee73a5d"><img alt="Настоящая плата с USB: вокруг микросхемы стоят мелкие конденсаторы и резисторы, каждый у своей ножки" data-kind="jpg" decoding="async" height="750" loading="lazy" src="../img/0ee73a5d4abcdb.webp" style="max-width:min(100%,498px)" width="960"/><figcaption>Рис. 9.4.4. Настоящая плата с USB: вокруг микросхемы стоят мелкие конденсаторы и резисторы, каждый у своей ножки<br/>Источник: <a href="https://commons.wikimedia.org/wiki/File:Smt_closeup.jpg" rel="noopener noreferrer" target="_blank">John Fader, Wikimedia Commons</a>, CC BY-SA 3.0</figcaption></figure>
-<p><strong>Посчитаем для C34.</strong> 8 мм от конденсатора до ножки, и ещё столько же обратно по земле, это около 16 мм, то есть 4 нГн, плюс 3 нГн самого конденсатора. У C32 путь 6 мм: 1,5 + 3 = 4,5 нГн. Разница в полтора раза. Плата работает, но при новой разводке это бесплатное улучшение.</p>
-<figure id="p-aa4b4da5"><img alt="Плата датчика ADXL345: конденсаторы питания стоят сразу у микросхемы, до ножек пара миллиметров" data-kind="jpg" decoding="async" height="404" loading="lazy" src="../img/aa4b4da55264e3.webp" style="max-width:min(100%,408px)" width="600"/><figcaption>Рис. 9.4.5. Плата датчика ADXL345: конденсаторы питания стоят сразу у микросхемы, до ножек пара миллиметров<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/accelerometer-basics" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Toni_K)</a>, CC BY-SA 4.0</figcaption></figure>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Сколько миллиметров это «близко»</p><p>Точной границы нет. Ориентир: до 2-3 мм от ножки, широкая короткая дорожка и своё отверстие в землю рядом с конденсатором. Самый маленький номинал ставят ближе всего.</p></aside>
+<figure id="p-299e91ba"><img alt="Настоящая плата с USB: вокруг микросхемы стоят мелкие конденсаторы и резисторы, каждый у своей ножки" data-kind="jpg" decoding="async" height="750" loading="lazy" src="../img/299e91ba930497.webp" style="max-width:min(100%,498px)" width="960"/><figcaption><b>Рис. 9.4.4.</b> Настоящая плата с USB: вокруг микросхемы стоят мелкие конденсаторы и резисторы, каждый у своей ножки<br/>Источник: <a href="https://commons.wikimedia.org/wiki/File:Smt_closeup.jpg" rel="noopener noreferrer" target="_blank">John Fader, Wikimedia Commons</a>, CC BY-SA 3.0</figcaption></figure>
+<p><strong>Посчитаем для C34.</strong> 8 мм от конденсатора до ножки, и ещё столько же обратно по земле, это около 16 мм, то есть 4 нГн, плюс 3 нГн самого конденсатора. У C32 путь 6 мм: 1,5 + 3 = 4,5 нГн. Разница в полтора раза. Плата работает, но при новой разводке это бесплатное улучшение.</p>
+<figure id="p-36055b41"><img alt="Плата датчика ADXL345: конденсаторы питания стоят сразу у микросхемы, до ножек пара миллиметров" data-kind="jpg" decoding="async" height="404" loading="lazy" src="../img/36055b419733b5.webp" style="max-width:min(100%,408px)" width="600"/><figcaption><b>Рис. 9.4.5.</b> Плата датчика ADXL345: конденсаторы питания стоят сразу у микросхемы, до ножек пара миллиметров<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/accelerometer-basics" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Toni_K)</a>, CC BY-SA 4.0</figcaption></figure>
 <p><strong>Порядок для микросхемы со 100 ножками:</strong></p>
 <ol><li>
-Выпишите пары питания. У STM32F407VET6 это VDD на выводах 11, 19, 28, 50, 75, 100.
+Выпишите пары питания. У STM32F407VET6 это VDD на выводах 11, 19, 28, 50, 75, 100.
 </li><li>
-Для каждой поставьте 100 нФ. Если сверху нет места, ставьте снизу прямо под ножкой.
+Для каждой поставьте 100 нФ. Если сверху нет места, ставьте снизу прямо под ножкой.
 </li><li>
-Поставьте VCAP, VDDA и VREF+.
+Поставьте VCAP, VDDA и VREF+.
 </li><li>
-Один большой конденсатор 4,7-10 мкФ на всю микросхему, его место менее важно.
+Один большой конденсатор 4,7-10 мкФ на всю микросхему, его место менее важно.
 </li><li>
-Только теперь ставьте кварц и остальное.
+Только теперь ставьте кварц и остальное.
 </li></ol>
-<h2 id="pravilo-3-kvarc-vplotnuyu-k-mikrokontrolleru"><span id="b-s6"></span>Правило 3. Кварц вплотную к микроконтроллеру<a aria-label="Ссылка на раздел" class="hl" href="#pravilo-3-kvarc-vplotnuyu-k-mikrokontrolleru">#</a></h2>
-<figure id="p-032f272e"><img alt="Кварцы на CNCU-01: 8 МГц (красный и оранжевый) и 32,768 кГц (синий и зелёный)" decoding="async" height="1147" loading="lazy" src="../img/032f272e5e64c3.webp" style="max-width:min(100%,589px)" width="1530"/><figcaption>Рис. 9.4.6. Кварцы на CNCU-01: 8 МГц (красный и оранжевый) и 32,768 кГц (синий и зелёный)<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
-<p>Кварц даёт очень слабый сигнал. Длинная дорожка собирает помехи и добавляет ёмкость, из-за которой частота уходит. AN2867 просит ставить кварц как можно ближе, окружать его землёй и не вести рядом быстрые сигналы.</p>
-<figure><img alt="Кварц: как не надо и как надо" decoding="async" height="622" loading="lazy" src="../img/69dae93fa86e15.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 9.4.7. Кварц: как не надо и как надо</figcaption></figure>
-<p><strong>Почему ёмкость дорожки важна.</strong> Кварц на 8 МГц с CL = 16 пФ ждёт конденсаторы по 22 пФ, если дорожки дают 5 пФ. Каждый лишний миллиметр добавляет примерно 0,1 пФ. Для 8 МГц это мелочь. Для часового кварца 32,768 кГц, у которого запас усиления маленький, длинная дорожка иногда вообще не даёт запуститься.</p>
-<figure id="p-678bd732"><img alt="Плата часов на DS1307. Блестящий цилиндр справа от микросхемы это часовой кварц 32,768 кГц, дорожки к нему совсем короткие" data-kind="jpg" decoding="async" height="600" loading="lazy" src="../img/678bd732842de5.webp" style="max-width:min(100%,317px)" width="600"/><figcaption>Рис. 9.4.8. Плата часов на DS1307. Блестящий цилиндр справа от микросхемы это часовой кварц 32,768 кГц, дорожки к нему совсем короткие<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/real-time-clock-module-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: jimblom)</a>, CC BY-SA 4.0</figcaption></figure>
-<p>У автора проекта была похожая история: в первой версии платы стояли неподходящие нагрузочные конденсаторы, кварц 8 МГц не работал, и микроконтроллер шёл от внутреннего генератора (<a href="https://habr.com/ru/post/464043/" rel="noopener noreferrer" target="_blank">статья на Хабре</a>).</p>
-<p>На CNCU-01 от кварца до ножки 13 мм. Земля вокруг есть. Плата работает, но расстояние стоило сократить: рядом хватает места.</p>
+<h2 id="pravilo-3-kvarc-vplotnuyu-k-mikrokontrolleru"><span id="b-s6"></span>Правило 3. Кварц вплотную к микроконтроллеру<a aria-label="Ссылка на раздел" class="hl" href="#pravilo-3-kvarc-vplotnuyu-k-mikrokontrolleru">#</a></h2>
+<figure id="p-dc4f760e"><img alt="Кварцы на CNCU-01: 8 МГц (красный и оранжевый) и 32,768 кГц (синий и зелёный)" decoding="async" height="1147" loading="lazy" src="../img/dc4f760ea79e12.webp" style="max-width:min(100%,589px)" width="1530"/><figcaption><b>Рис. 9.4.6.</b> Кварцы на CNCU-01: 8 МГц (красный и оранжевый) и 32,768 кГц (синий и зелёный)<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p>Кварц даёт очень слабый сигнал. Длинная дорожка собирает помехи и добавляет ёмкость, из-за которой частота уходит. AN2867 просит ставить кварц как можно ближе, окружать его землёй и не вести рядом быстрые сигналы.</p>
+<figure><img alt="Кварц: как не надо и как надо" decoding="async" height="622" loading="lazy" src="../img/359d1d1573790f.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 9.4.7.</b> Кварц: как не надо и как надо</figcaption></figure>
+<p><strong>Почему ёмкость дорожки важна.</strong> Кварц на 8 МГц с CL = 16 пФ ждёт конденсаторы по 22 пФ, если дорожки дают 5 пФ. Каждый лишний миллиметр добавляет примерно 0,1 пФ. Для 8 МГц это мелочь. Для часового кварца 32,768 кГц, у которого запас усиления маленький, длинная дорожка иногда вообще не даёт запуститься.</p>
+<figure id="p-afadd69c"><img alt="Плата часов на DS1307. Блестящий цилиндр справа от микросхемы это часовой кварц 32,768 кГц, дорожки к нему совсем короткие" data-kind="jpg" decoding="async" height="600" loading="lazy" src="../img/afadd69c295c35.webp" style="max-width:min(100%,317px)" width="600"/><figcaption><b>Рис. 9.4.8.</b> Плата часов на DS1307. Блестящий цилиндр справа от микросхемы это часовой кварц 32,768 кГц, дорожки к нему совсем короткие<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/real-time-clock-module-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: jimblom)</a>, CC BY-SA 4.0</figcaption></figure>
+<p>У автора проекта была похожая история: в первой версии платы стояли неподходящие нагрузочные конденсаторы, кварц 8 МГц не работал, и микроконтроллер шёл от внутреннего генератора (<a href="https://habr.com/ru/post/464043/" rel="noopener noreferrer" target="_blank">статья на Хабре</a>).</p>
+<p>На CNCU-01 от кварца до ножки 13 мм. Земля вокруг есть. Плата работает, но расстояние стоило сократить: рядом хватает места.</p>
 <h2 id="pravilo-4-preobrazovatel-pitaniya-sobirayut-po-datashitu"><span id="b-s7"></span>Правило 4. Преобразователь питания собирают по даташиту<a aria-label="Ссылка на раздел" class="hl" href="#pravilo-4-preobrazovatel-pitaniya-sobirayut-po-datashitu">#</a></h2>
-<p>Импульсный преобразователь включает и выключает ток тысячи раз в секунду. LM2596 делает это 150 000 раз. Самая опасная часть схемы это петля, где ток резко появляется и исчезает: <strong>входной конденсатор, ключ внутри микросхемы, диод</strong>. Чем больше площадь петли, тем сильнее она излучает.</p>
-<figure><img alt="Петля преобразователя: как не надо и как надо" decoding="async" height="622" loading="lazy" src="../img/ff8e42f62f36a1.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 9.4.9. Петля преобразователя: как не надо и как надо</figcaption></figure>
-<figure id="p-16b18f96"><img alt="Преобразователь LM2596 на CNCU-01: красный вход, оранжевый ключевой узел, синий выход 5 В" decoding="async" height="1380" loading="lazy" src="../img/16b18f9636dd3c.webp" style="max-width:min(100%,566px)" width="1530"/><figcaption>Рис. 9.4.10. Преобразователь LM2596 на CNCU-01: красный вход, оранжевый ключевой узел, синий выход 5 В<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
-<p>Texas Instruments в <a href="https://ti.com/lit/pdf/snva054" rel="noopener noreferrer" target="_blank">AN-1229</a> даёт правила для таких микросхем. Сравним их с платой.</p>
-<p class="tcap">Таблица 9.4.1. Правила TI и то, что получилось на плате</p>
-<div class="tw"><table><thead><tr><th>Правило</th><th>На плате CNCU-01</th><th>Что сделать лучше</th></tr></thead><tbody><tr><td>Керамический конденсатор 0,1-0,47 мкФ вплотную к VIN и GND</td><td>C6 (100 нФ) в 15,7 мм от вывода VIN</td><td>Поставить C6 прямо у ножек</td></tr><tr><td>Большой входной конденсатор может стоять чуть дальше</td><td>C7 в 8,5 мм</td><td>Хорошо</td></tr><tr><td>Диод вплотную к микросхеме</td><td>Катод VD6 примерно в 11 мм от вывода OUT</td><td>Придвинуть диод</td></tr><tr><td>Ключевой узел занимает мало меди</td><td>Дорожка 1,2 мм, около 29 мм длиной</td><td>Станет короче вместе с диодом</td></tr><tr><td>Дорожка обратной связи далеко от катушки</td><td>Короткая, у самой микросхемы</td><td>Хорошо</td></tr></tbody></table></div>
+<p>Импульсный преобразователь включает и выключает ток тысячи раз в секунду. LM2596 делает это 150 000 раз. Самая опасная часть схемы это петля, где ток резко появляется и исчезает: <strong>входной конденсатор, ключ внутри микросхемы, диод</strong>. Чем больше площадь петли, тем сильнее она излучает.</p>
+<figure><img alt="Петля преобразователя: как не надо и как надо" decoding="async" height="622" loading="lazy" src="../img/e10d126aacbea8.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 9.4.9.</b> Петля преобразователя: как не надо и как надо</figcaption></figure>
+<figure id="p-136dae41"><img alt="Преобразователь LM2596 на CNCU-01: красный вход, оранжевый ключевой узел, синий выход 5 В" decoding="async" height="1380" loading="lazy" src="../img/136dae413af212.webp" style="max-width:min(100%,566px)" width="1530"/><figcaption><b>Рис. 9.4.10.</b> Преобразователь LM2596 на CNCU-01: красный вход, оранжевый ключевой узел, синий выход 5 В<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p>Texas Instruments в <a href="https://ti.com/lit/pdf/snva054" rel="noopener noreferrer" target="_blank">AN-1229</a> даёт правила для таких микросхем. Сравним их с платой.</p>
+<p class="tcap"><b>Таблица 9.4.1.</b> Правила TI и то, что получилось на плате</p>
+<div class="tw"><table><thead><tr><th>Правило</th><th>На плате CNCU-01</th><th>Что сделать лучше</th></tr></thead><tbody><tr><td>Керамический конденсатор 0,1-0,47 мкФ вплотную к VIN и GND</td><td>C6 (100 нФ) в 15,7 мм от вывода VIN</td><td>Поставить C6 прямо у ножек</td></tr><tr><td>Большой входной конденсатор может стоять чуть дальше</td><td>C7 в 8,5 мм</td><td>Хорошо</td></tr><tr><td>Диод вплотную к микросхеме</td><td>Катод VD6 примерно в 11 мм от вывода OUT</td><td>Придвинуть диод</td></tr><tr><td>Ключевой узел занимает мало меди</td><td>Дорожка 1,2 мм, около 29 мм длиной</td><td>Станет короче вместе с диодом</td></tr><tr><td>Дорожка обратной связи далеко от катушки</td><td>Короткая, у самой микросхемы</td><td>Хорошо</td></tr></tbody></table></div>
 <p><strong>Как собрать этот узел шаг за шагом:</strong></p>
 <ol><li>
-Поставьте микросхему. Определите, где ножки VIN, GND и OUT.
+Поставьте микросхему. Определите, где ножки VIN, GND и OUT.
 </li><li>
-Керамику 100 нФ поставьте между VIN и GND, вплотную.
+Керамику 100 нФ поставьте между VIN и GND, вплотную.
 </li><li>
-Диод: катод к OUT, анод к той же земле, куда пришёл конденсатор.
+Диод: катод к OUT, анод к той же земле, куда пришёл конденсатор.
 </li><li>
-Катушку поставьте с другой стороны диода. Поверните так, чтобы ключевой узел был самым коротким.
+Катушку поставьте с другой стороны диода. Поверните так, чтобы ключевой узел был самым коротким.
 </li><li>
-Выходной конденсатор ставьте у выхода катушки, его земля идёт к земле диода.
+Выходной конденсатор ставьте у выхода катушки, его земля идёт к земле диода.
 </li><li>
-Дорожку обратной связи ведите от выходного конденсатора, а не от катушки, и подальше от ключевого узла.
+Дорожку обратной связи ведите от выходного конденсатора, а не от катушки, и подальше от ключевого узла.
 </li></ol>
-<figure id="p-1bdede0d"><img alt="Настоящий преобразователь на 3,3 В. Микросхема, катушка (тёмный квадрат) и конденсаторы собраны в одну плотную группу" data-kind="jpg" decoding="async" height="434" loading="lazy" src="../img/1bdede0de4f6dd.webp" style="max-width:min(100%,408px)" width="639"/><figcaption>Рис. 9.4.11. Настоящий преобразователь на 3,3 В. Микросхема, катушка (тёмный квадрат) и конденсаторы собраны в одну плотную группу<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/buck-regulator-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Alex the Giant, Ell C)</a>, CC BY-SA 4.0</figcaption></figure>
-<aside class="co co-note"><p class="co-t">К сведению. Два совета, которые спорят между собой</p><p>В даташите LM2596 сказано, что одни керамические конденсаторы на входе могут вызвать звон напряжения. Поэтому маленькую керамику ставят <strong>вместе</strong> с электролитом, а не вместо него. Именно так и сделано в проекте.</p></aside>
-<h2 id="pravilo-5-detali-zaschity-stoyat-u-razema"><span id="b-s8"></span>Правило 5. Детали защиты стоят у разъёма<a aria-label="Ссылка на раздел" class="hl" href="#pravilo-5-detali-zaschity-stoyat-u-razema">#</a></h2>
-<p>Разряд статики приходит через разъём. Защитный диод должен встретить его первым. Порядок всегда такой: <strong>разъём, защита, остальная схема</strong>. На рисунке справа дорожка проходит <strong>через площадку</strong> защитного диода, а не мимо него.</p>
-<figure><img alt="Защита у разъёма" decoding="async" height="622" loading="lazy" src="../img/401dff45dbfdad.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 9.4.12. Защита у разъёма</figcaption></figure>
-<p><strong>Почему отросток плох.</strong> Разряд статики нарастает примерно за 1 нс и даёт десятки ампер. Возьмём 20 А и отросток 5 мм (1,25 нГн). На нём появится 1,25 × 20 / 1 = 25 В сверх того, что держит сам диод. Защита есть, а микросхема всё равно сгорела.</p>
-<p>Если диод стоит в глубине платы, разряд успеет пройти по дорожкам и найти другую дорогу.</p>
-<figure><img alt="Ошибки, которые портят даже хороший диод" decoding="async" height="604" loading="lazy" src="../img/810a511922223a.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 9.4.13. Ошибки, которые портят даже хороший диод</figcaption></figure>
+<figure id="p-7cfb8702"><img alt="Настоящий преобразователь на 3,3 В. Микросхема, катушка (тёмный квадрат) и конденсаторы собраны в одну плотную группу" data-kind="jpg" decoding="async" height="434" loading="lazy" src="../img/7cfb8702ac7035.webp" style="max-width:min(100%,408px)" width="639"/><figcaption><b>Рис. 9.4.11.</b> Настоящий преобразователь на 3,3 В. Микросхема, катушка (тёмный квадрат) и конденсаторы собраны в одну плотную группу<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/buck-regulator-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Alex the Giant, Ell C)</a>, CC BY-SA 4.0</figcaption></figure>
+<aside class="co co-note"><p class="co-t">К сведению. Два совета, которые спорят между собой</p><p>В даташите LM2596 сказано, что одни керамические конденсаторы на входе могут вызвать звон напряжения. Поэтому маленькую керамику ставят <strong>вместе</strong> с электролитом, а не вместо него. Именно так и сделано в проекте.</p></aside>
+<h2 id="pravilo-5-detali-zaschity-stoyat-u-razema"><span id="b-s8"></span>Правило 5. Детали защиты стоят у разъёма<a aria-label="Ссылка на раздел" class="hl" href="#pravilo-5-detali-zaschity-stoyat-u-razema">#</a></h2>
+<p>Разряд статики приходит через разъём. Защитный диод должен встретить его первым. Порядок всегда такой: <strong>разъём, защита, остальная схема</strong>. На рисунке справа дорожка проходит <strong>через площадку</strong> защитного диода, а не мимо него.</p>
+<figure><img alt="Защита у разъёма" decoding="async" height="622" loading="lazy" src="../img/4f5b6e56695fcc.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 9.4.12.</b> Защита у разъёма</figcaption></figure>
+<p><strong>Почему отросток плох.</strong> Разряд статики нарастает примерно за 1 нс и даёт десятки ампер. Возьмём 20 А и отросток 5 мм (1,25 нГн). На нём появится 1,25 × 20 / 1 = 25 В сверх того, что держит сам диод. Защита есть, а микросхема всё равно сгорела.</p>
+<p>Если диод стоит в глубине платы, разряд успеет пройти по дорожкам и найти другую дорогу.</p>
+<figure><img alt="Ошибки, которые портят даже хороший диод" decoding="async" height="604" loading="lazy" src="../img/ffd5567a520fea.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption><b>Рис. 9.4.13.</b> Ошибки, которые портят даже хороший диод</figcaption></figure>
 <p>Правила из <a href="https://ti.com/lit/pdf/slva680" rel="noopener noreferrer" target="_blank">руководства TI SLVA680</a> для каждого разъёма, которого касается человек:</p>
 <ul><li>
-<strong>Диод вплотную к разъёму, микросхема далеко.</strong> Ток выбирает короткий путь. Чем длиннее дорожка от диода до микросхемы, тем меньше ей достанется.
+<strong>Диод вплотную к разъёму, микросхема далеко.</strong> Ток выбирает короткий путь. Чем длиннее дорожка от диода до микросхемы, тем меньше ей достанется.
 </li><li>
-<strong>Между разъёмом и диодом нет переходного отверстия.</strong> Нужно сменить слой, сначала пройдите диод, потом ставьте отверстие.
+<strong>Между разъёмом и диодом нет переходного отверстия.</strong> Нужно сменить слой, сначала пройдите диод, потом ставьте отверстие.
 </li><li>
-<strong>Рядом с участком до диода нет чужих дорожек.</strong> Во время разряда этот кусок ведёт себя как антенна. Чаще всего так сбивается NRST: плата не сгорела, но перезагрузилась.
+<strong>Рядом с участком до диода нет чужих дорожек.</strong> Во время разряда этот кусок ведёт себя как антенна. Чаще всего так сбивается NRST: плата не сгорела, но перезагрузилась.
 </li><li>
-<strong>Земля диода сразу уходит в полигон.</strong> Одно отверстие вплотную к выводу и ещё два-три рядом. По расчёту TI даже 0,25 нГн добавляют около 10 В: ток растёт со скоростью 30 А за 0,8 нс.
+<strong>Земля диода сразу уходит в полигон.</strong> Одно отверстие вплотную к выводу и ещё два-три рядом. По расчёту TI даже 0,25 нГн добавляют около 10 В: ток растёт со скоростью 30 А за 0,8 нс.
 </li><li>
 <strong>Углы до диода плавные</strong>, не больше 45°.
 </li><li>
-<strong>Металлический корпус разъёма</strong> соединяют с землёй у самого разъёма, рядом с винтом корпуса, если он есть.
+<strong>Металлический корпус разъёма</strong> соединяют с землёй у самого разъёма, рядом с винтом корпуса, если он есть.
 </li></ul>
-<p class="tcap">Таблица 9.4.2. Какие разъёмы защищать</p>
-<div class="tw"><table><thead><tr><th>Место</th><th>Нужна защита</th><th>Где она стоит</th></tr></thead><tbody><tr><td>USB</td><td>Всегда, на D+, D- и питании</td><td>Между разъёмом и резисторами</td></tr><tr><td>CAN, RS-485, Ethernet</td><td>Всегда, кабель длинный</td><td>Между разъёмом и микросхемой связи</td></tr><tr><td>Кнопка на корпусе</td><td>Да, до неё дотрагиваются</td><td>У кнопки, а не у процессора</td></tr><tr><td>Карта памяти</td><td>Желательно</td><td>У держателя карты</td></tr><tr><td>Разъём отладки внутри корпуса</td><td>Обычно нет</td><td>Хватит резисторов по 100 Ом</td></tr></tbody></table></div>
-<p>Как выбрать сам диод и рассчитать защиту, рассказано в модуле 12, урок <a href="../m12/13.html">12.13</a>.</p>
-<h2 id="pravilo-6-dumayte-o-teple-i-o-rukah"><span id="b-s9"></span>Правило 6. Думайте о тепле и о руках<a aria-label="Ссылка на раздел" class="hl" href="#pravilo-6-dumayte-o-teple-i-o-rukah">#</a></h2>
-<p><strong>Сначала посчитайте тепло каждой детали.</strong> Больше 0,3 Вт: деталь надо охлаждать медью.</p>
-<p class="tcap">Таблица 9.4.3. Тепло в питании CNCU-01 при входе 24 В и токе 5 В 0,4 А (наш расчёт)</p>
-<div class="tw"><table><thead><tr><th>Деталь</th><th>Расчёт</th><th>Тепло</th></tr></thead><tbody><tr><td>R4, 2,2 Ом</td><td>Входной ток 5 × 0,4 / 24 / 0,8 ≈ 0,1 А, I²R</td><td>0,02 Вт</td></tr><tr><td>LM2596, КПД около 80 %</td><td>2 Вт на выходе, 2,5 Вт на входе, 0,5 Вт потерь на всех деталях</td><td>до 0,5 Вт</td></tr><tr><td>LM1117, 3,3 В, 0,35 А</td><td>(5 − 3,3) × 0,35</td><td>0,6 Вт</td></tr><tr><td>То же, если бы LM1117 стоял прямо от 24 В</td><td>(24 − 3,3) × 0,35</td><td>7,2 Вт, невозможно</td></tr></tbody></table></div>
-<p>Последняя строка объясняет, зачем автор поставил две ступени: импульсный преобразователь снимает большую разницу почти без тепла, а линейный убирает остаток и рябь.</p>
+<p class="tcap"><b>Таблица 9.4.2.</b> Какие разъёмы защищать</p>
+<div class="tw"><table><thead><tr><th>Место</th><th>Нужна защита</th><th>Где она стоит</th></tr></thead><tbody><tr><td>USB</td><td>Всегда, на D+, D- и питании</td><td>Между разъёмом и резисторами</td></tr><tr><td>CAN, RS-485, Ethernet</td><td>Всегда, кабель длинный</td><td>Между разъёмом и микросхемой связи</td></tr><tr><td>Кнопка на корпусе</td><td>Да, до неё дотрагиваются</td><td>У кнопки, а не у процессора</td></tr><tr><td>Карта памяти</td><td>Желательно</td><td>У держателя карты</td></tr><tr><td>Разъём отладки внутри корпуса</td><td>Обычно нет</td><td>Хватит резисторов по 100 Ом</td></tr></tbody></table></div>
+<p>Как выбрать сам диод и рассчитать защиту, рассказано в <a href="../m12/index.html">модуле 12</a>, урок <a href="../m12/13.html">12.13</a>.</p>
+<h2 id="pravilo-6-dumayte-o-teple-i-o-rukah"><span id="b-s9"></span>Правило 6. Думайте о тепле и о руках<a aria-label="Ссылка на раздел" class="hl" href="#pravilo-6-dumayte-o-teple-i-o-rukah">#</a></h2>
+<p><strong>Сначала посчитайте тепло каждой детали.</strong> Больше 0,3 Вт: деталь надо охлаждать медью.</p>
+<p class="tcap"><b>Таблица 9.4.3.</b> Тепло в питании CNCU-01 при входе 24 В и токе 5 В 0,4 А (наш расчёт)</p>
+<div class="tw"><table><thead><tr><th>Деталь</th><th>Расчёт</th><th>Тепло</th></tr></thead><tbody><tr><td>R4, 2,2 Ом</td><td>Входной ток 5 × 0,4 / 24 / 0,8 ≈ 0,1 А, I²R</td><td>0,02 Вт</td></tr><tr><td>LM2596, КПД около 80 %</td><td>2 Вт на выходе, 2,5 Вт на входе, 0,5 Вт потерь на всех деталях</td><td>до 0,5 Вт</td></tr><tr><td>LM1117, 3,3 В, 0,35 А</td><td>(5 − 3,3) × 0,35</td><td>0,6 Вт</td></tr><tr><td>То же, если бы LM1117 стоял прямо от 24 В</td><td>(24 − 3,3) × 0,35</td><td>7,2 Вт, невозможно</td></tr></tbody></table></div>
+<p>Последняя строка объясняет, зачем автор поставил две ступени: импульсный преобразователь снимает большую разницу почти без тепла, а линейный убирает остаток и рябь.</p>
 <ul><li>
 Два горячих корпуса не ставят рядом. Им нужна медь вокруг: она работает радиатором.
 </li><li>
 Электролитические конденсаторы держат подальше от горячего, от тепла они быстрее стареют.
 </li><li>
-Вокруг детали нужно место для паяльника. Для ручной пайки берите 0805 или 0603 и оставляйте около 1 мм между корпусами.
+Вокруг детали нужно место для паяльника. Для ручной пайки берите 0805 или 0603 и оставляйте около 1 мм между корпусами.
 </li><li>
-Одинаковые полярные детали ставят в одну сторону. Тогда ошибку при сборке видно сразу.
+Одинаковые полярные детали ставят в одну сторону. Тогда ошибку при сборке видно сразу.
 </li><li>
-Разъём отладки SWD должен быть доступен, когда плата уже в корпусе.
+Разъём отладки SWD должен быть доступен, когда плата уже в корпусе.
 </li></ul>
-<figure id="p-2f9743d2"><img alt="Если меди не хватает, на микросхему клеят радиатор. На фото драйвер мотора A4988" data-kind="jpg" decoding="async" height="728" loading="lazy" src="../img/2f9743d22322e6.webp" style="max-width:min(100%,385px)" width="970"/><figcaption>Рис. 9.4.14. Если меди не хватает, на микросхему клеят радиатор. На фото драйвер мотора A4988<br/>Источник: <a href="https://learn.adafruit.com/assets/134140" rel="noopener noreferrer" target="_blank">Liz Clark, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
-<p>Живой пример с <a href="https://www.youtube.com/watch?v=u1HCObIGF0I" rel="noopener noreferrer" target="_blank">канала vadimka_pcb</a>: автор переделал плату прожектора. Он разнёс стабилизаторы, чтобы тепло не собиралось в одной точке, и поменял выводы микроконтроллера в программе, чтобы дорожки не перекрещивались. С STM32 так тоже можно: многие функции переносятся на другой вывод прямо в CubeMX.</p>
+<figure id="p-72e98037"><img alt="Если меди не хватает, на микросхему клеят радиатор. На фото драйвер мотора A4988" data-kind="jpg" decoding="async" height="728" loading="lazy" src="../img/72e98037b582e7.webp" style="max-width:min(100%,385px)" width="970"/><figcaption><b>Рис. 9.4.14.</b> Если меди не хватает, на микросхему клеят радиатор. На фото драйвер мотора A4988<br/>Источник: <a href="https://learn.adafruit.com/assets/134140" rel="noopener noreferrer" target="_blank">Liz Clark, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
+<p>Живой пример с <a href="https://www.youtube.com/watch?v=u1HCObIGF0I" rel="noopener noreferrer" target="_blank">канала vadimka_pcb</a>: автор переделал плату прожектора. Он разнёс стабилизаторы, чтобы тепло не собиралось в одной точке, и поменял выводы микроконтроллера в программе, чтобы дорожки не перекрещивались. С STM32 так тоже можно: многие функции переносятся на другой вывод прямо в CubeMX.</p>
 <h2 id="pravilo-7-ostavte-mesto-dlya-zhizni-platy"><span id="b-s10"></span>Правило 7. Оставьте место для жизни платы<a aria-label="Ссылка на раздел" class="hl" href="#pravilo-7-ostavte-mesto-dlya-zhizni-platy">#</a></h2>
 <ul><li>
-<strong>Крепёж.</strong> Винт M3 требует отверстие 3,2 мм и круг около 7 мм без деталей и дорожек: под головкой винта всё будет раздавлено.
+<strong>Крепёж.</strong> Винт M3 требует отверстие 3,2 мм и круг около 7 мм без деталей и дорожек: под головкой винта всё будет раздавлено.
 </li><li>
-<strong>Край платы.</strong> Керамические конденсаторы трескаются при изгибе. Не ставьте их ближе 3-5 мм к краю и к линии разлома панели, а длинной стороной кладите вдоль края.
+<strong>Край платы.</strong> Керамические конденсаторы трескаются при изгибе. Не ставьте их ближе 3-5 мм к краю и к линии разлома панели, а длинной стороной кладите вдоль края.
 </li><li>
-<strong>Контрольные точки.</strong> Выведите на площадки GND, 3V3, 5V и сигналы, которые придётся смотреть осциллографом. Размеры и порядок в уроке <a href="../m09/10.html">9.10</a>.
+<strong>Контрольные точки.</strong> Выведите на площадки GND, 3V3, 5V и сигналы, которые придётся смотреть осциллографом. Размеры и порядок в уроке <a href="../m09/10.html">9.10</a>.
 </li><li>
-<strong>Первая версия.</strong> Поставьте резисторы 0 Ом там, где не уверены. Так сделано в CNCU-01: R3 и R26 позволяют изменить схему паяльником, без новой платы.
+<strong>Первая версия.</strong> Поставьте резисторы 0 Ом там, где не уверены. Так сделано в CNCU-01: R3 и R26 позволяют изменить схему паяльником, без новой платы.
 </li></ul>
 <h2 id="proverka-rasstanovki-pered-trassirovkoy"><span id="b-s11"></span>Проверка расстановки перед трассировкой<a aria-label="Ссылка на раздел" class="hl" href="#proverka-rasstanovki-pered-trassirovkoy">#</a></h2>
 <aside class="co co-check"><p class="co-t">Проверьте себя. Семь вопросов</p><ol><li>
-Все разъёмы на краю и открываются наружу?
+Все разъёмы на краю и открываются наружу?
 </li><li>
-У каждой ножки питания есть свой конденсатор ближе 3 мм?
+У каждой ножки питания есть свой конденсатор ближе 3 мм?
 </li><li>
 Кварц рядом, под ним нет чужих дорожек?
 </li><li>
-Входной конденсатор, микросхема и диод преобразователя стоят тесной группой?
+Входной конденсатор, микросхема и диод преобразователя стоят тесной группой?
 </li><li>
-Защита стоит между разъёмом и схемой?
+Защита стоит между разъёмом и схемой?
 </li><li>
 Линии ratsnest почти не перекрещиваются?
 </li><li>
 Деталь можно выпаять, не трогая соседей?
 </li></ol></aside>
-<aside class="co co-task"><p class="co-t">Задание. Задание</p><p>Откройте рис. 9.4.1. Представьте, что вам нужно добавить на плату Wi-Fi-модуль с антенной. Какой край вы выберете и почему?</p>
-<p>Второе задание. На рис. 9.4.10 нарисуйте карандашом петлю: C6, вывод VIN, вывод OUT, диод VD6, земля, снова C6. Потом переставьте C6 и VD6 так, чтобы петля стала минимальной.</p></aside>
-<details class="answer"><summary>Ответ. Ответ</summary><div><p>Удобнее всего левый край, между разъёмами CAN и RS-232: он дальше всего от преобразователя питания. Антенна должна выступать за край или стоять над участком без меди. Придётся сдвинуть карту памяти и разъёмы.</p>
-<p>Второе: C6 встаёт между выводами VIN и GND слева от микросхемы, VD6 поднимается к выводу OUT. Расстояния с 11-16 мм уменьшаются до 2-4 мм, а площадь петли примерно в десять раз.</p></div></details>
-<h2 id="istochniki"><span id="b-s12"></span>Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
-<ul><li>
-<a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">CNCU-01</a>: файл платы, GPL-3.0. Картинки построены нами из этого файла.
+<h2 id="vasha-plata-rasstavlyaem-stm32-mini"><span id="b-s12"></span>Ваша плата: расставляем STM32_Mini<a aria-label="Ссылка на раздел" class="hl" href="#vasha-plata-rasstavlyaem-stm32-mini">#</a></h2>
+<p>Теперь примените правила к плате из урока <a href="../m09/3.html">9.3</a>. Мы прошли этот путь сами: расставили детали, провели дорожки и проверили плату программой. Ошибок ноль, неразведённых связей ноль. Вам есть с чем сверяться.</p>
+<figure><img alt="Готовая плата STM32_Mini, вид в 3D. Так она выглядит в конце урока 9.5" decoding="async" height="1043" loading="lazy" src="../img/31492e37b5d021.webp" style="max-width:min(100%,612px)" width="1511"/><figcaption><b>Рис. 9.4.15.</b> Готовая плата STM32_Mini, вид в 3D. Так она выглядит в конце урока 9.5</figcaption></figure>
+<aside class="co co-note"><p class="co-t">К сведению. Что это за образец</p><p>Плата нарисована нами в бесплатной программе KiCad, числа правил те же, что в уроке <a href="../m09/5.html">9.5</a>. В железе её никто не делал. Команды ниже даны для Altium. Ваша расстановка не обязана совпасть до миллиметра: сравнивайте порядок и расстояния. Если плата у вас первая, сначала повторите нашу, а потом измените её в задании.</p></aside>
+<h3 id="kak-postavit-detal-tochno">Как поставить деталь точно<a aria-label="Ссылка на раздел" class="hl" href="#kak-postavit-detal-tochno">#</a></h3>
+<ol><li>
+Нажмите <strong>N</strong>, дальше <strong>Show Connections » All</strong>. Между площадками появятся тонкие линии.
 </li><li>
-<a href="https://www.st.com/resource/ja/application_note/dm00115714-getting-started-with-stm32f4xxxx-mcu-hardware-development-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">ST AN4488</a>, <a href="https://www.st.com/resource/en/application_note/an2867-oscillator-design-guide-for-stm32-microcontrollers-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">ST AN2867</a>.
+Снова <strong>N</strong>, теперь <strong>Hide Connections » Net</strong>, и щёлкните любую площадку GND. Линий земли много, они мешают смотреть. Землю потом соединит заливка.
+</li><li>
+Щёлкните деталь. В Properties найдите раздел <strong>Location</strong> и впишите X и Y, угол впишите в <strong>Rotation</strong>. Числа считаются от угла платы, который вы назначили началом в уроке <a href="../m09/3.html">9.3</a>.
+</li><li>
+Рядом с координатами нарисован замок. Закройте его у разъёмов, и они больше не сдвинутся случайно.
+</li><li>
+Мышью быстрее: держите деталь и нажимайте <strong>пробел</strong>. Каждое нажатие это 90° против часовой стрелки.
+</li><li>
+<strong>Ctrl+M</strong> измеряет расстояние между двумя точками.
+</li></ol>
+<p><strong>Угол в вашей библиотеке может быть другим.</strong> Один и тот же корпус рисуют то стоя, то лёжа. Поэтому смотрите не на угол, а на имена цепей: Altium пишет их прямо на площадках. В таблице ниже сказано, с какой стороны какая цепь.</p>
+<h3 id="shag-1-kontur-vinty-razemy">Шаг 1. Контур, винты, разъёмы<a aria-label="Ссылка на раздел" class="hl" href="#shag-1-kontur-vinty-razemy">#</a></h3>
+<figure><img alt="Контур 60 × 40 мм, четыре отверстия и два разъёма" decoding="async" height="987" loading="lazy" src="../img/cfb55e19e22650.webp" style="max-width:min(100%,634px)" width="1650"/><figcaption><b>Рис. 9.4.16.</b> Контур 60 × 40 мм, четыре отверстия и два разъёма</figcaption></figure>
+<ol><li>
+Отверстие под винт M3: <strong>Place » Pad</strong>, потом <strong>Tab</strong>. Hole Size 3,2 мм. Размер самой площадки X и Y поставьте 3 мм, меньше отверстия: тогда меди вокруг не будет. Галочку <strong>Plated</strong> снимите.
+</li><li>
+Центры отверстий: (3,5; 3,5), (56,5; 3,5), (3,5; 36,5), (56,5; 36,5).
+</li><li>
+Место под головку винта: <strong>Place » Keepout » Full Circle</strong>, центр в отверстии. В свойствах Radius 2,6 мм и Width 1,8 мм. Получится толстое кольцо до радиуса 3,5 мм, туда не зайдут ни дорожки, ни заливка. Слой выберите <strong>Keep-Out Layer</strong>: тогда запрет действует на всех слоях сразу.
+</li><li>
+J1 поставьте на левый край, гнездом наружу. На чертеже разъёма в даташите есть линия края платы (PCB edge). Совместите её с контуром. У нашего корпус выступает на 0,6 мм.
+</li><li>
+J2 поставьте у правого края. Провода программатора надевают на него сверху, вплотную к краю он не нужен.
+</li><li>
+Закройте замки у отверстий и разъёмов.
+</li></ol>
+<p><strong>Почему по разным сторонам.</strong> Кабель питания не мешает проводам программатора. И ток входит слева, а сигналы уходят направо: они не встречаются.</p>
+<h3 id="shag-2-povernut-mikrokontroller">Шаг 2. Повернуть микроконтроллер<a aria-label="Ссылка на раздел" class="hl" href="#shag-2-povernut-mikrokontroller">#</a></h3>
+<p>U1 стоит в точке (40; 18). Справа остаётся место до J2, слева для кварца и питания. Осталось выбрать угол.</p>
+<figure><img alt="Одна и та же плата, крутим только МК. Жёлтая точка это ножка 1. Линии земли скрыты" decoding="async" height="1207" loading="lazy" src="../img/1f58a28c5cf32f.webp" style="max-width:min(100%,725px)" width="1650"/><figcaption><b>Рис. 9.4.17.</b> Одна и та же плата, крутим только МК. Жёлтая точка это ножка 1. Линии земли скрыты</figcaption></figure>
+<p>При 0° линии пересекаются 6 раз, при 180° уже 40. Каждое пересечение это будущий переход на другую сторону платы. Плату с сорока пересечениями на двух слоях аккуратно не развести.</p>
+<p><strong>Как выбрать угол в начале, когда других деталей ещё нет.</strong> Смотрите на три группы ножек:</p>
+<ul><li>
+SWDIO и SWCLK (34 и 37) должны смотреть на J2;
+</li><li>
+ножки кварца (5 и 6) на свободное место;
+</li><li>
+ножки 48 и 1 в сторону стабилизатора: оттуда придёт 3,3 В.
+</li></ul>
+<p>Когда расставите всё, проверьте ещё раз: возьмите U1, четыре раза нажмите пробел и посмотрите на линии.</p>
+<h3 id="shag-3-kondensatory-pitaniya-i-kvarc">Шаг 3. Конденсаторы питания и кварц<a aria-label="Ссылка на раздел" class="hl" href="#shag-3-kondensatory-pitaniya-i-kvarc">#</a></h3>
+<figure><img alt="Слева конденсаторы, справа кварц. Числа это расстояние между центрами площадок по прямой" decoding="async" height="986" loading="lazy" src="../img/f042d30e8bdfaf.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption><b>Рис. 9.4.18.</b> Слева конденсаторы, справа кварц. Числа это расстояние между центрами площадок по прямой</figcaption></figure>
+<p class="tcap"><b>Таблица 9.4.4.</b> Куда встал каждый конденсатор</p>
+<div class="tw"><table><thead><tr><th>Деталь</th><th>Ножки МК</th><th>Расстояние</th><th>Как стоит</th></tr></thead><tbody><tr><td>C6, 100 нФ</td><td>48 VDD и 47 VSS</td><td>2,4 мм</td><td>Над ножками, 3V3 слева</td></tr><tr><td>C3, 100 нФ</td><td>1 VBAT</td><td>2,0 мм</td><td>Площадка 3V3 внизу, у ножки</td></tr><tr><td>C5, 100 нФ</td><td>36 VDD и 35 VSS</td><td>2,8 мм</td><td>Справа от ножек, 3V3 сверху</td></tr><tr><td>C4, 100 нФ</td><td>24 VDD и 23 VSS</td><td>2,4 мм</td><td>Под ножками, 3V3 справа</td></tr><tr><td>C9, 10 нФ</td><td>9 VDDA и 8 VSSA</td><td>3,1 мм</td><td>Слева от ножек, VDDA снизу</td></tr><tr><td>C8, 1 мкФ</td><td>9 VDDA</td><td>4,2 мм</td><td>Сразу за C9</td></tr></tbody></table></div>
+<p><strong>Заметьте порядок ножек.</strong> У STM32 питание и земля почти всегда стоят парой: 47 и 48, 35 и 36, 23 и 24. Конденсатор кладут вдоль пары: 3V3 напротив VDD, GND напротив VSS. Повернёте его на 180°, и дорожки скрестятся.</p>
+<p><strong>Почему не вплотную.</strong> Между ножкой и корпусом нужно место для паяльника и для дорожек соседних ножек. Для 0603 хороший результат 2-3 мм.</p>
+<p><strong>Кварц.</strong> До ножек 4,5 и 6,3 мм, а на CNCU-01 было 13 мм. Ближе мешают C3, C9 и дорожка сброса.</p>
+<ul><li>
+У корпуса 3225 четыре площадки. Сам кварц это 1 и 3, они стоят по диагонали. Две другие соединены с крышкой, их на GND.
+</li><li>
+C10 рядом с площадкой 1, C11 рядом с площадкой 3.
+</li><li>
+На нижней стороне под кварцем не должно быть ни одной дорожки. Запомните это до урока <a href="../m09/5.html">9.5</a>.
+</li></ul>
+<p><strong>Бусина FB1</strong> стоит за C8. Порядок такой: 3,3 В, бусина, 1 мкФ, 10 нФ, ножка 9.</p>
+<h3 id="shag-4-pitanie-po-hodu-toka">Шаг 4. Питание по ходу тока<a aria-label="Ссылка на раздел" class="hl" href="#shag-4-pitanie-po-hodu-toka">#</a></h3>
+<figure><img alt="Стрелки показывают путь тока: разъём, предохранитель, C1, стабилизатор, C2, C7, микроконтроллер" decoding="async" height="842" loading="lazy" src="../img/600d77153fd383.webp" style="max-width:min(100%,702px)" width="1650"/><figcaption><b>Рис. 9.4.19.</b> Стрелки показывают путь тока: разъём, предохранитель, C1, стабилизатор, C2, C7, микроконтроллер</figcaption></figure>
+<p>Ставьте детали в том порядке, в котором по ним течёт ток.</p>
+<ul><li>
+<strong>F1</strong> сразу за разъёмом. Всё, что стоит после него, защищено.
+</li><li>
+<strong>C1</strong> над ножками стабилизатора: одна площадка у входа 3, другая у земли 1.
+</li><li>
+<strong>U2</strong> ножками вверх, фланцем вниз. Фланец это выход 3,3 В. Под ним оставьте свободный кусок примерно 7 × 8 мм: там будет медь, она заберёт тепло.
+</li><li>
+<strong>C2</strong> сбоку: 22 мкФ на выходе, земля рядом с землёй стабилизатора.
+</li><li>
+<strong>C7</strong> уже у микроконтроллера.
+</li></ul>
+<p><strong>Сколько тепла.</strong> МК и два светодиода берут не больше 50 мА: (5 - 3,3) × 0,05 = 0,09 Вт, это мало. Подключите к J2 модуль на 300 мА, и станет 0,5 Вт. Вот тогда медь пригодится.</p>
+<p><strong>Почему кварц не рядом с U2.</strong> Частота кварца немного меняется от тепла. До фланца 11 мм, этого достаточно.</p>
+<h3 id="shag-5-vse-ostalnoe">Шаг 5. Всё остальное<a aria-label="Ссылка на раздел" class="hl" href="#shag-5-vse-ostalnoe">#</a></h3>
+<p class="tcap"><b>Таблица 9.4.5.</b> Мелочи ставим последними</p>
+<div class="tw"><table><thead><tr><th>Деталь</th><th>Где</th><th>Почему там</th></tr></thead><tbody><tr><td>R2</td><td>Над ножкой 44</td><td>BOOT0: коротко до ножки и сразу земля</td></tr><tr><td>R3</td><td>Под ножкой 20</td><td>BOOT1, то же самое</td></tr><tr><td>C12</td><td>Между кнопкой и ножкой 7</td><td>Помеха с кнопки сначала попадает на конденсатор</td></tr><tr><td>R1</td><td>Рядом с C12</td><td>Держит NRST на 3,3 В, питание берёт у C4</td></tr><tr><td>S1</td><td>Внизу, вокруг пусто</td><td>Нужно место для пальца</td></tr><tr><td>R4, D1</td><td>Слева от ножки 2</td><td>Светодиод виден, дорожка короткая</td></tr><tr><td>R5, D2</td><td>У левого края</td><td>Горит, когда есть 3,3 В</td></tr></tbody></table></div>
+<figure><img alt="Все детали на местах, дорожек ещё нет. Белые линии это будущие связи, земля скрыта" decoding="async" height="1219" loading="lazy" src="../img/39e820c812a685.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 9.4.20.</b> Все детали на местах, дорожек ещё нет. Белые линии это будущие связи, земля скрыта</figcaption></figure>
+<p>Подписи R1, C3 и остальные пока не трогайте. Их сдвигают в самом конце, когда видно, где прошли дорожки.</p>
+<h3 id="shag-6-sverit-koordinaty">Шаг 6. Сверить координаты<a aria-label="Ссылка на раздел" class="hl" href="#shag-6-sverit-koordinaty">#</a></h3>
+<p>Начало координат в левом нижнем углу, X и Y это середина детали. У J2 это контакт 1.</p>
+<p class="tcap"><b>Таблица 9.4.6.</b> Наша расстановка, миллиметры</p>
+<div class="tw"><table><thead><tr><th>Деталь</th><th>X</th><th>Y</th><th>Как повёрнута</th><th>Угол у нас</th></tr></thead><tbody><tr><td>J1</td><td>2,7</td><td>27,2</td><td>Гнездо смотрит влево</td><td>270</td></tr><tr><td>J2</td><td>55,5</td><td>25</td><td>Контакт 3V3 сверху</td><td>0</td></tr><tr><td>U1</td><td>40</td><td>18</td><td>Ножка 1 слева вверху</td><td>0</td></tr><tr><td>C3</td><td>34,5</td><td>23</td><td>3V3 снизу</td><td>90</td></tr><tr><td>C4</td><td>42,5</td><td>11,5</td><td>3V3 справа</td><td>180</td></tr><tr><td>C5</td><td>46,5</td><td>21,5</td><td>3V3 сверху</td><td>270</td></tr><tr><td>C6</td><td>37,5</td><td>24,5</td><td>3V3 слева</td><td>0</td></tr><tr><td>C8</td><td>33,5</td><td>12,5</td><td>VDDA сверху</td><td>270</td></tr><tr><td>C9</td><td>33,5</td><td>15,5</td><td>VDDA снизу</td><td>90</td></tr><tr><td>FB1</td><td>36</td><td>11,5</td><td>3V3 справа</td><td>180</td></tr><tr><td>Y1</td><td>30,5</td><td>19</td><td>Площадка 1 слева вверху</td><td>270</td></tr><tr><td>C10</td><td>27</td><td>21,5</td><td>OSC_IN справа</td><td>180</td></tr><tr><td>C11</td><td>31,5</td><td>15</td><td>OSC_OUT сверху</td><td>270</td></tr><tr><td>F1</td><td>9,5</td><td>28,5</td><td>VBUS слева</td><td>0</td></tr><tr><td>C1</td><td>20</td><td>32</td><td>5V слева</td><td>0</td></tr><tr><td>U2</td><td>20</td><td>25</td><td>Ножки вверх, фланец вниз</td><td>270</td></tr><tr><td>C2</td><td>25</td><td>26,5</td><td>3V3 снизу</td><td>90</td></tr><tr><td>C7</td><td>32,5</td><td>26,5</td><td>3V3 снизу</td><td>90</td></tr><tr><td>D2</td><td>10,5</td><td>20</td><td>Катод (GND) слева</td><td>0</td></tr><tr><td>R5</td><td>14,5</td><td>20</td><td>3V3 справа</td><td>180</td></tr><tr><td>R2</td><td>40,5</td><td>25</td><td>BOOT0 снизу</td><td>90</td></tr><tr><td>R3</td><td>40</td><td>11</td><td>BOOT1 сверху</td><td>270</td></tr><tr><td>C12</td><td>31</td><td>12</td><td>NRST справа</td><td>180</td></tr><tr><td>R1</td><td>34,5</td><td>9</td><td>3V3 справа</td><td>180</td></tr><tr><td>S1</td><td>22</td><td>8</td><td>NRST справа</td><td>180</td></tr><tr><td>R4</td><td>28</td><td>23,5</td><td>3V3 слева</td><td>0</td></tr><tr><td>D1</td><td>31,5</td><td>23,5</td><td>Катод (LED) справа</td><td>180</td></tr></tbody></table></div>
+<h3 id="sem-voprosov-chto-u-nas-vyshlo">Семь вопросов: что у нас вышло<a aria-label="Ссылка на раздел" class="hl" href="#sem-voprosov-chto-u-nas-vyshlo">#</a></h3>
+<p class="tcap"><b>Таблица 9.4.7.</b> Проверка расстановки STM32_Mini</p>
+<div class="tw"><table><thead><tr><th>Вопрос</th><th>Ответ</th></tr></thead><tbody><tr><td>1. Разъёмы на краю</td><td>J1 смотрит наружу, J2 у правого края</td></tr><tr><td>2. Свой конденсатор ближе 3 мм</td><td>2,0; 2,4; 2,4 и 2,8 мм. У VDDA 3,1 мм</td></tr><tr><td>3. Кварц рядом</td><td>4,5 и 6,3 мм, чужих дорожек под ним не будет</td></tr><tr><td>4. Преобразователь тесной группой</td><td>Он линейный, быстрых токов нет. C1 в 4 мм от ножек, этого хватает</td></tr><tr><td>5. Защита</td><td>Предохранитель сразу за J1. Диода от статики нет, об этом ниже</td></tr><tr><td>6. Линии почти не пересекаются</td><td>6 пересечений</td></tr><tr><td>7. Деталь можно выпаять</td><td>Теснее всего C2 и U2, между корпусами 0,85 мм. Остальные дальше 1,1 мм</td></tr></tbody></table></div>
+<p><strong>Про пятый вопрос.</strong> D+ и D- у нас никуда не идут, их защищать не нужно. Но плату, которую каждый день втыкают в порт, лучше дополнить: TVS-диод между VBUS и GND сразу у J1. Как его выбрать, рассказано в уроке <a href="../m12/13.html">12.13</a>.</p>
+<aside class="co co-task"><p class="co-t">Задание</p><p>Первые два делаются на вашей плате, последние два карандашом.</p>
+<ol><li>
+<strong>Повторите.</strong> Расставьте детали по шести шагам. Начните с контура из урока <a href="../m09/3.html">9.3</a>, числа берите из таблицы. Потом измерьте Ctrl+M расстояния у C3, C4, C5, C6.
+</li><li>
+<strong>Измените.</strong> Программатор теперь должен подходить сверху: J2 лежит вдоль <strong>верхнего</strong> края, правее середины. Начните с расстановки из задания 1 и двигайте только J2. С какой стороны должен оказаться контакт 3V3, слева или справа? Посчитайте пересечения в обоих случаях.
+</li><li>
+Откройте рис. 9.4.1. Представьте, что вам нужно добавить на плату Wi-Fi-модуль с антенной. Какой край вы выберете и почему?
+</li><li>
+На рис. 9.4.10 нарисуйте петлю: C6, вывод VIN, вывод OUT, диод VD6, земля, снова C6. Потом переставьте C6 и VD6 так, чтобы петля стала минимальной.
+</li></ol></aside>
+<details class="answer"><summary>Ответы</summary><div><p><strong>1.</strong> Должно выйти от 2 до 3 мм, наши числа в таблице шага 3. Площадки не горят зелёным. Если горят только у МК, это ещё старые правила, их меняем в уроке <a href="../m09/5.html">9.5</a>. Если горят у двух соседних деталей, они стоят слишком близко.</p>
+<p><strong>2.</strong> Контакт 3V3 справа, вот оба варианта:</p>
+<figure><img alt="Разъём сверху. Слева 9 пересечений, справа 5" decoding="async" height="743" loading="lazy" src="../img/817b993f56e311.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 9.4.21.</b> Разъём сверху. Слева 9 пересечений, справа 5</figcaption></figure>
+<p>Ход мысли: SWCLK выходит из верхней стороны МК, SWDIO из правой. Значит, и на разъёме SWDIO должен стоять правее SWCLK. Так получается, когда контакт 1 справа. 3,3 В при этом берём у C5, он тоже справа. У нас контакт 1 стоит в точке (51,2; 37): правее нельзя, там винт. Конденсаторы и кварц не двигаем, их место важнее места разъёма.</p>
+<p><strong>3.</strong> Удобнее всего левый край, между разъёмами CAN и RS-232: он дальше всего от преобразователя питания. Антенна должна выступать за край или стоять над участком без меди. Придётся сдвинуть карту памяти и разъёмы.</p>
+<p><strong>4.</strong> C6 встаёт между выводами VIN и GND слева от микросхемы, VD6 поднимается к выводу OUT. Расстояния с 11-16 мм уменьшаются до 2-4 мм, а площадь петли примерно в десять раз.</p></div></details>
+<h2 id="istochniki"><span id="b-s21"></span>Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
+<ul><li>
+<a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">CNCU-01</a>: файл платы, GPL-3.0. Картинки построены нами из этого файла. Плата STM32_Mini и её рисунки целиком наши.
+</li><li>
+<a href="https://www.st.com/resource/en/application_note/an4488-getting-started-with-stm32f4xxxx-mcu-hardware-development-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">ST AN4488</a>, <a href="https://www.st.com/resource/en/application_note/an2867-oscillator-design-guide-for-stm32-microcontrollers-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">ST AN2867</a>.
 </li><li>
 <a href="https://ti.com/lit/pdf/snva054" rel="noopener noreferrer" target="_blank">TI AN-1229</a>, <a href="https://www.ti.com/lit/gpn/lm2596" rel="noopener noreferrer" target="_blank">даташит LM2596</a>.
 </li><li>
-<a href="https://www.altium.com/documentation/altium-designer/laying-out-your-pcb" rel="noopener noreferrer" target="_blank">Altium: Laying Out Your PCB</a>.
+Altium: <a href="https://www.altium.com/ru/documentation/altium-designer/pcb" rel="noopener noreferrer" target="_blank">разметка печатной платы</a>, на русском, <a href="https://my.altium.com/altium-designer/getting-started/pcb-component-placement" rel="noopener noreferrer" target="_blank">расстановка по шагам</a>, <a href="https://my.altium.com/altium-designer/getting-started/creating-pcb-mounting-holes" rel="noopener noreferrer" target="_blank">отверстия под винты</a> и <a href="https://my.altium.com/altium-designer/getting-started/working-pcb-keepouts" rel="noopener noreferrer" target="_blank">запретные зоны</a>, на английском.
 </li><li>
-Фото: уроки <a href="https://learn.sparkfun.com" rel="noopener noreferrer" target="_blank">SparkFun</a> (CC BY-SA 4.0) и <a href="https://learn.adafruit.com" rel="noopener noreferrer" target="_blank">Adafruit</a> (CC BY-SA 3.0). Автор и ссылка стоят под каждым снимком.
+Фото: уроки <a href="https://learn.sparkfun.com" rel="noopener noreferrer" target="_blank">SparkFun</a> (CC BY-SA 4.0) и <a href="https://learn.adafruit.com" rel="noopener noreferrer" target="_blank">Adafruit</a> (CC BY-SA 3.0). Автор и ссылка стоят под каждым снимком.
 </li></ul>
-<p>Оценки «лучше» и «хуже» сделаны по чертежу. Помехи на реальной плате мы не измеряли.</p>
+<p>Оценки «лучше» и «хуже» сделаны по чертежу. Помехи на реальной плате мы не измеряли.</p>
+<p><strong>Следующий урок, 9.5:</strong> задаём правила и проводим дорожки.</p>
 <footer class="lf"><button type="button" class="done" data-done="m09/4.html">Отметить пройденным</button>
 <p></p></footer>
 <nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m09/3.html"><small>Назад</small>Altium с нуля: проект, библиотеки, схема</a><a class="next" href="../m09/5.html"><small>Дальше</small>Правила и трассировка: ширина, зазоры, земля, пары</a></nav>
 </article></main>
-<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#glavnaya-mysl">Главная мысль</a></li><li class="l1"><a href="#poryadok-rasstanovki">Порядок расстановки</a></li><li class="l1"><a href="#dva-chisla-kotorye-obyasnyayut-pochti-vse-pravila">Два числа, которые объясняют почти все правила</a></li><li class="l1"><a href="#pravilo-1-delite-platu-na-zony">Правило 1. Делите плату на зоны</a></li><li class="l1"><a href="#pravilo-2-razvyazyvayuschiy-kondensator-stoit-u-svoey-nozhki">Правило 2. Развязывающий конденсатор стоит у своей ножки</a></li><li class="l1"><a href="#pravilo-3-kvarc-vplotnuyu-k-mikrokontrolleru">Правило 3. Кварц вплотную к микроконтроллеру</a></li><li class="l1"><a href="#pravilo-4-preobrazovatel-pitaniya-sobirayut-po-datashitu">Правило 4. Преобразователь питания собирают по даташиту</a></li><li class="l1"><a href="#pravilo-5-detali-zaschity-stoyat-u-razema">Правило 5. Детали защиты стоят у разъёма</a></li><li class="l1"><a href="#pravilo-6-dumayte-o-teple-i-o-rukah">Правило 6. Думайте о тепле и о руках</a></li><li class="l1"><a href="#pravilo-7-ostavte-mesto-dlya-zhizni-platy">Правило 7. Оставьте место для жизни платы</a></li><li class="l1"><a href="#proverka-rasstanovki-pered-trassirovkoy">Проверка расстановки перед трассировкой</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#glavnaya-mysl">Главная мысль</a></li><li class="l1"><a href="#poryadok-rasstanovki">Порядок расстановки</a></li><li class="l1"><a href="#dva-chisla-kotorye-obyasnyayut-pochti-vse-pravila">Два числа, которые объясняют почти все правила</a></li><li class="l1"><a href="#pravilo-1-delite-platu-na-zony">Правило 1. Делите плату на зоны</a></li><li class="l1"><a href="#pravilo-2-razvyazyvayuschiy-kondensator-stoit-u-svoey-nozhki">Правило 2. Развязывающий конденсатор стоит у своей ножки</a></li><li class="l1"><a href="#pravilo-3-kvarc-vplotnuyu-k-mikrokontrolleru">Правило 3. Кварц вплотную к микроконтроллеру</a></li><li class="l1"><a href="#pravilo-4-preobrazovatel-pitaniya-sobirayut-po-datashitu">Правило 4. Преобразователь питания собирают по даташиту</a></li><li class="l1"><a href="#pravilo-5-detali-zaschity-stoyat-u-razema">Правило 5. Детали защиты стоят у разъёма</a></li><li class="l1"><a href="#pravilo-6-dumayte-o-teple-i-o-rukah">Правило 6. Думайте о тепле и о руках</a></li><li class="l1"><a href="#pravilo-7-ostavte-mesto-dlya-zhizni-platy">Правило 7. Оставьте место для жизни платы</a></li><li class="l1"><a href="#proverka-rasstanovki-pered-trassirovkoy">Проверка расстановки перед трассировкой</a></li><li class="l1"><a href="#vasha-plata-rasstavlyaem-stm32-mini">Ваша плата: расставляем STM32_Mini</a></li><li class="l2"><a href="#kak-postavit-detal-tochno">Как поставить деталь точно</a></li><li class="l2"><a href="#shag-1-kontur-vinty-razemy">Шаг 1. Контур, винты, разъёмы</a></li><li class="l2"><a href="#shag-2-povernut-mikrokontroller">Шаг 2. Повернуть микроконтроллер</a></li><li class="l2"><a href="#shag-3-kondensatory-pitaniya-i-kvarc">Шаг 3. Конденсаторы питания и кварц</a></li><li class="l2"><a href="#shag-4-pitanie-po-hodu-toka">Шаг 4. Питание по ходу тока</a></li><li class="l2"><a href="#shag-5-vse-ostalnoe">Шаг 5. Всё остальное</a></li><li class="l2"><a href="#shag-6-sverit-koordinaty">Шаг 6. Сверить координаты</a></li><li class="l2"><a href="#sem-voprosov-chto-u-nas-vyshlo">Семь вопросов: что у нас вышло</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
 </div>
 <dialog class="sd" aria-label="Поиск">
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?8f72f9eb"></script>
+<script src="../assets/site.js?7bdd9964"></script>
 </body>
 </html>

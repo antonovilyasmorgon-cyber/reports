@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>15.5 Измеряем напряжение и управляем яркостью: АЦП и ШИМ · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
-<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
-<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?7bdd9964">
+<link rel="stylesheet" href="../assets/web.css?7bdd9964">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="15.5 Измеряем напряжение и управляем яркостью: АЦП и ШИМ">
 <a class="skip" href="#main">К содержанию</a>
@@ -18,64 +19,68 @@
 <button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
 </header>
 <div class="lay">
-<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<aside class="side" aria-label="Уроки модуля" style="--n:6"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
 <a class="mod" href="index.html">15 ESP32</a><p>Уровень 1: основы</p><ol><li data-l="m15/1.html"><a href="../m15/1.html"><span>15.1</span>Что такое ESP32: чип, модуль, плата, запуск</a></li><li data-l="m15/2.html"><a href="../m15/2.html"><span>15.2</span>Установка ESP-IDF и первая программа</a></li><li data-l="m15/3.html"><a href="../m15/3.html"><span>15.3</span>Выводы, кнопка, прерывания и таймер</a></li><li data-l="m15/4.html"><a href="../m15/4.html"><span>15.4</span>UART и свои команды</a></li><li data-l="m15/5.html"><a href="../m15/5.html" aria-current="page"><span>15.5</span>Измеряем напряжение и управляем яркостью: АЦП и ШИМ</a></li></ol><p>Уровень 2: практика</p><ol><li class="soon"><div><span>15.6</span>I2C и SPI: датчик BME280</div></li><li class="soon"><div><span>15.7</span>FreeRTOS на двух ядрах</div></li><li class="soon"><div><span>15.8</span>Память: разделы flash, NVS, файлы</div></li><li class="soon"><div><span>15.9</span>Wi-Fi</div></li><li class="soon"><div><span>15.10</span>HTTP: страница на плате и запросы наружу</div></li><li class="soon"><div><span>15.11</span>MQTT</div></li><li class="soon"><div><span>15.12</span>Bluetooth LE</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>15.13</span>Обновление по воздуху (OTA)</div></li><li class="soon"><div><span>15.14</span>Глубокий сон и питание от батареи</div></li><li class="soon"><div><span>15.15</span>Безопасность: TLS, подпись, шифрование flash</div></li><li class="soon"><div><span>15.16</span>Поиск ошибок: Guru Meditation, дамп, JTAG</div></li><li class="soon"><div><span>15.17</span>ESP32 вместе с STM32</div></li><li class="soon"><div><span>15.18</span>Другие чипы: S3, C3, C6 и перенос программы</div></li></ol><p>Большой проект: климатическая станция</p><ol><li class="soon"><div><span>15.Э1</span>Каркас: светодиод состояния и кнопка</div></li><li class="soon"><div><span>15.Э2</span>Датчик BME280</div></li><li class="soon"><div><span>15.Э3</span>Логика: порог, гистерезис, реле</div></li><li class="soon"><div><span>15.Э4</span>Задачи FreeRTOS</div></li><li class="soon"><div><span>15.Э5</span>Настройки в NVS и команды</div></li><li class="soon"><div><span>15.Э6</span>Wi-Fi и первая настройка с телефона</div></li><li class="soon"><div><span>15.Э7</span>Веб-страница и JSON</div></li><li class="soon"><div><span>15.Э8</span>MQTT</div></li><li class="soon"><div><span>15.Э9</span>Обновление по воздуху</div></li><li class="soon"><div><span>15.Э10</span>Связь с STM32 по Modbus</div></li><li class="soon"><div><span>15.Э11</span>Надёжность</div></li></ol></div></details></aside>
 <main id="main"><article>
-<header class="lh"><p class="crumb"><a href="index.html">ESP32</a><span>15.5</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>25 мин чтения</span></p>
-<h1>Измеряем напряжение и управляем яркостью: АЦП и ШИМ</h1><dl class="pass"><div><dt>Что знать до урока</dt><dd>Уроки <a href="../m15/2.html">15.2</a>–<a href="../m15/4.html">15.4</a></dd></div><div><dt>Что понадобится</dt><dd>Плата ESP32, светодиод на GPIO2, переменный резистор (потенциометр) 10 кОм, макетная плата, провода</dd></div><div><dt>Что получится</dt><dd>Поворот ручки плавно меняет яркость, а в мониторе видно напряжение в милливольтах</dd></div><div><dt>Как проверено</dt><dd>Программа собрана в ESP-IDF 6.1.1. В эмуляторе QEMU нет АЦП, поэтому измерение там заменяла проверочная функция, а калибровка, расчёт и ШИМ работали настоящие. На плате с ручкой не проверялось</dd></div></dl></header>
+<header class="lh"><div class="crumb"><a href="index.html">ESP32</a><span>15.5</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>чтение 40 мин</span><span>практика 3 ч</span><span class="nob">можно без платы</span><details class="rd"><summary aria-label="Размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>Измеряем напряжение и управляем яркостью: АЦП и ШИМ</h1><dl class="pass"><div><dt>Что знать до урока</dt><dd>Уроки <a href="../m15/2.html">15.2</a>–<a href="../m15/4.html">15.4</a></dd></div><div><dt>Что понадобится</dt><dd>Плата ESP32, светодиод на GPIO2, переменный резистор (потенциометр) 10 кОм, макетная плата, провода</dd></div><div><dt>Что получится</dt><dd>Поворот ручки плавно меняет яркость, а в мониторе видно напряжение в милливольтах</dd></div><div><dt>Практика</dt><dd>Около 3 часов: схема, программа, четыре задания</dd></div><div><dt>Как проверено</dt><dd>Все программы, и пример, и решения, собраны в ESP-IDF 6.1.1 и запущены в эмуляторе QEMU. Исключение – второй способ в задании 2: его только собрали, плавный переход в железе эмулятор не изображает. АЦП в нём нет, поэтому измерение изображала программа, а калибровка, расчёт и ШИМ работали настоящие. На плате с ручкой и аккумулятором не проверялось</dd></div></dl><div class="fls"><a class="bt" href="../files/kurs-15.5.zip" download>Скачать файлы урока</a><small>ZIP, 18 КБ</small><p>15.5_dimmer. Ручка без платы: «Код/без_платы». Ответы на задания: папка «Решения». <span>Распаковывайте архивы в одну общую папку, например KURS на диске D: внутри те же пути, что в уроках.</span></p></div></header>
 <details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#o-chem-etot-urok">О чём этот урок</a></li><li class="l1"><a href="#acp-napryazhenie-stanovitsya-chislom">АЦП: напряжение становится числом</a></li><li class="l2"><a href="#oslablenie">Ослабление</a></li><li class="l2"><a href="#kalibrovka">Калибровка</a></li><li class="l2"><a href="#shum">Шум</a></li><li class="l2"><a href="#dva-acp-no-odin-zanyat">Два АЦП, но один занят</a></li><li class="l1"><a href="#shim-plavno-iz-nuley-i-edinic">ШИМ: плавно из нулей и единиц</a></li><li class="l2"><a href="#chastota-i-tochnost-sporyat">Частота и точность спорят</a></li><li class="l2"><a href="#pochemu-yarkost-schitayut-v-kvadrate">Почему яркость считают в квадрате</a></li><li class="l1"><a href="#podklyuchenie">Подключение</a></li><li class="l1"><a href="#programma">Программа</a></li><li class="l2"><a href="#razbor-konstanty">Разбор: константы</a></li><li class="l2"><a href="#razbor-adc-start">Разбор: adc_start</a></li><li class="l2"><a href="#razbor-pot-read-mv">Разбор: pot_read_mv</a></li><li class="l2"><a href="#razbor-led-start-i-led-set">Разбор: led_start и led_set</a></li><li class="l2"><a href="#razbor-duty-from-mv">Разбор: duty_from_mv</a></li><li class="l2"><a href="#razbor-app-main">Разбор: app_main</a></li><li class="l1"><a href="#proveryaem">Проверяем</a></li><li class="l1"><a href="#gde-esche-prigoditsya-shim">Где ещё пригодится ШИМ</a></li><li class="l1"><a href="#uprazhneniya">Упражнения</a></li><li class="l1"><a href="#chastye-oshibki">Частые ошибки</a></li><li class="l1"><a href="#chto-zapomnit">Что запомнить</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
-<h2 id="o-chem-etot-urok"><span id="b-s1"></span>О чём этот урок<a aria-label="Ссылка на раздел" class="hl" href="#o-chem-etot-urok">#</a></h2>
-<p>До сих пор вывод знал два состояния: 0 и 1. Мир устроен иначе: температура, свет и громкость меняются плавно. В этом уроке два моста между плавным и цифровым:</p>
+<h2 id="o-chem-etot-urok"><span id="b-s1"></span>О чём этот урок<a aria-label="Ссылка на раздел" class="hl" href="#o-chem-etot-urok">#</a></h2>
+<p>До сих пор вывод знал два состояния: 0 и 1. Мир устроен иначе: температура, свет и громкость меняются плавно. В этом уроке два моста между плавным и цифровым:</p>
 <ul><li>
-<strong>АЦП</strong> превращает напряжение в число;
+<strong>АЦП</strong> превращает напряжение в число;
 </li><li>
-<strong>ШИМ</strong> превращает число в «почти плавную» яркость, скорость или нагрев.
+<strong>ШИМ</strong> превращает число в «почти плавную» яркость, скорость или нагрев.
 </li></ul>
 <h2 id="acp-napryazhenie-stanovitsya-chislom"><span id="b-s2"></span>АЦП: напряжение становится числом<a aria-label="Ссылка на раздел" class="hl" href="#acp-napryazhenie-stanovitsya-chislom">#</a></h2>
-<p><strong>АЦП</strong> (аналого-цифровой преобразователь, по-английски ADC) сравнивает напряжение на входе с эталоном внутри чипа и выдаёт число. У ESP32 оно от 0 до 4095, это 12 бит: 2<sup>12</sup> = 4096 ступенек.</p>
-<figure><img alt="Слева: измерение превращает плавную линию в ступеньки. Здесь их всего 8, в чипе 4096. Справа: в какой области числам ESP32 можно верить" decoding="async" height="703" loading="lazy" src="../img/fb1a570a124227.webp" style="max-width:min(100%,748px)" width="1786"/><figcaption>Рис. 15.5.1. Слева: измерение превращает плавную линию в ступеньки. Здесь их всего 8, в чипе 4096. Справа: в какой области числам ESP32 можно верить</figcaption></figure>
+<p><strong>АЦП</strong> (аналого-цифровой преобразователь, по-английски ADC) сравнивает напряжение на входе с эталоном внутри чипа и выдаёт число. У ESP32 оно от 0 до 4095, это 12 бит: 2<sup>12</sup> = 4096 ступенек.</p>
+<figure><img alt="Слева: измерение превращает плавную линию в ступеньки. Здесь их всего 8, в чипе 4096. Справа: в какой области числам ESP32 можно верить" decoding="async" height="703" loading="lazy" src="../img/fb1a570a124227.webp" style="max-width:min(100%,748px)" width="1786"/><figcaption><b>Рис. 15.5.1.</b> Слева: измерение превращает плавную линию в ступеньки. Здесь их всего 8, в чипе 4096. Справа: в какой области числам ESP32 можно верить</figcaption></figure>
 <h3 id="oslablenie">Ослабление<a aria-label="Ссылка на раздел" class="hl" href="#oslablenie">#</a></h3>
-<p>Эталон внутри чипа всего 1,1 В. Чтобы измерить больше, входной сигнал сначала ослабляют. Степень ослабления задают в децибелах.</p>
-<p class="tcap">Таблица 15.5.1. Какое ослабление брать</p>
-<div class="tw"><table><thead><tr><th>Ослабление</th><th>Точная область</th><th>Для чего</th></tr></thead><tbody><tr><td><code>ADC_ATTEN_DB_0</code></td><td>100–950 мВ</td><td>слабые сигналы</td></tr><tr><td><code>ADC_ATTEN_DB_2_5</code></td><td>100–1250 мВ</td><td></td></tr><tr><td><code>ADC_ATTEN_DB_6</code></td><td>150–1750 мВ</td><td>датчики с выходом до 1,7 В</td></tr><tr><td><code>ADC_ATTEN_DB_12</code></td><td>150–2450 мВ</td><td>ручки, датчики с выходом до 3,3 В</td></tr></tbody></table></div>
-<p>Это числа из документации на чип. С самым сильным ослаблением вход принимает всё до 3,3 В, но выше 2450 мВ ошибка растёт, а около 3,1 В показания упираются в потолок. Снизу другая граница: всё, что меньше примерно 0,14 В, выглядит одинаково.</p>
-<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему АЦП у ESP32 ругают</p><p>Рядом с измерителем работает радио, и оно мешает. Эталон у разных чипов отличается: от 1000 до 1200 мВ вместо 1100. Края диапазона искривлены. Для ручки, фоторезистора и заряда батареи этого хватает. Для точных измерений берут отдельную микросхему АЦП, например ADS1115, или цифровой датчик вроде BME280, который всё измеряет сам.</p></aside>
+<p>Эталон внутри чипа всего 1,1 В. Чтобы измерить больше, входной сигнал сначала ослабляют. Степень ослабления задают в децибелах.</p>
+<p class="tcap"><b>Таблица 15.5.1.</b> Какое ослабление брать</p>
+<div class="tw"><table><thead><tr><th>Ослабление</th><th>Точная область</th><th>Для чего</th></tr></thead><tbody><tr><td><code>ADC_ATTEN_DB_0</code></td><td>100–950 мВ</td><td>слабые сигналы</td></tr><tr><td><code>ADC_ATTEN_DB_2_5</code></td><td>100–1250 мВ</td><td></td></tr><tr><td><code>ADC_ATTEN_DB_6</code></td><td>150–1750 мВ</td><td>датчики с выходом до 1,7 В</td></tr><tr><td><code>ADC_ATTEN_DB_12</code></td><td>150–2450 мВ</td><td>ручки, датчики с выходом до 3,3 В</td></tr></tbody></table></div>
+<p>Это числа из документации на чип. С самым сильным ослаблением вход принимает всё до 3,3 В, но выше 2450 мВ ошибка растёт, а около 3,1 В показания упираются в потолок. Снизу другая граница: всё, что меньше примерно 0,14 В, выглядит одинаково.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему АЦП у ESP32 ругают</p><p>Рядом с измерителем работает радио, и оно мешает. Эталон у разных чипов отличается: от 1000 до 1200 мВ вместо 1100. Края диапазона искривлены. Для ручки, фоторезистора и заряда батареи этого хватает. Для точных измерений берут отдельную микросхему АЦП, например ADS1115, или цифровой датчик вроде BME280, который всё измеряет сам.</p></aside>
 <h3 id="kalibrovka">Калибровка<a aria-label="Ссылка на раздел" class="hl" href="#kalibrovka">#</a></h3>
-<p>На заводе измеряют эталон каждого чипа и записывают в eFuse. ESP-IDF читает это число и переводит показания в милливольты уже с поправкой. По документации после неё ошибка в точной области не больше ±60 мВ при 12 дБ. Без калибровки чипы расходятся примерно на ±6 %.</p>
+<p>На заводе измеряют эталон каждого чипа и записывают в eFuse. ESP-IDF читает это число и переводит показания в милливольты уже с поправкой. По документации после неё ошибка в точной области не больше ±60 мВ при 12 дБ. Без калибровки чипы расходятся примерно на ±6 %.</p>
 <p>Поэтому не считайте <code>raw * 3300 / 4095</code> сами, как во многих старых примерах. Функция калибровки сделает это точнее.</p>
 <h3 id="shum">Шум<a aria-label="Ссылка на раздел" class="hl" href="#shum">#</a></h3>
-<p>Измерьте одно и то же сто раз, и числа будут немного плясать. Лучшее простое средство – среднее. Случайные отклонения в плюс и минус гасят друг друга: среднее из 32 измерений шумит примерно в пять-шесть раз меньше, чем одно (√32 ≈ 5,7). Ещё помогает конденсатор 100 нФ между входом и землёй, прямо у платы.</p>
+<p>Измерьте одно и то же сто раз, и числа будут немного плясать. Лучшее простое средство – среднее. Случайные отклонения в плюс и минус гасят друг друга: среднее из 32 измерений шумит примерно в пять-шесть раз меньше, чем одно (√32 ≈ 5,7). Ещё помогает конденсатор 100 нФ между входом и землёй, прямо у платы.</p>
 <h3 id="dva-acp-no-odin-zanyat">Два АЦП, но один занят<a aria-label="Ссылка на раздел" class="hl" href="#dva-acp-no-odin-zanyat">#</a></h3>
-<p class="tcap">Таблица 15.5.2. Какие выводы умеют измерять</p>
+<p class="tcap"><b>Таблица 15.5.2.</b> Какие выводы умеют измерять</p>
 <div class="tw"><table><thead><tr><th>АЦП</th><th>Выводы</th><th>Замечание</th></tr></thead><tbody><tr><td>ADC1</td><td>32, 33, 34, 35, 36, 39</td><td>берите эти</td></tr><tr><td>ADC2</td><td>0, 2, 4, 12, 13, 14, 15, 25, 26, 27</td><td>вместе с Wi-Fi не работает</td></tr></tbody></table></div>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Измерение пропало после включения Wi-Fi</p><p>ADC2 нужен самому радио. Пока Wi-Fi включён, <code>adc_oneshot_read</code> для ADC2 возвращает ошибку. Прибор с сетью – только ADC1. Выберите вывод правильно сразу, и потом не придётся перепаивать.</p></aside>
-<h2 id="shim-plavno-iz-nuley-i-edinic"><span id="b-s7"></span>ШИМ: плавно из нулей и единиц<a aria-label="Ссылка на раздел" class="hl" href="#shim-plavno-iz-nuley-i-edinic">#</a></h2>
-<p>Вывод не умеет выдать «полтора вольта». Зато он умеет очень быстро включаться и выключаться. Если светодиод горит половину времени, а мигает он 5000 раз в секунду, глаз видит половинную яркость. Это <strong>ШИМ</strong>, широтно-импульсная модуляция, по-английски PWM.</p>
-<figure><img alt="Одна частота, разное заполнение" decoding="async" height="684" loading="lazy" src="../img/7770c4f5398e92.webp" style="max-width:min(100%,725px)" width="1786"/><figcaption>Рис. 15.5.2. Одна частота, разное заполнение</figcaption></figure>
-<p>У ШИМ два числа.</p>
-<p><strong>Частота</strong> – сколько раз в секунду повторяется картинка. Для светодиода от 1000 Гц: ниже 100 Гц видно мигание, а на камере полосы видны и при нескольких сотнях. Для мотора берут около 20 кГц, чтобы не пищал. Для сервопривода ровно 50 Гц.</p>
-<p><strong>Заполнение</strong> (duty) – какая часть времени включено. От него зависит яркость.</p>
-<aside class="co co-note"><p class="co-t">К сведению. Заполнение и скважность</p><p>В русских книгах встретится слово «скважность». Это обратная величина: период, делённый на длину импульса. При заполнении 50 % скважность равна 2, при 10 % – 10. Их часто путают, поэтому здесь пишем только «заполнение».</p></aside>
-<h3 id="chastota-i-tochnost-sporyat">Частота и точность спорят<a aria-label="Ссылка на раздел" class="hl" href="#chastota-i-tochnost-sporyat">#</a></h3>
-<p>ШИМ делает счётчик. Он тикает 80 миллионов раз в секунду, считает до некоторого числа и начинает снова. Пока счёт меньше заданного, выход включён.</p>
-<p>Чем выше частота, тем меньше тиков помещается в один период и тем грубее шаг яркости. При 5000 Гц помещается 80 000 000 / 5000 = 16 000 тиков. Ближайшая степень двойки снизу – 8192, это 13 бит. Поэтому в примерах так часто встречается пара «5 кГц и 13 бит».</p>
-<p class="tcap">Таблица 15.5.3. Сколько ступенек получится</p>
-<div class="tw"><table><thead><tr><th>Частота</th><th>Наибольшее разрешение</th><th>Ступенек</th></tr></thead><tbody><tr><td>1 кГц</td><td>16 бит</td><td>65 536</td></tr><tr><td>5 кГц</td><td>13 бит</td><td>8192</td></tr><tr><td>20 кГц</td><td>11 бит</td><td>2048</td></tr><tr><td>100 кГц</td><td>9 бит</td><td>512</td></tr><tr><td>40 МГц</td><td>1 бит</td><td>2, то есть только 0 и 50 %</td></tr></tbody></table></div>
-<p>Попросите невозможное, и функция настройки вернёт ошибку. В журнале будет <code>requested frequency and duty resolution cannot be achieved</code>.</p>
-<h3 id="pochemu-yarkost-schitayut-v-kvadrate">Почему яркость считают в квадрате<a aria-label="Ссылка на раздел" class="hl" href="#pochemu-yarkost-schitayut-v-kvadrate">#</a></h3>
-<p>Глаз чувствует свет не линейно. Разницу между 1 % и 2 % видно сразу, а между 80 % и 90 % почти нет. Если просто перевести поворот ручки в заполнение, вся видимая перемена окажется в первой четверти оборота, а дальше «ничего не происходит».</p>
-<figure><img alt="Квадрат растягивает тёмную часть, и ручка ощущается ровной" decoding="async" height="684" loading="lazy" src="../img/7b3e5b9e81daa5.webp" style="max-width:min(100%,453px)" width="1216"/><figcaption>Рис. 15.5.3. Квадрат растягивает тёмную часть, и ручка ощущается ровной</figcaption></figure>
-<p>Простое лекарство – возвести долю в квадрат: половина оборота даёт четверть заполнения. Точнее подходит степень 2,2, её называют гамма-коррекцией, но для лампы квадрата достаточно.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Измерение пропало после включения Wi-Fi</p><p>ADC2 нужен самому радио. Пока Wi-Fi включён, <code>adc_oneshot_read</code> для ADC2 возвращает ошибку. Прибор с сетью – только ADC1. Выберите вывод правильно сразу, и потом не придётся перепаивать.</p></aside>
+<h2 id="shim-plavno-iz-nuley-i-edinic"><span id="b-s7"></span>ШИМ: плавно из нулей и единиц<a aria-label="Ссылка на раздел" class="hl" href="#shim-plavno-iz-nuley-i-edinic">#</a></h2>
+<p>Вывод не умеет выдать «полтора вольта». Зато он умеет очень быстро включаться и выключаться. Если светодиод горит половину времени, а мигает он 5000 раз в секунду, глаз видит половинную яркость. Это <strong>ШИМ</strong>, широтно-импульсная модуляция, по-английски PWM.</p>
+<figure><img alt="Одна частота, разное заполнение" decoding="async" height="684" loading="lazy" src="../img/7770c4f5398e92.webp" style="max-width:min(100%,725px)" width="1786"/><figcaption><b>Рис. 15.5.2.</b> Одна частота, разное заполнение</figcaption></figure>
+<p>У ШИМ два числа.</p>
+<p><strong>Частота</strong> – сколько раз в секунду повторяется картинка. Для светодиода от 1000 Гц: ниже 100 Гц видно мигание, а на камере полосы видны и при нескольких сотнях. Для мотора берут около 20 кГц, чтобы не пищал. Для сервопривода ровно 50 Гц.</p>
+<p><strong>Заполнение</strong> (duty) – какая часть времени включено. От него зависит яркость.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Заполнение и скважность</p><p>В русских книгах встретится слово «скважность». Это обратная величина: период, делённый на длину импульса. При заполнении 50 % скважность равна 2, при 10 % – 10. Их часто путают, поэтому здесь пишем только «заполнение».</p></aside>
+<h3 id="chastota-i-tochnost-sporyat">Частота и точность спорят<a aria-label="Ссылка на раздел" class="hl" href="#chastota-i-tochnost-sporyat">#</a></h3>
+<p>ШИМ делает счётчик. Он тикает 80 миллионов раз в секунду, считает до некоторого числа и начинает снова. Пока счёт меньше заданного, выход включён.</p>
+<p>Чем выше частота, тем меньше тиков помещается в один период и тем грубее шаг яркости. При 5000 Гц помещается 80 000 000 / 5000 = 16 000 тиков. Ближайшая степень двойки снизу – 8192, это 13 бит. Поэтому в примерах так часто встречается пара «5 кГц и 13 бит».</p>
+<p class="tcap"><b>Таблица 15.5.3.</b> Сколько ступенек получится</p>
+<div class="tw"><table><thead><tr><th>Частота</th><th>Наибольшее разрешение</th><th>Ступенек</th></tr></thead><tbody><tr><td>1 кГц</td><td>16 бит</td><td>65 536</td></tr><tr><td>5 кГц</td><td>13 бит</td><td>8192</td></tr><tr><td>20 кГц</td><td>11 бит</td><td>2048</td></tr><tr><td>100 кГц</td><td>9 бит</td><td>512</td></tr><tr><td>40 МГц</td><td>1 бит</td><td>2, то есть только 0 и 50 %</td></tr></tbody></table></div>
+<p>Попросите невозможное, и функция настройки вернёт ошибку. В журнале будет <code>requested frequency and duty resolution cannot be achieved</code>.</p>
+<h3 id="pochemu-yarkost-schitayut-v-kvadrate">Почему яркость считают в квадрате<a aria-label="Ссылка на раздел" class="hl" href="#pochemu-yarkost-schitayut-v-kvadrate">#</a></h3>
+<p>Глаз чувствует свет не линейно. Разницу между 1 % и 2 % видно сразу, а между 80 % и 90 % почти нет. Если просто перевести поворот ручки в заполнение, вся видимая перемена окажется в первой четверти оборота, а дальше «ничего не происходит».</p>
+<figure><img alt="Квадрат растягивает тёмную часть, и ручка ощущается ровной" decoding="async" height="684" loading="lazy" src="../img/7b3e5b9e81daa5.webp" style="max-width:min(100%,453px)" width="1216"/><figcaption><b>Рис. 15.5.3.</b> Квадрат растягивает тёмную часть, и ручка ощущается ровной</figcaption></figure>
+<p>Простое лекарство – возвести долю в квадрат: половина оборота даёт четверть заполнения. Точнее подходит степень 2,2, её называют гамма-коррекцией, но для лампы квадрата достаточно.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Если платы нет</p><p><strong>Запустить.</strong> Скопируйте папку <code>components</code> из «Код/без_платы» в проект, рядом с папкой <code>main</code>: она изображает ручку и АЦП. Выполните <code>idf.py reconfigure</code>, затем <code>idf.py qemu monitor</code>.</p>
+<p><strong>Нажать и ввести.</strong> Вместо ручки клавиши от <code>0</code> (до упора влево) до <code>9</code> (до упора вправо).</p>
+<p><strong>Увидеть.</strong> Милливольты и заполнение, как в разделе «Проверяем». На <code>0</code> около 145 мВ, на <code>5</code> около 1975, на <code>9</code> около 3133.</p>
+<p><strong>Только на плате.</strong> Яркость светодиода и настоящий шум АЦП. Аккумулятор в задании 4 тоже настоящий, но рассчитать делитель и запустить программу можно и без него.</p></aside>
 <h2 id="podklyuchenie"><span id="b-s10"></span>Подключение<a aria-label="Ссылка на раздел" class="hl" href="#podklyuchenie">#</a></h2>
-<figure id="p-fe003b3a"><img alt="Переменный резистор. Крайние выводы – питание и земля, средний – движок" data-kind="jpg" decoding="async" height="600" loading="lazy" src="../img/fe003b3a1d9389.webp" style="max-width:min(100%,272px)" width="600"/><figcaption>Рис. 15.5.4. Переменный резистор. Крайние выводы – питание и земля, средний – движок<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/rotary-switch-potentiometer-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Byron J.)</a>, CC BY-SA 4.0</figcaption></figure>
-<figure><img alt="Схема подключения" decoding="async" height="646" loading="lazy" src="../img/1b5e03dd9b847d.webp" style="max-width:min(100%,725px)" width="1786"/><figcaption>Рис. 15.5.5. Схема подключения</figcaption></figure>
-<p class="tcap">Таблица 15.5.4. Провода</p>
-<div class="tw"><table><thead><tr><th>Потенциометр</th><th>ESP32</th><th>Зачем</th></tr></thead><tbody><tr><td>крайний вывод</td><td>3V3</td><td>верх делителя</td></tr><tr><td>средний вывод</td><td>GPIO34</td><td>напряжение от 0 до 3,3 В, смотря по повороту</td></tr><tr><td>другой крайний</td><td>GND</td><td>низ делителя</td></tr></tbody></table></div>
-<p>Светодиод остаётся на GPIO2, как в уроке <a href="../m15/2.html">15.2</a>.</p>
-<aside class="co co-warn"><p class="co-t">Осторожно. Не 5V</p><p>Крайний вывод подключайте именно к 3V3. От 5V на GPIO34 придёт до пяти вольт, и вход сгорит.</p></aside>
-<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему 10 кОм</p><p>Через резистор всё время течёт ток: 3,3 В / 10 кОм = 0,33 мА, это мало. Возьмёте 100 Ом – потечёт 33 мА, и ручка нагреется. Возьмёте 1 МОм – вход АЦП не успеет зарядиться через такое сопротивление, и показания поплывут. 10 кОм – обычная золотая середина.</p></aside>
+<figure id="p-fe003b3a"><img alt="Переменный резистор. Крайние выводы – питание и земля, средний – движок" data-kind="jpg" decoding="async" height="600" loading="lazy" src="../img/fe003b3a1d9389.webp" style="max-width:min(100%,272px)" width="600"/><figcaption><b>Рис. 15.5.4.</b> Переменный резистор. Крайние выводы – питание и земля, средний – движок<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/rotary-switch-potentiometer-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Byron J.)</a>, CC BY-SA 4.0</figcaption></figure>
+<figure><img alt="Схема подключения" decoding="async" height="646" loading="lazy" src="../img/1b5e03dd9b847d.webp" style="max-width:min(100%,725px)" width="1786"/><figcaption><b>Рис. 15.5.5.</b> Схема подключения</figcaption></figure>
+<p class="tcap"><b>Таблица 15.5.4.</b> Провода</p>
+<div class="tw"><table><thead><tr><th>Потенциометр</th><th>ESP32</th><th>Зачем</th></tr></thead><tbody><tr><td>крайний вывод</td><td>3V3</td><td>верх делителя</td></tr><tr><td>средний вывод</td><td>GPIO34</td><td>напряжение от 0 до 3,3 В, смотря по повороту</td></tr><tr><td>другой крайний</td><td>GND</td><td>низ делителя</td></tr></tbody></table></div>
+<p>Светодиод остаётся на GPIO2, как в уроке <a href="../m15/2.html">15.2</a>.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Не 5V</p><p>Крайний вывод подключайте именно к 3V3. От 5V на GPIO34 придёт до пяти вольт, и вход сгорит.</p></aside>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему 10 кОм</p><p>Через резистор всё время течёт ток: 3,3 В / 10 кОм = 0,33 мА, это мало. Возьмёте 100 Ом – потечёт 33 мА, и ручка нагреется. Возьмёте 1 МОм – вход АЦП не успеет зарядиться через такое сопротивление, и показания поплывут. 10 кОм – обычная золотая середина.</p></aside>
 <h2 id="programma"><span id="b-s11"></span>Программа<a aria-label="Ссылка на раздел" class="hl" href="#programma">#</a></h2>
-<div class="code"><div class="code-h"><span>15.5_dimmer/main/main.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;stdint.h&gt;</span>
+<div class="code"><div class="code-h"><span>15.5_<wbr/>dimmer/<wbr/>main/<wbr/>main.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;stdint.h&gt;</span>
 <span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"freertos/FreeRTOS.h"</span>
 <span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"freertos/task.h"</span>
 <span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"driver/gpio.h"</span>
@@ -187,24 +192,24 @@
 <span class="y-p">}</span></code></pre></div>
 <h3 id="razbor-konstanty">Разбор: константы<a aria-label="Ссылка на раздел" class="hl" href="#razbor-konstanty">#</a></h3>
 <ul><li>
-<code>POT_CHANNEL ADC_CHANNEL_6</code> – у АЦП свои номера. Канал 6 первого АЦП – это вывод GPIO34. Таблица соответствия есть в документации, а в программе её можно спросить функцией <code>adc_oneshot_io_to_channel</code>.
+<code>POT_CHANNEL ADC_CHANNEL_6</code> – у АЦП свои номера. Канал 6 первого АЦП – это вывод GPIO34. Таблица соответствия есть в документации, а в программе её можно спросить функцией <code>adc_oneshot_io_to_channel</code>.
 </li><li>
 <code>SAMPLES 32</code> – сколько измерений усредняем.
 </li><li>
-<code>DUTY_MAX ((1 &lt;&lt; 13) - 1)</code> – сдвигаем единицу на 13 мест, получаем 8192, минус один – 8191. Скобки вокруг всего нужны: <code>#define</code> просто подставляет текст, и без скобок <code>DUTY_MAX * 2</code> посчиталось бы неправильно.
+<code>DUTY_MAX ((1 &lt;&lt; 13) - 1)</code> – сдвигаем единицу на 13 мест, получаем 8192, минус один – 8191. Скобки вокруг всего нужны: <code>#define</code> просто подставляет текст, и без скобок <code>DUTY_MAX * 2</code> посчиталось бы неправильно.
 </li></ul>
 <h3 id="razbor-adc-start">Разбор: adc_start<a aria-label="Ссылка на раздел" class="hl" href="#razbor-adc-start">#</a></h3>
 <p>Три шага: взять АЦП, настроить канал, подготовить калибровку.</p>
 <ul><li>
-<code>adc_oneshot_new_unit</code> занимает ADC1. <strong>Oneshot</strong> значит «одно измерение по запросу». Бывает ещё непрерывный режим: АЦП сам измеряет тысячи раз в секунду и складывает в память. Он нужен для звука и формы сигнала.
+<code>adc_oneshot_new_unit</code> занимает ADC1. <strong>Oneshot</strong> значит «одно измерение по запросу». Бывает ещё непрерывный режим: АЦП сам измеряет тысячи раз в секунду и складывает в память. Он нужен для звука и формы сигнала.
 </li><li>
-<code>adc_oneshot_config_channel</code> задаёт ослабление и разрядность канала.
+<code>adc_oneshot_config_channel</code> задаёт ослабление и разрядность канала.
 </li><li>
-<code>adc_cali_create_scheme_line_fitting</code> готовит перевод в милливольты. <strong>Line fitting</strong> значит «подгонка прямой»: так откалиброван обычный ESP32. У ESP32-S3 и C3 другой способ, curve fitting, подгонка кривой. Это одно из мест, где программа зависит от чипа.
+<code>adc_cali_create_scheme_line_fitting</code> готовит перевод в милливольты. <strong>Line fitting</strong> значит «подгонка прямой»: так откалиброван обычный ESP32. У ESP32-S3 и C3 другой способ, curve fitting, подгонка кривой. Это одно из мест, где программа зависит от чипа.
 </li><li>
-<code>.default_vref = 1100</code> – какой эталон считать, если заводской калибровки в чипе нет. Такое бывает у очень старых чипов.
+<code>.default_vref = 1100</code> – какой эталон считать, если заводской калибровки в чипе нет. Такое бывает у очень старых чипов.
 </li></ul>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Ослабление указывают дважды</p><p>В настройке канала и в настройке калибровки оно должно совпадать. Измените в одном месте и забудете в другом – программа соберётся, а милливольты будут неверными. Надёжнее завести <code>#define POT_ATTEN</code> и вписать его в оба места.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Ослабление указывают дважды</p><p>В настройке канала и в настройке калибровки оно должно совпадать. Измените в одном месте и забудете в другом – программа соберётся, а милливольты будут неверными. Надёжнее завести <code>#define POT_ATTEN</code> и вписать его в оба места.</p></aside>
 <h3 id="razbor-pot-read-mv">Разбор: pot_read_mv<a aria-label="Ссылка на раздел" class="hl" href="#razbor-pot-read-mv">#</a></h3>
 <ul><li>
 <code>int sum = 0;</code> копим сумму. 32 × 4095 = 131 040, в <code>int</code> помещается свободно.
@@ -213,26 +218,26 @@
 </li><li>
 <code>sum / SAMPLES</code> – среднее. Дробная часть отбрасывается, потеря меньше одной ступеньки.
 </li><li>
-<code>adc_cali_raw_to_voltage</code> переводит среднее в милливольты.
+<code>adc_cali_raw_to_voltage</code> переводит среднее в милливольты.
 </li></ul>
-<aside class="co co-why"><p class="co-t">Зачем это нужно. Сначала среднее, потом милливольты</p><p>Перевод – самая долгая часть. Так мы делаем его один раз вместо 32. Результат почти не отличается: на коротком участке перевод – прямая линия.</p></aside>
-<h3 id="razbor-led-start-i-led-set">Разбор: led_start и led_set<a aria-label="Ссылка на раздел" class="hl" href="#razbor-led-start-i-led-set">#</a></h3>
-<p>ШИМ в ESP32 называется <strong>LEDC</strong> (LED Control). В нём отдельно таймеры, которые задают частоту и разрядность, и каналы, которые соединяют таймер с выводом. Восемь каналов могут работать от одного таймера: одна частота, разная яркость.</p>
-<p class="tcap">Таблица 15.5.5. Настройка ШИМ</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Сначала среднее, потом милливольты</p><p>Перевод – самая долгая часть. Так мы делаем его один раз вместо 32. Результат почти не отличается: на коротком участке перевод – прямая линия.</p></aside>
+<h3 id="razbor-led-start-i-led-set">Разбор: led_start и led_set<a aria-label="Ссылка на раздел" class="hl" href="#razbor-led-start-i-led-set">#</a></h3>
+<p>ШИМ в ESP32 называется <strong>LEDC</strong> (LED Control). В нём отдельно таймеры, которые задают частоту и разрядность, и каналы, которые соединяют таймер с выводом. Восемь каналов могут работать от одного таймера: одна частота, разная яркость.</p>
+<p class="tcap"><b>Таблица 15.5.5.</b> Настройка ШИМ</p>
 <div class="tw"><table><thead><tr><th>Поле</th><th>Смысл</th></tr></thead><tbody><tr><td><code>.speed_mode = LEDC_LOW_SPEED_MODE</code></td><td>группа каналов. Есть ещё быстрая, но только в обычном ESP32. С этой программа перенесётся на любой чип</td></tr><tr><td><code>.duty_resolution = LEDC_TIMER_13_BIT</code></td><td>разрядность</td></tr><tr><td><code>.freq_hz = 5000</code></td><td>частота</td></tr><tr><td><code>.clk_cfg = LEDC_AUTO_CLK</code></td><td>пусть драйвер сам выберет часы</td></tr><tr><td><code>.timer_sel = LEDC_TIMER_0</code></td><td>от какого таймера работает канал</td></tr><tr><td><code>.duty = 0</code></td><td>начать с выключенного</td></tr></tbody></table></div>
 <ul><li>
 <code>ledc_set_duty</code> записывает новое заполнение, но оно ещё не действует.
 </li><li>
 <code>ledc_update_duty</code> включает его со следующего периода.
 </li></ul>
-<aside class="co co-why"><p class="co-t">Зачем это нужно. Зачем два вызова вместо одного</p><p>Чтобы не было рывка посреди импульса и чтобы можно было подготовить несколько каналов, а включить их вместе. Для цветного светодиода это важно: иначе при смене цвета мелькнёт промежуточный.</p></aside>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Зачем два вызова вместо одного</p><p>Чтобы не было рывка посреди импульса и чтобы можно было подготовить несколько каналов, а включить их вместе. Для цветного светодиода это важно: иначе при смене цвета мелькнёт промежуточный.</p></aside>
 <h3 id="razbor-duty-from-mv">Разбор: duty_from_mv<a aria-label="Ссылка на раздел" class="hl" href="#razbor-duty-from-mv">#</a></h3>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">return</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-p">)((</span><span class="y-kt">uint64_t</span><span class="y-p">)</span><span class="y-n">mv</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">mv</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">DUTY_MAX</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">FULL_MV</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">FULL_MV</span><span class="y-p">));</span></code></pre></div>
-<p>По смыслу это <code>(mv / FULL_MV)² × DUTY_MAX</code>. Но если записать именно так, <code>mv / FULL_MV</code> в целых числах даст 0 почти всегда: 1550 / 3100 – это ноль целых. Поэтому сначала умножаем, потом делим.</p>
-<p>При умножении числа большие: 3100 × 3100 × 8191 ≈ 78 миллиардов. В 32 бита помещается только 4,3 миллиарда, поэтому первое число делаем 64-битным, <code>(uint64_t)mv</code>, и всё умножение идёт в 64 битах.</p>
-<p>Проверка в начале не даёт значению выйти за <code>DUTY_MAX</code>: АЦП может показать и 3134 мВ, и тогда заполнение получилось бы больше возможного.</p>
+<p>По смыслу это <code>(mv / FULL_MV)² × DUTY_MAX</code>. Но если записать именно так, <code>mv / FULL_MV</code> в целых числах даст 0 почти всегда: 1550 / 3100 – это ноль целых. Поэтому сначала умножаем, потом делим.</p>
+<p>При умножении числа большие: 3100 × 3100 × 8191 ≈ 78 миллиардов. В 32 бита помещается только 4,3 миллиарда, поэтому первое число делаем 64-битным, <code>(uint64_t)mv</code>, и всё умножение идёт в 64 битах.</p>
+<p>Проверка в начале не даёт значению выйти за <code>DUTY_MAX</code>: АЦП может показать и 3134 мВ, и тогда заполнение получилось бы больше возможного.</p>
 <h3 id="razbor-app-main">Разбор: app_main<a aria-label="Ссылка на раздел" class="hl" href="#razbor-app-main">#</a></h3>
-<p>Каждые 20 мс, то есть 50 раз в секунду, измеряем и ставим яркость. Глазу это кажется непрерывным. <code>++turn % 25 == 0</code> верно на каждом 25-м проходе: печатаем раз в полсекунды.</p>
+<p>Каждые 20 мс, то есть 50 раз в секунду, измеряем и ставим яркость. Глазу это кажется непрерывным. <code>++turn % 25 == 0</code> верно на каждом 25-м проходе: печатаем раз в полсекунды.</p>
 <h2 id="proveryaem"><span id="b-s18"></span>Проверяем<a aria-label="Ссылка на раздел" class="hl" href="#proveryaem">#</a></h2>
 <div class="code out"><div class="code-h"><span>Монитор: ручку плавно повернули от нуля до упора</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>I (2731) dimmer:  142 мВ, заполнение   17 из 8191
 I (3231) dimmer:  554 мВ, заполнение  261 из 8191
@@ -243,68 +248,283 @@ I (5231) dimmer: 2204 мВ, заполнение 4140 из 8191
 I (5731) dimmer: 2593 мВ, заполнение 5730 из 8191
 I (6231) dimmer: 2901 мВ, заполнение 7173 из 8191
 I (6731) dimmer: 3134 мВ, заполнение 8191 из 8191</code></pre></div>
-<p>Это вывод из эмулятора: вместо ручки шаги по 512 подавала проверочная функция. Здесь видно то, о чём говорили выше:</p>
+<p>Это вывод из эмулятора: вместо ручки шаги по 512 подавала проверочная функция. Здесь видно то, о чём говорили выше:</p>
 <ul><li>
-на входе ноль, а показано 142 мВ. Ниже чип не видит, поэтому светодиод на минимуме чуть тлеет;
+на входе ноль, а показано 142 мВ. Ниже чип не видит, поэтому светодиод на минимуме чуть тлеет;
 </li><li>
-шаг на входе одинаковый, а разница в милливольтах к концу уменьшается: 412, 412 ... 389, 308, 233. Это та самая искривлённая верхняя область;
+шаг на входе одинаковый, а разница в милливольтах к концу уменьшается: 412, 412 ... 389, 308, 233. Это та самая искривлённая верхняя область;
 </li><li>
-3134 мВ – потолок.
+3134 мВ – потолок.
 </li></ul>
-<aside class="co co-tip"><p class="co-t">Совет. Есть мультиметр – проверьте точность</p><p>Измерьте напряжение на среднем выводе и сравните с монитором в трёх местах: около 0,5, 1,5 и 2,5 В. Запишите разницу. Так вы узнаете, насколько можно верить именно вашей плате.</p></aside>
+<aside class="co co-tip"><p class="co-t">Совет. Есть мультиметр – проверьте точность</p><p>Измерьте напряжение на среднем выводе и сравните с монитором в трёх местах: около 0,5, 1,5 и 2,5 В. Запишите разницу. Так вы узнаете, насколько можно верить именно вашей плате.</p></aside>
 <h2 id="gde-esche-prigoditsya-shim"><span id="b-s19"></span>Где ещё пригодится ШИМ<a aria-label="Ссылка на раздел" class="hl" href="#gde-esche-prigoditsya-shim">#</a></h2>
-<p class="tcap">Таблица 15.5.6. Одна функция, разные приборы</p>
-<div class="tw"><table><thead><tr><th>Что</th><th>Частота</th><th>Особенность</th></tr></thead><tbody><tr><td>Светодиод, лента</td><td>1–5 кГц</td><td>лента только через транзистор</td></tr><tr><td>Мотор постоянного тока</td><td>около 20 кГц</td><td>через драйвер мотора, урок 7.12</td></tr><tr><td>Сервопривод</td><td>50 Гц</td><td>важна длина импульса: 1–2 мс</td></tr><tr><td>Нагреватель</td><td>1–10 Гц и ниже</td><td>он медленный, частить незачем</td></tr><tr><td>Пищалка</td><td>200–5000 Гц</td><td>частота – это нота, заполнение 50 %</td></tr></tbody></table></div>
-<p>LEDC умеет и сам плавно менять яркость, без участия программы: <code>ledc_fade_func_install</code>, затем <code>ledc_set_fade_with_time</code> и <code>ledc_fade_start</code>.</p>
-<aside class="co co-note"><p class="co-t">К сведению. Настоящее аналоговое напряжение</p><p>У обычного ESP32 есть ещё ЦАП (DAC) на выводах 25 и 26. Он выдаёт настоящее напряжение, 256 ступеней от 0 до 3,3 В. В ESP32-S3, C3 и C6 его нет.</p></aside>
+<p class="tcap"><b>Таблица 15.5.6.</b> Одна функция, разные приборы</p>
+<div class="tw"><table><thead><tr><th>Что</th><th>Частота</th><th>Особенность</th></tr></thead><tbody><tr><td>Светодиод, лента</td><td>1–5 кГц</td><td>лента только через транзистор</td></tr><tr><td>Мотор постоянного тока</td><td>около 20 кГц</td><td>через драйвер мотора, урок 7.12 <small class="soon-m">готовится</small></td></tr><tr><td>Сервопривод</td><td>50 Гц</td><td>важна длина импульса: 1–2 мс</td></tr><tr><td>Нагреватель</td><td>1–10 Гц и ниже</td><td>он медленный, частить незачем</td></tr><tr><td>Пищалка</td><td>200–5000 Гц</td><td>частота – это нота, заполнение 50 %</td></tr></tbody></table></div>
+<p>LEDC умеет и сам плавно менять яркость, без участия программы: <code>ledc_fade_func_install</code>, затем <code>ledc_set_fade_with_time</code> и <code>ledc_fade_start</code>.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Настоящее аналоговое напряжение</p><p>У обычного ESP32 есть ещё ЦАП (DAC) на выводах 25 и 26. Он выдаёт настоящее напряжение, 256 ступеней от 0 до 3,3 В. В ESP32-S3, C3 и C6 его нет.</p></aside>
 <h2 id="uprazhneniya"><span id="b-s20"></span>Упражнения<a aria-label="Ссылка на раздел" class="hl" href="#uprazhneniya">#</a></h2>
-<aside class="co co-task"><p class="co-t">Задание. Задания</p><ol><li>
-Уберите свечение на минимуме: всё, что ниже 160 мВ, пусть даёт заполнение 0.
+<p>Сначала попробуйте сами, потом сверьтесь с ответом. Готовые проекты лежат в папке «Решения» рядом с уроком. Как и примеры, их копируют в <code>D:\ESP32</code> и собирают командой <code>idf.py -p COM5 flash monitor</code>. Нет платы – добавьте в проект папку <code>components</code> из «Код/без_платы». Для задания 2 она не нужна, там нет ручки.</p>
+<aside class="co co-task"><p class="co-t">Задание 1. Убрать свечение на минимуме</p><p>В проекте <code>15.5_dimmer</code> сделайте так, чтобы всё, что ниже 160 мВ, давало заполнение 0.</p>
+<p><strong>Подсказка.</strong> Ещё одна проверка в начале <code>duty_from_mv</code>.</p></aside>
+<details class="answer"><summary>Ответ 1. Убрать свечение на минимуме</summary><div><p><strong>С чего начать:</strong> проект <code>15.5_dimmer</code>.</p>
+<p>Даже при ручке на нуле АЦП показывает около 142 мВ: ниже он не различает. Поэтому светодиод чуть заметно светится. Скажем программе, что всё ниже 160 мВ – это ноль:</p>
+<div class="code"><div class="code-h"><span>Решения/<wbr/>15.5_<wbr/>task1_<wbr/>zero/<wbr/>main/<wbr/>main.c: что изменилось</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#define ZERO_MV      160                </span><span class="y-c1">// ниже этого АЦП уже не различает</span>
+
+<span class="y-c1">// Глаз видит яркость неравномерно, поэтому долю возводим в квадрат</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-nf">duty_from_mv</span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">mv</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">mv</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">ZERO_MV</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">mv</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-n">FULL_MV</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">mv</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">FULL_MV</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-p">)((</span><span class="y-kt">uint64_t</span><span class="y-p">)</span><span class="y-n">mv</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">mv</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">DUTY_MAX</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">FULL_MV</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">FULL_MV</span><span class="y-p">));</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Проверка стоит первой. <code>return 0;</code> сразу заканчивает функцию, и до расчёта дело не доходит.</p>
+<p><strong>Почему 160, а не 142.</strong> Показания пляшут на несколько милливольт. С границей ровно 142 светодиод то загорался бы, то гас. Небольшой запас это убирает.</p>
+<p><strong>Что увидите:</strong> заполнение 0 до 160 мВ, дальше растёт как раньше.</p>
+<div class="code out"><div class="code-h"><span>Монитор: ручка на нуле, чуть повернули, середина, до упора</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>I (3836) dimmer:  145 мВ, заполнение    0 из 8191
+I (4336) dimmer:  144 мВ, заполнение    0 из 8191
+I (6836) dimmer:  509 мВ, заполнение  220 из 8191
+I (9836) dimmer: 1975 мВ, заполнение 3324 из 8191
+I (12836) dimmer: 3133 мВ, заполнение 8191 из 8191</code></pre></div></div></details>
+<aside class="co co-task"><p class="co-t">Задание 2. «Дыхание»</p><p>Светодиод плавно разгорается за 2 секунды и гаснет за 2 секунды, без ручки. Начните с проекта <code>15.5_dimmer</code>.</p>
+<p><strong>Подсказка.</strong> Меняйте долю на 1 % каждые 20 мс и возводите её в квадрат. Другой путь: <code>ledc_set_fade_with_time</code>.</p></aside>
+<details class="answer"><summary>Ответ 2. «Дыхание»</summary><div><p><strong>С чего начать:</strong> проект <code>15.5_dimmer</code>. Всё, что связано с АЦП, удаляем, <code>led_start</code> и <code>led_set</code> остаются.</p>
+<p><strong>Как рассуждать.</strong> Две секунды делим на 100 шагов по 20 мс. На каждом шаге яркость меняется на 1 %. Глаз замечает мелькание, когда шаги реже 25 в секунду, а у нас их 50.</p>
+<div class="code"><div class="code-h"><span>Решения/<wbr/>15.5_<wbr/>task2_<wbr/>breath/<wbr/>main/<wbr/>main.c: что изменилось</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#define STEPS        100                </span><span class="y-c1">// яркость меняем по 1 %</span>
+<span class="y-cp">#define STEP_MS      20                 </span><span class="y-c1">// 100 шагов по 20 мс – это 2 секунды</span>
+
+<span class="y-c1">// Доля в процентах, в квадрате: так глазу кажется ровнее</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-nf">duty_from_percent</span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">percent</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-p">)(</span><span class="y-n">percent</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">percent</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">DUTY_MAX</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">STEPS</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">STEPS</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">app_main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">led_start</span><span class="y-p">();</span>
+
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-nb">true</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"разгорается"</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">p</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">p</span><span class="y-w"> </span><span class="y-o">&lt;=</span><span class="y-w"> </span><span class="y-n">STEPS</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">p</span><span class="y-o">++</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">led_set</span><span class="y-p">(</span><span class="y-n">duty_from_percent</span><span class="y-p">(</span><span class="y-n">p</span><span class="y-p">));</span>
+<span class="y-w">            </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-n">STEP_MS</span><span class="y-p">));</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"гаснет"</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">p</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">STEPS</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">p</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">p</span><span class="y-o">--</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">led_set</span><span class="y-p">(</span><span class="y-n">duty_from_percent</span><span class="y-p">(</span><span class="y-n">p</span><span class="y-p">));</span>
+<span class="y-w">            </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-n">STEP_MS</span><span class="y-p">));</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<ul><li>
+Процент возводим в квадрат по той же причине, что и поворот ручки: так разгорается ровнее для глаза.
 </li><li>
-Сделайте «дыхание»: светодиод плавно разгорается за 2 секунды и гаснет за 2 секунды, без ручки.
+<code>percent * percent</code> – не больше 10 000, умножаем на 8191, выходит до 82 миллионов. В <code>uint32_t</code> помещается.
 </li><li>
-Поставьте <code>SAMPLES</code> равным 1 и печатайте каждое измерение. Насколько пляшут числа? Верните 32 и сравните.
+Вверх идём от 1 до 100, вниз от 99 до 0. Так ни 0, ни 100 не повторяются дважды, и на концах нет заминки.
 </li><li>
-Измерьте заряд батареи 18650 (до 4,2 В). Подключать её к GPIO34 напрямую нельзя. Какой нужен делитель?
-</li></ol></aside>
-<details class="answer"><summary>Ответ. Подсказки</summary><div><ol><li>
-В <code>duty_from_mv</code> добавьте первую проверку: <code>if (mv &lt; 160) return 0;</code>.
+В <code>PRIV_REQUIRES</code> файла <code>main/CMakeLists.txt</code> уберите <code>esp_adc</code>: АЦП больше не нужен.
+</li></ul>
+<p><strong>Второй способ: пусть переход делает сам чип.</strong> Блок ШИМ умеет менять заполнение без программы.</p>
+<div class="code"><div class="code-h"><span>Решения/<wbr/>15.5_<wbr/>task2_<wbr/>breath_<wbr/>fade/<wbr/>main/<wbr/>main.c: плавный переход в железе</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#define FADE_MS      2000</span>
+
+<span class="y-c1">// Плавно перейти к новому заполнению. Все ступеньки делает сам блок ШИМ</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">led_fade</span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">duty</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">ledc_set_fade_with_time</span><span class="y-p">(</span><span class="y-n">LEDC_LOW_SPEED_MODE</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LEDC_CHANNEL_0</span><span class="y-p">,</span>
+<span class="y-w">                                            </span><span class="y-n">duty</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">FADE_MS</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">ledc_fade_start</span><span class="y-p">(</span><span class="y-n">LEDC_LOW_SPEED_MODE</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LEDC_CHANNEL_0</span><span class="y-p">,</span>
+<span class="y-w">                                    </span><span class="y-n">LEDC_FADE_WAIT_DONE</span><span class="y-p">));</span><span class="y-w">      </span><span class="y-c1">// ждать конца</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">app_main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">led_start</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">ledc_fade_func_install</span><span class="y-p">(</span><span class="y-mi">0</span><span class="y-p">));</span><span class="y-w">     </span><span class="y-c1">// включить плавные переходы</span>
+
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-nb">true</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"разгорается"</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">led_fade</span><span class="y-p">(</span><span class="y-n">DUTY_MAX</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"гаснет"</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">led_fade</span><span class="y-p">(</span><span class="y-mi">0</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p><code>LEDC_FADE_WAIT_DONE</code> – ждать, пока переход закончится. С <code>LEDC_FADE_NO_WAIT</code> программа пойдёт дальше сразу.</p>
+<p class="tcap"><b>Таблица 15.5.7.</b> Какой способ взять</p>
+<div class="tw"><table><thead><tr><th></th><th>Свои шаги</th><th>Переход в железе</th></tr></thead><tbody><tr><td>Процессор</td><td>просыпается 50 раз в секунду</td><td>свободен</td></tr><tr><td>Яркость для глаза</td><td>ровная, есть квадрат</td><td>разгорается рывком в начале: доля растёт по прямой</td></tr><tr><td>Когда брать</td><td>важен вид</td><td>важны экономия и простота</td></tr></tbody></table></div>
+<p>В журнале каждые две секунды сменяются слова:</p>
+<div class="code out"><div class="code-h"><span>Монитор: свои шаги</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>I (2917) breath: разгорается
+I (4917) breath: гаснет
+I (6917) breath: разгорается
+I (8917) breath: гаснет</code></pre></div>
+<p>Это вывод первого способа. <strong>Второй в эмуляторе не показать:</strong> плавный переход в железе он не изображает, и программа навсегда остаётся на первом слове «разгорается». Этот вариант мы только собрали. На плате <code>ledc_fade_start</code> вернётся через две секунды, когда переход закончится.</p></div></details>
+<aside class="co co-task"><p class="co-t">Задание 3. Насколько пляшут числа</p><p>Сравните разброс одиночного измерения и среднего из 32. Ручку при этом не трогайте. Начните с проекта <code>15.5_dimmer</code>.</p>
+<p><strong>Подсказка.</strong> Пусть программа сама запомнит наименьшее и наибольшее из 200 ответов.</p></aside>
+<details class="answer"><summary>Ответ 3. Насколько пляшут числа</summary><div><p>Печатать каждое измерение можно, но сравнивать сотни строк глазами трудно. Пусть программа сама найдёт наименьшее и наибольшее из 200 ответов: сначала по одному измерению, потом по среднему из 32.</p>
+<div class="code"><div class="code-h"><span>Решения/<wbr/>15.5_<wbr/>task3_<wbr/>noise/<wbr/>main/<wbr/>main.c: измеряем разброс</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#define READINGS     200                </span><span class="y-c1">// по стольким ответам судим о разбросе</span>
+
+<span class="y-c1">// Среднее из samples измерений, в милливольтах</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">pot_read_mv</span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">samples</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">sum</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">samples</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-o">++</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">raw</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">adc_oneshot_read</span><span class="y-p">(</span><span class="y-n">s_adc</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">POT_CHANNEL</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">raw</span><span class="y-p">));</span>
+<span class="y-w">        </span><span class="y-n">sum</span><span class="y-w"> </span><span class="y-o">+=</span><span class="y-w"> </span><span class="y-n">raw</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">mv</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">adc_cali_raw_to_voltage</span><span class="y-p">(</span><span class="y-n">s_cali</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">sum</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-n">samples</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">mv</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">mv</span><span class="y-p">;</span>
+<span class="y-p">}</span>
+
+<span class="y-c1">// Много раз прочитать одно и то же и показать самое маленькое и самое большое</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">show_spread</span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">samples</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">min</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">INT32_MAX</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">max</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+
+<span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">READINGS</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-o">++</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">mv</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">pot_read_mv</span><span class="y-p">(</span><span class="y-n">samples</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">mv</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">min</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">min</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">mv</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">mv</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-n">max</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">max</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">mv</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"среднее из %2d: от %d до %d мВ, разброс %d мВ"</span><span class="y-p">,</span>
+<span class="y-w">             </span><span class="y-n">samples</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">min</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">max</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">max</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">min</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">app_main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">adc_start</span><span class="y-p">();</span>
+
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-nb">true</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">show_spread</span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">show_spread</span><span class="y-p">(</span><span class="y-mi">32</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-mi">2000</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<ul><li>
+Число измерений теперь передают в функцию. Раньше это была константа <code>SAMPLES</code>, и сравнить два случая в одной программе она не давала.
 </li><li>
-Проще всего <code>ledc_set_fade_with_time(..., 8191, 2000)</code> и потом то же с нулём. Свой вариант: менять долю на 1 % каждые 20 мс и возводить её в квадрат.
+<code>min</code> начинаем с самого большого числа, <code>max</code> с самого маленького. Тогда первое же измерение подойдёт под оба условия.
+</li></ul>
+<p>Ручку поставьте на середину и не трогайте. Мы подали в программу выдуманный шум, чтобы показать вид ответа:</p>
+<div class="code out"><div class="code-h"><span>Монитор: шум выдуманный, у вас числа будут свои</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>I (3053) noise: среднее из  1: от 1781 до 1801 мВ, разброс 20 мВ
+I (3473) noise: среднее из 32: от 1789 до 1794 мВ, разброс 5 мВ
+I (5483) noise: среднее из  1: от 1781 до 1801 мВ, разброс 20 мВ
+I (5803) noise: среднее из 32: от 1788 до 1794 мВ, разброс 6 мВ</code></pre></div>
+<p>Смотрите не на сами числа, а на разницу между строками. Среднее из 32 должно плясать заметно меньше. Попробуйте ещё подключить конденсатор 100 нФ между GPIO34 и GND и посмотрите, что изменится.</p></div></details>
+<aside class="co co-task"><p class="co-t">Задание 4. Заряд аккумулятора 18650</p><p>Измерьте напряжение аккумулятора 18650, полный даёт 4,2 В. Подключать его к GPIO34 напрямую нельзя. Рассчитайте делитель, соберите его и выведите напряжение в журнал. <strong>Сначала прочитайте рамку про безопасность под заданием.</strong></p>
+<p><strong>Подсказка.</strong> Нужно уменьшить 4,2 В хотя бы до 2,45 В. Проще всего вдвое, двумя одинаковыми резисторами.</p></aside>
+<aside class="co co-warn"><p class="co-t">Осторожно. Сначала безопасность</p><p>Аккумулятор 18650 маленький, но при коротком замыкании даёт десятки ампер. Провода раскаляются за секунду, сам он может загореться.</p>
+<ul><li>
+<strong>Плюс и минус между собой не соединять никогда.</strong> Ни проводом, ни отвёрткой, ни ключами в кармане.
 </li><li>
-Обычно разброс одиночного измерения – десятки милливольт, а среднего – единицы. Ваши числа зависят от платы и питания.
+Берите держатель с проводами. К самому аккумулятору не паяйте.
 </li><li>
-Два одинаковых резистора по 100 кОм дадут половину: 4,2 → 2,1 В. Это внутри точной области. Чтобы большие резисторы не портили измерение, поставьте конденсатор 100 нФ от средней точки к земле. Как считать делители, подробно в модуле 13.
-</li></ol></div></details>
+Плюс у него с той стороны, где по краю идёт канавка, у некоторых там ещё и выступ. Перед подключением проверьте мультиметром: красный щуп на красный провод, на экране число от 3 до 4,2 без знака минус.
+</li><li>
+Аккумулятор вставляйте <strong>последним</strong>, когда схема собрана и проверена. Вынимайте первым.
+</li><li>
+Помятый, вздутый или с порванной плёнкой не используйте.
+</li><li>
+К выводам 3V3 и 5V его в этом опыте не подключайте. Плата питается от USB.
+</li></ul></aside>
+<figure id="p-d6fa4305"><img alt="Аккумулятор 18650 с проводами: красный – плюс, чёрный – минус. Голые концы не должны коснуться друг друга" data-kind="jpg" decoding="async" height="728" loading="lazy" src="../img/d6fa430523b7e4.webp" style="max-width:min(100%,408px)" width="970"/><figcaption><b>Рис. 15.5.6.</b> Аккумулятор 18650 с проводами: красный – плюс, чёрный – минус. Голые концы не должны коснуться друг друга<br/>Источник: <a href="https://learn.adafruit.com/assets/17032" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
+<details class="answer"><summary>Ответ 4. Заряд аккумулятора 18650</summary><div><p><strong>Считаем делитель.</strong> Полный аккумулятор – 4,2 В. На вход чипа можно подать не больше 3,3 В, а точно АЦП измеряет до 2,45 В. Значит, напряжение надо уменьшить хотя бы в 4,2 / 2,45 = 1,7 раза. Проще всего вдвое: два одинаковых резистора. Получится 2,1 В, это внутри точной области.</p>
+<p>Какие резисторы взять? Через них всё время течёт ток, и он разряжает аккумулятор:</p>
+<p class="tcap"><b>Таблица 15.5.8.</b> Выбор резисторов</p>
+<div class="tw"><table><thead><tr><th>Два резистора по</th><th>Ток</th><th>Что это значит</th></tr></thead><tbody><tr><td>1 кОм</td><td>4,2 В / 2 кОм = 2,1 мА</td><td>аккумулятор на 2500 мА·ч сядет за 50 дней, хотя прибор ничего не делал</td></tr><tr><td>10 кОм</td><td>0,21 мА</td><td>за 16 месяцев</td></tr><tr><td><strong>100 кОм</strong></td><td><strong>0,021 мА</strong></td><td>больше десяти лет, аккумулятор раньше разрядится сам</td></tr><tr><td>1 МОм</td><td>0,0021 мА</td><td>ток ничтожный, но вход АЦП не успевает зарядиться, показания врут</td></tr></tbody></table></div>
+<p>Берём 100 кОм. Для входа АЦП это тоже многовато, поэтому добавляем конденсатор 100 нФ. Он хранит заряд и отдаёт его в момент измерения.</p>
+<figure><img alt="Схема измерения" decoding="async" height="836" loading="lazy" src="../img/9eee79ef7d4923.webp" style="max-width:min(100%,725px)" width="1786"/><figcaption><b>Рис. 15.5.7.</b> Схема измерения</figcaption></figure>
+<p class="tcap"><b>Таблица 15.5.9.</b> Провода</p>
+<div class="tw"><table><thead><tr><th>Откуда</th><th>Куда</th><th>Зачем</th></tr></thead><tbody><tr><td>минус держателя</td><td>GND</td><td>общая земля</td></tr><tr><td>GPIO34</td><td>резистор 100 кОм, другой его конец на GND</td><td>нижнее плечо делителя</td></tr><tr><td>GPIO34</td><td>конденсатор 100 нФ, другой его конец на GND</td><td>запас заряда для АЦП</td></tr><tr><td>GPIO34</td><td>второй резистор 100 кОм</td><td>верхнее плечо</td></tr><tr><td>другой конец второго резистора</td><td>плюс держателя</td><td>подключаем последним</td></tr></tbody></table></div>
+<p><strong>Программа.</strong> Измерение осталось прежним, добавились пересчёт и слова:</p>
+<div class="code"><div class="code-h"><span>Решения/<wbr/>15.5_<wbr/>task4_<wbr/>battery/<wbr/>main/<wbr/>main.c: что изменилось</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cp">#define R_TOP        100                </span><span class="y-c1">// кОм, от плюса аккумулятора к GPIO34</span>
+<span class="y-cp">#define R_BOTTOM     100                </span><span class="y-c1">// кОм, от GPIO34 к земле</span>
+
+<span class="y-c1">// Делитель уменьшил напряжение, возвращаем обратно</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">battery_mv</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">pin_read_mv</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">R_TOP</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">R_BOTTOM</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-n">R_BOTTOM</span><span class="y-p">;</span>
+<span class="y-p">}</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-nf">describe</span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">mv</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">mv</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-mi">1000</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-s">"аккумулятор не подключён"</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">mv</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-mi">4300</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-s">"так не бывает, проверьте делитель"</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">mv</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-mi">4000</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-s">"почти полный"</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">mv</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-mi">3400</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-s">"есть запас"</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-s">"пора заряжать"</span><span class="y-p">;</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">app_main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">adc_start</span><span class="y-p">();</span>
+
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-nb">true</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">mv</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">battery_mv</span><span class="y-p">();</span>
+<span class="y-w">        </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"%d.%02d В: %s"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">mv</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">1000</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">mv</span><span class="y-w"> </span><span class="y-o">%</span><span class="y-w"> </span><span class="y-mi">1000</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">10</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">describe</span><span class="y-p">(</span><span class="y-n">mv</span><span class="y-p">));</span>
+<span class="y-w">        </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-mi">2000</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<ul><li>
+<code>* (R_TOP + R_BOTTOM) / R_BOTTOM</code> – делитель наоборот: (100 + 100) / 100 = 2. Поставите другие резисторы, поменяете два числа, и формула останется верной.
+</li><li>
+<code>%d.%02d</code> печатает целые вольты и сотые. <code>%02d</code> дописывает ноль слева: без него 3,05 В превратились бы в «3.5».
+</li><li>
+Границы 4,0 и 3,4 В примерные. Точная зависимость есть в документе на ваш аккумулятор, и она не прямая: между 3,9 и 3,6 В он проводит большую часть времени.
+</li></ul>
+<p><strong>Что увидите:</strong></p>
+<div class="code out"><div class="code-h"><span>Монитор: измерение выдуманное, четыре разных напряжения подряд</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>I (4321) battery: 0.28 В: аккумулятор не подключён
+I (6321) battery: 3.21 В: пора заряжать
+I (8321) battery: 3.95 В: есть запас
+I (10321) battery: 6.26 В: так не бывает, проверьте делитель</code></pre></div>
+<p>Сравните с мультиметром. Разница до 0,1 В – это нормально: ошибаются и АЦП, и резисторы. Больше – ищите плохой контакт.</p>
+<p><strong>Почему нельзя разряжать до конца.</strong> Ниже 2,5–3 В литиевый аккумулятор портится, а потом его опасно заряжать. Поэтому прибор должен заранее предупредить, а лучше сам уснуть. Как это сделать, в уроке 15.14 <small class="soon-m">готовится</small>.</p></div></details>
 <h2 id="chastye-oshibki"><span id="b-s21"></span>Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#chastye-oshibki">#</a></h2>
-<p class="tcap">Таблица 15.5.7. Признак и причина</p>
-<div class="tw"><table><thead><tr><th>Что видите</th><th>В чём дело</th></tr></thead><tbody><tr><td>Всегда 142 мВ</td><td>вход на земле: перепутаны выводы ручки или нет контакта</td></tr><tr><td>Всегда 3134 мВ</td><td>на входе больше 3,1 В, или нет соединения с GND</td></tr><tr><td>Числа пляшут сами</td><td>вход висит в воздухе, длинный провод, нет среднего</td></tr><tr><td>Ошибка при измерении с Wi-Fi</td><td>вывод принадлежит ADC2</td></tr><tr><td>Яркость не меняется</td><td>забыли <code>ledc_update_duty</code></td></tr><tr><td><code>requested frequency and duty resolution cannot be achieved</code></td><td>для такой частоты слишком много бит</td></tr><tr><td>Светодиод заметно мигает</td><td>слишком низкая частота</td></tr></tbody></table></div>
+<p class="tcap"><b>Таблица 15.5.10.</b> Признак и причина</p>
+<div class="tw"><table><thead><tr><th>Что видите</th><th>В чём дело</th></tr></thead><tbody><tr><td>Всегда 142 мВ</td><td>вход на земле: перепутаны выводы ручки или нет контакта</td></tr><tr><td>Всегда 3134 мВ</td><td>на входе больше 3,1 В, или нет соединения с GND</td></tr><tr><td>Числа пляшут сами</td><td>вход висит в воздухе, длинный провод, нет среднего</td></tr><tr><td>Ошибка при измерении с Wi-Fi</td><td>вывод принадлежит ADC2</td></tr><tr><td>Яркость не меняется</td><td>забыли <code>ledc_update_duty</code></td></tr><tr><td><code>requested frequency and duty resolution cannot be achieved</code></td><td>для такой частоты слишком много бит</td></tr><tr><td>Светодиод заметно мигает</td><td>слишком низкая частота</td></tr></tbody></table></div>
 <h2 id="chto-zapomnit"><span id="b-s22"></span>Что запомнить<a aria-label="Ссылка на раздел" class="hl" href="#chto-zapomnit">#</a></h2>
 <ul><li>
-АЦП ESP32 точен между 150 и 2450 мВ при ослаблении 12 дБ. Для сети берите только ADC1.
+АЦП ESP32 точен между 150 и 2450 мВ при ослаблении 12 дБ. Для сети берите только ADC1.
 </li><li>
-Милливольты считает функция калибровки, а шум убирает среднее.
+Милливольты считает функция калибровки, а шум убирает среднее.
 </li><li>
-ШИМ меняет не напряжение, а долю времени.
+ШИМ меняет не напряжение, а долю времени.
 </li><li>
-Частота и число ступенек делят одни и те же 80 МГц.
+Частота и число ступенек делят одни и те же 80 МГц.
 </li><li>
-В целых числах сначала умножают, потом делят, и следят, чтобы результат поместился.
+В целых числах сначала умножают, потом делят, и следят, чтобы результат поместился.
 </li></ul>
-<p>Уровень 1 закончен. Вы умеете читать кнопку, отвечать на команды, измерять и плавно управлять. Дальше уровень 2: датчик BME280, задачи на двух ядрах и сеть.</p>
+<p>Уровень 1 закончен. Вы умеете читать кнопку, отвечать на команды, измерять и плавно управлять. Дальше уровень 2: датчик BME280, задачи на двух ядрах и сеть.</p>
 <h2 id="istochniki"><span id="b-s23"></span>Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
 <ul><li>
 <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc/index.html" rel="noopener noreferrer" target="_blank">ESP-IDF: ADC</a>
 </li><li>
 <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/ledc.html" rel="noopener noreferrer" target="_blank">ESP-IDF: LED Control (LEDC)</a>
 </li><li>
-<a href="https://documentation.espressif.com/esp32_datasheet_en.pdf" rel="noopener noreferrer" target="_blank">ESP32 Series Datasheet v5.3</a>, таблицы 4-3 и 4-4: точность АЦП
+<a href="https://documentation.espressif.com/esp32_datasheet_en.pdf" rel="noopener noreferrer" target="_blank">ESP32 Series Datasheet v5.3</a>, таблицы 4-3 и 4-4: точность АЦП
 </li><li>
-Уроки 3.5 и 3.6 модуля 03: ШИМ и АЦП на STM32
+Уроки <a href="../m03/5.html">3.5</a> и <a href="../m03/6.html">3.6</a> <a href="../m03/index.html">модуля 03</a>: ШИМ и АЦП на STM32
 </li></ul>
 <footer class="lf"><button type="button" class="done" data-done="m15/5.html">Отметить пройденным</button>
 <p></p></footer>
-<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m15/4.html"><small>Назад</small>UART и свои команды</a></nav>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m15/4.html"><small>Назад</small>UART и свои команды</a><a class="next" href="index.html"><small>Дальше</small>Все уроки модуля 15</a></nav>
 </article></main>
 <aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#o-chem-etot-urok">О чём этот урок</a></li><li class="l1"><a href="#acp-napryazhenie-stanovitsya-chislom">АЦП: напряжение становится числом</a></li><li class="l2"><a href="#oslablenie">Ослабление</a></li><li class="l2"><a href="#kalibrovka">Калибровка</a></li><li class="l2"><a href="#shum">Шум</a></li><li class="l2"><a href="#dva-acp-no-odin-zanyat">Два АЦП, но один занят</a></li><li class="l1"><a href="#shim-plavno-iz-nuley-i-edinic">ШИМ: плавно из нулей и единиц</a></li><li class="l2"><a href="#chastota-i-tochnost-sporyat">Частота и точность спорят</a></li><li class="l2"><a href="#pochemu-yarkost-schitayut-v-kvadrate">Почему яркость считают в квадрате</a></li><li class="l1"><a href="#podklyuchenie">Подключение</a></li><li class="l1"><a href="#programma">Программа</a></li><li class="l2"><a href="#razbor-konstanty">Разбор: константы</a></li><li class="l2"><a href="#razbor-adc-start">Разбор: adc_start</a></li><li class="l2"><a href="#razbor-pot-read-mv">Разбор: pot_read_mv</a></li><li class="l2"><a href="#razbor-led-start-i-led-set">Разбор: led_start и led_set</a></li><li class="l2"><a href="#razbor-duty-from-mv">Разбор: duty_from_mv</a></li><li class="l2"><a href="#razbor-app-main">Разбор: app_main</a></li><li class="l1"><a href="#proveryaem">Проверяем</a></li><li class="l1"><a href="#gde-esche-prigoditsya-shim">Где ещё пригодится ШИМ</a></li><li class="l1"><a href="#uprazhneniya">Упражнения</a></li><li class="l1"><a href="#chastye-oshibki">Частые ошибки</a></li><li class="l1"><a href="#chto-zapomnit">Что запомнить</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
 </div>
@@ -312,6 +532,6 @@ I (6731) dimmer: 3134 мВ, заполнение 8191 из 8191</code></pre></di
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?8f72f9eb"></script>
+<script src="../assets/site.js?7bdd9964"></script>
 </body>
 </html>

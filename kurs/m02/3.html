@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2.3 GitHub: свой репозиторий, push и pull · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
-<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
-<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?7bdd9964">
+<link rel="stylesheet" href="../assets/web.css?7bdd9964">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="2.3 GitHub: свой репозиторий, push и pull">
 <a class="skip" href="#main">К содержанию</a>
@@ -19,91 +20,91 @@
 </header>
 <div class="lay">
 <aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
-<a class="mod" href="index.html">02 Git и GitHub</a><p>Уровень 1: основы</p><ol><li data-l="m02/1.html"><a href="../m02/1.html"><span>2.1</span>Git с нуля: установка и первый коммит</a></li><li data-l="m02/2.html"><a href="../m02/2.html"><span>2.2</span>История и отмена изменений</a></li><li data-l="m02/3.html"><a href="../m02/3.html" aria-current="page"><span>2.3</span>GitHub: свой репозиторий, push и pull</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m02/4.html"><a href="../m02/4.html"><span>2.4</span>Ветки, слияние и конфликты</a></li><li data-l="m02/5.html"><a href="../m02/5.html"><span>2.5</span>Pull request и ревью</a></li><li data-l="m02/6.html"><a href="../m02/6.html"><span>2.6</span>Issues, метки, доска Projects</a></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>2.7</span>GitHub Actions: автосборка прошивки STM32</div></li><li class="soon"><div><span>2.8</span>Версии и релизы, submodules, поиск ошибки через bisect</div></li><li class="soon"><div><span>2.9</span>Фишки GitHub и чтение чужих STM32-проектов</div></li><li class="soon"><div><span>2.10</span>Git для электроники: платы Altium и KiCad в репозитории</div></li><li class="soon"><div><span>2.11</span>Git изнутри, хуки, подпись коммитов</div></li><li class="soon"><div><span>2.12</span>Git на работе: сервер компании, два аккаунта, спасение репозитория</div></li></ol></div></details></aside>
+<a class="mod" href="index.html">02 Git и GitHub</a><p>Уровень 1: основы</p><ol><li data-l="m02/1.html"><a href="../m02/1.html"><span>2.1</span>Git с нуля: установка и первый коммит</a></li><li data-l="m02/2.html"><a href="../m02/2.html"><span>2.2</span>История и отмена изменений</a></li><li data-l="m02/3.html"><a href="../m02/3.html" aria-current="page"><span>2.3</span>GitHub: свой репозиторий, push и pull</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m02/4.html"><a href="../m02/4.html"><span>2.4</span>Ветки, слияние и конфликты</a></li><li data-l="m02/5.html"><a href="../m02/5.html"><span>2.5</span>Pull request и ревью</a></li><li data-l="m02/6.html"><a href="../m02/6.html"><span>2.6</span>Issues, метки, доска Projects</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m02/7.html"><a href="../m02/7.html"><span>2.7</span>GitHub Actions: сборка и проверка на сервере</a></li><li data-l="m02/8.html"><a href="../m02/8.html"><span>2.8</span>Версии, релизы и поиск виновного коммита</a></li><li class="soon"><div><span>2.9</span>Фишки GitHub и чтение чужих STM32-проектов</div></li><li class="soon"><div><span>2.10</span>Git для электроники: платы Altium и KiCad в репозитории</div></li><li class="soon"><div><span>2.11</span>Git изнутри, хуки, подпись коммитов</div></li><li class="soon"><div><span>2.12</span>Git на работе: сервер компании, два аккаунта, спасение репозитория</div></li></ol></div></details></aside>
 <main id="main"><article>
-<header class="lh"><p class="crumb"><a href="index.html">Git и GitHub</a><span>2.3</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>50 мин чтения</span></p>
-<h1>GitHub: свой репозиторий, push и pull</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Главы 1 и 2: коммит, <code>git status</code>, <code>git log</code>, отмена изменений</dd></div><div><dt>Чему вы научитесь</dt><dd>Завести и защитить аккаунт, выложить проект, написать README, работать с одним проектом на двух компьютерах, не потерять чужую работу, когда push отклонён</dd></div><div><dt>Что будет готово</dt><dd>Проект blink_f446 на вашей странице GitHub, с описанием и лицензией, и его копия на втором компьютере</dd></div><div><dt>Что понадобится</dt><dd>Почта, телефон для второго шага входа, проект <code>D:\STM32\blink_f446</code> из главы 2. Плата не нужна</dd></div></dl></header>
-<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#3-1-kak-ustroena-rabota-s-github">3.1 Как устроена работа с GitHub</a></li><li class="l1"><a href="#3-2-akkaunt-i-ego-zaschita">3.2 Аккаунт и его защита</a></li><li class="l2"><a href="#vtoroy-shag-vhoda">Второй шаг входа</a></li><li class="l2"><a href="#spryachte-pochtu">Спрячьте почту</a></li><li class="l1"><a href="#3-3-sozdaem-repozitoriy-na-sayte">3.3 Создаём репозиторий на сайте</a></li><li class="l2"><a href="#public-ili-private">Public или Private</a></li><li class="l1"><a href="#3-4-svyazyvaem-papku-s-github-remote">3.4 Связываем папку с GitHub: remote</a></li><li class="l1"><a href="#3-5-pervyy-push">3.5 Первый push</a></li><li class="l1"><a href="#3-6-chto-takoe-origin-main">3.6 Что такое origin/main</a></li><li class="l1"><a href="#3-7-readme-opisanie-proekta">3.7 README: описание проекта</a></li><li class="l2"><a href="#kak-eto-sdelano-v-nastoyaschem-proekte">Как это сделано в настоящем проекте</a></li><li class="l2"><a href="#otpravlyaem">Отправляем</a></li><li class="l1"><a href="#3-8-licenziya">3.8 Лицензия</a></li><li class="l1"><a href="#3-9-zabiraem-izmeneniya-fetch-i-pull">3.9 Забираем изменения: fetch и pull</a></li><li class="l1"><a href="#3-10-vtoroy-kompyuter-clone">3.10 Второй компьютер: clone</a></li><li class="l2"><a href="#proverka-klonom">Проверка клоном</a></li><li class="l2"><a href="#otkryvaem-v-cubeide">Открываем в CubeIDE</a></li><li class="l2"><a href="#chuzhie-proekty">Чужие проекты</a></li><li class="l1"><a href="#3-11-push-otklonen">3.11 Push отклонён</a></li><li class="l2"><a href="#v-laboratorii">В лаборатории</a></li><li class="l2"><a href="#doma">Дома</a></li><li class="l1"><a href="#3-12-chto-nelzya-vykladyvat">3.12 Что нельзя выкладывать</a></li><li class="l2"><a href="#paroli-i-klyuchi">Пароли и ключи</a></li><li class="l2"><a href="#chuzhoe">Чужое</a></li><li class="l2"><a href="#bolshie-fayly">Большие файлы</a></li><li class="l1"><a href="#3-13-vhod-po-klyuchu-ssh">3.13 Вход по ключу SSH</a></li><li class="l1"><a href="#3-14-token-dlya-cubeide-i-skriptov">3.14 Токен для CubeIDE и скриптов</a></li><li class="l1"><a href="#3-15-to-zhe-samoe-knopkami">3.15 То же самое кнопками</a></li><li class="l1"><a href="#3-16-zadanie">3.16 Задание</a></li><li class="l1"><a href="#3-17-chastye-oshibki">3.17 Частые ошибки</a></li><li class="l1"><a href="#3-18-proverte-sebya">3.18 Проверьте себя</a></li><li class="l1"><a href="#3-19-istochniki">3.19 Источники</a></li></ol></details>
-<aside class="co co-note"><p><strong>Нет проекта из главы 2?</strong> Возьмите готовый, с историей:</p>
+<header class="lh"><div class="crumb"><a href="index.html">Git и GitHub</a><span>2.3</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>чтение 55 мин</span><span>практика 1,5–2 ч</span><span class="nob">без платы</span><details class="rd"><summary aria-label="Размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>GitHub: свой репозиторий, push и pull</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Уроки <a href="../m02/1.html">2.1</a> и <a href="../m02/2.html">2.2</a>: коммит, <code>git status</code>, <code>git log</code>, отмена изменений</dd></div><div><dt>Чему вы научитесь</dt><dd>Завести и защитить аккаунт, выложить проект, написать README, работать с одним проектом на двух компьютерах, не потерять чужую работу, когда push отклонён</dd></div><div><dt>Что будет готово</dt><dd>Проект blink_f446 на вашей странице GitHub, с описанием и лицензией, и его копия на втором компьютере</dd></div><div><dt>Что понадобится</dt><dd>Почта, телефон для второго шага входа, проект <code>D:\STM32\blink_f446</code> из урока <a href="../m02/2.html">2.2</a>. Плата не нужна. С платой увидите результат вживую</dd></div><div><dt>Практика</dt><dd>1,5–2 часа</dd></div><div><dt>Как читать</dt><dd>Главное – разделы 1–12. Разделы 13–15 нужны не всем: ключ SSH, токен и работа кнопками</dd></div></dl><div class="fls"><a class="bt" href="../files/kurs-02-practice.zip" download>Скачать файлы модуля 02</a><small>ZIP, 5,7 МБ</small><p>К этому уроку: Папка курса <code>02_GitHub\practice</code>: <code>checkpoints\glava_02.bundle</code> – проект на начало урока, <code>glava_03.bundle</code> – на конец, <code>templates\README_primer.md</code> – готовый README из раздела 7. <span>Один архив на весь модуль. Распакуйте его в папку KURS на диске D, тогда команды из уроков сработают без правки.</span></p></div></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-kak-ustroena-rabota-s-github">1. Как устроена работа с GitHub</a></li><li class="l1"><a href="#2-akkaunt-i-ego-zaschita">2. Аккаунт и его защита</a></li><li class="l2"><a href="#vtoroy-shag-vhoda">Второй шаг входа</a></li><li class="l2"><a href="#spryachte-pochtu">Спрячьте почту</a></li><li class="l1"><a href="#3-sozdaem-repozitoriy-na-sayte">3. Создаём репозиторий на сайте</a></li><li class="l2"><a href="#public-ili-private">Public или Private</a></li><li class="l1"><a href="#4-svyazyvaem-papku-s-github-remote">4. Связываем папку с GitHub: remote</a></li><li class="l1"><a href="#5-pervyy-push">5. Первый push</a></li><li class="l1"><a href="#6-chto-takoe-origin-main">6. Что такое origin/main</a></li><li class="l1"><a href="#7-readme-opisanie-proekta">7. README: описание проекта</a></li><li class="l2"><a href="#kak-eto-sdelano-v-nastoyaschem-proekte">Как это сделано в настоящем проекте</a></li><li class="l2"><a href="#otpravlyaem">Отправляем</a></li><li class="l1"><a href="#8-licenziya">8. Лицензия</a></li><li class="l1"><a href="#9-zabiraem-izmeneniya-fetch-i-pull">9. Забираем изменения: fetch и pull</a></li><li class="l1"><a href="#10-vtoroy-kompyuter-clone">10. Второй компьютер: clone</a></li><li class="l2"><a href="#proverka-klonom">Проверка клоном</a></li><li class="l2"><a href="#otkryvaem-v-cubeide">Открываем в CubeIDE</a></li><li class="l2"><a href="#chuzhie-proekty">Чужие проекты</a></li><li class="l1"><a href="#11-push-otklonen">11. Push отклонён</a></li><li class="l2"><a href="#v-laboratorii">В лаборатории</a></li><li class="l2"><a href="#doma">Дома</a></li><li class="l1"><a href="#12-chto-nelzya-vykladyvat">12. Что нельзя выкладывать</a></li><li class="l2"><a href="#paroli-i-klyuchi">Пароли и ключи</a></li><li class="l2"><a href="#chuzhoe">Чужое</a></li><li class="l2"><a href="#bolshie-fayly">Большие файлы</a></li><li class="l1"><a href="#13-vhod-po-klyuchu-ssh-mozhno-pozzhe">13. Вход по ключу SSH (можно позже)</a></li><li class="l1"><a href="#14-token-dlya-cubeide-i-skriptov-mozhno-pozzhe">14. Токен для CubeIDE и скриптов (можно позже)</a></li><li class="l1"><a href="#15-to-zhe-samoe-knopkami-mozhno-pozzhe">15. То же самое кнопками (можно позже)</a></li><li class="l1"><a href="#16-zadanie">16. Задание</a></li><li class="l1"><a href="#17-chastye-oshibki">17. Частые ошибки</a></li><li class="l1"><a href="#18-proverte-sebya">18. Проверьте себя</a></li><li class="l1"><a href="#19-istochniki">19. Источники</a></li></ol></details>
+<aside class="co co-note"><p><strong>Нет проекта из урока <a href="../m02/2.html">2.2</a> или часть урока пропущена?</strong> Возьмите готовый, с историей:</p>
 <p><code>git clone /d/KURS/02_GitHub/practice/checkpoints/glava_02.bundle /d/STM32/blink_ch3</code></p>
-<p>Git запомнит этот файл как адрес проекта. Поэтому в разделе 3.4 у вас будет другая команда, она там указана.</p></aside><span id="b-s31"></span>
-<h2 id="3-1-kak-ustroena-rabota-s-github">3.1 Как устроена работа с GitHub<a aria-label="Ссылка на раздел" class="hl" href="#3-1-kak-ustroena-rabota-s-github">#</a></h2>
-<p>GitHub – сайт, на котором лежат репозитории Git. Внутри там то же самое, что в вашей папке <code>.git</code>: коммиты и вся история. Такой репозиторий на сервере называется <strong>удалённым</strong> (remote). Слово «удалённый» здесь значит «находится далеко», а не «стёрт».</p>
-<figure><img alt="Рис. 1. У каждой копии полная история проекта." decoding="async" height="840" loading="lazy" src="../img/96872a22cd45b8.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption>Рис. 1. У каждой копии полная история проекта.</figcaption></figure>
-<p>GitHub не похож на облачный диск. Диск отправляет файл сразу, как только вы нажали «Сохранить», даже если код в этот момент не собирается. Git сам ничего не отправляет. Вы решаете, когда версия готова, делаете коммит и отправляете его командой.</p>
-<p>Команд для связи с сервером четыре:</p>
+<p>Git запомнит этот файл как адрес проекта. Поэтому в разделе 4 у вас будет другая команда, она там указана.</p></aside><span id="b-s31"></span>
+<h2 id="1-kak-ustroena-rabota-s-github">1. Как устроена работа с GitHub<a aria-label="Ссылка на раздел" class="hl" href="#1-kak-ustroena-rabota-s-github">#</a></h2>
+<p>GitHub – сайт, на котором лежат репозитории Git. Внутри там то же самое, что в вашей папке <code>.git</code>: коммиты и вся история. Такой репозиторий на сервере называется <strong>удалённым</strong> (remote). Слово «удалённый» здесь значит «находится далеко», а не «стёрт».</p>
+<figure><img alt="Рис. 1. У каждой копии полная история проекта." decoding="async" height="840" loading="lazy" src="../img/96872a22cd45b8.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption><b>Рис. 1.</b> У каждой копии полная история проекта.</figcaption></figure>
+<p>GitHub не похож на облачный диск. Диск отправляет файл сразу, как только вы нажали «Сохранить», даже если код в этот момент не собирается. Git сам ничего не отправляет. Вы решаете, когда версия готова, делаете коммит и отправляете его командой.</p>
+<p>Команд для связи с сервером четыре:</p>
 <div class="tw"><table><thead><tr><th>Команда</th><th>Что делает</th><th>Когда нужна</th></tr></thead><tbody><tr><td><code>git clone</code></td><td>Скачивает проект целиком, со всей историей</td><td>Один раз на каждом новом компьютере</td></tr><tr><td><code>git push</code></td><td>Отправляет ваши новые коммиты</td><td>Закончили работу</td></tr><tr><td><code>git fetch</code></td><td>Узнаёт, что нового на GitHub. Ваши файлы не меняет</td><td>Хотите посмотреть, прежде чем забирать</td></tr><tr><td><code>git pull</code></td><td>Скачивает новое и добавляет в ваши файлы</td><td>Перед началом работы</td></tr></tbody></table></div>
-<p>Полная копия на каждом компьютере даёт запас прочности. Нет интернета – работаете дальше, а отправите потом. Сломался диск – скачаете проект с GitHub вместе с историей.</p>
-<aside class="co co-note"><p><strong>Есть и другие такие сайты:</strong> GitLab, Bitbucket, Codeberg. Команды Git для них те же, меняется только адрес. Мы берём GitHub, потому что там лежат официальные репозитории ST, FreeRTOS и Zephyr.</p></aside>
+<p>Полная копия на каждом компьютере даёт запас прочности. Нет интернета – работаете дальше, а отправите потом. Сломался диск – скачаете проект с GitHub вместе с историей.</p>
+<aside class="co co-note"><p><strong>Есть и другие такие сайты:</strong> GitLab, Bitbucket, Codeberg. Команды Git для них те же, меняется только адрес. Мы берём GitHub, потому что там лежат официальные репозитории ST, FreeRTOS и Zephyr.</p></aside>
 <span id="b-s32"></span>
-<h2 id="3-2-akkaunt-i-ego-zaschita">3.2 Аккаунт и его защита<a aria-label="Ссылка на раздел" class="hl" href="#3-2-akkaunt-i-ego-zaschita">#</a></h2>
+<h2 id="2-akkaunt-i-ego-zaschita">2. Аккаунт и его защита<a aria-label="Ссылка на раздел" class="hl" href="#2-akkaunt-i-ego-zaschita">#</a></h2>
 <ol><li>
-Откройте <a href="https://github.com/signup" rel="noopener noreferrer" target="_blank">github.com/signup</a>. Можно указать почту и придумать пароль или войти через Google.
+Откройте <a href="https://github.com/signup" rel="noopener noreferrer" target="_blank">github.com/signup</a>. Можно указать почту и придумать пароль или войти через Google.
 </li><li>
-Выберите имя пользователя. Оно попадёт в адрес каждого проекта: <code>github.com/имя/проект</code>. Берите короткое, латиницей, без года рождения: эту страницу потом показывают преподавателям и работодателям.
+Выберите имя пользователя. Оно попадёт в адрес каждого проекта: <code>github.com/имя/проект</code>. Берите короткое, латиницей, без года рождения: эту страницу потом показывают преподавателям и работодателям.
 </li><li>
 Подтвердите почту по ссылке или коду из письма. Без этого GitHub не даст создать репозиторий.
 </li></ol>
-<p>В этом гайде вместо имени стоит <code>vash-login</code>. Везде подставляйте своё.</p>
+<p>В этом гайде вместо имени стоит <code>vash-login</code>. Везде подставляйте своё.</p>
 <h3 id="vtoroy-shag-vhoda">Второй шаг входа<a aria-label="Ссылка на раздел" class="hl" href="#vtoroy-shag-vhoda">#</a></h3>
-<p>Пароль могут подобрать или украсть. Второй шаг (2FA) – это код из приложения на телефоне, который меняется каждые полминуты.</p>
+<p>Пароль могут подобрать или украсть. Второй шаг (2FA) – это код из приложения на телефоне, который меняется каждые полминуты.</p>
 <ol><li>
 Поставьте приложение для кодов, например Google Authenticator, Microsoft Authenticator или Aegis.
 </li><li>
 На GitHub нажмите на свою картинку справа вверху, затем <strong>Settings &gt; Password and authentication &gt; Enable two-factor authentication</strong>.
 </li><li>
-Отсканируйте QR-код приложением и введите шесть цифр.
+Отсканируйте QR-код приложением и введите шесть цифр.
 </li><li>
-Скачайте <strong>recovery codes</strong> и сохраните их не на этом телефоне. Если телефон потеряется, войти можно будет только с ними.
+Скачайте <strong>recovery codes</strong> и сохраните их не на этом телефоне. Если телефон потеряется, войти можно будет только с ними.
 </li></ol>
-<aside class="co co-why"><p><strong>Зачем защищать аккаунт, если в нём только мигание светодиодом.</strong> Через аккаунт можно менять код во всех ваших проектах и в тех, куда вас пригласили. Кроме того, GitHub сам потребует 2FA, когда вы начнёте участвовать в разработке, например выпустите первый релиз (глава 8). На настройку дают 45 дней и ещё неделю сверху, потом сайт не пустит, пока 2FA не включена.</p></aside>
+<aside class="co co-why"><p><strong>Зачем защищать аккаунт, если в нём только мигание светодиодом.</strong> Через аккаунт можно менять код во всех ваших проектах и в тех, куда вас пригласили. Кроме того, GitHub сам потребует 2FA, когда вы начнёте участвовать в разработке, например выпустите первый релиз (урок <a href="../m02/8.html">2.8</a>). На настройку дают 45 дней и ещё неделю сверху, потом сайт не пустит, пока 2FA не включена.</p></aside>
 <h3 id="spryachte-pochtu">Спрячьте почту<a aria-label="Ссылка на раздел" class="hl" href="#spryachte-pochtu">#</a></h3>
-<p>В каждом коммите записаны ваше имя и почта. В открытом проекте их увидит любой. GitHub выдаёт для этого адрес-заглушку. Письма на него никто не читает, но сайт понимает, что коммит ваш.</p>
+<p>В каждом коммите записаны ваше имя и почта. В открытом проекте их увидит любой. GitHub выдаёт для этого адрес-заглушку. Письма на него никто не читает, но сайт понимает, что коммит ваш.</p>
 <ol><li>
-Откройте <strong>Settings &gt; Emails</strong> и включите <strong>Keep my email addresses private</strong>. Рядом появится адрес-заглушка.
+Откройте <strong>Settings &gt; Emails</strong> и включите <strong>Keep my email addresses private</strong>. Рядом появится адрес-заглушка.
 </li><li>
-Включите <strong>Block command line pushes that expose my email</strong>. Тогда GitHub не примет коммит, в котором случайно оказалась настоящая почта.
+Включите <strong>Block command line pushes that expose my email</strong>. Тогда GitHub не примет коммит, в котором случайно оказалась настоящая почта.
 </li><li>
-Впишите адрес-заглушку в настройки Git. Число в начале у каждого своё:
+Впишите адрес-заглушку в настройки Git. Число в начале у каждого своё:
 </li></ol>
 <div class="code" data-copy='git config --global user.email "12345678+vash-login@users.noreply.github.com"
 git config --global user.email'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git config --global user.email "12345678+vash-login@users.noreply.github.com"</span>
 <span class="ps">$ </span><span class="cmd">git config --global user.email</span>
 <span class="go">12345678+vash-login@users.noreply.github.com</span></code></pre></div>
-<p>Новые коммиты будут подписаны этим адресом. В старых останется прежний.</p>
-<aside class="co co-task"><p><strong>Можно заменить почту и в старых коммитах, но только сейчас, до первой отправки.</strong> Команда пройдёт по всей истории и перепишет подпись:</p>
+<p>Новые коммиты будут подписаны этим адресом. В старых останется прежний.</p>
+<aside class="co co-task"><p><strong>Можно заменить почту и в старых коммитах, но только сейчас, до первой отправки.</strong> Команда пройдёт по всей истории и перепишет подпись:</p>
 <p><code>git rebase --root --exec 'git commit --amend --no-edit --author="Ivan Petrov &lt;12345678+vash-login@users.noreply.github.com&gt;"'</code></p>
-<p>Проверка: <code>git log --format="%ae" | sort -u</code> должна вывести один адрес. Содержимое и даты коммитов останутся прежними, но все хеши станут другими и перестанут совпадать с хешами в тексте.</p></aside>
+<p>Проверка: <code>git log --format="%ae" | sort -u</code> должна вывести один адрес. Содержимое и даты коммитов останутся прежними, но все хеши станут другими и перестанут совпадать с хешами в тексте.</p></aside>
 <span id="b-s33"></span>
-<h2 id="3-3-sozdaem-repozitoriy-na-sayte">3.3 Создаём репозиторий на сайте<a aria-label="Ссылка на раздел" class="hl" href="#3-3-sozdaem-repozitoriy-na-sayte">#</a></h2>
-<p>Нажмите плюс справа вверху и выберите <strong>New repository</strong>. Прямая ссылка: <a href="https://github.com/new" rel="noopener noreferrer" target="_blank">github.com/new</a>.</p>
-<figure id="p-d1fa0139"><img alt="Рис. 2. Новый репозиторий создают через плюс. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="496" loading="lazy" src="../img/d1fa01397d141f.webp" style="max-width:min(100%,317px)" width="732"/><figcaption>Рис. 2. Новый репозиторий создают через плюс. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
-<figure id="p-a32d4fd9"><img alt="Рис. 3. Имя владельца и имя проекта. Вместе они станут адресом. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="350" loading="lazy" src="../img/a32d4fd9c272f0.webp" style="max-width:min(100%,657px)" width="1528"/><figcaption>Рис. 3. Имя владельца и имя проекта. Вместе они станут адресом. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
-<div class="tw"><table><thead><tr><th>Поле</th><th>Что выбрать</th><th>Почему</th></tr></thead><tbody><tr><td>Owner</td><td>Ваше имя</td><td>Владелец проекта</td></tr><tr><td>Repository name</td><td><code>blink_f446</code></td><td>Латиница, цифры, дефис, подчёркивание. Удобно, когда имя совпадает с папкой</td></tr><tr><td>Description</td><td>Мигание светодиодом на NUCLEO-F446RE</td><td>Одна строка, видна в поиске</td></tr><tr><td>Visibility</td><td>Public или Private</td><td>Разобрано ниже</td></tr><tr><td>Add README</td><td>Выключить</td><td>История уже есть, лишний коммит помешает</td></tr><tr><td>Add .gitignore</td><td>None</td><td>Сделали в главе 1</td></tr><tr><td>Add license</td><td>None</td><td>Добавим в разделе 3.8</td></tr><tr><td>Hash algorithm</td><td>SHA-1</td><td>Такой же, как у вашего репозитория. Проверка: <code>git rev-parse --show-object-format</code></td></tr></tbody></table></div>
+<h2 id="3-sozdaem-repozitoriy-na-sayte">3. Создаём репозиторий на сайте<a aria-label="Ссылка на раздел" class="hl" href="#3-sozdaem-repozitoriy-na-sayte">#</a></h2>
+<p>Нажмите плюс справа вверху и выберите <strong>New repository</strong>. Прямая ссылка: <a href="https://github.com/new" rel="noopener noreferrer" target="_blank">github.com/new</a>.</p>
+<figure id="p-d1fa0139"><img alt="Рис. 2. Новый репозиторий создают через плюс. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="496" loading="lazy" src="../img/d1fa01397d141f.webp" style="max-width:min(100%,317px)" width="732"/><figcaption><b>Рис. 2.</b> Новый репозиторий создают через плюс. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
+<figure id="p-a32d4fd9"><img alt="Рис. 3. Имя владельца и имя проекта. Вместе они станут адресом. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="350" loading="lazy" src="../img/a32d4fd9c272f0.webp" style="max-width:min(100%,657px)" width="1528"/><figcaption><b>Рис. 3.</b> Имя владельца и имя проекта. Вместе они станут адресом. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Поле</th><th>Что выбрать</th><th>Почему</th></tr></thead><tbody><tr><td>Owner</td><td>Ваше имя</td><td>Владелец проекта</td></tr><tr><td>Repository name</td><td><code>blink_f446</code></td><td>Латиница, цифры, дефис, подчёркивание. Удобно, когда имя совпадает с папкой</td></tr><tr><td>Description</td><td>Мигание светодиодом на NUCLEO-F446RE</td><td>Одна строка, видна в поиске</td></tr><tr><td>Visibility</td><td>Public или Private</td><td>Разобрано ниже</td></tr><tr><td>Add README</td><td>Выключить</td><td>История уже есть, лишний коммит помешает</td></tr><tr><td>Add .gitignore</td><td>None</td><td>Сделали в уроке <a href="../m02/1.html">2.1</a></td></tr><tr><td>Add license</td><td>None</td><td>Добавим в разделе 8</td></tr><tr><td>Hash algorithm</td><td>SHA-1</td><td>Такой же, как у вашего репозитория. Проверка: <code>git rev-parse --show-object-format</code></td></tr></tbody></table></div>
 <p>Нажмите <strong>Create repository</strong>.</p>
-<aside class="co co-why"><p><strong>Почему нельзя включать README и лицензию.</strong> С ними GitHub сам сделает первый коммит. Получатся две истории без общего начала: ваша из 13 коммитов и чужая из одного. Git откажется их соединять. Эти поля нужны, когда проект начинают с нуля прямо на сайте. Если уже включили, проще удалить репозиторий и создать пустой, второй способ есть в разделе 3.17.</p></aside>
+<aside class="co co-why"><p><strong>Почему нельзя включать README и лицензию.</strong> С ними GitHub сам сделает первый коммит. Получатся две истории без общего начала: ваша из 13 коммитов и чужая из одного. Git откажется их соединять. Эти поля нужны, когда проект начинают с нуля прямо на сайте. Если уже включили, проще удалить репозиторий и создать пустой, второй способ есть в разделе 17.</p></aside>
 <h3 id="public-ili-private">Public или Private<a aria-label="Ссылка на раздел" class="hl" href="#public-ili-private">#</a></h3>
 <div class="tw"><table><thead><tr><th></th><th>Public</th><th>Private</th></tr></thead><tbody><tr><td>Кто видит</td><td>Все, даже без аккаунта</td><td>Вы и те, кого вы пригласили</td></tr><tr><td>Кто может менять</td><td>Вы и те, кого вы пригласили</td><td>То же самое</td></tr><tr><td>Цена</td><td>Бесплатно, все функции</td><td>Бесплатно, но защита веток и сайт проекта платные</td></tr><tr><td>Когда выбирать</td><td>Учебные проекты, портфолио, вопрос на форуме</td><td>Заказ, курсовая до защиты, в коде есть чужое</td></tr></tbody></table></div>
-<p>Можно начать с Private и открыть проект позже: <strong>Settings &gt; Danger Zone &gt; Change visibility</strong>. Помните, что вместе с файлами откроется вся история, включая старые коммиты.</p>
-<p>После создания GitHub покажет адрес репозитория. Проверьте, что выбрано <strong>HTTPS</strong>, и скопируйте его.</p>
-<figure id="p-a1d3258b"><img alt="Рис. 4. Адрес пустого репозитория. Кнопка справа копирует его. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="285" loading="lazy" src="../img/a1d3258bcc74bf.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 4. Адрес пустого репозитория. Кнопка справа копирует его. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
+<p>Можно начать с Private и открыть проект позже: <strong>Settings &gt; Danger Zone &gt; Change visibility</strong>. Помните, что вместе с файлами откроется вся история, включая старые коммиты.</p>
+<p>После создания GitHub покажет адрес репозитория. Проверьте, что выбрано <strong>HTTPS</strong>, и скопируйте его.</p>
+<figure id="p-a1d3258b"><img alt="Рис. 4. Адрес пустого репозитория. Кнопка справа копирует его. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="285" loading="lazy" src="../img/a1d3258bcc74bf.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 4.</b> Адрес пустого репозитория. Кнопка справа копирует его. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
 <span id="b-s34"></span>
-<h2 id="3-4-svyazyvaem-papku-s-github-remote">3.4 Связываем папку с GitHub: remote<a aria-label="Ссылка на раздел" class="hl" href="#3-4-svyazyvaem-papku-s-github-remote">#</a></h2>
+<h2 id="4-svyazyvaem-papku-s-github-remote">4. Связываем папку с GitHub: remote<a aria-label="Ссылка на раздел" class="hl" href="#4-svyazyvaem-papku-s-github-remote">#</a></h2>
 <p>Git пока не знает про этот адрес. Скажем ему:</p>
 <div class="code" data-copy="git remote add origin https://github.com/vash-login/blink_f446.git
 git remote -v"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git remote add origin https://github.com/vash-login/blink_f446.git</span>
 <span class="ps">$ </span><span class="cmd">git remote -v</span>
 <span class="go">origin        https://github.com/vash-login/blink_f446.git (fetch)</span>
 <span class="go">origin        https://github.com/vash-login/blink_f446.git (push)</span></code></pre></div>
-<p><code>origin</code> – короткое имя для длинного адреса. Имя может быть любым, но все пишут <code>origin</code>: так его называет и сам <code>git clone</code>. Строк две, потому что адреса для получения (fetch) и отправки (push) можно сделать разными. Обычно они одинаковые.</p>
-<p>Команда ничего не отправила и даже не проверила, есть ли такой адрес. Она только дописала его в файл <code>.git/config</code>.</p>
-<aside class="co co-note"><p><strong>Если проект взят из файла </strong><code><strong>glava_02.bundle</strong></code><strong>,</strong> имя <code>origin</code> уже занято: оно указывает на этот файл. Замените адрес: <code>git remote set-url origin https://github.com/vash-login/blink_f446.git</code>. Той же командой исправляют опечатку в адресе.</p></aside>
+<p><code>origin</code> – короткое имя для длинного адреса. Имя может быть любым, но все пишут <code>origin</code>: так его называет и сам <code>git clone</code>. Строк две, потому что адреса для получения (fetch) и отправки (push) можно сделать разными. Обычно они одинаковые.</p>
+<p>Команда ничего не отправила и даже не проверила, есть ли такой адрес. Она только дописала его в файл <code>.git/config</code>.</p>
+<aside class="co co-note"><p><strong>Если проект взят из файла </strong><code><strong>glava_02.bundle</strong></code><strong>,</strong> имя <code>origin</code> уже занято: оно указывает на этот файл. Замените адрес: <code>git remote set-url origin https://github.com/vash-login/blink_f446.git</code>. Той же командой исправляют опечатку в адресе.</p></aside>
 <span id="b-s35"></span>
-<h2 id="3-5-pervyy-push">3.5 Первый push<a aria-label="Ссылка на раздел" class="hl" href="#3-5-pervyy-push">#</a></h2>
-<p>Наберите <code>git push -u origin main</code>. В первый раз Git попросит войти:</p>
-<figure><img alt="Рис. 5. Окно входа из Git для Windows. Шрифт у вас может быть другим." decoding="async" height="413" loading="lazy" src="../img/7c7f99e95c23b8.webp" style="max-width:min(100%,385px)" width="525"/><figcaption>Рис. 5. Окно входа из Git для Windows. Шрифт у вас может быть другим.</figcaption></figure>
-<p>Нажмите <strong>Sign in with your browser</strong>. Откроется браузер, GitHub спросит, доверяете ли вы программе Git Credential Manager. Подтвердите и вернитесь в Git Bash: отправка уже идёт. Windows запомнит вход, второй раз окно не появится.</p>
-<p>Пароль от сайта в командной строке вводить не нужно, GitHub его там не принимает.</p>
+<h2 id="5-pervyy-push">5. Первый push<a aria-label="Ссылка на раздел" class="hl" href="#5-pervyy-push">#</a></h2>
+<p>Наберите <code>git push -u origin main</code>. В первый раз Git попросит войти:</p>
+<figure><img alt="Рис. 5. Окно входа из Git для Windows. Шрифт у вас может быть другим." decoding="async" height="413" loading="lazy" src="../img/7c7f99e95c23b8.webp" style="max-width:min(100%,385px)" width="525"/><figcaption><b>Рис. 5.</b> Окно входа из Git для Windows. Шрифт у вас может быть другим.</figcaption></figure>
+<p>Нажмите <strong>Sign in with your browser</strong>. Откроется браузер, GitHub спросит, доверяете ли вы программе Git Credential Manager. Подтвердите и вернитесь в Git Bash: отправка уже идёт. Windows запомнит вход, второй раз окно не появится.</p>
+<p>Пароль от сайта в командной строке вводить не нужно, GitHub его там не принимает.</p>
 <div class="code" data-copy="git push -u origin main"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git push -u origin main</span>
 <span class="go">Enumerating objects: 146, done.</span>
 <span class="go">Counting objects: 100% (146/146), done.</span>
@@ -117,31 +118,32 @@ git remote -v"><div class="code-h"><span>Терминал</span><button class="c
 <span class="go">branch 'main' set up to track 'origin/main'.</span></code></pre></div>
 <p>Разберём команду по словам:</p>
 <div class="tw"><table><thead><tr><th>Часть</th><th>Что значит</th></tr></thead><tbody><tr><td><code>push</code></td><td>Отправить коммиты</td></tr><tr><td><code>-u</code></td><td>Запомнить, что ваша <code>main</code> связана с <code>main</code> на GitHub. Нужно один раз, дальше хватит <code>git push</code></td></tr><tr><td><code>origin</code></td><td>Куда отправить</td></tr><tr><td><code>main</code></td><td>Какую ветку</td></tr></tbody></table></div>
-<p>И ответ Git:</p>
+<p>И ответ Git:</p>
 <div class="tw"><table><thead><tr><th>Строка</th><th>Что значит</th></tr></thead><tbody><tr><td><code>Counting objects: 146</code></td><td>Git нашёл всё, чего нет на сервере: коммиты, папки, версии файлов</td></tr><tr><td><code>Compressing objects</code></td><td>Сжимает. Похожие версии файла хранятся как разница между ними</td></tr><tr><td><code>Writing objects … 465.81 KiB</code></td><td>Отправлено 466 килобайт. Это вся история проекта вместе с библиотекой HAL</td></tr><tr><td><code>remote: …</code></td><td>Такие строки пишет сервер, а не ваш компьютер</td></tr><tr><td><code>* [new branch] main -&gt; main</code></td><td>На GitHub появилась ветка <code>main</code></td></tr><tr><td><code>branch 'main' set up to track 'origin/main'</code></td><td>Сработал ключ <code>-u</code></td></tr></tbody></table></div>
-<p>Обновите страницу в браузере. Вместо пустого репозитория там лежат файлы проекта. Посмотрите:</p>
+<p>Обновите страницу в браузере. Вместо пустого репозитория там лежат файлы проекта. Посмотрите:</p>
 <ul><li>
-Над списком файлов стоит последний коммит, а рядом с каждым файлом тот коммит, который его менял.
+Над списком файлов стоит последний коммит, а рядом с каждым файлом тот коммит, который его менял.
 </li><li>
-Число коммитов – это ссылка. За ней та же история, что в <code>git log</code>.
+Число коммитов – это ссылка. За ней та же история, что в <code>git log</code>.
 </li><li>
-Откройте <code>Core/Src/main.c</code>. Кнопка <strong>History</strong> покажет историю одного файла, кнопка <strong>Blame</strong> – автора каждой строки, как <code>git blame</code> из главы 2.
+Откройте <code>Core/Src/main.c</code>. Кнопка <strong>History</strong> покажет историю одного файла, кнопка <strong>Blame</strong> – автора каждой строки, как <code>git blame</code> из урока <a href="../m02/2.html">2.2</a>.
 </li></ul>
-<figure id="p-f858953a"><img alt="Рис. 6. Щелчок по числу коммитов открывает историю. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="442" loading="lazy" src="../img/f858953abe5ed4.webp" style="max-width:min(100%,634px)" width="1376"/><figcaption>Рис. 6. Щелчок по числу коммитов открывает историю. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
-<aside class="co co-warn"><p><strong>На общем компьютере после работы удалите свой вход:</strong> <code>git credential-manager github logout vash-login</code>. Иначе следующий человек сможет отправлять коммиты в ваши проекты. Вход хранится в «Диспетчере учётных данных» Windows, в строке <code>git:https://github.com</code>.</p></aside>
+<figure id="p-f858953a"><img alt="Рис. 6. Щелчок по числу коммитов открывает историю. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="442" loading="lazy" src="../img/f858953abe5ed4.webp" style="max-width:min(100%,634px)" width="1376"/><figcaption><b>Рис. 6.</b> Щелчок по числу коммитов открывает историю. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
+<aside class="co co-warn"><p><strong>На общем компьютере после работы удалите свой вход:</strong> <code>git credential-manager github logout vash-login</code>. Иначе следующий человек сможет отправлять коммиты в ваши проекты. Вход хранится в «Диспетчере учётных данных» Windows, в строке <code>git:https://github.com</code>.</p></aside>
 <span id="b-s36"></span>
-<h2 id="3-6-chto-takoe-origin-main">3.6 Что такое origin/main<a aria-label="Ссылка на раздел" class="hl" href="#3-6-chto-takoe-origin-main">#</a></h2>
-<p>После push в вашем репозитории две метки: <code>main</code> и <code>origin/main</code>. Первая – ваша ветка. Вторая – закладка: где была ветка <code>main</code> на GitHub, когда Git связывался с сервером в последний раз.</p>
-<figure><img alt="Рис. 7. Закладка origin/main сдвигается только при связи с сервером." decoding="async" height="900" loading="lazy" src="../img/b6a00a319e4ae9.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption>Рис. 7. Закладка origin/main сдвигается только при связи с сервером.</figcaption></figure>
-<p>Закладка сама не обновляется. Git выходит в интернет, только когда вы даёте команду <code>push</code>, <code>fetch</code> или <code>pull</code>. Поэтому <code>git status</code> сравнивает вашу ветку не с сайтом, а с закладкой:</p>
-<div class="tw"><table><thead><tr><th>Ответ <code>git status</code></th><th>Что значит</th><th>Что делать</th></tr></thead><tbody><tr><td><code>up to date with 'origin/main'</code></td><td>Совпадает с закладкой. На сайте уже может быть новое</td><td>Проверить: <code>git fetch</code></td></tr><tr><td><code>ahead … by 1 commit</code></td><td>У вас есть неотправленный коммит</td><td><code>git push</code></td></tr><tr><td><code>behind … by 1 commit</code></td><td>На GitHub есть новое</td><td><code>git pull</code></td></tr><tr><td><code>have diverged</code></td><td>Новое есть и у вас, и на GitHub</td><td><code>git pull</code>, разбор в разделе 3.11</td></tr></tbody></table></div>
+<h2 id="6-chto-takoe-origin-main">6. Что такое origin/main<a aria-label="Ссылка на раздел" class="hl" href="#6-chto-takoe-origin-main">#</a></h2>
+<p>После push в вашем репозитории две метки: <code>main</code> и <code>origin/main</code>. Первая – ваша ветка. Вторая – закладка: где была ветка <code>main</code> на GitHub, когда Git связывался с сервером в последний раз.</p>
+<figure><img alt="Рис. 7. Закладка origin/main сдвигается только при связи с сервером." decoding="async" height="900" loading="lazy" src="../img/b6a00a319e4ae9.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption><b>Рис. 7.</b> Закладка origin/main сдвигается только при связи с сервером.</figcaption></figure>
+<p>Закладка сама не обновляется. Git выходит в интернет, только когда вы даёте команду <code>push</code>, <code>fetch</code> или <code>pull</code>. Поэтому <code>git status</code> сравнивает вашу ветку не с сайтом, а с закладкой:</p>
+<div class="tw"><table><thead><tr><th>Ответ <code>git status</code></th><th>Что значит</th><th>Что делать</th></tr></thead><tbody><tr><td><code>up to date with 'origin/main'</code></td><td>Совпадает с закладкой. На сайте уже может быть новое</td><td>Проверить: <code>git fetch</code></td></tr><tr><td><code>ahead … by 1 commit</code></td><td>У вас есть неотправленный коммит</td><td><code>git push</code></td></tr><tr><td><code>behind … by 1 commit</code></td><td>На GitHub есть новое</td><td><code>git pull</code></td></tr><tr><td><code>have diverged</code></td><td>Новое есть и у вас, и на GitHub</td><td><code>git pull</code>, разбор в разделе 11</td></tr></tbody></table></div>
+<aside class="co co-note"><p><strong>Здесь удобно прерваться.</strong> Проект уже на GitHub. Дальше – описание, лицензия и второй компьютер.</p></aside>
 <span id="b-s37"></span>
-<h2 id="3-7-readme-opisanie-proekta">3.7 README: описание проекта<a aria-label="Ссылка на раздел" class="hl" href="#3-7-readme-opisanie-proekta">#</a></h2>
-<p>GitHub показывает файл <code>README.md</code> прямо под списком файлов. Это первое, что увидит посторонний человек. Вам он тоже пригодится: через полгода трудно вспомнить, к каким ножкам был подключён датчик и на какой скорости работал терминал.</p>
-<p>Файл пишут на <strong>Markdown</strong>. Это обычный текст с простыми значками:</p>
+<h2 id="7-readme-opisanie-proekta">7. README: описание проекта<a aria-label="Ссылка на раздел" class="hl" href="#7-readme-opisanie-proekta">#</a></h2>
+<p>GitHub показывает файл <code>README.md</code> прямо под списком файлов. Это первое, что увидит посторонний человек. Вам он тоже пригодится: через полгода трудно вспомнить, к каким ножкам был подключён датчик и на какой скорости работал терминал.</p>
+<p>Файл пишут на <strong>Markdown</strong>. Это обычный текст с простыми значками:</p>
 <div class="tw"><table><thead><tr><th>Пишем</th><th>Получаем</th></tr></thead><tbody><tr><td><code># Название</code>, <code>## Раздел</code></td><td>Заголовки</td></tr><tr><td><code>**важно**</code></td><td><strong>важно</strong></td></tr><tr><td><code>`main.c`</code></td><td><code>main.c</code></td></tr><tr><td><code>- пункт</code> или <code>1. пункт</code></td><td>Список</td></tr><tr><td><code>[текст](https://адрес)</code></td><td>Ссылка</td></tr><tr><td><code>![схема](docs/shema.png)</code></td><td>Картинка, которая лежит в репозитории</td></tr><tr><td><code>- [x] готово</code></td><td>Галочка</td></tr><tr><td><code>| PA5 | светодиод |</code></td><td>Строка таблицы</td></tr><tr><td><code>```c</code> и <code>```</code> на отдельных строках</td><td>Блок кода с подсветкой языка C</td></tr></tbody></table></div>
-<p>Создайте в папке проекта файл <code>README.md</code> в Блокноте или в CubeIDE:</p>
-<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code># blink_f446
+<p>Создайте в папке проекта файл <code>README.md</code> в Блокноте или в CubeIDE:</p>
+<div class="code"><div class="code-h"><span>README.md</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code># blink_f446
 
 Учебная прошивка для платы NUCLEO-F446RE. Мигает светодиодом LD2 и пишет в терминал дату сборки и частоту ядра.
 
@@ -177,11 +179,11 @@ git remote -v"><div class="code-h"><span>Терминал</span><button class="c
 
 Мой код: MIT, текст в файле `LICENSE`. В папке `Drivers` лежат библиотеки ST и Arm, у них свои лицензии.</code></pre></div>
 <p>GitHub оформит его так:</p>
-<figure><img alt="Рис. 8. Тот же текст после оформления. Собрано из этого файла со стилями GitHub." decoding="async" height="1658" loading="lazy" src="../img/bfc0152be85e2f.webp" style="max-width:min(100%,521px)" width="1312"/><figcaption>Рис. 8. Тот же текст после оформления. Собрано из этого файла со стилями GitHub.</figcaption></figure>
-<p>Для прошивки в README нужны: плата и микросхема, таблица выводов, порядок сборки, настройки терминала, честный список того, что работает и что не проверено.</p>
-<h3 id="kak-eto-sdelano-v-nastoyaschem-proekte">Как это сделано в настоящем проекте<a aria-label="Ссылка на раздел" class="hl" href="#kak-eto-sdelano-v-nastoyaschem-proekte">#</a></h3>
-<figure id="p-7d6144cc"><img alt="Рис. 9. Начало README проекта MaJerle/stm32-usart-uart-dma-rx-tx. Автор Tilen Majerle, лицензия MIT." decoding="async" height="946" loading="lazy" src="../img/7d6144ccae5209.webp" style="max-width:min(100%,612px)" width="1440"/><figcaption>Рис. 9. Начало README проекта MaJerle/stm32-usart-uart-dma-rx-tx. Автор Tilen Majerle, лицензия MIT.</figcaption></figure>
-<p>Это <a href="https://github.com/MaJerle/stm32-usart-uart-dma-rx-tx" rel="noopener noreferrer" target="_blank">примеры приёма по UART через DMA</a>, их развивают с 2018 года. Порядок такой: о чём проект, как скачать, какие программы поставить, чем открыть. Теория идёт ниже. Человек сначала запускает пример и только потом читает подробности.</p>
+<figure><img alt="Рис. 8. Тот же текст после оформления. Собрано из этого файла со стилями GitHub." decoding="async" height="1658" loading="lazy" src="../img/bfc0152be85e2f.webp" style="max-width:min(100%,521px)" width="1312"/><figcaption><b>Рис. 8.</b> Тот же текст после оформления. Собрано из этого файла со стилями GitHub.</figcaption></figure>
+<p>Для прошивки в README нужны: плата и микросхема, таблица выводов, порядок сборки, настройки терминала, честный список того, что работает и что не проверено.</p>
+<h3 id="kak-eto-sdelano-v-nastoyaschem-proekte">Как это сделано в настоящем проекте<a aria-label="Ссылка на раздел" class="hl" href="#kak-eto-sdelano-v-nastoyaschem-proekte">#</a></h3>
+<figure id="p-7d6144cc"><img alt="Рис. 9. Начало README проекта MaJerle/stm32-usart-uart-dma-rx-tx. Автор Tilen Majerle, лицензия MIT." decoding="async" height="946" loading="lazy" src="../img/7d6144ccae5209.webp" style="max-width:min(100%,612px)" width="1440"/><figcaption><b>Рис. 9.</b> Начало README проекта MaJerle/stm32-usart-uart-dma-rx-tx. Автор Tilen Majerle, лицензия MIT.</figcaption></figure>
+<p>Это <a href="https://github.com/MaJerle/stm32-usart-uart-dma-rx-tx" rel="noopener noreferrer" target="_blank">примеры приёма по UART через DMA</a>, их развивают с 2018 года. Порядок такой: о чём проект, как скачать, какие программы поставить, чем открыть. Теория идёт ниже. Человек сначала запускает пример и только потом читает подробности.</p>
 <h3 id="otpravlyaem">Отправляем<a aria-label="Ссылка на раздел" class="hl" href="#otpravlyaem">#</a></h3>
 <div class="code" data-copy='git add README.md
 git commit -m "Добавлен README"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git add README.md</span>
@@ -189,7 +191,7 @@ git commit -m "Добавлен README"'><div class="code-h"><span>Термин�
 <span class="go">[main 73117e6] Добавлен README</span>
 <span class="go"> 1 file changed, 35 insertions(+)</span>
 <span class="go"> create mode 100644 README.md</span></code></pre></div>
-<p>Коммит есть, но пока только у вас. Git об этом напоминает:</p>
+<p>Коммит есть, но пока только у вас. Git об этом напоминает:</p>
 <div class="code" data-copy="git status"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git status</span>
 <span class="go">On branch main</span>
 <span class="go">Your branch is ahead of 'origin/main' by 1 commit.</span>
@@ -200,7 +202,7 @@ git commit -m "Добавлен README"'><div class="code-h"><span>Термин�
 <span class="go">73117e6 (HEAD -&gt; main) Добавлен README</span>
 <span class="go">6220421 (origin/main) CubeMX: LD2 горит при запуске, UART_Print перенесена в USER CODE 4</span>
 <span class="go">d930720 UART: вывод строк через функцию UART_Print</span></code></pre></div>
-<p>В скобках стоят метки. <code>HEAD -&gt; main</code> – вы здесь. <code>origin/main</code> – здесь GitHub. В главах 1 и 2 мы их в тексте пропускали, а в вашем окне они были всегда. Отправляем, теперь короткой командой:</p>
+<p>В скобках стоят метки. <code>HEAD -&gt; main</code> – вы здесь. <code>origin/main</code> – здесь GitHub. В уроках <a href="../m02/1.html">2.1</a> и <a href="../m02/2.html">2.2</a> мы их в тексте пропускали, а в вашем окне они были всегда. Отправляем, теперь короткой командой:</p>
 <div class="code" data-copy="git push"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git push</span>
 <span class="go">Enumerating objects: 4, done.</span>
 <span class="go">Counting objects: 100% (4/4), done.</span>
@@ -210,25 +212,25 @@ git commit -m "Добавлен README"'><div class="code-h"><span>Термин�
 <span class="go">Total 3 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)</span>
 <span class="go">To https://github.com/vash-login/blink_f446.git</span>
 <span class="go">   6220421..73117e6  main -&gt; main</span></code></pre></div>
-<p>Запись <code>6220421..73117e6</code> значит «было – стало»: ветка на GitHub передвинулась с одного коммита на другой.</p>
+<p>Запись <code>6220421..73117e6</code> значит «было – стало»: ветка на GitHub передвинулась с одного коммита на другой.</p>
 <span id="b-s38"></span>
-<h2 id="3-8-licenziya">3.8 Лицензия<a aria-label="Ссылка на раздел" class="hl" href="#3-8-licenziya">#</a></h2>
-<p>Открытый код не значит «бери и пользуйся». Если в проекте нет лицензии, все права остаются у автора. Другие могут смотреть код, но не могут копировать его и менять. Это касается и вас: чужой код без лицензии нельзя просто вставить в свою прошивку.</p>
-<div class="tw"><table><thead><tr><th>Лицензия</th><th>Смысл простыми словами</th><th>Где встретится в мире STM32</th></tr></thead><tbody><tr><td>MIT</td><td>Делайте что хотите, но сохраните имя автора и текст лицензии</td><td>FreeRTOS, примеры MaJerle</td></tr><tr><td>BSD-3-Clause</td><td>То же и ещё: нельзя рекламировать своё изделие именем автора</td><td>HAL от ST</td></tr><tr><td>Apache-2.0</td><td>Похоже на MIT, плюс разрешение на патенты автора</td><td>CMSIS, Zephyr</td></tr><tr><td>LGPL-3.0</td><td>Изменения самой библиотеки нужно открывать</td><td>libopencm3</td></tr><tr><td>GPL-3.0</td><td>Раздаёте прошивку – откройте весь её код</td><td>Marlin, Betaflight</td></tr></tbody></table></div>
-<p>Это пересказ для ориентира, а не юридический совет. Полные тексты и сравнение есть на <a href="https://choosealicense.com" rel="noopener noreferrer" target="_blank">choosealicense.com</a>. Для учебного проекта подойдёт MIT.</p>
-<p>Добавим лицензию прямо на сайте. Заодно увидим, как в проекте появляется коммит, которого нет на вашем компьютере.</p>
+<h2 id="8-licenziya">8. Лицензия<a aria-label="Ссылка на раздел" class="hl" href="#8-licenziya">#</a></h2>
+<p>Открытый код не значит «бери и пользуйся». Если в проекте нет лицензии, все права остаются у автора. Другие могут смотреть код, но не могут копировать его и менять. Это касается и вас: чужой код без лицензии нельзя просто вставить в свою прошивку.</p>
+<div class="tw"><table><thead><tr><th>Лицензия</th><th>Смысл простыми словами</th><th>Где встретится в мире STM32</th></tr></thead><tbody><tr><td>MIT</td><td>Делайте что хотите, но сохраните имя автора и текст лицензии</td><td>FreeRTOS, примеры MaJerle</td></tr><tr><td>BSD-3-Clause</td><td>То же и ещё: нельзя рекламировать своё изделие именем автора</td><td>HAL от ST</td></tr><tr><td>Apache-2.0</td><td>Похоже на MIT, плюс разрешение на патенты автора</td><td>CMSIS, Zephyr</td></tr><tr><td>LGPL-3.0</td><td>Изменения самой библиотеки нужно открывать</td><td>libopencm3</td></tr><tr><td>GPL-3.0</td><td>Раздаёте прошивку – откройте весь её код</td><td>Marlin, Betaflight</td></tr></tbody></table></div>
+<p>Это пересказ для ориентира, а не юридический совет. Полные тексты и сравнение есть на <a href="https://choosealicense.com" rel="noopener noreferrer" target="_blank">choosealicense.com</a>. Для учебного проекта подойдёт MIT.</p>
+<p>Добавим лицензию прямо на сайте. Заодно увидим, как в проекте появляется коммит, которого нет на вашем компьютере.</p>
 <ol><li>
 На странице проекта нажмите <strong>Add file &gt; Create new file</strong>.
 </li><li>
-В поле имени напишите <code>LICENSE</code>. Появится кнопка <strong>Choose a license template</strong>.
+В поле имени напишите <code>LICENSE</code>. Появится кнопка <strong>Choose a license template</strong>.
 </li><li>
-Выберите <strong>MIT License</strong>, проверьте год и имя, нажмите <strong>Review and submit</strong>.
+Выберите <strong>MIT License</strong>, проверьте год и имя, нажмите <strong>Review and submit</strong>.
 </li><li>
-Нажмите <strong>Commit changes</strong>, оставьте <strong>Commit directly to the main branch</strong> и подтвердите.
+Нажмите <strong>Commit changes</strong>, оставьте <strong>Commit directly to the main branch</strong> и подтвердите.
 </li></ol>
-<figure id="p-97c7888c"><img alt="Рис. 10. Кнопка с шаблонами появляется, когда файл называется LICENSE. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="318" loading="lazy" src="../img/97c7888c414624.webp" style="max-width:min(100%,453px)" width="912"/><figcaption>Рис. 10. Кнопка с шаблонами появляется, когда файл называется LICENSE. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
+<figure id="p-97c7888c"><img alt="Рис. 10. Кнопка с шаблонами появляется, когда файл называется LICENSE. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="318" loading="lazy" src="../img/97c7888c414624.webp" style="max-width:min(100%,453px)" width="912"/><figcaption><b>Рис. 10.</b> Кнопка с шаблонами появляется, когда файл называется LICENSE. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
 <span id="b-s39"></span>
-<h2 id="3-9-zabiraem-izmeneniya-fetch-i-pull">3.9 Забираем изменения: fetch и pull<a aria-label="Ссылка на раздел" class="hl" href="#3-9-zabiraem-izmeneniya-fetch-i-pull">#</a></h2>
+<h2 id="9-zabiraem-izmeneniya-fetch-i-pull">9. Забираем изменения: fetch и pull<a aria-label="Ссылка на раздел" class="hl" href="#9-zabiraem-izmeneniya-fetch-i-pull">#</a></h2>
 <p>На GitHub стало на один коммит больше. Ваш Git об этом ещё не знает:</p>
 <div class="code" data-copy="git status"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git status</span>
 <span class="go">On branch main</span>
@@ -255,7 +257,7 @@ git commit -m "Добавлен README"'><div class="code-h"><span>Термин�
 <div class="code" data-copy="git diff --stat main origin/main"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff --stat main origin/main</span>
 <span class="go"> LICENSE | 21 +++++++++++++++++++++</span>
 <span class="go"> 1 file changed, 21 insertions(+)</span></code></pre></div>
-<p>Запись <code>A..B</code> читается так: «что есть в B, но чего нет в A». Значит, <code>main..origin/main</code> покажет новое на GitHub, а <code>origin/main..main</code> покажет ваши неотправленные коммиты.</p>
+<p>Запись <code>A..B</code> читается так: «что есть в B, но чего нет в A». Значит, <code>main..origin/main</code> покажет новое на GitHub, а <code>origin/main..main</code> покажет ваши неотправленные коммиты.</p>
 <p>Всё понятно, забираем:</p>
 <div class="code" data-copy="git pull"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git pull</span>
 <span class="go">Updating 73117e6..c9de4f2</span>
@@ -263,22 +265,22 @@ git commit -m "Добавлен README"'><div class="code-h"><span>Термин�
 <span class="go"> LICENSE | 21 +++++++++++++++++++++</span>
 <span class="go"> 1 file changed, 21 insertions(+)</span>
 <span class="go"> create mode 100644 LICENSE</span></code></pre></div>
-<p><strong>Fast-forward</strong> значит «перемотка вперёд». Своих новых коммитов у вас не было, поэтому Git просто передвинул вашу <code>main</code> вперёд, и файл <code>LICENSE</code> появился в папке.</p>
-<figure><img alt="Рис. 11. fetch скачивает, merge добавляет в вашу ветку, pull делает и то и другое." decoding="async" height="705" loading="lazy" src="../img/4ba370e769b930.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption>Рис. 11. fetch скачивает, merge добавляет в вашу ветку, pull делает и то и другое.</figcaption></figure>
+<p><strong>Fast-forward</strong> значит «перемотка вперёд». Своих новых коммитов у вас не было, поэтому Git просто передвинул вашу <code>main</code> вперёд, и файл <code>LICENSE</code> появился в папке.</p>
+<figure><img alt="Рис. 11. fetch скачивает, merge добавляет в вашу ветку, pull делает и то и другое." decoding="async" height="705" loading="lazy" src="../img/4ba370e769b930.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption><b>Рис. 11.</b> fetch скачивает, merge добавляет в вашу ветку, pull делает и то и другое.</figcaption></figure>
 <p>Обычно пользуются сразу <code>git pull</code>. <code>git fetch</code> нужен, когда хочется сначала посмотреть.</p>
-<aside class="co co-note"><p><strong>Перед </strong><code><strong>git pull</strong></code><strong> сделайте коммит.</strong> Если вы изменили файл и не закоммитили, а на GitHub изменился тот же файл, Git остановится, чтобы не стереть вашу правку:</p></aside>
+<aside class="co co-note"><p><strong>Перед </strong><code><strong>git pull</strong></code><strong> сделайте коммит.</strong> Если вы изменили файл и не закоммитили, а на GitHub изменился тот же файл, Git остановится, чтобы не стереть вашу правку:</p></aside>
 <div class="code" data-copy="git pull"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git pull</span>
 <span class="go">error: Your local changes to the following files would be overwritten by merge:</span>
 <span class="go">        README.md</span>
 <span class="go">Please commit your changes or stash them before you merge.</span>
 <span class="go">Aborting</span>
 <span class="go">Updating 59f64d8..624b972</span></code></pre></div>
-<aside class="co co-note"><p>Сделайте коммит или отложите правку через <code>git stash push</code> (глава 2) и повторите.</p></aside>
+<aside class="co co-note"><p>Сделайте коммит или отложите правку через <code>git stash push</code> (урок <a href="../m02/2.html">2.2</a>) и повторите.</p></aside>
 <span id="b-s310"></span>
-<h2 id="3-10-vtoroy-kompyuter-clone">3.10 Второй компьютер: clone<a aria-label="Ссылка на раздел" class="hl" href="#3-10-vtoroy-kompyuter-clone">#</a></h2>
-<p>На компьютере в лаборатории проекта ещё нет. Поставьте там Git, укажите имя и почту, как в главе 1. Адрес проекта берут со страницы на GitHub, под зелёной кнопкой <strong>Code</strong>:</p>
-<figure id="p-ba40a9ac"><img alt="Рис. 12. Кнопка Code показывает адрес для git clone. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="886" loading="lazy" src="../img/ba40a9acbb0869.webp" style="max-width:min(100%,544px)" width="1280"/><figcaption>Рис. 12. Кнопка Code показывает адрес для git clone. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
-<p>В Git Bash перейдите в <code>D:\STM32</code> и скачайте проект:</p>
+<h2 id="10-vtoroy-kompyuter-clone">10. Второй компьютер: clone<a aria-label="Ссылка на раздел" class="hl" href="#10-vtoroy-kompyuter-clone">#</a></h2>
+<p>На компьютере в лаборатории проекта ещё нет. Поставьте там Git, укажите имя и почту, как в уроке <a href="../m02/1.html">2.1</a>. Адрес проекта берут со страницы на GitHub, под зелёной кнопкой <strong>Code</strong>:</p>
+<figure id="p-ba40a9ac"><img alt="Рис. 12. Кнопка Code показывает адрес для git clone. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="886" loading="lazy" src="../img/ba40a9acbb0869.webp" style="max-width:min(100%,544px)" width="1280"/><figcaption><b>Рис. 12.</b> Кнопка Code показывает адрес для git clone. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
+<p>В Git Bash перейдите в <code>D:\STM32</code> и скачайте проект:</p>
 <div class="code" data-copy="git clone https://github.com/vash-login/blink_f446.git"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git clone https://github.com/vash-login/blink_f446.git</span>
 <span class="go">Cloning into 'blink_f446'...</span>
 <span class="go">remote: Enumerating objects: 152, done.</span>
@@ -287,7 +289,7 @@ git commit -m "Добавлен README"'><div class="code-h"><span>Термин�
 <span class="go">remote: Total 152 (delta 45), reused 145 (delta 43), pack-reused 0 (from 0)</span>
 <span class="go">Receiving objects: 100% (152/152), 467.67 KiB | 12.64 MiB/s, done.</span>
 <span class="go">Resolving deltas: 100% (45/45), done.</span></code></pre></div>
-<p>Git создал папку, скачал всю историю и сам настроил <code>origin</code>:</p>
+<p>Git создал папку, скачал всю историю и сам настроил <code>origin</code>:</p>
 <div class="code" data-copy="ls -a
 git log --oneline -4
 git remote -v"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">ls -a</span>
@@ -314,7 +316,7 @@ git remote -v"><div class="code-h"><span>Терминал</span><button class="c
 <span class="go">origin        https://github.com/vash-login/blink_f446.git (push)</span></code></pre></div>
 <p>Папки <code>Debug</code> здесь нет: она записана в <code>.gitignore</code>. Её создаст сборка.</p>
 <h3 id="proverka-klonom">Проверка клоном<a aria-label="Ссылка на раздел" class="hl" href="#proverka-klonom">#</a></h3>
-<p>Всё ли нужное попало в репозиторий? Проверить можно только одним способом: собрать проект из свежей копии.</p>
+<p>Всё ли нужное попало в репозиторий? Проверить можно только одним способом: собрать проект из свежей копии.</p>
 <div class="code" data-copy="cmake --preset Debug
 cmake --build --preset Debug"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">cmake --preset Debug</span>
 <span class="go">… (ещё 14 строк)</span>
@@ -329,28 +331,28 @@ cmake --build --preset Debug"><div class="code-h"><span>Терминал</span><
 <span class="go">             ROM:       13860 B       512 KB      2.64%</span>
 <span class="go">   text           data            bss            dec            hex        filename</span>
 <span class="go">  13708             92           1972          15772           3d9c        D:/STM32/blink_f446/build/Debug/blink_f446.elf</span></code></pre></div>
-<p>Собралось. Значит, в репозитории есть и исходники, и библиотека, и скрипт компоновщика, и настройки сборки.</p>
-<p>А вот как выглядит забытый <code>git add</code>. Автор добавил файл <code>leds.h</code>, у него всё собирается, потому что файл лежит на диске. Два вопросительных знака он не заметил:</p>
+<p>Собралось. Значит, в репозитории есть и исходники, и библиотека, и скрипт компоновщика, и настройки сборки.</p>
+<p>А вот как выглядит забытый <code>git add</code>. Автор добавил файл <code>leds.h</code>, у него всё собирается, потому что файл лежит на диске. Два вопросительных знака он не заметил:</p>
 <div class="code" data-copy="git status --short"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git status --short</span>
 <span class="go">?? Core/Inc/leds.h</span></code></pre></div>
-<p>В свежей копии этого файла нет:</p>
+<p>В свежей копии этого файла нет:</p>
 <div class="code" data-copy="cmake --build --preset Debug"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">cmake --build --preset Debug</span>
 <span class="go">…</span>
 <span class="go">Core/Src/main.c:26:10: fatal error: leds.h: No such file or directory</span>
 <span class="go">   26 | #include "leds.h"</span>
 <span class="go">      |          ^~~~~~~~</span>
 <span class="go">compilation terminated.</span></code></pre></div>
-<p>Делайте такую проверку перед сдачей работы: скачайте проект в папку <code>D:\STM32\proverka</code>, соберите, потом удалите её.</p>
-<h3 id="otkryvaem-v-cubeide">Открываем в CubeIDE<a aria-label="Ссылка на раздел" class="hl" href="#otkryvaem-v-cubeide">#</a></h3>
+<p>Делайте такую проверку перед сдачей работы: скачайте проект в папку <code>D:\STM32\proverka</code>, соберите, потом удалите её.</p>
+<h3 id="otkryvaem-v-cubeide">Открываем в CubeIDE<a aria-label="Ссылка на раздел" class="hl" href="#otkryvaem-v-cubeide">#</a></h3>
 <p>Наш проект собирается через CMake. Порядок из <a href="https://www.st.com/resource/en/application_note/an5952-how-to-use-cmake-in-stm32cubeide-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">документа ST AN5952</a> для CubeIDE 2.x:</p>
 <ol><li>
 <strong>File &gt; STM32 Project Create/Import</strong>, раздел <strong>Import STM32 Project</strong>, пункт <strong>STM32 CMake Project</strong>, <strong>Next</strong>.
 </li><li>
-Введите имя, снимите галочку <strong>Use default location</strong> и через <strong>Browse</strong> укажите папку <code>D:\STM32\blink_f446</code>. <strong>Next</strong>.
+Введите имя, снимите галочку <strong>Use default location</strong> и через <strong>Browse</strong> укажите папку <code>D:\STM32\blink_f446</code>. <strong>Next</strong>.
 </li><li>
-Выберите микросхему STM32F446RETx и нажмите <strong>Finish</strong>.
+Выберите микросхему STM32F446RETx и нажмите <strong>Finish</strong>.
 </li></ol>
-<p>Рабочее пространство (workspace) CubeIDE должно лежать в другой папке. Обычный проект CubeIDE, где есть файлы <code>.project</code> и <code>.cproject</code>, открывают иначе: <strong>File &gt; Import &gt; General &gt; Existing Projects into Workspace</strong>.</p>
+<p>Рабочее пространство (workspace) CubeIDE должно лежать в другой папке. Обычный проект CubeIDE, где есть файлы <code>.project</code> и <code>.cproject</code>, открывают иначе: <strong>File &gt; Import &gt; General &gt; Existing Projects into Workspace</strong>.</p>
 <h3 id="chuzhie-proekty">Чужие проекты<a aria-label="Ссылка на раздел" class="hl" href="#chuzhie-proekty">#</a></h3>
 <p>Так же скачивают любой открытый проект, вход для этого не нужен. Настоящий пример:</p>
 <div class="code" data-copy="git clone https://github.com/MaJerle/stm32-usart-uart-dma-rx-tx.git"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git clone https://github.com/MaJerle/stm32-usart-uart-dma-rx-tx.git</span>
@@ -361,12 +363,13 @@ cmake --build --preset Debug"><div class="code-h"><span>Терминал</span><
 <span class="go">remote: Total 7597 (delta 53), reused 48 (delta 39), pack-reused 7491 (from 2)</span>
 <span class="go">Receiving objects: 100% (7597/7597), 22.13 MiB | 22.29 MiB/s, done.</span>
 <span class="go">Resolving deltas: 100% (5752/5752), done.</span></code></pre></div>
-<p>Если история не нужна, добавьте <code>--depth 1</code>: скачается только последняя версия. Библиотека libopencm3 с историей из 3130 коммитов занимает 8,8 МБ, а с ключом <code>--depth 1</code> всего 1,6 МБ (измерено 23.12.2026).</p>
+<p>Если история не нужна, добавьте <code>--depth 1</code>: скачается только последняя версия. Библиотека libopencm3 с историей из 3130 коммитов занимает 8,8 МБ, а с ключом <code>--depth 1</code> всего 1,6 МБ (измерено 23.12.2026).</p>
+<aside class="co co-note"><p><strong>Здесь удобно прерваться.</strong> Вы умеете отправлять и забирать. Дальше – что делать, когда GitHub отказал.</p></aside>
 <span id="b-s311"></span>
-<h2 id="3-11-push-otklonen">3.11 Push отклонён<a aria-label="Ссылка на раздел" class="hl" href="#3-11-push-otklonen">#</a></h2>
-<p>С этим столкнётся каждый, кто работает на двух компьютерах или вдвоём. Разберём на живом примере.</p>
-<h3 id="v-laboratorii">В лаборатории<a aria-label="Ссылка на раздел" class="hl" href="#v-laboratorii">#</a></h3>
-<p>Вечером в лаборатории вы дописали в прошивку полезную вещь: при запуске она сообщает, <strong>почему</strong> перезапустился контроллер.</p>
+<h2 id="11-push-otklonen">11. Push отклонён<a aria-label="Ссылка на раздел" class="hl" href="#11-push-otklonen">#</a></h2>
+<p>С этим столкнётся каждый, кто работает на двух компьютерах или вдвоём. Разберём на живом примере.</p>
+<h3 id="v-laboratorii">В лаборатории<a aria-label="Ссылка на раздел" class="hl" href="#v-laboratorii">#</a></h3>
+<p>Вечером в лаборатории вы дописали в прошивку полезную вещь: при запуске она сообщает, <strong>почему</strong> перезапустился контроллер.</p>
 <div class="code" data-copy="git diff"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff</span>
 <span class="go">diff --git a/Core/Src/main.c b/Core/Src/main.c</span>
 <span class="go">index 1139561..6f9e09f 100644</span>
@@ -419,14 +422,14 @@ cmake --build --preset Debug"><div class="code-h"><span>Терминал</span><
 <span class="go"> /* USER CODE END 4 */</span>
 <span class="go"></span>
 <span class="go"> /**</span></code></pre></div>
-<aside class="co co-why"><p><strong>Зачем прошивке знать причину перезапуска.</strong> Плата «иногда сама перезагружается» – частая и неприятная жалоба. Микроконтроллер помнит причину в регистре <code>RCC_CSR</code>: включили питание, нажали RESET, сработал сторожевой таймер (watchdog), программа перезапустила себя сама. Одна строка в терминале сразу сужает поиск. Прочитанные флаги надо сбросить, иначе они доживут до следующего перезапуска и запутают вас.</p></aside>
-<p>Вот что прошивка пишет в терминал после включения питания и после срабатывания сторожевого таймера:</p>
-<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>SYSCLK 84000000 Hz
+<aside class="co co-why"><p><strong>Зачем прошивке знать причину перезапуска.</strong> Плата «иногда сама перезагружается» – частая и неприятная жалоба. Микроконтроллер помнит причину в регистре <code>RCC_CSR</code>: включили питание, нажали RESET, сработал сторожевой таймер (watchdog), программа перезапустила себя сама. Одна строка в терминале сразу сужает поиск. Прочитанные флаги надо сбросить, иначе они доживут до следующего перезапуска и запутают вас.</p></aside>
+<p>Вот что прошивка пишет в терминал после включения питания и после срабатывания сторожевого таймера:</p>
+<div class="code out"><div class="code-h"><span>Терминал PuTTY</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>SYSCLK 84000000 Hz
 Reset: power on
 
 SYSCLK 84000000 Hz
 Reset: watchdog</code></pre></div>
-<p>Вы сделали коммит и отправили его:</p>
+<p>Вы сделали коммит и отправили его:</p>
 <div class="code" data-copy="git push"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git push</span>
 <span class="go">Enumerating objects: 9, done.</span>
 <span class="go">Counting objects: 100% (9/9), done.</span>
@@ -437,7 +440,7 @@ Reset: watchdog</code></pre></div>
 <span class="go">To https://github.com/vash-login/blink_f446.git</span>
 <span class="go">   c9de4f2..59f64d8  main -&gt; main</span></code></pre></div>
 <h3 id="doma">Дома<a aria-label="Ссылка на раздел" class="hl" href="#doma">#</a></h3>
-<p>Дома вы забыли сделать <code>git pull</code> и сразу дописали в README раздел про терминал:</p>
+<p>Дома вы забыли сделать <code>git pull</code> и сразу дописали в README раздел про терминал:</p>
 <div class="code" data-copy='git commit -am "README: настройки терминала"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -am "README: настройки терминала"</span>
 <span class="go">[main 8141dcd] README: настройки терминала</span>
 <span class="go"> 1 file changed, 9 insertions(+)</span></code></pre></div>
@@ -450,14 +453,14 @@ Reset: watchdog</code></pre></div>
 <span class="go">hint: the same ref. If you want to integrate the remote changes, use</span>
 <span class="go">hint: 'git pull' before pushing again.</span>
 <span class="go">hint: See the 'Note about fast-forwards' in 'git push --help' for details.</span></code></pre></div>
-<p>Слово <code>rejected</code> пугает, но ничего не сломалось. Git говорит: на GitHub есть работа, которой нет у вас. Если принять ваш push, коммит из лаборатории пропадёт. Поэтому сервер отказал.</p>
-<figure><img alt="Рис. 13. Две правки выросли из одного коммита. Pull соединяет их." decoding="async" height="960" loading="lazy" src="../img/15d6bdb0b6643e.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption>Рис. 13. Две правки выросли из одного коммита. Pull соединяет их.</figcaption></figure>
-<p>Лечение написано в подсказке: сначала <code>git pull</code>.</p>
+<p>Слово <code>rejected</code> пугает, но ничего не сломалось. Git говорит: на GitHub есть работа, которой нет у вас. Если принять ваш push, коммит из лаборатории пропадёт. Поэтому сервер отказал.</p>
+<figure><img alt="Рис. 13. Две правки выросли из одного коммита. Pull соединяет их." decoding="async" height="960" loading="lazy" src="../img/15d6bdb0b6643e.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption><b>Рис. 13.</b> Две правки выросли из одного коммита. Pull соединяет их.</figcaption></figure>
+<p>Лечение написано в подсказке: сначала <code>git pull</code>.</p>
 <div class="code" data-copy="git pull"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git pull</span>
 <span class="go">Merge made by the 'ort' strategy.</span>
 <span class="go"> Core/Src/main.c | 26 ++++++++++++++++++++++++++</span>
 <span class="go"> 1 file changed, 26 insertions(+)</span></code></pre></div>
-<p>Перед этим откроется Блокнот с готовым сообщением <code>Merge branch 'main' of …</code>. Ничего не меняйте, закройте его. Git создал <strong>коммит слияния</strong>. У него два родителя, поэтому в истории видна развилка:</p>
+<p>Перед этим откроется Блокнот с готовым сообщением <code>Merge branch 'main' of …</code>. Ничего не меняйте, закройте его. Git создал <strong>коммит слияния</strong>. У него два родителя, поэтому в истории видна развилка:</p>
 <div class="code" data-copy="git log --oneline --graph -6"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --oneline --graph -6</span>
 <span class="go">*   624b972 (HEAD -&gt; main) Merge branch 'main' of https://github.com/vash-login/blink_f446</span>
 <span class="go">|\</span>
@@ -467,8 +470,8 @@ Reset: watchdog</code></pre></div>
 <span class="go">* c9de4f2 Create LICENSE</span>
 <span class="go">* 73117e6 Добавлен README</span>
 <span class="go">* 6220421 CubeMX: LD2 горит при запуске, UART_Print перенесена в USER CODE 4</span></code></pre></div>
-<figure><img alt="Рис. 14. Та же история в gitk." decoding="async" height="188" loading="lazy" src="../img/3514159ecdf93d.webp" style="max-width:min(100%,725px)" width="1062"/><figcaption>Рис. 14. Та же история в gitk.</figcaption></figure>
-<p>Теперь у вас есть обе правки, и push пройдёт:</p>
+<figure><img alt="Рис. 14. Та же история в gitk." decoding="async" height="188" loading="lazy" src="../img/3514159ecdf93d.webp" style="max-width:min(100%,725px)" width="1062"/><figcaption><b>Рис. 14.</b> Та же история в gitk.</figcaption></figure>
+<p>Теперь у вас есть обе правки, и push пройдёт:</p>
 <div class="code" data-copy="git push"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git push</span>
 <span class="go">Enumerating objects: 9, done.</span>
 <span class="go">Counting objects: 100% (8/8), done.</span>
@@ -478,8 +481,8 @@ Reset: watchdog</code></pre></div>
 <span class="go">Total 5 (delta 3), reused 0 (delta 0), pack-reused 0 (from 0)</span>
 <span class="go">To https://github.com/vash-login/blink_f446.git</span>
 <span class="go">   59f64d8..624b972  main -&gt; main</span></code></pre></div>
-<p>Утром в лаборатории останется набрать <code>git pull</code>, и там тоже будет всё.</p>
-<aside class="co co-warn"><p><strong>Не лечите отказ ключом </strong><code><strong>--force</strong></code><strong>.</strong> В старых ответах на форумах его советуют. Он заставляет сервер принять вашу версию и выбросить чужую:</p></aside>
+<p>Утром в лаборатории останется набрать <code>git pull</code>, и там тоже будет всё.</p>
+<aside class="co co-warn"><p><strong>Не лечите отказ ключом </strong><code><strong>--force</strong></code><strong>.</strong> В старых ответах на форумах его советуют. Он заставляет сервер принять вашу версию и выбросить чужую:</p></aside>
 <div class="code" data-copy="git push --force"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git push --force</span>
 <span class="go">Enumerating objects: 5, done.</span>
 <span class="go">Counting objects: 100% (5/5), done.</span>
@@ -495,13 +498,13 @@ Reset: watchdog</code></pre></div>
 <span class="go">73117e6 Добавлен README</span>
 <span class="go">6220421 CubeMX: LD2 горит при запуске, UART_Print перенесена в USER CODE 4</span></code></pre></div>
 <aside class="co co-warn"><p>Коммита про причину перезапуска на GitHub больше нет. Он уцелел только на том компьютере, где его сделали.</p></aside>
-<aside class="co co-note"><p><strong>Если Git написал CONFLICT,</strong> значит, на двух компьютерах меняли одни и те же строки, и выбрать нужную версию должен человек. Как это делают, показано в главе 4. Отступить без потерь: <code>git merge --abort</code>.</p></aside>
-<p><strong>Распорядок, при котором отказов почти не бывает:</strong> сели работать – <code>git pull</code>, закончили – <code>git commit</code> и <code>git push</code>.</p>
+<aside class="co co-note"><p><strong>Если Git написал CONFLICT,</strong> значит, на двух компьютерах меняли одни и те же строки, и выбрать нужную версию должен человек. Как это делают, показано в уроке <a href="../m02/4.html">2.4</a>. Отступить без потерь: <code>git merge --abort</code>.</p></aside>
+<p><strong>Распорядок, при котором отказов почти не бывает:</strong> сели работать – <code>git pull</code>, закончили – <code>git commit</code> и <code>git push</code>.</p>
 <span id="b-s312"></span>
-<h2 id="3-12-chto-nelzya-vykladyvat">3.12 Что нельзя выкладывать<a aria-label="Ссылка на раздел" class="hl" href="#3-12-chto-nelzya-vykladyvat">#</a></h2>
-<h3 id="paroli-i-klyuchi">Пароли и ключи<a aria-label="Ссылка на раздел" class="hl" href="#paroli-i-klyuchi">#</a></h3>
-<p>Прошивка с Wi-Fi хранит имя сети и пароль. Если написать их в <code>main.c</code> и выложить проект, пароль увидят все. Поэтому его держат в отдельном файле, который Git не замечает. В репозиторий кладут только образец:</p>
-<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* wifi_secrets_example.h</span>
+<h2 id="12-chto-nelzya-vykladyvat">12. Что нельзя выкладывать<a aria-label="Ссылка на раздел" class="hl" href="#12-chto-nelzya-vykladyvat">#</a></h2>
+<h3 id="paroli-i-klyuchi">Пароли и ключи<a aria-label="Ссылка на раздел" class="hl" href="#paroli-i-klyuchi">#</a></h3>
+<p>Прошивка с Wi-Fi хранит имя сети и пароль. Если написать их в <code>main.c</code> и выложить проект, пароль увидят все. Поэтому его держат в отдельном файле, который Git не замечает. В репозиторий кладут только образец:</p>
+<div class="code"><div class="code-h"><span>wifi_<wbr/>secrets_<wbr/>example.h</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* wifi_secrets_example.h</span>
 <span class="y-cm">   Образец. Скопируйте в wifi_secrets.h и впишите свои данные */</span>
 <span class="y-cp">#ifndef WIFI_SECRETS_H</span>
 <span class="y-cp">#define WIFI_SECRETS_H</span>
@@ -510,26 +513,26 @@ Reset: watchdog</code></pre></div>
 <span class="y-cp">#define WIFI_PASSWORD  "parol"</span>
 
 <span class="y-cp">#endif</span></code></pre></div>
-<p>В <code>.gitignore</code> добавьте строку <code>wifi_secrets.h</code>. Проверяем: Git видит образец и не видит настоящий файл.</p>
+<p>В <code>.gitignore</code> добавьте строку <code>wifi_secrets.h</code>. Проверяем: Git видит образец и не видит настоящий файл.</p>
 <div class="code" data-copy="git status --short"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git status --short</span>
 <span class="go"> M .gitignore</span>
 <span class="go">?? Core/Inc/wifi_secrets_example.h</span></code></pre></div>
 <div class="code" data-copy="git check-ignore -v Core/Inc/wifi_secrets.h"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git check-ignore -v Core/Inc/wifi_secrets.h</span>
 <span class="go">.gitignore:19:wifi_secrets.h        Core/Inc/wifi_secrets.h</span></code></pre></div>
-<p>В коде пишут <code>#include "wifi_secrets.h"</code>. Тот, кто скачает проект, скопирует образец и впишет свою сеть.</p>
-<aside class="co co-warn"><p><strong>Пароль уже на GitHub?</strong> Сразу смените его. Удалить файл новым коммитом недостаточно: пароль останется в истории и в чужих копиях. Когда старый пароль перестал работать, чистить историю обычно уже не нужно, так советует и GitHub.</p></aside>
-<p>В открытых проектах GitHub сам ищет ключи известных сервисов и не пропускает push, если нашёл. Это называется push protection. Но пароль от вашего Wi-Fi он не узнает: для него это просто строка.</p>
+<p>В коде пишут <code>#include "wifi_secrets.h"</code>. Тот, кто скачает проект, скопирует образец и впишет свою сеть.</p>
+<aside class="co co-warn"><p><strong>Пароль уже на GitHub?</strong> Сразу смените его. Удалить файл новым коммитом недостаточно: пароль останется в истории и в чужих копиях. Когда старый пароль перестал работать, чистить историю обычно уже не нужно, так советует и GitHub.</p></aside>
+<p>В открытых проектах GitHub сам ищет ключи известных сервисов и не пропускает push, если нашёл. Это называется push protection. Но пароль от вашего Wi-Fi он не узнает: для него это просто строка.</p>
 <h3 id="chuzhoe">Чужое<a aria-label="Ссылка на раздел" class="hl" href="#chuzhoe">#</a></h3>
-<p>Не выкладывайте платные библиотеки, исходники, полученные под подписку о неразглашении, и PDF с даташитами. На даташит ставьте ссылку. Библиотеки HAL и CMSIS выкладывать можно: их лицензии это разрешают, если оставить файлы LICENSE.</p>
+<p>Не выкладывайте платные библиотеки, исходники, полученные под подписку о неразглашении, и PDF с даташитами. На даташит ставьте ссылку. Библиотеки HAL и CMSIS выкладывать можно: их лицензии это разрешают, если оставить файлы LICENSE.</p>
 <h3 id="bolshie-fayly">Большие файлы<a aria-label="Ссылка на раздел" class="hl" href="#bolshie-fayly">#</a></h3>
-<div class="tw"><table><thead><tr><th>Размер файла</th><th>Что сделает GitHub</th></tr></thead><tbody><tr><td>До 50 МБ</td><td>Примет</td></tr><tr><td>От 50 до 100 МБ</td><td>Примет, но предупредит</td></tr><tr><td>Больше 100 МБ</td><td>Откажет</td></tr></tbody></table></div>
-<p>Размер всего репозитория GitHub советует держать до 1 ГБ. Видео с работой устройства и архивы лучше прикладывать к релизу, об этом в главе 8.</p>
+<div class="tw"><table><thead><tr><th>Размер файла</th><th>Что сделает GitHub</th></tr></thead><tbody><tr><td>До 50 МБ</td><td>Примет</td></tr><tr><td>От 50 до 100 МБ</td><td>Примет, но предупредит</td></tr><tr><td>Больше 100 МБ</td><td>Откажет</td></tr></tbody></table></div>
+<p>Размер всего репозитория GitHub советует держать до 1 ГБ. Видео с работой устройства и архивы лучше прикладывать к релизу, об этом в уроке <a href="../m02/8.html">2.8</a>.</p>
 <span id="b-s313"></span>
-<h2 id="3-13-vhod-po-klyuchu-ssh">3.13 Вход по ключу SSH<a aria-label="Ссылка на раздел" class="hl" href="#3-13-vhod-po-klyuchu-ssh">#</a></h2>
-<p>Этот раздел можно пропустить: вход через браузер из раздела 3.5 решает ту же задачу. SSH нужен там, где браузера нет, например на Raspberry Pi или на сервере.</p>
-<p>Вместо пароля создаётся пара ключей. Закрытый остаётся у вас, открытый отдают GitHub.</p>
-<figure><img alt="Рис. 15. Закрытый ключ не покидает компьютер." decoding="async" height="495" loading="lazy" src="../img/c1eb179b5f2877.webp" style="max-width:min(100%,680px)" width="1800"/><figcaption>Рис. 15. Закрытый ключ не покидает компьютер.</figcaption></figure>
-<p><strong>1. Создайте пару.</strong> На вопрос про файл нажмите Enter, потом два раза введите фразу. Она защитит ключ, если файл украдут. При вводе ничего не видно, так и должно быть.</p>
+<h2 id="13-vhod-po-klyuchu-ssh-mozhno-pozzhe">13. Вход по ключу SSH (можно позже)<a aria-label="Ссылка на раздел" class="hl" href="#13-vhod-po-klyuchu-ssh-mozhno-pozzhe">#</a></h2>
+<p>Вход через браузер из раздела 5 решает ту же задачу. SSH нужен там, где браузера нет, например на Raspberry Pi или на сервере.</p>
+<p>Вместо пароля создаётся пара ключей. Закрытый остаётся у вас, открытый отдают GitHub.</p>
+<figure><img alt="Рис. 15. Закрытый ключ не покидает компьютер." decoding="async" height="495" loading="lazy" src="../img/c1eb179b5f2877.webp" style="max-width:min(100%,680px)" width="1800"/><figcaption><b>Рис. 15.</b> Закрытый ключ не покидает компьютер.</figcaption></figure>
+<p><strong>1. Создайте пару.</strong> На вопрос про файл нажмите Enter, потом два раза введите фразу. Она защитит ключ, если файл украдут. При вводе ничего не видно, так и должно быть.</p>
 <div class="code" data-copy='ssh-keygen -t ecdsa -b 384 -C "noutbuk"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">ssh-keygen -t ecdsa -b 384 -C "noutbuk"</span>
 <span class="go">Generating public/private ecdsa key pair.</span>
 <span class="go">Enter file in which to save the key (/c/Users/student/.ssh/id_ecdsa): </span>
@@ -551,10 +554,10 @@ Reset: watchdog</code></pre></div>
 <span class="go">|..+ o            |</span>
 <span class="go">|oo +.            |</span>
 <span class="go">+----[SHA256]-----+</span></code></pre></div>
-<p><strong>2. Посмотрите открытый ключ</strong> и скопируйте всю строку. Здесь она показана с сокращением:</p>
+<p><strong>2. Посмотрите открытый ключ</strong> и скопируйте всю строку. Здесь она показана с сокращением:</p>
 <div class="code" data-copy="cat ~/.ssh/id_ecdsa.pub"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">cat ~/.ssh/id_ecdsa.pub</span>
 <span class="go">ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAz…n/PKfNiw== noutbuk</span></code></pre></div>
-<p><strong>3. Добавьте его на сайт:</strong> <strong>Settings &gt; SSH and GPG keys &gt; New SSH key</strong>. В поле <strong>Title</strong> напишите, какой это компьютер.</p>
+<p><strong>3. Добавьте его на сайт:</strong> <strong>Settings &gt; SSH and GPG keys &gt; New SSH key</strong>. В поле <strong>Title</strong> напишите, какой это компьютер.</p>
 <p><strong>4. Проверьте связь:</strong></p>
 <div class="code" data-copy="ssh -T git@github.com"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">ssh -T git@github.com</span>
 <span class="go">The authenticity of host 'github.com (…)' can't be established.</span>
@@ -562,103 +565,144 @@ Reset: watchdog</code></pre></div>
 <span class="go">Are you sure you want to continue connecting (yes/no)? yes</span>
 <span class="go">Hi vash-login! You've successfully authenticated, but GitHub does not</span>
 <span class="go">provide shell access.</span></code></pre></div>
-<p>Сравните отпечаток с <a href="https://docs.github.com/ru/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints" rel="noopener noreferrer" target="_blank">опубликованным на сайте GitHub</a> и только потом отвечайте <code>yes</code>. Так вы проверяете, что соединились с GitHub, а не с подделкой.</p>
+<p>Сравните отпечаток с <a href="https://docs.github.com/ru/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints" rel="noopener noreferrer" target="_blank">опубликованным на сайте GitHub</a> и только потом отвечайте <code>yes</code>. Так вы проверяете, что соединились с GitHub, а не с подделкой.</p>
 <p><strong>5. Смените адрес проекта:</strong></p>
 <div class="code" data-copy="git remote set-url origin git@github.com:vash-login/blink_f446.git"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git remote set-url origin git@github.com:vash-login/blink_f446.git</span></code></pre></div>
-<aside class="co co-note"><p><strong>В статьях постарше пишут </strong><code><strong>ssh-keygen -t ed25519</strong></code><strong>.</strong> Такие ключи GitHub тоже принимает. Сейчас его документация советует тип ECDSA с длиной 384, он и стоит в примере. Ключ, которым не пользовались год, GitHub удаляет сам.</p></aside>
+<aside class="co co-note"><p><strong>В статьях постарше пишут </strong><code><strong>ssh-keygen -t ed25519</strong></code><strong>.</strong> Такие ключи GitHub тоже принимает. Сейчас его документация советует тип ECDSA с длиной 384, он и стоит в примере. Ключ, которым не пользовались год, GitHub удаляет сам.</p></aside>
 <span id="b-s314"></span>
-<h2 id="3-14-token-dlya-cubeide-i-skriptov">3.14 Токен для CubeIDE и скриптов<a aria-label="Ссылка на раздел" class="hl" href="#3-14-token-dlya-cubeide-i-skriptov">#</a></h2>
-<p><strong>Токен</strong> – это пароль для программы, с ограниченными правами и сроком. Он нужен там, где программа не умеет открыть браузер, например в модуле EGit внутри CubeIDE.</p>
+<h2 id="14-token-dlya-cubeide-i-skriptov-mozhno-pozzhe">14. Токен для CubeIDE и скриптов (можно позже)<a aria-label="Ссылка на раздел" class="hl" href="#14-token-dlya-cubeide-i-skriptov-mozhno-pozzhe">#</a></h2>
+<p><strong>Токен</strong> – это пароль для программы, с ограниченными правами и сроком. Он нужен там, где программа не умеет открыть браузер, например в модуле EGit внутри CubeIDE.</p>
 <ol><li>
 <strong>Settings &gt; Developer settings &gt; Personal access tokens &gt; Fine-grained tokens &gt; Generate new token</strong>.
 </li><li>
-Дайте имя, например <code>cubeide-noutbuk</code>, и срок: 30–90 дней.
+Дайте имя, например <code>cubeide-noutbuk</code>, и срок: 30–90 дней.
 </li><li>
-<strong>Repository access:</strong> выберите <strong>Only select repositories</strong> и отметьте один проект.
+<strong>Repository access:</strong> выберите <strong>Only select repositories</strong> и отметьте один проект.
 </li><li>
-<strong>Permissions:</strong> добавьте <strong>Contents</strong> с правом <strong>Read and write</strong>. Этого хватит для push и pull.
+<strong>Permissions:</strong> добавьте <strong>Contents</strong> с правом <strong>Read and write</strong>. Этого хватит для push и pull.
 </li><li>
-Нажмите <strong>Generate token</strong> и скопируйте строку. Второй раз сайт её не покажет.
+Нажмите <strong>Generate token</strong> и скопируйте строку. Второй раз сайт её не покажет.
 </li></ol>
-<p>Токен вставляют в поле пароля. Если он утёк, на той же странице нажмите <strong>Delete</strong>: сразу перестанет работать только он, а аккаунт не пострадает. Поэтому на каждую программу делают отдельный токен.</p>
+<p>Токен вставляют в поле пароля. Если он утёк, на той же странице нажмите <strong>Delete</strong>: сразу перестанет работать только он, а аккаунт не пострадает. Поэтому на каждую программу делают отдельный токен.</p>
 <span id="b-s315"></span>
-<h2 id="3-15-to-zhe-samoe-knopkami">3.15 То же самое кнопками<a aria-label="Ссылка на раздел" class="hl" href="#3-15-to-zhe-samoe-knopkami">#</a></h2>
-<p>Все программы ниже работают с той же папкой <code>.git</code>. Можно сделать коммит в одной, а push в другой.</p>
+<h2 id="15-to-zhe-samoe-knopkami-mozhno-pozzhe">15. То же самое кнопками (можно позже)<a aria-label="Ссылка на раздел" class="hl" href="#15-to-zhe-samoe-knopkami-mozhno-pozzhe">#</a></h2>
+<p>Все программы ниже работают с той же папкой <code>.git</code>. Можно сделать коммит в одной, а push в другой.</p>
 <div class="tw"><table><thead><tr><th>Действие</th><th>Команда</th><th>Git GUI</th><th>GitHub Desktop</th><th>CubeIDE (EGit)</th></tr></thead><tbody><tr><td>Скачать проект</td><td><code>git clone</code></td><td>Clone Existing Repository</td><td>File &gt; Clone repository</td><td>Git Repositories &gt; Clone</td></tr><tr><td>В индекс</td><td><code>git add</code></td><td>щелчок по значку файла</td><td>галочка у файла</td><td>Git Staging, плюс</td></tr><tr><td>Коммит</td><td><code>git commit</code></td><td>Commit</td><td>Commit to main</td><td>Commit</td></tr><tr><td>Отправить</td><td><code>git push</code></td><td>Push</td><td>Push origin</td><td>Commit and Push</td></tr><tr><td>Узнать новое</td><td><code>git fetch</code></td><td>Remote &gt; Fetch from</td><td>Fetch origin</td><td>Team &gt; Fetch from Upstream</td></tr><tr><td>Забрать</td><td><code>git pull</code></td><td>fetch, затем Merge</td><td>Pull origin</td><td>Team &gt; Pull</td></tr></tbody></table></div>
-<p><strong>Git GUI</strong> уже стоит вместе с Git: щёлкните правой кнопкой по папке и выберите <strong>Open Git GUI here</strong>. Слева файлы, справа разница, внизу сообщение.</p>
-<figure><img alt="Рис. 16. Git GUI из Git для Windows: main.c готов к коммиту, README.md ещё нет." decoding="async" height="535" loading="lazy" src="../img/022a1b5368a306.webp" style="max-width:min(100%,702px)" width="1033"/><figcaption>Рис. 16. Git GUI из Git для Windows: main.c готов к коммиту, README.md ещё нет.</figcaption></figure>
-<p><strong>GitHub Desktop</strong> ставят отдельно с <a href="https://desktop.github.com" rel="noopener noreferrer" target="_blank">desktop.github.com</a>. Одна кнопка справа вверху меняет смысл: Push, если вам есть что отправить, и Pull, если есть что забрать.</p>
-<figure id="p-8ab07dfe"><img alt="Рис. 17. Один неотправленный коммит: кнопка предлагает Push. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="208" loading="lazy" src="../img/8ab07dfefea902.webp" style="max-width:min(100%,657px)" width="1448"/><figcaption>Рис. 17. Один неотправленный коммит: кнопка предлагает Push. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
-<p><strong>CubeIDE</strong> работает с Git через модуль EGit. Его ставят из <strong>Help &gt; Eclipse Marketplace</strong>. В ST есть <a href="https://community.st.com/t5/stm32-mcus/how-to-use-github-with-stm32cubeide/ta-p/793250" rel="noopener noreferrer" target="_blank">пошаговая статья со снимками экрана</a>, в поле пароля вставляют токен из раздела 3.14. В комментариях к статье пишут, что с CubeIDE 2.0.0 модуль работал с ошибками, а в 2.1.1 у одного из читателей заработал. Если EGit капризничает, пользуйтесь Git Bash: CubeIDE сразу увидит изменения в папке.</p>
+<p><strong>Git GUI</strong> уже стоит вместе с Git: щёлкните правой кнопкой по папке и выберите <strong>Open Git GUI here</strong>. Слева файлы, справа разница, внизу сообщение.</p>
+<figure><img alt="Рис. 16. Git GUI из Git для Windows: main.c готов к коммиту, README.md ещё нет." decoding="async" height="535" loading="lazy" src="../img/022a1b5368a306.webp" style="max-width:min(100%,702px)" width="1033"/><figcaption><b>Рис. 16.</b> Git GUI из Git для Windows: main.c готов к коммиту, README.md ещё нет.</figcaption></figure>
+<p><strong>GitHub Desktop</strong> ставят отдельно с <a href="https://desktop.github.com" rel="noopener noreferrer" target="_blank">desktop.github.com</a>. Одна кнопка справа вверху меняет смысл: Push, если вам есть что отправить, и Pull, если есть что забрать.</p>
+<figure id="p-8ab07dfe"><img alt="Рис. 17. Один неотправленный коммит: кнопка предлагает Push. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="208" loading="lazy" src="../img/8ab07dfefea902.webp" style="max-width:min(100%,657px)" width="1448"/><figcaption><b>Рис. 17.</b> Один неотправленный коммит: кнопка предлагает Push. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
+<p><strong>CubeIDE</strong> работает с Git через модуль EGit. Его ставят из <strong>Help &gt; Eclipse Marketplace</strong>. В ST есть <a href="https://community.st.com/t5/stm32-mcus/how-to-use-github-with-stm32cubeide/ta-p/793250" rel="noopener noreferrer" target="_blank">пошаговая статья со снимками экрана</a>, в поле пароля вставляют токен из раздела 14. В комментариях к статье пишут, что с CubeIDE 2.0.0 модуль работал с ошибками, а в 2.1.1 у одного из читателей заработал. Если EGit капризничает, пользуйтесь Git Bash: CubeIDE сразу увидит изменения в папке.</p>
 <span id="b-s316"></span>
-<h2 id="3-16-zadanie">3.16 Задание<a aria-label="Ссылка на раздел" class="hl" href="#3-16-zadanie">#</a></h2>
+<h2 id="16-zadanie">16. Задание<a aria-label="Ссылка на раздел" class="hl" href="#16-zadanie">#</a></h2>
 <ol><li>
 Выложите на GitHub <code>blink_f446</code> или любой свой проект из CubeMX.
 </li><li>
 Напишите README: плата, таблица выводов, настройки терминала.
 </li><li>
-Добавьте лицензию через сайт и заберите её командой <code>git pull</code>.
+Добавьте лицензию через сайт и заберите её командой <code>git pull</code>.
 </li><li>
-Скачайте проект в <code>D:\STM32\proverka</code> и соберите его.
+Скачайте проект в <code>D:\STM32\proverka</code> и соберите его.
 </li><li>
-Представьте, что <code>proverka</code> – второй компьютер. Измените там README, сделайте коммит и push. Потом в основной папке измените <code>main.c</code>, сделайте коммит и push. Получите отказ и исправьте его.
+Представьте, что <code>proverka</code> – второй компьютер. Измените там README, сделайте коммит и push. Потом в основной папке измените <code>main.c</code>, сделайте коммит и push. Получите отказ и исправьте его.
 </li><li>
-Найдите развилку в <code>git log --oneline --graph</code> и в gitk.
+Найдите развилку в <code>git log --oneline --graph</code> и в gitk.
 </li></ol>
 <p><strong>Как понять, что получилось</strong></p>
 <ul><li>
-На сайте под файлами видно README с таблицей, справа указана лицензия.
+На сайте под файлами видно README с таблицей, справа указана лицензия.
 </li><li>
 В <code>proverka</code> сборка прошла без ошибок.
 </li><li>
-<code>git status</code> в обеих папках после <code>git pull</code> отвечает <code>up to date with 'origin/main'</code>.
+<code>git status</code> в обеих папках после <code>git pull</code> отвечает <code>up to date with 'origin/main'</code>.
 </li><li>
-В истории есть коммит <code>Merge branch 'main' of …</code> с двумя родителями.
+В истории есть коммит <code>Merge branch 'main' of …</code> с двумя родителями.
 </li></ul>
+<details class="answer"><summary>Ответ 5 и 6</summary><div><p>В <code>proverka</code>, после правки README:</p>
+<div class="code" data-copy='git commit -am "README: какой нужен кабель"
+git push'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -am "README: какой нужен кабель"</span>
+<span class="go">[main db04bca] README: какой нужен кабель</span>
+<span class="go"> 1 file changed, 1 insertion(+), 1 deletion(-)</span>
+<span class="ps">$ </span><span class="cmd">git push</span>
+<span class="go">…</span>
+<span class="go">To https://github.com/vash-login/blink_f446.git</span>
+<span class="go">   624b972..db04bca  main -&gt; main</span></code></pre></div>
+<p>В основной папке, после правки <code>main.c</code>. GitHub отказывает, потому что в нём уже есть коммит, которого нет у вас:</p>
+<div class="code" data-copy='git commit -am "Период мигания 400 мс"
+git push'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -am "Период мигания 400 мс"</span>
+<span class="go">[main 12280b3] Период мигания 400 мс</span>
+<span class="go"> 1 file changed, 1 insertion(+), 1 deletion(-)</span>
+<span class="ps">$ </span><span class="cmd">git push</span>
+<span class="go">To https://github.com/vash-login/blink_f446.git</span>
+<span class="go"> ! [rejected]        main -&gt; main (fetch first)</span>
+<span class="go">error: failed to push some refs to 'https://github.com/vash-login/blink_f446.git'</span>
+<span class="go">…</span></code></pre></div>
+<p>Забираем чужое и отправляем снова:</p>
+<div class="code" data-copy="git pull
+git push"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git pull</span>
+<span class="go">…</span>
+<span class="go">From https://github.com/vash-login/blink_f446</span>
+<span class="go">   624b972..db04bca  main       -&gt; origin/main</span>
+<span class="go">Merge made by the 'ort' strategy.</span>
+<span class="go"> README.md | 2 +-</span>
+<span class="go"> 1 file changed, 1 insertion(+), 1 deletion(-)</span>
+<span class="ps">$ </span><span class="cmd">git push</span>
+<span class="go">…</span>
+<span class="go">To https://github.com/vash-login/blink_f446.git</span>
+<span class="go">   db04bca..5ec8035  main -&gt; main</span></code></pre></div>
+<p>Развилка:</p>
+<div class="code" data-copy="git log --oneline --graph -4"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --oneline --graph -4</span>
+<span class="go">*   5ec8035 (HEAD -&gt; main, origin/main, origin/HEAD) Merge branch 'main' of https://github.com/vash-login/blink_f446</span>
+<span class="go">|\</span>
+<span class="go">| * db04bca README: какой нужен кабель</span>
+<span class="go">* | 12280b3 Период мигания 400 мс</span>
+<span class="go">|/</span>
+<span class="go">*   624b972 Merge branch 'main' of https://github.com/vash-login/blink_f446</span>
+<span class="go">|\</span></code></pre></div></div></details>
 <span id="b-s317"></span>
-<h2 id="3-17-chastye-oshibki">3.17 Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#3-17-chastye-oshibki">#</a></h2>
-<div class="tw"><table><thead><tr><th>Что вы видите</th><th>Почему</th><th>Что делать</th></tr></thead><tbody><tr><td><code>error: remote origin already exists.</code></td><td>Адрес уже задан</td><td><code>git remote set-url origin адрес</code></td></tr><tr><td><code>'origin' does not appear to be a git repository</code></td><td>Адрес не задан</td><td><code>git remote add origin адрес</code></td></tr><tr><td><code>The current branch main has no upstream branch.</code></td><td>Первый push без ключа <code>-u</code></td><td><code>git push -u origin main</code></td></tr><tr><td><code>src refspec main does not match any</code></td><td>Нет ни одного коммита или ветка называется <code>master</code></td><td>Сделайте коммит, проверьте <code>git branch</code>. Переименовать: <code>git branch -m main</code></td></tr><tr><td><code>! [rejected] main -&gt; main (fetch first)</code></td><td>На GitHub есть новые коммиты</td><td><code>git pull</code>, потом <code>git push</code></td></tr><tr><td><code>refusing to merge unrelated histories</code></td><td>Репозиторий создали с README</td><td><code>git pull origin main --allow-unrelated-histories</code>, потом push</td></tr><tr><td><code>Repository not found</code></td><td>Опечатка в адресе, или нет доступа, или вход под другим именем</td><td><code>git remote -v</code>, <code>git credential-manager github list</code></td></tr><tr><td><code>Your local changes … would be overwritten by merge</code></td><td>Незакоммиченная правка в том же файле</td><td>Коммит или <code>git stash push</code>, потом <code>git pull</code></td></tr><tr><td><code>destination path 'blink_f446' already exists</code></td><td>Папка с таким именем уже есть</td><td>Войдите в неё и сделайте <code>git pull</code></td></tr><tr><td><code>Permission denied (publickey)</code></td><td>GitHub не знает ваш SSH-ключ</td><td>Раздел 3.13 или вернитесь к адресу HTTPS</td></tr><tr><td>Коммит на сайте без вашей картинки</td><td>В Git указана почта, которой нет в аккаунте</td><td>Раздел 3.2, «Спрячьте почту»</td></tr><tr><td>У меня собирается, у других нет</td><td>Забыли <code>git add</code> нового файла</td><td>Проверка клоном, раздел 3.10</td></tr></tbody></table></div>
+<h2 id="17-chastye-oshibki">17. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#17-chastye-oshibki">#</a></h2>
+<div class="tw"><table><thead><tr><th>Что вы видите</th><th>Почему</th><th>Что делать</th></tr></thead><tbody><tr><td><code>error: remote origin already exists.</code></td><td>Адрес уже задан</td><td><code>git remote set-url origin адрес</code></td></tr><tr><td><code>'origin' does not appear to be a git repository</code></td><td>Адрес не задан</td><td><code>git remote add origin адрес</code></td></tr><tr><td><code>The current branch main has no upstream branch.</code></td><td>Первый push без ключа <code>-u</code></td><td><code>git push -u origin main</code></td></tr><tr><td><code>src refspec main does not match any</code></td><td>Нет ни одного коммита или ветка называется <code>master</code></td><td>Сделайте коммит, проверьте <code>git branch</code>. Переименовать: <code>git branch -m main</code></td></tr><tr><td><code>! [rejected] main -&gt; main (fetch first)</code></td><td>На GitHub есть новые коммиты</td><td><code>git pull</code>, потом <code>git push</code></td></tr><tr><td><code>refusing to merge unrelated histories</code></td><td>Репозиторий создали с README</td><td><code>git pull origin main --allow-unrelated-histories</code>, потом push</td></tr><tr><td><code>Repository not found</code></td><td>Опечатка в адресе, или нет доступа, или вход под другим именем</td><td><code>git remote -v</code>, <code>git credential-manager github list</code></td></tr><tr><td><code>Your local changes … would be overwritten by merge</code></td><td>Незакоммиченная правка в том же файле</td><td>Коммит или <code>git stash push</code>, потом <code>git pull</code></td></tr><tr><td><code>destination path 'blink_f446' already exists</code></td><td>Папка с таким именем уже есть</td><td>Войдите в неё и сделайте <code>git pull</code></td></tr><tr><td><code>Permission denied (publickey)</code></td><td>GitHub не знает ваш SSH-ключ</td><td>Раздел 13 или вернитесь к адресу HTTPS</td></tr><tr><td>Коммит на сайте без вашей картинки</td><td>В Git указана почта, которой нет в аккаунте</td><td>Раздел 2, «Спрячьте почту»</td></tr><tr><td>У меня собирается, у других нет</td><td>Забыли <code>git add</code> нового файла</td><td>Проверка клоном, раздел 10</td></tr></tbody></table></div>
 <span id="b-s318"></span>
-<h2 id="3-18-proverte-sebya">3.18 Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#3-18-proverte-sebya">#</a></h2>
-<ol><li>
+<h2 id="18-proverte-sebya">18. Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#18-proverte-sebya">#</a></h2>
+<div class="qz" data-q="m02/3-1" data-t="self" data-v="87a4ae"><ol><li class="q">
 Чем <code>git fetch</code> отличается от <code>git pull</code>?
-</li><li>
+<details class="qa"><summary>Показать ответ</summary><div><code>fetch</code> только скачивает коммиты и двигает закладку, <code>pull</code> ещё и добавляет их в вашу ветку и файлы.</div></details></li><li class="q">
 <code>git status</code> пишет <code>up to date with 'origin/main'</code>. Точно ли на GitHub нет ничего нового?
-</li><li>
+<details class="qa"><summary>Показать ответ</summary><div>Нет, сравнение идёт с закладкой. Сначала <code>git fetch</code>.</div></details></li><li class="q">
 Почему при создании репозитория мы не включили README?
-</li><li>
+<details class="qa"><summary>Показать ответ</summary><div>GitHub сделал бы свой первый коммит, и у двух историй не было бы общего начала.</div></details></li><li class="q">
 Push отклонён. Какие две команды нужны?
-</li><li>
-Пароль от Wi-Fi попал в открытый репозиторий. Что делать первым?
-</li><li>
-Как убедиться, что проект соберётся у другого человека?
-</li></ol>
-<aside class="co co-task"><p><strong>Ответы.</strong> 1. <code>fetch</code> только скачивает коммиты и двигает закладку, <code>pull</code> ещё и добавляет их в вашу ветку и файлы. 2. Нет, сравнение идёт с закладкой. Сначала <code>git fetch</code>. 3. GitHub сделал бы свой первый коммит, и у двух историй не было бы общего начала. 4. <code>git pull</code>, затем <code>git push</code>. 5. Сменить пароль. 6. Скачать свежую копию в новую папку и собрать.</p></aside>
-<p><strong>Что дальше.</strong> Первый уровень пройден: вы умеете хранить историю, отменять ошибки и держать проект на GitHub. В главе 4 начинается практика: ветки, то есть способ пробовать новое, не ломая рабочую прошивку.</p>
+<details class="qa"><summary>Показать ответ</summary><div><code>git pull</code>, затем <code>git push</code>.</div></details></li><li class="q">
+Пароль от Wi-Fi попал в открытый репозиторий. Что делать первым?
+<details class="qa"><summary>Показать ответ</summary><div>Сменить пароль.</div></details></li><li class="q">
+Как убедиться, что проект соберётся у другого человека?
+<details class="qa"><summary>Показать ответ</summary><div>Скачать свежую копию в новую папку и собрать.</div></details></li></ol></div>
+
+<p><strong>Что дальше.</strong> Первый уровень Git пройден: история, отмена, проект на GitHub. По маршруту курса дальше урок <a href="../m11/1.html">11.1</a>, мультиметр: он нужен до того, как подключать первый датчик. В уроке <a href="../m02/4.html">2.4</a> вернёмся к Git: ветки, способ пробовать новое, не ломая рабочую прошивку.</p>
 <span id="b-s319"></span>
-<h2 id="3-19-istochniki">3.19 Источники<a aria-label="Ссылка на раздел" class="hl" href="#3-19-istochniki">#</a></h2>
+<h2 id="19-istochniki">19. Источники<a aria-label="Ссылка на раздел" class="hl" href="#19-istochniki">#</a></h2>
 <ul><li>
-Документация GitHub на русском: <a href="https://docs.github.com/ru/repositories/creating-and-managing-repositories/creating-a-new-repository" rel="noopener noreferrer" target="_blank">создание репозитория</a>, <a href="https://docs.github.com/ru/get-started/git-basics/about-remote-repositories" rel="noopener noreferrer" target="_blank">удалённые репозитории</a>, <a href="https://docs.github.com/ru/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication" rel="noopener noreferrer" target="_blank">двухэтапный вход</a>, <a href="https://docs.github.com/ru/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address" rel="noopener noreferrer" target="_blank">адрес почты в коммитах</a>, <a href="https://docs.github.com/ru/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax" rel="noopener noreferrer" target="_blank">синтаксис Markdown</a>, <a href="https://docs.github.com/ru/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository" rel="noopener noreferrer" target="_blank">лицензии</a>, <a href="https://docs.github.com/ru/repositories/working-with-files/managing-large-files/about-large-files-on-github" rel="noopener noreferrer" target="_blank">большие файлы</a>, <a href="https://docs.github.com/ru/authentication/connecting-to-github-with-ssh" rel="noopener noreferrer" target="_blank">ключи SSH</a>, <a href="https://docs.github.com/ru/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" rel="noopener noreferrer" target="_blank">токены</a>, <a href="https://docs.github.com/ru/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" rel="noopener noreferrer" target="_blank">утечка паролей</a>. Часть страниц переведена автоматически; если перевод непонятен, переключите язык на английский.
+Документация GitHub на русском: <a href="https://docs.github.com/ru/repositories/creating-and-managing-repositories/creating-a-new-repository" rel="noopener noreferrer" target="_blank">создание репозитория</a>, <a href="https://docs.github.com/ru/get-started/git-basics/about-remote-repositories" rel="noopener noreferrer" target="_blank">удалённые репозитории</a>, <a href="https://docs.github.com/ru/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication" rel="noopener noreferrer" target="_blank">двухэтапный вход</a>, <a href="https://docs.github.com/ru/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address" rel="noopener noreferrer" target="_blank">адрес почты в коммитах</a>, <a href="https://docs.github.com/ru/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax" rel="noopener noreferrer" target="_blank">синтаксис Markdown</a>, <a href="https://docs.github.com/ru/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository" rel="noopener noreferrer" target="_blank">лицензии</a>, <a href="https://docs.github.com/ru/repositories/working-with-files/managing-large-files/about-large-files-on-github" rel="noopener noreferrer" target="_blank">большие файлы</a>, <a href="https://docs.github.com/ru/authentication/connecting-to-github-with-ssh" rel="noopener noreferrer" target="_blank">ключи SSH</a>, <a href="https://docs.github.com/ru/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" rel="noopener noreferrer" target="_blank">токены</a>, <a href="https://docs.github.com/ru/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" rel="noopener noreferrer" target="_blank">утечка паролей</a>. Перевод местами машинный.
 </li><li>
-Книга Pro Git, раздел <a href="https://git-scm.com/book/ru/v2/Основы-Git-Работа-с-удалёнными-репозиториями" rel="noopener noreferrer" target="_blank">«Работа с удалёнными репозиториями»</a>.
+Книга Pro Git, раздел <a href="https://git-scm.com/book/ru/v2/Основы-Git-Работа-с-удалёнными-репозиториями" rel="noopener noreferrer" target="_blank">«Работа с удалёнными репозиториями»</a>.
 </li><li>
-ST: <a href="https://community.st.com/t5/stm32-mcus/how-to-use-github-with-stm32cubeide/ta-p/793250" rel="noopener noreferrer" target="_blank">GitHub в STM32CubeIDE</a>, <a href="https://www.st.com/resource/en/application_note/an5952-how-to-use-cmake-in-stm32cubeide-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">CMake в STM32CubeIDE, AN5952</a>.
+ST: <a href="https://community.st.com/t5/stm32-mcus/how-to-use-github-with-stm32cubeide/ta-p/793250" rel="noopener noreferrer" target="_blank">GitHub в STM32CubeIDE</a>, <a href="https://www.st.com/resource/en/application_note/an5952-how-to-use-cmake-in-stm32cubeide-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">CMake в STM32CubeIDE, AN5952</a>.
 </li><li>
 Видео на английском: <a href="https://www.youtube.com/watch?v=EMME859o5u0" rel="noopener noreferrer" target="_blank">Git внутри STM32CubeIDE</a>: 01:45 импорт проекта, 03:19 коммит, 04:43 токен, 08:54 отправка нового проекта.
 </li><li>
 Проекты: <a href="https://github.com/MaJerle/stm32-usart-uart-dma-rx-tx" rel="noopener noreferrer" target="_blank">MaJerle/stm32-usart-uart-dma-rx-tx</a>, <a href="https://github.com/libopencm3/libopencm3" rel="noopener noreferrer" target="_blank">libopencm3</a>.
 </li></ul>
-<p><em>Команды выполнены по-настоящему, Git 2.56.1. Вместо сайта GitHub при записи отвечал локальный репозиторий, поэтому скорость и строки </em><code><em>remote:</em></code><em> у вас будут немного другими. Исключение – клон проекта MaJerle, он скачан с GitHub. Действия на самом сайте описаны по документации GitHub от 22.12.2026, вживую не проверены. Окна входа и Git GUI сняты с программ из Git для Windows 2.56.1. Все новые версии прошивки собраны arm-none-eabi-gcc 13.2 без предупреждений, сообщения о причине перезапуска проверены в симуляторе Renode с подставленными значениями регистра. На плате не проверялось.</em></p>
+<p><em>Команды выполнены по-настоящему, Git 2.56.1. Вместо сайта GitHub отвечал локальный репозиторий, поэтому скорость и строки </em><code><em>remote:</em></code><em> у вас будут другими. Проект MaJerle скачан с GitHub. Сайт описан по документации от 22.12.2026. Окна входа и Git GUI сняты с программ из Git для Windows 2.56.1. Прошивки собраны arm-none-eabi-gcc 13.2 без предупреждений и проверены в симуляторе Renode, на плате нет.</em></p>
 <footer class="lf"><button type="button" class="done" data-done="m02/3.html">Отметить пройденным</button>
 <p></p></footer>
 <nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m02/2.html"><small>Назад</small>История и отмена изменений</a><a class="next" href="../m02/4.html"><small>Дальше</small>Ветки, слияние и конфликты</a><a class="rn" href="../m11/1.html"><small>Дальше по маршруту</small>11.1 Безопасность и мультиметр: напряжение, сопротивление, прозвонка, ток</a></nav>
 </article></main>
-<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#3-1-kak-ustroena-rabota-s-github">3.1 Как устроена работа с GitHub</a></li><li class="l1"><a href="#3-2-akkaunt-i-ego-zaschita">3.2 Аккаунт и его защита</a></li><li class="l2"><a href="#vtoroy-shag-vhoda">Второй шаг входа</a></li><li class="l2"><a href="#spryachte-pochtu">Спрячьте почту</a></li><li class="l1"><a href="#3-3-sozdaem-repozitoriy-na-sayte">3.3 Создаём репозиторий на сайте</a></li><li class="l2"><a href="#public-ili-private">Public или Private</a></li><li class="l1"><a href="#3-4-svyazyvaem-papku-s-github-remote">3.4 Связываем папку с GitHub: remote</a></li><li class="l1"><a href="#3-5-pervyy-push">3.5 Первый push</a></li><li class="l1"><a href="#3-6-chto-takoe-origin-main">3.6 Что такое origin/main</a></li><li class="l1"><a href="#3-7-readme-opisanie-proekta">3.7 README: описание проекта</a></li><li class="l2"><a href="#kak-eto-sdelano-v-nastoyaschem-proekte">Как это сделано в настоящем проекте</a></li><li class="l2"><a href="#otpravlyaem">Отправляем</a></li><li class="l1"><a href="#3-8-licenziya">3.8 Лицензия</a></li><li class="l1"><a href="#3-9-zabiraem-izmeneniya-fetch-i-pull">3.9 Забираем изменения: fetch и pull</a></li><li class="l1"><a href="#3-10-vtoroy-kompyuter-clone">3.10 Второй компьютер: clone</a></li><li class="l2"><a href="#proverka-klonom">Проверка клоном</a></li><li class="l2"><a href="#otkryvaem-v-cubeide">Открываем в CubeIDE</a></li><li class="l2"><a href="#chuzhie-proekty">Чужие проекты</a></li><li class="l1"><a href="#3-11-push-otklonen">3.11 Push отклонён</a></li><li class="l2"><a href="#v-laboratorii">В лаборатории</a></li><li class="l2"><a href="#doma">Дома</a></li><li class="l1"><a href="#3-12-chto-nelzya-vykladyvat">3.12 Что нельзя выкладывать</a></li><li class="l2"><a href="#paroli-i-klyuchi">Пароли и ключи</a></li><li class="l2"><a href="#chuzhoe">Чужое</a></li><li class="l2"><a href="#bolshie-fayly">Большие файлы</a></li><li class="l1"><a href="#3-13-vhod-po-klyuchu-ssh">3.13 Вход по ключу SSH</a></li><li class="l1"><a href="#3-14-token-dlya-cubeide-i-skriptov">3.14 Токен для CubeIDE и скриптов</a></li><li class="l1"><a href="#3-15-to-zhe-samoe-knopkami">3.15 То же самое кнопками</a></li><li class="l1"><a href="#3-16-zadanie">3.16 Задание</a></li><li class="l1"><a href="#3-17-chastye-oshibki">3.17 Частые ошибки</a></li><li class="l1"><a href="#3-18-proverte-sebya">3.18 Проверьте себя</a></li><li class="l1"><a href="#3-19-istochniki">3.19 Источники</a></li></ol></aside>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-kak-ustroena-rabota-s-github">1. Как устроена работа с GitHub</a></li><li class="l1"><a href="#2-akkaunt-i-ego-zaschita">2. Аккаунт и его защита</a></li><li class="l2"><a href="#vtoroy-shag-vhoda">Второй шаг входа</a></li><li class="l2"><a href="#spryachte-pochtu">Спрячьте почту</a></li><li class="l1"><a href="#3-sozdaem-repozitoriy-na-sayte">3. Создаём репозиторий на сайте</a></li><li class="l2"><a href="#public-ili-private">Public или Private</a></li><li class="l1"><a href="#4-svyazyvaem-papku-s-github-remote">4. Связываем папку с GitHub: remote</a></li><li class="l1"><a href="#5-pervyy-push">5. Первый push</a></li><li class="l1"><a href="#6-chto-takoe-origin-main">6. Что такое origin/main</a></li><li class="l1"><a href="#7-readme-opisanie-proekta">7. README: описание проекта</a></li><li class="l2"><a href="#kak-eto-sdelano-v-nastoyaschem-proekte">Как это сделано в настоящем проекте</a></li><li class="l2"><a href="#otpravlyaem">Отправляем</a></li><li class="l1"><a href="#8-licenziya">8. Лицензия</a></li><li class="l1"><a href="#9-zabiraem-izmeneniya-fetch-i-pull">9. Забираем изменения: fetch и pull</a></li><li class="l1"><a href="#10-vtoroy-kompyuter-clone">10. Второй компьютер: clone</a></li><li class="l2"><a href="#proverka-klonom">Проверка клоном</a></li><li class="l2"><a href="#otkryvaem-v-cubeide">Открываем в CubeIDE</a></li><li class="l2"><a href="#chuzhie-proekty">Чужие проекты</a></li><li class="l1"><a href="#11-push-otklonen">11. Push отклонён</a></li><li class="l2"><a href="#v-laboratorii">В лаборатории</a></li><li class="l2"><a href="#doma">Дома</a></li><li class="l1"><a href="#12-chto-nelzya-vykladyvat">12. Что нельзя выкладывать</a></li><li class="l2"><a href="#paroli-i-klyuchi">Пароли и ключи</a></li><li class="l2"><a href="#chuzhoe">Чужое</a></li><li class="l2"><a href="#bolshie-fayly">Большие файлы</a></li><li class="l1"><a href="#13-vhod-po-klyuchu-ssh-mozhno-pozzhe">13. Вход по ключу SSH (можно позже)</a></li><li class="l1"><a href="#14-token-dlya-cubeide-i-skriptov-mozhno-pozzhe">14. Токен для CubeIDE и скриптов (можно позже)</a></li><li class="l1"><a href="#15-to-zhe-samoe-knopkami-mozhno-pozzhe">15. То же самое кнопками (можно позже)</a></li><li class="l1"><a href="#16-zadanie">16. Задание</a></li><li class="l1"><a href="#17-chastye-oshibki">17. Частые ошибки</a></li><li class="l1"><a href="#18-proverte-sebya">18. Проверьте себя</a></li><li class="l1"><a href="#19-istochniki">19. Источники</a></li></ol></aside>
 </div>
 <dialog class="sd" aria-label="Поиск">
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?8f72f9eb"></script>
+<script src="../assets/site.js?7bdd9964"></script>
 </body>
 </html>

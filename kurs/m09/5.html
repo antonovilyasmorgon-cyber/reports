@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>9.5 Правила и трассировка: ширина, зазоры, земля, пары · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
-<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
-<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?7bdd9964">
+<link rel="stylesheet" href="../assets/web.css?7bdd9964">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="9.5 Правила и трассировка: ширина, зазоры, земля, пары">
 <a class="skip" href="#main">К содержанию</a>
@@ -21,166 +22,275 @@
 <aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
 <a class="mod" href="index.html">09 Altium и платы</a><p>Уровень 1: основы</p><ol><li data-l="m09/1.html"><a href="../m09/1.html"><span>9.1</span>Как читать схему и зачем нужна каждая деталь</a></li><li data-l="m09/2.html"><a href="../m09/2.html"><span>9.2</span>Делители и фильтры: что это, зачем и как считать</a></li><li data-l="m09/3.html"><a href="../m09/3.html"><span>9.3</span>Altium с нуля: проект, библиотеки, схема</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m09/4.html"><a href="../m09/4.html"><span>9.4</span>Расстановка: где и почему стоит каждая деталь</a></li><li data-l="m09/5.html"><a href="../m09/5.html" aria-current="page"><span>9.5</span>Правила и трассировка: ширина, зазоры, земля, пары</a></li><li data-l="m09/6.html"><a href="../m09/6.html"><span>9.6</span>Проверка и заказ: DRC, Gerber, BOM</a></li><li data-l="m09/10.html"><a href="../m09/10.html"><span>9.10</span>Плата, которую легко собрать и проверить: DFM, контрольные точки, панели</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m09/7.html"><a href="../m09/7.html"><span>9.7</span>Большой проект, этапы 1-3: задача, питание, микроконтроллер</a></li><li data-l="m09/8.html"><a href="../m09/8.html"><span>9.8</span>Большой проект, этапы 4-6: CAN, RS-485, USB, память, Ethernet</a></li><li data-l="m09/9.html"><a href="../m09/9.html"><span>9.9</span>Большой проект, этапы 7-9: плата, ошибки и третья версия</a></li><li data-l="m09/11.html"><a href="../m09/11.html"><span>9.11</span>Четыре слоя, корпуса QFN и BGA, антенна Wi-Fi</a></li></ol><p>Дополнительно</p><ol><li data-l="m09/luchshie-gaydy-po-razvodke.html"><a href="../m09/luchshie-gaydy-po-razvodke.html"><span>+</span>Лучшие гайды по разводке плат: что читать и когда</a></li></ol></div></details></aside>
 <main id="main"><article>
-<header class="lh"><p class="crumb"><a href="index.html">Altium и платы</a><span>9.5</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>20 мин чтения</span></p>
-<h1>Правила и трассировка: ширина, зазоры, земля, пары</h1><dl class="pass"><div><dt>Что нужно знать до урока</dt><dd>урок <a href="../m09/4.html">9.4</a></dd></div><div><dt>Что получится</dt><dd>набор правил для Altium и порядок, в котором ведут дорожки</dd></div><div><dt>Плата для примеров</dt><dd>CNCU-01, Ethernet-CAN на STM32F407, GPL-3.0</dd></div></dl></header>
-<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#snachala-pravila-potom-dorozhki">Сначала правила, потом дорожки</a></li><li class="l1"><a href="#shirina-dorozhki">Ширина дорожки</a></li><li class="l1"><a href="#zemlya-samoe-vazhnoe-pravilo">Земля: самое важное правило</a></li><li class="l1"><a href="#v-kakom-poryadke-vesti-dorozhki">В каком порядке вести дорожки</a></li><li class="l1"><a href="#ugly-otverstiya-dlina">Углы, отверстия, длина</a></li><li class="l1"><a href="#differencialnye-pary">Дифференциальные пары</a></li><li class="l1"><a href="#poligon-i-teplovye-mostiki">Полигон и тепловые мостики</a></li><li class="l1"><a href="#polnyy-primer-razvodim-odin-vyvod-pitaniya">Полный пример: разводим один вывод питания</a></li><li class="l1"><a href="#poslednie-shagi">Последние шаги</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
+<header class="lh"><div class="crumb"><a href="index.html">Altium и платы</a><span>9.5</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>чтение 35 мин</span><span>практика 6 ч</span><span class="nob">без платы</span><details class="rd"><summary aria-label="Размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>Правила и трассировка: ширина, зазоры, земля, пары</h1><dl class="pass"><div><dt>Что нужно знать до урока</dt><dd>урок <a href="../m09/4.html">9.4</a></dd></div><div><dt>Что понадобится</dt><dd>Плата не нужна. Компьютер с Altium Designer</dd></div><div><dt>Что получится</dt><dd>разведённая плата STM32_Mini без нарушений правил</dd></div><div><dt>Практика</dt><dd>Около 6 часов: правила, дорожки STM32_Mini по группам, две переделки и четыре расчёта</dd></div><div><dt>Платы для примеров</dt><dd>CNCU-01, Ethernet-CAN на STM32F407, GPL-3.0, и ваша STM32_Mini</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#snachala-pravila-potom-dorozhki">Сначала правила, потом дорожки</a></li><li class="l1"><a href="#shirina-dorozhki">Ширина дорожки</a></li><li class="l1"><a href="#zemlya-samoe-vazhnoe-pravilo">Земля: самое важное правило</a></li><li class="l1"><a href="#v-kakom-poryadke-vesti-dorozhki">В каком порядке вести дорожки</a></li><li class="l1"><a href="#ugly-otverstiya-dlina">Углы, отверстия, длина</a></li><li class="l1"><a href="#differencialnye-pary">Дифференциальные пары</a></li><li class="l1"><a href="#poligon-i-teplovye-mostiki">Полигон и тепловые мостики</a></li><li class="l1"><a href="#polnyy-primer-razvodim-odin-vyvod-pitaniya">Полный пример: разводим один вывод питания</a></li><li class="l1"><a href="#vasha-plata-stm32-mini-ot-pravil-do-nulya-oshibok">Ваша плата: STM32_Mini от правил до нуля ошибок</a></li><li class="l2"><a href="#shag-1-sobrat-pitanie-v-klass">Шаг 1. Собрать питание в класс</a></li><li class="l2"><a href="#shag-2-vpisat-pravila">Шаг 2. Вписать правила</a></li><li class="l2"><a href="#shag-3-gruppa-1-kondensatory-u-mk">Шаг 3. Группа 1: конденсаторы у МК</a></li><li class="l2"><a href="#shag-4-gruppa-2-kvarc">Шаг 4. Группа 2: кварц</a></li><li class="l2"><a href="#shag-5-gruppa-3-pitanie">Шаг 5. Группа 3: питание</a></li><li class="l2"><a href="#shag-6-gruppa-4-signaly">Шаг 6. Группа 4: сигналы</a></li><li class="l2"><a href="#shag-7-zemlya-s-dvuh-storon">Шаг 7. Земля с двух сторон</a></li><li class="l2"><a href="#shag-8-podpisi">Шаг 8. Подписи</a></li><li class="l2"><a href="#shag-9-proverit-i-sverit">Шаг 9. Проверить и сверить</a></li><li class="l1"><a href="#poslednie-shagi">Последние шаги</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
 <h2 id="snachala-pravila-potom-dorozhki"><span id="b-s1"></span>Сначала правила, потом дорожки<a aria-label="Ссылка на раздел" class="hl" href="#snachala-pravila-potom-dorozhki">#</a></h2>
-<p>Altium умеет следить за вами во время работы. Для этого ему один раз объясняют ограничения завода. Делается это в <strong>Design » Rules</strong> до первой дорожки. Если отложить на потом, в конце вы получите сотни ошибок.</p>
-<p class="tcap">Таблица 9.5.1. С чего начать обычную двухслойную плату</p>
-<div class="tw"><table><thead><tr><th>Правило в Altium</th><th>Удобно для начала</th><th>Предел JLCPCB (1 oz, 2 слоя)</th><th>Что означает</th></tr></thead><tbody><tr><td>Electrical » Clearance</td><td>0,2 мм</td><td>0,10 мм</td><td>Зазор между медью разных цепей</td></tr><tr><td>Routing » Width, сигналы</td><td>0,25 мм</td><td>0,10 мм</td><td>Ширина дорожки</td></tr><tr><td>Routing » Width, питание</td><td>0,5-1 мм и шире</td><td>-</td><td>Отдельное правило для цепей питания</td></tr><tr><td>Routing » Routing Via Style</td><td>0,6 / 0,3 мм</td><td>0,25 / 0,15 мм</td><td>Диаметр площадки и отверстия</td></tr><tr><td>Clearance для полигона</td><td>0,3-0,4 мм</td><td>-</td><td>Зазор от заливки до дорожек, облегчает пайку</td></tr><tr><td>Manufacturing » Board Outline Clearance</td><td>0,3-0,5 мм</td><td>0,2 мм</td><td>Медь не доходит до края</td></tr></tbody></table></div>
-<p><strong>Почему 0,2 мм, а не 0,1.</strong> На пределе завод делает плату, но процент брака растёт. Кроме того, зазор 0,2 мм легче паять: припой реже замыкает соседей.</p>
-<p><strong>Почему отверстие 0,3 мм.</strong> Сверло тоньше чаще ломается, поэтому совсем мелкие отверстия стоят дороже. Площадка вокруг должна быть с запасом: сверло попадает не точно в центр. При 0,6 / 0,3 мм остаётся кольцо 0,15 мм.</p>
-<p>Столбец «предел» взят со <a href="https://jlcpcb.com/capabilities/Capabilities" rel="noopener noreferrer" target="_blank">страницы возможностей JLCPCB</a> в декабре 2026 года, перед заказом проверьте её снова. Работать на пределе не нужно: брака больше, иногда выше цена.</p>
-<p>В проекте CNCU-01 стоят похожие числа: зазор 0,2 мм, ширина от 0,2 до 6 мм, зазор полигона 0,4 мм. Отверстия крупные, в основном 1,0 / 0,6 мм: первую версию автор заказывал на производстве, где минимум был 0,6 мм.</p>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Чужие значения по умолчанию</p><p>В правилах CNCU-01 размер отверстия разрешён от 0,025 до 2,54 мм. Это заводская настройка Altium, её не меняли. Такое правило не поймает отверстие, которое завод не просверлит. Пройдите весь список правил, а не только Width и Clearance.</p></aside>
-<p>На канале vadimka_pcb инженер Altium нашёл на плате автора зазор 0,1 мм между землёй и отверстием энкодера (<a href="https://www.youtube.com/watch?v=IwX-Ox0raB8&amp;t=100s" rel="noopener noreferrer" target="_blank">разбор</a>). Правильно настроенный Clearance показал бы его сразу.</p>
+<p>В первой половине урока правила и примеры на готовой плате CNCU-01. Во второй вы проводите дорожки на своей плате STM32_Mini, по группам, с проверкой после каждой.</p>
+<p>Altium умеет следить за вами во время работы. Для этого ему один раз объясняют ограничения завода. Делается это в <strong>Design » Rules</strong> до первой дорожки. Если отложить на потом, в конце вы получите сотни ошибок.</p>
+<p><strong>Как выглядит окно:</strong> <a href="https://my.altium.com/altium-designer/getting-started/configuring-basic-rules" rel="noopener noreferrer" target="_blank">основные правила</a>, <a href="https://my.altium.com/altium-designer/getting-started/configuring-advanced-design-rules" rel="noopener noreferrer" target="_blank">правила для полигона и края платы</a>. Страницы на английском, каждый шаг с картинкой.</p>
+<aside class="co co-note"><p class="co-t">К сведению. В меню Design нет команды Rules</p><p>Значит, проект создан с галочкой Constraint Management, и на её месте стоит <strong>Constraint Manager</strong>. Правила те же, но лежат в таблице. Зазоры на вкладке <strong>Clearances</strong>, ширина, отверстия и пары на вкладке <strong>Physical</strong>, остальное на вкладке <strong>All Rules</strong>. Числа берите из этого урока. Как заполнять таблицу, показано в <a href="https://www.altium.com/ru/documentation/altium-designer/tutorial/setting-up-design-constraints" rel="noopener noreferrer" target="_blank">учебнике Altium</a>, на русском. Новый проект создавайте без галочки, как в уроке <a href="../m09/3.html">9.3</a>.</p></aside>
+<p class="tcap"><b>Таблица 9.5.1.</b> С чего начать обычную двухслойную плату</p>
+<div class="tw"><table><thead><tr><th>Правило в Altium</th><th>Удобно для начала</th><th>Предел JLCPCB (1 oz, 2 слоя)</th><th>Что означает</th></tr></thead><tbody><tr><td>Electrical » Clearance</td><td>0,2 мм</td><td>0,10 мм</td><td>Зазор между медью разных цепей</td></tr><tr><td>Routing » Width, сигналы</td><td>0,25 мм</td><td>0,10 мм</td><td>Ширина дорожки</td></tr><tr><td>Routing » Width, питание</td><td>0,5-1 мм и шире</td><td>-</td><td>Отдельное правило для цепей питания</td></tr><tr><td>Routing » Routing Via Style</td><td>0,6 / 0,3 мм</td><td>0,25 / 0,15 мм</td><td>Диаметр площадки и отверстия</td></tr><tr><td>Clearance для полигона</td><td>0,3-0,4 мм</td><td>-</td><td>Зазор от заливки до дорожек, облегчает пайку</td></tr><tr><td>Manufacturing » Board Outline Clearance</td><td>0,3-0,5 мм</td><td>0,2 мм</td><td>Медь не доходит до края</td></tr></tbody></table></div>
+<p><strong>Почему 0,2 мм, а не 0,1.</strong> На пределе завод делает плату, но процент брака растёт. Кроме того, зазор 0,2 мм легче паять: припой реже замыкает соседей.</p>
+<p><strong>Почему отверстие 0,3 мм.</strong> Сверло тоньше чаще ломается, поэтому совсем мелкие отверстия стоят дороже. Площадка вокруг должна быть с запасом: сверло попадает не точно в центр. При 0,6 / 0,3 мм остаётся кольцо 0,15 мм.</p>
+<p>Столбец «предел» взят со <a href="https://jlcpcb.com/capabilities/Capabilities" rel="noopener noreferrer" target="_blank">страницы возможностей JLCPCB</a> в декабре 2026 года, перед заказом проверьте её снова. Работать на пределе не нужно: брака больше, иногда выше цена.</p>
+<p>В проекте CNCU-01 стоят похожие числа: зазор 0,2 мм, ширина от 0,2 до 6 мм, зазор полигона 0,4 мм. Отверстия крупные, в основном 1,0 / 0,6 мм: первую версию автор заказывал на производстве, где минимум был 0,6 мм.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Чужие значения по умолчанию</p><p>В правилах CNCU-01 размер отверстия разрешён от 0,025 до 2,54 мм. Это заводская настройка Altium, её не меняли. Такое правило не поймает отверстие, которое завод не просверлит. Пройдите весь список правил, а не только Width и Clearance.</p></aside>
+<p>На канале vadimka_pcb инженер Altium нашёл на плате автора зазор 0,1 мм между землёй и отверстием энкодера (<a href="https://www.youtube.com/watch?v=IwX-Ox0raB8&amp;t=100s" rel="noopener noreferrer" target="_blank">разбор</a>). Правильно настроенный Clearance показал бы его сразу.</p>
 <h2 id="shirina-dorozhki"><span id="b-s2"></span>Ширина дорожки<a aria-label="Ссылка на раздел" class="hl" href="#shirina-dorozhki">#</a></h2>
-<p>Дорожка это тонкий провод. Она имеет сопротивление и греется. Чем больше ток, тем она должна быть шире.</p>
-<p class="tcap">Таблица 9.5.2. Минимальная ширина по IPC-2221, медь 35 мкм, нагрев на 10 °C</p>
-<div class="tw"><table><thead><tr><th>Ток</th><th>Наружный слой</th><th>Внутренний слой</th><th>Пример</th></tr></thead><tbody><tr><td>0,5 А</td><td>0,12 мм</td><td>0,30 мм</td><td>Питание датчиков</td></tr><tr><td>1 А</td><td>0,30 мм</td><td>0,78 мм</td><td>Весь STM32 с модулями</td></tr><tr><td>2 А</td><td>0,78 мм</td><td>2,0 мм</td><td>Небольшой мотор</td></tr><tr><td>3 А</td><td>1,4 мм</td><td>3,6 мм</td><td>Выход LM2596 на пределе</td></tr><tr><td>5 А</td><td>2,8 мм</td><td>7,2 мм</td><td>Лента светодиодов</td></tr></tbody></table></div>
-<p>Это минимум. Если место есть, ведите шире, а большие токи пускайте полигоном. В Altium для этого создают отдельное правило Width и выше ставят его приоритет.</p>
-<p><strong>Вторая причина делать шире: падение напряжения.</strong> Сопротивление меди толщиной 35 мкм примерно 0,5 мОм на квадрат. Квадраты считают так: длину делят на ширину.</p>
-<p class="tcap">Таблица 9.5.3. Сколько теряется на дорожке длиной 50 мм</p>
-<div class="tw"><table><thead><tr><th>Ширина</th><th>Квадратов</th><th>Сопротивление</th><th>При 0,5 А</th><th>При 2 А</th></tr></thead><tbody><tr><td>0,25 мм</td><td>200</td><td>0,10 Ом</td><td>0,05 В</td><td>0,20 В</td></tr><tr><td>0,5 мм</td><td>100</td><td>0,05 Ом</td><td>0,025 В</td><td>0,10 В</td></tr><tr><td>1 мм</td><td>50</td><td>0,025 Ом</td><td>0,012 В</td><td>0,05 В</td></tr><tr><td>2 мм</td><td>25</td><td>0,012 Ом</td><td>0,006 В</td><td>0,025 В</td></tr></tbody></table></div>
-<p>Для питания 3,3 В потеря 0,2 В это уже 6 %. И не забудьте обратный путь: если земля тоже идёт дорожкой, потеря удваивается.</p>
-<p><strong>Полный пример.</strong> Плата берёт 0,4 А от 5 В, дорожка 80 мм. По нагреву хватит 0,1 мм. По падению: 0,25 мм даёт 320 квадратов, 0,16 Ом, 0,064 В. Берём 1 мм: 0,016 В. Место есть, поэтому так и делаем.</p>
-<figure id="p-59799d0d"><img alt="Цепи питания CNCU-01: чем ближе к входу, тем шире. Пунктир это нижняя сторона" decoding="async" height="1584" loading="lazy" src="../img/59799d0d36e940.webp" style="max-width:min(100%,589px)" width="1700"/><figcaption>Рис. 9.5.1. Цепи питания CNCU-01: чем ближе к входу, тем шире. Пунктир это нижняя сторона<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
-<p>На плате это хорошо видно: вход сделан дорожкой 2 мм, линия 5 В от 0,5 до 1,2 мм, линия 3,3 В от 0,25 до 1,2 мм, сигналы 0,25-0,3 мм.</p>
-<figure id="p-18c2593c"><img alt="Плата драйвера моторов TB6612. К выводам MOTORA, MOTORB и Vmotor идёт широкая медь, по ней течёт ток мотора. К управляющим входам сверху идут тонкие дорожки" data-kind="jpg" decoding="async" height="360" loading="lazy" src="../img/18c2593cdce402.webp" style="max-width:min(100%,430px)" width="505"/><figcaption>Рис. 9.5.2. Плата драйвера моторов TB6612. К выводам MOTORA, MOTORB и Vmotor идёт широкая медь, по ней течёт ток мотора. К управляющим входам сверху идут тонкие дорожки<br/>Источник: <a href="https://learn.adafruit.com/assets/24271" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0, обрезано</figcaption></figure>
+<p>Дорожка это тонкий провод. Она имеет сопротивление и греется. Чем больше ток, тем она должна быть шире.</p>
+<p class="tcap"><b>Таблица 9.5.2.</b> Минимальная ширина по IPC-2221, медь 35 мкм, нагрев на 10 °C</p>
+<div class="tw"><table><thead><tr><th>Ток</th><th>Наружный слой</th><th>Внутренний слой</th><th>Пример</th></tr></thead><tbody><tr><td>0,5 А</td><td>0,12 мм</td><td>0,30 мм</td><td>Питание датчиков</td></tr><tr><td>1 А</td><td>0,30 мм</td><td>0,78 мм</td><td>Весь STM32 с модулями</td></tr><tr><td>2 А</td><td>0,78 мм</td><td>2,0 мм</td><td>Небольшой мотор</td></tr><tr><td>3 А</td><td>1,4 мм</td><td>3,6 мм</td><td>Выход LM2596 на пределе</td></tr><tr><td>5 А</td><td>2,8 мм</td><td>7,2 мм</td><td>Лента светодиодов</td></tr></tbody></table></div>
+<p>Это минимум. Если место есть, ведите шире, а большие токи пускайте полигоном. В Altium для этого создают отдельное правило Width и выше ставят его приоритет.</p>
+<p><strong>Вторая причина делать шире: падение напряжения.</strong> Сопротивление меди толщиной 35 мкм примерно 0,5 мОм на квадрат. Квадраты считают так: длину делят на ширину.</p>
+<p class="tcap"><b>Таблица 9.5.3.</b> Сколько теряется на дорожке длиной 50 мм</p>
+<div class="tw"><table><thead><tr><th>Ширина</th><th>Квадратов</th><th>Сопротивление</th><th>При 0,5 А</th><th>При 2 А</th></tr></thead><tbody><tr><td>0,25 мм</td><td>200</td><td>0,10 Ом</td><td>0,05 В</td><td>0,20 В</td></tr><tr><td>0,5 мм</td><td>100</td><td>0,05 Ом</td><td>0,025 В</td><td>0,10 В</td></tr><tr><td>1 мм</td><td>50</td><td>0,025 Ом</td><td>0,012 В</td><td>0,05 В</td></tr><tr><td>2 мм</td><td>25</td><td>0,012 Ом</td><td>0,006 В</td><td>0,025 В</td></tr></tbody></table></div>
+<p>Для питания 3,3 В потеря 0,2 В это уже 6 %. И не забудьте обратный путь: если земля тоже идёт дорожкой, потеря удваивается.</p>
+<p><strong>Полный пример.</strong> Плата берёт 0,4 А от 5 В, дорожка 80 мм. По нагреву хватит 0,1 мм. По падению: 0,25 мм даёт 320 квадратов, 0,16 Ом, 0,064 В. Берём 1 мм: 0,016 В. Место есть, поэтому так и делаем.</p>
+<figure id="p-edfaf650"><img alt="Цепи питания CNCU-01: чем ближе к входу, тем шире. Пунктир это нижняя сторона" decoding="async" height="1584" loading="lazy" src="../img/edfaf650e23288.webp" style="max-width:min(100%,589px)" width="1700"/><figcaption><b>Рис. 9.5.1.</b> Цепи питания CNCU-01: чем ближе к входу, тем шире. Пунктир это нижняя сторона<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p>На плате это хорошо видно: вход сделан дорожкой 2 мм, линия 5 В от 0,5 до 1,2 мм, линия 3,3 В от 0,25 до 1,2 мм, сигналы 0,25-0,3 мм.</p>
+<figure id="p-31d65878"><img alt="Плата драйвера моторов TB6612. К выводам MOTORA, MOTORB и Vmotor идёт широкая медь, по ней течёт ток мотора. К управляющим входам сверху идут тонкие дорожки" data-kind="jpg" decoding="async" height="360" loading="lazy" src="../img/31d658781eb984.webp" style="max-width:min(100%,430px)" width="505"/><figcaption><b>Рис. 9.5.2.</b> Плата драйвера моторов TB6612. К выводам MOTORA, MOTORB и Vmotor идёт широкая медь, по ней течёт ток мотора. К управляющим входам сверху идут тонкие дорожки<br/>Источник: <a href="https://learn.adafruit.com/assets/24271" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0, обрезано</figcaption></figure>
 <h2 id="zemlya-samoe-vazhnoe-pravilo"><span id="b-s3"></span>Земля: самое важное правило<a aria-label="Ссылка на раздел" class="hl" href="#zemlya-samoe-vazhnoe-pravilo">#</a></h2>
-<p>Ток всегда возвращается к источнику. Быстрый сигнал возвращается <strong>прямо под своей дорожкой</strong>, если там есть медь. Если медь разрезана, ток идёт в обход. Получается большая петля, а это антенна: она излучает и ловит помехи.</p>
-<figure><img alt="Почему нельзя резать землю под сигналом" decoding="async" height="687" loading="lazy" src="../img/eda0b121798a8e.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 9.5.3. Почему нельзя резать землю под сигналом</figcaption></figure>
+<p>Ток всегда возвращается к источнику. Быстрый сигнал возвращается <strong>прямо под своей дорожкой</strong>, если там есть медь. Если медь разрезана, ток идёт в обход. Получается большая петля, а это антенна: она излучает и ловит помехи.</p>
+<figure><img alt="Почему нельзя резать землю под сигналом" decoding="async" height="687" loading="lazy" src="../img/529ca818d836e2.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 9.5.3.</b> Почему нельзя резать землю под сигналом</figcaption></figure>
 <p><strong>Что делать на двух слоях.</strong></p>
 <ol><li>
-Верхнюю сторону отдайте деталям и большинству дорожек.
+Верхнюю сторону отдайте деталям и большинству дорожек.
 </li><li>
 Нижнюю держите как можно более целой землёй. По ней пускайте только короткие перемычки.
 </li><li>
 Залейте свободные места на обеих сторонах полигоном GND: <strong>Place » Polygon Pour</strong>, цепь GND.
 </li><li>
-Соедините обе земли отверстиями. Ставьте отверстие у каждого вывода земли и у каждого конденсатора.
+Соедините обе земли отверстиями. Ставьте отверстие у каждого вывода земли и у каждого конденсатора.
 </li></ol>
-<figure id="p-1a7fb235"><img alt="Заливка на настоящей плате: стрелки показывают на сплошную медь под красной маской. Тёмные линии это зазоры вокруг дорожек" data-kind="jpg" decoding="async" height="257" loading="lazy" src="../img/1a7fb23546f0d1.webp" style="max-width:min(100%,453px)" width="500"/><figcaption>Рис. 9.5.4. Заливка на настоящей плате: стрелки показывают на сплошную медь под красной маской. Тёмные линии это зазоры вокруг дорожек<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/pcb-basics" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: SFUptownMaker)</a>, CC BY-SA 4.0</figcaption></figure>
-<figure id="p-3c74930c"><img alt="Нижняя сторона CNCU-01. Синее это медь, в основном земля. Светлые линии разрезают её" decoding="async" height="1267" loading="lazy" src="../img/3c74930cf3570e.webp" style="max-width:min(100%,476px)" width="1360"/><figcaption>Рис. 9.5.5. Нижняя сторона CNCU-01. Синее это медь, в основном земля. Светлые линии разрезают её<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
-<p>На рис. 9.5.5 видно обратную сторону двухслойной платы. Сотни дорожек режут землю на куски. На такой сложной плате избежать этого трудно, поэтому TI для этой микросхемы Ethernet советует минимум четыре слоя, а ST для STM32F4 тоже говорит о четырёх.</p>
-<aside class="co co-tip"><p class="co-t">Совет. Когда переходить на 4 слоя</p><p>Берите четыре слоя, если есть Ethernet, USB High Speed, внешняя память или микросхема больше 64 ножек. Простой порядок: сигналы, земля, земля или питание, сигналы. Земля сразу под сигналами, и половина правил выполняется сама.</p></aside>
-<aside class="co co-note"><p class="co-t">К сведению. Разделять ли аналоговую и цифровую землю</p><p>В старых статьях советуют две отдельные земли с одной точкой соединения. Для плат с одним микроконтроллером это чаще вредит: дорожка пересекает разрез, и получается та самая петля. Берите одну сплошную землю, а разделяйте <strong>детали</strong>: аналоговые в одном углу, шумные в другом. Такой же совет даёт <a href="https://resources.altium.com/ru/p/pcb-layout-guidelines" rel="noopener noreferrer" target="_blank">Altium</a>.</p></aside>
-<h2 id="v-kakom-poryadke-vesti-dorozhki"><span id="b-s4"></span>В каком порядке вести дорожки<a aria-label="Ссылка на раздел" class="hl" href="#v-kakom-poryadke-vesti-dorozhki">#</a></h2>
+<figure id="p-73d35656"><img alt="Заливка на настоящей плате: стрелки показывают на сплошную медь под красной маской. Тёмные линии это зазоры вокруг дорожек" data-kind="jpg" decoding="async" height="257" loading="lazy" src="../img/73d35656e08d8c.webp" style="max-width:min(100%,453px)" width="500"/><figcaption><b>Рис. 9.5.4.</b> Заливка на настоящей плате: стрелки показывают на сплошную медь под красной маской. Тёмные линии это зазоры вокруг дорожек<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/pcb-basics" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: SFUptownMaker)</a>, CC BY-SA 4.0</figcaption></figure>
+<figure id="p-1046bbd2"><img alt="Нижняя сторона CNCU-01. Синее это медь, в основном земля. Светлые линии разрезают её" decoding="async" height="1267" loading="lazy" src="../img/1046bbd260c0e8.webp" style="max-width:min(100%,476px)" width="1360"/><figcaption><b>Рис. 9.5.5.</b> Нижняя сторона CNCU-01. Синее это медь, в основном земля. Светлые линии разрезают её<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p>На рис. 9.5.5 видно обратную сторону двухслойной платы. Сотни дорожек режут землю на куски. На такой сложной плате избежать этого трудно, поэтому TI для этой микросхемы Ethernet советует минимум четыре слоя, а ST для STM32F4 тоже говорит о четырёх.</p>
+<aside class="co co-tip"><p class="co-t">Совет. Когда переходить на 4 слоя</p><p>Берите четыре слоя, если есть Ethernet, USB High Speed, внешняя память или микросхема больше 64 ножек. Простой порядок: сигналы, земля, земля или питание, сигналы. Земля сразу под сигналами, и половина правил выполняется сама.</p></aside>
+<aside class="co co-note"><p class="co-t">К сведению. Разделять ли аналоговую и цифровую землю</p><p>В старых статьях советуют две отдельные земли с одной точкой соединения. Для плат с одним микроконтроллером это чаще вредит: дорожка пересекает разрез, и получается та самая петля. Берите одну сплошную землю, а разделяйте <strong>детали</strong>: аналоговые в одном углу, шумные в другом. Такой же совет даёт <a href="https://resources.altium.com/ru/p/pcb-layout-guidelines" rel="noopener noreferrer" target="_blank">Altium</a>.</p></aside>
+<h2 id="v-kakom-poryadke-vesti-dorozhki"><span id="b-s4"></span>В каком порядке вести дорожки<a aria-label="Ссылка на раздел" class="hl" href="#v-kakom-poryadke-vesti-dorozhki">#</a></h2>
 <ol><li>
-<strong>Ключевая петля преобразователя</strong> и развязывающие конденсаторы.
+<strong>Ключевая петля преобразователя</strong> и развязывающие конденсаторы.
 </li><li>
 <strong>Кварц.</strong>
 </li><li>
 <strong>Дифференциальные пары</strong>: USB, Ethernet, CAN.
 </li><li>
-<strong>Быстрые сигналы</strong>: тактовая 50 МГц, SDIO, SPI.
+<strong>Быстрые сигналы</strong>: тактовая 50 МГц, SDIO, SPI.
 </li><li>
 <strong>Питание.</strong>
 </li><li>
 <strong>Медленные сигналы</strong>: UART, I2C, кнопки, светодиоды.
 </li><li>
-<strong>Полигоны земли</strong> и отверстия между слоями.
+<strong>Полигоны земли</strong> и отверстия между слоями.
 </li></ol>
-<aside class="co co-tip"><p class="co-t">Совет. Клавиши для трассировки в Altium</p><ul><li>
+<aside class="co co-tip"><p class="co-t">Совет. Клавиши для трассировки в Altium</p><ul><li>
 <strong>Ctrl+W</strong> начать дорожку. <strong>Shift+пробел</strong> меняет форму угла, <strong>пробел</strong> направление.
 </li><li>
-<strong>Ctrl+Shift+колесо мыши</strong> переходит на другой слой и ставит отверстие.
+<strong>Ctrl+Shift+колесо мыши</strong> переходит на другой слой и ставит отверстие.
 </li><li>
-<strong>Shift+R</strong> переключает поведение у препятствия: обойти, толкнуть, остановиться.
+<strong>Shift+R</strong> переключает поведение у препятствия: обойти, толкнуть, остановиться.
 </li><li>
-<strong>Tab</strong> во время трассировки открывает свойства, там меняют ширину.
+<strong>Tab</strong> во время трассировки открывает свойства, там меняют ширину. Клавиша <strong>3</strong> переключает её между минимальной, обычной и максимальной из правила.
 </li><li>
 <strong>Backspace</strong> убирает последний отрезок.
 </li></ul></aside>
 <h2 id="ugly-otverstiya-dlina"><span id="b-s5"></span>Углы, отверстия, длина<a aria-label="Ссылка на раздел" class="hl" href="#ugly-otverstiya-dlina">#</a></h2>
-<figure><img alt="Частые ошибки в дорожках" decoding="async" height="622" loading="lazy" src="../img/a8e175cdb1809e.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 9.5.6. Частые ошибки в дорожках</figcaption></figure>
-<figure id="p-789d17f1"><img alt="Дорожки под синей маской: повороты в основном по 45°. Маленькие кружки с точкой это переходные отверстия, через них сигнал уходит на другую сторону" data-kind="jpg" decoding="async" height="563" loading="lazy" src="../img/789d17f17ab89c.webp" style="max-width:min(100%,476px)" width="833"/><figcaption>Рис. 9.5.7. Дорожки под синей маской: повороты в основном по 45°. Маленькие кружки с точкой это переходные отверстия, через них сигнал уходит на другую сторону<br/>Источник: <a href="https://learn.adafruit.com/assets/28591" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0, обрезано</figcaption></figure>
+<figure><img alt="Частые ошибки в дорожках" decoding="async" height="622" loading="lazy" src="../img/ca13362cdcaf45.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 9.5.6.</b> Частые ошибки в дорожках</figcaption></figure>
+<figure id="p-6f680a90"><img alt="Дорожки под синей маской: повороты в основном по 45°. Маленькие кружки с точкой это переходные отверстия, через них сигнал уходит на другую сторону" data-kind="jpg" decoding="async" height="563" loading="lazy" src="../img/6f680a90167c44.webp" style="max-width:min(100%,476px)" width="833"/><figcaption><b>Рис. 9.5.7.</b> Дорожки под синей маской: повороты в основном по 45°. Маленькие кружки с точкой это переходные отверстия, через них сигнал уходит на другую сторону<br/>Источник: <a href="https://learn.adafruit.com/assets/28591" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0, обрезано</figcaption></figure>
 <ul><li>
-Поворачивайте под 45°. Прямой угол на обычных скоростях не страшен для сигнала, но 45° короче и аккуратнее.
+Поворачивайте под 45°. Прямой угол на обычных скоростях не страшен для сигнала, но 45° короче и аккуратнее.
 </li><li>
-Острых углов меньше 90° избегайте: в них может задержаться травильный раствор.
+Острых углов меньше 90° избегайте: в них может задержаться травильный раствор.
 </li><li>
-Каждое отверстие добавляет сопротивление и индуктивность. Для питания ставьте по нескольку рядом. TI советует одно отверстие на каждый ампер.
+Каждое отверстие добавляет сопротивление и индуктивность. Для питания ставьте по нескольку рядом. TI советует одно отверстие на каждый ампер.
 </li><li>
 Не тяните параллельные длинные дорожки вплотную, они влияют друг на друга.
 </li></ul>
-<p><strong>Сколько отверстий нужно под ток.</strong> Отверстие это трубка из меди. При диаметре 0,3 мм и стенке 20 мкм её развёрнутая ширина 3,14 × 0,3 = 0,94 мм, но медь почти вдвое тоньше обычной. Получается примерно как дорожка 0,5 мм. Одного хватит на ампер, но по два-три надёжнее: одно может оказаться бракованным.</p>
-<p>Ориентир для соседних дорожек: расстояние между быстрыми дорожками в три раза больше их ширины.</p>
-<figure id="p-62c9708e"><img alt="Зачем отверстию нужна площадка с запасом: сверло ушло в сторону, и поясок меди с одной стороны почти исчез" data-kind="jpg" decoding="async" height="306" loading="lazy" src="../img/62c9708e994619.webp" style="max-width:min(100%,408px)" width="500"/><figcaption>Рис. 9.5.8. Зачем отверстию нужна площадка с запасом: сверло ушло в сторону, и поясок меди с одной стороны почти исчез<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/pcb-basics" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: SFUptownMaker)</a>, CC BY-SA 4.0</figcaption></figure>
+<p><strong>Сколько отверстий нужно под ток.</strong> Отверстие это трубка из меди. При диаметре 0,3 мм и стенке 20 мкм её развёрнутая ширина 3,14 × 0,3 = 0,94 мм, но медь почти вдвое тоньше обычной. Получается примерно как дорожка 0,5 мм. Одного хватит на ампер, но по два-три надёжнее: одно может оказаться бракованным.</p>
+<p>Ориентир для соседних дорожек: расстояние между быстрыми дорожками в три раза больше их ширины.</p>
+<figure id="p-52365eda"><img alt="Зачем отверстию нужна площадка с запасом: сверло ушло в сторону, и поясок меди с одной стороны почти исчез" data-kind="jpg" decoding="async" height="306" loading="lazy" src="../img/52365eda9664c4.webp" style="max-width:min(100%,408px)" width="500"/><figcaption><b>Рис. 9.5.8.</b> Зачем отверстию нужна площадка с запасом: сверло ушло в сторону, и поясок меди с одной стороны почти исчез<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/pcb-basics" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: SFUptownMaker)</a>, CC BY-SA 4.0</figcaption></figure>
 <h2 id="differencialnye-pary"><span id="b-s6"></span>Дифференциальные пары<a aria-label="Ссылка на раздел" class="hl" href="#differencialnye-pary">#</a></h2>
-<p>USB, CAN и Ethernet передают сигнал двумя проводами: в одном он прямой, в другом перевёрнутый. Приёмник вычитает одно из другого, и общая помеха исчезает. Это работает, пока оба провода идут вместе и имеют одну длину.</p>
-<figure><img alt="Пара должна идти вместе" decoding="async" height="622" loading="lazy" src="../img/b512c44c524485.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 9.5.9. Пара должна идти вместе</figcaption></figure>
-<p><strong>Как задать пару в Altium.</strong> На схеме назовите цепи с окончанием _P и _N и поставьте на них <strong>Place » Directives » Differential Pair</strong>. На плате ведите их вместе командой <strong>Route » Interactive Differential Pair Routing</strong>. Ширину и зазор задаёт правило Differential Pairs Routing.</p>
-<p><strong>Сколько миллиметров разницы можно.</strong> Сигнал проходит по плате около 15 см за 1 нс. У USB Full Speed один бит длится 83 нс, поэтому даже 10 мм разницы (0,07 нс) не заметны. У Ethernet 100 Мбит/с один символ 8 нс, и разница в 1-2 мм спокойно проходит. Выравнивать до сотых нужно только память DDR и гигабитные линии. Гораздо важнее, чтобы под парой была целая земля.</p>
-<figure id="p-4a1ab259"><img alt="Пары Ethernet: TD (красная и оранжевая), RD (синяя и зелёная). Тёмные квадраты это резисторы 51 Ом" decoding="async" height="1870" loading="lazy" src="../img/4a1ab25957e3d6.webp" style="max-width:min(100%,408px)" width="1360"/><figcaption>Рис. 9.5.10. Пары Ethernet: TD (красная и оранжевая), RD (синяя и зелёная). Тёмные квадраты это резисторы 51 Ом<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
-<p>Измерим по файлу. У пары TD обе дорожки по 26,1 мм, разницы нет. У пары RD 33,2 и 33,9 мм, разница 0,7 мм, это мало. На парах нет ни одного переходного отверстия. Автор писал, что разводка Ethernet заняла больше всего времени, и это видно.</p>
-<p>Слабое место здесь импеданс. TI просит 100 Ом для пары, или 50 Ом на каждую дорожку. Дорожка 0,25 мм на двухслойной плате 1,6 мм сама по себе имеет около 130 Ом (наша оценка по упрощённой формуле, без учёта земли по бокам). При длине 3 см связь обычно всё равно работает, но запаса мало. На четырёх слоях до земли 0,2 мм, и нужные 50 Ом получаются при разумной ширине.</p>
-<aside class="co co-why"><p class="co-t">Зачем это нужно. Что такое импеданс простыми словами</p><p>Быстрый сигнал бежит по дорожке как волна по шлангу. Если шланг внезапно меняет толщину, часть волны отражается назад. Импеданс это «толщина шланга» для сигнала. Он зависит от ширины дорожки и расстояния до земли. В Altium его считает <strong>Design » Layer Stack Manager</strong>, вкладка Impedance.</p></aside>
-<h2 id="poligon-i-teplovye-mostiki"><span id="b-s7"></span>Полигон и тепловые мостики<a aria-label="Ссылка на раздел" class="hl" href="#poligon-i-teplovye-mostiki">#</a></h2>
-<p>Полигон соединяется с площадкой либо сплошной медью (<strong>Direct</strong>), либо четырьмя мостиками (<strong>Relief</strong>). Выбирают в правиле <strong>Plane » Polygon Connect Style</strong>.</p>
-<figure><img alt="Зачем нужны мостики у площадок" decoding="async" height="622" loading="lazy" src="../img/7f98aa2a111408.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 9.5.11. Зачем нужны мостики у площадок</figcaption></figure>
-<figure id="p-8cc698c1"><img alt="Мостики на настоящей плате: площадка GND соединена с заливкой четырьмя узкими полосками. У VIN и SCL вокруг сплошной зазор" data-kind="jpg" decoding="async" height="558" loading="lazy" src="../img/8cc698c1bdc274.webp" style="max-width:min(100%,476px)" width="1049"/><figcaption>Рис. 9.5.12. Мостики на настоящей плате: площадка GND соединена с заливкой четырьмя узкими полосками. У VIN и SCL вокруг сплошной зазор<br/>Источник: <a href="https://learn.adafruit.com/assets/28974" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0, обрезано</figcaption></figure>
+<p>USB, CAN и Ethernet передают сигнал двумя проводами: в одном он прямой, в другом перевёрнутый. Приёмник вычитает одно из другого, и общая помеха исчезает. Это работает, пока оба провода идут вместе и имеют одну длину.</p>
+<figure><img alt="Пара должна идти вместе" decoding="async" height="622" loading="lazy" src="../img/4ac057915ee2e0.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 9.5.9.</b> Пара должна идти вместе</figcaption></figure>
+<p><strong>Как задать пару в Altium.</strong> На схеме назовите цепи с окончанием _P и _N и поставьте на них <strong>Place » Directives » Differential Pair</strong>. На плате ведите их вместе командой <strong>Route » Interactive Differential Pair Routing</strong>. Ширину и зазор задаёт правило Differential Pairs Routing.</p>
+<p><strong>Сколько миллиметров разницы можно.</strong> Сигнал проходит по плате около 15 см за 1 нс. У USB Full Speed один бит длится 83 нс, поэтому даже 10 мм разницы (0,07 нс) не заметны. У Ethernet 100 Мбит/с один символ 8 нс, и разница в 1-2 мм спокойно проходит. Выравнивать до сотых нужно только память DDR и гигабитные линии. Гораздо важнее, чтобы под парой была целая земля.</p>
+<figure id="p-81e40bd7"><img alt="Пары Ethernet: TD (красная и оранжевая), RD (синяя и зелёная). Тёмные квадраты это резисторы 51 Ом" decoding="async" height="1870" loading="lazy" src="../img/81e40bd70c12c4.webp" style="max-width:min(100%,408px)" width="1360"/><figcaption><b>Рис. 9.5.10.</b> Пары Ethernet: TD (красная и оранжевая), RD (синяя и зелёная). Тёмные квадраты это резисторы 51 Ом<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p>Измерим по файлу. У пары TD обе дорожки по 26,1 мм, разницы нет. У пары RD 33,2 и 33,9 мм, разница 0,7 мм, это мало. На парах нет ни одного переходного отверстия. Автор писал, что разводка Ethernet заняла больше всего времени, и это видно.</p>
+<p>Слабое место здесь импеданс. TI просит 100 Ом для пары, или 50 Ом на каждую дорожку. Дорожка 0,25 мм на двухслойной плате 1,6 мм сама по себе имеет около 130 Ом (наша оценка по упрощённой формуле, без учёта земли по бокам). При длине 3 см связь обычно всё равно работает, но запаса мало. На четырёх слоях до земли 0,2 мм, и нужные 50 Ом получаются при разумной ширине.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Что такое импеданс простыми словами</p><p>Быстрый сигнал бежит по дорожке как волна по шлангу. Если шланг внезапно меняет толщину, часть волны отражается назад. Импеданс это «толщина шланга» для сигнала. Он зависит от ширины дорожки и расстояния до земли. В Altium его считает <strong>Design » Layer Stack Manager</strong>, вкладка Impedance.</p></aside>
+<h2 id="poligon-i-teplovye-mostiki"><span id="b-s7"></span>Полигон и тепловые мостики<a aria-label="Ссылка на раздел" class="hl" href="#poligon-i-teplovye-mostiki">#</a></h2>
+<p>Полигон соединяется с площадкой либо сплошной медью (<strong>Direct</strong>), либо четырьмя мостиками (<strong>Relief</strong>). Выбирают в правиле <strong>Plane » Polygon Connect Style</strong>.</p>
+<figure><img alt="Зачем нужны мостики у площадок" decoding="async" height="622" loading="lazy" src="../img/87535d3f701ee1.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 9.5.11.</b> Зачем нужны мостики у площадок</figcaption></figure>
+<figure id="p-6158cf91"><img alt="Мостики на настоящей плате: площадка GND соединена с заливкой четырьмя узкими полосками. У VIN и SCL вокруг сплошной зазор" data-kind="jpg" decoding="async" height="558" loading="lazy" src="../img/6158cf919dd499.webp" style="max-width:min(100%,476px)" width="1049"/><figcaption><b>Рис. 9.5.12.</b> Мостики на настоящей плате: площадка GND соединена с заливкой четырьмя узкими полосками. У VIN и SCL вокруг сплошной зазор<br/>Источник: <a href="https://learn.adafruit.com/assets/28974" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0, обрезано</figcaption></figure>
 <ul><li>
-<strong>Relief</strong> для ножек, которые паяют паяльником. Медь отводит тепло, и без мостиков припой не расплавится.
+<strong>Relief</strong> для ножек, которые паяют паяльником. Медь отводит тепло, и без мостиков припой не расплавится.
 </li><li>
-<strong>Direct</strong> для переходных отверстий и горячих корпусов: им наоборот нужен отвод тепла.
+<strong>Direct</strong> для переходных отверстий и горячих корпусов: им наоборот нужен отвод тепла.
 </li><li>
-<strong>Мелкие детали.</strong> Если у резистора 0402 одна площадка в полигоне, а другая на тонкой дорожке, в печи они нагреются по-разному. Одна сторона припаяется раньше и поднимет деталь вертикально, как надгробие. Отсюда название дефекта: tombstoning.
+<strong>Мелкие детали.</strong> Если у резистора 0402 одна площадка в полигоне, а другая на тонкой дорожке, в печи они нагреются по-разному. Одна сторона припаяется раньше и поднимет деталь вертикально, как надгробие. Отсюда название дефекта: tombstoning.
 </li><li>
-<strong>Мёртвая медь.</strong> Кусочки полигона без связи с землёй удаляйте: в свойствах полигона включите Remove Dead Copper.
+<strong>Мёртвая медь.</strong> Кусочки полигона без связи с землёй удаляйте: в свойствах полигона включите Remove Dead Copper.
 </li></ul>
 <h2 id="polnyy-primer-razvodim-odin-vyvod-pitaniya"><span id="b-s8"></span>Полный пример: разводим один вывод питания<a aria-label="Ссылка на раздел" class="hl" href="#polnyy-primer-razvodim-odin-vyvod-pitaniya">#</a></h2>
-<p>Задача: вывод VDD 50 у STM32, конденсатор C33, питание 3,3 В, земля снизу.</p>
+<p>Задача: вывод VDD 50 у STM32, конденсатор C33, питание 3,3 В, земля снизу.</p>
 <ol><li>
-Ставим C33 в 2 мм от вывода, площадкой 3,3 В к нему.
+Ставим C33 в 2 мм от вывода, площадкой 3,3 В к нему.
 </li><li>
-Ведём дорожку 0,3 мм от вывода к конденсатору. Шире нельзя: шаг ножек 0,5 мм, ширина ножки около 0,25 мм.
+Ведём дорожку 0,3 мм от вывода к конденсатору. Шире нельзя: шаг ножек 0,5 мм, ширина ножки около 0,25 мм.
 </li><li>
-От конденсатора дальше дорожка сразу расширяется до 0,5-0,8 мм и уходит к питанию.
+От конденсатора дальше дорожка сразу расширяется до 0,5-0,8 мм и уходит к питанию.
 </li><li>
-У другой площадки ставим отверстие 0,6 / 0,3 мм в землю. Дорожка до него не длиннее 0,5 мм.
+У другой площадки ставим отверстие 0,6 / 0,3 мм в землю. Дорожка до него не длиннее 0,5 мм.
 </li><li>
 Вывод VSS рядом получает <strong>своё</strong> отверстие. Не соединяйте его тонкой ниточкой через полплаты.
 </li><li>
-Включаем DRC, проверяем зазоры, переходим к следующему выводу.
+Включаем DRC, проверяем зазоры, переходим к следующему выводу.
 </li></ol>
 <p>На один вывод уходит пара минут, на 100-выводный микроконтроллер около часа. Это лучший час, который можно потратить на плату.</p>
-<h2 id="poslednie-shagi"><span id="b-s9"></span>Последние шаги<a aria-label="Ссылка на раздел" class="hl" href="#poslednie-shagi">#</a></h2>
+<h2 id="vasha-plata-stm32-mini-ot-pravil-do-nulya-oshibok"><span id="b-s9"></span>Ваша плата: STM32_Mini от правил до нуля ошибок<a aria-label="Ссылка на раздел" class="hl" href="#vasha-plata-stm32-mini-ot-pravil-do-nulya-oshibok">#</a></h2>
+<p>Детали стоят на местах после урока <a href="../m09/4.html">9.4</a>. Осталось провести медь. Идём группами: после каждой короткая проверка, и только потом следующая. Так ошибку видно сразу, а не через сто дорожек.</p>
+<figure><img alt="Что получится: STM32_Mini с дорожками. Красное это верх, синяя линия справа идёт по нижней стороне" decoding="async" height="1218" loading="lazy" src="../img/1150eba46bfb48.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption><b>Рис. 9.5.13.</b> Что получится: STM32_Mini с дорожками. Красное это верх, синяя линия справа идёт по нижней стороне</figcaption></figure>
+<p>Как и в прошлом уроке, плата нарисована нами в KiCad и проверена его DRC: ноль нарушений. Команды даны для Altium.</p>
+<h3 id="shag-1-sobrat-pitanie-v-klass">Шаг 1. Собрать питание в класс<a aria-label="Ссылка на раздел" class="hl" href="#shag-1-sobrat-pitanie-v-klass">#</a></h3>
 <ol><li>
-<strong>Tools » Design Rule Check</strong>, кнопка Run. Ноль ошибок или понятная причина у каждой.
+Откройте панель: <strong>Panels » PCB</strong>. Вверху выберите <strong>Nets</strong>.
+</li><li>
+Правой кнопкой по <strong>&lt;All Nets&gt;</strong>: <strong>Add Class</strong>.
+</li><li>
+Имя <code>Power</code>. Перенесите в правый список VBUS, 5V, 3V3 и GND, нажмите OK.
+</li></ol>
+<p>Теперь одно правило ширины действует сразу на четыре цепи. <strong>Как выглядит окно:</strong> <a href="https://my.altium.com/altium-designer/getting-started/creating-net-classes" rel="noopener noreferrer" target="_blank">создание класса</a>, на английском.</p>
+<h3 id="shag-2-vpisat-pravila">Шаг 2. Вписать правила<a aria-label="Ссылка на раздел" class="hl" href="#shag-2-vpisat-pravila">#</a></h3>
+<p><strong>Design » Rules</strong>. Готовое правило правят справа. Новое создают правой кнопкой по его разделу: <strong>New Rule</strong>. Впишите понятное имя, а в <strong>Where The Object Matches</strong> выберите, к чему оно относится. После каждого правила <strong>Apply</strong>.</p>
+<p class="tcap"><b>Таблица 9.5.4.</b> Правила для STM32_Mini, все числа в миллиметрах</p>
+<div class="tw"><table><thead><tr><th>Правило</th><th>К чему относится</th><th>Что вписать</th><th>Зачем</th></tr></thead><tbody><tr><td>Electrical » Clearance</td><td>All</td><td>0,2. В таблице внизу строка Copper: 0,3</td><td>Дорожкам 0,2, заливке чуть дальше</td></tr><tr><td>Routing » Width</td><td>All</td><td>0,2 / 0,25 / 1</td><td>Сигналы: минимум, обычная, максимум</td></tr><tr><td>Routing » Width, новое, <code>Width_Power</code></td><td>Net Class, Power</td><td>0,3 / 0,5 / 1</td><td>Питание и земля</td></tr><tr><td>Routing » Routing Via Style</td><td>All</td><td>Диаметр 0,6, отверстие 0,3</td><td>Все отверстия одинаковые</td></tr><tr><td>Plane » Polygon Connect Style</td><td>All, режим Advanced</td><td>Площадки: Relief, зазор 0,3, мостик 0,4. Via: Direct</td><td>Легко паять, земля остаётся целой</td></tr><tr><td>Mask » Solder Mask Expansion</td><td>All</td><td>0,05</td><td>Между ножками МК сохранится маска</td></tr><tr><td>Mask » Solder Mask Expansion, новое, <code>Via_Tented</code></td><td>Custom Query: <code>IsVia</code></td><td>Галочки Tented сверху и снизу</td><td>Маска закроет переходные отверстия, припой в них не утечёт</td></tr><tr><td>Manufacturing » Hole Size</td><td>All</td><td>0,3 и 3,5</td><td>В новой плате максимум 2,54, и отверстия под винты дали бы ошибку</td></tr><tr><td>Manufacturing » Minimum Solder Mask Sliver</td><td>All</td><td>0,1</td><td>Предел завода</td></tr><tr><td>Manufacturing » Silk To Solder Mask</td><td>All</td><td>0,15</td><td>Завод срежет буквы, которые залезли на площадку</td></tr><tr><td>Manufacturing » Silk To Silk</td><td>All</td><td>0,1</td><td>Подписи не слипаются</td></tr><tr><td>Manufacturing » Board Outline Clearance</td><td>All</td><td>0,3</td><td>Медь не доходит до края</td></tr></tbody></table></div>
+<p><strong>Проверка.</strong> Зелёный цвет у ножек МК пропал: между площадками 0,2 мм, а раньше требовалось 0,254. Остался? Значит, в вашей библиотеке площадки шире 0,3 мм. Поставьте Clearance 0,15, завод это делает.</p>
+<h3 id="shag-3-gruppa-1-kondensatory-u-mk">Шаг 3. Группа 1: конденсаторы у МК<a aria-label="Ссылка на раздел" class="hl" href="#shag-3-gruppa-1-kondensatory-u-mk">#</a></h3>
+<figure><img alt="Слева группа 1: рыжее это 3,3 В, серое земля, зелёное VDDA. Справа группа 2, кварц" decoding="async" height="992" loading="lazy" src="../img/9f20ab0b453cef.webp" style="max-width:min(100%,771px)" width="1800"/><figcaption><b>Рис. 9.5.14.</b> Слева группа 1: рыжее это 3,3 В, серое земля, зелёное VDDA. Справа группа 2, кварц</figcaption></figure>
+<p>Сетку поставьте 0,25 мм: <strong>View » Grids » Set Global Snap Grid</strong>. Слой Top Layer. Начинайте дорожку на площадке: <strong>Ctrl+W</strong> и щелчок. Клавиша <strong>3</strong> меняет ширину по кругу: 0,3, 0,5 и 1 мм.</p>
+<ol><li>
+От площадки 3V3 конденсатора C6 к ножке 48: 0,3 мм. От его земляной площадки к ножке 47: тоже 0,3 мм.
+</li><li>
+За земляной площадкой нужно отверстие. Продолжите дорожку на миллиметр, нажмите <strong>2</strong> и щёлкните.
+</li><li>
+Так же C3 к ножке 1, C5 к ножкам 36 и 35, C4 к ножкам 24 и 23.
+</li><li>
+Под микросхемой проведите 3,3 В полосой 0,5-0,6 мм: от ножки 48 вправо и вниз. От неё короткие хвостики 0,3 мм к ножкам 1, 36 и 24.
+</li><li>
+VDDA шириной 0,25-0,3 мм: FB1, C8, C9, ножка 9.
+</li><li>
+Ножку 8 соедините с землёй C9 и опустите в отверстие под микросхемой.
+</li></ol>
+<p><strong>Проверка.</strong> Между МК и C3-C9 не осталось белых линий. У каждого конденсатора своё отверстие в землю.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Здесь мы нарушили правило 2 из урока <a href="../m09/4.html">9.4</a></p><p>Правило говорит: ток сначала приходит к конденсатору, потом к ножке. У C6 так и есть. А у C3, C4 и C5 ток приходит к ножке из-под микросхемы, и конденсатор стоит уже за ней. Сделано нарочно. Чтобы подвести питание снаружи, пришлось бы обходить МК кольцом и резать все сигналы.</p>
+<p>Вреда почти нет. До конденсатора 2-3 мм, до стабилизатора больше 20, поэтому быстрый ток ножка всё равно берёт из конденсатора. На четырёх слоях такой хитрости не нужно: 3,3 В приходит из своего слоя прямо к конденсатору.</p></aside>
+<h3 id="shag-4-gruppa-2-kvarc">Шаг 4. Группа 2: кварц<a aria-label="Ссылка на раздел" class="hl" href="#shag-4-gruppa-2-kvarc">#</a></h3>
+<ol><li>
+OSC_IN: ножка 5, площадка 1 кварца, C10. OSC_OUT: ножка 6, площадка 3, C11. Ширина 0,25 мм, только верхний слой.
+</li><li>
+Площадки 2 и 4 соедините между собой под корпусом и выведите в отверстие.
+</li><li>
+У C10 и C11 свои отверстия в землю.
+</li></ol>
+<p><strong>Проверка.</strong> На OSC_IN и OSC_OUT нет ни одного отверстия. У нас длина 11,5 и 6,8 мм вместе с ветками к конденсаторам.</p>
+<h3 id="shag-5-gruppa-3-pitanie">Шаг 5. Группа 3: питание<a aria-label="Ссылка на раздел" class="hl" href="#shag-5-gruppa-3-pitanie">#</a></h3>
+<figure><img alt="Питание: чем больше ток, тем шире. Тёмным показаны дорожки прошлых групп" decoding="async" height="1219" loading="lazy" src="../img/aec25c47ea517e.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 9.5.15.</b> Питание: чем больше ток, тем шире. Тёмным показаны дорожки прошлых групп</figcaption></figure>
+<ol><li>
+VBUS от J1 к F1, дальше 5 В к C1 и ножке 3 стабилизатора: 1 мм. У самой площадки USB 0,3-0,45 мм, шире не пройдёт: рядом соседний контакт.
+</li><li>
+3,3 В от фланца U2 к C2, C7 и C6: 1 мм.
+</li><li>
+Ветки к J2, к R1 и FB1, к R4 и R5: 0,5 мм.
+</li><li>
+Медь под фланцем: <strong>Place » Polygon Pour</strong>, потом <strong>Tab</strong>. Net = 3V3, слой Top Layer, режим <strong>Pour Over All Same Net Objects</strong>. Прямоугольник от точки (16,9; 16,6) до (23,6; 24,4).
+</li></ol>
+<p><strong>Почему 1 мм, если по таблице хватает 0,12.</strong> Через предохранитель пройдёт самое большее 0,5 А. Но место есть, а широкая дорожка меньше теряет. От U2 до C6 около 18 мм, это 18 квадратов по 0,5 мОм, вместе 9 мОм. При 0,3 А потеряется 3 мВ.</p>
+<p><strong>Проверка.</strong> В панели PCB щёлкните цепь 3V3: яркой останется только она. Дошла ли до каждой детали из таблицы соединений в уроке <a href="../m09/3.html">9.3</a>?</p>
+<h3 id="shag-6-gruppa-4-signaly">Шаг 6. Группа 4: сигналы<a aria-label="Ссылка на раздел" class="hl" href="#shag-6-gruppa-4-signaly">#</a></h3>
+<figure><img alt="Сигналы. Синее кольцо это единственный переход на нижнюю сторону" decoding="async" height="1219" loading="lazy" src="../img/1595b5f6b0bc34.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 9.5.16.</b> Сигналы. Синее кольцо это единственный переход на нижнюю сторону</figcaption></figure>
+<ol><li>
+SWDIO: ножка 34, контакт 2 на J2. Весь по верхней стороне.
+</li><li>
+SWCLK: ножка 37, потом вправо до точки (51; 24). Там <strong>Ctrl+Shift+колесо</strong>: Altium поставит отверстие, и дорожка пойдёт по нижней стороне. Ещё 6 мм, и вы на контакте 3.
+</li><li>
+NRST: ножка 7, C12, R1, кнопка, потом вокруг МК снизу к контакту 4.
+</li><li>
+BOOT0 к R2, BOOT1 к R3, светодиоды.
+</li></ol>
+<p><strong>Почему вниз ушёл только SWCLK.</strong> На разъёме SWDIO и SWCLK стоят в обратном порядке, поэтому их линии скрещиваются. Одной придётся нырнуть. Ныряем коротко и у самого разъёма: под МК и кварцем земля остаётся целой.</p>
+<p><strong>Почему NRST такой длинный.</strong> У нас 55 мм. Сигнал медленный, ему это не вредит. Помехи, которые соберёт дорожка, гасит C12: он стоит у МК, а не у разъёма.</p>
+<p><strong>Проверка.</strong> Нажмите <strong>N</strong>, <strong>Show Connections » All</strong>, землю снова скройте. На плате не должно остаться ни одной белой линии.</p>
+<h3 id="shag-7-zemlya-s-dvuh-storon">Шаг 7. Земля с двух сторон<a aria-label="Ссылка на раздел" class="hl" href="#shag-7-zemlya-s-dvuh-storon">#</a></h3>
+<ol><li>
+<strong>Tools » Polygon Pours » Polygon Manager</strong>. Кнопка <strong>New Polygon from</strong>, пункт <strong>Board Outline</strong>.
+</li><li>
+Net = GND, слой Top Layer, режим <strong>Pour Over All Same Net Objects</strong>, галочка <strong>Remove Dead Copper</strong>. Нажмите Apply.
+</li><li>
+То же для Bottom Layer.
+</li><li>
+Сшейте стороны: <strong>Tools » Via Stitching/Shielding » Add Stitching to Net</strong>. Net = GND, Grid 10 мм, размер 0,6 / 0,3 мм. Где отверстие мешает дорожке, Altium его пропустит.
+</li><li>
+<strong>Tools » Polygon Pours » Repour All</strong>.
+</li></ol>
+<figure><img alt="Земля. Слева верхняя сторона, справа нижняя" decoding="async" height="648" loading="lazy" src="../img/37a51d478d4402.webp" style="max-width:min(100%,771px)" width="1800"/><figcaption><b>Рис. 9.5.17.</b> Земля. Слева верхняя сторона, справа нижняя</figcaption></figure>
+<p><strong>Проверка.</strong> Включите один нижний слой: <strong>Shift+S</strong>. У нас там один кусок меди на всю плату, единственный разрез это SWCLK. Сравните с CNCU-01 на рис. 9.5.5.</p>
+<h3 id="shag-8-podpisi">Шаг 8. Подписи<a aria-label="Ссылка на раздел" class="hl" href="#shag-8-podpisi">#</a></h3>
+<ol><li>
+Имена деталей: высота 1 мм, толщина линии 0,15 мм. Сдвиньте их с площадок. Мешают выделяться деталям? В Properties, в <strong>Selection Filter</strong>, оставьте только <strong>Texts</strong>.
+</li><li>
+<strong>Place » String</strong>, слой Top Overlay. У J2 подпишите каждый контакт: 3V3, DIO, CLK, RST, GND. У J1 «USB 5V», у кнопки RESET.
+</li><li>
+Имя платы, версия и дата: <code>STM32_Mini v1 2026-12</code>.
+</li></ol>
+<h3 id="shag-9-proverit-i-sverit">Шаг 9. Проверить и сверить<a aria-label="Ссылка на раздел" class="hl" href="#shag-9-proverit-i-sverit">#</a></h3>
+<p><strong>Tools » Design Rule Check</strong>, кнопка <strong>Run Design Rule Check</strong>. Как разбирать отчёт, показано в уроке <a href="../m09/6.html">9.6</a>.</p>
+<p class="tcap"><b>Таблица 9.5.5.</b> Сверьте свою плату с нашей</p>
+<div class="tw"><table><thead><tr><th>Что</th><th>У нас</th><th>Если у вас иначе</th></tr></thead><tbody><tr><td>Un-Routed Net, Short-Circuit</td><td>0</td><td>Должно быть 0 всегда</td></tr><tr><td>Clearance, Width</td><td>0</td><td>Должно быть 0 всегда</td></tr><tr><td>Дорожек на нижней стороне</td><td>1, длина 6 мм</td><td>Две-три коротких не страшно. Много длинных: вернитесь к расстановке</td></tr><tr><td>Отверстий на сигналах</td><td>1</td><td>То же самое</td></tr><tr><td>Отверстий земли</td><td>55: у выводов 28, по площади 27</td><td>Число не важно. Важно, что своё есть у каждого конденсатора</td></tr><tr><td>Замечания к надписям</td><td>0</td><td>Несколько строк допустимо, если буквы не на площадке</td></tr></tbody></table></div>
+<h2 id="poslednie-shagi"><span id="b-s19"></span>Последние шаги<a aria-label="Ссылка на раздел" class="hl" href="#poslednie-shagi">#</a></h2>
+<ol><li>
+<strong>Tools » Design Rule Check</strong>, кнопка Run. Ноль ошибок или понятная причина у каждой.
 </li><li>
 Перезалейте полигоны после любых изменений (кнопка Repour).
 </li><li>
-Проверьте надписи: их не должно быть на площадках, высота от 1 мм.
+Проверьте надписи: их не должно быть на площадках, высота от 1 мм.
 </li><li>
-Посмотрите плату в 3D: клавиша <strong>3</strong>, обратно <strong>2</strong>.
+Посмотрите плату в 3D: клавиша <strong>3</strong>, обратно <strong>2</strong>.
 </li><li>
-Распечатайте в масштабе 1:1 и приложите детали к бумаге. Так находят неправильные корпуса.
+Распечатайте в масштабе 1:1 и приложите детали к бумаге. Так находят неправильные корпуса.
 </li></ol>
-<aside class="co co-err"><p class="co-t">Частая ошибка. DRC чист, а плата не работает</p><p>DRC проверяет зазоры и соединения, но не смысл. Он не знает, что конденсатор стоит далеко, что вывод перепутан или корпус взят не тот. Ещё пример из CNCU-01: по обе стороны резисторов R6 и R7 на линиях USB стоит одна и та же метка цепи. Для программы вывод до резистора и после него это один провод. Если случайно замкнуть резистор дорожкой, DRC промолчит. Правильно дать разные имена, например USB_P и USB_P_R.</p></aside>
-<aside class="co co-task"><p class="co-t">Задание. Задание</p><ol><li>
-Мотор берёт 2 А. Какая ширина дорожки нужна на верхнем слое?
+<aside class="co co-err"><p class="co-t">Частая ошибка. DRC чист, а плата не работает</p><p>DRC проверяет зазоры и соединения, но не смысл. Он не знает, что конденсатор стоит далеко, что вывод перепутан или корпус взят не тот. Ещё пример из CNCU-01: по обе стороны резисторов R6 и R7 на линиях USB стоит одна и та же метка цепи. Для программы вывод до резистора и после него это один провод. Если случайно замкнуть резистор дорожкой, DRC промолчит. Правильно дать разные имена, например USB_P и USB_P_R.</p></aside>
+<aside class="co co-task"><p class="co-t">Задание</p><p>Сначала расчёты, потом ваша плата.</p>
+<ol><li>
+Мотор берёт 2 А. Какая ширина дорожки нужна на верхнем слое?
 </li><li>
 Сколько отверстий поставить, чтобы перевести этот ток на другую сторону?
 </li><li>
-Дорожка 3,3 В длиной 100 мм и шириной 0,3 мм, ток 0,3 А. Сколько вольт потеряется?
+Дорожка 3,3 В длиной 100 мм и шириной 0,3 мм, ток 0,3 А. Сколько вольт потеряется?
 </li><li>
-Найдите на рис. 9.5.1 место, где питание переходит на нижнюю сторону. Что там с землёй на рис. 9.5.5?
+Найдите на рис. 9.5.1 место, где питание переходит на нижнюю сторону. Что там с землёй на рис. 9.5.5?
+</li><li>
+<strong>Повторите.</strong> Разведите STM32_Mini по девяти шагам. Начните с расстановки из урока <a href="../m09/4.html">9.4</a>. Закончите, когда Un-Routed Net и Clearance равны нулю.
+</li><li>
+<strong>Измените разъём.</strong> Проведите SWDIO и SWCLK целиком по верхней стороне, без единого отверстия. Детали двигать нельзя, схему менять можно. Что вы в ней измените?
+</li><li>
+<strong>Добавьте светодиод</strong> на PB5 с током 3 мА. Идите тем же путём, что и в настоящей работе: схема, Update PCB, место, дорожки, DRC. Куда он поместится?
 </li></ol></aside>
-<details class="answer"><summary>Ответ. Ответы</summary><div><ol><li>
-Не меньше 0,78 мм, на практике 1-1,5 мм.
-</li><li>
-Два минимум, лучше три-четыре.
-</li><li>
-333 квадрата × 0,0005 = 0,167 Ом, потеря 0,05 В.
-</li><li>
-Например, вход питания идёт снизу под преобразователем. На нижней стороне в этом месте земля прорезана широкой щелью.
-</li></ol></div></details>
-<h2 id="istochniki"><span id="b-s10"></span>Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
+<details class="answer"><summary>Ответы</summary><div><p><strong>1.</strong> Не меньше 0,78 мм, на практике 1-1,5 мм.</p>
+<p><strong>2.</strong> Два минимум, лучше три-четыре.</p>
+<p><strong>3.</strong> 333 квадрата × 0,0005 = 0,167 Ом, потеря 0,05 В.</p>
+<p><strong>4.</strong> Например, вход питания идёт снизу под преобразователем. На нижней стороне в этом месте земля прорезана широкой щелью.</p>
+<p><strong>5.</strong> Сверяйте с таблицей шага 9 и рисунками каждой группы. Не сходится одна цепь, найдите её в панели PCB.</p>
+<p><strong>6 и 7.</strong> Вот оба решения. Мы провели их и проверили: ноль нарушений в каждом.</p>
+<figure><img alt="Слева задание 6, справа задание 7" decoding="async" height="943" loading="lazy" src="../img/8edb5eb61f7d57.webp" style="max-width:min(100%,743px)" width="1800"/><figcaption><b>Рис. 9.5.18.</b> Слева задание 6, справа задание 7</figcaption></figure>
+<p><strong>Задание 6.</strong> Поменяйте на схеме контакты 2 и 3 разъёма J2: SWCLK на второй, SWDIO на третий. Потом Update PCB. SWCLK выходит из МК выше, SWDIO ниже, и теперь на разъёме тот же порядок. Скрещивать нечего, нижняя сторона остаётся без единой дорожки. Не забудьте поменять подписи DIO и CLK, а потом и провода к программатору.</p>
+<p><strong>Задание 7.</strong> Место есть справа над МК, между SWCLK и веткой 3,3 В к J2. D3 в точке (44,9; 25,6), R6 в точке (48,4; 25,6). Катод идёт к ножке 41, это PB5. R6 = 470 Ом берёт 3,3 В прямо из ветки: (3,3 - 2,0) / 470 = 2,8 мА. Подпись R2 пришлось поднять, она мешала. Светодиод горит, когда на PB5 ноль.</p></div></details>
+<h2 id="istochniki"><span id="b-s20"></span>Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
 <ul><li>
-<a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">CNCU-01</a>, GPL-3.0. Картинки и измерения сделаны нами по файлу платы.
+<a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">CNCU-01</a>, GPL-3.0. Картинки и измерения сделаны нами по файлу платы. STM32_Mini целиком наша.
 </li><li>
-<a href="https://www.altium.com/documentation/altium-designer/laying-out-your-pcb" rel="noopener noreferrer" target="_blank">Altium: Laying Out Your PCB</a>, <a href="https://resources.altium.com/ru/p/pcb-layout-guidelines" rel="noopener noreferrer" target="_blank">правила компоновки</a>.
+Altium: <a href="https://www.altium.com/ru/documentation/altium-designer/pcb" rel="noopener noreferrer" target="_blank">разметка печатной платы</a>, на русском, <a href="https://my.altium.com/altium-designer/getting-started/first-steps-interactive-routing" rel="noopener noreferrer" target="_blank">первые дорожки</a>, <a href="https://my.altium.com/altium-designer/getting-started/polygon-pouring-good-pdn" rel="noopener noreferrer" target="_blank">полигоны</a> и <a href="https://my.altium.com/altium-designer/getting-started/silkscreen-placement" rel="noopener noreferrer" target="_blank">надписи</a>, на английском, <a href="https://www.altium.com/ru/documentation/altium-designer/pcb/via-stitching-via-shielding" rel="noopener noreferrer" target="_blank">сшивка земли отверстиями</a>, на русском, <a href="https://resources.altium.com/ru/p/pcb-layout-guidelines" rel="noopener noreferrer" target="_blank">правила компоновки</a>.
 </li><li>
 <a href="https://ti.com/lit/pdf/snla079" rel="noopener noreferrer" target="_blank">TI AN-1469 для DP83848</a>, <a href="https://ti.com/lit/slva773" rel="noopener noreferrer" target="_blank">TI SLVA773</a>.
 </li><li>
@@ -188,18 +298,19 @@
 </li><li>
 Таблица ширины: расчёт по формуле IPC-2221.
 </li><li>
-Фото: уроки <a href="https://learn.sparkfun.com" rel="noopener noreferrer" target="_blank">SparkFun</a> (CC BY-SA 4.0) и <a href="https://learn.adafruit.com" rel="noopener noreferrer" target="_blank">Adafruit</a> (CC BY-SA 3.0). Автор и ссылка стоят под каждым снимком.
+Фото: уроки <a href="https://learn.sparkfun.com" rel="noopener noreferrer" target="_blank">SparkFun</a> (CC BY-SA 4.0) и <a href="https://learn.adafruit.com" rel="noopener noreferrer" target="_blank">Adafruit</a> (CC BY-SA 3.0). Автор и ссылка стоят под каждым снимком.
 </li></ul>
+<p><strong>Следующий урок, 9.6:</strong> проверяем плату и готовим файлы для завода.</p>
 <footer class="lf"><button type="button" class="done" data-done="m09/5.html">Отметить пройденным</button>
 <p></p></footer>
 <nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m09/4.html"><small>Назад</small>Расстановка: где и почему стоит каждая деталь</a><a class="next" href="../m09/6.html"><small>Дальше</small>Проверка и заказ: DRC, Gerber, BOM</a></nav>
 </article></main>
-<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#snachala-pravila-potom-dorozhki">Сначала правила, потом дорожки</a></li><li class="l1"><a href="#shirina-dorozhki">Ширина дорожки</a></li><li class="l1"><a href="#zemlya-samoe-vazhnoe-pravilo">Земля: самое важное правило</a></li><li class="l1"><a href="#v-kakom-poryadke-vesti-dorozhki">В каком порядке вести дорожки</a></li><li class="l1"><a href="#ugly-otverstiya-dlina">Углы, отверстия, длина</a></li><li class="l1"><a href="#differencialnye-pary">Дифференциальные пары</a></li><li class="l1"><a href="#poligon-i-teplovye-mostiki">Полигон и тепловые мостики</a></li><li class="l1"><a href="#polnyy-primer-razvodim-odin-vyvod-pitaniya">Полный пример: разводим один вывод питания</a></li><li class="l1"><a href="#poslednie-shagi">Последние шаги</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#snachala-pravila-potom-dorozhki">Сначала правила, потом дорожки</a></li><li class="l1"><a href="#shirina-dorozhki">Ширина дорожки</a></li><li class="l1"><a href="#zemlya-samoe-vazhnoe-pravilo">Земля: самое важное правило</a></li><li class="l1"><a href="#v-kakom-poryadke-vesti-dorozhki">В каком порядке вести дорожки</a></li><li class="l1"><a href="#ugly-otverstiya-dlina">Углы, отверстия, длина</a></li><li class="l1"><a href="#differencialnye-pary">Дифференциальные пары</a></li><li class="l1"><a href="#poligon-i-teplovye-mostiki">Полигон и тепловые мостики</a></li><li class="l1"><a href="#polnyy-primer-razvodim-odin-vyvod-pitaniya">Полный пример: разводим один вывод питания</a></li><li class="l1"><a href="#vasha-plata-stm32-mini-ot-pravil-do-nulya-oshibok">Ваша плата: STM32_Mini от правил до нуля ошибок</a></li><li class="l2"><a href="#shag-1-sobrat-pitanie-v-klass">Шаг 1. Собрать питание в класс</a></li><li class="l2"><a href="#shag-2-vpisat-pravila">Шаг 2. Вписать правила</a></li><li class="l2"><a href="#shag-3-gruppa-1-kondensatory-u-mk">Шаг 3. Группа 1: конденсаторы у МК</a></li><li class="l2"><a href="#shag-4-gruppa-2-kvarc">Шаг 4. Группа 2: кварц</a></li><li class="l2"><a href="#shag-5-gruppa-3-pitanie">Шаг 5. Группа 3: питание</a></li><li class="l2"><a href="#shag-6-gruppa-4-signaly">Шаг 6. Группа 4: сигналы</a></li><li class="l2"><a href="#shag-7-zemlya-s-dvuh-storon">Шаг 7. Земля с двух сторон</a></li><li class="l2"><a href="#shag-8-podpisi">Шаг 8. Подписи</a></li><li class="l2"><a href="#shag-9-proverit-i-sverit">Шаг 9. Проверить и сверить</a></li><li class="l1"><a href="#poslednie-shagi">Последние шаги</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
 </div>
 <dialog class="sd" aria-label="Поиск">
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?8f72f9eb"></script>
+<script src="../assets/site.js?7bdd9964"></script>
 </body>
 </html>

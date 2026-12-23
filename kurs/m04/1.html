@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>4.1 Зачем нужна RTOS и первые две задачи FreeRTOS · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
-<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
-<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?7bdd9964">
+<link rel="stylesheet" href="../assets/web.css?7bdd9964">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="4.1 Зачем нужна RTOS и первые две задачи FreeRTOS">
 <a class="skip" href="#main">К содержанию</a>
@@ -21,25 +22,25 @@
 <aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
 <a class="mod" href="index.html">04 FreeRTOS и Zephyr</a><p>Уровень 1: основы</p><ol><li data-l="m04/1.html"><a href="../m04/1.html" aria-current="page"><span>4.1</span>Зачем нужна RTOS и первые две задачи FreeRTOS</a></li><li data-l="m04/2.html"><a href="../m04/2.html"><span>4.2</span>Планировщик, приоритеты и стек задачи</a></li><li data-l="m04/3.html"><a href="../m04/3.html"><span>4.3</span>Очереди: как задачи передают друг другу данные</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m04/4.html"><a href="../m04/4.html"><span>4.4</span>Прерывания, семафоры и мьютексы</a></li><li data-l="m04/5.html"><a href="../m04/5.html"><span>4.5</span>Таймеры, группы событий, память и сторож</a></li><li data-l="m04/6.html"><a href="../m04/6.html"><span>4.6</span>Прибор на FreeRTOS: термометр с командами</a></li><li class="soon"><div><span>4.7</span>FreeRTOS на NUCLEO-G071RB и NUCLEO-H743ZI2</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>4.8</span>Ошибки FreeRTOS и как их искать</div></li><li class="soon"><div><span>4.9</span>Zephyr с нуля</div></li><li class="soon"><div><span>4.10</span>Тот же прибор на Zephyr и перенос между платами</div></li><li class="soon"><div><span>4.11</span>Какие ещё бывают RTOS и как выбрать</div></li></ol></div></details></aside>
 <main id="main"><article>
-<header class="lh"><p class="crumb"><a href="index.html">FreeRTOS и Zephyr</a><span>4.1</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>25 мин чтения</span></p>
-<h1>Зачем нужна RTOS и первые две задачи FreeRTOS</h1><p class="lead">Почему обычная программа «замирает», что с этим делает операционная система и как запустить её на NUCLEO-F446RE</p><dl class="pass"><div><dt>Перед уроком</dt><dd>Вы умеете создать проект в CubeMX, мигнуть светодиодом и вывести строку в PuTTY (модуль 01_База)</dd></div><div><dt>После урока</dt><dd>У вас работает прошивка с двумя задачами: одна мигает, другая надолго занимает процессор, и они не мешают друг другу</dd></div></dl></header>
-<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#chemu-vy-nauchites">Чему вы научитесь</a></li><li class="l1"><a href="#1-problema-programma-kotoraya-zamiraet">1. Проблема: программа, которая замирает</a></li><li class="l2"><a href="#mozhno-li-oboytis-bez-operacionnoy-sistemy">Можно ли обойтись без операционной системы</a></li><li class="l1"><a href="#2-chto-takoe-rtos">2. Что такое RTOS</a></li><li class="l1"><a href="#3-sozdaem-proekt-s-freertos-v-cubemx">3. Создаём проект с FreeRTOS в CubeMX</a></li><li class="l2"><a href="#pochemu-chasy-hal-perenosyat-na-tim6">Почему часы HAL переносят на TIM6</a></li><li class="l1"><a href="#4-razbiraem-kod">4. Разбираем код</a></li><li class="l2"><a href="#opisanie-zadach">Описание задач</a></li><li class="l2"><a href="#zapusk">Запуск</a></li><li class="l2"><a href="#dve-zadachi">Две задачи</a></li><li class="l1"><a href="#5-chto-proishodit-vnutri">5. Что происходит внутри</a></li><li class="l2"><a href="#chetyre-sostoyaniya-zadachi">Четыре состояния задачи</a></li><li class="l1"><a href="#6-osdelay-i-hal-delay-pohozhi-no-raznica-ogromnaya">6. osDelay и HAL_Delay: похожи, но разница огромная</a></li><li class="l1"><a href="#7-sobiraem-i-smotrim-v-putty">7. Собираем и смотрим в PuTTY</a></li><li class="l1"><a href="#8-dva-nabora-imen-cmsis-rtos2-i-rodnoy-freertos">8. Два набора имён: CMSIS-RTOS2 и «родной» FreeRTOS</a></li><li class="l1"><a href="#9-skolko-eto-stoit-i-kogda-rtos-ne-nuzhna">9. Сколько это стоит и когда RTOS не нужна</a></li><li class="l1"><a href="#10-drugie-mikroshemy-g0-i-h7">10. Другие микросхемы: G0 и H7</a></li><li class="l1"><a href="#11-zadaniya">11. Задания</a></li><li class="l2"><a href="#otvety">Ответы</a></li><li class="l1"><a href="#12-chastye-oshibki">12. Частые ошибки</a></li><li class="l1"><a href="#13-chto-vy-teper-znaete">13. Что вы теперь знаете</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
-<h2 id="chemu-vy-nauchites">Чему вы научитесь<a aria-label="Ссылка на раздел" class="hl" href="#chemu-vy-nauchites">#</a></h2>
+<header class="lh"><div class="crumb"><a href="index.html">FreeRTOS и Zephyr</a><span>4.1</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>чтение 25 мин</span><details class="rd"><summary aria-label="Размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>Зачем нужна RTOS и первые две задачи FreeRTOS</h1><p class="lead">Почему обычная программа «замирает», что с этим делает операционная система и как запустить её на NUCLEO-F446RE</p><dl class="pass"><div><dt>Перед уроком</dt><dd>Вы умеете создать проект в CubeMX, мигнуть светодиодом (урок <a href="../m01/4.html">1.4</a>) и вывести строку в PuTTY (урок <a href="../m03/3.html">3.3</a>)</dd></div><div><dt>После урока</dt><dd>У вас работает прошивка с двумя задачами: одна мигает, другая надолго занимает процессор, и они не мешают друг другу</dd></div></dl><div class="fls"><a class="bt" href="../files/kurs-4.1.zip" download>Скачать файлы урока</a><small>ZIP, 65 КБ</small><p>Внутри: <code>L01a_superloop</code>, <code>L01b_two_tasks</code>, <code>L01c_button</code>, <code>Готовые_прошивки</code>, <code>README.txt</code>. Библиотеки ST и FreeRTOS добавит CubeMX по шагам урока. <span>Распаковывайте архивы в одну общую папку, например KURS на диске D: внутри те же пути, что в уроках.</span></p></div></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#chemu-vy-nauchites">Чему вы научитесь</a></li><li class="l1"><a href="#1-problema-programma-kotoraya-zamiraet">1. Проблема: программа, которая замирает</a></li><li class="l2"><a href="#mozhno-li-oboytis-bez-operacionnoy-sistemy">Можно ли обойтись без операционной системы</a></li><li class="l1"><a href="#2-chto-takoe-rtos">2. Что такое RTOS</a></li><li class="l1"><a href="#3-sozdaem-proekt-s-freertos-v-cubemx">3. Создаём проект с FreeRTOS в CubeMX</a></li><li class="l2"><a href="#pochemu-chasy-hal-perenosyat-na-tim6">Почему часы HAL переносят на TIM6</a></li><li class="l1"><a href="#4-razbiraem-kod">4. Разбираем код</a></li><li class="l2"><a href="#opisanie-zadach">Описание задач</a></li><li class="l2"><a href="#zapusk">Запуск</a></li><li class="l2"><a href="#dve-zadachi">Две задачи</a></li><li class="l1"><a href="#5-chto-proishodit-vnutri">5. Что происходит внутри</a></li><li class="l2"><a href="#chetyre-sostoyaniya-zadachi">Четыре состояния задачи</a></li><li class="l1"><a href="#6-osdelay-i-hal-delay-pohozhi-no-raznica-ogromnaya">6. osDelay и HAL_Delay: похожи, но разница огромная</a></li><li class="l1"><a href="#7-sobiraem-i-smotrim-v-putty">7. Собираем и смотрим в PuTTY</a></li><li class="l1"><a href="#8-dva-nabora-imen-cmsis-rtos2-i-rodnoy-freertos">8. Два набора имён: CMSIS-RTOS2 и «родной» FreeRTOS</a></li><li class="l1"><a href="#9-skolko-eto-stoit-i-kogda-rtos-ne-nuzhna">9. Сколько это стоит и когда RTOS не нужна</a></li><li class="l1"><a href="#10-drugie-mikroshemy-g0-i-h7">10. Другие микросхемы: G0 и H7</a></li><li class="l1"><a href="#11-zadaniya">11. Задания</a></li><li class="l1"><a href="#12-chastye-oshibki">12. Частые ошибки</a></li><li class="l1"><a href="#13-chto-vy-teper-znaete">13. Что вы теперь знаете</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
+<p><strong>Практика:</strong> примерно 3 часа. Нужны плата NUCLEO-F446RE, кабель USB и PuTTY.</p><h2 id="chemu-vy-nauchites">Чему вы научитесь<a aria-label="Ссылка на раздел" class="hl" href="#chemu-vy-nauchites">#</a></h2>
 <ul><li>
-Видеть, в какой момент обычная программа с <code>while (1)</code> перестаёт справляться.
+Видеть, в какой момент обычная программа с <code>while (1)</code> перестаёт справляться.
 </li><li>
-Объяснять своими словами, что такое задача, планировщик, тик и приоритет.
+Объяснять своими словами, что такое задача, планировщик, тик и приоритет.
 </li><li>
-Включать FreeRTOS в CubeMX и добавлять задачи.
+Включать FreeRTOS в CubeMX и добавлять задачи.
 </li><li>
-Понимать, чем <code>osDelay</code> отличается от <code>HAL_Delay</code> и почему это важно.
+Понимать, чем <code>osDelay</code> отличается от <code>HAL_Delay</code> и почему это важно.
 </li></ul>
-<aside class="co co-tip"><p><strong>Что проверено. </strong>Все три проекта урока собраны компилятором arm-none-eabi-gcc 13.2 и запущены в симуляторе Renode. Весь вывод и графики ниже записаны из этих запусков.</p>
-<p><strong>Что не проверено.</strong> На настоящей плате и в самом CubeMX проекты не запускались. Время расчёта на плате будет другим: симулятор считает каждую команду одинаково быстрой.</p></aside>
+<aside class="co co-tip"><p><strong>Что проверено. </strong>Все три проекта урока собраны компилятором arm-none-eabi-gcc 13.2 и запущены в симуляторе Renode. Весь вывод и графики ниже записаны из этих запусков.</p>
+<p><strong>Что не проверено.</strong> На настоящей плате и в самом CubeMX проекты не запускались. Время расчёта на плате будет другим: симулятор считает каждую команду одинаково быстрой.</p></aside>
 <h2 id="1-problema-programma-kotoraya-zamiraet">1. Проблема: программа, которая замирает<a aria-label="Ссылка на раздел" class="hl" href="#1-problema-programma-kotoraya-zamiraet">#</a></h2>
-<p>Представьте кухню с одним поваром. Он помешивает суп каждую минуту. Потом ему приносят мешок картошки, и он чистит её, не отрываясь, двадцать минут. Суп за это время пригорел. Повар хороший, просто он доделывает одно дело до конца и только потом берётся за другое.</p>
-<p>Обычная программа микроконтроллера устроена так же. В ней есть бесконечный цикл, и дела в нём выполняются по очереди. Такую программу называют <strong>суперцикл</strong> (по-английски superloop).</p>
-<p>Проект <code>L01a_superloop</code> показывает это на деле. Светодиод переключается каждые 200 мс, а раз в две секунды процессор считает простые числа. Расчёт здесь изображает любую долгую работу: обработку сигнала, вывод на экран, запись на карту памяти.</p>
+<p>Представьте кухню с одним поваром. Он помешивает суп каждую минуту. Потом ему приносят мешок картошки, и он чистит её, не отрываясь, двадцать минут. Суп за это время пригорел. Повар хороший, просто он доделывает одно дело до конца и только потом берётся за другое.</p>
+<p>Обычная программа микроконтроллера устроена так же. В ней есть бесконечный цикл, и дела в нём выполняются по очереди. Такую программу называют <strong>суперцикл</strong> (по-английски superloop).</p>
+<p>Проект <a class="fl" href="../files/kurs-4.1.zip" download title="Скачать архив с этими файлами"><code>L01a_superloop</code></a> показывает это на деле. Светодиод переключается каждые 200 мс, а раз в две секунды процессор считает простые числа. Расчёт здесь изображает любую долгую работу: обработку сигнала, вывод на экран, запись на карту памяти.</p>
 <p><em>Файл </em><code>L01a_superloop/main.c</code><em>, тело цикла </em><code>while (1)</code></p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Дело 1: мигаем */</span>
 <span class="y-n">HAL_GPIO_TogglePin</span><span class="y-p">(</span><span class="y-n">LD2_GPIO_Port</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LD2_Pin</span><span class="y-p">);</span>
@@ -57,50 +58,49 @@
 <span class="y-w">           </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-w"> </span><span class="y-kt">long</span><span class="y-p">)</span><span class="y-n">primes</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-w"> </span><span class="y-kt">long</span><span class="y-p">)</span><span class="y-n">took</span><span class="y-p">);</span>
 <span class="y-w">  </span><span class="y-n">uart_print</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">);</span></code></pre></div>
 <p>Вот что происходит со светодиодом:</p>
-<figure><img alt="Наверху программа без RTOS: пока идёт расчёт, светодиод стоит. Внизу та же работа с FreeRTOS" decoding="async" height="663" loading="lazy" src="../img/67280b32a2bd9f.webp" style="max-width:min(100%,771px)" width="1530"/><figcaption><em>Наверху программа без RTOS: пока идёт расчёт, светодиод стоит. Внизу та же работа с FreeRTOS</em></figcaption></figure>
+<figure><img alt="Наверху программа без RTOS: пока идёт расчёт, светодиод стоит. Внизу та же работа с FreeRTOS" decoding="async" height="663" loading="lazy" src="../img/67280b32a2bd9f.webp" style="max-width:min(100%,771px)" width="1530"/><figcaption><b>Рис. 1.</b> Наверху программа без RTOS: пока идёт расчёт, светодиод стоит. Внизу та же работа с FreeRTOS</figcaption></figure>
 <p>Программа печатает <code>LED was frozen for 522 ms</code>. Полсекунды прибор ничего не замечает: не мигает, не видит кнопку, не отвечает компьютеру.</p>
 <h3 id="mozhno-li-oboytis-bez-operacionnoy-sistemy">Можно ли обойтись без операционной системы<a aria-label="Ссылка на раздел" class="hl" href="#mozhno-li-oboytis-bez-operacionnoy-sistemy">#</a></h3>
-<p>Можно, и для маленьких программ так и делают. Есть три приёма:</p>
+<p>Можно, и для маленьких программ так и делают. Есть три приёма:</p>
 <ul><li>
-Резать долгую работу на кусочки и делать по кусочку за проход цикла.
+Резать долгую работу на кусочки и делать по кусочку за проход цикла.
 </li><li>
-Не ждать в <code>HAL_Delay</code>, а сравнивать <code>HAL_GetTick()</code> с сохранённым временем.
+Не ждать в <code>HAL_Delay</code>, а сравнивать <code>HAL_GetTick()</code> с сохранённым временем.
 </li><li>
-Срочное выносить в прерывания.
+Срочное выносить в прерывания.
 </li></ul>
-<p>Но с каждым новым делом код запутывается. Появляются счётчики вида «каждый 49-й проход читаем датчик, каждый 5-й обновляем экран». По сути вы начинаете писать свой собственный распорядитель дел. Владимир Мединцев в своём <a href="https://www.youtube.com/watch?v=Cm7IAEAwRRI" rel="noopener noreferrer" target="_blank">видеокурсе</a> показывает этот путь по шагам (с 6-й по 12-ю минуту) и приходит к выводу: лучше взять готовый и проверенный. Он и называется операционной системой.</p>
+<p>Но с каждым новым делом код запутывается. Появляются счётчики вида «каждый 49-й проход читаем датчик, каждый 5-й обновляем экран». По сути вы начинаете писать свой собственный распорядитель дел. Владимир Мединцев в своём <a href="https://www.youtube.com/watch?v=Cm7IAEAwRRI" rel="noopener noreferrer" target="_blank">видеокурсе</a> показывает этот путь по шагам (с 6-й по 12-ю минуту) и приходит к выводу: лучше взять готовый и проверенный. Он и называется операционной системой.</p>
 <h2 id="2-chto-takoe-rtos">2. Что такое RTOS<a aria-label="Ссылка на раздел" class="hl" href="#2-chto-takoe-rtos">#</a></h2>
-<p><strong>RTOS</strong> (real-time operating system) значит «операционная система реального времени». Для микроконтроллера это небольшая библиотека на C, которую вы компилируете вместе со своей программой. Окон и файлов в ней нет. Главное, что она умеет, это делить один процессор между несколькими делами.</p>
-<div class="tw"><table><thead><tr><th>Слово</th><th>Что означает</th><th>На кухне</th></tr></thead><tbody><tr><td><strong>Задача</strong> (task, thread)</td><td>Функция со своим бесконечным циклом. Живёт так, будто процессор принадлежит только ей</td><td>Одно дело: «следить за супом»</td></tr><tr><td><strong>Планировщик</strong> (scheduler)</td><td>Часть RTOS, которая решает, какая задача работает прямо сейчас</td><td>Шеф, который говорит повару, за что взяться</td></tr><tr><td><strong>Приоритет</strong></td><td>Число: насколько задача важнее других. В FreeRTOS больше число, важнее задача</td><td>Суп важнее картошки</td></tr><tr><td><strong>Тик</strong> (tick)</td><td>Прерывание таймера, обычно 1000 раз в секунду. По нему RTOS отсчитывает время</td><td>Тиканье кухонных часов</td></tr><tr><td><strong>Переключение контекста</strong></td><td>Сохранить регистры одной задачи и загрузить регистры другой</td><td>Отложить нож, запомнить место, взять ложку</td></tr></tbody></table></div>
-<p>Процессор у STM32F446 один, поэтому в каждый момент работает только одна задача. Кажется, что они идут одновременно, потому что переключения очень быстрые.</p>
-<aside class="co co-why"><p><strong>«Реальное время» не значит «быстро». </strong>Это значит <strong>вовремя</strong>. Если подушка безопасности в машине сработает на секунду позже, она уже бесполезна. Это жёсткое реальное время: опоздание равно отказу. Если на нажатие кнопки прибор ответит на 50 мс позже, никто не пострадает. Это мягкое реальное время. RTOS не ускоряет процессор, она помогает важному не опаздывать.</p></aside>
-<p>Всего на F446RE есть 512 КБ памяти программ и 128 КБ ОЗУ. Этого для FreeRTOS хватает с большим запасом.</p>
-<figure id="p-a0010573"><img alt="Плата NUCLEO-F446RE. Синяя кнопка B1 подключена к PC13, зелёный светодиод LD2 к PA5. Источник: документация Zephyr" data-kind="jpg" decoding="async" height="390" loading="lazy" src="../img/a001057382ee50.webp" style="max-width:min(100%,272px)" width="300"/><figcaption><em>Плата NUCLEO-F446RE. Синяя кнопка B1 подключена к PC13, зелёный светодиод LD2 к PA5. Источник: </em><a href="https://docs.zephyrproject.org/latest/boards/st/nucleo_f446re/doc/index.html" rel="noopener noreferrer" target="_blank"><em>документация Zephyr</em></a>, Apache-2.0</figcaption></figure>
-<h2 id="3-sozdaem-proekt-s-freertos-v-cubemx">3. Создаём проект с FreeRTOS в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#3-sozdaem-proekt-s-freertos-v-cubemx">#</a></h2>
-<p>Скриншоты этих окон добавлю позже, пока идите по шагам.</p>
+<p><strong>RTOS</strong> (real-time operating system) значит «операционная система реального времени». Для микроконтроллера это небольшая библиотека на C, которую вы компилируете вместе со своей программой. Окон и файлов в ней нет. Главное, что она умеет, это делить один процессор между несколькими делами.</p>
+<div class="tw"><table><thead><tr><th>Слово</th><th>Что означает</th><th>На кухне</th></tr></thead><tbody><tr><td><strong>Задача</strong> (task, thread)</td><td>Функция со своим бесконечным циклом. Живёт так, будто процессор принадлежит только ей</td><td>Одно дело: «следить за супом»</td></tr><tr><td><strong>Планировщик</strong> (scheduler)</td><td>Часть RTOS, которая решает, какая задача работает прямо сейчас</td><td>Шеф, который говорит повару, за что взяться</td></tr><tr><td><strong>Приоритет</strong></td><td>Число: насколько задача важнее других. В FreeRTOS больше число, важнее задача</td><td>Суп важнее картошки</td></tr><tr><td><strong>Тик</strong> (tick)</td><td>Прерывание таймера, обычно 1000 раз в секунду. По нему RTOS отсчитывает время</td><td>Тиканье кухонных часов</td></tr><tr><td><strong>Переключение контекста</strong></td><td>Сохранить регистры одной задачи и загрузить регистры другой</td><td>Отложить нож, запомнить место, взять ложку</td></tr></tbody></table></div>
+<p>Процессор у STM32F446 один, поэтому в каждый момент работает только одна задача. Кажется, что они идут одновременно, потому что переключения очень быстрые.</p>
+<aside class="co co-why"><p><strong>«Реальное время» не значит «быстро». </strong>Это значит <strong>вовремя</strong>. Если подушка безопасности в машине сработает на секунду позже, она уже бесполезна. Это жёсткое реальное время: опоздание равно отказу. Если на нажатие кнопки прибор ответит на 50 мс позже, никто не пострадает. Это мягкое реальное время. RTOS не ускоряет процессор, она помогает важному не опаздывать.</p></aside>
+<p>Всего на F446RE есть 512 КБ памяти программ и 128 КБ ОЗУ. Этого для FreeRTOS хватает с большим запасом.</p>
+<figure id="p-a0010573"><img alt="Плата NUCLEO-F446RE. Синяя кнопка B1 подключена к PC13, зелёный светодиод LD2 к PA5. Источник: документация Zephyr" data-kind="jpg" decoding="async" height="390" loading="lazy" src="../img/a001057382ee50.webp" style="max-width:min(100%,272px)" width="300"/><figcaption><b>Рис. 2.</b> Плата NUCLEO-F446RE. Синяя кнопка B1 подключена к PC13, зелёный светодиод LD2 к PA5. Источник: <a href="https://docs.zephyrproject.org/latest/boards/st/nucleo_f446re/doc/index.html" rel="noopener noreferrer" target="_blank"><em>документация Zephyr</em></a>, Apache-2.0</figcaption></figure>
+<h2 id="3-sozdaem-proekt-s-freertos-v-cubemx">3. Создаём проект с FreeRTOS в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#3-sozdaem-proekt-s-freertos-v-cubemx">#</a></h2>
 <ol><li>
-В CubeMX: <strong>File → New Project → Board Selector</strong>, найдите <code>NUCLEO-F446RE</code>, на вопрос о настройках по умолчанию ответьте <strong>Yes</strong>. Если пакета для STM32F4 ещё нет, CubeMX предложит его скачать.
+В CubeMX: <strong>File → New Project → Board Selector</strong>, найдите <code>NUCLEO-F446RE</code>, на вопрос о настройках по умолчанию ответьте <strong>Yes</strong>. Если пакета для STM32F4 ещё нет, CubeMX предложит его скачать.
 </li><li>
-Слева <strong>System Core → SYS</strong>. В поле <strong>Timebase Source</strong> выберите <code>TIM6</code>. Зачем это нужно, написано ниже.
+Слева <strong>System Core → SYS</strong>. В поле <strong>Timebase Source</strong> выберите <code>TIM6</code>. Зачем это нужно, написано ниже.
 </li><li>
-Слева <strong>Middleware and Software Packs → FREERTOS</strong>. В поле <strong>Interface</strong> выберите <code>CMSIS_V2</code>.
+Слева <strong>Middleware and Software Packs → FREERTOS</strong>. В поле <strong>Interface</strong> выберите <code>CMSIS_V2</code>.
 </li><li>
-Внизу откройте вкладку <strong>Tasks and Queues</strong>. Дважды щёлкните по <code>defaultTask</code> и заполните первую задачу по таблице.
+Внизу откройте вкладку <strong>Tasks and Queues</strong>. Дважды щёлкните по <code>defaultTask</code> и заполните первую задачу по таблице.
 </li><li>
-Нажмите <strong>Add</strong> и создайте вторую задачу.
+Нажмите <strong>Add</strong> и создайте вторую задачу.
 </li><li>
-На вкладке <strong>Clock Configuration</strong> проверьте, что HCLK равен 84 МГц.
+На вкладке <strong>Clock Configuration</strong> проверьте, что HCLK равен 84 МГц.
 </li><li>
-<strong>Project Manager</strong>: имя <code>L01b_two_tasks</code>, папка <code>D:\STM32</code>, Toolchain <code>STM32CubeIDE</code>. Нажмите <strong>Generate Code</strong>. Путь должен быть без русских букв, это требование ST.
+<strong>Project Manager</strong>: имя <a class="fl" href="../files/kurs-4.1.zip" download title="Скачать архив с этими файлами"><code>L01b_two_tasks</code></a>, папка <code>D:\STM32</code>, Toolchain <code>STM32CubeIDE</code>. Нажмите <strong>Generate Code</strong>. Путь должен быть без русских букв, это требование ST.
 </li></ol>
 <div class="tw"><table><thead><tr><th>Поле в CubeMX</th><th>Первая задача</th><th>Вторая задача</th></tr></thead><tbody><tr><td>Task Name</td><td><code>ledTask</code></td><td><code>workTask</code></td></tr><tr><td>Priority</td><td><code>osPriorityAboveNormal</code></td><td><code>osPriorityNormal</code></td></tr><tr><td>Stack Size (Words)</td><td><code>128</code></td><td><code>256</code></td></tr><tr><td>Entry Function</td><td><code>StartLedTask</code></td><td><code>StartWorkTask</code></td></tr><tr><td>остальное</td><td>как есть</td><td>как есть</td></tr></tbody></table></div>
-<p>Stack Size здесь в <strong>словах</strong> по 4 байта: 128 слов – это 512 байт. Стек – это личная память задачи для её переменных. Второй задаче дали больше, потому что в ней есть буфер <code>line</code> и функция <code>snprintf</code>, которой нужно много места.</p>
+<p>Stack Size здесь в <strong>словах</strong> по 4 байта: 128 слов – это 512 байт. Стек – это личная память задачи для её переменных. Второй задаче дали больше, потому что в ней есть буфер <code>line</code> и функция <code>snprintf</code>, которой нужно много места.</p>
 <h3 id="pochemu-chasy-hal-perenosyat-na-tim6">Почему часы HAL переносят на TIM6<a aria-label="Ссылка на раздел" class="hl" href="#pochemu-chasy-hal-perenosyat-na-tim6">#</a></h3>
-<p>В ядре есть системный таймер SysTick. По умолчанию по нему считает миллисекунды библиотека HAL, на нём работает <code>HAL_Delay</code>. FreeRTOS тоже хочет SysTick для своих тиков. Двум хозяевам с одним таймером тесно, поэтому HAL получает отдельный таймер TIM6. Если забыть этот шаг, CubeMX покажет предупреждение при генерации.</p>
+<p>В ядре есть системный таймер SysTick. По умолчанию по нему считает миллисекунды библиотека HAL, на нём работает <code>HAL_Delay</code>. FreeRTOS тоже хочет SysTick для своих тиков. Двум хозяевам с одним таймером тесно, поэтому HAL получает отдельный таймер TIM6. Если забыть этот шаг, CubeMX покажет предупреждение при генерации.</p>
 <h2 id="4-razbiraem-kod">4. Разбираем код<a aria-label="Ссылка на раздел" class="hl" href="#4-razbiraem-kod">#</a></h2>
 <p>CubeMX создаёт почти всё сам. Вы пишете только между строками <code>USER CODE BEGIN</code> и <code>USER CODE END</code>: при повторной генерации CubeMX сохранит только эти места.</p>
 <h3 id="opisanie-zadach">Описание задач<a aria-label="Ссылка на раздел" class="hl" href="#opisanie-zadach">#</a></h3>
-<p><em>Файл </em><code>L01b_two_tasks/main.c</code><em>, создаёт CubeMX</em></p>
+<p><em>Файл </em><a class="fl" href="../files/kurs-4.1.zip" download title="Скачать архив с этими файлами"><code>L01b_two_tasks/main.c</code></a><em>, создаёт CubeMX</em></p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Definitions for ledTask */</span>
 <span class="y-n">osThreadId_t</span><span class="y-w"> </span><span class="y-n">ledTaskHandle</span><span class="y-p">;</span>
 <span class="y-k">const</span><span class="y-w"> </span><span class="y-n">osThreadAttr_t</span><span class="y-w"> </span><span class="y-n">ledTask_attributes</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
@@ -108,7 +108,7 @@
 <span class="y-w">  </span><span class="y-p">.</span><span class="y-n">stack_size</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">128</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-mi">4</span><span class="y-p">,</span>
 <span class="y-w">  </span><span class="y-p">.</span><span class="y-n">priority</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">osPriority_t</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-n">osPriorityAboveNormal</span><span class="y-p">,</span>
 <span class="y-p">};</span></code></pre></div>
-<p><code>ledTaskHandle</code> – это «номерок» задачи, по нему к ней потом можно обратиться. В структуре записаны имя, размер стека в байтах и приоритет.</p>
+<p><code>ledTaskHandle</code> – это «номерок» задачи, по нему к ней потом можно обратиться. В структуре записаны имя, размер стека в байтах и приоритет.</p>
 <h3 id="zapusk">Запуск<a aria-label="Ссылка на раздел" class="hl" href="#zapusk">#</a></h3>
 <p><em>Файл </em><code>L01b_two_tasks/main.c</code><em>, функция </em><code>main</code><em>, создаёт CubeMX</em></p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* Init scheduler */</span>
@@ -123,7 +123,7 @@
 
 <span class="y-cm">/* Start scheduler */</span>
 <span class="y-n">osKernelStart</span><span class="y-p">();</span></code></pre></div>
-<p><code>osThreadNew</code> только <strong>создаёт</strong> задачу: выделяет ей стек и ставит в список. Работать задачи начинают после <code>osKernelStart</code>. Из этой функции программа уже не возвращается, поэтому код в <code>while (1)</code> внизу <code>main</code> никогда не выполнится. Это частая ловушка: по привычке пишут туда, и ничего не происходит.</p>
+<p><code>osThreadNew</code> только <strong>создаёт</strong> задачу: выделяет ей стек и ставит в список. Работать задачи начинают после <code>osKernelStart</code>. Из этой функции программа уже не возвращается, поэтому код в <code>while (1)</code> внизу <code>main</code> никогда не выполнится. Это частая ловушка: по привычке пишут туда, и ничего не происходит.</p>
 <h3 id="dve-zadachi">Две задачи<a aria-label="Ссылка на раздел" class="hl" href="#dve-zadachi">#</a></h3>
 <p class="fnote"><em>Первая задача: мигает</em></p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">StartLedTask</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">argument</span><span class="y-p">)</span>
@@ -152,48 +152,48 @@
 <span class="y-w">    </span><span class="y-n">osDelay</span><span class="y-p">(</span><span class="y-mi">2000</span><span class="y-p">);</span>
 <span class="y-w">  </span><span class="y-p">}</span>
 <span class="y-p">}</span></code></pre></div>
-<p>Посмотрите, как всё упростилось. Каждая задача занята своим делом и ничего не знает о другой. Чтобы добавить третье дело, не нужно трогать первые два.</p>
-<p>Функции <code>uart_print</code> и <code>count_primes</code> лежат в блоке <code>USER CODE BEGIN 0</code>, их текст есть в файле проекта.</p>
-<aside class="co co-warn"><p><strong>Задача не должна заканчиваться. </strong>В каждой задаче есть <code>for(;;)</code>. Если функция задачи дойдёт до закрывающей скобки, FreeRTOS посчитает это ошибкой, и программа остановится.</p></aside>
+<p>Посмотрите, как всё упростилось. Каждая задача занята своим делом и ничего не знает о другой. Чтобы добавить третье дело, не нужно трогать первые два.</p>
+<p>Функции <code>uart_print</code> и <code>count_primes</code> лежат в блоке <code>USER CODE BEGIN 0</code>, их текст есть в файле проекта.</p>
+<aside class="co co-warn"><p><strong>Задача не должна заканчиваться. </strong>В каждой задаче есть <code>for(;;)</code>. Если функция задачи дойдёт до закрывающей скобки, FreeRTOS посчитает это ошибкой, и программа остановится.</p></aside>
 <h2 id="5-chto-proishodit-vnutri">5. Что происходит внутри<a aria-label="Ссылка на раздел" class="hl" href="#5-chto-proishodit-vnutri">#</a></h2>
 <p>Вот первая секунда работы проекта. Она записана из симулятора: он отмечал каждый момент, когда FreeRTOS меняла задачу.</p>
-<figure><img alt="Работа двух задач. Когда обе ждут, процессор отдан задаче IDLE" decoding="async" height="493" loading="lazy" src="../img/29a1216250dd63.webp" style="max-width:min(100%,771px)" width="1530"/><figcaption><em>Работа двух задач. Когда обе ждут, процессор отдан задаче IDLE</em></figcaption></figure>
+<figure><img alt="Работа двух задач. Когда обе ждут, процессор отдан задаче IDLE" decoding="async" height="493" loading="lazy" src="../img/29a1216250dd63.webp" style="max-width:min(100%,771px)" width="1530"/><figcaption><b>Рис. 3.</b> Работа двух задач. Когда обе ждут, процессор отдан задаче IDLE</figcaption></figure>
 <ol><li>
-<strong>0 мс.</strong> Обе задачи готовы. Планировщик выбирает <code>ledTask</code>, у неё приоритет выше.
+<strong>0 мс.</strong> Обе задачи готовы. Планировщик выбирает <code>ledTask</code>, у неё приоритет выше.
 </li><li>
-<code>ledTask</code> переключает светодиод и вызывает <code>osDelay(200)</code>. Это просьба: «разбудите меня через 200 мс». Процессор свободен, и его получает <code>workTask</code>.
+<code>ledTask</code> переключает светодиод и вызывает <code>osDelay(200)</code>. Это просьба: «разбудите меня через 200 мс». Процессор свободен, и его получает <code>workTask</code>.
 </li><li>
-<strong>200 мс.</strong> Приходит тик, время <code>ledTask</code> вышло. Планировщик прямо посреди расчёта останавливает <code>workTask</code>, запоминает, где она была, и запускает <code>ledTask</code>. Это называется <strong>вытеснение</strong> (preemption).
+<strong>200 мс.</strong> Приходит тик, время <code>ledTask</code> вышло. Планировщик прямо посреди расчёта останавливает <code>workTask</code>, запоминает, где она была, и запускает <code>ledTask</code>. Это называется <strong>вытеснение</strong> (preemption).
 </li><li>
-Через несколько микросекунд <code>ledTask</code> снова уснула. <code>workTask</code> продолжает считать с того же места и даже не знает, что её прерывали.
+Через несколько микросекунд <code>ledTask</code> снова уснула. <code>workTask</code> продолжает считать с того же места и даже не знает, что её прерывали.
 </li><li>
-<strong>523 мс.</strong> Расчёт закончен, <code>workTask</code> тоже уснула. Делать нечего, работает <strong>IDLE</strong>, задача простоя. FreeRTOS создаёт её сама. В ней потом можно будет усыплять процессор, чтобы экономить батарею.
+<strong>523 мс.</strong> Расчёт закончен, <code>workTask</code> тоже уснула. Делать нечего, работает <strong>IDLE</strong>, задача простоя. FreeRTOS создаёт её сама. В ней потом можно будет усыплять процессор, чтобы экономить батарею.
 </li></ol>
 <h3 id="chetyre-sostoyaniya-zadachi">Четыре состояния задачи<a aria-label="Ссылка на раздел" class="hl" href="#chetyre-sostoyaniya-zadachi">#</a></h3>
-<figure id="p-b3974e84"><img alt="Состояния задачи. Рисунок 4.7 из книги Mastering the FreeRTOS Real Time Kernel, лицензия CC BY-SA 4.0" decoding="async" height="707" loading="lazy" src="../img/b3974e8474eb76.webp" style="max-width:min(100%,385px)" width="583"/><figcaption><em>Состояния задачи. Рисунок 4.7 из книги </em><a href="https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/ch04.md" rel="noopener noreferrer" target="_blank"><em>Mastering the FreeRTOS Real Time Kernel</em></a><em>, лицензия CC BY-SA 4.0</em></figcaption></figure>
+<figure id="p-b3974e84"><img alt="Состояния задачи. Рисунок 4.7 из книги Mastering the FreeRTOS Real Time Kernel, лицензия CC BY-SA 4.0" decoding="async" height="707" loading="lazy" src="../img/b3974e8474eb76.webp" style="max-width:min(100%,385px)" width="583"/><figcaption><b>Рис. 4.</b> Состояния задачи. Рисунок 4.7 из книги <a href="https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/ch04.md" rel="noopener noreferrer" target="_blank"><em>Mastering the FreeRTOS Real Time Kernel</em></a><em>, лицензия CC BY-SA 4.0</em></figcaption></figure>
 <div class="tw"><table><thead><tr><th>Состояние</th><th>Что это значит</th><th>Пример из урока</th></tr></thead><tbody><tr><td><strong>Running</strong>, работает</td><td>Процессор сейчас у неё. Такая задача всегда одна</td><td><code>workTask</code> считает</td></tr><tr><td><strong>Ready</strong>, готова</td><td>Хочет работать, но процессор занят более важной</td><td><code>workTask</code> в тот миг, когда мигает <code>ledTask</code></td></tr><tr><td><strong>Blocked</strong>, ждёт</td><td>Ждёт время или событие. Процессор не тратит</td><td><code>ledTask</code> внутри <code>osDelay</code></td></tr><tr><td><strong>Suspended</strong>, выключена</td><td>Остановлена вручную, сама не проснётся</td><td>в уроке не встречается</td></tr></tbody></table></div>
-<p>Главная мысль всего урока: <strong>хорошая задача почти всё время находится в Blocked</strong>. Она просыпается, быстро делает своё дело и снова ждёт.</p>
-<h2 id="6-osdelay-i-hal-delay-pohozhi-no-raznica-ogromnaya">6. osDelay и HAL_Delay: похожи, но разница огромная<a aria-label="Ссылка на раздел" class="hl" href="#6-osdelay-i-hal-delay-pohozhi-no-raznica-ogromnaya">#</a></h2>
+<p>Главная мысль всего урока: <strong>хорошая задача почти всё время находится в Blocked</strong>. Она просыпается, быстро делает своё дело и снова ждёт.</p>
+<h2 id="6-osdelay-i-hal-delay-pohozhi-no-raznica-ogromnaya">6. osDelay и HAL_Delay: похожи, но разница огромная<a aria-label="Ссылка на раздел" class="hl" href="#6-osdelay-i-hal-delay-pohozhi-no-raznica-ogromnaya">#</a></h2>
 <div class="tw"><table><thead><tr><th>Функция</th><th>Что делает процессор во время ожидания</th></tr></thead><tbody><tr><td><code>HAL_Delay(200)</code></td><td>Крутится в пустом цикле и смотрит на часы. Задача остаётся Running</td></tr><tr><td><code>osDelay(200)</code></td><td>Отдан другим задачам. Задача в Blocked</td></tr></tbody></table></div>
 <p>Проверим. Если в <code>ledTask</code> заменить <code>osDelay</code> на <code>HAL_Delay</code>, программа печатает только первую строку:</p>
 <p><em>Вывод прошивки с </em><code>HAL_Delay</code><em> в </em><code>ledTask</code><em>, симулятор, 4 секунды</em></p>
 <div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>L01b: FreeRTOS, two tasks</code></pre></div>
-<p>Светодиод мигает, а <code>workTask</code> не получила <strong>ни одной</strong> миллисекунды. Более важная задача всё время занята ожиданием, и до менее важной очередь не доходит. Это называется <strong>голодание</strong> (starvation).</p>
+<p>Светодиод мигает, а <code>workTask</code> не получила <strong>ни одной</strong> миллисекунды. Более важная задача всё время занята ожиданием, и до менее важной очередь не доходит. Это называется <strong>голодание</strong> (starvation).</p>
 <aside class="co co-warn"><p><strong>Правило. </strong>Внутри задач используйте <code>osDelay</code>. <code>HAL_Delay</code> оставьте для кода до <code>osKernelStart</code>.</p></aside>
-<h2 id="7-sobiraem-i-smotrim-v-putty">7. Собираем и смотрим в PuTTY<a aria-label="Ссылка на раздел" class="hl" href="#7-sobiraem-i-smotrim-v-putty">#</a></h2>
+<h2 id="7-sobiraem-i-smotrim-v-putty">7. Собираем и смотрим в PuTTY<a aria-label="Ссылка на раздел" class="hl" href="#7-sobiraem-i-smotrim-v-putty">#</a></h2>
 <ol><li>
-Откройте проект в STM32CubeIDE, перенесите код из файла <code>L01b_two_tasks/main.c</code> в те же блоки <code>USER CODE</code>.
+Откройте проект в STM32CubeIDE, перенесите код из файла <a class="fl" href="../files/kurs-4.1.zip" download title="Скачать архив с этими файлами"><code>L01b_two_tasks/main.c</code></a> в те же блоки <code>USER CODE</code>.
 </li><li>
-Соберите проект (молоток) и запустите (зелёная стрелка).
+Соберите проект (молоток) и запустите (зелёная стрелка).
 </li><li>
-В Диспетчере устройств найдите порт <strong>STLink Virtual COM Port</strong>, например COM3.
+В Диспетчере устройств найдите порт <strong>STLink Virtual COM Port</strong>, например COM3.
 </li><li>
-В PuTTY выберите <strong>Serial</strong>, порт COM3, скорость <code>115200</code>, нажмите <strong>Open</strong>. Потом нажмите на плате чёрную кнопку сброса.
+В PuTTY выберите <strong>Serial</strong>, порт COM3, скорость <code>115200</code>, нажмите <strong>Open</strong>. Потом нажмите на плате чёрную кнопку сброса.
 </li></ol>
-<figure><img alt="Настоящий PuTTY, подключённый к прошивке в симуляторе. Это версия для Linux, в Windows рамка окна другая, а текст такой же" decoding="async" height="178" loading="lazy" src="../img/9de6da85d2db2c.webp" style="max-width:min(100%,634px)" width="795"/><figcaption><em>Настоящий PuTTY, подключённый к прошивке в симуляторе. Это версия для Linux, в Windows рамка окна другая, а текст такой же</em></figcaption></figure>
-<p>Если хочется сначала посмотреть результат, в папке <code>Готовые_прошивки</code> лежат файлы <code>.bin</code>. Плата видна в Проводнике как диск <code>NODE_F446RE</code> или похожий. Скопируйте файл на этот диск, и прошивка запустится.</p>
-<h2 id="8-dva-nabora-imen-cmsis-rtos2-i-rodnoy-freertos">8. Два набора имён: CMSIS-RTOS2 и «родной» FreeRTOS<a aria-label="Ссылка на раздел" class="hl" href="#8-dva-nabora-imen-cmsis-rtos2-i-rodnoy-freertos">#</a></h2>
-<p>В книгах и видео вы увидите <code>xTaskCreate</code> и <code>vTaskDelay</code>, а CubeMX пишет <code>osThreadNew</code> и <code>osDelay</code>. Это одно и то же. Функции <code>os...</code> придумала компания Arm, чтобы код меньше зависел от конкретной RTOS. Внутри они вызывают FreeRTOS:</p>
+<figure><img alt="Настоящий PuTTY, подключённый к прошивке в симуляторе. Это версия для Linux, в Windows рамка окна другая, а текст такой же" decoding="async" height="178" loading="lazy" src="../img/9de6da85d2db2c.webp" style="max-width:min(100%,634px)" width="795"/><figcaption><b>Рис. 5.</b> Настоящий PuTTY, подключённый к прошивке в симуляторе. Это версия для Linux, в Windows рамка окна другая, а текст такой же</figcaption></figure>
+<p>Если хочется сначала посмотреть результат, в папке <code>Готовые_прошивки</code> лежат файлы <code>.bin</code>. Плата видна в Проводнике как диск <code>NODE_F446RE</code> или похожий. Скопируйте файл на этот диск, и прошивка запустится.</p>
+<h2 id="8-dva-nabora-imen-cmsis-rtos2-i-rodnoy-freertos">8. Два набора имён: CMSIS-RTOS2 и «родной» FreeRTOS<a aria-label="Ссылка на раздел" class="hl" href="#8-dva-nabora-imen-cmsis-rtos2-i-rodnoy-freertos">#</a></h2>
+<p>В книгах и видео вы увидите <code>xTaskCreate</code> и <code>vTaskDelay</code>, а CubeMX пишет <code>osThreadNew</code> и <code>osDelay</code>. Это одно и то же. Функции <code>os...</code> придумала компания Arm, чтобы код меньше зависел от конкретной RTOS. Внутри они вызывают FreeRTOS:</p>
 <p><em>Файл </em><code>cmsis_os2.c</code><em> из пакета ST: </em><code>osDelay</code><em> просто вызывает </em><code>vTaskDelay</code></p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">osStatus_t</span><span class="y-w"> </span><span class="y-nf">osDelay</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">ticks</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
 <span class="y-w">  </span><span class="y-n">osStatus_t</span><span class="y-w"> </span><span class="y-n">stat</span><span class="y-p">;</span>
@@ -212,37 +212,31 @@
 <span class="y-w">  </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">stat</span><span class="y-p">);</span>
 <span class="y-p">}</span></code></pre></div>
 <div class="tw"><table><thead><tr><th>CMSIS-RTOS2 (CubeMX)</th><th>FreeRTOS</th><th>Что делает</th></tr></thead><tbody><tr><td><code>osThreadNew</code></td><td><code>xTaskCreate</code></td><td>создать задачу</td></tr><tr><td><code>osKernelStart</code></td><td><code>vTaskStartScheduler</code></td><td>запустить планировщик</td></tr><tr><td><code>osDelay</code></td><td><code>vTaskDelay</code></td><td>уснуть на время</td></tr><tr><td><code>osKernelGetTickCount</code></td><td><code>xTaskGetTickCount</code></td><td>сколько тиков прошло</td></tr></tbody></table></div>
-<p>В <code>osThreadNew</code> размер стека указан в байтах, а в <code>xTaskCreate</code> в словах. CubeMX помнит об этом сам: он пишет <code>128 * 4</code>.</p>
-<h2 id="9-skolko-eto-stoit-i-kogda-rtos-ne-nuzhna">9. Сколько это стоит и когда RTOS не нужна<a aria-label="Ссылка на раздел" class="hl" href="#9-skolko-eto-stoit-i-kogda-rtos-ne-nuzhna">#</a></h2>
-<div class="tw"><table><thead><tr><th>Прошивка</th><th>Память программ (Flash)</th><th>ОЗУ</th></tr></thead><tbody><tr><td>A, без RTOS</td><td>12,4 КБ</td><td>2,1 КБ</td></tr><tr><td>B, с FreeRTOS</td><td>20 КБ</td><td>20,6 КБ</td></tr></tbody></table></div>
-<p>Сборка с настройками Debug. Почти вся прибавка в ОЗУ это 15 КБ «кучи», из которой FreeRTOS раздаёт память задачам. Её размер настраивается.</p>
-<p>RTOS <strong>не нужна</strong>, если прибор делает одно-два простых дела: помигать, прочитать датчик раз в секунду, включить реле. Суперцикл проще отлаживать, и он занимает меньше памяти. Если нужна точность лучше 1 мс, помогут прерывания и аппаратные таймеры, а не RTOS.</p>
-<p>RTOS <strong>нужна</strong>, когда дел много, они разной срочности и часть из них долгие: экран, датчики, связь с компьютером и кнопки в одном приборе.</p>
-<h2 id="10-drugie-mikroshemy-g0-i-h7">10. Другие микросхемы: G0 и H7<a aria-label="Ссылка на раздел" class="hl" href="#10-drugie-mikroshemy-g0-i-h7">#</a></h2>
-<p>Код задач на всех трёх платах одинаковый, в этом и польза RTOS. Меняется то, что под ним:</p>
-<div class="tw"><table><thead><tr><th></th><th>NUCLEO-F446RE</th><th>NUCLEO-G071RB</th><th>NUCLEO-H743ZI2</th></tr></thead><tbody><tr><td>Ядро, частота в курсе</td><td>Cortex-M4, 84 МГц</td><td>Cortex-M0+, 64 МГц</td><td>Cortex-M7, 400 МГц</td></tr><tr><td>Обычное ОЗУ</td><td>128 КБ</td><td>36 КБ</td><td>512 КБ (AXI SRAM) и другие области</td></tr><tr><td>Зелёный светодиод</td><td>PA5</td><td>PA5</td><td>PB0</td></tr><tr><td>Кнопка</td><td>PC13</td><td>PC13</td><td>PC13</td></tr><tr><td>Порт для PuTTY</td><td>USART2: PA2, PA3</td><td>USART2: PA2, PA3</td><td>USART3: PD8, PD9</td></tr></tbody></table></div>
+<p>В <code>osThreadNew</code> размер стека указан в байтах, а в <code>xTaskCreate</code> в словах. CubeMX помнит об этом сам: он пишет <code>128 * 4</code>.</p>
+<h2 id="9-skolko-eto-stoit-i-kogda-rtos-ne-nuzhna">9. Сколько это стоит и когда RTOS не нужна<a aria-label="Ссылка на раздел" class="hl" href="#9-skolko-eto-stoit-i-kogda-rtos-ne-nuzhna">#</a></h2>
+<div class="tw"><table><thead><tr><th>Прошивка</th><th>Память программ (Flash)</th><th>ОЗУ</th></tr></thead><tbody><tr><td>A, без RTOS</td><td>12,4 КБ</td><td>2,1 КБ</td></tr><tr><td>B, с FreeRTOS</td><td>20 КБ</td><td>20,6 КБ</td></tr></tbody></table></div>
+<p>Сборка с настройками Debug. Почти вся прибавка в ОЗУ это 15 КБ «кучи», из которой FreeRTOS раздаёт память задачам. Её размер настраивается.</p>
+<p>RTOS <strong>не нужна</strong>, если прибор делает одно-два простых дела: помигать, прочитать датчик раз в секунду, включить реле. Суперцикл проще отлаживать, и он занимает меньше памяти. Если нужна точность лучше 1 мс, помогут прерывания и аппаратные таймеры, а не RTOS.</p>
+<p>RTOS <strong>нужна</strong>, когда дел много, они разной срочности и часть из них долгие: экран, датчики, связь с компьютером и кнопки в одном приборе.</p>
+<h2 id="10-drugie-mikroshemy-g0-i-h7">10. Другие микросхемы: G0 и H7<a aria-label="Ссылка на раздел" class="hl" href="#10-drugie-mikroshemy-g0-i-h7">#</a></h2>
+<p>Код задач на всех трёх платах одинаковый, в этом и польза RTOS. Меняется то, что под ним:</p>
+<div class="tw"><table><thead><tr><th></th><th>NUCLEO-F446RE</th><th>NUCLEO-G071RB</th><th>NUCLEO-H743ZI2</th></tr></thead><tbody><tr><td>Ядро, частота в курсе</td><td>Cortex-M4, 84 МГц</td><td>Cortex-M0+, 64 МГц</td><td>Cortex-M7, 400 МГц</td></tr><tr><td>Обычное ОЗУ</td><td>128 КБ</td><td>36 КБ</td><td>512 КБ (AXI SRAM) и другие области</td></tr><tr><td>Зелёный светодиод</td><td>PA5</td><td>PA5</td><td>PB0</td></tr><tr><td>Кнопка</td><td>PC13</td><td>PC13</td><td>PC13</td></tr><tr><td>Порт для PuTTY</td><td>USART2: PA2, PA3</td><td>USART2: PA2, PA3</td><td>USART3: PD8, PD9</td></tr></tbody></table></div>
 <ul><li>
-<strong>G0.</strong> Стандартная куча FreeRTOS в 15 КБ займёт почти половину всего ОЗУ. На таком чипе стек каждой задачи считают внимательно. В ядре M0+ нет команды деления, поэтому наш расчёт простых чисел пойдёт гораздо медленнее.
+<strong>G0.</strong> Стандартная куча FreeRTOS в 15 КБ займёт почти половину всего ОЗУ. На таком чипе стек каждой задачи считают внимательно. В ядре M0+ нет команды деления, поэтому наш расчёт простых чисел пойдёт гораздо медленнее.
 </li><li>
-<strong>H7.</strong> Памяти и скорости много: можно держать десятки задач, графику и сеть. Но появляется кэш, и с ним новые правила. О них отдельный урок.
+<strong>H7.</strong> Памяти и скорости много: можно держать десятки задач, графику и сеть. Но появляется кэш, и с ним новые правила. О них урок 4.7 <small class="soon-m">готовится</small>.
 </li></ul>
-<p>Проекты этого урока для G071RB и H743ZI2 добавлю после версии для F446RE.</p>
+<p>Как перенести проекты на эти две платы, рассказывает урок 4.7.</p>
 <h2 id="11-zadaniya">11. Задания<a aria-label="Ссылка на раздел" class="hl" href="#11-zadaniya">#</a></h2>
 <ol><li>
 <strong>Простое.</strong> Поменяйте приоритет <code>ledTask</code> на <code>osPriorityBelowNormal</code>. Сначала предскажите, что будет со светодиодом, потом проверьте.
-</li><li>
-<strong>Среднее.</strong> Увеличьте <code>PRIMES_LIMIT</code> вдвое. Как изменится время расчёта? А мигание?
-</li><li>
-<strong>Сложнее.</strong> Добавьте третью задачу <code>btnTask</code>: каждые 20 мс она читает кнопку B1 и при нажатии меняет скорость мигания.
-</li></ol>
-<h3 id="otvety">Ответы<a aria-label="Ссылка на раздел" class="hl" href="#otvety">#</a></h3>
-<ol><li>
-Светодиод снова начнёт замирать. В симуляторе самая длинная пауза стала 722 мс вместо 200: это 200 мс сна и 522 мс ожидания, пока <code>workTask</code> досчитает. Задачи есть, а приоритеты расставлены неверно, и пользы почти нет.
-</li><li>
-В симуляторе время расчёта выросло с 522 до 1362 мс, то есть в 2,6 раза. Мигание не изменилось вовсе.
-</li><li>
-Готовое решение в папке <code>L01c_button</code>. Проверено в симуляторе: после нажатия период сменился с 200 на 50 мс.
-</li></ol>
+<details class="qa"><summary>Показать решение</summary><div>Светодиод снова начнёт замирать. В симуляторе самая длинная пауза стала 722 мс вместо 200: это 200 мс сна и 522 мс ожидания, пока <code>workTask</code> досчитает. Задачи есть, а приоритеты расставлены неверно, и пользы почти нет.</div></details></li><li>
+<strong>Среднее.</strong> Увеличьте <code>PRIMES_LIMIT</code> вдвое. Как изменится время расчёта? А мигание?
+<details class="qa"><summary>Показать решение</summary><div>В симуляторе время расчёта выросло с 522 до 1362 мс, то есть в 2,6 раза. Мигание не изменилось вовсе.</div></details></li><li>
+<strong>Сложнее.</strong> Добавьте третью задачу <code>btnTask</code>: каждые 20 мс она читает кнопку B1 и при нажатии меняет скорость мигания.
+<details class="qa"><summary>Показать решение</summary><div>Готовое решение в папке <a class="fl" href="../files/kurs-4.1.zip" download title="Скачать архив с этими файлами"><code>L01c_button</code></a>. Проверено в симуляторе: после нажатия период сменился с 200 на 50 мс.</div></details></li></ol>
+
+
 <p><em>Файл </em><code>L01c_button/main.c</code><em>, задача кнопки</em></p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">StartBtnTask</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">argument</span><span class="y-p">)</span>
 <span class="y-p">{</span>
@@ -261,41 +255,41 @@
 <span class="y-w">  </span><span class="y-p">}</span>
 <span class="y-p">}</span></code></pre></div>
 <h2 id="12-chastye-oshibki">12. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#12-chastye-oshibki">#</a></h2>
-<div class="tw"><table><thead><tr><th>Что видно</th><th>Причина</th><th>Что сделать</th></tr></thead><tbody><tr><td>Код в <code>while (1)</code> не работает</td><td>После <code>osKernelStart</code> управление туда не приходит</td><td>Перенести код в задачу</td></tr><tr><td>Работает только одна задача</td><td>Важная задача не засыпает: в ней нет <code>osDelay</code> или стоит <code>HAL_Delay</code></td><td>В каждом цикле задачи должно быть ожидание</td></tr><tr><td>Плата зависает на <code>snprintf</code></td><td>Мал стек задачи</td><td>Дать 256 слов или больше. Подробно в уроке 2</td></tr><tr><td>Задача не создалась, <code>osThreadNew</code> вернула <code>NULL</code></td><td>Кончилась куча FreeRTOS</td><td>Увеличить <strong>TOTAL_HEAP_SIZE</strong> в настройках FREERTOS</td></tr><tr><td>После Generate Code пропал ваш код</td><td>Он был вне блоков <code>USER CODE</code></td><td>Писать только между <code>BEGIN</code> и <code>END</code></td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Что видно</th><th>Причина</th><th>Что сделать</th></tr></thead><tbody><tr><td>Код в <code>while (1)</code> не работает</td><td>После <code>osKernelStart</code> управление туда не приходит</td><td>Перенести код в задачу</td></tr><tr><td>Работает только одна задача</td><td>Важная задача не засыпает: в ней нет <code>osDelay</code> или стоит <code>HAL_Delay</code></td><td>В каждом цикле задачи должно быть ожидание</td></tr><tr><td>Плата зависает на <code>snprintf</code></td><td>Мал стек задачи</td><td>Дать 256 слов или больше. Подробно в уроке <a href="../m04/2.html">4.2</a></td></tr><tr><td>Задача не создалась, <code>osThreadNew</code> вернула <code>NULL</code></td><td>Кончилась куча FreeRTOS</td><td>Увеличить <strong>TOTAL_HEAP_SIZE</strong> в настройках FREERTOS</td></tr><tr><td>После Generate Code пропал ваш код</td><td>Он был вне блоков <code>USER CODE</code></td><td>Писать только между <code>BEGIN</code> и <code>END</code></td></tr></tbody></table></div>
 <h2 id="13-chto-vy-teper-znaete">13. Что вы теперь знаете<a aria-label="Ссылка на раздел" class="hl" href="#13-chto-vy-teper-znaete">#</a></h2>
 <ul><li>
-Суперцикл делает дела по очереди, и одно долгое дело останавливает всё.
+Суперцикл делает дела по очереди, и одно долгое дело останавливает всё.
 </li><li>
-RTOS делит процессор между задачами. Кто работает, решают приоритет и готовность.
+RTOS делит процессор между задачами. Кто работает, решают приоритет и готовность.
 </li><li>
-Хорошая задача быстро делает дело и засыпает в <code>osDelay</code>.
+Хорошая задача быстро делает дело и засыпает в <code>osDelay</code>.
 </li></ul>
-<p>Дальше: <strong>урок 2</strong>. Как планировщик выбирает между задачами с равным приоритетом, сколько стека нужно на самом деле и как это измерить.</p>
+<p>Дальше: <strong>урок <a href="../m04/2.html">4.2</a></strong>. Как планировщик выбирает между задачами с равным приоритетом, сколько стека нужно на самом деле и как это измерить.</p>
 <h2 id="istochniki">Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
 <ul><li>
-Владимир Мединцев, <a href="https://www.youtube.com/watch?v=Cm7IAEAwRRI" rel="noopener noreferrer" target="_blank">Операционная система FreeRTOS, часть 1</a>, на русском. 2:05 суперцикл, 13:50 жёсткое и мягкое реальное время, 17:04 что даёт RTOS. Лучшее видео к этому уроку.
+Владимир Мединцев, <a href="https://www.youtube.com/watch?v=Cm7IAEAwRRI" rel="noopener noreferrer" target="_blank">Операционная система FreeRTOS, часть 1</a>, на русском. 2:05 суперцикл, 13:50 жёсткое и мягкое реальное время, 17:04 что даёт RTOS. Лучшее видео к этому уроку.
 </li><li>
-Владимир Мединцев, <a href="https://www.youtube.com/watch?v=1OicHumeYnY" rel="noopener noreferrer" target="_blank">часть 2</a>. С 21:20 создаёт проект в CubeMX и показывает, что <code>osDelay</code> – это обёртка.
+Владимир Мединцев, <a href="https://www.youtube.com/watch?v=1OicHumeYnY" rel="noopener noreferrer" target="_blank">часть 2</a>. С 21:20 создаёт проект в CubeMX и показывает, что <code>osDelay</code> – это обёртка.
 </li><li>
-STM32World, <a href="https://www.youtube.com/watch?v=3Kevk3l6vPs" rel="noopener noreferrer" target="_blank">STM32 Tutorial #27, Diving into FreeRTOS</a>, на английском, проект с CMSIS_V2.
+STM32World, <a href="https://www.youtube.com/watch?v=3Kevk3l6vPs" rel="noopener noreferrer" target="_blank">STM32 Tutorial #27, Diving into FreeRTOS</a>, на английском, проект с CMSIS_V2.
 </li><li>
 DigiKey, <a href="https://www.youtube.com/watch?v=F321087yYy4" rel="noopener noreferrer" target="_blank">Introduction to RTOS Part 1</a>, на английском. 3:08 когда суперцикла достаточно.
 </li><li>
-Книга <a href="https://github.com/FreeRTOS/FreeRTOS-Kernel-Book" rel="noopener noreferrer" target="_blank">Mastering the FreeRTOS Real Time Kernel</a>, главы 1 и 4.
+Книга <a href="https://github.com/FreeRTOS/FreeRTOS-Kernel-Book" rel="noopener noreferrer" target="_blank">Mastering the FreeRTOS Real Time Kernel</a>, главы 1 и 4.
 </li><li>
-<a href="https://github.com/STMicroelectronics/STM32CubeF4" rel="noopener noreferrer" target="_blank">FreeRTOS из пакета STM32CubeF4</a>, версия 10.3.1. С ней собраны проекты урока.
+<a href="https://github.com/STMicroelectronics/STM32CubeF4" rel="noopener noreferrer" target="_blank">FreeRTOS из пакета STM32CubeF4</a>, версия 10.3.1. С ней собраны проекты урока.
 </li></ul>
-<p>Видео разобраны по субтитрам, без картинки. Факты сверены с книгой и исходным кодом FreeRTOS.</p>
+<p>Видео разобраны по субтитрам, без картинки. Факты сверены с книгой и исходным кодом FreeRTOS.</p>
 <footer class="lf"><button type="button" class="done" data-done="m04/1.html">Отметить пройденным</button>
 <p></p></footer>
 <nav class="nb" aria-label="Соседние уроки"><a class="next" href="../m04/2.html"><small>Дальше</small>Планировщик, приоритеты и стек задачи</a></nav>
 </article></main>
-<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#chemu-vy-nauchites">Чему вы научитесь</a></li><li class="l1"><a href="#1-problema-programma-kotoraya-zamiraet">1. Проблема: программа, которая замирает</a></li><li class="l2"><a href="#mozhno-li-oboytis-bez-operacionnoy-sistemy">Можно ли обойтись без операционной системы</a></li><li class="l1"><a href="#2-chto-takoe-rtos">2. Что такое RTOS</a></li><li class="l1"><a href="#3-sozdaem-proekt-s-freertos-v-cubemx">3. Создаём проект с FreeRTOS в CubeMX</a></li><li class="l2"><a href="#pochemu-chasy-hal-perenosyat-na-tim6">Почему часы HAL переносят на TIM6</a></li><li class="l1"><a href="#4-razbiraem-kod">4. Разбираем код</a></li><li class="l2"><a href="#opisanie-zadach">Описание задач</a></li><li class="l2"><a href="#zapusk">Запуск</a></li><li class="l2"><a href="#dve-zadachi">Две задачи</a></li><li class="l1"><a href="#5-chto-proishodit-vnutri">5. Что происходит внутри</a></li><li class="l2"><a href="#chetyre-sostoyaniya-zadachi">Четыре состояния задачи</a></li><li class="l1"><a href="#6-osdelay-i-hal-delay-pohozhi-no-raznica-ogromnaya">6. osDelay и HAL_Delay: похожи, но разница огромная</a></li><li class="l1"><a href="#7-sobiraem-i-smotrim-v-putty">7. Собираем и смотрим в PuTTY</a></li><li class="l1"><a href="#8-dva-nabora-imen-cmsis-rtos2-i-rodnoy-freertos">8. Два набора имён: CMSIS-RTOS2 и «родной» FreeRTOS</a></li><li class="l1"><a href="#9-skolko-eto-stoit-i-kogda-rtos-ne-nuzhna">9. Сколько это стоит и когда RTOS не нужна</a></li><li class="l1"><a href="#10-drugie-mikroshemy-g0-i-h7">10. Другие микросхемы: G0 и H7</a></li><li class="l1"><a href="#11-zadaniya">11. Задания</a></li><li class="l2"><a href="#otvety">Ответы</a></li><li class="l1"><a href="#12-chastye-oshibki">12. Частые ошибки</a></li><li class="l1"><a href="#13-chto-vy-teper-znaete">13. Что вы теперь знаете</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#chemu-vy-nauchites">Чему вы научитесь</a></li><li class="l1"><a href="#1-problema-programma-kotoraya-zamiraet">1. Проблема: программа, которая замирает</a></li><li class="l2"><a href="#mozhno-li-oboytis-bez-operacionnoy-sistemy">Можно ли обойтись без операционной системы</a></li><li class="l1"><a href="#2-chto-takoe-rtos">2. Что такое RTOS</a></li><li class="l1"><a href="#3-sozdaem-proekt-s-freertos-v-cubemx">3. Создаём проект с FreeRTOS в CubeMX</a></li><li class="l2"><a href="#pochemu-chasy-hal-perenosyat-na-tim6">Почему часы HAL переносят на TIM6</a></li><li class="l1"><a href="#4-razbiraem-kod">4. Разбираем код</a></li><li class="l2"><a href="#opisanie-zadach">Описание задач</a></li><li class="l2"><a href="#zapusk">Запуск</a></li><li class="l2"><a href="#dve-zadachi">Две задачи</a></li><li class="l1"><a href="#5-chto-proishodit-vnutri">5. Что происходит внутри</a></li><li class="l2"><a href="#chetyre-sostoyaniya-zadachi">Четыре состояния задачи</a></li><li class="l1"><a href="#6-osdelay-i-hal-delay-pohozhi-no-raznica-ogromnaya">6. osDelay и HAL_Delay: похожи, но разница огромная</a></li><li class="l1"><a href="#7-sobiraem-i-smotrim-v-putty">7. Собираем и смотрим в PuTTY</a></li><li class="l1"><a href="#8-dva-nabora-imen-cmsis-rtos2-i-rodnoy-freertos">8. Два набора имён: CMSIS-RTOS2 и «родной» FreeRTOS</a></li><li class="l1"><a href="#9-skolko-eto-stoit-i-kogda-rtos-ne-nuzhna">9. Сколько это стоит и когда RTOS не нужна</a></li><li class="l1"><a href="#10-drugie-mikroshemy-g0-i-h7">10. Другие микросхемы: G0 и H7</a></li><li class="l1"><a href="#11-zadaniya">11. Задания</a></li><li class="l1"><a href="#12-chastye-oshibki">12. Частые ошибки</a></li><li class="l1"><a href="#13-chto-vy-teper-znaete">13. Что вы теперь знаете</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
 </div>
 <dialog class="sd" aria-label="Поиск">
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?8f72f9eb"></script>
+<script src="../assets/site.js?7bdd9964"></script>
 </body>
 </html>

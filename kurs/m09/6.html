@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>9.6 Проверка и заказ: DRC, Gerber, BOM · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
-<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
-<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?7bdd9964">
+<link rel="stylesheet" href="../assets/web.css?7bdd9964">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="9.6 Проверка и заказ: DRC, Gerber, BOM">
 <a class="skip" href="#main">К содержанию</a>
@@ -21,43 +22,44 @@
 <aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
 <a class="mod" href="index.html">09 Altium и платы</a><p>Уровень 1: основы</p><ol><li data-l="m09/1.html"><a href="../m09/1.html"><span>9.1</span>Как читать схему и зачем нужна каждая деталь</a></li><li data-l="m09/2.html"><a href="../m09/2.html"><span>9.2</span>Делители и фильтры: что это, зачем и как считать</a></li><li data-l="m09/3.html"><a href="../m09/3.html"><span>9.3</span>Altium с нуля: проект, библиотеки, схема</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m09/4.html"><a href="../m09/4.html"><span>9.4</span>Расстановка: где и почему стоит каждая деталь</a></li><li data-l="m09/5.html"><a href="../m09/5.html"><span>9.5</span>Правила и трассировка: ширина, зазоры, земля, пары</a></li><li data-l="m09/6.html"><a href="../m09/6.html" aria-current="page"><span>9.6</span>Проверка и заказ: DRC, Gerber, BOM</a></li><li data-l="m09/10.html"><a href="../m09/10.html"><span>9.10</span>Плата, которую легко собрать и проверить: DFM, контрольные точки, панели</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m09/7.html"><a href="../m09/7.html"><span>9.7</span>Большой проект, этапы 1-3: задача, питание, микроконтроллер</a></li><li data-l="m09/8.html"><a href="../m09/8.html"><span>9.8</span>Большой проект, этапы 4-6: CAN, RS-485, USB, память, Ethernet</a></li><li data-l="m09/9.html"><a href="../m09/9.html"><span>9.9</span>Большой проект, этапы 7-9: плата, ошибки и третья версия</a></li><li data-l="m09/11.html"><a href="../m09/11.html"><span>9.11</span>Четыре слоя, корпуса QFN и BGA, антенна Wi-Fi</a></li></ol><p>Дополнительно</p><ol><li data-l="m09/luchshie-gaydy-po-razvodke.html"><a href="../m09/luchshie-gaydy-po-razvodke.html"><span>+</span>Лучшие гайды по разводке плат: что читать и когда</a></li></ol></div></details></aside>
 <main id="main"><article>
-<header class="lh"><p class="crumb"><a href="index.html">Altium и платы</a><span>9.6</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>25 мин чтения</span></p>
-<h1>Проверка и заказ: DRC, Gerber, BOM</h1><dl class="pass"><div><dt>Что нужно знать до урока</dt><dd>урок <a href="../m09/5.html">9.5</a></dd></div><div><dt>Что получится</dt><dd>проверенный комплект файлов для завода и умение читать отчёт DRC, Gerber и BOM</dd></div><div><dt>Примеры</dt><dd>настоящие файлы CNCU-01 (GPL-3.0) и STM32MiniDevBoard (MIT)</dd></div></dl></header>
-<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#pochemu-nelzya-srazu-nazhat-zakazat">Почему нельзя сразу нажать «заказать»</a></li><li class="l1"><a href="#proverka-1-drc">Проверка 1. DRC</a></li><li class="l2"><a href="#pered-zapuskom">Перед запуском</a></li><li class="l2"><a href="#zapusk-po-schelchkam">Запуск по щелчкам</a></li><li class="l2"><a href="#kak-vyglyadit-otchet">Как выглядит отчёт</a></li><li class="l2"><a href="#chto-my-nashli-na-nastoyaschey-plate">Что мы нашли на настоящей плате</a></li><li class="l1"><a href="#proverka-2-glazami">Проверка 2. Глазами</a></li><li class="l1"><a href="#chto-poluchaet-zavod">Что получает завод</a></li><li class="l2"><a href="#kak-ih-sdelat-po-schelchkam">Как их сделать по щелчкам</a></li><li class="l2"><a href="#otchet-o-sverlovke">Отчёт о сверловке</a></li><li class="l1"><a href="#proverka-3-gotovye-fayly-gerber">Проверка 3. Готовые файлы Gerber</a></li><li class="l2"><a href="#kak-vyglyadit-isporchennyy-komplekt">Как выглядит испорченный комплект</a></li><li class="l1"><a href="#proverka-4-bom-i-cpl">Проверка 4. BOM и CPL</a></li><li class="l2"><a href="#bom-spisok-detaley">BOM, список деталей</a></li><li class="l2"><a href="#chto-nashlos-v-nastoyaschih-bom">Что нашлось в настоящих BOM</a></li><li class="l2"><a href="#cpl-koordinaty-dlya-avtomata">CPL, координаты для автомата</a></li><li class="l1"><a href="#chto-vybrat-pri-zakaze">Что выбрать при заказе</a></li><li class="l2"><a href="#posledniy-list-pered-oplatoy">Последний лист перед оплатой</a></li><li class="l1"><a href="#plata-prishla">Плата пришла</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
+<header class="lh"><div class="crumb"><a href="index.html">Altium и платы</a><span>9.6</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>чтение 40 мин</span><span>практика 4 ч</span><span class="nob">без платы</span><details class="rd"><summary aria-label="Размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>Проверка и заказ: DRC, Gerber, BOM</h1><dl class="pass"><div><dt>Что нужно знать до урока</dt><dd>урок <a href="../m09/5.html">9.5</a></dd></div><div><dt>Что понадобится</dt><dd>Плата не нужна. Компьютер с Altium Designer. Мультиметр пригодится, когда придёт заказ</dd></div><div><dt>Что получится</dt><dd>проверенный комплект файлов STM32_Mini, который можно отправить на завод</dd></div><div><dt>Практика</dt><dd>Около 4 часов: DRC, файлы своей платы, шесть ошибок в чужом комплекте</dd></div><div><dt>Примеры</dt><dd>настоящие файлы CNCU-01 (GPL-3.0) и STM32MiniDevBoard (MIT), комплект STM32_Mini</dd></div></dl></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#pochemu-nelzya-srazu-nazhat-zakazat">Почему нельзя сразу нажать «заказать»</a></li><li class="l1"><a href="#proverka-1-drc">Проверка 1. DRC</a></li><li class="l2"><a href="#pered-zapuskom">Перед запуском</a></li><li class="l2"><a href="#zapusk-po-schelchkam">Запуск по щелчкам</a></li><li class="l2"><a href="#kak-vyglyadit-otchet">Как выглядит отчёт</a></li><li class="l2"><a href="#chto-my-nashli-na-nastoyaschey-plate">Что мы нашли на настоящей плате</a></li><li class="l1"><a href="#proverka-2-glazami">Проверка 2. Глазами</a></li><li class="l1"><a href="#chto-poluchaet-zavod">Что получает завод</a></li><li class="l2"><a href="#kak-ih-sdelat-po-schelchkam">Как их сделать по щелчкам</a></li><li class="l2"><a href="#otchet-o-sverlovke">Отчёт о сверловке</a></li><li class="l1"><a href="#proverka-3-gotovye-fayly-gerber">Проверка 3. Готовые файлы Gerber</a></li><li class="l2"><a href="#kak-vyglyadit-isporchennyy-komplekt">Как выглядит испорченный комплект</a></li><li class="l1"><a href="#proverka-4-bom-i-cpl">Проверка 4. BOM и CPL</a></li><li class="l2"><a href="#bom-spisok-detaley">BOM, список деталей</a></li><li class="l2"><a href="#chto-nashlos-v-nastoyaschih-bom">Что нашлось в настоящих BOM</a></li><li class="l2"><a href="#cpl-koordinaty-dlya-avtomata">CPL, координаты для автомата</a></li><li class="l1"><a href="#vasha-plata-polnyy-komplekt-stm32-mini">Ваша плата: полный комплект STM32_Mini</a></li><li class="l2"><a href="#shag-1-drc">Шаг 1. DRC</a></li><li class="l2"><a href="#shag-2-fayly-platy">Шаг 2. Файлы платы</a></li><li class="l2"><a href="#shag-3-bom">Шаг 3. BOM</a></li><li class="l2"><a href="#shag-4-cpl">Шаг 4. CPL</a></li><li class="l2"><a href="#shag-5-sobrat-posylku">Шаг 5. Собрать посылку</a></li><li class="l1"><a href="#chto-vybrat-pri-zakaze">Что выбрать при заказе</a></li><li class="l2"><a href="#posledniy-list-pered-oplatoy">Последний лист перед оплатой</a></li><li class="l1"><a href="#plata-prishla">Плата пришла</a></li><li class="l2"><a href="#chto-dolzhna-pokazat-stm32-mini">Что должна показать STM32_Mini</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
 <h2 id="pochemu-nelzya-srazu-nazhat-zakazat"><span id="b-s1"></span>Почему нельзя сразу нажать «заказать»<a aria-label="Ссылка на раздел" class="hl" href="#pochemu-nelzya-srazu-nazhat-zakazat">#</a></h2>
-<p>Ошибка на экране исправляется за минуту. Та же ошибка в готовой плате стоит денег и двух-трёх недель ожидания. Поэтому перед заказом делают четыре проверки.</p>
-<p class="tcap">Таблица 9.6.1. Четыре проверки</p>
+<p>Ошибка на экране исправляется за минуту. Та же ошибка в готовой плате стоит денег и двух-трёх недель ожидания. Поэтому перед заказом делают четыре проверки.</p>
+<p class="tcap"><b>Таблица 9.6.1.</b> Четыре проверки</p>
 <div class="tw"><table><thead><tr><th>№</th><th>Что проверяем</th><th>Чем</th><th>Что найдёт</th></tr></thead><tbody><tr><td>1</td><td>Правила</td><td>DRC в Altium</td><td>Разрывы, замыкания, малые зазоры</td></tr><tr><td>2</td><td>Смысл</td><td>Глазами и на бумаге</td><td>Не тот корпус, перепутанный разъём</td></tr><tr><td>3</td><td>Файлы Gerber</td><td>Просмотрщик завода</td><td>Забытый слой, сдвиг отверстий</td></tr><tr><td>4</td><td>BOM и CPL</td><td>Таблица и картинка сборки</td><td>Не та деталь, поворот на 90°</td></tr></tbody></table></div>
-<p>Каждая ловит своё. DRC чист, а плата не та: так бывает, потому что проверку 2 пропустили.</p>
-<p>В уроке мы проверяем настоящие файлы двух открытых проектов. В обоих нашлось, что поправить. Это не упрёк авторам: такие мелочи есть почти в любой плате.</p>
+<p>Каждая ловит своё. DRC чист, а плата не та: так бывает, потому что проверку 2 пропустили.</p>
+<p>Сначала мы проверим настоящие файлы двух открытых проектов. В обоих нашлось, что поправить. Это не упрёк авторам: такие мелочи есть почти в любой плате. Потом вы соберёте такой же комплект для своей STM32_Mini и сверите его с нашим.</p>
 <h2 id="proverka-1-drc"><span id="b-s2"></span>Проверка 1. DRC<a aria-label="Ссылка на раздел" class="hl" href="#proverka-1-drc">#</a></h2>
 <h3 id="pered-zapuskom">Перед запуском<a aria-label="Ссылка на раздел" class="hl" href="#pered-zapuskom">#</a></h3>
 <ol><li>
-<strong>Design » Rules.</strong> Сверьте числа с сайтом завода. Таблица для начала есть в уроке <a href="../m09/5.html">9.5</a>.
+<strong>Design » Rules.</strong> Сверьте числа с сайтом завода. Таблица для начала есть в уроке <a href="../m09/5.html">9.5</a>.
 </li><li>
 <strong>Tools » Polygon Pours » Repour All.</strong> Иначе DRC проверит старую заливку.
 </li><li>
 <strong>Design » Update PCB Document</strong> со схемы. Различий быть не должно.
 </li></ol>
-<p class="tcap">Таблица 9.6.2. Пределы JLCPCB для двух слоёв, декабрь 2026 года</p>
-<div class="tw"><table><thead><tr><th>Что</th><th>Предел</th><th>Где это в правилах Altium</th></tr></thead><tbody><tr><td>Дорожка и зазор</td><td>0,10 мм</td><td>Width, Clearance</td></tr><tr><td>Отверстие с металлом</td><td>0,15 мм</td><td>Hole Size</td></tr><tr><td>Отверстие без металла</td><td>0,50 мм</td><td>Hole Size</td></tr><tr><td>Кольцо у выводных деталей</td><td>0,18 мм, советуют 0,25</td><td>Minimum Annular Ring</td></tr><tr><td>Полоска маски, зелёная</td><td>0,10 мм</td><td>Minimum Solder Mask Sliver</td></tr><tr><td>Линия и высота надписи</td><td>0,15 и 1,0 мм</td><td>Проверяют глазами</td></tr><tr><td>Надпись до площадки</td><td>0,15 мм</td><td>Silk To Solder Mask</td></tr><tr><td>Медь до края</td><td>0,2 мм, для V-cut 0,4</td><td>Board Outline Clearance</td></tr></tbody></table></div>
-<p>Источник: <a href="https://jlcpcb.com/capabilities/Capabilities" rel="noopener noreferrer" target="_blank">страница завода</a>. Перед заказом откройте её снова, числа меняются. Свои правила ставьте мягче предела раза в полтора-два.</p>
+<p class="tcap"><b>Таблица 9.6.2.</b> Пределы JLCPCB для двух слоёв, декабрь 2026 года</p>
+<div class="tw"><table><thead><tr><th>Что</th><th>Предел</th><th>Где это в правилах Altium</th></tr></thead><tbody><tr><td>Дорожка и зазор</td><td>0,10 мм</td><td>Width, Clearance</td></tr><tr><td>Отверстие с металлом</td><td>0,15 мм</td><td>Hole Size</td></tr><tr><td>Отверстие без металла</td><td>0,50 мм</td><td>Hole Size</td></tr><tr><td>Кольцо у выводных деталей</td><td>0,18 мм, советуют 0,25</td><td>Minimum Annular Ring</td></tr><tr><td>Полоска маски, зелёная</td><td>0,10 мм</td><td>Minimum Solder Mask Sliver</td></tr><tr><td>Линия и высота надписи</td><td>0,15 и 1,0 мм</td><td>Проверяют глазами</td></tr><tr><td>Надпись до площадки</td><td>0,15 мм</td><td>Silk To Solder Mask</td></tr><tr><td>Медь до края</td><td>0,2 мм, для V-cut 0,4</td><td>Board Outline Clearance</td></tr></tbody></table></div>
+<p>Источник: <a href="https://jlcpcb.com/capabilities/Capabilities" rel="noopener noreferrer" target="_blank">страница завода</a>. Перед заказом откройте её снова, числа меняются. Свои правила ставьте мягче предела раза в полтора-два.</p>
 <h3 id="zapusk-po-schelchkam">Запуск по щелчкам<a aria-label="Ссылка на раздел" class="hl" href="#zapusk-po-schelchkam">#</a></h3>
 <ol><li>
 <strong>Tools » Design Rule Check.</strong>
 </li><li>
 Слева <strong>Report Options</strong>: включите <strong>Create Report File</strong>. Рядом стоит число, после которого проверка остановится, обычно 500.
 </li><li>
-Слева <strong>Rules To Check</strong>: в столбце <strong>Batch</strong> должны стоять галочки у всех правил, которые вы настроили. <strong>Online</strong> это проверка на лету, пока вы рисуете.
+Слева <strong>Rules To Check</strong>: в столбце <strong>Batch</strong> должны стоять галочки у всех правил, которые вы настроили. Быстрый способ: правой кнопкой по таблице, <strong>Batch DRC - Used On</strong>. <strong>Online</strong> это проверка на лету, пока вы рисуете.
 </li><li>
 Кнопка <strong>Run Design Rule Check</strong>.
 </li><li>
-Откроется отчёт HTML и панель Messages. Щелчок по строке отчёта показывает место на плате.
+Откроется отчёт HTML и панель Messages. Щелчок по строке отчёта показывает место на плате.
 </li><li>
 Исправили, запустите снова. <strong>Tools » Reset Error Markers</strong> убирает старые зелёные отметки.
 </li></ol>
+<p><strong>Как выглядит окно:</strong> <a href="https://www.altium.com/ru/documentation/altium-designer/tutorial/verifying-board-design" rel="noopener noreferrer" target="_blank">запуск DRC и отчёт по шагам</a>, <a href="https://www.altium.com/ru/documentation/altium-designer/pcb/drc/setting-up-running" rel="noopener noreferrer" target="_blank">все настройки этого окна</a>, обе страницы на русском. В примере Altium правила меняют в Constraint Manager, у нас то же самое делают в <strong>Design » Rules</strong>.</p>
 <h3 id="kak-vyglyadit-otchet">Как выглядит отчёт<a aria-label="Ссылка на раздел" class="hl" href="#kak-vyglyadit-otchet">#</a></h3>
-<p>Наверху сводка: сколько нарушений у каждого правила. Ниже список с координатами. Вот учебный пример, мы составили его сами по образцу такого отчёта.</p>
+<p>Наверху сводка: сколько нарушений у каждого правила. Ниже список с координатами. Вот учебный пример, мы составили его сами по образцу такого отчёта.</p>
 <div class="code"><div class="code-h"><span>Design Rule Verification Report, учебный пример</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Warnings: 0          Rule Violations: 14
 
 Rule Violations                                        Count
@@ -75,21 +77,20 @@ Clearance Constraint: (0.142mm &lt; 0.2mm) Between
   And Pad C7-1(26.0mm,17.5mm) on Top Layer
 Un-Routed Net Constraint: Net GND Between
   Pad C9-2(31.2mm,22.0mm) And Pad U1-23(29.4mm,20.1mm)</code></pre></div>
-<p><strong>Как читать строку Clearance.</strong> <code>0.142mm &lt; 0.2mm</code>: сколько вышло и сколько надо. Дальше два объекта, которые оказались слишком близко, и слой. Щёлкаете, видите место, сдвигаете дорожку.</p>
-<p><strong>Как читать Un-Routed Net.</strong> Цепь GND между C9 и ножкой 23 не соединена. У земли это почти всегда отрезанный островок полигона. Поставьте рядом переходное отверстие на другую сторону.</p>
-<p><strong>В каком порядке исправлять.</strong> Сначала Short-Circuit, потом Un-Routed, потом Clearance, Width и отверстия. Маска и надписи в конце. Одно передвинутое место часто убирает сразу несколько строк.</p>
-<figure><img alt="Шесть нарушений, которые встречаются чаще всего" decoding="async" height="924" loading="lazy" src="../img/d3ec14fd34087d.webp" style="max-width:min(100%,725px)" width="1680"/><figcaption>Рис. 9.6.1. Шесть нарушений, которые встречаются чаще всего</figcaption></figure>
-<p class="tcap">Таблица 9.6.3. Что опасно, а что нет</p>
-<div class="tw"><table><thead><tr><th>Нарушение</th><th>Чем грозит</th><th>Что делать</th></tr></thead><tbody><tr><td>Un-Routed Net</td><td>Плата не заработает</td><td>Довести дорожку или поставить отверстие. Всегда ноль</td></tr><tr><td>Short-Circuit</td><td>Замыкание</td><td>Искать причину. Всегда ноль</td></tr><tr><td>Clearance</td><td>Завод не примет или замкнёт</td><td>Раздвинуть</td></tr><tr><td>Width</td><td>Дорожка перегреется или порвётся</td><td>Расширить</td></tr><tr><td>Annular Ring, Hole Size</td><td>Сверло прорежет край площадки</td><td>Увеличить площадку</td></tr><tr><td>Silk To Solder Mask</td><td>Завод срежет часть надписи</td><td>Сдвинуть подпись, если она нужна</td></tr><tr><td>Solder Mask Sliver</td><td>Припой соединит соседние ножки</td><td>Уменьшить вырез маски: Solder Mask Expansion 0,05 мм</td></tr><tr><td>Net Antennae</td><td>Хвост дорожки ведёт в никуда</td><td>Удалить</td></tr></tbody></table></div>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Ошибок стало ноль, потому что выключили правило</p><p>Галочки в окне DRC и слишком мягкие правила прячут ошибки. В CNCU-01 разрешены отверстия от 0,025 мм, и DRC такое пропустит. Нуль ошибок имеет смысл только тогда, когда правила взяты со страницы вашего завода.</p></aside>
-<aside class="co co-note"><p class="co-t">К сведению. Место для снимка 9.6-А</p><p>Окно Design Rule Checker с открытым списком Rules To Check. Рядом отчёт HTML вашей платы.</p></aside>
+<p><strong>Как читать строку Clearance.</strong> <code>0.142mm &lt; 0.2mm</code>: сколько вышло и сколько надо. Дальше два объекта, которые оказались слишком близко, и слой. Щёлкаете, видите место, сдвигаете дорожку.</p>
+<p><strong>Как читать Un-Routed Net.</strong> Цепь GND между C9 и ножкой 23 не соединена. У земли это почти всегда отрезанный островок полигона. Поставьте рядом переходное отверстие на другую сторону.</p>
+<p><strong>В каком порядке исправлять.</strong> Сначала Short-Circuit, потом Un-Routed, потом Clearance, Width и отверстия. Маска и надписи в конце. Одно передвинутое место часто убирает сразу несколько строк.</p>
+<figure><img alt="Шесть нарушений, которые встречаются чаще всего" decoding="async" height="924" loading="lazy" src="../img/f3fa065631d456.webp" style="max-width:min(100%,725px)" width="1680"/><figcaption><b>Рис. 9.6.1.</b> Шесть нарушений, которые встречаются чаще всего</figcaption></figure>
+<p class="tcap"><b>Таблица 9.6.3.</b> Что опасно, а что нет</p>
+<div class="tw"><table><thead><tr><th>Нарушение</th><th>Чем грозит</th><th>Что делать</th></tr></thead><tbody><tr><td>Un-Routed Net</td><td>Плата не заработает</td><td>Довести дорожку или поставить отверстие. Всегда ноль</td></tr><tr><td>Short-Circuit</td><td>Замыкание</td><td>Искать причину. Всегда ноль</td></tr><tr><td>Clearance</td><td>Завод не примет или замкнёт</td><td>Раздвинуть</td></tr><tr><td>Width</td><td>Дорожка перегреется или порвётся</td><td>Расширить</td></tr><tr><td>Annular Ring, Hole Size</td><td>Сверло прорежет край площадки</td><td>Увеличить площадку</td></tr><tr><td>Silk To Solder Mask</td><td>Завод срежет часть надписи</td><td>Сдвинуть подпись, если она нужна</td></tr><tr><td>Solder Mask Sliver</td><td>Припой соединит соседние ножки</td><td>Уменьшить вырез маски: Solder Mask Expansion 0,05 мм</td></tr><tr><td>Net Antennae</td><td>Хвост дорожки ведёт в никуда</td><td>Удалить</td></tr></tbody></table></div>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Ошибок стало ноль, потому что выключили правило</p><p>Галочки в окне DRC и слишком мягкие правила прячут ошибки. В CNCU-01 разрешены отверстия от 0,025 мм, и DRC такое пропустит. Нуль ошибок имеет смысл только тогда, когда правила взяты со страницы вашего завода.</p></aside>
 <h3 id="chto-my-nashli-na-nastoyaschey-plate">Что мы нашли на настоящей плате<a aria-label="Ссылка на раздел" class="hl" href="#chto-my-nashli-na-nastoyaschey-plate">#</a></h3>
-<p>Отчёта DRC в проекте CNCU-01 нет. Поэтому мы написали маленькую программу и проверили по его файлам то, что смогли. Это не полный DRC: зазоры вокруг заливки мы не считали.</p>
-<p class="tcap">Таблица 9.6.4. Наша проверка CNCU-01</p>
-<div class="tw"><table><thead><tr><th>Что проверили</th><th>Результат</th><th>Вывод</th></tr></thead><tbody><tr><td>Зазор между дорожками, отверстиями и площадками разных цепей</td><td>Меньше 0,2 мм нет нигде</td><td>Хорошо</td></tr><tr><td>Самое маленькое отверстие</td><td>0,6 мм</td><td>Хорошо, с большим запасом</td></tr><tr><td>Кольцо у светодиодов HL1, HL4-HL6</td><td>0,2 мм</td><td>Проходит, но меньше советуемых 0,25</td></tr><tr><td>Полоска маски между ножками МК</td><td>Её нет совсем</td><td>Риск замыкания припоем</td></tr><tr><td>Надписи на площадках</td><td>32 места сверху, 11 снизу</td><td>Завод срежет, для пайки не страшно</td></tr><tr><td>Медь у края платы</td><td>Доходит до самого края</td><td>Надо отодвинуть</td></tr></tbody></table></div>
-<figure id="p-c24a0217"><img alt="Три находки крупно. Золотое это площадка, серое вырез маски, белое надпись" decoding="async" height="637" loading="lazy" src="../img/c24a0217699cd7.webp" style="max-width:min(100%,771px)" width="1800"/><figcaption>Рис. 9.6.2. Три находки крупно. Золотое это площадка, серое вырез маски, белое надпись<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
-<p><strong>Медь до края.</strong> Фреза режет плату вместе с медью. На торце остаются заусенцы, и металлический корпус может их коснуться. Здесь это земля, поэтому беды не будет. Было бы питание, было бы замыкание. Исправляется правилом Board Outline Clearance 0,3 мм и повторной заливкой.</p>
-<p><strong>Нет маски между ножками.</strong> Шаг ножек STM32 0,5 мм, площадка 0,3 мм. Вырез маски больше площадки на 0,1 мм с каждой стороны: 0,3 + 0,1 + 0,1 = 0,5 мм. Соседние вырезы слились. Если сделать расширение 0,05 мм, между ними останется 0,1 мм маски: ровно предел завода для зелёного цвета. Для чёрной маски предел 0,13, и она здесь уже не подойдёт.</p>
+<p>Отчёта DRC в проекте CNCU-01 нет. Поэтому мы написали маленькую программу и проверили по его файлам то, что смогли. Это не полный DRC: зазоры вокруг заливки мы не считали.</p>
+<p class="tcap"><b>Таблица 9.6.4.</b> Наша проверка CNCU-01</p>
+<div class="tw"><table><thead><tr><th>Что проверили</th><th>Результат</th><th>Вывод</th></tr></thead><tbody><tr><td>Зазор между дорожками, отверстиями и площадками разных цепей</td><td>Меньше 0,2 мм нет нигде</td><td>Хорошо</td></tr><tr><td>Самое маленькое отверстие</td><td>0,6 мм</td><td>Хорошо, с большим запасом</td></tr><tr><td>Кольцо у светодиодов HL1, HL4-HL6</td><td>0,2 мм</td><td>Проходит, но меньше советуемых 0,25</td></tr><tr><td>Полоска маски между ножками МК</td><td>Её нет совсем</td><td>Риск замыкания припоем</td></tr><tr><td>Надписи на площадках</td><td>32 места сверху, 11 снизу</td><td>Завод срежет, для пайки не страшно</td></tr><tr><td>Медь у края платы</td><td>Доходит до самого края</td><td>Надо отодвинуть</td></tr></tbody></table></div>
+<figure id="p-0e2210e8"><img alt="Три находки крупно. Золотое это площадка, серое вырез маски, белое надпись" decoding="async" height="637" loading="lazy" src="../img/0e2210e806134b.webp" style="max-width:min(100%,771px)" width="1800"/><figcaption><b>Рис. 9.6.2.</b> Три находки крупно. Золотое это площадка, серое вырез маски, белое надпись<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p><strong>Медь до края.</strong> Фреза режет плату вместе с медью. На торце остаются заусенцы, и металлический корпус может их коснуться. Здесь это земля, поэтому беды не будет. Было бы питание, было бы замыкание. Исправляется правилом Board Outline Clearance 0,3 мм и повторной заливкой.</p>
+<p><strong>Нет маски между ножками.</strong> Шаг ножек STM32 0,5 мм, площадка 0,3 мм. Вырез маски больше площадки на 0,1 мм с каждой стороны: 0,3 + 0,1 + 0,1 = 0,5 мм. Соседние вырезы слились. Если сделать расширение 0,05 мм, между ними останется 0,1 мм маски: ровно предел завода для зелёного цвета. Для чёрной маски предел 0,13, и она здесь уже не подойдёт.</p>
 <h2 id="proverka-2-glazami"><span id="b-s7"></span>Проверка 2. Глазами<a aria-label="Ссылка на раздел" class="hl" href="#proverka-2-glazami">#</a></h2>
 <p>DRC не видит смысла. Пройдите список сами.</p>
 <ul><li>
@@ -105,46 +106,46 @@ Un-Routed Net Constraint: Net GND Between
 </li><li>
 <strong>Крепёж.</strong> Помещается ли головка винта? Нет ли рядом дорожек?
 </li><li>
-<strong>Имя платы, версия и дата.</strong> Через год у вас будет три похожие платы.
+<strong>Имя платы, версия и дата.</strong> Через год у вас будет три похожие платы.
 </li></ul>
-<figure id="p-de198cf3"><img alt="Детали, которые нельзя ставить наоборот: микросхемы, диоды, светодиод, электролит, транзисторы. Для каждой проверьте метку на плате" data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/de198cf398e170.webp" style="max-width:min(100%,430px)" width="1000"/><figcaption>Рис. 9.6.3. Детали, которые нельзя ставить наоборот: микросхемы, диоды, светодиод, электролит, транзисторы. Для каждой проверьте метку на плате<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/polarity" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: jimblom)</a>, CC BY-SA 4.0</figcaption></figure>
-<aside class="co co-tip"><p class="co-t">Совет. Распечатайте плату на бумаге 1:1</p><p><strong>File » Print</strong>, масштаб 100 %, слои Top Overlay, Top Solder и контур. Измерьте линейкой длину платы: совпала, значит, масштаб верный. Положите на бумагу настоящие детали: микросхему, разъёмы, кнопки. Не тот корпус виден сразу. Это самая дешёвая проверка.</p></aside>
+<figure id="p-31a449ab"><img alt="Детали, которые нельзя ставить наоборот: микросхемы, диоды, светодиод, электролит, транзисторы. Для каждой проверьте метку на плате" data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/31a449ab14061a.webp" style="max-width:min(100%,430px)" width="1000"/><figcaption><b>Рис. 9.6.3.</b> Детали, которые нельзя ставить наоборот: микросхемы, диоды, светодиод, электролит, транзисторы. Для каждой проверьте метку на плате<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/polarity" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: jimblom)</a>, CC BY-SA 4.0</figcaption></figure>
+<aside class="co co-tip"><p class="co-t">Совет. Распечатайте плату на бумаге 1:1</p><p><strong>File » Print</strong>, масштаб 100 %, слои Top Overlay, Top Solder и контур. Измерьте линейкой длину платы: совпала, значит, масштаб верный. Положите на бумагу настоящие детали: микросхему, разъёмы, кнопки. Не тот корпус виден сразу. Это самая дешёвая проверка.</p></aside>
 <h2 id="chto-poluchaet-zavod"><span id="b-s8"></span>Что получает завод<a aria-label="Ссылка на раздел" class="hl" href="#chto-poluchaet-zavod">#</a></h2>
-<p>Завод не открывает ваш проект Altium. Он получает набор простых рисунков, по одному на слой. Формат называется Gerber. Внутри это обычный текст: «возьми круглое перо 0,25 мм, поставь сюда, веди туда».</p>
-<div class="code"><div class="code-h"><span>Начало файла ETH_CAN.GTL из проекта CNCU-01</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>G04 Layer_Physical_Order=1*      слой номер 1
+<p>Завод не открывает ваш проект Altium. Он получает набор простых рисунков, по одному на слой. Формат называется Gerber. Внутри это обычный текст: «возьми круглое перо 0,25 мм, поставь сюда, веди туда».</p>
+<div class="code"><div class="code-h"><span>Начало файла ETH_<wbr/>CAN.GTL из проекта CNCU-01</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>G04 Layer_Physical_Order=1*      слой номер 1
 %FSLAX42Y42*%                    4 цифры до запятой, 2 после
 %MOMM*%                          единицы: миллиметры
 %ADD10R,1.40X1.00*%              перо 10: прямоугольник 1,40 × 1,00 мм</code></pre></div>
-<p>Обратите внимание на вторую строку: две цифры после запятой, шаг 0,01 мм. Для этой платы хватает. Сейчас завод советует четыре.</p>
-<figure id="p-c7266382"><img alt="Один и тот же участок CNCU-01 в шести файлах" decoding="async" height="1047" loading="lazy" src="../img/c72663820366a0.webp" style="max-width:min(100%,771px)" width="1800"/><figcaption>Рис. 9.6.4. Один и тот же участок CNCU-01 в шести файлах<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
-<p class="tcap">Таблица 9.6.5. Файлы и что они значат</p>
+<p>Обратите внимание на вторую строку: две цифры после запятой, шаг 0,01 мм. Для этой платы хватает. Сейчас завод советует четыре.</p>
+<figure id="p-bc894451"><img alt="Один и тот же участок CNCU-01 в шести файлах" decoding="async" height="1047" loading="lazy" src="../img/bc8944519abf46.webp" style="max-width:min(100%,771px)" width="1800"/><figcaption><b>Рис. 9.6.4.</b> Один и тот же участок CNCU-01 в шести файлах<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p class="tcap"><b>Таблица 9.6.5.</b> Файлы и что они значат</p>
 <div class="tw"><table><thead><tr><th>Файл</th><th>Слой</th><th>На что смотреть</th><th>Если его забыли</th></tr></thead><tbody><tr><td>.GTL, .GBL</td><td>Медь сверху и снизу</td><td>Дорожки целые, полигоны залиты</td><td>Плату не сделают</td></tr><tr><td>.GTS, .GBS</td><td>Маска, нарисованы <strong>вырезы</strong></td><td>Вырез над каждой площадкой</td><td>Всё закрасят, паять нельзя</td></tr><tr><td>.GTP, .GBP</td><td>Паста для трафарета</td><td>Только площадки SMD</td><td>Не сделают трафарет</td></tr><tr><td>.GTO, .GBO</td><td>Надписи</td><td>Читаются, не лежат на площадках</td><td>Плата без подписей</td></tr><tr><td>.GM…</td><td>Контур платы</td><td>Одна замкнутая линия</td><td>Завод спросит размеры</td></tr><tr><td>.TXT</td><td>Отверстия</td><td>Все на месте</td><td>Плата без отверстий</td></tr></tbody></table></div>
-<p>Посмотрите на рис. 9.6.4 ещё раз. В .GTP нет круглых отверстий разъёма внизу слева, а в .GTS они есть. Разъём паяют паяльником, паста ему не нужна, а маску над ним надо снять. По этой разнице удобно проверять себя.</p>
-<p>Ещё в .GTS видны точки на переходных отверстиях: в этом проекте они открыты. Чаще их закрывают маской (tenting), чтобы припой не затёк под микросхему. В свойствах отверстия это галочка Tented.</p>
+<p>Посмотрите на рис. 9.6.4 ещё раз. В .GTP нет круглых отверстий разъёма внизу слева, а в .GTS они есть. Разъём паяют паяльником, паста ему не нужна, а маску над ним надо снять. По этой разнице удобно проверять себя.</p>
+<p>Ещё в .GTS видны точки на переходных отверстиях: в этом проекте они открыты. Чаще их закрывают маской (tenting), чтобы припой не затёк под микросхему. В свойствах отверстия это галочка Tented.</p>
 <h3 id="kak-ih-sdelat-po-schelchkam">Как их сделать по щелчкам<a aria-label="Ссылка на раздел" class="hl" href="#kak-ih-sdelat-po-schelchkam">#</a></h3>
 <p>Откройте .PcbDoc.</p>
 <ol><li>
 <strong>File » Fabrication Outputs » Gerber Files.</strong>
 </li><li>
-Units: <strong>Millimeters</strong>, точность 0,0001 мм (4:4).
+Units: <strong>Millimeters</strong>, точность 0,0001 мм (4:4). Outputs: <strong>FileName.Extension</strong>, тогда файлы получат привычные имена .GTL, .GBL. Иначе все они будут .gbr.
 </li><li>
-Слои: отметьте Top и Bottom Layer, Overlay, Solder, Paste и слой контура. Keep-Out не нужен, если контур есть.
+Слои: отметьте Top и Bottom Layer, Overlay, Solder, Paste и слой контура. Keep-Out не нужен, если контур есть.
 </li><li>
-<strong>Apply.</strong> Откроется CAMtastic с картинкой. Посмотрите и закройте, сохранять не надо.
+<strong>Apply.</strong> Откроется CAMtastic с картинкой. Посмотрите и закройте, сохранять не надо.
 </li><li>
-<strong>File » Fabrication Outputs » NC Drill Files.</strong> Включите раздельные файлы для отверстий с металлом и без.
+<strong>File » Fabrication Outputs » NC Drill Files.</strong> Включите раздельные файлы для отверстий с металлом и без.
 </li><li>
-Начало координат выберите <strong>одинаковое</strong> в обоих окнах. Altium советует и одинаковую точность.
+Начало координат выберите <strong>одинаковое</strong> в обоих окнах. Altium советует и одинаковую точность.
 </li><li>
 OK. Появится картинка отверстий.
 </li><li>
-Файлы лежат в папке <strong>Project Outputs for …</strong> рядом с проектом. Сложите их в один .zip, без вложенных папок.
+Файлы лежат в папке <strong>Project Outputs for …</strong> рядом с проектом. Сложите их в один .zip, без вложенных папок.
 </li></ol>
-<p>Подробно, с картинками для версий 24-26: <a href="https://jlcpcb.com/help/article/How-to-export-Altium-PCB-to-gerber-files" rel="noopener noreferrer" target="_blank">инструкция JLCPCB</a>.</p>
-<aside class="co co-why"><p class="co-t">Зачем это нужно. Зачем нужен Output Job</p><p>Если выгружать файлы вручную, однажды вы забудете слой. Output Job это сохранённый список: Gerber, сверловка, BOM, координаты. Правой кнопкой по проекту <strong>Add New to Project » Output Job File</strong>, добавьте в разделы нужные выходы и свяжите их с папкой. Потом одна кнопка <strong>Generate Content</strong>.</p></aside>
-<h3 id="otchet-o-sverlovke">Отчёт о сверловке<a aria-label="Ссылка на раздел" class="hl" href="#otchet-o-sverlovke">#</a></h3>
-<p>Вместе с отверстиями Altium пишет отчёт .DRR. Вот часть настоящего отчёта CNCU-01:</p>
-<div class="code"><div class="code-h"><span>ETH_CAN.DRR, сокращено</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Tool   Hole Size   Hole Count   Plated
+<p><strong>Как выглядит окно:</strong> <a href="https://jlcpcb.com/help/article/How-to-export-Altium-PCB-to-gerber-files" rel="noopener noreferrer" target="_blank">инструкция JLCPCB</a>, каждый шаг с картинкой для версий 24-26, на английском. На русском: <a href="https://www.altium.com/ru/documentation/altium-designer/preparing-for-manufacture/output-jobs/fabrication-data#generating_gerber_fabrication_data" rel="noopener noreferrer" target="_blank">описание окна Gerber Setup</a>.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Зачем нужен Output Job</p><p>Если выгружать файлы вручную, однажды вы забудете слой. Output Job это сохранённый список: Gerber, сверловка, BOM, координаты. Правой кнопкой по проекту <strong>Add New to Project » Output Job File</strong>, добавьте в разделы нужные выходы и свяжите их с папкой. Потом одна кнопка <strong>Generate Content</strong>.</p></aside>
+<h3 id="otchet-o-sverlovke">Отчёт о сверловке<a aria-label="Ссылка на раздел" class="hl" href="#otchet-o-sverlovke">#</a></h3>
+<p>Вместе с отверстиями Altium пишет отчёт .DRR. Вот часть настоящего отчёта CNCU-01:</p>
+<div class="code"><div class="code-h"><span>ETH_<wbr/>CAN.DRR, сокращено</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Tool   Hole Size   Hole Count   Plated
 T1     0.6mm       89           PTH
 T2     0.7mm       44           PTH
 T4     0.9mm       38           PTH
@@ -154,68 +155,73 @@ T13    3.26mm       4           PTH
 T15    3.25mm       2           NPTH
 ...
 Totals             222</code></pre></div>
-<p>PTH это отверстие с медью внутри, NPTH без меди.</p>
+<p>PTH это отверстие с медью внутри, NPTH без меди.</p>
 <p><strong>Что тут проверить.</strong></p>
 <ul><li>
-<strong>Самое маленькое</strong> 0,6 мм. Любой завод сделает.
+<strong>Самое маленькое</strong> 0,6 мм. Любой завод сделает.
 </li><li>
-<strong>Крепёж.</strong> Четыре отверстия 3,2 мм с металлом, то есть винт касается меди. В этом проекте площадки крепежа ни с чем не соединены, поэтому всё спокойно. Если соединить их с землёй, винт свяжет её с корпусом. Решите, хотите ли вы этого.
+<strong>Крепёж.</strong> Четыре отверстия 3,2 мм с металлом, то есть винт касается меди. В этом проекте площадки крепежа ни с чем не соединены, поэтому всё спокойно. Если соединить их с землёй, винт свяжет её с корпусом. Решите, хотите ли вы этого.
 </li><li>
-<strong>Почти одинаковые размеры.</strong> 0,9 и 0,91, 3,25 и 3,26. Разные библиотеки дали разные числа. Завод округлит, но лишние свёрла путают. В своих деталях приводите к одному размеру.
+<strong>Почти одинаковые размеры.</strong> 0,9 и 0,91, 3,25 и 3,26. Разные библиотеки дали разные числа. Завод округлит, но лишние свёрла путают. В своих деталях приводите к одному размеру.
 </li><li>
-<strong>Итог</strong> 222. Сравните с тем, что насчитает сайт завода.
+<strong>Итог</strong> 222. Сравните с тем, что насчитает сайт завода.
 </li></ul>
 <h2 id="proverka-3-gotovye-fayly-gerber"><span id="b-s11"></span>Проверка 3. Готовые файлы Gerber<a aria-label="Ссылка на раздел" class="hl" href="#proverka-3-gotovye-fayly-gerber">#</a></h2>
-<p>Самая важная и самая забытая. Откройте сами Gerber, а не проект. Вот что должно получиться, если сложить слои.</p>
-<figure id="p-39ac4741"><img alt="Плата CNCU-01, собранная нами из Gerber. Примерно такую картинку рисует сайт завода" decoding="async" height="885" loading="lazy" src="../img/39ac4741be7a84.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 9.6.5. Плата CNCU-01, собранная нами из Gerber. Примерно такую картинку рисует сайт завода<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p>Самая важная и самая забытая. Откройте сами Gerber, а не проект. Вот что должно получиться, если сложить слои.</p>
+<figure id="p-c4702972"><img alt="Плата CNCU-01, собранная нами из Gerber. Примерно такую картинку рисует сайт завода" decoding="async" height="885" loading="lazy" src="../img/c4702972ab6cdb.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption><b>Рис. 9.6.5.</b> Плата CNCU-01, собранная нами из Gerber. Примерно такую картинку рисует сайт завода<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
 <ol><li>
-Загрузите .zip на страницу заказа. Сайт нарисует плату. Или откройте файлы в бесплатной программе, например gerbv или KiCad GerbView.
+Загрузите .zip на страницу заказа. Сайт нарисует плату, как в <a href="https://jlcpcb.com/help/article/how-do-i-place-a-pcba-order" rel="noopener noreferrer" target="_blank">инструкции завода, пункт 4</a>. Можно и без сайта, в самом Altium: <strong>File » New » CAM Document</strong>, потом <strong>File » Import » Quick Load</strong> и папка с файлами. Ещё есть бесплатные gerbv и KiCad GerbView.
 </li><li>
-<strong>Размер.</strong> Здесь 86 × 80 мм. Если вместо 86 видно 3,4, это дюймы.
+<strong>Размер.</strong> Здесь 86 × 80 мм. Если вместо 86 видно 3,4, это дюймы.
 </li><li>
 <strong>Число слоёв</strong> совпадает?
 </li><li>
-<strong>Отверстия</strong> в центре площадок?
+<strong>Отверстия</strong> в центре площадок?
 </li><li>
-<strong>Площадки</strong> золотые, а не зелёные?
+<strong>Площадки</strong> золотые, а не зелёные?
 </li><li>
-<strong>Текст</strong> сверху и снизу читается, когда смотрите со своей стороны?
+<strong>Текст</strong> сверху и снизу читается, когда смотрите со своей стороны?
 </li><li>
 <strong>Контур</strong> правильной формы, вырезы на месте?
 </li></ol>
 <h3 id="kak-vyglyadit-isporchennyy-komplekt">Как выглядит испорченный комплект<a aria-label="Ссылка на раздел" class="hl" href="#kak-vyglyadit-isporchennyy-komplekt">#</a></h3>
-<p>Мы взяли те же файлы и испортили их нарочно. Запомните эти картинки.</p>
-<figure id="p-5abe515e"><img alt="Три частые поломки и правильный вариант" decoding="async" height="1170" loading="lazy" src="../img/5abe515e39df55.webp" style="max-width:min(100%,680px)" width="1430"/><figcaption>Рис. 9.6.6. Три частые поломки и правильный вариант<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
-<p class="tcap">Таблица 9.6.6. Что видите и где причина</p>
+<p>Мы взяли те же файлы и испортили их нарочно. Запомните эти картинки.</p>
+<figure id="p-e4745b08"><img alt="Три частые поломки и правильный вариант" decoding="async" height="1170" loading="lazy" src="../img/e4745b088e67ad.webp" style="max-width:min(100%,680px)" width="1430"/><figcaption><b>Рис. 9.6.6.</b> Три частые поломки и правильный вариант<br/>Источник: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">MikhailBerezhanov/cncu-01</a>, GPL-3.0</figcaption></figure>
+<p class="tcap"><b>Таблица 9.6.6.</b> Что видите и где причина</p>
 <div class="tw"><table><thead><tr><th>На картинке</th><th>Причина</th><th>Исправление</th></tr></thead><tbody><tr><td>Чёрные точки рядом с площадками</td><td>Разное начало координат у Gerber и Drill</td><td>Выбрать одинаковое и выгрузить оба</td></tr><tr><td>Все площадки зелёные</td><td>Забыли .GTS и .GBS</td><td>Отметить Top и Bottom Solder</td></tr><tr><td>Площадки с полосами, дорожки идут поперёк</td><td>Перепутаны верх и низ</td><td>Проверить имена файлов, не переименовывать вручную</td></tr><tr><td>Плата крошечная или огромная</td><td>Дюймы вместо миллиметров</td><td>Проверить Units</td></tr><tr><td>Нет одной стороны</td><td>Не отметили слой</td><td>Сделать Output Job</td></tr></tbody></table></div>
-<aside class="co co-note"><p class="co-t">К сведению. Место для снимка 9.6-Б</p><p>Окно Gerber Setup со списком слоёв и картинка вашей платы на сайте завода. На сайте закройте адрес и имя.</p></aside>
-<h2 id="proverka-4-bom-i-cpl"><span id="b-s13"></span>Проверка 4. BOM и CPL<a aria-label="Ссылка на раздел" class="hl" href="#proverka-4-bom-i-cpl">#</a></h2>
+<h2 id="proverka-4-bom-i-cpl"><span id="b-s13"></span>Проверка 4. BOM и CPL<a aria-label="Ссылка на раздел" class="hl" href="#proverka-4-bom-i-cpl">#</a></h2>
 <p>Если детали паяет завод, нужны ещё два файла. Если паяете сами, BOM всё равно нужен: по нему вы покупаете.</p>
 <h3 id="bom-spisok-detaley">BOM, список деталей<a aria-label="Ссылка на раздел" class="hl" href="#bom-spisok-detaley">#</a></h3>
 <p><strong>Reports » Bill of Materials.</strong> Выберите столбцы, внизу формат CSV или XLSX, Export. Вот строки из настоящего файла STM32MiniDevBoard:</p>
-<p class="tcap">Таблица 9.6.7. STM32MiniDevBoardV1-BOM.csv, пять строк из тринадцати</p>
+<p class="tcap"><b>Таблица 9.6.7.</b> STM32MiniDevBoardV1-BOM.csv, пять строк из тринадцати</p>
 <div class="tw"><table><thead><tr><th>Comment</th><th>Designator</th><th>Footprint</th><th>Шт.</th><th>LCSC</th></tr></thead><tbody><tr><td>Capacitor 100nF 25V 0402</td><td>C1, C6, C7, C8, C9, C11</td><td>CAPC0402</td><td>6</td><td>C1525</td></tr><tr><td>22u</td><td>C4, C5</td><td>CAP 1206</td><td>2</td><td>C12891</td></tr><tr><td>Resistor 10k 1% 0402</td><td>R1, R2, R3, R4</td><td>RESC1005</td><td>4</td><td>C11616</td></tr><tr><td>STM32F103C8T6</td><td>U1</td><td>STM-LQFP48</td><td>1</td><td>C8734</td></tr><tr><td>AMS1117-3.3</td><td>U2</td><td>AMS1117</td><td>1</td><td>C6186</td></tr></tbody></table></div>
-<p>Последний столбец самый важный. Это номер детали на складе LCSC. По нему завод точно знает, что ставить. Добавьте его как параметр каждой детали ещё в библиотеке: Parameters, Add, имя <code>LCSC Part #</code>.</p>
+<p>Последний столбец самый важный. Это номер детали на складе LCSC. По нему завод точно знает, что ставить. Добавьте его как параметр каждой детали ещё в библиотеке: Parameters, Add, имя <code>LCSC Part #</code>.</p>
 <p><strong>Проверка BOM по шагам.</strong></p>
 <ol><li>
-<strong>Количество.</strong> Посчитайте обозначения в строке. Сходится с числом?
+<strong>Количество.</strong> Посчитайте обозначения в строке. Сходится с числом?
 </li><li>
-<strong>Номинал полный.</strong> <code>22u</code> мало. Нужны напряжение и тип: <code>22uF 25V X5R 1206</code>.
+<strong>Номинал полный.</strong> <code>22u</code> мало. Нужны напряжение и тип: <code>22uF 25V X5R 1206</code>.
 </li><li>
-<strong>Корпус в BOM и на плате один.</strong> 0402 и 0603 путают чаще всего.
+<strong>Корпус в BOM и на плате один.</strong> 0402 и 0603 путают чаще всего.
 </li><li>
-<strong>Откройте каждую ссылку</strong> на деталь. Сравните корпус и напряжение. Есть на складе?
+<strong>Откройте каждую ссылку</strong> на деталь. Сравните корпус и напряжение. Есть на складе?
 </li><li>
 <strong>Не устанавливать.</strong> Детали, которые паять не надо, помечены или убраны.
 </li><li>
 <strong>Все детали на месте.</strong> Сумма штук равна числу деталей на плате.
 </li></ol>
-<h3 id="chto-nashlos-v-nastoyaschih-bom">Что нашлось в настоящих BOM<a aria-label="Ссылка на раздел" class="hl" href="#chto-nashlos-v-nastoyaschih-bom">#</a></h3>
+<h3 id="chto-nashlos-v-nastoyaschih-bom">Что нашлось в настоящих BOM<a aria-label="Ссылка на раздел" class="hl" href="#chto-nashlos-v-nastoyaschih-bom">#</a></h3>
 <p>Мы прогнали эти проверки по двум проектам.</p>
-<p class="tcap">Таблица 9.6.8. Находки</p>
-<div class="tw"><table><thead><tr><th>Файл</th><th>Что нашли</th><th>К чему приведёт</th></tr></thead><tbody><tr><td>CNCU-01</td><td>100nF 0603: в строке 9 обозначений, количество 8. 100nF 0805: 17 обозначений, количество 18</td><td>Одного конденсатора 0603 не хватит, 0805 будет лишний</td></tr><tr><td>CNCU-01</td><td>L1: артикул на 68 мкГн, описание «330uH»</td><td>Можно купить не тот дроссель</td></tr><tr><td>CNCU-01</td><td>C13: 25 В в названии, 50 В в описании</td><td>Путаница. Оба подойдут, но так везёт не всегда</td></tr><tr><td>CNCU-01</td><td>R25 помечен «не устанавливать»</td><td>Это хорошо, так и надо</td></tr><tr><td>STM32MiniDevBoard</td><td>«4.7?F»: буква µ сломалась при сохранении</td><td>Поиск не найдёт деталь. Пишите 4.7uF</td></tr><tr><td>STM32MiniDevBoard</td><td>Разъёмы P1-P5 есть в CPL, но нет в BOM</td><td>Завод их не поставит. Если паяете сами, так и задумано</td></tr></tbody></table></div>
-<p>Первая находка поучительная. Сумма сошлась: 9 + 17 = 8 + 18. Скорее всего, одному конденсатору поменяли корпус, список обозначений обновили, а число нет. Поэтому количество не вписывают руками, его считает Altium. И сверяют каждую строку, а не только итог.</p>
-<aside class="co co-tip"><p class="co-t">Совет. Проверить количество за минуту</p><p>Откройте BOM в Excel. Пусть обозначения в столбце B, количество в D. Формула <code>=LEN(B2)-LEN(SUBSTITUTE(B2;",";""))+1</code> считает запятые и даёт число деталей. Сравните со столбцом D.</p></aside>
+<p class="tcap"><b>Таблица 9.6.8.</b> Находки</p>
+<div class="tw"><table><thead><tr><th>Файл</th><th>Что нашли</th><th>К чему приведёт</th></tr></thead><tbody><tr><td>CNCU-01</td><td>100nF 0603: в строке 9 обозначений, количество 8. 100nF 0805: 17 обозначений, количество 18</td><td>Одного конденсатора 0603 не хватит, 0805 будет лишний</td></tr><tr><td>CNCU-01</td><td>L1: артикул на 68 мкГн, описание «330uH»</td><td>Можно купить не тот дроссель</td></tr><tr><td>CNCU-01</td><td>C13: 25 В в названии, 50 В в описании</td><td>Путаница. Оба подойдут, но так везёт не всегда</td></tr><tr><td>CNCU-01</td><td>R25 помечен «не устанавливать»</td><td>Это хорошо, так и надо</td></tr><tr><td>STM32MiniDevBoard</td><td>«4.7?F»: буква µ сломалась при сохранении</td><td>Поиск не найдёт деталь. Пишите 4.7uF</td></tr><tr><td>STM32MiniDevBoard</td><td>Разъёмы P1-P5 есть в CPL, но нет в BOM</td><td>Завод их не поставит. Если паяете сами, так и задумано</td></tr></tbody></table></div>
+<p>Первая находка поучительная. Сумма сошлась: 9 + 17 = 8 + 18. Скорее всего, одному конденсатору поменяли корпус, список обозначений обновили, а число нет. Поэтому количество не вписывают руками, его считает Altium. И сверяют каждую строку, а не только итог.</p>
+<aside class="co co-tip"><p class="co-t">Совет. Проверить количество за минуту</p><p>Откройте BOM в Excel. Пусть обозначения в столбце B, количество в D. В свободной ячейке второй строки напишите формулу и протяните вниз:</p>
+<ul><li>
+английский Excel: <code>=LEN(B2)-LEN(SUBSTITUTE(B2;",";""))+1-D2</code>
+</li><li>
+русский Excel: <code>=ДЛСТР(B2)-ДЛСТР(ПОДСТАВИТЬ(B2;",";""))+1-D2</code>
+</li></ul>
+<p>Формула считает запятые и вычитает количество. Ноль значит, что строка верна.</p></aside>
 <h3 id="cpl-koordinaty-dlya-avtomata">CPL, координаты для автомата<a aria-label="Ссылка на раздел" class="hl" href="#cpl-koordinaty-dlya-avtomata">#</a></h3>
 <p>CPL, он же Pick and Place, говорит, где стоит каждая деталь: <strong>File » Assembly Outputs » Generates pick and place files</strong>. Units: Metric, формат CSV.</p>
 <div class="code"><div class="code-h"><span>STM32MiniDevBoardV1-CPL.csv, часть столбцов</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Designator,Layer,Mid X,Mid Y,Rotation
@@ -224,95 +230,196 @@ U2,Top,93.75,76.5,0
 Y1,Top,68,82.25,270
 C1,Top,104.8,85.6,90</code></pre></div>
 <ul><li>
-<strong>Mid X, Mid Y</strong> это центр детали. Начало координат то же, что у Gerber.
+<strong>Mid X, Mid Y</strong> это центр детали. Начало координат то же, что у Gerber.
 </li><li>
-<strong>Layer</strong>: сторона. Сборка с двух сторон дороже.
+<strong>Layer</strong>: сторона. Сборка с двух сторон дороже.
 </li><li>
 <strong>Rotation</strong>: поворот против часовой стрелки.
 </li></ul>
-<figure id="p-f12e3211"><img alt="Автомат, для которого делают этот файл. На синих катушках намотаны ленты с деталями, он берёт детали по одной и ставит на плату" data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/f12e321145b1aa.webp" style="max-width:min(100%,453px)" width="1000"/><figcaption>Рис. 9.6.7. Автомат, для которого делают этот файл. На синих катушках намотаны ленты с деталями, он берёт детали по одной и ставит на плату<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/motors-and-selecting-the-right-one" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: CaseyTheRobot)</a>, CC BY-SA 4.0</figcaption></figure>
-<figure><img alt="Почему автомат ставит деталь боком" decoding="async" height="476" loading="lazy" src="../img/dee4b7ff664204.webp" style="max-width:min(100%,680px)" width="1540"/><figcaption>Рис. 9.6.8. Почему автомат ставит деталь боком</figcaption></figure>
-<p>Угол 0 в вашей библиотеке и угол 0 на ленте с деталями часто не совпадают. Завод показывает картинку расстановки перед оплатой. Не пропускайте её. Проверьте:</p>
+<figure id="p-0f08821a"><img alt="Автомат, для которого делают этот файл. На синих катушках намотаны ленты с деталями, он берёт детали по одной и ставит на плату" data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/0f08821a960e7d.webp" style="max-width:min(100%,453px)" width="1000"/><figcaption><b>Рис. 9.6.7.</b> Автомат, для которого делают этот файл. На синих катушках намотаны ленты с деталями, он берёт детали по одной и ставит на плату<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/motors-and-selecting-the-right-one" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: CaseyTheRobot)</a>, CC BY-SA 4.0</figcaption></figure>
+<figure><img alt="Почему автомат ставит деталь боком" decoding="async" height="476" loading="lazy" src="../img/e7f9dfc9057ae1.webp" style="max-width:min(100%,680px)" width="1540"/><figcaption><b>Рис. 9.6.8.</b> Почему автомат ставит деталь боком</figcaption></figure>
+<p>Угол 0 в вашей библиотеке и угол 0 на ленте с деталями часто не совпадают. Завод показывает картинку расстановки перед оплатой. Не пропускайте её. Проверьте:</p>
 <ol><li>
-Первый вывод у <strong>каждой</strong> микросхемы. Точка на картинке должна совпасть с точкой на шелкографии.
+Первый вывод у <strong>каждой</strong> микросхемы. Точка на картинке должна совпасть с точкой на шелкографии.
 </li><li>
-Катод у диодов и светодиодов.
+Катод у диодов и светодиодов.
 </li><li>
-Плюс у танталовых и электролитических конденсаторов. Тантал, включённый наоборот, может загореться.
+Плюс у танталовых и электролитических конденсаторов. Тантал, включённый наоборот, может загореться.
 </li><li>
 Разъёмы: гнездо смотрит наружу.
 </li></ol>
-<p>Неверный угол исправляют прямо на сайте или в столбце Rotation.</p>
-<aside class="co co-note"><p class="co-t">К сведению. Место для снимка 9.6-В</p><p>Картинка расстановки на сайте завода, крупно первый вывод микросхемы.</p></aside>
-<h2 id="chto-vybrat-pri-zakaze"><span id="b-s17"></span>Что выбрать при заказе<a aria-label="Ссылка на раздел" class="hl" href="#chto-vybrat-pri-zakaze">#</a></h2>
-<p class="tcap">Таблица 9.6.9. Настройки заказа для первой платы</p>
-<div class="tw"><table><thead><tr><th>Поле</th><th>Что выбрать</th><th>Почему</th></tr></thead><tbody><tr><td>Layers</td><td>2</td><td>Для Ethernet и быстрых сигналов лучше 4</td></tr><tr><td>Thickness</td><td>1,6 мм</td><td>Стандарт, подходят почти все разъёмы</td></tr><tr><td>Copper</td><td>1 oz</td><td>35 мкм, под это посчитана таблица в уроке <a href="../m09/5.html">9.5</a></td></tr><tr><td>Surface finish</td><td>HASL lead-free</td><td>Дёшево и легко паять. ENIG ровнее, нужен для мелкого шага и корпусов без ножек</td></tr><tr><td>Solder mask</td><td>Зелёная</td><td>Меньше предел по полоске маски, и дорожки видно хорошо</td></tr><tr><td>Quantity</td><td>5</td><td>Меньше почти не дешевле, а запасные нужны</td></tr><tr><td>Stencil</td><td>Да, если паяете пастой</td><td>Для ручной пайки паяльником не нужен</td></tr><tr><td>Assembly</td><td>По желанию</td><td>Микросхемы пусть ставит завод, разъёмы проще впаять самим</td></tr></tbody></table></div>
-<p>Маску заказывайте всегда. Автор CNCU-01 сэкономил на ней в первой версии и потом сам отговаривал других: припой замыкал соседние ножки.</p>
-<figure id="p-2270ec20"><img alt="Маска закрывает медь, открытыми остаются только площадки. Припой к маске не липнет" data-kind="jpg" decoding="async" height="374" loading="lazy" src="../img/2270ec20f00050.webp" style="max-width:min(100%,317px)" width="410"/><figcaption>Рис. 9.6.9. Маска закрывает медь, открытыми остаются только площадки. Припой к маске не липнет<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/pcb-basics" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: SFUptownMaker)</a>, CC BY-SA 4.0</figcaption></figure>
-<figure id="p-bfb92a60"><img alt="Зачем нужен трафарет (Stencil): пасту протягивают шпателем, и она остаётся только на площадках" data-kind="jpg" decoding="async" height="795" loading="lazy" src="../img/bfb92a60e7045c.webp" style="max-width:min(100%,430px)" width="1200"/><figcaption>Рис. 9.6.10. Зачем нужен трафарет (Stencil): пасту протягивают шпателем, и она остаётся только на площадках<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/electronics-assembly" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Nate)</a>, CC BY-SA 4.0</figcaption></figure>
-<h3 id="posledniy-list-pered-oplatoy">Последний лист перед оплатой<a aria-label="Ссылка на раздел" class="hl" href="#posledniy-list-pered-oplatoy">#</a></h3>
-<p>Распечатайте и отмечайте ручкой.</p>
-<p class="tcap">Таблица 9.6.10. Контрольный лист</p>
-<div class="tw"><table><thead><tr><th>✓</th><th>Проверка</th></tr></thead><tbody><tr><td></td><td>Схема и плата совпадают, Update не находит различий</td></tr><tr><td></td><td>Полигоны перезалиты, DRC запущен после этого</td></tr><tr><td></td><td>Short-Circuit и Un-Routed: ноль</td></tr><tr><td></td><td>Каждое оставшееся предупреждение прочитано и понятно</td></tr><tr><td></td><td>Плата распечатана 1:1, детали приложены</td></tr><tr><td></td><td>Gerber открыты в просмотрщике, размер верный</td></tr><tr><td></td><td>Отверстия в центре площадок, маска снята</td></tr><tr><td></td><td>Количество в BOM сверено по строкам</td></tr><tr><td></td><td>Первый вывод каждой микросхемы проверен на картинке сборки</td></tr><tr><td></td><td>На плате есть имя, версия и дата</td></tr><tr><td></td><td>Архив с файлами и проект сохранены в Git с меткой версии</td></tr></tbody></table></div>
-<h2 id="plata-prishla"><span id="b-s19"></span>Плата пришла<a aria-label="Ссылка на раздел" class="hl" href="#plata-prishla">#</a></h2>
+<p>Неверный угол исправляют прямо на сайте или в столбце Rotation.</p>
+<p><strong>Как выглядит окно:</strong> <a href="https://jlcpcb.com/help/article/how-do-i-place-a-pcba-order" rel="noopener noreferrer" target="_blank">инструкция завода</a>, пункт 7, вкладка Component Placements. Справа список деталей, сверху кнопки поворота.</p>
+<h2 id="vasha-plata-polnyy-komplekt-stm32-mini"><span id="b-s17"></span>Ваша плата: полный комплект STM32_Mini<a aria-label="Ссылка на раздел" class="hl" href="#vasha-plata-polnyy-komplekt-stm32-mini">#</a></h2>
+<p>Теперь то же самое для своей платы. Мы выгрузили комплект из образца, который вели в уроках <a href="../m09/4.html">9.4</a> и <a href="../m09/5.html">9.5</a>. Ниже все числа. Сделайте свой комплект и сверьте по шагам.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Файлы образца</p><p>В папке курса <code>09_Altium</code> лежит архив <code>STM32_Mini.zip</code>. Внутри готовый комплект для завода, такой же комплект с шестью ошибками для задания 3 и сама плата в KiCad. Плату можно открыть и в Altium: <strong>File » Import Wizard</strong>, пункт <strong>KiCad Design Files</strong>. Сначала поставьте расширение KiCad Importer, как написано <a href="https://www.altium.com/ru/documentation/altium-designer/design-tools-interfacing/kicad-import" rel="noopener noreferrer" target="_blank">в документации</a>. Мы сами перенос в Altium не проверяли.</p></aside>
+<h3 id="shag-1-drc">Шаг 1. DRC<a aria-label="Ссылка на раздел" class="hl" href="#shag-1-drc">#</a></h3>
 <ol><li>
-<strong>Посмотрите</strong> на свет и через лупу. Сравните с картинкой.
+<strong>Tools » Polygon Pours » Repour All</strong>.
 </li><li>
-<strong>Прозвоните</strong> 3,3 В и 5 В на землю до пайки. Замыкания быть не должно.
+<strong>Tools » Design Rule Check</strong>, кнопка Run.
 </li><li>
-<strong>Впаяйте питание</strong> и проверьте напряжения без микроконтроллера.
+В сводке должны быть нули. У нас их и показало: 0 нарушений, 0 неразведённых связей.
+</li></ol>
+<p>Не ноль? Идите по порядку из проверки 1: сначала Short-Circuit и Un-Routed.</p>
+<h3 id="shag-2-fayly-platy">Шаг 2. Файлы платы<a aria-label="Ссылка на раздел" class="hl" href="#shag-2-fayly-platy">#</a></h3>
+<p>Выгрузите Gerber и сверловку, как описано выше. Откройте их в просмотрщике.</p>
+<figure><img alt="Так должен выглядеть ваш комплект в просмотрщике. Картинка собрана из наших файлов Gerber" decoding="async" height="618" loading="lazy" src="../img/e51b380aae6be1.webp" style="max-width:min(100%,771px)" width="1800"/><figcaption><b>Рис. 9.6.9.</b> Так должен выглядеть ваш комплект в просмотрщике. Картинка собрана из наших файлов Gerber</figcaption></figure>
+<p class="tcap"><b>Таблица 9.6.9.</b> Что внутри файлов STM32_Mini</p>
+<div class="tw"><table><thead><tr><th>Файл</th><th>Что в нём</th><th>Число для сверки</th></tr></thead><tbody><tr><td>.GTL</td><td>Верхняя медь</td><td>Почти вся плата залита землёй</td></tr><tr><td>.GBL</td><td>Нижняя медь</td><td>Земля и одна дорожка 6 мм у J2</td></tr><tr><td>.GTS</td><td>Вырезы маски сверху</td><td>120: детали 111, контакты J2 5, винты 4</td></tr><tr><td>.GBS</td><td>Вырезы маски снизу</td><td>9: контакты J2 и винты</td></tr><tr><td>.GTP</td><td>Паста</td><td>111, только детали</td></tr><tr><td>.GTO</td><td>Надписи</td><td>Имена деталей, имя платы, пять подписей у J2</td></tr><tr><td>.GM…</td><td>Контур</td><td>Прямоугольник 60 × 40 мм</td></tr><tr><td>Отверстия с медью, PTH</td><td>Переходные и J2</td><td>56 по 0,3 мм и 5 по 1,0 мм</td></tr><tr><td>Отверстия без меди, NPTH</td><td>Винты</td><td>4 по 3,2 мм</td></tr></tbody></table></div>
+<p>Файлы .GBP и .GBO будут пустыми: снизу нет ни деталей, ни надписей.</p>
+<p><strong>Если числа другие.</strong></p>
+<ul><li>
+<strong>В .GTS больше на 56.</strong> Переходные отверстия открыты. Проверьте правило <code>Via_Tented</code> из урока <a href="../m09/5.html">9.5</a>.
+</li><li>
+<strong>Отверстий 0,3 мм больше или меньше.</strong> Вы сшили землю иначе. Это нормально.
+</li><li>
+<strong>Площадок не 111.</strong> У вас другой корпус USB или кнопки. Посчитайте их площадки.
+</li><li>
+<strong>Винты попали в PTH.</strong> Снимите галочку Plated у этих отверстий.
+</li></ul>
+<h3 id="shag-3-bom">Шаг 3. BOM<a aria-label="Ссылка на раздел" class="hl" href="#shag-3-bom">#</a></h3>
+<p>Номера проверены по каталогу завода 23 декабря 2026 года. Наличие меняется каждый день, поэтому перед заказом откройте каждую ссылку: адрес <code>jlcpcb.com/partdetail/</code> и номер.</p>
+<p class="tcap"><b>Таблица 9.6.10.</b> BOM для STM32_Mini</p>
+<div class="tw"><table><thead><tr><th>Comment</th><th>Designator</th><th>Footprint</th><th>Шт.</th><th>LCSC</th></tr></thead><tbody><tr><td>100nF 50V X7R</td><td>C3, C4, C5, C6, C12</td><td>0603</td><td>5</td><td>C14663</td></tr><tr><td>10uF 50V X5R</td><td>C1</td><td>1206</td><td>1</td><td>C13585</td></tr><tr><td>22uF 25V X5R</td><td>C2</td><td>1206</td><td>1</td><td>C12891</td></tr><tr><td>4.7uF 25V X5R</td><td>C7</td><td>0805</td><td>1</td><td>C1779</td></tr><tr><td>1uF 50V X5R</td><td>C8</td><td>0603</td><td>1</td><td>C15849</td></tr><tr><td>10nF 50V X7R</td><td>C9</td><td>0603</td><td>1</td><td>C57112</td></tr><tr><td>12pF 50V C0G</td><td>C10, C11</td><td>0603</td><td>2</td><td>C38523</td></tr><tr><td>10k 1%</td><td>R1, R2, R3</td><td>0603</td><td>3</td><td>C25804</td></tr><tr><td>1k 1%</td><td>R4, R5</td><td>0603</td><td>2</td><td>C21190</td></tr><tr><td>Ferrite 600R</td><td>FB1</td><td>0603</td><td>1</td><td>C1002</td></tr><tr><td>LED red</td><td>D1, D2</td><td>0603</td><td>2</td><td>C2286</td></tr><tr><td>PTC fuse 500mA</td><td>F1</td><td>1206</td><td>1</td><td>C720075</td></tr><tr><td>Crystal 8MHz 10pF</td><td>Y1</td><td>3225-4P</td><td>1</td><td>C518154</td></tr><tr><td>STM32F103C8T6</td><td>U1</td><td>LQFP-48</td><td>1</td><td>C8734</td></tr><tr><td>AMS1117-3.3</td><td>U2</td><td>SOT-223</td><td>1</td><td>C6186</td></tr><tr><td>Micro-USB 47346-0001</td><td>J1</td><td>SMD</td><td>1</td><td>C132560</td></tr><tr><td>Button 6x6x5</td><td>S1</td><td>SMD 6x6</td><td>1</td><td>C319409</td></tr><tr><td>Pin header 1x5</td><td>J2</td><td>2,54 мм</td><td>1</td><td>-</td></tr></tbody></table></div>
+<p><strong>Сверка.</strong> 18 строк, 27 деталей. У J2 номера нет нарочно: разъём с длинными ножками вы впаяете сами, так дешевле.</p>
+<p><strong>Почему напряжение больше, чем в уроке <a href="../m09/3.html">9.3</a>.</strong> Там 16 В и 10 В, это нижняя граница. Больше можно, меньше нельзя. Керамика с запасом по напряжению к тому же теряет меньше ёмкости.</p>
+<h3 id="shag-4-cpl">Шаг 4. CPL<a aria-label="Ссылка на раздел" class="hl" href="#shag-4-cpl">#</a></h3>
+<div class="code"><div class="code-h"><span>STM32_<wbr/>Mini_<wbr/>CPL.csv, часть строк</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Designator,Mid X,Mid Y,Layer,Rotation
+C1,20.00,32.00,Top,0
+C6,37.50,24.50,Top,0
+D1,31.50,23.50,Top,180
+J1,2.70,27.20,Top,270
+U1,40.00,18.00,Top,0
+U2,20.00,25.00,Top,270</code></pre></div>
+<p>Всего 26 строк, без J2. Координаты те же, что в таблице урока <a href="../m09/4.html">9.4</a>.</p>
+<ul><li>
+<strong>Все числа сдвинуты на одну величину?</strong> Начало координат не в левом нижнем углу. <strong>Edit » Origin » Set</strong>, угол платы, выгрузите заново. И Gerber тоже.
+</li><li>
+<strong>Углы другие?</strong> В вашей библиотеке деталь нарисована с другим поворотом. Смотрите не на число, а на картинку.
+</li></ul>
+<figure><img alt="Правильная сборка. Точка на U1 рядом с треугольником на плате, гнездо USB смотрит наружу" decoding="async" height="863" loading="lazy" src="../img/aacec961ae979d.webp" style="max-width:min(100%,589px)" width="1272"/><figcaption><b>Рис. 9.6.10.</b> Правильная сборка. Точка на U1 рядом с треугольником на плате, гнездо USB смотрит наружу</figcaption></figure>
+<h3 id="shag-5-sobrat-posylku">Шаг 5. Собрать посылку<a aria-label="Ссылка на раздел" class="hl" href="#shag-5-sobrat-posylku">#</a></h3>
+<ol><li>
+<code>STM32_Mini_Gerber.zip</code>: все файлы Gerber и сверловка, без папок внутри.
+</li><li>
+<code>STM32_Mini_BOM.csv</code> и <code>STM32_Mini_CPL.csv</code> отдельно. Они нужны только при сборке на заводе.
+</li><li>
+Сохраните всё это в папку с номером версии: <code>v1_2026-12</code>. Через месяц вы захотите узнать, что именно заказали.
+</li></ol>
+<h2 id="chto-vybrat-pri-zakaze"><span id="b-s23"></span>Что выбрать при заказе<a aria-label="Ссылка на раздел" class="hl" href="#chto-vybrat-pri-zakaze">#</a></h2>
+<p class="tcap"><b>Таблица 9.6.11.</b> Настройки заказа для первой платы</p>
+<div class="tw"><table><thead><tr><th>Поле</th><th>Что выбрать</th><th>Почему</th></tr></thead><tbody><tr><td>Layers</td><td>2</td><td>Для Ethernet и быстрых сигналов лучше 4</td></tr><tr><td>Thickness</td><td>1,6 мм</td><td>Стандарт, подходят почти все разъёмы</td></tr><tr><td>Copper</td><td>1 oz</td><td>35 мкм, под это посчитана таблица в уроке <a href="../m09/5.html">9.5</a></td></tr><tr><td>Surface finish</td><td>HASL lead-free</td><td>Дёшево и легко паять. ENIG ровнее, нужен для мелкого шага и корпусов без ножек</td></tr><tr><td>Solder mask</td><td>Зелёная</td><td>Меньше предел по полоске маски, и дорожки видно хорошо</td></tr><tr><td>Quantity</td><td>5</td><td>Меньше почти не дешевле, а запасные нужны</td></tr><tr><td>Stencil</td><td>Да, если паяете пастой</td><td>Для ручной пайки паяльником не нужен</td></tr><tr><td>Assembly</td><td>По желанию</td><td>Микросхемы пусть ставит завод, разъёмы проще впаять самим</td></tr></tbody></table></div>
+<p>Маску заказывайте всегда. Автор CNCU-01 сэкономил на ней в первой версии и потом сам отговаривал других: припой замыкал соседние ножки.</p>
+<figure id="p-702dd8d6"><img alt="Маска закрывает медь, открытыми остаются только площадки. Припой к маске не липнет" data-kind="jpg" decoding="async" height="374" loading="lazy" src="../img/702dd8d688b012.webp" style="max-width:min(100%,317px)" width="410"/><figcaption><b>Рис. 9.6.11.</b> Маска закрывает медь, открытыми остаются только площадки. Припой к маске не липнет<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/pcb-basics" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: SFUptownMaker)</a>, CC BY-SA 4.0</figcaption></figure>
+<figure id="p-fe1036f7"><img alt="Зачем нужен трафарет (Stencil): пасту протягивают шпателем, и она остаётся только на площадках" data-kind="jpg" decoding="async" height="795" loading="lazy" src="../img/fe1036f77d2ca3.webp" style="max-width:min(100%,430px)" width="1200"/><figcaption><b>Рис. 9.6.12.</b> Зачем нужен трафарет (Stencil): пасту протягивают шпателем, и она остаётся только на площадках<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/electronics-assembly" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Nate)</a>, CC BY-SA 4.0</figcaption></figure>
+<h3 id="posledniy-list-pered-oplatoy">Последний лист перед оплатой<a aria-label="Ссылка на раздел" class="hl" href="#posledniy-list-pered-oplatoy">#</a></h3>
+<p>Распечатайте и отмечайте ручкой.</p>
+<p class="tcap"><b>Таблица 9.6.12.</b> Контрольный лист</p>
+<div class="tw"><table><thead><tr><th>✓</th><th>Проверка</th></tr></thead><tbody><tr><td></td><td>Схема и плата совпадают, Update не находит различий</td></tr><tr><td></td><td>Полигоны перезалиты, DRC запущен после этого</td></tr><tr><td></td><td>Short-Circuit и Un-Routed: ноль</td></tr><tr><td></td><td>Каждое оставшееся предупреждение прочитано и понятно</td></tr><tr><td></td><td>Плата распечатана 1:1, детали приложены</td></tr><tr><td></td><td>Gerber открыты в просмотрщике, размер верный</td></tr><tr><td></td><td>Отверстия в центре площадок, маска снята</td></tr><tr><td></td><td>Количество в BOM сверено по строкам</td></tr><tr><td></td><td>Первый вывод каждой микросхемы проверен на картинке сборки</td></tr><tr><td></td><td>На плате есть имя, версия и дата</td></tr><tr><td></td><td>Архив с файлами и проект сохранены в Git с меткой версии</td></tr></tbody></table></div>
+<h2 id="plata-prishla"><span id="b-s25"></span>Плата пришла<a aria-label="Ссылка на раздел" class="hl" href="#plata-prishla">#</a></h2>
+<ol><li>
+<strong>Посмотрите</strong> на свет и через лупу. Сравните с картинкой.
+</li><li>
+<strong>Прозвоните</strong> 3,3 В и 5 В на землю до пайки. Замыкания быть не должно.
+</li><li>
+<strong>Впаяйте питание</strong> и проверьте напряжения без микроконтроллера.
 </li><li>
 <strong>Впаяйте МК</strong>, кварц, конденсаторы. Снова прозвоните.
 </li><li>
-<strong>Включите от лабораторного блока</strong> с ограничением 100 мА. Если ток сразу упёрся в предел, выключайте и ищите замыкание.
+<strong>Включите от лабораторного блока</strong> с ограничением 100 мА. Если ток сразу упёрся в предел, выключайте и ищите замыкание.
 </li><li>
 <strong>Подключите ST-LINK.</strong> Чип ответил? Прошейте мигание светодиодом.
 </li><li>
 <strong>Паяйте остальное</strong> по одному узлу.
 </li></ol>
-<figure id="p-4e793f05"><img alt="Прозвонка платы. Прибор пищит и показывает 2,4 Ом: эти две точки соединены. Между питанием и землёй такого быть не должно" data-kind="jpg" decoding="async" height="772" loading="lazy" src="../img/4e793f05076526.webp" style="max-width:min(100%,385px)" width="1000"/><figcaption>Рис. 9.6.11. Прозвонка платы. Прибор пищит и показывает 2,4 Ом: эти две точки соединены. Между питанием и землёй такого быть не должно<br/>Источник: <a href="https://learn.adafruit.com/assets/1014" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
-<figure id="p-3e8eed6f"><img alt="Найдите замыкание: у нижнего ряда ножек, ближе к правому краю, припой соединил две соседние. Поэтому после пайки смотрят через лупу" data-kind="jpg" decoding="async" height="795" loading="lazy" src="../img/3e8eed6f3d4904.webp" style="max-width:min(100%,453px)" width="1200"/><figcaption>Рис. 9.6.12. Найдите замыкание: у нижнего ряда ножек, ближе к правому краю, припой соединил две соседние. Поэтому после пайки смотрят через лупу<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/electronics-assembly" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Nate)</a>, CC BY-SA 4.0</figcaption></figure>
-<p>И сразу заведите файл ошибок. В нём три столбца: что нашёл, как обошёл на этой плате, что исправить в следующей.</p>
-<aside class="co co-task"><p class="co-t">Задание. Задание</p><ol><li>
-Запустите DRC своей платы. Выпишите все нарушения и разделите на «исправить» и «можно оставить». Объясните каждое второе.
+<figure id="p-7068c79f"><img alt="Прозвонка платы. Прибор пищит и показывает 2,4 Ом: эти две точки соединены. Между питанием и землёй такого быть не должно" data-kind="jpg" decoding="async" height="772" loading="lazy" src="../img/7068c79fc41edf.webp" style="max-width:min(100%,385px)" width="1000"/><figcaption><b>Рис. 9.6.13.</b> Прозвонка платы. Прибор пищит и показывает 2,4 Ом: эти две точки соединены. Между питанием и землёй такого быть не должно<br/>Источник: <a href="https://learn.adafruit.com/assets/1014" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
+<figure id="p-391b9327"><img alt="Найдите замыкание: у нижнего ряда ножек, ближе к правому краю, припой соединил две соседние. Поэтому после пайки смотрят через лупу" data-kind="jpg" decoding="async" height="795" loading="lazy" src="../img/391b93278a706a.webp" style="max-width:min(100%,453px)" width="1200"/><figcaption><b>Рис. 9.6.14.</b> Найдите замыкание: у нижнего ряда ножек, ближе к правому краю, припой соединил две соседние. Поэтому после пайки смотрят через лупу<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/electronics-assembly" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Nate)</a>, CC BY-SA 4.0</figcaption></figure>
+<h3 id="chto-dolzhna-pokazat-stm32-mini">Что должна показать STM32_Mini<a aria-label="Ссылка на раздел" class="hl" href="#chto-dolzhna-pokazat-stm32-mini">#</a></h3>
+<p>Числа посчитаны по даташитам, на настоящей плате мы их не измеряли. Удобный вход для лабораторного блока: старый кабель Micro-USB, у которого отрезали большой разъём. Красный провод 5 В, чёрный земля.</p>
+<p class="tcap"><b>Таблица 9.6.13.</b> Проверка по шагам</p>
+<div class="tw"><table><thead><tr><th>Когда</th><th>Где мерить</th><th>Норма</th></tr></thead><tbody><tr><td>Плата пустая</td><td>J2: контакты 1 и 5</td><td>Не пищит</td></tr><tr><td>Впаяли J1, F1, C1, U2, C2, R5, D2</td><td>F1 и земля</td><td>4,75-5,25 В</td></tr><tr><td>То же</td><td>J2: контакты 1 и 5</td><td>3,23-3,37 В, горит D2</td></tr><tr><td>То же</td><td>Ток от блока</td><td>Около 6 мА: U2 берёт 5, D2 ещё 1,3</td></tr><tr><td>Впаяли МК и его детали</td><td>Ток от блока</td><td>Около 10-15 мА</td></tr><tr><td>То же</td><td>J2: контакты 4 и 5</td><td>3,3 В. Нажали S1, стало 0</td></tr></tbody></table></div>
+<p><strong>Первая программа.</strong> Создайте проект для STM32F103C8T6, как в <a href="../m06/index.html">модуле 6</a>.</p>
+<ol><li>
+<strong>System Core » SYS</strong>: Debug = <strong>Serial Wire</strong>. Это важно именно для F103.
 </li><li>
-Выгрузите Gerber и проверьте их просмотрщиком завода по семи пунктам.
+<strong>System Core » RCC</strong>: HSE = Crystal/Ceramic Resonator.
 </li><li>
-Откройте .GTS и .GTP. Найдите площадки, которые есть только в одном из них. Почему?
+Ножку PC13 сделайте GPIO_Output.
 </li><li>
-Возьмите CNCU_BOM.xlsx из <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">CNCU-01</a> и найдите формулой обе строки с неверным количеством.
+В бесконечный цикл впишите две строки:
+</li></ol>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-n">HAL_GPIO_TogglePin</span><span class="y-p">(</span><span class="y-n">GPIOC</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_13</span><span class="y-p">);</span>
+<span class="y-n">HAL_Delay</span><span class="y-p">(</span><span class="y-mi">500</span><span class="y-p">);</span></code></pre></div>
+<p>D1 должен мигать раз в секунду.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Прошили один раз, и плата больше не отвечает</p><p>Значит, забыли Serial Wire. Программа при старте отключает ножки SWD. Для этого на J2 и выведен NRST: в STM32CubeProgrammer выберите <strong>Mode: Under reset</strong> и прошейте исправленную программу.</p></aside>
+<p>И сразу заведите файл ошибок. В нём три столбца: что нашёл, как обошёл на этой плате, что исправить в следующей.</p>
+<aside class="co co-task"><p class="co-t">Задание</p><ol><li>
+<strong>Сломайте плату нарочно.</strong> Возьмите STM32_Mini без ошибок и сделайте копию файла. Удалите кусок NRST у R1. Сдвиньте отверстие земли у C4 вниз на 0,75 мм. Дайте прямому участку 3,3 В к J2 ширину 0,2 мм. Положите имя C7 на его площадку. Запустите DRC и найдите по отчёту каждую поломку. Какие правила сработали?
 </li><li>
-Площадка 0,28 мм, шаг 0,5 мм, расширение маски 0,05 мм. Какая полоска останется? Хватит ли её для зелёной и чёрной маски?
+<strong>Соберите свой комплект</strong> по пяти шагам. Выпишите в столбик числа вырезов, отверстий, строк BOM и CPL, рядом наши. Объясните каждое различие.
 </li><li>
-Поменяйтесь файлами с кем-нибудь и проверьте плату друг друга.
-</li></ol></aside>
-<details class="answer"><summary>Ответ. Ответы</summary><div><ul><li>
-Задание 3. Выводы разъёмов, крепёж и открытые переходные отверстия есть только в маске: пасту на них не наносят.
+<strong>Найдите шесть ошибок</strong> в комплекте на рисунках и в строках ниже: две в Gerber, две в BOM, две в CPL.
 </li><li>
-Задание 4. Строки «0603 100nF» и «0805 100nF».
+Почему в .GTS на девять вырезов больше, чем в .GTP?
 </li><li>
-Задание 5. Вырез 0,28 + 0,1 = 0,38 мм, полоска 0,5 - 0,38 = 0,12 мм. Для зелёной хватит (0,10), для чёрной нет (0,13).
-</li></ul></div></details>
-<h2 id="istochniki"><span id="b-s20"></span>Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
+<strong>Чужой BOM.</strong> Скачайте <a href="https://github.com/MikhailBerezhanov/cncu-01/blob/master/pcb/Project%20Outputs%20for%20ETH_CAN_converter/CNCU_BOM.xlsx" rel="noopener noreferrer" target="_blank">CNCU_BOM.xlsx</a>. Обозначения там в столбце C, количество в D. Вставьте формулу из рамки выше, поменяв B2 на C2. В каких строках не ноль?
+</li><li>
+Площадка 0,28 мм, шаг 0,5 мм, расширение маски 0,05 мм. Какая полоска останется? Хватит ли её для зелёной и чёрной маски?
+</li></ol>
+<figure><img alt="Комплект для задания 3. Сравните с правильными картинками выше" decoding="async" height="666" loading="lazy" src="../img/d1eed2c25c9167.webp" style="max-width:min(100%,743px)" width="1800"/><figcaption><b>Рис. 9.6.15.</b> Комплект для задания 3. Сравните с правильными картинками выше</figcaption></figure></aside>
+<div class="code"><div class="code-h"><span>Задание 3, строки BOM и CPL с ошибками</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>100nF 50V X7R,   "C3,C4,C5,C6",   0603,   5,   C14663
+10k 1%,          "R1,R2,R3",      0603,   3,   C25804
+1k 1%,           "R4,R5",         0603,   2,   C25804
+
+J1,2.70,27.20,Top,90
+U1,40.00,18.00,Top,270</code></pre></div>
+<details class="answer"><summary>Ответы</summary><div><p><strong>1.</strong> Мы проделали это на своей плате. Отчёт показал все четыре поломки:</p>
 <ul><li>
-Altium: <a href="https://www.altium.com/documentation/altium-designer/pcb/drc/setting-up-running" rel="noopener noreferrer" target="_blank">запуск DRC</a>, <a href="https://www.altium.com/documentation/altium-designer/preparing-fabrication-data" rel="noopener noreferrer" target="_blank">файлы для производства</a>, <a href="https://www.altium.com/documentation/altium-designer/tutorial-output-documentation-project-release" rel="noopener noreferrer" target="_blank">Output Job и выпуск проекта</a>.
+Un-Routed Net: цепь NRST разорвана;
 </li><li>
-JLCPCB: <a href="https://jlcpcb.com/help/article/How-to-export-Altium-PCB-to-gerber-files" rel="noopener noreferrer" target="_blank">Gerber из Altium</a>, <a href="https://jlcpcb.com/help/article/How-to-generate-Bill-of-Materials-and-Centroid-File-from-Altium" rel="noopener noreferrer" target="_blank">BOM и координаты</a>, <a href="https://jlcpcb.com/capabilities/Capabilities" rel="noopener noreferrer" target="_blank">возможности завода</a>.
+Clearance: 0,1 мм вместо 0,2 между отверстием GND и дорожкой 3V3;
 </li><li>
-Файлы <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">CNCU-01</a> (GPL-3.0) и <a href="https://github.com/patsaoglou/stm32minidevboard" rel="noopener noreferrer" target="_blank">STM32MiniDevBoard</a> (MIT). Картинки слоёв и измерения сделаны нами из этих файлов, испорченные варианты тоже.
+Width: 0,2 мм вместо 0,3 для класса Power;
 </li><li>
-Фото: уроки <a href="https://learn.sparkfun.com" rel="noopener noreferrer" target="_blank">SparkFun</a> (CC BY-SA 4.0) и <a href="https://learn.adafruit.com" rel="noopener noreferrer" target="_blank">Adafruit</a> (CC BY-SA 3.0). Автор и ссылка стоят под каждым снимком.
+Silk To Solder Mask: имя C7 на площадке.
 </li></ul>
+<p>Пятая строка тоже законна: обрубок NRST без конца, в Altium это Net Antennae. Одна поломка часто даёт две строки.</p>
+<p><strong>2.</strong> Сверяйте с таблицами шагов 2-4. Законных причин для различий три: другая сшивка земли, другой корпус детали, другой поворот в библиотеке.</p>
+<p><strong>3.</strong> Ошибки по порядку:</p>
+<ul><li>
+<strong>Gerber:</strong> нет отверстий под винты, забыли файл NPTH. Вырезы маски у J2 сдвинуты на 2 мм: разъём подвинули, а маску заново не выгрузили. Площадки остались под краской.
+</li><li>
+<strong>BOM:</strong> в строке 100 нФ четыре обозначения, а количество 5, потеряли C12. У R4 и R5 номер от резистора 10 кОм: светодиоды будут едва светиться.
+</li><li>
+<strong>CPL:</strong> U1 повёрнут, его точка в правом верхнем углу, а треугольник на плате слева. J1 смотрит внутрь платы, кабель не вставить.
+</li></ul>
+<p><strong>4.</strong> Это пять контактов J2 и четыре отверстия под винты. Маску над ними снимают, а пасту не наносят: J2 паяют паяльником, в винты припой не нужен.</p>
+<p><strong>5.</strong> Строка 6, «0603 100nF»: 9 обозначений, количество 8. Строка 10, «0805 100nF»: 17 и 18.</p>
+<p><strong>6.</strong> Вырез 0,28 + 0,1 = 0,38 мм, полоска 0,5 - 0,38 = 0,12 мм. Для зелёной хватит (0,10), для чёрной нет (0,13).</p></div></details>
+<h2 id="istochniki"><span id="b-s27"></span>Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
+<ul><li>
+Altium, на русском: <a href="https://www.altium.com/ru/documentation/altium-designer/pcb/drc/setting-up-running" rel="noopener noreferrer" target="_blank">запуск DRC</a>, <a href="https://www.altium.com/ru/documentation/altium-designer/preparing-for-manufacture/output-jobs/fabrication-data" rel="noopener noreferrer" target="_blank">файлы для производства</a>, <a href="https://www.altium.com/ru/documentation/altium-designer/preparing-for-manufacture/cam/imports-exports" rel="noopener noreferrer" target="_blank">просмотр Gerber через Quick Load</a>, <a href="https://www.altium.com/ru/documentation/altium-designer/tutorial/output-documentation-project-release" rel="noopener noreferrer" target="_blank">Output Job и выпуск проекта</a>.
+</li><li>
+JLCPCB: <a href="https://jlcpcb.com/help/article/How-to-export-Altium-PCB-to-gerber-files" rel="noopener noreferrer" target="_blank">Gerber из Altium</a>, <a href="https://jlcpcb.com/help/article/how-do-i-place-a-pcba-order" rel="noopener noreferrer" target="_blank">заказ со сборкой</a>, <a href="https://jlcpcb.com/help/article/How-to-generate-Bill-of-Materials-and-Centroid-File-from-Altium" rel="noopener noreferrer" target="_blank">BOM и координаты</a>, <a href="https://jlcpcb.com/capabilities/Capabilities" rel="noopener noreferrer" target="_blank">возможности завода</a>.
+</li><li>
+Файлы <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">CNCU-01</a> (GPL-3.0) и <a href="https://github.com/patsaoglou/stm32minidevboard" rel="noopener noreferrer" target="_blank">STM32MiniDevBoard</a> (MIT). Картинки слоёв и измерения сделаны нами из этих файлов, испорченные варианты тоже. Комплект STM32_Mini целиком наш.
+</li><li>
+Токи и напряжения: даташиты <a href="https://www.st.com/resource/en/datasheet/stm32f103c8.pdf" rel="noopener noreferrer" target="_blank">STM32F103C8</a>, таблица 17, и <a href="http://www.advanced-monolithic.com/pdf/ds1117.pdf" rel="noopener noreferrer" target="_blank">AMS1117</a>.
+</li><li>
+Фото: уроки <a href="https://learn.sparkfun.com" rel="noopener noreferrer" target="_blank">SparkFun</a> (CC BY-SA 4.0) и <a href="https://learn.adafruit.com" rel="noopener noreferrer" target="_blank">Adafruit</a> (CC BY-SA 3.0). Автор и ссылка стоят под каждым снимком.
+</li></ul>
+<p><strong>Следующий урок, 9.10:</strong> делаем плату удобной для сборки и проверки. Большой проект начинается в уроке <a href="../m09/7.html">9.7</a>.</p>
 <footer class="lf"><button type="button" class="done" data-done="m09/6.html">Отметить пройденным</button>
 <p></p></footer>
 <nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m09/5.html"><small>Назад</small>Правила и трассировка: ширина, зазоры, земля, пары</a><a class="next" href="../m09/7.html"><small>Дальше</small>Большой проект, этапы 1-3: задача, питание, микроконтроллер</a></nav>
 </article></main>
-<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#pochemu-nelzya-srazu-nazhat-zakazat">Почему нельзя сразу нажать «заказать»</a></li><li class="l1"><a href="#proverka-1-drc">Проверка 1. DRC</a></li><li class="l2"><a href="#pered-zapuskom">Перед запуском</a></li><li class="l2"><a href="#zapusk-po-schelchkam">Запуск по щелчкам</a></li><li class="l2"><a href="#kak-vyglyadit-otchet">Как выглядит отчёт</a></li><li class="l2"><a href="#chto-my-nashli-na-nastoyaschey-plate">Что мы нашли на настоящей плате</a></li><li class="l1"><a href="#proverka-2-glazami">Проверка 2. Глазами</a></li><li class="l1"><a href="#chto-poluchaet-zavod">Что получает завод</a></li><li class="l2"><a href="#kak-ih-sdelat-po-schelchkam">Как их сделать по щелчкам</a></li><li class="l2"><a href="#otchet-o-sverlovke">Отчёт о сверловке</a></li><li class="l1"><a href="#proverka-3-gotovye-fayly-gerber">Проверка 3. Готовые файлы Gerber</a></li><li class="l2"><a href="#kak-vyglyadit-isporchennyy-komplekt">Как выглядит испорченный комплект</a></li><li class="l1"><a href="#proverka-4-bom-i-cpl">Проверка 4. BOM и CPL</a></li><li class="l2"><a href="#bom-spisok-detaley">BOM, список деталей</a></li><li class="l2"><a href="#chto-nashlos-v-nastoyaschih-bom">Что нашлось в настоящих BOM</a></li><li class="l2"><a href="#cpl-koordinaty-dlya-avtomata">CPL, координаты для автомата</a></li><li class="l1"><a href="#chto-vybrat-pri-zakaze">Что выбрать при заказе</a></li><li class="l2"><a href="#posledniy-list-pered-oplatoy">Последний лист перед оплатой</a></li><li class="l1"><a href="#plata-prishla">Плата пришла</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#pochemu-nelzya-srazu-nazhat-zakazat">Почему нельзя сразу нажать «заказать»</a></li><li class="l1"><a href="#proverka-1-drc">Проверка 1. DRC</a></li><li class="l2"><a href="#pered-zapuskom">Перед запуском</a></li><li class="l2"><a href="#zapusk-po-schelchkam">Запуск по щелчкам</a></li><li class="l2"><a href="#kak-vyglyadit-otchet">Как выглядит отчёт</a></li><li class="l2"><a href="#chto-my-nashli-na-nastoyaschey-plate">Что мы нашли на настоящей плате</a></li><li class="l1"><a href="#proverka-2-glazami">Проверка 2. Глазами</a></li><li class="l1"><a href="#chto-poluchaet-zavod">Что получает завод</a></li><li class="l2"><a href="#kak-ih-sdelat-po-schelchkam">Как их сделать по щелчкам</a></li><li class="l2"><a href="#otchet-o-sverlovke">Отчёт о сверловке</a></li><li class="l1"><a href="#proverka-3-gotovye-fayly-gerber">Проверка 3. Готовые файлы Gerber</a></li><li class="l2"><a href="#kak-vyglyadit-isporchennyy-komplekt">Как выглядит испорченный комплект</a></li><li class="l1"><a href="#proverka-4-bom-i-cpl">Проверка 4. BOM и CPL</a></li><li class="l2"><a href="#bom-spisok-detaley">BOM, список деталей</a></li><li class="l2"><a href="#chto-nashlos-v-nastoyaschih-bom">Что нашлось в настоящих BOM</a></li><li class="l2"><a href="#cpl-koordinaty-dlya-avtomata">CPL, координаты для автомата</a></li><li class="l1"><a href="#vasha-plata-polnyy-komplekt-stm32-mini">Ваша плата: полный комплект STM32_Mini</a></li><li class="l2"><a href="#shag-1-drc">Шаг 1. DRC</a></li><li class="l2"><a href="#shag-2-fayly-platy">Шаг 2. Файлы платы</a></li><li class="l2"><a href="#shag-3-bom">Шаг 3. BOM</a></li><li class="l2"><a href="#shag-4-cpl">Шаг 4. CPL</a></li><li class="l2"><a href="#shag-5-sobrat-posylku">Шаг 5. Собрать посылку</a></li><li class="l1"><a href="#chto-vybrat-pri-zakaze">Что выбрать при заказе</a></li><li class="l2"><a href="#posledniy-list-pered-oplatoy">Последний лист перед оплатой</a></li><li class="l1"><a href="#plata-prishla">Плата пришла</a></li><li class="l2"><a href="#chto-dolzhna-pokazat-stm32-mini">Что должна показать STM32_Mini</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
 </div>
 <dialog class="sd" aria-label="Поиск">
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?8f72f9eb"></script>
+<script src="../assets/site.js?7bdd9964"></script>
 </body>
 </html>

@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>10.6 Захват таймера: частота и длительность импульса · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
-<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
-<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?7bdd9964">
+<link rel="stylesheet" href="../assets/web.css?7bdd9964">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="10.6 Захват таймера: частота и длительность импульса">
 <a class="skip" href="#main">К содержанию</a>
@@ -18,88 +19,89 @@
 <button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
 </header>
 <div class="lay">
-<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
-<a class="mod" href="index.html">10 Все блоки STM32</a><p>Уровень 1: основы</p><ol><li data-l="m10/1.html"><a href="../m10/1.html"><span>10.1</span>Карта возможностей: что умеют F446RE, G071RB и H743ZI2</a></li><li data-l="m10/2.html"><a href="../m10/2.html"><span>10.2</span>Сторожевые таймеры IWDG и WWDG, причина сброса</a></li><li data-l="m10/3.html"><a href="../m10/3.html"><span>10.3</span>RTC: часы, календарь, будильник, резервные регистры</a></li><li data-l="m10/5.html"><a href="../m10/5.html"><span>10.5</span>CRC, случайные числа и номер чипа</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m10/4.html"><a href="../m10/4.html"><span>10.4</span>ЦАП: напряжение и синус</a></li><li data-l="m10/6.html"><a href="../m10/6.html" aria-current="page"><span>10.6</span>Захват таймера: частота и длительность импульса</a></li><li data-l="m10/7.html"><a href="../m10/7.html"><span>10.7</span>Таймер в режиме энкодера</a></li><li data-l="m10/8.html"><a href="../m10/8.html"><span>10.8</span>Режимы сна и работа от батареи</a></li><li data-l="m10/9.html"><a href="../m10/9.html"><span>10.9</span>Компаратор, опорное напряжение и операционный усилитель</a></li><li data-l="m10/10.html"><a href="../m10/10.html"><span>10.10</span>Своя запись во flash: настройки без внешней памяти</a></li><li class="soon"><div><span>10.11</span>Таймеры TIM1 и TIM8: пары выходов, мёртвое время, аварийный вход</div></li><li class="soon"><div><span>10.12</span>CAN и CAN FD: контроллер, скорость, фильтры</div></li><li class="soon"><div><span>10.13</span>USB: виртуальный COM-порт</div></li><li class="soon"><div><span>10.14</span>SDIO и SDMMC: карта памяти на четырёх линиях</div></li><li class="soon"><div><span>10.15</span>FPU и DSP: фильтр и спектр</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>10.16</span>I2S и SAI: цифровой звук</div></li><li class="soon"><div><span>10.17</span>Quad-SPI: внешняя flash как своя память</div></li><li class="soon"><div><span>10.18</span>Встроенный загрузчик ST: прошивка по UART</div></li><li class="soon"><div><span>10.19</span>MPU: защита памяти</div></li><li class="soon"><div><span>10.20</span>Option bytes, защита от чтения, BOR и PVD</div></li><li class="soon"><div><span>10.21</span>Ethernet на NUCLEO-H743ZI2</div></li><li class="soon"><div><span>10.22</span>Особые блоки: DMA2D, LTDC, JPEG, DCMI, FMC, HRTIM, DFSDM, MDMA, HSEM, UCPD, CEC, SPDIF</div></li></ol></div></details></aside>
+<aside class="side" aria-label="Уроки модуля" style="--n:5"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">10 Все блоки STM32</a><p>Уровень 1: основы</p><ol><li data-l="m10/1.html"><a href="../m10/1.html"><span>10.1</span>Карта возможностей: что умеют F446RE, G071RB и H743ZI2</a></li><li data-l="m10/2.html"><a href="../m10/2.html"><span>10.2</span>Сторожевые таймеры IWDG и WWDG, причина сброса</a></li><li data-l="m10/3.html"><a href="../m10/3.html"><span>10.3</span>RTC: часы, календарь, будильник, резервные регистры</a></li><li data-l="m10/5.html"><a href="../m10/5.html"><span>10.5</span>CRC, случайные числа и номер чипа</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m10/4.html"><a href="../m10/4.html"><span>10.4</span>ЦАП: напряжение и синус</a></li><li data-l="m10/6.html"><a href="../m10/6.html" aria-current="page"><span>10.6</span>Захват таймера: частота и длительность импульса</a></li><li data-l="m10/7.html"><a href="../m10/7.html"><span>10.7</span>Таймер в режиме энкодера</a></li><li data-l="m10/8.html"><a href="../m10/8.html"><span>10.8</span>Режимы сна и работа от батареи</a></li><li data-l="m10/9.html"><a href="../m10/9.html"><span>10.9</span>Компаратор, опорное напряжение и операционный усилитель</a></li><li data-l="m10/10.html"><a href="../m10/10.html"><span>10.10</span>Своя запись во flash: настройки без внешней памяти</a></li><li data-l="m10/11.html"><a href="../m10/11.html"><span>10.11</span>Таймеры для моторов: пары выходов, мёртвое время, аварийный вход</a></li><li class="soon"><div><span>10.12</span>CAN и CAN FD: контроллер, скорость, фильтры</div></li><li class="soon"><div><span>10.13</span>USB: виртуальный COM-порт</div></li><li class="soon"><div><span>10.14</span>SDIO и SDMMC: карта памяти на четырёх линиях</div></li><li class="soon"><div><span>10.15</span>FPU и DSP: фильтр и спектр</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>10.16</span>I2S и SAI: цифровой звук</div></li><li class="soon"><div><span>10.17</span>Quad-SPI: внешняя flash как своя память</div></li><li class="soon"><div><span>10.18</span>Встроенный загрузчик ST: прошивка по UART</div></li><li class="soon"><div><span>10.19</span>MPU: защита памяти</div></li><li class="soon"><div><span>10.20</span>Option bytes, защита от чтения, BOR и PVD</div></li><li class="soon"><div><span>10.21</span>Ethernet на NUCLEO-H743ZI2</div></li><li class="soon"><div><span>10.22</span>Особые блоки: DMA2D, LTDC, JPEG, DCMI, FMC, HRTIM, DFSDM, MDMA, HSEM, UCPD, CEC, SPDIF</div></li></ol></div></details></aside>
 <main id="main"><article>
-<header class="lh"><p class="crumb"><a href="index.html">Все блоки STM32</a><span>10.6</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>25 мин чтения</span></p>
-<h1>Захват таймера: частота и длительность импульса</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Модуль 03: уроки 3.2 (прерывания), 3.4 (таймеры), 3.5 (ШИМ)</dd></div><div><dt>Что у вас будет в конце</dt><dd>Частотомер от нескольких герц до мегагерца, который меряет и заполнение ШИМ. И настоящая частота генератора LSI вашего чипа</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE. Раздел 11: что меняется на G071RB и H743ZI2</dd></div><div><dt>Что купить</dt><dd>Один провод. Для примера 4 не нужно ничего</dd></div><div><dt>Что проверено</dt><dd>Код собран для трёх плат. Для F446RE все примеры запущены в симуляторе Renode. Захвата в симуляторе нет, поэтому модель таймера для него написана автором курса по руководству ST. На настоящей плате код не проверялся</dd></div></dl></header>
+<header class="lh"><div class="crumb"><a href="index.html">Все блоки STM32</a><span>10.6</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>чтение 25 мин</span><span>практика 2 ч</span><details class="rd"><summary aria-label="Размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>Захват таймера: частота и длительность импульса</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Уроки <a href="../m03/2.html">3.2</a> (прерывания), <a href="../m03/4.html">3.4</a> (таймеры), <a href="../m03/5.html">3.5</a> (ШИМ)</dd></div><div><dt>Что у вас будет в конце</dt><dd>Частотомер от нескольких герц до мегагерца, который меряет и заполнение ШИМ. И настоящая частота генератора LSI вашего чипа</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE. Раздел 11: что меняется на G071RB и H743ZI2</dd></div><div><dt>Что купить</dt><dd>Один провод. Для примера 4 не нужно ничего</dd></div><div><dt>Практика</dt><dd>Около 2 часов: четыре примера, один провод, задания</dd></div><div><dt>Что проверено</dt><dd>Код собран для трёх плат. Для F446RE все примеры запущены в симуляторе Renode. Захвата в симуляторе нет, поэтому модель таймера для него написана автором курса по руководству ST. На настоящей плате код не проверялся</dd></div></dl><div class="fls"><a class="bt" href="../files/kurs-10.6.zip" download>Скачать файлы урока</a><small>ZIP, 166 КБ</small><p>Внутри: <code>Исходный_код</code>, <code>Прошивки</code>, <code>ПРОЧТИ.txt</code>. <span>Распаковывайте архивы в одну общую папку, например KURS на диске D: внутри те же пути, что в уроках.</span></p></div></header>
 <details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-kakuyu-zadachu-reshaem">1. Какую задачу решаем</a></li><li class="l1"><a href="#2-kak-ustroen-zahvat">2. Как устроен захват</a></li><li class="l2"><a href="#2-1-ot-dvuh-chisel-k-chastote">2.1. От двух чисел к частоте</a></li><li class="l2"><a href="#2-2-chto-budet-kogda-schetchik-doydet-do-konca">2.2. Что будет, когда счётчик дойдёт до конца</a></li><li class="l2"><a href="#2-3-tochnost">2.3. Точность</a></li><li class="l1"><a href="#3-vse-nastroyki-vhoda">3. Все настройки входа</a></li><li class="l2"><a href="#3-1-raschet-filtra">3.1. Расчёт фильтра</a></li><li class="l1"><a href="#4-tri-sposoba-izmerit-chastotu">4. Три способа измерить частоту</a></li><li class="l1"><a href="#5-podklyuchenie">5. Подключение</a></li><li class="l1"><a href="#6-nastroyka-v-cubemx">6. Настройка в CubeMX</a></li><li class="l1"><a href="#7-primer-1-zahvat-i-preryvanie">7. Пример 1: захват и прерывание</a></li><li class="l2"><a href="#7-1-preryvanie">7.1. Прерывание</a></li><li class="l2"><a href="#7-2-snimok">7.2. Снимок</a></li><li class="l2"><a href="#7-3-srednyaya-chastota">7.3. Средняя частота</a></li><li class="l2"><a href="#7-4-chto-dolzhno-poluchitsya">7.4. Что должно получиться</a></li><li class="l1"><a href="#8-primer-2-chastota-i-zapolnenie-bez-preryvaniy">8. Пример 2: частота и заполнение без прерываний</a></li><li class="l1"><a href="#9-primer-3-schet-impulsov">9. Пример 3: счёт импульсов</a></li><li class="l1"><a href="#10-primer-4-izmeryaem-lsi">10. Пример 4: измеряем LSI</a></li><li class="l1"><a href="#11-chto-menyaetsya-na-drugih-platah">11. Что меняется на других платах</a></li><li class="l1"><a href="#12-funkcii-hal">12. Функции HAL</a></li><li class="l1"><a href="#13-chastye-oshibki">13. Частые ошибки</a></li><li class="l1"><a href="#14-ne-rabotaet-chto-proverit">14. Не работает: что проверить</a></li><li class="l1"><a href="#15-zadaniya">15. Задания</a></li><li class="l1"><a href="#16-istochniki">16. Источники</a></li></ol></details>
 <h2 id="1-kakuyu-zadachu-reshaem"><span id="b-s1"></span>1. Какую задачу решаем<a aria-label="Ссылка на раздел" class="hl" href="#1-kakuyu-zadachu-reshaem">#</a></h2>
-<p>До этого таймер сам выдавал сигнал. Теперь наоборот: сигнал приходит снаружи, а мы измеряем время. Так узнают:</p>
+<p>До этого таймер сам выдавал сигнал. Теперь наоборот: сигнал приходит снаружи, а мы измеряем время. Так узнают:</p>
 <ul><li>
-обороты вентилятора: у него есть провод с импульсами;
+обороты вентилятора: у него есть провод с импульсами;
 </li><li>
 расстояние по ультразвуковому датчику: он отвечает импульсом, длина которого зависит от расстояния;
 </li><li>
-команду пульта радиоуправления: там важна длина импульса от 1 до 2 мс;
+команду пульта радиоуправления: там важна длина импульса от 1 до 2 мс;
 </li><li>
 частоту генератора: не сломан ли он, не ушёл ли от нормы.
 </li></ul>
-<p>Можно ли обойтись обычным прерыванием от ножки и функцией <code>HAL_GetTick()</code>? Для кнопки да. Но <code>HAL_GetTick()</code> считает миллисекунды, а один период сигнала 20 кГц длится 0,05 мс. Кроме того, прерывание начинается не сразу: процессор может быть занят. Ошибка каждый раз будет разной.</p>
-<aside class="co co-why"><p class="co-t">Зачем это нужно. Идея захвата</p><p>Представьте секундомер, который сам фотографирует свою стрелку в момент вспышки. Когда вы посмотрите на фото, неважно: через секунду или через час. Время вспышки на нём точное. Таймер делает то же: в момент фронта копирует своё значение в отдельный регистр. Программа читает его позже.</p></aside>
+<p>Можно ли обойтись обычным прерыванием от ножки и функцией <code>HAL_GetTick()</code>? Для кнопки да. Но <code>HAL_GetTick()</code> считает миллисекунды, а один период сигнала 20 кГц длится 0,05 мс. Кроме того, прерывание начинается не сразу: процессор может быть занят. Ошибка каждый раз будет разной.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Идея захвата</p><p>Представьте секундомер, который сам фотографирует свою стрелку в момент вспышки. Когда вы посмотрите на фото, неважно: через секунду или через час. Время вспышки на нём точное. Таймер делает то же: в момент фронта копирует своё значение в отдельный регистр. Программа читает его позже.</p></aside>
 <h2 id="2-kak-ustroen-zahvat"><span id="b-s2"></span>2. Как устроен захват<a aria-label="Ссылка на раздел" class="hl" href="#2-kak-ustroen-zahvat">#</a></h2>
-<figure><img alt="Путь сигнала от ножки до регистра захвата" decoding="async" height="492" loading="lazy" src="../img/96d7dac3d597f7.webp" style="max-width:min(100%,725px)" width="1549"/><figcaption>Рис. 10.6.1. Путь сигнала от ножки до регистра захвата<br/>Источник: схема автора курса</figcaption></figure>
+<figure><img alt="Путь сигнала от ножки до регистра захвата" decoding="async" height="492" loading="lazy" src="../img/96d7dac3d597f7.webp" style="max-width:min(100%,725px)" width="1549"/><figcaption><b>Рис. 10.6.1.</b> Путь сигнала от ножки до регистра захвата<br/>Источник: схема автора курса</figcaption></figure>
 <p>Сигнал проходит четыре блока.</p>
 <ol><li>
 <strong>Фильтр.</strong> Отбрасывает короткие помехи. Сигнал считается изменившимся, если несколько проверок подряд дали одно значение.
 </li><li>
-<strong>Детектор фронта.</strong> Ждёт фронт (с 0 на 1), спад (с 1 на 0) или и то, и другое.
+<strong>Детектор фронта.</strong> Ждёт фронт (с 0 на 1), спад (с 1 на 0) или и то, и другое.
 </li><li>
 <strong>Делитель.</strong> Пропускает каждый фронт или только каждый второй, четвёртый, восьмой.
 </li><li>
-<strong>Регистр CCR.</strong> В него копируется счётчик CNT. Одновременно ставится флаг, и может начаться прерывание или передача DMA.
+<strong>Регистр CCR.</strong> В него копируется счётчик CNT. Одновременно ставится флаг, и может начаться прерывание или передача DMA.
 </li></ol>
 <p>Счётчик при этом не останавливается. Это важно: пока программа обрабатывает один фронт, таймер уже меряет следующий промежуток.</p>
-<h3 id="2-1-ot-dvuh-chisel-k-chastote">2.1. От двух чисел к частоте<a aria-label="Ссылка на раздел" class="hl" href="#2-1-ot-dvuh-chisel-k-chastote">#</a></h3>
-<p>Первый фронт пришёл при CNT = 1000, второй при CNT = 85 000. Между ними 84 000 тактов. Таймер считает с частотой 84 МГц.</p>
-<p>Время = 84 000 / 84 000 000 = 0,001 с</p>
-<p>Частота = 84 000 000 / 84 000 = 1000 Гц</p>
+<h3 id="2-1-ot-dvuh-chisel-k-chastote">2.1. От двух чисел к частоте<a aria-label="Ссылка на раздел" class="hl" href="#2-1-ot-dvuh-chisel-k-chastote">#</a></h3>
+<p>Первый фронт пришёл при CNT = 1000, второй при CNT = 85 000. Между ними 84 000 тактов. Таймер считает с частотой 84 МГц.</p>
+<p>Время = 84 000 / 84 000 000 = 0,001 с</p>
+<p>Частота = 84 000 000 / 84 000 = 1000 Гц</p>
 <p>Осциллограф считает так же, только отметки на фронты или спады ставит человек:</p>
-<figure id="p-9efc3d05"><img alt="Две вертикальные линии слева – курсоры. Они стоят на соседних спадах, между ними 27 мкс. Прибор сам посчитал частоту: 1 / 27 мкс = 37,04 кГц" data-kind="jpg" decoding="async" height="480" loading="lazy" src="../img/9efc3d0564632a.webp" style="max-width:min(100%,498px)" width="640"/><figcaption>Рис. 10.6.2. Две вертикальные линии слева – курсоры. Они стоят на соседних спадах, между ними 27 мкс. Прибор сам посчитал частоту: 1 / 27 мкс = 37,04 кГц<br/>Источник: <a href="https://learn.adafruit.com/assets/553" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
+<figure id="p-9efc3d05"><img alt="Две вертикальные линии слева – курсоры. Они стоят на соседних спадах, между ними 27 мкс. Прибор сам посчитал частоту: 1 / 27 мкс = 37,04 кГц" data-kind="jpg" decoding="async" height="480" loading="lazy" src="../img/9efc3d0564632a.webp" style="max-width:min(100%,498px)" width="640"/><figcaption><b>Рис. 10.6.2.</b> Две вертикальные линии слева – курсоры. Они стоят на соседних спадах, между ними 27 мкс. Прибор сам посчитал частоту: 1 / 27 мкс = 37,04 кГц<br/>Источник: <a href="https://learn.adafruit.com/assets/553" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
 <p>Это сигнал инфракрасного пульта. Захват ставит такие отметки сам, на каждый фронт.</p>
 <h3 id="2-2-chto-budet-kogda-schetchik-doydet-do-konca">2.2. Что будет, когда счётчик дойдёт до конца<a aria-label="Ссылка на раздел" class="hl" href="#2-2-chto-budet-kogda-schetchik-doydet-do-konca">#</a></h3>
-<p>TIM2 32-битный. При 84 МГц он доходит до конца за 4 294 967 296 / 84 000 000 = 51 секунду и начинает с нуля. Пусть первый фронт пришёл при 4 294 967 000, а второй при 704. Обычное вычитание дало бы отрицательное число. Но в C беззнаковое вычитание идёт по кругу:</p>
+<p>TIM2 32-битный. При 84 МГц он доходит до конца за 4 294 967 296 / 84 000 000 = 51 секунду и начинает с нуля. Пусть первый фронт пришёл при 4 294 967 000, а второй при 704. Обычное вычитание дало бы отрицательное число. Но в C беззнаковое вычитание идёт по кругу:</p>
 <p>704 - 4 294 967 000 = 1000</p>
 <p>Проверим по шагам: до конца круга осталось 296 тактов, потом ещё 704. Вместе 1000. Поэтому проверять переполнение не нужно. Есть одно условие: между фронтами должно пройти меньше одного полного круга.</p>
-<aside class="co co-warn"><p class="co-t">Осторожно. У 16-битного таймера круг короткий</p><p>При 84 МГц он длится всего 65 536 / 84 000 000 = 0,78 мс. Сигнал 1 кГц с периодом 1 мс уже не помещается. Тогда выбирают Prescaler. Поэтому для измерений удобнее TIM2: он 32-битный на всех трёх платах. У F446 и H743 таким же является TIM5.</p></aside>
+<aside class="co co-warn"><p class="co-t">Осторожно. У 16-битного таймера круг короткий</p><p>При 84 МГц он длится всего 65 536 / 84 000 000 = 0,78 мс. Сигнал 1 кГц с периодом 1 мс уже не помещается. Тогда выбирают Prescaler. Поэтому для измерений удобнее TIM2: он 32-битный на всех трёх платах. У F446 и H743 таким же является TIM5.</p></aside>
 <h3 id="2-3-tochnost">2.3. Точность<a aria-label="Ссылка на раздел" class="hl" href="#2-3-tochnost">#</a></h3>
-<p>Захват ошибается не больше чем на один такт. Насколько это заметно, зависит от того, сколько тактов в периоде.</p>
-<p class="tcap">Таблица 10.6.1. Ошибка в один такт при 84 МГц</p>
-<div class="tw"><table><thead><tr><th>Сигнал</th><th>Тактов в периоде</th><th>Ошибка</th></tr></thead><tbody><tr><td>50 Гц</td><td>1 680 000</td><td>0,00006 %</td></tr><tr><td>1 кГц</td><td>84 000</td><td>0,001 %</td></tr><tr><td>20 кГц</td><td>4 200</td><td>0,02 %</td></tr><tr><td>100 кГц</td><td>840</td><td>0,12 %</td></tr><tr><td>1 МГц</td><td>84</td><td>1,2 %</td></tr></tbody></table></div>
-<p>Чем выше частота, тем хуже. Выход простой: мерить не один период, а много подряд. За полсекунды сигнал 100 кГц делает 50 000 периодов, это 42 миллиона тактов. Ошибка в один такт на таком числе незаметна. Так устроен пример 1.</p>
-<aside class="co co-warn"><p class="co-t">Осторожно. Главная ошибка сидит в генераторе платы</p><p>Все наши платы работают от внутреннего генератора HSI. При 25 °C он может ошибаться на 1 %, а в диапазоне от -10 до 85 °C на 4 % [2]. На столько же ошибётся и частотомер. В уроке плата меряет собственный сигнал: генератор и измеритель спешат одинаково, поэтому ответ всегда выглядит идеальным. Для измерения чужих сигналов нужен кварц, его подключение разобрано в модуле 06.</p></aside>
+<p>Захват ошибается не больше чем на один такт. Насколько это заметно, зависит от того, сколько тактов в периоде.</p>
+<p class="tcap"><b>Таблица 10.6.1.</b> Ошибка в один такт при 84 МГц</p>
+<div class="tw"><table><thead><tr><th>Сигнал</th><th>Тактов в периоде</th><th>Ошибка</th></tr></thead><tbody><tr><td>50 Гц</td><td>1 680 000</td><td>0,00006 %</td></tr><tr><td>1 кГц</td><td>84 000</td><td>0,001 %</td></tr><tr><td>20 кГц</td><td>4 200</td><td>0,02 %</td></tr><tr><td>100 кГц</td><td>840</td><td>0,12 %</td></tr><tr><td>1 МГц</td><td>84</td><td>1,2 %</td></tr></tbody></table></div>
+<p>Чем выше частота, тем хуже. Выход простой: мерить не один период, а много подряд. За полсекунды сигнал 100 кГц делает 50 000 периодов, это 42 миллиона тактов. Ошибка в один такт на таком числе незаметна. Так устроен пример 1.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Главная ошибка сидит в генераторе платы</p><p>Все наши платы работают от внутреннего генератора HSI. При 25 °C он может ошибаться на 1 %, а в диапазоне от -10 до 85 °C на 4 % [2]. На столько же ошибётся и частотомер. В уроке плата меряет собственный сигнал: генератор и измеритель спешат одинаково, поэтому ответ всегда выглядит идеальным. Для измерения чужих сигналов нужен кварц, его подключение разобрано в <a href="../m06/index.html">модуле 06</a>.</p></aside>
 <h2 id="3-vse-nastroyki-vhoda"><span id="b-s6"></span>3. Все настройки входа<a aria-label="Ссылка на раздел" class="hl" href="#3-vse-nastroyki-vhoda">#</a></h2>
-<p class="tcap">Таблица 10.6.2. Поля структуры TIM_IC_InitTypeDef</p>
+<p class="tcap"><b>Таблица 10.6.2.</b> Поля структуры TIM_IC_InitTypeDef</p>
 <div class="tw"><table><thead><tr><th>Поле</th><th>Варианты</th><th>Когда что брать</th></tr></thead><tbody><tr><td>ICPolarity</td><td>RISING, FALLING, BOTHEDGE</td><td>Период: только фронт. Длина импульса: фронт и спад</td></tr><tr><td>ICSelection</td><td>DIRECTTI, INDIRECTTI, TRC</td><td>DIRECT: канал слушает свою ножку. INDIRECT: ножку соседа</td></tr><tr><td>ICPrescaler</td><td>DIV1, DIV2, DIV4, DIV8</td><td>Больше 1, когда фронты идут слишком часто для прерываний</td></tr><tr><td>ICFilter</td><td>0–15</td><td>0 для быстрых сигналов, больше для проводов с помехами</td></tr></tbody></table></div>
-<p><strong>INDIRECTTI</strong> выглядит странно, но очень полезен. Канал 2 может слушать ножку канала 1. Тогда один сигнал попадает сразу в два регистра: один ловит фронты, другой спады.</p>
+<p><strong>INDIRECTTI</strong> выглядит странно, но очень полезен. Канал 2 может слушать ножку канала 1. Тогда один сигнал попадает сразу в два регистра: один ловит фронты, другой спады.</p>
 <h3 id="3-1-raschet-filtra">3.1. Расчёт фильтра<a aria-label="Ссылка на раздел" class="hl" href="#3-1-raschet-filtra">#</a></h3>
-<p>Фильтр 15 проверяет вход с частотой f<sub>DTS</sub> / 32 и ждёт 8 одинаковых проверок подряд. При 84 МГц:</p>
+<p>Фильтр 15 проверяет вход с частотой f<sub>DTS</sub> / 32 и ждёт 8 одинаковых проверок подряд. При 84 МГц:</p>
 <ul><li>
-одна проверка каждые 32 / 84 000 000 = 0,38 мкс;
+одна проверка каждые 32 / 84 000 000 = 0,38 мкс;
 </li><li>
-восемь проверок это 3 мкс.
+восемь проверок это 3 мкс.
 </li></ul>
-<p>Помехи короче 3 мкс исчезнут. Но и полезный импульс короче 3 мкс таймер не увидит. У сигнала 20 кГц с заполнением 10 % импульс длится 5 мкс: ещё пройдёт. У 100 кГц с 10 % длина 1 мкс: пропадёт. В уроке фильтр выключен.</p>
+<p>Помехи короче 3 мкс исчезнут. Но и полезный импульс короче 3 мкс таймер не увидит. У сигнала 20 кГц с заполнением 10 % импульс длится 5 мкс: ещё пройдёт. У 100 кГц с 10 % длина 1 мкс: пропадёт. В уроке фильтр выключен.</p>
 <h2 id="4-tri-sposoba-izmerit-chastotu"><span id="b-s8"></span>4. Три способа измерить частоту<a aria-label="Ссылка на раздел" class="hl" href="#4-tri-sposoba-izmerit-chastotu">#</a></h2>
-<p class="tcap">Таблица 10.6.3. Что выбрать</p>
+<p class="tcap"><b>Таблица 10.6.3.</b> Что выбрать</p>
 <div class="tw"><table><thead><tr><th></th><th>Захват и прерывание</th><th>Режим PWM Input</th><th>Счёт за секунду</th></tr></thead><tbody><tr><td>Пример</td><td>1</td><td>2</td><td>3</td></tr><tr><td>Что даёт</td><td>Период и среднюю частоту</td><td>Период и заполнение</td><td>Только частоту</td></tr><tr><td>Для каких частот</td><td>До десятков килогерц</td><td>До сотен килогерц</td><td>От килогерца до десятков мегагерц</td></tr><tr><td>Нагрузка на процессор</td><td>Прерывание на каждый период</td><td>Нет</td><td>Нет</td></tr><tr><td>Как часто ответ</td><td>Каждый период</td><td>Каждый период</td><td>Раз в секунду</td></tr></tbody></table></div>
-<p>Почему прерывания не подходят для высоких частот? При 1 МГц на один период приходится 84 такта. Вход в прерывание, функции HAL и выход из него занимают больше. Процессор не успеет выйти, как придёт следующий фронт. Главный цикл остановится, программа будет выглядеть зависшей.</p>
-<p>А почему счёт не подходит для низких? За секунду сигнал 50 Гц даёт 50 импульсов. Ошибка в один импульс это уже 2 %.</p>
+<p>Почему прерывания не подходят для высоких частот? При 1 МГц на один период приходится 84 такта. Вход в прерывание, функции HAL и выход из него занимают больше. Процессор не успеет выйти, как придёт следующий фронт. Главный цикл остановится, программа будет выглядеть зависшей.</p>
+<p>А почему счёт не подходит для низких? За секунду сигнал 50 Гц даёт 50 импульсов. Ошибка в один импульс это уже 2 %.</p>
 <h2 id="5-podklyuchenie"><span id="b-s9"></span>5. Подключение<a aria-label="Ссылка на раздел" class="hl" href="#5-podklyuchenie">#</a></h2>
-<figure><img alt="Перемычка от генератора PA6 ко входу PA0" decoding="async" height="465" loading="lazy" src="../img/6761efb3662ba9.webp" style="max-width:min(100%,657px)" width="1219"/><figcaption>Рис. 10.6.3. Перемычка от генератора PA6 ко входу PA0<br/>Источник: схема автора курса</figcaption></figure>
-<p class="tcap">Таблица 10.6.4. Провод</p>
+<figure><img alt="Перемычка от генератора PA6 ко входу PA0" decoding="async" height="465" loading="lazy" src="../img/6761efb3662ba9.webp" style="max-width:min(100%,657px)" width="1219"/><figcaption><b>Рис. 10.6.3.</b> Перемычка от генератора PA6 ко входу PA0<br/>Источник: схема автора курса</figcaption></figure>
+<p class="tcap"><b>Таблица 10.6.4.</b> Провод</p>
 <div class="tw"><table><thead><tr><th>Плата</th><th>Выход ШИМ, PA6</th><th>Вход таймера, PA0</th><th>Где искать</th></tr></thead><tbody><tr><td>NUCLEO-F446RE</td><td>D12, разъём CN5</td><td>A0, разъём CN8</td><td>Разъёмы стоят напротив друг друга</td></tr><tr><td>NUCLEO-G071RB</td><td>D12, разъём CN5</td><td>A0, разъём CN8</td><td>Так же</td></tr><tr><td>NUCLEO-H743ZI2</td><td>D12, CN7, контакт 12</td><td>D32, CN10, контакт 29</td><td>Подписи на плате</td></tr></tbody></table></div>
-<figure id="p-5da952a5"><img alt="NUCLEO-F446RE. Подписи D12 и A0 есть на самой плате" data-kind="jpg" decoding="async" height="600" loading="lazy" src="../img/5da952a5f6d7b2.webp" style="max-width:min(100%,340px)" width="600"/><figcaption>Рис. 10.6.4. NUCLEO-F446RE. Подписи D12 и A0 есть на самой плате<br/>Источник: <a href="https://docs.zephyrproject.org/latest/boards/st/nucleo_f446re/doc/index.html" rel="noopener noreferrer" target="_blank">документация Zephyr Project</a>, Apache-2.0</figcaption></figure>
+<figure><img alt="NUCLEO-F446RE: где D12 и A0. На G071RB они там же" decoding="async" height="891" loading="lazy" src="../img/b015243dea7ffa.webp" style="max-width:min(100%,498px)" width="1167"/><figcaption><b>Рис. 10.6.4.</b> NUCLEO-F446RE: где D12 и A0. На G071RB они там же<br/>Источник: схема автора курса</figcaption></figure>
+<figure id="p-aaadd1f2"><img alt="H743ZI2: где D12 и D32. На снимке такая же плата с чипом H753ZI" data-kind="jpg" decoding="async" height="512" loading="lazy" src="../img/aaadd1f208a5e8.webp" style="max-width:min(100%,702px)" width="1560"/><figcaption><b>Рис. 10.6.5.</b> H743ZI2: где D12 и D32. На снимке такая же плата с чипом H753ZI<br/>Источник: <a href="https://nuttx.apache.org/docs/latest/platforms/arm/stm32h7/boards/nucleo-h753zi/index.html" rel="noopener noreferrer" target="_blank">фото: Peter Barada, документация Apache NuttX</a>, Apache-2.0, добавлены подписи</figcaption></figure>
 <ol><li>
 Отключите USB.
 </li><li>
-Соедините D12 и A0 одним проводом.
+Соедините D12 и A0 одним проводом.
 </li><li>
-Подключите USB и откройте PuTTY на скорости 115200.
+Подключите USB и откройте PuTTY на скорости 115200.
 </li></ol>
-<aside class="co co-warn"><p class="co-t">Осторожно. Чужой сигнал: сначала проверьте напряжение</p><p>На PA0 нельзя подавать больше 3,3 В, пока вы не посмотрели в даташите, что ножка терпит 5 В. Датчик с выходом 5 В подключайте через делитель: 10 кОм от датчика к ножке и 20 кОм от ножки к GND. Из 5 В получится 5 × 20 / 30 = 3,3 В. Обязательно соедините GND датчика и платы.</p></aside>
-<h2 id="6-nastroyka-v-cubemx"><span id="b-s10"></span>6. Настройка в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#6-nastroyka-v-cubemx">#</a></h2>
-<p><strong>Генератор.</strong> Как в уроке 3.5: TIM3, Channel 1, <strong>PWM Generation CH1</strong>, ножка PA6, <strong>Prescaler</strong> 1, <strong>Counter Period</strong> 41999, <strong>Pulse</strong> 21000. Получится 1 кГц.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Чужой сигнал: сначала проверьте напряжение</p><p>На PA0 нельзя подавать больше 3,3 В, пока вы не посмотрели в даташите, что ножка терпит 5 В. Датчик с выходом 5 В подключайте через делитель: 10 кОм от датчика к ножке и 20 кОм от ножки к GND. Из 5 В получится 5 × 20 / 30 = 3,3 В. Обязательно соедините GND датчика и платы.</p></aside>
+<h2 id="6-nastroyka-v-cubemx"><span id="b-s10"></span>6. Настройка в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#6-nastroyka-v-cubemx">#</a></h2>
+<p><strong>Генератор.</strong> Как в уроке <a href="../m03/5.html">3.5</a>: TIM3, Channel 1, <strong>PWM Generation CH1</strong>, ножка PA6, <strong>Prescaler</strong> 1, <strong>Counter Period</strong> 41999, <strong>Pulse</strong> 21000. Получится 1 кГц.</p>
 <p><strong>Пример 1:</strong></p>
 <ol><li>
 <strong>Timers</strong>, затем <strong>TIM2</strong>. <strong>Channel1</strong>: Input Capture direct mode. <strong>Clock Source</strong>: Internal Clock.
@@ -110,10 +112,10 @@
 </li><li>
 Вкладка <strong>NVIC Settings</strong>: включите <strong>TIM2 global interrupt</strong>.
 </li></ol>
-<p><strong>Пример 2:</strong> вместо Channel1 выберите <strong>Combined Channels</strong>: PWM Input on CH1. CubeMX сам настроит оба канала и сброс счётчика.</p>
+<p><strong>Пример 2:</strong> вместо Channel1 выберите <strong>Combined Channels</strong>: PWM Input on CH1. CubeMX сам настроит оба канала и сброс счётчика.</p>
 <p><strong>Пример 3:</strong> <strong>Slave Mode</strong>: External Clock Mode 1, <strong>Trigger Source</strong>: TI1FP1.</p>
-<p>Проверьте, что вход попал на PA0. CubeMX иногда выбирает другую ножку. Чтобы переставить, удерживайте Ctrl и перетащите сигнал.</p>
-<h2 id="7-primer-1-zahvat-i-preryvanie"><span id="b-s11"></span>7. Пример 1: захват и прерывание<a aria-label="Ссылка на раздел" class="hl" href="#7-primer-1-zahvat-i-preryvanie">#</a></h2>
+<p>Проверьте, что вход попал на PA0. CubeMX иногда выбирает другую ножку. Чтобы переставить, удерживайте Ctrl и перетащите сигнал.</p>
+<h2 id="7-primer-1-zahvat-i-preryvanie"><span id="b-s11"></span>7. Пример 1: захват и прерывание<a aria-label="Ссылка на раздел" class="hl" href="#7-primer-1-zahvat-i-preryvanie">#</a></h2>
 <h3 id="7-1-preryvanie">7.1. Прерывание<a aria-label="Ссылка на раздел" class="hl" href="#7-1-preryvanie">#</a></h3>
 <div class="code"><div class="code-h"><span>main.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">HAL_TIM_IC_CaptureCallback</span><span class="y-p">(</span><span class="y-n">TIM_HandleTypeDef</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">htim</span><span class="y-p">)</span>
 <span class="y-p">{</span>
@@ -123,8 +125,8 @@
 <span class="y-w">  </span><span class="y-n">edge</span><span class="y-p">.</span><span class="y-n">time</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-p">;</span>
 <span class="y-w">  </span><span class="y-n">edge</span><span class="y-p">.</span><span class="y-n">count</span><span class="y-o">++</span><span class="y-p">;</span>
 <span class="y-p">}</span></code></pre></div>
-<p>В прерывании только самое нужное: прочитать, вычесть, запомнить. Деление и печать делает главный цикл.</p>
-<p><code>now</code> это не «сейчас», а момент фронта. Даже если прерывание задержалось на 10 мкс, число в регистре не изменилось.</p>
+<p>В прерывании только самое нужное: прочитать, вычесть, запомнить. Деление и печать делает главный цикл.</p>
+<p><code>now</code> это не «сейчас», а момент фронта. Даже если прерывание задержалось на 10 мкс, число в регистре не изменилось.</p>
 <h3 id="7-2-snimok">7.2. Снимок<a aria-label="Ссылка на раздел" class="hl" href="#7-2-snimok">#</a></h3>
 <div class="code"><div class="code-h"><span>main.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">Edge_Get</span><span class="y-p">(</span><span class="y-n">Edge_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">copy</span><span class="y-p">)</span>
 <span class="y-p">{</span>
@@ -132,32 +134,32 @@
 <span class="y-w">  </span><span class="y-o">*</span><span class="y-n">copy</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">edge</span><span class="y-p">;</span>
 <span class="y-w">  </span><span class="y-n">__enable_irq</span><span class="y-p">();</span>
 <span class="y-p">}</span></code></pre></div>
-<p>В структуре три числа. Если прерывание придёт посреди копирования, часть чисел окажется от старого фронта, часть от нового. Поэтому на время копирования прерывания запрещены. Это доли микросекунды. Захват за это время не пропадёт: он ждёт в регистре.</p>
+<p>В структуре три числа. Если прерывание придёт посреди копирования, часть чисел окажется от старого фронта, часть от нового. Поэтому на время копирования прерывания запрещены. Это доли микросекунды. Захват за это время не пропадёт: он ждёт в регистре.</p>
 <h3 id="7-3-srednyaya-chastota">7.3. Средняя частота<a aria-label="Ссылка на раздел" class="hl" href="#7-3-srednyaya-chastota">#</a></h3>
 <div class="code"><div class="code-h"><span>main.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">      </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">ticks</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">last</span><span class="y-p">.</span><span class="y-n">time</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">first</span><span class="y-p">.</span><span class="y-n">time</span><span class="y-p">;</span>
 <span class="y-w">      </span><span class="y-kt">uint64_t</span><span class="y-w"> </span><span class="y-n">centi</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint64_t</span><span class="y-p">)</span><span class="y-n">Timer_Clock</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-mi">100U</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">n</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-n">ticks</span><span class="y-p">;</span></code></pre></div>
-<p>Программа делает два снимка с паузой 500 мс. <code>n</code> это число периодов между ними, <code>ticks</code> это точное время в тактах от первого фронта до последнего. Обратите внимание: сама пауза в расчёт не входит. Она может быть неточной, а результат останется верным.</p>
-<p><code>uint64_t</code> здесь обязателен. 84 000 000 × 100 = 8,4 миллиарда, в 32 бита это не поместится.</p>
+<p>Программа делает два снимка с паузой 500 мс. <code>n</code> это число периодов между ними, <code>ticks</code> это точное время в тактах от первого фронта до последнего. Обратите внимание: сама пауза в расчёт не входит. Она может быть неточной, а результат останется верным.</p>
+<p><code>uint64_t</code> здесь обязателен. 84 000 000 × 100 = 8,4 миллиарда, в 32 бита это не поместится.</p>
 <h3 id="7-4-chto-dolzhno-poluchitsya">7.4. Что должно получиться<a aria-label="Ссылка на раздел" class="hl" href="#7-4-chto-dolzhno-poluchitsya">#</a></h3>
-<p>Клавиши 1, 2, 3 и 4 включают 50 Гц, 1 кГц, 20 кГц и 100 кГц.</p>
-<div class="code out"><div class="code-h"><span>Вывод в терминале (симулятор, F446RE)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Генератор: 1000 Гц, заполнение 50 %
+<p>Клавиши 1, 2, 3 и 4 включают 50 Гц, 1 кГц, 20 кГц и 100 кГц.</p>
+<div class="code out"><div class="code-h"><span>Вывод в терминале (симулятор, F446RE)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Генератор: 1000 Гц, заполнение 50 %
 Период 84000 тактов, частота 1000.00 Гц, фронтов 501
 Генератор: 50 Гц, заполнение 25 %
 Период 1679990 тактов, частота 50.00 Гц, фронтов 25
 Генератор: 20000 Гц, заполнение 10 %
 Период 4200 тактов, частота 20000.00 Гц, фронтов 10020</code></pre></div>
-<p>Выньте провод: появится строка «Сигнала нет». Ножка подтянута к нулю, поэтому случайных фронтов не будет.</p>
-<h2 id="8-primer-2-chastota-i-zapolnenie-bez-preryvaniy"><span id="b-s16"></span>8. Пример 2: частота и заполнение без прерываний<a aria-label="Ссылка на раздел" class="hl" href="#8-primer-2-chastota-i-zapolnenie-bez-preryvaniy">#</a></h2>
-<figure><img alt="Фронт записывает период и обнуляет счётчик, спад записывает длину импульса" decoding="async" height="715" loading="lazy" src="../img/474d45c6e36394.webp" style="max-width:min(100%,702px)" width="1667"/><figcaption>Рис. 10.6.5. Фронт записывает период и обнуляет счётчик, спад записывает длину импульса<br/>Источник: схема автора курса</figcaption></figure>
+<p>Выньте провод: появится строка «Сигнала нет». Ножка подтянута к нулю, поэтому случайных фронтов не будет.</p>
+<h2 id="8-primer-2-chastota-i-zapolnenie-bez-preryvaniy"><span id="b-s16"></span>8. Пример 2: частота и заполнение без прерываний<a aria-label="Ссылка на раздел" class="hl" href="#8-primer-2-chastota-i-zapolnenie-bez-preryvaniy">#</a></h2>
+<figure><img alt="Фронт записывает период и обнуляет счётчик, спад записывает длину импульса" decoding="async" height="715" loading="lazy" src="../img/474d45c6e36394.webp" style="max-width:min(100%,702px)" width="1667"/><figcaption><b>Рис. 10.6.6.</b> Фронт записывает период и обнуляет счётчик, спад записывает длину импульса<br/>Источник: схема автора курса</figcaption></figure>
 <p>Здесь работают оба канала на одной ножке PA0.</p>
 <ul><li>
-<strong>Канал 1</strong> ловит фронты. В CCR1 попадает период.
+<strong>Канал 1</strong> ловит фронты. В CCR1 попадает период.
 </li><li>
-<strong>Канал 2</strong> ловит спады. В CCR2 попадает длина импульса.
+<strong>Канал 2</strong> ловит спады. В CCR2 попадает длина импульса.
 </li><li>
 <strong>Фронт обнуляет счётчик.</strong> Поэтому вычитать ничего не надо.
 </li></ul>
-<div class="code"><div class="code-h"><span>main.c: второй канал и сброс счётчика</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-n">ic</span><span class="y-p">.</span><span class="y-n">ICPolarity</span><span class="y-w">  </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">TIM_ICPOLARITY_FALLING</span><span class="y-p">;</span>
+<div class="code"><div class="code-h"><span>main.c: второй канал и сброс счётчика</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-n">ic</span><span class="y-p">.</span><span class="y-n">ICPolarity</span><span class="y-w">  </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">TIM_ICPOLARITY_FALLING</span><span class="y-p">;</span>
 <span class="y-w">  </span><span class="y-n">ic</span><span class="y-p">.</span><span class="y-n">ICSelection</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">TIM_ICSELECTION_INDIRECTTI</span><span class="y-p">;</span>
 <span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">HAL_TIM_IC_ConfigChannel</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">htim2</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">ic</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">TIM_CHANNEL_2</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">HAL_OK</span><span class="y-p">)</span>
 <span class="y-w">  </span><span class="y-p">{</span>
@@ -167,80 +169,70 @@
 <span class="y-w">  </span><span class="y-n">slave</span><span class="y-p">.</span><span class="y-n">SlaveMode</span><span class="y-w">       </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">TIM_SLAVEMODE_RESET</span><span class="y-p">;</span><span class="y-w">    </span><span class="y-cm">/* фронт обнуляет счётчик */</span>
 <span class="y-w">  </span><span class="y-n">slave</span><span class="y-p">.</span><span class="y-n">InputTrigger</span><span class="y-w">    </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">TIM_TS_TI1FP1</span><span class="y-p">;</span>
 <span class="y-w">  </span><span class="y-n">slave</span><span class="y-p">.</span><span class="y-n">TriggerPolarity</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">TIM_INPUTCHANNELPOLARITY_RISING</span><span class="y-p">;</span></code></pre></div>
-<p><strong>Slave mode</strong> значит, что таймером управляет сигнал. Reset это один из вариантов: сигнал возвращает счётчик в ноль.</p>
-<p>Расчёт для 20 кГц с заполнением 10 %:</p>
+<p><strong>Slave mode</strong> значит, что таймером управляет сигнал. Reset это один из вариантов: сигнал возвращает счётчик в ноль.</p>
+<p>Расчёт для 20 кГц с заполнением 10 %:</p>
 <ul><li>
-CCR1 = 4200, частота 84 000 000 / 4200 = 20 000 Гц;
+CCR1 = 4200, частота 84 000 000 / 4200 = 20 000 Гц;
 </li><li>
-CCR2 = 420, импульс 420 / 84 000 000 = 5 мкс;
+CCR2 = 420, импульс 420 / 84 000 000 = 5 мкс;
 </li><li>
-заполнение 420 / 4200 = 10 %.
+заполнение 420 / 4200 = 10 %.
 </li></ul>
-<div class="code out"><div class="code-h"><span>Вывод в терминале (симулятор, F446RE)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Генератор: 50 Гц, заполнение 25 %
+<div class="code out"><div class="code-h"><span>Вывод в терминале (симулятор, F446RE)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Генератор: 50 Гц, заполнение 25 %
 Частота 50 Гц, импульс 4999738 нс, заполнение 25 %
 Генератор: 20000 Гц, заполнение 10 %
 Частота 20000 Гц, импульс 5000 нс, заполнение 10 %</code></pre></div>
-<p>На плате сброс счётчика происходит на пару тактов позже фронта. Поэтому числа в CCR могут быть чуть меньше настоящих. Для 20 кГц это около 0,05 %. Для точной частоты берите пример 1, для заполнения этот.</p>
-<aside class="co co-note"><p class="co-t">К сведению. Почему сигнал с заполнением 0 % или 100 % не виден</p><p>У такого сигнала нет фронтов, он всегда 0 или всегда 1. Программа напишет «Сигнала нет». Отличить одно от другого можно, прочитав ножку через <code>HAL_GPIO_ReadPin()</code>.</p></aside>
+<p>На плате сброс счётчика происходит на пару тактов позже фронта. Поэтому числа в CCR могут быть чуть меньше настоящих. Для 20 кГц это около 0,05 %. Для точной частоты берите пример 1, для заполнения этот.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Почему сигнал с заполнением 0 % или 100 % не виден</p><p>У такого сигнала нет фронтов, он всегда 0 или всегда 1. Программа напишет «Сигнала нет». Отличить одно от другого можно, прочитав ножку через <code>HAL_GPIO_ReadPin()</code>.</p></aside>
 <h2 id="9-primer-3-schet-impulsov"><span id="b-s17"></span>9. Пример 3: счёт импульсов<a aria-label="Ссылка на раздел" class="hl" href="#9-primer-3-schet-impulsov">#</a></h2>
 <div class="code"><div class="code-h"><span>main.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-n">slave</span><span class="y-p">.</span><span class="y-n">SlaveMode</span><span class="y-w">       </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">TIM_SLAVEMODE_EXTERNAL1</span><span class="y-p">;</span><span class="y-w">    </span><span class="y-cm">/* считаем импульсы на PA0 */</span>
 <span class="y-w">  </span><span class="y-n">slave</span><span class="y-p">.</span><span class="y-n">InputTrigger</span><span class="y-w">    </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">TIM_TS_TI1FP1</span><span class="y-p">;</span>
 <span class="y-w">  </span><span class="y-n">slave</span><span class="y-p">.</span><span class="y-n">TriggerPolarity</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">TIM_INPUTCHANNELPOLARITY_RISING</span><span class="y-p">;</span></code></pre></div>
-<p>Теперь таймер не считает свои такты. Каждый импульс на PA0 прибавляет к счётчику единицу. Программа раз в секунду смотрит, на сколько он вырос. Это и есть частота в герцах.</p>
-<p>Клавиша 5 включает 1 МГц.</p>
-<div class="code out"><div class="code-h"><span>Вывод в терминале (симулятор, F446RE)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Генератор: 1000000 Гц, заполнение 50 %
+<p>Теперь таймер не считает свои такты. Каждый импульс на PA0 прибавляет к счётчику единицу. Программа раз в секунду смотрит, на сколько он вырос. Это и есть частота в герцах.</p>
+<p>Клавиша 5 включает 1 МГц.</p>
+<div class="code out"><div class="code-h"><span>Вывод в терминале (симулятор, F446RE)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>Генератор: 1000000 Гц, заполнение 50 %
 За секунду 999877 импульсов
 За секунду 999989 импульсов</code></pre></div>
-<p>Первое число меньше: на границе секунды генератор ещё переключался. Дальше ошибка около 10 импульсов. Она появляется потому, что конец секунды ловит программа, а не железо. Точнее будет, если второй таймер сам открывает и закрывает счёт. Для этого есть режим <strong>Gated</strong>.</p>
-<p>Предел по даташиту для входов CH1–CH4 равен половине частоты таймера [2, таблица 60]. При 84 МГц это 42 МГц. По длинному проводу такая частота не пройдёт. На обычных проводах для макета рассчитывайте на несколько мегагерц.</p>
+<p>Первое число меньше: на границе секунды генератор ещё переключался. Дальше ошибка около 10 импульсов. Она появляется потому, что конец секунды ловит программа, а не железо. Точнее будет, если второй таймер сам открывает и закрывает счёт. Для этого есть режим <strong>Gated</strong>.</p>
+<p>Предел по даташиту для входов CH1–CH4 равен половине частоты таймера [2, таблица 60]. При 84 МГц это 42 МГц. По длинному проводу такая частота не пройдёт. На обычных проводах для макета рассчитывайте на несколько мегагерц.</p>
 <h2 id="10-primer-4-izmeryaem-lsi"><span id="b-s18"></span>10. Пример 4: измеряем LSI<a aria-label="Ссылка на раздел" class="hl" href="#10-primer-4-izmeryaem-lsi">#</a></h2>
-<p>В уроке <a href="../m10/2.html">10.2</a> сторожевой таймер работал от LSI. По даташиту у F446 его частота может быть от 17 до 47 кГц. А какая она у вашего чипа? Провод для этого не нужен: внутри чипа есть переключатель, который подаёт LSI прямо на вход таймера.</p>
+<p>В уроке <a href="../m10/2.html">10.2</a> сторожевой таймер работал от LSI. По даташиту у F446 его частота может быть от 17 до 47 кГц. А какая она у вашего чипа? Провод для этого не нужен: внутри чипа есть переключатель, который подаёт LSI прямо на вход таймера.</p>
 <div class="code"><div class="code-h"><span>main.c, ветка F446RE</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-n">HAL_TIMEx_RemapConfig</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">htim</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">TIM_TIM5_LSI</span><span class="y-p">);</span></code></pre></div>
-<p>У F446 это вход 4 таймера TIM5. У G071 и H743 вход 1 таймера TIM16, и функция другая: <code>HAL_TIMEx_TISelection()</code>.</p>
-<p>Делитель входа стоит на 8. Захват идёт раз в 8 периодов LSI. Посчитаем: 8 / 32 000 = 0,25 мс, это 21 000 тактов. Число помещается в 16 бит, а программа успевает забирать результат без прерываний. Сто захватов усредняются.</p>
-<div class="code out"><div class="code-h"><span>Вывод в терминале (в симуляторе LSI задан 30 000 Гц)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>LSI: 29999 Гц, срок IWDG из урока 10.2: 2133 мс</code></pre></div>
-<p>Срок считается так: 64 × 1000 / 30 000 = 2,133 с. Теперь можно подобрать Reload под свой чип. Но помните: LSI меняется с температурой.</p>
+<p>У F446 это вход 4 таймера TIM5. У G071 и H743 вход 1 таймера TIM16, и функция другая: <code>HAL_TIMEx_TISelection()</code>.</p>
+<p>Делитель входа стоит на 8. Захват идёт раз в 8 периодов LSI. Посчитаем: 8 / 32 000 = 0,25 мс, это 21 000 тактов. Число помещается в 16 бит, а программа успевает забирать результат без прерываний. Сто захватов усредняются.</p>
+<div class="code out"><div class="code-h"><span>Вывод в терминале (в симуляторе LSI задан 30 000 Гц)</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>LSI: 29999 Гц, срок IWDG из урока 10.2: 2133 мс</code></pre></div>
+<p>Срок считается так: 64 × 1000 / 30 000 = 2,133 с. Теперь можно подобрать Reload под свой чип. Но помните: LSI меняется с температурой.</p>
 <h2 id="11-chto-menyaetsya-na-drugih-platah"><span id="b-s19"></span>11. Что меняется на других платах<a aria-label="Ссылка на раздел" class="hl" href="#11-chto-menyaetsya-na-drugih-platah">#</a></h2>
-<p class="tcap">Таблица 10.6.5. Отличия</p>
-<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Частота TIM2 и TIM3</td><td>84 МГц</td><td>64 МГц</td><td>200 МГц</td></tr><tr><td>Полный круг TIM2</td><td>51 с</td><td>67 с</td><td>21 с</td></tr><tr><td>Функция ножки PA0</td><td>AF1</td><td>AF2</td><td>AF1</td></tr><tr><td>Функция ножки PA6</td><td>AF2</td><td>AF1</td><td>AF2</td></tr><tr><td>LSI внутри чипа</td><td>TIM5, канал 4</td><td>TIM16, канал 1</td><td>TIM16, канал 1</td></tr><tr><td>32-битные таймеры</td><td>TIM2, TIM5</td><td>TIM2</td><td>TIM2, TIM5</td></tr></tbody></table></div>
-<p>Частоту таймера программа узнаёт сама в функции <code>Timer_Clock()</code>. У F446 и H743 шина APB1 делится на 2, и тогда таймер получает удвоенную частоту шины. У G071 деления нет.</p>
+<p class="tcap"><b>Таблица 10.6.5.</b> Отличия</p>
+<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Частота TIM2 и TIM3</td><td>84 МГц</td><td>64 МГц</td><td>200 МГц</td></tr><tr><td>Полный круг TIM2</td><td>51 с</td><td>67 с</td><td>21 с</td></tr><tr><td>Функция ножки PA0</td><td>AF1</td><td>AF2</td><td>AF1</td></tr><tr><td>Функция ножки PA6</td><td>AF2</td><td>AF1</td><td>AF2</td></tr><tr><td>LSI внутри чипа</td><td>TIM5, канал 4</td><td>TIM16, канал 1</td><td>TIM16, канал 1</td></tr><tr><td>32-битные таймеры</td><td>TIM2, TIM5</td><td>TIM2</td><td>TIM2, TIM5</td></tr></tbody></table></div>
+<p>Частоту таймера программа узнаёт сама в функции <code>Timer_Clock()</code>. У F446 и H743 шина APB1 делится на 2, и тогда таймер получает удвоенную частоту шины. У G071 деления нет.</p>
 <h2 id="12-funkcii-hal"><span id="b-s20"></span>12. Функции HAL<a aria-label="Ссылка на раздел" class="hl" href="#12-funkcii-hal">#</a></h2>
-<p class="tcap">Таблица 10.6.6. Захват</p>
+<p class="tcap"><b>Таблица 10.6.6.</b> Захват</p>
 <div class="tw"><table><thead><tr><th>Функция</th><th>Что делает</th></tr></thead><tbody><tr><td><code>HAL_TIM_IC_Init()</code></td><td>Готовит таймер к захвату</td></tr><tr><td><code>HAL_TIM_IC_ConfigChannel()</code></td><td>Настройки одного канала</td></tr><tr><td><code>HAL_TIM_IC_Start()</code></td><td>Захват без прерываний</td></tr><tr><td><code>HAL_TIM_IC_Start_IT()</code></td><td>Прерывание на каждый захват</td></tr><tr><td><code>HAL_TIM_IC_Start_DMA()</code></td><td>Каждый захват уходит в массив. Так записывают команды пульта</td></tr><tr><td><code>HAL_TIM_ReadCapturedValue()</code></td><td>Читает CCR</td></tr><tr><td><code>HAL_TIM_SlaveConfigSynchro()</code></td><td>Таймером управляет сигнал: Reset, Gated, Trigger, External</td></tr><tr><td><code>__HAL_TIM_SET_CAPTUREPOLARITY()</code></td><td>Поменять фронт на спад на ходу</td></tr><tr><td><code>HAL_TIMEx_RemapConfig()</code>, <code>HAL_TIMEx_TISelection()</code></td><td>Подключить внутренний сигнал</td></tr></tbody></table></div>
-<p><strong>Overcapture.</strong> Если второй фронт пришёл, пока первый не прочитан, старое число пропадает, и ставится флаг <code>TIM_FLAG_CC1OF</code>. По нему видно, что программа не успевает.</p>
+<p><strong>Overcapture.</strong> Если второй фронт пришёл, пока первый не прочитан, старое число пропадает, и ставится флаг <code>TIM_FLAG_CC1OF</code>. По нему видно, что программа не успевает.</p>
 <h2 id="13-chastye-oshibki"><span id="b-s21"></span>13. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#13-chastye-oshibki">#</a></h2>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Частота вдвое больше или меньше</p><p>Перепутана частота таймера. Она не равна PCLK1, если шина APB1 делится. Смотрите строку <strong>APB1 Timer clocks</strong> в Clock Configuration.</p></aside>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Время взято в прерывании через HAL_GetTick()</p><p>Тогда захват не нужен вообще, а точность 1 мс. Время фронта лежит в CCR.</p></aside>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Разность записана в int или float</p><p>Вычитание по кругу работает только для беззнаковых чисел той же ширины. Для 16-битного таймера: <code>uint16_t d = (uint16_t)(now - old);</code>.</p></aside>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Печать внутри прерывания</p><p>Строка из 50 символов на скорости 115200 идёт 4 мс. За это время при 20 кГц придёт 80 фронтов, и все они пропадут.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Частота вдвое больше или меньше</p><p>Перепутана частота таймера. Она не равна PCLK1, если шина APB1 делится. Смотрите строку <strong>APB1 Timer clocks</strong> в Clock Configuration.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Время взято в прерывании через HAL_GetTick()</p><p>Тогда захват не нужен вообще, а точность 1 мс. Время фронта лежит в CCR.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Разность записана в int или float</p><p>Вычитание по кругу работает только для беззнаковых чисел той же ширины. Для 16-битного таймера: <code>uint16_t d = (uint16_t)(now - old);</code>.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Печать внутри прерывания</p><p>Строка из 50 символов на скорости 115200 идёт 4 мс. За это время при 20 кГц придёт 80 фронтов, и все они пропадут.</p></aside>
 <h2 id="14-ne-rabotaet-chto-proverit"><span id="b-s22"></span>14. Не работает: что проверить<a aria-label="Ссылка на раздел" class="hl" href="#14-ne-rabotaet-chto-proverit">#</a></h2>
-<p class="tcap">Таблица 10.6.7. Поиск причины</p>
-<div class="tw"><table><thead><tr><th>Что видно</th><th>Вероятная причина</th><th>Как проверить</th></tr></thead><tbody><tr><td>Всегда «Сигнала нет»</td><td>Провод или функция ножки</td><td>Выньте провод из D12 и коснитесь им 3V3 три раза подряд: должна появиться строка с фронтами</td></tr><tr><td>Генератор молчит</td><td>Не запущен TIM3</td><td>Мультиметр на D12: при 50 % будет около 1,65 В</td></tr><tr><td>Число фронтов растёт без провода</td><td>Вход висит в воздухе</td><td>Нужна подтяжка <code>GPIO_PULLDOWN</code></td></tr><tr><td>Частота прыгает</td><td>Помехи или нет общего GND</td><td>Включите фильтр, начните с 4; укоротите провод</td></tr><tr><td>Программа замирает на высокой частоте</td><td>Прерывания идут подряд</td><td>Перейдите на пример 2 или 3</td></tr><tr><td>Частота стабильно не та на 1–2 %</td><td>Неточный HSI</td><td>Сравните с другим прибором; нужен кварц</td></tr><tr><td>CCR2 всегда 0</td><td>Второй канал не слушает первую ножку</td><td>Должно быть <code>INDIRECTTI</code>, запущены оба канала</td></tr></tbody></table></div>
+<p class="tcap"><b>Таблица 10.6.7.</b> Поиск причины</p>
+<div class="tw"><table><thead><tr><th>Что видно</th><th>Вероятная причина</th><th>Как проверить</th></tr></thead><tbody><tr><td>Всегда «Сигнала нет»</td><td>Провод или функция ножки</td><td>Выньте провод из D12 и коснитесь им 3V3 три раза подряд: должна появиться строка с фронтами</td></tr><tr><td>Генератор молчит</td><td>Не запущен TIM3</td><td>Мультиметр на D12: при 50 % будет около 1,65 В</td></tr><tr><td>Число фронтов растёт без провода</td><td>Вход висит в воздухе</td><td>Нужна подтяжка <code>GPIO_PULLDOWN</code></td></tr><tr><td>Частота прыгает</td><td>Помехи или нет общего GND</td><td>Включите фильтр, начните с 4; укоротите провод</td></tr><tr><td>Программа замирает на высокой частоте</td><td>Прерывания идут подряд</td><td>Перейдите на пример 2 или 3</td></tr><tr><td>Частота стабильно не та на 1–2 %</td><td>Неточный HSI</td><td>Сравните с другим прибором; нужен кварц</td></tr><tr><td>CCR2 всегда 0</td><td>Второй канал не слушает первую ножку</td><td>Должно быть <code>INDIRECTTI</code>, запущены оба канала</td></tr></tbody></table></div>
 <h2 id="15-zadaniya"><span id="b-s23"></span>15. Задания<a aria-label="Ссылка на раздел" class="hl" href="#15-zadaniya">#</a></h2>
-<aside class="co co-task"><p class="co-t">Задание. Задание 1</p><p>Измерьте, сколько времени вы держите синюю кнопку. Соедините проводом PC13 и PA0. Кнопка нажата: на ножке 0.</p></aside>
-<aside class="co co-task"><p class="co-t">Задание. Задание 2</p><p>Сделайте индикатор оборотов вентилятора: датчик даёт 2 импульса на оборот.</p></aside>
-<details class="answer"><summary>Ответ. Подсказки</summary><div><ol><li>
-В примере 2 поменяйте фронты местами: канал 1 ловит спад, канал 2 фронт, а сброс идёт по спаду. Тогда CCR2 это время нажатия. На H743ZI2 кнопка при нажатии даёт 1, менять ничего не надо.
-</li><li>
-Обороты в минуту = частота × 60 / 2. Выход датчика вентилятора замыкается на землю, поэтому нужна подтяжка к 3,3 В, а не к 5 или 12 В.
-</li></ol></div></details>
-<aside class="co co-check"><p class="co-t">Проверьте себя. Проверьте себя</p><ol><li>
+<aside class="co co-task"><p class="co-t">Задание 1</p><p>Измерьте, сколько времени вы держите синюю кнопку. Соедините проводом PC13 и PA0. Кнопка нажата: на ножке 0.</p><details class="qa"><summary>Показать решение</summary><div>В примере 2 поменяйте фронты местами: канал 1 ловит спад, канал 2 фронт, а сброс идёт по спаду. Тогда CCR2 это время нажатия. На H743ZI2 кнопка при нажатии даёт 1, менять ничего не надо.</div></details></aside>
+<aside class="co co-task"><p class="co-t">Задание 2</p><p>Сделайте индикатор оборотов вентилятора: датчик даёт 2 импульса на оборот.</p><details class="qa"><summary>Показать решение</summary><div>Обороты в минуту = частота × 60 / 2. Выход датчика вентилятора замыкается на землю, поэтому нужна подтяжка к 3,3 В, а не к 5 или 12 В.</div></details></aside>
+
+<aside class="co co-check"><p class="co-t">Проверьте себя</p><div class="qz" data-q="m10/6-1" data-t="self" data-v="8c9474"><ol><li class="q">
 Первый фронт при CNT = 65 500, второй при CNT = 100, таймер 16-битный. Сколько тактов прошло?
-</li><li>
-Почему пауза 500 мс в примере 1 не влияет на точность?
-</li><li>
-Какой способ взять для сигнала 5 Гц? А для 8 МГц?
-</li></ol></aside>
-<details class="answer"><summary>Ответ. Ответы на вопросы</summary><div><ol><li>
-36 тактов до конца круга и ещё 100, вместе 136.
-</li><li>
-Время считается между фронтами по захвату, а не по длине паузы.
-</li><li>
-Для 5 Гц захват, пример 1. Для 8 МГц счёт импульсов, пример 3.
-</li></ol></div></details>
+<details class="qa"><summary>Показать ответ</summary><div>36 тактов до конца круга и ещё 100, вместе 136.</div></details></li><li class="q">
+Почему пауза 500 мс в примере 1 не влияет на точность?
+<details class="qa"><summary>Показать ответ</summary><div>Время считается между фронтами по захвату, а не по длине паузы.</div></details></li><li class="q">
+Какой способ взять для сигнала 5 Гц? А для 8 МГц?
+<details class="qa"><summary>Показать ответ</summary><div>Для 5 Гц захват, пример 1. Для 8 МГц счёт импульсов, пример 3.</div></details></li></ol></div></aside>
+
 <h2 id="16-istochniki"><span id="b-s24"></span>16. Источники<a aria-label="Ссылка на раздел" class="hl" href="#16-istochniki">#</a></h2>
 <ol><li>
-ST, RM0390, справочное руководство STM32F446, глава 17: разделы 17.3.5 «Input capture mode» и 17.3.6 «PWM input mode». <a href="https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">st.com</a>
+ST, RM0390, справочное руководство STM32F446, глава 17: разделы 17.3.5 «Input capture mode» и 17.3.6 «PWM input mode». <a href="https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">st.com</a>
 </li><li>
 ST, даташит STM32F446xC/E: таблица 60 «TIMx characteristics», точность HSI. <a href="https://www.st.com/resource/en/datasheet/stm32f446re.pdf" rel="noopener noreferrer" target="_blank">st.com</a>
 </li><li>
@@ -256,6 +248,6 @@ ST, AN4776 «General-purpose timer cookbook for STM32 microcontrollers». <a hre
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?8f72f9eb"></script>
+<script src="../assets/site.js?7bdd9964"></script>
 </body>
 </html>

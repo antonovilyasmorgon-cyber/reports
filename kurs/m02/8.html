@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.8 Версии, релизы и поиск виновного коммита · KURS</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?7bdd9964">
+<link rel="stylesheet" href="../assets/web.css?7bdd9964">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="2.8 Версии, релизы и поиск виновного коммита">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html"><i></i>KURS</a>
+<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../road.html">Маршрут</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">02 Git и GitHub</a><p>Уровень 1: основы</p><ol><li data-l="m02/1.html"><a href="../m02/1.html"><span>2.1</span>Git с нуля: установка и первый коммит</a></li><li data-l="m02/2.html"><a href="../m02/2.html"><span>2.2</span>История и отмена изменений</a></li><li data-l="m02/3.html"><a href="../m02/3.html"><span>2.3</span>GitHub: свой репозиторий, push и pull</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m02/4.html"><a href="../m02/4.html"><span>2.4</span>Ветки, слияние и конфликты</a></li><li data-l="m02/5.html"><a href="../m02/5.html"><span>2.5</span>Pull request и ревью</a></li><li data-l="m02/6.html"><a href="../m02/6.html"><span>2.6</span>Issues, метки, доска Projects</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m02/7.html"><a href="../m02/7.html"><span>2.7</span>GitHub Actions: сборка и проверка на сервере</a></li><li data-l="m02/8.html"><a href="../m02/8.html" aria-current="page"><span>2.8</span>Версии, релизы и поиск виновного коммита</a></li><li class="soon"><div><span>2.9</span>Фишки GitHub и чтение чужих STM32-проектов</div></li><li class="soon"><div><span>2.10</span>Git для электроники: платы Altium и KiCad в репозитории</div></li><li class="soon"><div><span>2.11</span>Git изнутри, хуки, подпись коммитов</div></li><li class="soon"><div><span>2.12</span>Git на работе: сервер компании, два аккаунта, спасение репозитория</div></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><div class="crumb"><a href="index.html">Git и GitHub</a><span>2.8</span><span class="lv" title="Уровень 3: продвинутый"><span class="vh">Уровень 3</span><i class="on"></i><i class="on"></i><i class="on"></i></span><span>чтение 70 мин</span><span>практика 3–4 ч</span><span class="nob">без платы</span><details class="rd"><summary aria-label="Размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>Версии, релизы и поиск виновного коммита</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Уроки <a href="../m02/4.html">2.4</a>–<a href="../m02/7.html">2.7</a>: ветки, pull request, задачи, Actions</dd></div><div><dt>Чему вы научитесь</dt><dd>Давать прошивке номер версии и выпускать её для других. Находить коммит, который всё сломал. Подключать к проекту чужую библиотеку</dd></div><div><dt>Что будет готово</dt><dd>Кнопка исправлена. Прошивка сама называет свою версию. На GitHub лежит релиз 1.0.0 с файлами для трёх плат</dd></div><div><dt>Что понадобится</dt><dd>Проект <code>D:\STM32\blink_f446</code> из урока <a href="../m02/7.html">2.7</a> на GitHub. Плата не нужна. С платой увидите результат вживую</dd></div><div><dt>Практика</dt><dd>3–4 часа, удобно за два вечера: разделы 1–6 и остальное</dd></div><div><dt>Как читать</dt><dd>Главное – разделы 1–6, 8 и 11. Остальные можно отложить</dd></div></dl><div class="fls"><a class="bt" href="../files/kurs-02-practice.zip" download>Скачать файлы модуля 02</a><small>ZIP, 5,7 МБ</small><p>К этому уроку: Папка курса <code>02_GitHub\practice</code>: <code>checkpoints\glava_07.bundle</code> – проект на начало урока, <code>glava_08.bundle</code> – на конец, <code>patches\glava_08_1…5</code> – готовые правки, <code>bisect</code> – скрипты для разделов 7 и 14. <span>Один архив на весь модуль. Распакуйте его в папку KURS на диске D, тогда команды из уроков сработают без правки.</span></p></div></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-zachem-proshivke-nomer">1. Зачем прошивке номер</a></li><li class="l2"><a href="#kak-vybirayut-nomer">Как выбирают номер</a></li><li class="l1"><a href="#2-metki-imya-dlya-kommita">2. Метки: имя для коммита</a></li><li class="l2"><a href="#chto-teper-mozhno">Что теперь можно</a></li><li class="l1"><a href="#3-pervyy-reliz">3. Первый релиз</a></li><li class="l1"><a href="#4-proshivka-sama-govorit-kto-ona">4. Прошивка сама говорит, кто она</a></li><li class="l2"><a href="#komanda-git-describe">Команда git describe</a></li><li class="l2"><a href="#kak-stroka-popadaet-v-proshivku">Как строка попадает в прошивку</a></li><li class="l2"><a href="#ne-zabyt-pro-server">Не забыть про сервер</a></li><li class="l2"><a href="#tak-delayut-v-nastoyaschih-proektah">Так делают в настоящих проектах</a></li><li class="l1"><a href="#5-v-kakom-kommite-slomali-knopku">5. В каком коммите сломали кнопку</a></li><li class="l2"><a href="#poisk">Поиск</a></li><li class="l2"><a href="#chitaem-vinovnika">Читаем виновника</a></li><li class="l2"><a href="#esli-chto-to-poshlo-ne-tak">Если что-то пошло не так</a></li><li class="l1"><a href="#6-ispravlyaem-knopku">6. Исправляем кнопку</a></li><li class="l2"><a href="#chtoby-takoe-ne-povtorilos">Чтобы такое не повторилось</a></li><li class="l1"><a href="#7-pust-ischet-kompyuter-mozhno-pozzhe">7. Пусть ищет компьютер (можно позже)</a></li><li class="l2"><a href="#sobiraet-kompyuter-smotrite-vy">Собирает компьютер, смотрите вы</a></li><li class="l2"><a href="#bez-platy-simulyator">Без платы: симулятор</a></li><li class="l1"><a href="#8-reliz-po-metke">8. Релиз по метке</a></li><li class="l2"><a href="#zhurnal-izmeneniy">Журнал изменений</a></li><li class="l2"><a href="#novyy-job">Новый job</a></li><li class="l2"><a href="#snachala-kandidat">Сначала кандидат</a></li><li class="l2"><a href="#dva-poleznyh-dobavleniya">Два полезных добавления</a></li><li class="l1"><a href="#9-ispravit-staruyu-versiyu-mozhno-pozzhe">9. Исправить старую версию (можно позже)</a></li><li class="l1"><a href="#10-poryadki-s-vetkami-mozhno-pozzhe">10. Порядки с ветками (можно позже)</a></li><li class="l1"><a href="#11-pustaya-papka-v-chuzhom-proekte">11. Пустая папка в чужом проекте</a></li><li class="l1"><a href="#12-biblioteka-cherez-submodule-mozhno-pozzhe">12. Библиотека через submodule (можно позже)</a></li><li class="l2"><a href="#chto-uvidit-kollega">Что увидит коллега</a></li><li class="l2"><a href="#novaya-versiya-biblioteki">Новая версия библиотеки</a></li><li class="l1"><a href="#13-submodule-subtree-ili-kopiya-mozhno-pozzhe">13. Submodule, subtree или копия (можно позже)</a></li><li class="l1"><a href="#14-zadanie">14. Задание</a></li><li class="l1"><a href="#15-chastye-oshibki">15. Частые ошибки</a></li><li class="l1"><a href="#16-proverte-sebya">16. Проверьте себя</a></li><li class="l1"><a href="#17-istochniki">17. Источники</a></li></ol></details>
+<aside class="co co-note"><p><strong>Нет проекта из урока <a href="../m02/7.html">2.7</a> или часть урока пропущена?</strong> Возьмите готовый, с историей. Правки этого урока рассчитаны на него:</p>
+<p><code>git clone /d/KURS/02_GitHub/practice/checkpoints/glava_07.bundle /d/STM32/blink_ch8</code></p>
+<p>В разделе 6 понадобится ещё ветка с красным тестом. Создайте её сразу:</p>
+<p><code>git branch 3-button-test origin/3-button-test</code></p>
+<p>Затем заведите на GitHub пустой репозиторий, поменяйте адрес и отправьте обе ветки:</p>
+<p><code>git remote set-url origin https://github.com/ваше-имя/blink_f446.git</code></p>
+<p><code>git push -u origin main 3-button-test</code></p>
+<p><strong>Нет платы?</strong> Прошивку из этого урока можно запустить на экране: соберите проект и перетащите <code>build\Debug\blink_f446.elf</code> на файл <code>F446RE.bat</code> в папке <code>Плата_на_экране</code>. Там видно светодиод, работает кнопка B1 и окно терминала. Как поставить эту папку, расскажет урок 1.9, он готовится.</p></aside><span id="b-s81"></span>
+<h2 id="1-zachem-proshivke-nomer">1. Зачем прошивке номер<a aria-label="Ссылка на раздел" class="hl" href="#1-zachem-proshivke-nomer">#</a></h2>
+<p>На столе две одинаковые платы. На одной кнопка работает, на другой нет. Какая прошивка в каждой? Наша сейчас отвечает так:</p>
+<div class="code out"><div class="code-h"><span>Терминал PuTTY</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>blink_f446, build Dec 30 2026 21:05:12</code></pre></div>
+<p>Дата говорит, когда собрали, но не из чего. За вечер можно собрать десять разных прошивок. Через месяц по дате уже не понять, есть ли в этой исправленная кнопка.</p>
+<p>Помогут три вещи с похожими названиями:</p>
+<div class="tw"><table><thead><tr><th>Слово</th><th>Что это</th><th>Пример</th></tr></thead><tbody><tr><td>версия</td><td>Номер, по которому люди отличают один выпуск от другого</td><td>1.4.2</td></tr><tr><td>метка, tag</td><td>Имя, прикреплённое к одному коммиту. Хранится в Git</td><td><code>v1.4.2</code></td></tr><tr><td>релиз, release</td><td>Страница на GitHub: описание версии и готовые файлы</td><td><code>blink_F446RE_v1.4.2.bin</code></td></tr></tbody></table></div>
+<aside class="co co-note"><p><strong>Слово «метка» уже встречалось.</strong> В уроке <a href="../m02/6.html">2.6</a> так назывались цветные наклейки на задачах: <code>bug</code>, <code>enhancement</code>. По-английски это label. Здесь метка – это tag, имя коммита. В русской документации GitHub пишут «тег» и «выпуск».</p></aside>
+<h3 id="kak-vybirayut-nomer">Как выбирают номер<a aria-label="Ссылка на раздел" class="hl" href="#kak-vybirayut-nomer">#</a></h3>
+<figure><img alt="Рис. 1. Как устроен номер версии." decoding="async" height="324" loading="lazy" src="../img/6bf9fa7e001e97.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 1.</b> Как устроен номер версии.</figcaption></figure>
+<p>Правила называются <strong>Semantic Versioning</strong>, коротко semver: «номера со смыслом». Смысл такой: по номеру видно, можно ли обновляться спокойно.</p>
+<div class="tw"><table><thead><tr><th>Что сделали</th><th>Было</th><th>Стало</th></tr></thead><tbody><tr><td>Исправили кнопку, нового ничего нет</td><td>1.4.2</td><td>1.4.3</td></tr><tr><td>Добавили ещё один режим мигания, старые работают как раньше</td><td>1.4.3</td><td>1.5.0</td></tr><tr><td>Поменяли вид строки состояния. Программа на компьютере, которая её читает, перестала понимать плату</td><td>1.5.0</td><td>2.0.0</td></tr></tbody></table></div>
+<p>Увеличили одно число – всё, что правее, начинается с нуля. Ещё три правила:</p>
+<ul><li>
+<strong>1.10.0 новее, чем 1.9.0.</strong> Это три отдельных числа, а не десятичная дробь.
+</li><li>
+<strong>1.0.0-rc.1 – пробный выпуск перед 1.0.0.</strong> Буквы rc значат release candidate, «кандидат в выпуск». По порядку он идёт раньше, чем 1.0.0.
+</li><li>
+<strong>0.3.0 – проект ещё в работе.</strong> Пока первое число ноль, менять можно что угодно. Номер 1.0.0 – это обещание: в версиях 1.x старое не сломается.
+</li></ul>
+<p>Так же пронумерован HAL в вашем проекте. Откройте файл и посмотрите:</p>
+<div class="code"><div class="code-h"><span>Drivers/<wbr/>STM32F4xx_<wbr/>HAL_<wbr/>Driver/<wbr/>Src/<wbr/>stm32f4xx_<wbr/>hal.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">  </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-err">@</span><span class="y-n">brief</span><span class="y-w"> </span><span class="y-n">STM32F4xx</span><span class="y-w"> </span><span class="y-n">HAL</span><span class="y-w"> </span><span class="y-n">Driver</span><span class="y-w"> </span><span class="y-n">version</span><span class="y-w"> </span><span class="y-n">number</span><span class="y-w"> </span><span class="y-n">V1</span><span class="y-mf">.8.6</span>
+<span class="y-w">  </span><span class="y-o">*/</span>
+<span class="y-cp">#define __STM32F4xx_HAL_VERSION_MAIN   (0x01U) </span><span class="y-cm">/*!&lt; [31:24] main version */</span>
+<span class="y-cp">#define __STM32F4xx_HAL_VERSION_SUB1   (0x08U) </span><span class="y-cm">/*!&lt; [23:16] sub1 version */</span>
+<span class="y-cp">#define __STM32F4xx_HAL_VERSION_SUB2   (0x06U) </span><span class="y-cm">/*!&lt; [15:8]  sub2 version */</span>
+<span class="y-cp">#define __STM32F4xx_HAL_VERSION_RC     (0x00U) </span><span class="y-cm">/*!&lt; [7:0]  release candidate */</span></code></pre></div>
+<p>Те же старшее, младшее, исправление и номер кандидата, по байту на каждое. Функция <code>HAL_GetHalVersion()</code> отдаёт их одним числом: <code>0x01080600</code>.</p>
+<p><strong>У самой платы номер свой.</strong> Его печатают на текстолите: rev. A, rev. B, от слова revision. С версией прошивки его не смешивают: одна прошивка может подходить двум платам.</p>
+<span id="b-s82"></span>
+<h2 id="2-metki-imya-dlya-kommita">2. Метки: имя для коммита<a aria-label="Ссылка на раздел" class="hl" href="#2-metki-imya-dlya-kommita">#</a></h2>
+<p>Хеш <code>5ca3a50</code> не запомнить и не продиктовать по телефону. Метка даёт коммиту имя. Дальше оно работает везде, где Git ждёт хеш.</p>
+<p>Отметим то, что уже сделано. В проекте было три момента, после которых прошивка умела что-то новое:</p>
+<div class="tw"><table><thead><tr><th>Версия</th><th>Что умеет прошивка</th><th>Где это в истории</th></tr></thead><tbody><tr><td>0.1.0</td><td>Мигает, при запуске пишет в терминал</td><td>Конец урока <a href="../m02/3.html">2.3</a>, последний коммит перед работой с кнопкой</td></tr><tr><td>0.2.0</td><td>Ещё кнопка B1 и строка состояния</td><td>Конец урока <a href="../m02/4.html">2.4</a>, «README: кнопка B1 и строка состояния»</td></tr><tr><td>0.3.0</td><td>Ещё три платы, тесты и сборка на GitHub</td><td>Последний коммит в <code>main</code></td></tr></tbody></table></div>
+<p>Листать всю историю не нужно. Git умеет искать по дате и по словам из сообщения. К кнопке мы приступили в новом году, поэтому первая команда просит последний коммит до 1 января:</p>
+<div class="code" data-copy='git log --oneline -1 --before=2027-01-01
+git log --oneline --grep="README: кнопка"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --oneline -1 --before=2027-01-01</span>
+<span class="go">624b972 Merge branch 'main' of https://github.com/vash-login/blink_f446</span>
+<span class="ps">$ </span><span class="cmd">git log --oneline --grep="README: кнопка"</span>
+<span class="go">8cec246 README: кнопка B1 и строка состояния</span></code></pre></div>
+<p>Если коммиты вы делали сами, хеши и даты у вас свои. Подставьте их и ставьте метки:</p>
+<div class="code" data-copy='git tag -a v0.1.0 624b972 -m "Мигание и текст в терминале"
+git tag -a v0.2.0 8cec246 -m "Кнопка B1 и строка состояния"
+git tag -a v0.3.0 -m "Три платы, тесты и сборка на GitHub"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git tag -a v0.1.0 624b972 -m "Мигание и текст в терминале"</span>
+<span class="ps">$ </span><span class="cmd">git tag -a v0.2.0 8cec246 -m "Кнопка B1 и строка состояния"</span>
+<span class="ps">$ </span><span class="cmd">git tag -a v0.3.0 -m "Три платы, тесты и сборка на GitHub"</span></code></pre></div>
+<div class="tw"><table><thead><tr><th>Часть команды</th><th>Что значит</th></tr></thead><tbody><tr><td><code>-a</code></td><td>Полная метка, annotated: с автором, датой и пояснением</td></tr><tr><td><code>v0.1.0</code></td><td>Имя. Буква <code>v</code> – общая привычка, от version</td></tr><tr><td><code>624b972</code></td><td>На какой коммит. Если не указать, метка встанет на текущий</td></tr><tr><td><code>-m "…"</code></td><td>Пояснение, как у коммита</td></tr></tbody></table></div>
+<p>Без <code>-a</code> получится лёгкая метка: одно имя, без автора и даты. Для себя сойдёт, для версий берите <code>-a</code>.</p>
+<p>Проверяем:</p>
+<div class="code" data-copy="git tag -n
+git show v0.2.0 -s"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git tag -n</span>
+<span class="go">v0.1.0          Мигание и текст в терминале</span>
+<span class="go">v0.2.0          Кнопка B1 и строка состояния</span>
+<span class="go">v0.3.0          Три платы, тесты и сборка на GitHub</span>
+<span class="ps">$ </span><span class="cmd">git show v0.2.0 -s</span>
+<span class="go">tag v0.2.0</span>
+<span class="go">Tagger: Ivan Petrov &lt;12345678+vash-login@users.noreply.github.com&gt;</span>
+<span class="go">Date:   Mon Jan 18 19:01:00 2027 +0100</span>
+<span class="go"></span>
+<span class="go">Кнопка B1 и строка состояния</span>
+<span class="go"></span>
+<span class="go">commit 8cec246cab9608936836346256d92de79a42080d</span>
+<span class="go">Author: Ivan Petrov &lt;12345678+vash-login@users.noreply.github.com&gt;</span>
+<span class="go">Date:   Sat Jan 2 15:09:00 2027 +0100</span>
+<span class="go"></span>
+<span class="go">    README: кнопка B1 и строка состояния</span></code></pre></div>
+<p>Ключ <code>-s</code> просит не показывать сами правки. Сверху – кто и когда поставил метку, ниже – коммит, на котором она стоит.</p>
+<p><strong>Обычный </strong><code><strong>git push</strong></code><strong> метки не отправляет.</strong> И <code>git status</code> о них не напомнит. Называем их по именам:</p>
+<div class="code" data-copy="git push origin v0.1.0 v0.2.0 v0.3.0"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git push origin v0.1.0 v0.2.0 v0.3.0</span>
+<span class="go">…</span>
+<span class="go">To https://github.com/vash-login/blink_f446.git</span>
+<span class="go"> * [new tag]         v0.1.0 -&gt; v0.1.0</span>
+<span class="go"> * [new tag]         v0.2.0 -&gt; v0.2.0</span>
+<span class="go"> * [new tag]         v0.3.0 -&gt; v0.3.0</span></code></pre></div>
+<p>На сайте они рядом со списком веток, вкладка <strong>Tags</strong>.</p>
+<figure><img alt="Рис. 2. Ветка едет вперёд с каждым коммитом, метка стоит на месте." decoding="async" height="450" loading="lazy" src="../img/4b87bd8e57f904.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 2.</b> Ветка едет вперёд с каждым коммитом, метка стоит на месте.</figcaption></figure>
+<h3 id="chto-teper-mozhno">Что теперь можно<a aria-label="Ссылка на раздел" class="hl" href="#chto-teper-mozhno">#</a></h3>
+<div class="tw"><table><thead><tr><th>Хочу</th><th>Команда</th></tr></thead><tbody><tr><td>Увидеть все метки с пояснениями</td><td><code>git tag -n</code></td></tr><tr><td>Перейти к коду версии 0.2.0</td><td><code>git switch --detach v0.2.0</code></td></tr><tr><td>Вернуться</td><td><code>git switch main</code></td></tr><tr><td>Узнать, какие файлы изменились между версиями</td><td><code>git diff --stat v0.1.0 v0.2.0</code></td></tr><tr><td>Прочитать, что сделали за версию</td><td><code>git log --oneline --no-merges v0.1.0..v0.2.0</code></td></tr><tr><td>Удалить метку у себя</td><td><code>git tag -d v0.1.0</code></td></tr><tr><td>Удалить метку на GitHub</td><td><code>git push origin --delete v0.1.0</code></td></tr></tbody></table></div>
+<p>Вот из чего сложилась версия 0.2.0:</p>
+<div class="code" data-copy="git log --oneline --no-merges v0.1.0..v0.2.0"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --oneline --no-merges v0.1.0..v0.2.0</span>
+<span class="go">8cec246 (tag: v0.2.0) README: кнопка B1 и строка состояния</span>
+<span class="go">8873103 Кнопка: защита от дребезга</span>
+<span class="go">9d6f224 UART: строка состояния после каждого мигания</span>
+<span class="go">5f8d27b README: как узнать номер порта</span>
+<span class="go">19f5703 Кнопка B1 переключает период мигания</span>
+<span class="go">798775b CubeMX: прерывание от кнопки B1</span></code></pre></div>
+<p>Две точки значат «что есть во второй версии и чего нет в первой». <code>--no-merges</code> убирает коммиты слияний, в них обычно нет ничего нового. Из такого списка удобно писать описание выпуска.</p>
+<p>На сайте то же сравнение открывается по адресу <code>github.com/ваше-имя/blink_f446/compare/v0.1.0...v0.2.0</code>, там точек три.</p>
+<p>То же самое кнопками:</p>
+<div class="tw"><table><thead><tr><th>Действие</th><th>GitHub Desktop</th><th>gitk</th><th>CubeIDE</th></tr></thead><tbody><tr><td>Поставить метку</td><td>History, правая кнопка на коммите, <strong>Create Tag</strong></td><td>Правая кнопка на коммите, <strong>Create tag</strong></td><td>History, правая кнопка на коммите, <strong>Create Tag</strong></td></tr><tr><td>Отправить</td><td>Уйдёт сама вместе с <strong>Push origin</strong></td><td>–</td><td><strong>Team &gt; Remote &gt; Push Tags</strong></td></tr></tbody></table></div>
+<aside class="co co-warn"><p><strong>Отправленную метку не двигают.</strong> У коллеги останется старая, и под одним номером окажутся две разные прошивки. Ошиблись – выпустите следующий номер, они бесплатные. Git тоже против: если передвинуть метку и отправить снова, он ответит <code>! [rejected] v1.0.0 -&gt; v1.0.0 (already exists)</code>.</p></aside>
+<span id="b-s83"></span>
+<h2 id="3-pervyy-reliz">3. Первый релиз<a aria-label="Ссылка на раздел" class="hl" href="#3-pervyy-reliz">#</a></h2>
+<p>В уроке <a href="../m02/7.html">2.7</a> готовая прошивка лежала в Artifacts. Это место для разработчиков. Для всех остальных есть <strong>Releases</strong>:</p>
+<div class="tw"><table><thead><tr><th></th><th>Artifacts</th><th>Releases</th></tr></thead><tbody><tr><td>Для кого</td><td>Кто пишет код</td><td>Кто просто прошивает плату</td></tr><tr><td>Кто скачает</td><td>Только тот, кто вошёл на GitHub</td><td>В открытом проекте – любой, без входа</td></tr><tr><td>Сколько хранится</td><td>У нас 30 дней</td><td>Пока не удалите</td></tr><tr><td>К чему привязано</td><td>К запуску</td><td>К метке, то есть к точному коммиту</td></tr><tr><td>Сколько места</td><td>500 МБ в закрытых репозиториях на бесплатном плане</td><td>До 1000 файлов, каждый меньше 2 ГБ</td></tr></tbody></table></div>
+<p>Первый релиз сделаем руками, чтобы увидеть, из чего он состоит. Версия 0.3.0 уже отмечена.</p>
+<p><strong>1. Готовим файлы.</strong> Откройте <strong>Actions</strong>, последний запуск на <code>main</code>. Внизу скачайте <code>firmware-F446RE</code>, <code>firmware-G071RB</code> и <code>firmware-H743ZI2</code>, распакуйте. Внутри по три файла:</p>
+<div class="tw"><table><thead><tr><th>Файл</th><th>Что внутри</th><th>Кому нужен</th></tr></thead><tbody><tr><td><code>.bin</code></td><td>Только байты, которые лягут в память. С какого адреса, не записано</td><td>Всем: копируется на диск платы NUCLEO</td></tr><tr><td><code>.hex</code></td><td>Те же байты текстом, вместе с адресами</td><td>STM32CubeProgrammer и программаторы на производстве</td></tr><tr><td><code>.elf</code></td><td>Ещё и имена функций, у сборки Debug – номера строк</td><td>Вам: по нему ищут причину зависания</td></tr></tbody></table></div>
+<p>Добавьте в имя плату и версию: <code>blink_F446RE_v0.3.0.bin</code>. Файл с таким именем не перепутают и через год.</p>
+<p><strong>2. Открываем форму.</strong> На главной странице репозитория справа нажмите <strong>Releases</strong>, затем <strong>Draft a new release</strong>. Если релизов ещё не было, там же стоит ссылка <strong>Create a new release</strong>.</p>
+<figure id="p-b6835142"><img alt="Рис. 3. Releases находится справа от списка файлов. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="600" loading="lazy" src="../img/b6835142ee3451.webp" style="max-width:min(100%,362px)" width="1072"/><figcaption><b>Рис. 3.</b> Releases находится справа от списка файлов. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
+<p><strong>3. Заполняем.</strong> В <strong>Choose a tag</strong> выберите <code>v0.3.0</code>, в <strong>Release title</strong> напишите <code>v0.3.0</code>. Метку можно создать и прямо в этой форме, но она получится лёгкой, без автора и пояснения. Описание – на обычном Markdown:</p>
+<div class="code"><div class="code-h"><span>Описание релиза v0.3.0</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>### Что нового
+- Платы NUCLEO-G071RB и NUCLEO-H743ZI2.
+- При ошибке запуска светодиод показывает её номер вспышками.
+
+### Известные ошибки
+- После третьего нажатия B1 светодиод горит вполсилы (#3).
+  Чтобы вернуть мигание, нажмите чёрную кнопку RESET.
+
+### Как прошить
+Подключите плату и скопируйте на её диск файл .bin со своей платой в имени.</code></pre></div>
+<p>Кнопка <strong>Generate release notes</strong> напишет черновик сама: перечислит pull request после прошлой метки.</p>
+<figure id="p-dbf1d68d"><img alt="Рис. 4. Форма релиза: метка, заголовок, описание. Источник: GitHub Docs, CC BY 4.0." decoding="async" height="500" loading="lazy" src="../img/dbf1d68da9536a.webp" style="max-width:min(100%,634px)" width="1800"/><figcaption><b>Рис. 4.</b> Форма релиза: метка, заголовок, описание. Источник: GitHub Docs, CC BY 4.0.</figcaption></figure>
+<p><strong>4. Прикладываем файлы.</strong> Перетащите их в поле под описанием и дождитесь, пока загрузятся все.</p>
+<p><strong>5. Публикуем.</strong> Кнопка <strong>Publish release</strong>. Передумали или не успеваете – <strong>Save draft</strong>, черновик видите только вы.</p>
+<aside class="co co-why"><p><strong>Зачем писать об ошибке, которую вы знаете.</strong> Иначе человек потратит вечер и найдёт её сам. Так делает и ST: в файле <code>Release_Notes.html</code> пакета STM32CubeF4 раздел «Known Limitations», то есть «известные ограничения», встречается 30 раз.</p></aside>
+<p>Что ещё полезно знать о релизах:</p>
+<ul><li>
+<strong>Source code (zip)</strong> GitHub добавляет сам. Это весь проект на этой метке, без истории.
+</li><li>
+Рядом с каждым файлом стоит <strong>SHA-256</strong>, отпечаток содержимого. По нему проверяют, что файл скачался целым: <code>sha256sum blink_F446RE_v0.3.0.bin</code> в Git Bash покажет то же число.
+</li><li>
+Адрес <code>…/blink_f446/releases/latest</code> всегда ведёт на свежую версию. Его удобно поставить в README.
+</li><li>
+Видео работы, фото и инструкцию тоже кладут сюда, а не в историю: репозиторий останется лёгким.
+</li></ul>
+<aside class="co co-why"><p><strong>Зачем хранить </strong><code><strong>.elf</strong></code><strong>.</strong> Устройство у заказчика зависло, и у вас есть только адрес: <code>0x080016AE</code>. Файл <code>.elf</code> той же версии превращает его в имя функции:</p>
+<p><code>arm-none-eabi-addr2line -f -e blink_F446RE_v1.0.0.elf 0x080016AE</code></p>
+<p>Ответ: <code>App_ButtonPressed</code>. Чтобы увидеть и номер строки, поменяйте в <code>cmake/gcc-arm-none-eabi.cmake</code> ключ <code>-Os -g0</code> на <code>-Os -g</code>. Тогда ответ будет <code>App/app.c:68</code>, а <code>.bin</code> не изменится ни на байт: подробности для отладки остаются в <code>.elf</code>.</p></aside>
+<span id="b-s84"></span>
+<h2 id="4-proshivka-sama-govorit-kto-ona">4. Прошивка сама говорит, кто она<a aria-label="Ссылка на раздел" class="hl" href="#4-proshivka-sama-govorit-kto-ona">#</a></h2>
+<p>Имя файла после прошивки теряется: на плате лежат только байты. Поэтому версия нужна внутри. Это задача #7 «Показывать версию прошивки в терминале».</p>
+<p>Можно написать в коде <code>#define FW_VERSION "0.3.0"</code> и менять руками. Однажды забудете, и две разные прошивки назовутся одинаково. Пусть номер даёт Git: он знает, какой код сейчас в папке.</p>
+<h3 id="komanda-git-describe">Команда git describe<a aria-label="Ссылка на раздел" class="hl" href="#komanda-git-describe">#</a></h3>
+<div class="code" data-copy="git describe --tags
+git describe --tags 3422e51"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git describe --tags</span>
+<span class="go">v0.3.0</span>
+<span class="ps">$ </span><span class="cmd">git describe --tags 3422e51</span>
+<span class="go">v0.2.0-1-g3422e51</span></code></pre></div>
+<p><code>describe</code> значит «опиши». Если на коммите стоит метка, ответ – её имя. Если нет, Git берёт ближайшую метку позади и считает шаги от неё:</p>
+<figure><img alt="Рис. 5. Четыре части ответа." decoding="async" height="216" loading="lazy" src="../img/aa9e5c6ccf6522.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 5.</b> Четыре части ответа.</figcaption></figure>
+<p>Хвост <code>-dirty</code> («грязный») появляется, если попросить: <code>git describe --tags --dirty</code>. Он честно говорит, что в прошивке есть код, которого нет ни в одном коммите.</p>
+<h3 id="kak-stroka-popadaet-v-proshivku">Как строка попадает в прошивку<a aria-label="Ссылка на раздел" class="hl" href="#kak-stroka-popadaet-v-proshivku">#</a></h3>
+<figure><img alt="Рис. 6. Путь версии: от метки до экрана." decoding="async" height="558" loading="lazy" src="../img/4c8b3f21cbd61d.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 6.</b> Путь версии: от метки до экрана.</figcaption></figure>
+<p>Перед каждой сборкой CMake спросит у Git версию и запишет её в маленький файл <code>version.h</code>. Прошивка подключит этот файл, как любой другой. Заводим ветку:</p>
+<div class="code" data-copy="git switch -c 7-version"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git switch -c 7-version</span>
+<span class="go">Switched to a new branch '7-version'</span></code></pre></div>
+<p>Готовая правка лежит в папке <code>patches</code>. Применить её можно одной командой:</p>
+<div class="code" data-copy="git apply /d/KURS/02_GitHub/practice/patches/glava_08_1_versiya.patch"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git apply /d/KURS/02_GitHub/practice/patches/glava_08_1_versiya.patch</span></code></pre></div>
+<p>Разберём, что в ней.</p>
+<p><strong>Шаблон.</strong> Обычный файл <code>.h</code>, только вместо версии – место для неё:</p>
+<div class="code"><div class="code-h"><span>cmake/<wbr/>version.h.in</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* version.h создаёт сборка. Версию задаёт метка Git, руками здесь ничего не меняют */</span>
+<span class="y-cp">#define FW_VERSION "@FW_VERSION@"</span></code></pre></div>
+<p><strong>Маленький сценарий,</strong> который это место заполняет:</p>
+<div class="code"><div class="code-h"><span>cmake/<wbr/>version.cmake</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>find_package(Git QUIET)
+if(GIT_FOUND)
+    execute_process(
+        COMMAND ${GIT_EXECUTABLE} describe --tags --always --dirty
+        WORKING_DIRECTORY ${SOURCE_DIR}
+        OUTPUT_VARIABLE FW_VERSION
+        OUTPUT_STRIP_TRAILING_WHITESPACE
+        ERROR_QUIET
+    )
+endif()
+
+if(NOT FW_VERSION)
+    set(FW_VERSION "unknown")    # Git не установлен или проект скачан архивом
+endif()
+message(STATUS "Firmware version: ${FW_VERSION}")
+
+configure_file(${SOURCE_DIR}/cmake/version.h.in ${BINARY_DIR}/version.h @ONLY)</code></pre></div>
+<div class="tw"><table><thead><tr><th>Строка</th><th>Что делает</th></tr></thead><tbody><tr><td><code>find_package(Git QUIET)</code></td><td>Ищет Git на компьютере</td></tr><tr><td><code>execute_process(…)</code></td><td>Выполняет команду и кладёт ответ в переменную <code>FW_VERSION</code></td></tr><tr><td><code>--always</code></td><td>Если меток нет, взять номер коммита, а не ошибку</td></tr><tr><td><code>if(NOT FW_VERSION)</code></td><td>Git не ответил – версия <code>unknown</code>, но сборка идёт дальше</td></tr><tr><td><code>message(…)</code></td><td>Пишет версию в журнал сборки</td></tr><tr><td><code>configure_file(… @ONLY)</code></td><td>Берёт шаблон, ставит версию вместо <code>@FW_VERSION@</code> и записывает <code>version.h</code></td></tr></tbody></table></div>
+<p>Если версия та же, <code>configure_file</code> файл не трогает, и лишний раз ничего не пересобирается.</p>
+<p><strong>Две вставки в сборку.</strong> Первая говорит компилятору, где искать <code>version.h</code>, вторая запускает сценарий:</p>
+<div class="code"><div class="code-h"><span>CMakeLists.txt</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
+    App
+    ${CMAKE_BINARY_DIR}    # здесь сборка создаёт version.h
+)
+
+add_custom_target(version
+    COMMAND ${CMAKE_COMMAND} -D SOURCE_DIR=${CMAKE_SOURCE_DIR}
+            -D BINARY_DIR=${CMAKE_BINARY_DIR}
+            -P ${CMAKE_SOURCE_DIR}/cmake/version.cmake
+    BYPRODUCTS ${CMAKE_BINARY_DIR}/version.h
+    VERBATIM
+)
+add_dependencies(${CMAKE_PROJECT_NAME} version)</code></pre></div>
+<p><code>add_custom_target</code> добавляет к сборке своё действие. Оно выполняется каждый раз, а <code>add_dependencies</code> ставит его раньше компиляции. Файл <code>version.h</code> лежит в папке <code>build</code>, поэтому в Git не попадает. Так и нужно: он получается из истории, хранить его в истории незачем.</p>
+<p><strong>Одна строка в коде:</strong></p>
+<div class="code"><div class="code-h"><span>Изменения в App/<wbr/>app.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-o">+</span><span class="y-err">#</span><span class="y-n">include</span><span class="y-w"> </span><span class="y-s">"version.h"</span><span class="y-w"> </span><span class="y-cm">/* FW_VERSION: версия из Git */</span>
+<span class="y-err">…</span>
+<span class="y-o">-</span><span class="y-w">  </span><span class="y-n">UART_Print</span><span class="y-p">(</span><span class="y-s">"blink_f446, build "</span><span class="y-w"> </span><span class="y-n">__DATE__</span><span class="y-w"> </span><span class="y-s">" "</span><span class="y-w"> </span><span class="y-n">__TIME__</span><span class="y-w"> </span><span class="y-s">"</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-o">+</span><span class="y-w">  </span><span class="y-n">UART_Print</span><span class="y-p">(</span><span class="y-s">"blink_f446 "</span><span class="y-w"> </span><span class="y-n">FW_VERSION</span><span class="y-w"> </span><span class="y-s">", build "</span><span class="y-w"> </span><span class="y-n">__DATE__</span><span class="y-w"> </span><span class="y-s">" "</span><span class="y-w"> </span><span class="y-n">__TIME__</span><span class="y-w"> </span><span class="y-s">"</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">);</span></code></pre></div>
+<p>Строки в кавычках, которые стоят рядом, язык C склеивает в одну. Ничего не вычисляется при запуске, готовый текст лежит в прошивке.</p>
+<p>Соберите проект, как обычно. В журнале сборки появится строка <code>Firmware version</code>, а в терминале:</p>
+<div class="code out"><div class="code-h"><span>Терминал PuTTY</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>blink_f446 v0.3.0-dirty, build Jan 19 2027 18:47:31</code></pre></div>
+<p>Коммита ещё нет, поэтому <code>-dirty</code>. Такую прошивку можно проверять, но нельзя отдавать: повторить её потом не получится.</p>
+<h3 id="ne-zabyt-pro-server">Не забыть про сервер<a aria-label="Ссылка на раздел" class="hl" href="#ne-zabyt-pro-server">#</a></h3>
+<p>Actions скачивает только последний коммит, без истории и меток. Версия тогда превратится в голый хеш <code>654c243</code>. Просим всю историю:</p>
+<div class="code"><div class="code-h"><span>Изменения в .github/<wbr/>workflows/<wbr/>firmware.yml</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-w">       </span><span class="y-p y-p-Indicator">-</span><span class="y-w"> </span><span class="y-nt">name</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">Скачать проект</span>
+<span class="y-w">         </span><span class="y-nt">uses</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">actions/checkout@v7</span>
+<span class="y-nt">+        with</span><span class="y-p">:</span>
+<span class="y-nt">+          fetch-depth</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">0</span><span class="y-w">      </span><span class="y-c1"># вся история и метки: из них получается версия</span></code></pre></div>
+<p>Ещё в той же правке: файл <code>tests/fake/version.h</code> с версией <code>"test"</code>. Тесты и cppcheck берут <code>app.c</code> без сборки прошивки, настоящего <code>version.h</code> у них нет. Без замены cppcheck остановится: <code>error: There is an unknown macro here somewhere</code>. И форма для сообщений об ошибках теперь просит первую строку из терминала.</p>
+<p>Все правки в одном коммите, сначала <code>git add .</code>:</p>
+<div class="code" data-copy='git commit -m "Версия прошивки в первой строке терминала"
+git push -u origin 7-version'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -m "Версия прошивки в первой строке терминала"</span>
+<span class="go">[7-version d0a885e] Версия прошивки в первой строке терминала</span>
+<span class="go"> 8 files changed, 43 insertions(+), 5 deletions(-)</span>
+<span class="go"> create mode 100644 cmake/version.cmake</span>
+<span class="go"> create mode 100644 cmake/version.h.in</span>
+<span class="go"> create mode 100644 tests/fake/version.h</span>
+<span class="ps">$ </span><span class="cmd">git push -u origin 7-version</span>
+<span class="go">…</span>
+<span class="go">To https://github.com/vash-login/blink_f446.git</span>
+<span class="go"> * [new branch]      7-version -&gt; 7-version</span>
+<span class="go">branch '7-version' set up to track 'origin/7-version'.</span></code></pre></div>
+<p>Дальше pull request с текстом <code>Closes #7</code> и слияние. У нас это #18, у вас номер может быть другим. После <code>git pull</code> и новой сборки на плате:</p>
+<div class="code out"><div class="code-h"><span>Терминал PuTTY</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>blink_f446 v0.3.0-1-g654c243, build Jan 19 2027 18:55:12
+Board: NUCLEO-F446RE
+SYSCLK 84000000 Hz
+Reset: power on
+LED off, period 500 ms</code></pre></div>
+<p>Читаем: один коммит после версии 0.3.0, и это <code>654c243</code>. Команда <code>git switch --detach 654c243</code> откроет ровно тот код, который сейчас работает на плате.</p>
+<aside class="co co-task"><p><strong>Версию видно и в самом файле.</strong> Плата не нужна:</p>
+<p><code>grep -a -o "blink_f446 [^,]*" blink_f446.bin</code></p>
+<p><code>grep</code> ищет текст, <code>-a</code> разрешает искать в двоичном файле, <code>-o</code> печатает только найденное. Ответ: <code>blink_f446 v0.3.0-1-g654c243</code>.</p></aside>
+<h3 id="tak-delayut-v-nastoyaschih-proektah">Так делают в настоящих проектах<a aria-label="Ссылка на раздел" class="hl" href="#tak-delayut-v-nastoyaschih-proektah">#</a></h3>
+<div class="tw"><table><thead><tr><th>Проект</th><th>Как спрашивает версию</th></tr></thead><tbody><tr><td><a href="https://github.com/odriverobotics/ODrive" rel="noopener noreferrer" target="_blank">ODrive</a>, контроллер моторов</td><td><code>git describe --always --tags --match=*fw* --dirty=*</code></td></tr><tr><td><a href="https://github.com/PX4/PX4-Autopilot" rel="noopener noreferrer" target="_blank">PX4</a>, автопилот</td><td><code>git describe --exclude ext/* --always --tags --dirty</code></td></tr><tr><td><a href="https://github.com/Klipper3d/klipper" rel="noopener noreferrer" target="_blank">Klipper</a>, прошивка 3D-принтера</td><td><code>git describe --always --tags --long --dirty</code></td></tr><tr><td><a href="https://github.com/bitcraze/crazyflie-firmware" rel="noopener noreferrer" target="_blank">Crazyflie</a>, квадрокоптер</td><td><code>git describe --abbrev=12 --tags HEAD</code></td></tr></tbody></table></div>
+<p>Ключи знакомые. <code>--match</code> берёт только метки с нужными буквами в имени: в одном репозитории ODrive лежат и прошивка, и программа для компьютера, у них разные номера. <code>--long</code> пишет число и хеш всегда, даже на самой метке.</p>
+<p><strong>Проект без CMake.</strong> В обычном проекте CubeIDE та же идея ставится в <strong>Project &gt; Properties &gt; C/C++ Build &gt; Settings &gt; Build Steps</strong>, поле <strong>Pre-build steps</strong>: туда пишут команду, которая выполнится перед сборкой. В этом курсе такой вариант не проверялся.</p>
+<aside class="co co-note"><p><strong>Здесь удобно прерваться.</strong> Версии отмечены, прошивка называет свой номер. Дальше ищем, кто сломал кнопку: полчаса с платой.</p></aside>
+<span id="b-s85"></span>
+<h2 id="5-v-kakom-kommite-slomali-knopku">5. В каком коммите сломали кнопку<a aria-label="Ссылка на раздел" class="hl" href="#5-v-kakom-kommite-slomali-knopku">#</a></h2>
+<p>В уроке <a href="../m02/7.html">2.7</a> мы написали тест, который не проходит: после третьего нажатия B1 мигание ломается. Черновик pull request #14 ждёт до сих пор. Можно читать код и гадать. А можно спросить историю.</p>
+<p>Мы знаем две вещи: в версии 0.2.0 кнопка работала, в 0.3.0 уже нет. Между ними 20 коммитов:</p>
+<div class="code" data-copy="git log --oneline v0.2.0..v0.3.0"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --oneline v0.2.0..v0.3.0</span>
+<span class="go">5ca3a50 (tag: v0.3.0) Сборка быстрее: кэш, меньше пакетов, отмена старых запусков (#17)</span>
+<span class="go">20b930c Проверка прошивки в симуляторе Renode (#16)</span>
+<span class="go">5d45a19 Merge pull request #15 from vash-login/8-boards</span>
+<span class="go">… (ещё 15 строк)</span>
+<span class="go">fef1e59 README: режим 100 мс</span>
+<span class="go">3422e51 Кнопка: четвёртый режим, 100 мс</span></code></pre></div>
+<p>Проверять подряд – до 20 сборок. Быстрее делить пополам, как в игре «угадай число». Берём коммит посередине. Кнопка работает – значит, сломали позже. Не работает – раньше. Каждая проверка отбрасывает половину:</p>
+<figure><img alt="Рис. 7. Двадцать коммитов, пять проверок." decoding="async" height="780" loading="lazy" src="../img/a77ef15aa48ae5.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 7.</b> Двадцать коммитов, пять проверок.</figcaption></figure>
+<p>На тысячу коммитов хватит десяти проверок. Команда называется <code>git bisect</code>, «разделить пополам». Она выбирает коммит и запоминает ответы, вы только проверяете.</p>
+<h3 id="poisk">Поиск<a aria-label="Ссылка на раздел" class="hl" href="#poisk">#</a></h3>
+<p>Перед началом сделайте коммит или <code>git stash</code>: Git будет переключать файлы. Заранее решите, о чём спрашиваете плату. У нас так: <strong>«после трёх нажатий светодиод мигает?»</strong> Да – <code>good</code>, хороший. Нет – <code>bad</code>, плохой.</p>
+<div class="code" data-copy="git bisect start
+git bisect bad v0.3.0
+git bisect good v0.2.0"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git bisect start</span>
+<span class="go">status: waiting for both 'good' and 'bad' commits</span>
+<span class="ps">$ </span><span class="cmd">git bisect bad v0.3.0</span>
+<span class="go">status: waiting for 'good' commit(s), 'bad' commit known</span>
+<span class="ps">$ </span><span class="cmd">git bisect good v0.2.0</span>
+<span class="go">Bisecting: 9 revisions left to test after this (roughly 3 steps)</span>
+<span class="go">[e6551686ee5f6b457d496e25b84870fa865baa20] Шаблон описания pull request (#2)</span></code></pre></div>
+<p>Git уже перешёл на средний коммит. Теперь по кругу:</p>
+<ol><li>
+Соберите и прошейте, как обычно.
+</li><li>
+Нажмите B1 три раза, с паузой около секунды.
+</li><li>
+Посмотрите на светодиод и в терминал.
+</li><li>
+Ответьте: <code>git bisect good</code> или <code>git bisect bad</code>.
+</li></ol>
+<p>Сборка ругается на непонятное? Удалите папку <code>build</code> и соберите заново: в ней могли остаться файлы от другого коммита.</p>
+<p>У нас вышло так:</p>
+<div class="tw"><table><thead><tr><th>Проверка</th><th>Коммит</th><th>Терминал после третьего нажатия</th><th>Ответ</th></tr></thead><tbody><tr><td>1</td><td><code>e655168</code> Шаблон описания pull request</td><td><code>period 0 ms</code></td><td>bad</td></tr><tr><td>2</td><td><code>b959d6d</code> Update README.md</td><td><code>period 100 ms</code></td><td>good</td></tr><tr><td>3</td><td><code>72707fa</code> Error_Handler: паузы по флагу SysTick</td><td><code>period 100 ms</code></td><td>good</td></tr><tr><td>4</td><td><code>785abb4</code> Кнопка: убран режим 100 мс</td><td><code>period 0 ms</code></td><td>bad</td></tr><tr><td>5</td><td><code>9af64a1</code> Merge pull request #1</td><td><code>period 100 ms</code></td><td>good</td></tr></tbody></table></div>
+<p>При <code>period 0 ms</code> светодиод переключается без остановки, и глаз видит, что он горит вполсилы. После пятого ответа Git называет виновника:</p>
+<div class="code" data-copy="git bisect good"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git bisect good</span>
+<span class="go">785abb42dc1c45214df6a1fabf197c19cade867f is the first 'bad' commit</span>
+<span class="go">commit 785abb42dc1c45214df6a1fabf197c19cade867f</span>
+<span class="go">Author: Ivan Petrov &lt;12345678+vash-login@users.noreply.github.com&gt;</span>
+<span class="go">Date:   Tue Jan 5 18:20:00 2027 +0100</span>
+<span class="go"></span>
+<span class="go">    Кнопка: убран режим 100 мс</span>
+<span class="go"></span>
+<span class="go"> Core/Src/main.c | 2 +-</span>
+<span class="go"> README.md       | 2 +-</span>
+<span class="go"> 2 files changed, 2 insertions(+), 2 deletions(-)</span></code></pre></div>
+<p>Слова <code>first 'bad' commit</code> значат «первый плохой». До него кнопка работала, с него – нет.</p>
+<aside class="co co-note"><p><strong>Первые коммиты собираются только для NUCLEO-F446RE.</strong> Другие платы появились в проекте позже, в уроке <a href="../m02/7.html">2.7</a>. Для этого поиска возьмите F446RE или плату на экране.</p></aside>
+<h3 id="chitaem-vinovnika">Читаем виновника<a aria-label="Ссылка на раздел" class="hl" href="#chitaem-vinovnika">#</a></h3>
+<div class="code" data-copy="git show 785abb4 -- Core/Src/main.c"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git show 785abb4 -- Core/Src/main.c</span>
+<span class="go">commit 785abb42dc1c45214df6a1fabf197c19cade867f</span>
+<span class="go">Author: Ivan Petrov &lt;12345678+vash-login@users.noreply.github.com&gt;</span>
+<span class="go">Date:   Tue Jan 5 18:20:00 2027 +0100</span>
+<span class="go"></span>
+<span class="go">    Кнопка: убран режим 100 мс</span>
+<span class="go"></span>
+<span class="go">diff --git a/Core/Src/main.c b/Core/Src/main.c</span>
+<span class="go">index 2c209c7..2f82319 100644</span>
+<span class="go">--- a/Core/Src/main.c</span>
+<span class="go">+++ b/Core/Src/main.c</span>
+<span class="go">@@ -282,7 +282,7 @@ static const char *Reset_Reason(void)</span>
+<span class="go"> /* HAL вызывает эту функцию сам, когда нажата кнопка */</span>
+<span class="go"> void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)</span>
+<span class="go"> {</span>
+<span class="go">-  static const uint32_t periods[] = {BLINK_PERIOD_MS, 200, 1000, 100};</span>
+<span class="go">+  static const uint32_t periods[] = {BLINK_PERIOD_MS, 200, 1000};</span>
+<span class="go">   static uint32_t i = 0;</span>
+<span class="go">   static uint32_t last = 0;</span>
+<span class="go">   uint32_t now = HAL_GetTick();</span></code></pre></div>
+<p>Правка в одну строку. Режим 100 мс убрали из массива, и в нём осталось три числа. А ниже по-прежнему стоит <code>i = (i + 1) % 4</code>: считать до четырёх. После третьего нажатия <code>i</code> равно 3, но есть только <code>periods[0]</code>, <code>periods[1]</code> и <code>periods[2]</code>. Программа берёт из памяти то, что лежит за массивом. В этой сборке там ноль, поэтому и пауза ноль.</p>
+<p>На ревью это не заметили: в правке видно массив, а <code>% 4</code> стоит ниже, за краем. Компилятор тоже промолчал.</p>
+<p>В каких версиях эта ошибка есть:</p>
+<div class="code" data-copy="git tag --contains 785abb4"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git tag --contains 785abb4</span>
+<span class="go">v0.3.0</span></code></pre></div>
+<p><code>--contains</code> значит «содержит». Только 0.3.0, значит, владельцам 0.2.0 беспокоиться не о чем.</p>
+<p><strong>Обязательно закончите поиск.</strong> Иначе вы так и останетесь на старом коммите:</p>
+<div class="code" data-copy="git bisect reset"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git bisect reset</span>
+<span class="go">Previous HEAD position was 9af64a1 Merge pull request #1 from vash-login/error-codes</span>
+<span class="go">Switched to branch 'main'</span>
+<span class="go">Your branch is up to date with 'origin/main'.</span></code></pre></div>
+<aside class="co co-warn"><p><strong>Вопрос важнее команды.</strong> Если спрашивать «период вернулся к 500 мс?», поиск укажет на <code>3422e51 Кнопка: четвёртый режим, 100 мс</code>. Там третье нажатие и правда давало не 500, а 100. Но это была новая возможность, а не ошибка. Один вопрос на весь поиск, и ответ на него должен быть виден сразу.</p></aside>
+<h3 id="esli-chto-to-poshlo-ne-tak">Если что-то пошло не так<a aria-label="Ссылка на раздел" class="hl" href="#esli-chto-to-poshlo-ne-tak">#</a></h3>
+<div class="tw"><table><thead><tr><th>Случай</th><th>Что делать</th></tr></thead><tbody><tr><td>Коммит не собирается</td><td><code>git bisect skip</code>: пропустить, Git возьмёт соседний</td></tr><tr><td>Ответили неверно</td><td><code>git bisect log &gt; otvety.txt</code>, удалите в файле ошибочную строку <code>git bisect …</code> и всё ниже. Затем <code>git bisect reset</code> и <code>git bisect replay otvety.txt</code></td></tr><tr><td>Половина коммитов про README</td><td><code>git bisect start v0.3.0 v0.2.0 -- Core App</code>: смотреть только те, где менялись эти папки. У нас их 7 вместо 20</td></tr><tr><td>Хочу начать одной строкой</td><td><code>git bisect start v0.3.0 v0.2.0</code>: сначала плохой, потом хороший</td></tr><tr><td>Ищу, когда ошибка исчезла</td><td><code>git bisect start --term-old=slomano --term-new=rabotaet</code>, и отвечайте этими словами</td></tr></tbody></table></div>
+<span id="b-s86"></span>
+<h2 id="6-ispravlyaem-knopku">6. Исправляем кнопку<a aria-label="Ссылка на раздел" class="hl" href="#6-ispravlyaem-knopku">#</a></h2>
+<p>Место известно, тест уже написан. Возвращаемся в его ветку. Пока она ждала, в <code>main</code> добавилась версия, поэтому сначала переносим ветку на свежий <code>main</code> (урок <a href="../m02/4.html">2.4</a>, раздел 13):</p>
+<div class="code" data-copy="git switch 3-button-test
+git rebase main"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git switch 3-button-test</span>
+<span class="go">Switched to branch '3-button-test'</span>
+<span class="go">Your branch is up to date with 'origin/3-button-test'.</span>
+<span class="ps">$ </span><span class="cmd">git rebase main</span>
+<span class="go">Successfully rebased and updated refs/heads/3-button-test.</span></code></pre></div>
+<p>Проще всего исправить <code>4</code> на <code>3</code>. Но в следующий раз история повторится: кто-то поменяет массив и забудет про число. Пусть считает компилятор:</p>
+<div class="code" data-copy="git diff -U1"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff -U1</span>
+<span class="go">diff --git a/App/app.c b/App/app.c</span>
+<span class="go">index e8fd83d..c82721a 100644</span>
+<span class="go">--- a/App/app.c</span>
+<span class="go">+++ b/App/app.c</span>
+<span class="go">@@ -67,3 +67,3 @@ void App_ButtonPressed(void)</span>
+<span class="go">     last = now;</span>
+<span class="go">-    i = (i + 1) % 4;</span>
+<span class="go">+    i = (i + 1) % (sizeof(periods) / sizeof(periods[0]));   /* сколько режимов, считает компилятор */</span>
+<span class="go">     blink_period = periods[i];</span></code></pre></div>
+<p><code>sizeof(periods)</code> – размер всего массива в байтах, <code>sizeof(periods[0])</code> – размер одного числа. 12 / 4 = 3. Добавите режим, и число изменится само.</p>
+<div class="code" data-copy='git commit -am "Кнопка: число режимов считает компилятор"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -am "Кнопка: число режимов считает компилятор"</span>
+<span class="go">[3-button-test bcd1b10] Кнопка: число режимов считает компилятор</span>
+<span class="go"> 1 file changed, 1 insertion(+), 1 deletion(-)</span></code></pre></div>
+<h3 id="chtoby-takoe-ne-povtorilos">Чтобы такое не повторилось<a aria-label="Ссылка на раздел" class="hl" href="#chtoby-takoe-ne-povtorilos">#</a></h3>
+<p>Наш тест поймал ошибку, потому что за массивом оказалось не 500. Это везение. Компилятор на сервере умеет следить за границами сам, если попросить. Такой надзор называется <strong>sanitizer</strong>, «санитар»:</p>
+<div class="code"><div class="code-h"><span>tests/<wbr/>CMakeLists.txt</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code># Останавливать тест при выходе за границы массива. В Windows gcc так не умеет
+if(NOT WIN32)
+    add_compile_options(-g -fsanitize=address,undefined -fno-sanitize-recover=all)
+    add_link_options(-fsanitize=address,undefined)
+endif()</code></pre></div>
+<p>С ним старый код останавливается на первой же ошибке, и сразу видно где:</p>
+<div class="code" data-copy="ctest --test-dir build/tests --output-on-failure"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">ctest --test-dir build/tests --output-on-failure</span>
+<span class="go">…</span>
+<span class="go">1/1 Test #1: app ..............................***Failed    0.01 sec</span>
+<span class="go">App/app.c:69:27: runtime error: index 3 out of bounds for type 'uint32_t [3]'</span>
+<span class="go">…</span></code></pre></div>
+<p>По-русски: «номер 3 за границами массива из трёх чисел», файл <code>app.c</code>, строка 69. Для прошивки на плате это не годится, программа становится в несколько раз больше и медленнее. Для тестов на ПК – в самый раз.</p>
+<p>Готовые правки: <code>glava_08_2_knopka.patch</code> и <code>glava_08_3_granitsy_massiva.patch</code>. Отправляем. После <code>rebase</code> нужен особый push (урок <a href="../m02/5.html">2.5</a>, раздел 14):</p>
+<div class="code" data-copy='git commit -am "Тесты: останавливаться при выходе за границы массива"
+git push --force-with-lease'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -am "Тесты: останавливаться при выходе за границы массива"</span>
+<span class="go">[3-button-test ae26946] Тесты: останавливаться при выходе за границы массива</span>
+<span class="go"> 1 file changed, 6 insertions(+)</span>
+<span class="ps">$ </span><span class="cmd">git push --force-with-lease</span>
+<span class="go">…</span>
+<span class="go">To https://github.com/vash-login/blink_f446.git</span>
+<span class="go"> + b91671a...ae26946 3-button-test -&gt; 3-button-test (forced update)</span></code></pre></div>
+<p>В pull request #14 допишите <code>Fixes #3</code> и нажмите <strong>Ready for review</strong>: это больше не черновик. Проверки зелёные – <strong>Squash and merge</strong>. Задача #3 закроется сама. Дома: <code>git switch main</code>, <code>git pull</code>, прошить, нажать B1 три раза:</p>
+<div class="code out"><div class="code-h"><span>Терминал PuTTY</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>LED on, period 500 ms
+LED off, period 200 ms     &lt;- первое нажатие
+…
+LED on, period 1000 ms     &lt;- второе
+…
+LED off, period 500 ms     &lt;- третье: снова 500</code></pre></div>
+<span id="b-s87"></span>
+<h2 id="7-pust-ischet-kompyuter-mozhno-pozzhe">7. Пусть ищет компьютер (можно позже)<a aria-label="Ссылка на раздел" class="hl" href="#7-pust-ischet-kompyuter-mozhno-pozzhe">#</a></h2>
+<p>Если проверку можно записать командой, сидеть рядом не нужно. <code>git bisect run</code> сам переключает коммиты, запускает ваш скрипт и смотрит на <strong>код возврата</strong>. Это число, которое любая программа отдаёт системе, когда заканчивает работу:</p>
+<div class="tw"><table><thead><tr><th>Код</th><th>Что поймёт Git</th></tr></thead><tbody><tr><td>0</td><td>Коммит хороший</td></tr><tr><td>1–127, кроме 125</td><td>Коммит плохой</td></tr><tr><td>125</td><td>Проверить нельзя, пропустить</td></tr><tr><td>128 и больше</td><td>Остановить поиск</td></tr></tbody></table></div>
+<aside class="co co-note"><p><strong>Сборка из терминала.</strong> Скрипты ниже собирают прошивку без CubeIDE. Для этого в Git Bash должны работать три программы. Проверьте: <code>cmake --version</code>, <code>ninja --version</code>, <code>arm-none-eabi-gcc --version</code>. Каких нет, поставьте в PowerShell:</p>
+<p><code>winget install Kitware.CMake</code></p>
+<p><code>winget install Ninja-build.Ninja</code></p>
+<p><code>winget install Arm.GnuArmEmbeddedToolchain</code></p>
+<p>Закройте терминал и откройте снова, иначе он не увидит новых программ. Первая сборка: <code>cmake --preset Debug</code>, затем <code>cmake --build --preset Debug</code>.</p></aside>
+<h3 id="sobiraet-kompyuter-smotrite-vy">Собирает компьютер, смотрите вы<a aria-label="Ссылка на раздел" class="hl" href="#sobiraet-kompyuter-smotrite-vy">#</a></h3>
+<div class="code"><div class="code-h"><span>practice/<wbr/>bisect/<wbr/>plata.sh</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>disk=${1:-/e}
+
+cmake --preset Debug &gt; /dev/null &amp;&amp; cmake --build --preset Debug &gt; /dev/null || exit 125
+cp build/Debug/blink_f446.bin "$disk/" || exit 255
+
+echo "На плате: $(git log -1 --format='%h %s')"
+printf 'Нажмите B1 три раза. Светодиод мигает? y - да, n - нет: '
+read -r answer &lt; /dev/tty
+[ "$answer" = y ]</code></pre></div>
+<div class="tw"><table><thead><tr><th>Строка</th><th>Что делает</th></tr></thead><tbody><tr><td><code>disk=${1:-/e}</code></td><td>Диск платы. Первое слово после имени скрипта, а без него <code>/e</code>, то есть <code>E:</code></td></tr><tr><td><code>&gt; /dev/null</code></td><td>Не показывать вывод</td></tr><tr><td><code>… || exit 125</code></td><td>Не собралось – пропустить этот коммит</td></tr><tr><td><code>cp … || exit 255</code></td><td>Плата не подключена – остановить весь поиск</td></tr><tr><td><code>read -r answer</code></td><td>Дождаться ответа с клавиатуры</td></tr><tr><td><code>[ "$answer" = y ]</code></td><td>Ответ <code>y</code> – код 0, любой другой – код 1. Код последней строки и есть код скрипта</td></tr></tbody></table></div>
+<p>Букву диска посмотрите в Проводнике. Запуск:</p>
+<div class="code" data-copy="git bisect start v0.3.0 v0.2.0"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git bisect start v0.3.0 v0.2.0</span></code></pre></div>
+<div class="code" data-copy="git bisect run sh /d/KURS/02_GitHub/practice/bisect/plata.sh /e"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git bisect run sh /d/KURS/02_GitHub/practice/bisect/plata.sh /e</span>
+<span class="go">running 'sh' 'D:/KURS/02_GitHub/practice/bisect/plata.sh' '/e'</span>
+<span class="go">На плате: e655168 Шаблон описания pull request (#2)</span>
+<span class="go">Нажмите B1 три раза. Светодиод мигает? y - да, n - нет: n</span>
+<span class="go">Bisecting: 4 revisions left to test after this (roughly 2 steps)</span>
+<span class="go">[b959d6d764c8207ecce1c19669a4f42c62ea4cf3] Update README.md</span>
+<span class="go">running 'sh' 'D:/KURS/02_GitHub/practice/bisect/plata.sh' '/e'</span>
+<span class="go">На плате: b959d6d Update README.md</span>
+<span class="go">Нажмите B1 три раза. Светодиод мигает? y - да, n - нет: y</span>
+<span class="go">Bisecting: 2 revisions left to test after this (roughly 1 step)</span>
+<span class="go">[72707fa9df1d01b4be432d3d1ecfecbf2be039e3] Error_Handler: паузы по флагу SysTick</span>
+<span class="go">… (ещё три проверки)</span>
+<span class="go">785abb42dc1c45214df6a1fabf197c19cade867f is the first 'bad' commit</span>
+<span class="go">…</span>
+<span class="go">    Кнопка: убран режим 100 мс</span>
+<span class="go">…</span>
+<span class="go">bisect found first 'bad' commit</span></code></pre></div>
+<p>Пять раз нажать B1 и пять раз ответить. Остальное делает скрипт.</p>
+<h3 id="bez-platy-simulyator">Без платы: симулятор<a aria-label="Ссылка на раздел" class="hl" href="#bez-platy-simulyator">#</a></h3>
+<p>Если есть Linux или WSL (Linux внутри Windows, урок <a href="../m12/4.html">12.4</a>) и в нём Renode из урока <a href="../m02/7.html">2.7</a>, раздел 11, не нужно и этого. Скрипт <code>renode.sh</code> нажимает кнопку в симуляторе и ищет в терминале <code>period 0 ms</code>. В WSL диск <code>D:</code> виден как <code>/mnt/d</code>:</p>
+<div class="code" data-copy="git bisect run sh /mnt/d/KURS/02_GitHub/practice/bisect/renode.sh"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git bisect run sh /mnt/d/KURS/02_GitHub/practice/bisect/renode.sh</span></code></pre></div>
+<p>У нас весь поиск занял 52 секунды и дал тот же ответ, <code>785abb4</code>.</p>
+<aside class="co co-warn"><p><strong>Сначала проверьте сам скрипт.</strong> Перейдите на заведомо хорошую версию и запустите его, потом на плохую. После каждого раза – <code>echo $?</code>, эта команда показывает код возврата. Должно быть 0 и 1. Если в скрипте опечатка или не хватает программы, он вернёт ошибку на любом коммите, и Git обвинит невиновного.</p></aside>
+<span id="b-s88"></span>
+<h2 id="8-reliz-po-metke">8. Релиз по метке<a aria-label="Ссылка на раздел" class="hl" href="#8-reliz-po-metke">#</a></h2>
+<p>В разделе 3 мы скачали девять файлов, переименовали, загрузили. Ошибиться легко: взять прошивку не из того запуска, забыть плату, перепутать имя. Поручим это серверу. Наше дело – поставить метку.</p>
+<figure><img alt="Рис. 8. Одна команда – и релиз готов. Если проверка красная, релиза не будет." decoding="async" height="603" loading="lazy" src="../img/9de03056d0bad3.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 8.</b> Одна команда – и релиз готов. Если проверка красная, релиза не будет.</figcaption></figure>
+<h3 id="zhurnal-izmeneniy">Журнал изменений<a aria-label="Ссылка на раздел" class="hl" href="#zhurnal-izmeneniy">#</a></h3>
+<p>Описание релиза сервер возьмёт из файла <code>CHANGELOG.md</code> в корне проекта. Пишем его для людей, а не для программистов:</p>
+<div class="code"><div class="code-h"><span>CHANGELOG.md</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code># Журнал изменений
+
+## 1.0.0 – 2027-01-24
+
+### Добавлено
+- Первая строка в терминале показывает версию прошивки (#7).
+
+### Исправлено
+- После третьего нажатия B1 светодиод горел вполсилы. Теперь снова мигает раз в 500 мс (#3).
+
+## 0.3.0 – 2027-01-18
+…</code></pre></div>
+<p>Свежая версия сверху, внутри группы: «Добавлено», «Изменено», «Исправлено», «Удалено». Такой порядок описан на <a href="https://keepachangelog.com/ru/1.1.0/" rel="noopener noreferrer" target="_blank">keepachangelog.com</a>. Вот как это выглядит у ODrive:</p>
+<div class="code"><div class="code-h"><span>ODrive, CHANGELOG.md</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>## [0.5.6] - 2023-04-29
+
+### Fixed
+* When using a load encoder, CAN will report the correct position and velocity.
+…
+### Added
+* Added Get ADC Voltage message to CAN (0x1C).</code></pre></div>
+<p>Сравните с сообщением коммита «Кнопка: число режимов считает компилятор». Оно для того, кто читает код. Владельцу платы важно другое: что теперь происходит, когда он нажимает кнопку.</p>
+<h3 id="novyy-job">Новый job<a aria-label="Ссылка на раздел" class="hl" href="#novyy-job">#</a></h3>
+<p>Сначала разрешаем запуск по метке, а в конец файла добавляем job:</p>
+<div class="code"><div class="code-h"><span>.github/<wbr/>workflows/<wbr/>firmware.yml</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-nt">on</span><span class="y-p">:</span>
+<span class="y-w">  </span><span class="y-nt">push</span><span class="y-p">:</span>
+<span class="y-w">    </span><span class="y-nt">branches</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-p y-p-Indicator">[</span><span class="y-nv">main</span><span class="y-p y-p-Indicator">]</span><span class="y-w">      </span><span class="y-c1"># после слияния</span>
+<span class="y-w">    </span><span class="y-nt">tags</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-p y-p-Indicator">[</span><span class="y-s">'v*'</span><span class="y-p y-p-Indicator">]</span><span class="y-w">          </span><span class="y-c1"># новая версия: дополнительно выйдет релиз</span>
+<span class="y-l y-l-Scalar y-l-Scalar-Plain">…</span>
+<span class="y-w">  </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">release</span><span class="y-p y-p-Indicator">:</span>
+<span class="y-w">    </span><span class="y-nt">if</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">startsWith(github.ref, 'refs/tags/v')</span><span class="y-w">    </span><span class="y-c1"># только если запустила метка</span>
+<span class="y-w">    </span><span class="y-nt">needs</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-p y-p-Indicator">[</span><span class="y-nv">test</span><span class="y-p y-p-Indicator">,</span><span class="y-w"> </span><span class="y-nv">cppcheck</span><span class="y-p y-p-Indicator">,</span><span class="y-w"> </span><span class="y-nv">build</span><span class="y-p y-p-Indicator">,</span><span class="y-w"> </span><span class="y-nv">simulate</span><span class="y-p y-p-Indicator">]</span><span class="y-w">     </span><span class="y-c1"># и только если всё зелёное</span>
+<span class="y-w">    </span><span class="y-nt">runs-on</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">ubuntu-24.04</span>
+<span class="y-w">    </span><span class="y-nt">permissions</span><span class="y-p">:</span>
+<span class="y-w">      </span><span class="y-nt">contents</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">write</span><span class="y-w">     </span><span class="y-c1"># право создать релиз есть только у этого job</span>
+<span class="y-w">    </span><span class="y-nt">env</span><span class="y-p">:</span>
+<span class="y-w">      </span><span class="y-nt">VERSION</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">${{ github.ref_name }}</span><span class="y-w">            </span><span class="y-c1"># имя метки, например v1.0.0</span>
+<span class="y-w">      </span><span class="y-nt">GH_TOKEN</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">${{ github.token }}</span>
+<span class="y-w">    </span><span class="y-nt">steps</span><span class="y-p">:</span>
+<span class="y-w">      </span><span class="y-p y-p-Indicator">-</span><span class="y-w"> </span><span class="y-nt">name</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">Скачать проект</span>
+<span class="y-w">        </span><span class="y-nt">uses</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">actions/checkout@v7</span>
+
+<span class="y-w">      </span><span class="y-p y-p-Indicator">-</span><span class="y-w"> </span><span class="y-nt">name</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">Взять прошивки из job build</span>
+<span class="y-w">        </span><span class="y-nt">uses</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">actions/download-artifact@v8</span>
+<span class="y-w">        </span><span class="y-nt">with</span><span class="y-p">:</span>
+<span class="y-w">          </span><span class="y-nt">pattern</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">firmware-*</span>
+
+<span class="y-w">      </span><span class="y-p y-p-Indicator">-</span><span class="y-w"> </span><span class="y-nt">name</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">Проверить версию внутри и переименовать файлы</span>
+<span class="y-w">        </span><span class="y-nt">run</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-p y-p-Indicator">|</span>
+<span class="y-w">          </span><span class="y-no">mkdir release</span>
+<span class="y-w">          </span><span class="y-no">for board in F446RE G071RB H743ZI2; do</span>
+<span class="y-w">            </span><span class="y-no">grep -q " $VERSION," firmware-$board/*.bin</span>
+<span class="y-w">            </span><span class="y-no">for type in bin hex elf; do</span>
+<span class="y-w">              </span><span class="y-no">cp firmware-$board/*.$type "release/blink_${board}_$VERSION.$type"</span>
+<span class="y-w">            </span><span class="y-no">done</span>
+<span class="y-w">          </span><span class="y-no">done</span>
+
+<span class="y-w">      </span><span class="y-p y-p-Indicator">-</span><span class="y-w"> </span><span class="y-nt">name</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">Взять описание версии из CHANGELOG.md</span>
+<span class="y-w">        </span><span class="y-nt">run</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-p y-p-Indicator">|</span>
+<span class="y-w">          </span><span class="y-no">number=${VERSION#v}         # v1.0.0-rc.1 -&gt; 1.0.0-rc.1</span>
+<span class="y-w">          </span><span class="y-no">number=${number%%-*}        # 1.0.0-rc.1  -&gt; 1.0.0</span>
+<span class="y-w">          </span><span class="y-no">awk -v h="## $number " '/^## /{on = (index($0, h) == 1); next} on' CHANGELOG.md &gt; notes.md</span>
+<span class="y-w">          </span><span class="y-no">grep -q . notes.md          # раздела нет - релиза не будет</span>
+
+<span class="y-w">      </span><span class="y-p y-p-Indicator">-</span><span class="y-w"> </span><span class="y-nt">name</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">Выпустить релиз</span>
+<span class="y-w">        </span><span class="y-nt">run</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-p y-p-Indicator">|</span>
+<span class="y-w">          </span><span class="y-no">kind=""</span>
+<span class="y-w">          </span><span class="y-no">if [[ "$VERSION" == *-* ]]; then kind="--prerelease"; fi</span>
+<span class="y-w">          </span><span class="y-no">gh release create "$VERSION" release/* --verify-tag --title "$VERSION" --notes-file notes.md $kind</span></code></pre></div>
+<p>Готовая правка – <code>glava_08_4_reliz_po_metke.patch</code>. Что в ней нового:</p>
+<div class="tw"><table><thead><tr><th>Строка</th><th>Зачем</th></tr></thead><tbody><tr><td><code>if: startsWith(…)</code></td><td>При обычном push job пропускается, в списке он серый</td></tr><tr><td><code>needs: […]</code></td><td>Ждёт четыре проверки. Одна красная – до релиза дело не дойдёт</td></tr><tr><td><code>contents: write</code></td><td>Право писать в репозиторий. У остальных job только чтение, об этом урок <a href="../m02/7.html">2.7</a>, раздел 14</td></tr><tr><td><code>GH_TOKEN</code></td><td>Временный пропуск для программы <code>gh</code>. Действует до конца запуска</td></tr><tr><td><code>grep -q " $VERSION,"</code></td><td>Ищет версию внутри <code>.bin</code>. Нет её – шаг красный. Файл из чужой сборки не пройдёт</td></tr><tr><td><code>for board in …</code></td><td>Повторить для каждой платы. Второй цикл – для каждого вида файлов</td></tr><tr><td><code>awk …</code></td><td>Переписать из журнала только раздел этой версии</td></tr><tr><td><code>*-*</code></td><td>В номере есть дефис, значит, это пробный выпуск</td></tr><tr><td><code>gh release create</code></td><td>Создаёт релиз и загружает файлы. <code>--verify-tag</code>: если метки нет, остановиться</td></tr></tbody></table></div>
+<p>Дальше как всегда: ветка <code>release-by-tag</code>, pull request #19, зелёные проверки, слияние.</p>
+<h3 id="snachala-kandidat">Сначала кандидат<a aria-label="Ссылка на раздел" class="hl" href="#snachala-kandidat">#</a></h3>
+<p>Обещание «1.0.0» дают один раз. Поэтому сначала пробный выпуск, тем же путём:</p>
+<div class="code" data-copy='git switch main
+git pull
+git tag -a v1.0.0-rc.1 -m "Кандидат в версию 1.0.0"
+git push origin v1.0.0-rc.1'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git switch main</span>
+<span class="go">Already on 'main'</span>
+<span class="go">Your branch is up to date with 'origin/main'.</span>
+<span class="ps">$ </span><span class="cmd">git pull</span>
+<span class="go">Already up to date.</span>
+<span class="ps">$ </span><span class="cmd">git tag -a v1.0.0-rc.1 -m "Кандидат в версию 1.0.0"</span>
+<span class="ps">$ </span><span class="cmd">git push origin v1.0.0-rc.1</span>
+<span class="go">…</span>
+<span class="go">To https://github.com/vash-login/blink_f446.git</span>
+<span class="go"> * [new tag]         v1.0.0-rc.1 -&gt; v1.0.0-rc.1</span></code></pre></div>
+<p>Через несколько минут на странице Releases появится <code>v1.0.0-rc.1</code> с пометкой <strong>Pre-release</strong>. Проверяем его как чужой человек, который видит проект впервые:</p>
+<ol><li>
+Скачайте <code>.bin</code> со страницы релиза, а не из своей папки <code>build</code>.
+</li><li>
+Прошейте. В первой строке терминала должно быть <code>v1.0.0-rc.1</code>.
+</li><li>
+Светодиод мигает раз в 500 мс. Три нажатия B1: 200, 1000 и снова 500.
+</li><li>
+Отключите питание и включите снова. Всё то же самое?
+</li><li>
+Прочитайте описание. Понятно ли, что скачивать и куда копировать?
+</li></ol>
+<p>Нашли ошибку – исправляем в <code>main</code> и ставим <code>v1.0.0-rc.2</code>. Всё хорошо – выпускаем:</p>
+<div class="code" data-copy='git tag -a v1.0.0 -m "Версия в терминале, кнопка исправлена"
+git push origin v1.0.0'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git tag -a v1.0.0 -m "Версия в терминале, кнопка исправлена"</span>
+<span class="ps">$ </span><span class="cmd">git push origin v1.0.0</span>
+<span class="go">…</span>
+<span class="go">To https://github.com/vash-login/blink_f446.git</span>
+<span class="go"> * [new tag]         v1.0.0 -&gt; v1.0.0</span></code></pre></div>
+<figure><img alt="Рис. 9. Готовый релиз. Имена, размеры и отпечатки настоящие, рисунок сделан по образцу GitHub." decoding="async" height="935" loading="lazy" src="../img/2241bb46fe8c10.webp" style="max-width:min(100%,680px)" width="1725"/><figcaption><b>Рис. 9.</b> Готовый релиз. Имена, размеры и отпечатки настоящие, рисунок сделан по образцу GitHub.</figcaption></figure>
+<div class="code out"><div class="code-h"><span>Терминал PuTTY</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>blink_f446 v1.0.0, build Jan 24 2027 11:05:31
+Board: NUCLEO-F446RE</code></pre></div>
+<p>Осталось закрыть этап: <strong>Issues &gt; Milestones &gt; v1.0.0 &gt; Close</strong>. Все его задачи сделаны.</p>
+<aside class="co co-note"><p><strong>Метка есть, а релиза нет?</strong> Откройте в Actions запуск этой метки. Красный шаг – исправьте причину в <code>main</code> и возьмите следующий номер, старую метку не двигайте. Запуска нет совсем – метка стоит на старом коммите: сценарий берётся из него, а там ещё нет job <code>release</code>. Ещё одна причина: больше трёх меток в одном <code>git push</code>, тогда GitHub не запускает ничего.</p></aside>
+<h3 id="dva-poleznyh-dobavleniya">Два полезных добавления<a aria-label="Ссылка на раздел" class="hl" href="#dva-poleznyh-dobavleniya">#</a></h3>
+<p><strong>Запретить подмену.</strong> В <strong>Settings</strong>, раздел <strong>Releases</strong>, есть флажок <strong>Enable release immutability</strong>. С ним файлы и метку выпущенного релиза не поменяет никто, даже вы. Действует на новые релизы.</p>
+<p><strong>Одинаковый файл из одинакового кода.</strong> В прошивку попадает время сборки, поэтому две сборки одного коммита отличаются. Проверить, что <code>.bin</code> собран из этого кода, нельзя. Если перед сборкой задать время коммита, GCC возьмёт его, и файлы совпадут до байта:</p>
+<div class="code" data-copy="export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)</span></code></pre></div>
+<span id="b-s89"></span>
+<h2 id="9-ispravit-staruyu-versiyu-mozhno-pozzhe">9. Исправить старую версию (можно позже)<a aria-label="Ссылка на раздел" class="hl" href="#9-ispravit-staruyu-versiyu-mozhno-pozzhe">#</a></h2>
+<p>У коллеги десять плат с версией 0.3.0. Перейти на 1.0.0 сразу не выйдет: программа на компьютере читает первую строку терминала, а она изменилась. Кнопка при этом нужна сейчас.</p>
+<p>Решение: взять версию 0.3.0, добавить к ней одну правку и выпустить 0.3.1.</p>
+<figure><img alt="Рис. 10. Исправление копируется в ветку старой версии." decoding="async" height="495" loading="lazy" src="../img/51320080615933.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 10.</b> Исправление копируется в ветку старой версии.</figcaption></figure>
+<p><strong>1. Вторая папка.</strong> Не хочется каждый раз переключаться туда и обратно? <code>git worktree</code> открывает другую ветку того же репозитория в соседней папке:</p>
+<div class="code" data-copy="git worktree add -b release-0.3 ../blink_v0.3 v0.3.0"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git worktree add -b release-0.3 ../blink_v0.3 v0.3.0</span>
+<span class="go">Preparing worktree (new branch 'release-0.3')</span>
+<span class="go">HEAD is now at 5ca3a50 Сборка быстрее: кэш, меньше пакетов, отмена старых запусков (#17)</span></code></pre></div>
+<p><code>-b release-0.3</code> – имя новой ветки, <code>../blink_v0.3</code> – папка рядом с проектом, <code>v0.3.0</code> – откуда начать. История у обеих папок общая, скачивать ничего не нужно.</p>
+<p><strong>2. Копируем исправление.</strong> Переходим туда, <code>cd ../blink_v0.3</code>, и берём один коммит из <code>main</code> (урок <a href="../m02/4.html">2.4</a>, раздел 12):</p>
+<div class="code" data-copy="git cherry-pick -x 7500977"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git cherry-pick -x 7500977</span>
+<span class="go">Auto-merging App/app.c</span>
+<span class="go">[release-0.3 5c2063e] Кнопка: третье нажатие снова включает 500 мс (#14)</span>
+<span class="go"> Date: Thu Jan 21 18:55:00 2027 +0100</span>
+<span class="go"> 3 files changed, 10 insertions(+), 1 deletion(-)</span></code></pre></div>
+<p>Благодаря <code>-x</code> в сообщении осталась строка <code>(cherry picked from commit 7500977…)</code>. По ней видно, откуда правка.</p>
+<p><strong>3. Собираем, проверяем кнопку, выпускаем:</strong></p>
+<div class="code" data-copy='git tag -a v0.3.1 -m "Исправлена кнопка B1"
+git push -u origin release-0.3 v0.3.1'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git tag -a v0.3.1 -m "Исправлена кнопка B1"</span>
+<span class="ps">$ </span><span class="cmd">git push -u origin release-0.3 v0.3.1</span>
+<span class="go">…</span>
+<span class="go">remote: Create a pull request for 'release-0.3' on GitHub by visiting:</span>
+<span class="go">remote:      https://github.com/vash-login/blink_f446/pull/new/release-0.3</span>
+<span class="go">…</span>
+<span class="go">To https://github.com/vash-login/blink_f446.git</span>
+<span class="go"> * [new branch]      release-0.3 -&gt; release-0.3</span>
+<span class="go"> * [new tag]         v0.3.1 -&gt; v0.3.1</span>
+<span class="go">branch 'release-0.3' set up to track 'origin/release-0.3'.</span></code></pre></div>
+<p>В этой ветке ещё нет job <code>release</code>, поэтому релиз делаем руками, как в разделе 3. Снимите галочку <strong>Set as latest release</strong>: свежей остаётся 1.0.0.</p>
+<p><strong>4. Убираем вторую папку:</strong> <code>git worktree remove ../blink_v0.3</code>. Ветка и метка останутся.</p>
+<aside class="co co-why"><p><strong>Почему сначала </strong><code><strong>main</strong></code><strong>, а потом старая версия.</strong> Если наоборот, легко забыть про <code>main</code>. Тогда в следующем выпуске ошибка вернётся, и человек, который уже получил исправление, получит её снова.</p></aside>
+<span id="b-s810"></span>
+<h2 id="10-poryadki-s-vetkami-mozhno-pozzhe">10. Порядки с ветками (можно позже)<a aria-label="Ссылка на раздел" class="hl" href="#10-poryadki-s-vetkami-mozhno-pozzhe">#</a></h2>
+<p>Как жить с выпусками, договариваются заранее. Три порядка встречаются чаще всего:</p>
+<figure><img alt="Рис. 11. Три порядка: от простого к строгому." decoding="async" height="705" loading="lazy" src="../img/f1a1c08c049e00.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 11.</b> Три порядка: от простого к строгому.</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Ваш случай</th><th>Порядок</th></tr></thead><tbody><tr><td>Один проект, все пользуются свежей версией. Учёба, сайт, прибор в одном экземпляре</td><td>GitHub Flow. Так мы и работали</td></tr><tr><td>Приборы у людей, и у них разные версии. Обновить все сразу нельзя</td><td>Одна <code>main</code> и ветки выпусков, как в разделе 9</td></tr><tr><td>Выпуски редкие и большие, их готовит несколько человек</td><td>Git Flow</td></tr></tbody></table></div>
+<p>Для прошивок чаще всего подходит второй. Git Flow придумали в 2010 году, и много старых статей советуют только его. В 2020 году автор дописал в начало своей: если вы всё время выпускаете одну свежую версию, возьмите что-нибудь проще, например GitHub Flow.</p>
+<span id="b-s811"></span>
+<h2 id="11-pustaya-papka-v-chuzhom-proekte">11. Пустая папка в чужом проекте<a aria-label="Ссылка на раздел" class="hl" href="#11-pustaya-papka-v-chuzhom-proekte">#</a></h2>
+<p>Нужны примеры для платы G071RB. На GitHub есть пакет ST, скачиваем:</p>
+<div class="code" data-copy="git clone --depth 1 https://github.com/STMicroelectronics/STM32CubeG0.git"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git clone --depth 1 https://github.com/STMicroelectronics/STM32CubeG0.git</span></code></pre></div>
+<p><code>--depth 1</code> – только последний коммит, без истории. Файлов всё равно больше 22 тысяч, полгигабайта. Открываем пример, собираем – и ошибка: <code>stm32g0xx_hal.h: No such file or directory</code>. Смотрим в папку драйвера:</p>
+<div class="code" data-copy="ls Drivers/STM32G0xx_HAL_Driver
+git submodule status"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">ls Drivers/STM32G0xx_HAL_Driver</span>
+<span class="ps">$ </span><span class="cmd">git submodule status</span>
+<span class="go">-6893c33e9a5ebbcea1b23f3137f8a1d87753947d Drivers/BSP/Components/Common</span>
+<span class="go">… (ещё 21 строка)</span>
+<span class="go">-7c77b7cbcee497dfbb5cc08f9562a80515e78013 Drivers/CMSIS/Device/ST/STM32G0xx</span>
+<span class="go">-289ef6c8ff0922878e99d253f29be76851f8f28e Drivers/STM32G0xx_HAL_Driver</span></code></pre></div>
+<p><code>ls</code> ничего не показал: папка пустая. Это не поломка. Драйвер HAL живёт в отдельном репозитории, и пакет хранит на него только ссылку. Такая ссылка называется <strong>submodule</strong>, «подмодуль»: чужой репозиторий внутри вашего. В этом пакете их 24. Знак <code>-</code> в начале строки значит «ещё не скачан».</p>
+<p>Скачиваем два нужных: драйвер HAL и описание регистров микросхемы.</p>
+<div class="code" data-copy="git submodule update --init --depth 1 Drivers/STM32G0xx_HAL_Driver Drivers/CMSIS/Device/ST/STM32G0xx"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git submodule update --init --depth 1 Drivers/STM32G0xx_HAL_Driver Drivers/CMSIS/Device/ST/STM32G0xx</span>
+<span class="go">Submodule 'Drivers/CMSIS/Device/ST/STM32G0xx' (https://github.com/STMicroelectronics/cmsis_device_g0.git) registered for path 'Drivers/CMSIS/Device/ST/STM32G0xx'</span>
+<span class="go">Submodule 'Drivers/STM32G0xx_HAL_Driver' (https://github.com/STMicroelectronics/stm32g0xx_hal_driver.git) registered for path 'Drivers/STM32G0xx_HAL_Driver'</span>
+<span class="go">Cloning into 'D:/STM32/STM32CubeG0/Drivers/CMSIS/Device/ST/STM32G0xx'...</span>
+<span class="go">Cloning into 'D:/STM32/STM32CubeG0/Drivers/STM32G0xx_HAL_Driver'...</span>
+<span class="go">Submodule path 'Drivers/CMSIS/Device/ST/STM32G0xx': checked out '7c77b7cbcee497dfbb5cc08f9562a80515e78013'</span>
+<span class="go">Submodule path 'Drivers/STM32G0xx_HAL_Driver': checked out '289ef6c8ff0922878e99d253f29be76851f8f28e'</span></code></pre></div>
+<p>Теперь папка на месте: <code>Inc</code>, <code>Src</code> и остальное. Команды на каждый случай:</p>
+<div class="tw"><table><thead><tr><th>Когда</th><th>Команда</th></tr></thead><tbody><tr><td>Ещё не скачивали</td><td><code>git clone --recurse-submodules АДРЕС</code>: проект сразу со всеми подмодулями</td></tr><tr><td>Скачали, папки пустые</td><td><code>git submodule update --init</code>: добрать все</td></tr><tr><td>Нужны только некоторые</td><td><code>git submodule update --init ПАПКА</code></td></tr><tr><td>Внутри подмодулей свои подмодули</td><td><code>git submodule update --init --recursive</code></td></tr></tbody></table></div>
+<aside class="co co-warn"><p><strong>Кнопка Download ZIP подмодули не кладёт.</strong> В архиве пакета STM32CubeG0 папка <code>STM32G0xx_HAL_Driver</code> есть, но она пустая. Добрать их потом тоже нельзя: в архиве нет Git. То же с файлом <strong>Source code (zip)</strong> на странице релиза. Такие проекты берут через <code>git clone</code>.</p></aside>
+<p>CubeMX скачивает пакеты с сайта ST целиком, там всё на месте. Поэтому в обычной работе вы этого не видели.</p>
+<span id="b-s812"></span>
+<h2 id="12-biblioteka-cherez-submodule-mozhno-pozzhe">12. Библиотека через submodule (можно позже)<a aria-label="Ссылка на раздел" class="hl" href="#12-biblioteka-cherez-submodule-mozhno-pozzhe">#</a></h2>
+<p>Тот же приём пригодится и для своего проекта. Попробуем: заменим <code>snprintf</code> из стандартной библиотеки на маленькую из проекта <a href="https://github.com/eyalroz/printf" rel="noopener noreferrer" target="_blank">eyalroz/printf</a>, она под свободной лицензией MIT. Это опыт в отдельной ветке, в <code>main</code> он не пойдёт.</p>
+<div class="code" data-copy="git switch -c try-printf
+git submodule add https://github.com/eyalroz/printf.git Libs/printf
+git -C Libs/printf switch --detach v6.4.0
+git add Libs/printf"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git switch -c try-printf</span>
+<span class="go">Switched to a new branch 'try-printf'</span>
+<span class="ps">$ </span><span class="cmd">git submodule add https://github.com/eyalroz/printf.git Libs/printf</span>
+<span class="go">Cloning into 'D:/STM32/blink_f446/Libs/printf'...</span>
+<span class="ps">$ </span><span class="cmd">git -C Libs/printf switch --detach v6.4.0</span>
+<span class="go">HEAD is now at 92c7359 Bumped version to 6.4.0</span>
+<span class="ps">$ </span><span class="cmd">git add Libs/printf</span></code></pre></div>
+<p>Первая команда – ветка. Вторая скачивает библиотеку в папку <code>Libs/printf</code> и запоминает адрес. Третья выбирает точную версию: <code>-C Libs/printf</code> значит «выполнить внутри этой папки». Четвёртая готовит этот выбор к коммиту. Что изменилось в нашем проекте:</p>
+<div class="code" data-copy="git status
+cat .gitmodules"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git status</span>
+<span class="go">On branch try-printf</span>
+<span class="go">Changes to be committed:</span>
+<span class="go">  (use "git restore --staged &lt;file&gt;..." to unstage)</span>
+<span class="go">        new file:   .gitmodules</span>
+<span class="go">        new file:   Libs/printf</span>
+<span class="ps">$ </span><span class="cmd">cat .gitmodules</span>
+<span class="go">[submodule "Libs/printf"]</span>
+<span class="go">        path = Libs/printf</span>
+<span class="go">        url = https://github.com/eyalroz/printf.git</span></code></pre></div>
+<p>Всего две записи. Сама библиотека в наш репозиторий не попала:</p>
+<div class="code" data-copy='git commit -m "Libs/printf: чужая библиотека, версия 6.4.0"
+git ls-tree HEAD Libs/'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -m "Libs/printf: чужая библиотека, версия 6.4.0"</span>
+<span class="go">[try-printf 678fcc0] Libs/printf: чужая библиотека, версия 6.4.0</span>
+<span class="go"> 2 files changed, 4 insertions(+)</span>
+<span class="go"> create mode 100644 .gitmodules</span>
+<span class="go"> create mode 160000 Libs/printf</span>
+<span class="ps">$ </span><span class="cmd">git ls-tree HEAD Libs/</span>
+<span class="go">160000 commit 92c735948e33633b141209240b3e414b86b869bf        Libs/printf</span></code></pre></div>
+<figure><img alt="Рис. 12. В нашем проекте хранится не библиотека, а номер её коммита." decoding="async" height="576" loading="lazy" src="../img/c371fcc6952b1f.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 12.</b> В нашем проекте хранится не библиотека, а номер её коммита.</figcaption></figure>
+<p>Дальше подключаем её к сборке. Готовая правка – <code>glava_08_5_printf_opyt.patch</code>, применять после <code>git submodule add</code>:</p>
+<div class="code" data-copy="git diff -U1"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff -U1</span>
+<span class="go">diff --git a/App/app.c b/App/app.c</span>
+<span class="go">index c82721a..2d46de6 100644</span>
+<span class="go">--- a/App/app.c</span>
+<span class="go">+++ b/App/app.c</span>
+<span class="go">@@ -4,3 +4,3 @@</span>
+<span class="go"> #include "main.h"   /* LED_Pin, PC_UART, BOARD_NAME и HAL для выбранной платы */</span>
+<span class="go">-#include &lt;stdio.h&gt;</span>
+<span class="go">+#include "printf/printf.h"</span>
+<span class="go"> #include &lt;string.h&gt;</span>
+<span class="go">diff --git a/CMakeLists.txt b/CMakeLists.txt</span>
+<span class="go">index 0ddd610..39a1512 100644</span>
+<span class="go">--- a/CMakeLists.txt</span>
+<span class="go">+++ b/CMakeLists.txt</span>
+<span class="go">@@ -40,2 +40,3 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE</span>
+<span class="go">     App/app.c</span>
+<span class="go">+    Libs/printf/src/printf/printf.c</span>
+<span class="go"> )</span>
+<span class="go">@@ -45,2 +46,3 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE</span>
+<span class="go">     App</span>
+<span class="go">+    Libs/printf/src</span>
+<span class="go">     ${CMAKE_BINARY_DIR}    # здесь сборка создаёт version.h</span>
+<span class="go">@@ -48,2 +50,10 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE</span>
+<span class="go"></span>
+<span class="go">+# Библиотека printf: имена как в stdio.h, дробные числа и 64-битные не нужны</span>
+<span class="go">+target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE</span>
+<span class="go">+    PRINTF_ALIAS_STANDARD_FUNCTION_NAMES_SOFT=1</span>
+<span class="go">+    PRINTF_SUPPORT_DECIMAL_SPECIFIERS=0</span>
+<span class="go">+    PRINTF_SUPPORT_EXPONENTIAL_SPECIFIERS=0</span>
+<span class="go">+    PRINTF_SUPPORT_LONG_LONG=0</span>
+<span class="go">+)</span>
+<span class="go">+</span>
+<span class="go"> # Версия прошивки: перед каждой сборкой спрашиваем её у Git</span></code></pre></div>
+<p>Последние строки выключают то, что нам не нужно: дробные и 64-битные числа. Что получилось для F446RE, сборка Release:</p>
+<div class="tw"><table><thead><tr><th></th><th><code>stdio.h</code></th><th><code>Libs/printf</code></th></tr></thead><tbody><tr><td>Прошивка во FLASH, байт</td><td>10 196</td><td>8 092</td></tr><tr><td>Память RAM, байт</td><td>2 080</td><td>1 672</td></tr></tbody></table></div>
+<p>Текст в терминале тот же. Коммит, push.</p>
+<h3 id="chto-uvidit-kollega">Что увидит коллега<a aria-label="Ссылка на раздел" class="hl" href="#chto-uvidit-kollega">#</a></h3>
+<p>Он перешёл на вашу ветку, а папка пустая и сборка не идёт:</p>
+<div class="code" data-copy="cmake --preset Debug"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">cmake --preset Debug</span>
+<span class="go">CMake Error at CMakeLists.txt:39 (target_sources):</span>
+<span class="go">  Cannot find source file:</span>
+<span class="go">    Libs/printf/src/printf/printf.c</span>
+<span class="go">…</span></code></pre></div>
+<p>Лечится тем же: <code>git submodule update --init</code>. Чтобы не вспоминать об этом каждый раз, можно один раз настроить Git: <code>git config --global submodule.recurse true</code>. Тогда <code>git switch</code> и <code>git pull</code> обновляют подмодули сами. Первую загрузку, с <code>--init</code>, это не заменяет.</p>
+<p>На сервере то же самое: в шаг <code>checkout</code> добавляют <code>submodules: true</code>.</p>
+<h3 id="novaya-versiya-biblioteki">Новая версия библиотеки<a aria-label="Ссылка на раздел" class="hl" href="#novaya-versiya-biblioteki">#</a></h3>
+<p>Сама она не придёт, и это хорошо: сборка не сломается из-за чужой правки. Обновляем, когда решили сами:</p>
+<div class="code" data-copy='git -C Libs/printf fetch --tags
+git -C Libs/printf switch --detach v6.4.1
+git diff --submodule=log
+git commit -am "Libs/printf: версия 6.4.1"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git -C Libs/printf fetch --tags</span>
+<span class="ps">$ </span><span class="cmd">git -C Libs/printf switch --detach v6.4.1</span>
+<span class="go">Previous HEAD position was 92c7359 Bumped version to 6.4.0</span>
+<span class="go">HEAD is now at 679bb55 Using C++-style single-comments in the testsuite testcases code, inst…</span>
+<span class="ps">$ </span><span class="cmd">git diff --submodule=log</span>
+<span class="go">Submodule Libs/printf 92c7359..679bb55:</span>
+<span class="go">  &gt; Using C++-style single-comments in the testsuite testcases code, instead of C89 style `/…</span>
+<span class="go">  … (ещё 17 строк)</span>
+<span class="ps">$ </span><span class="cmd">git commit -am "Libs/printf: версия 6.4.1"</span>
+<span class="go">[try-printf 99bfbcd] Libs/printf: версия 6.4.1</span>
+<span class="go"> 1 file changed, 1 insertion(+), 1 deletion(-)</span></code></pre></div>
+<aside class="co co-warn"><p><strong>Ловушка после </strong><code><strong>git pull</strong></code><strong>.</strong> Коллега забрал ваш коммит, а библиотека в папке у него старая. <code>git status</code> пишет <code>modified: Libs/printf (new commits)</code>, хотя он ничего не трогал. Если сделать <code>git add</code> и коммит, библиотека вернётся к старой версии для всех. Правильно: <code>git submodule update</code>.</p></aside>
+<p>Убрать подмодуль: <code>git submodule deinit Libs/printf</code>, затем <code>git rm Libs/printf</code> и коммит. Закончили опыт – вернитесь: <code>git switch main</code>. Git предупредит <code>unable to rmdir 'Libs/printf'</code>: папку с чужим репозиторием сам он не удаляет. Удалите <code>Libs</code> в Проводнике, на <code>main</code> это не повлияет.</p>
+<span id="b-s813"></span>
+<h2 id="13-submodule-subtree-ili-kopiya-mozhno-pozzhe">13. Submodule, subtree или копия (можно позже)<a aria-label="Ссылка на раздел" class="hl" href="#13-submodule-subtree-ili-kopiya-mozhno-pozzhe">#</a></h2>
+<p>Чужой код попадает в проект разными путями. Универсального нет:</p>
+<div class="tw"><table><thead><tr><th>Способ</th><th>Как работает</th><th>Когда брать</th></tr></thead><tbody><tr><td><strong>Копия файлов</strong></td><td>Положили в папку и сделали коммит. Так CubeMX поступает с HAL</td><td>Библиотека маленькая или меняется раз в год. Запишите рядом, откуда она и какая версия</td></tr><tr><td><strong>submodule</strong></td><td>Хранится номер коммита, код лежит у автора</td><td>Библиотека большая, нужна точная версия, вы можете прислать автору правку</td></tr><tr><td><strong>git subtree</strong></td><td>Код копируется вместе с одним коммитом. Обновляется командой</td><td>Хочется, чтобы у коллег всё работало сразу после <code>git clone</code></td></tr><tr><td><strong>CMake FetchContent</strong></td><td>Скачивает при первой сборке</td><td>Проект на CMake, интернет есть всегда</td></tr><tr><td><strong>west, PlatformIO</strong></td><td>Список библиотек с версиями в отдельном файле</td><td>Проект на Zephyr или PlatformIO: там это уже есть</td></tr></tbody></table></div>
+<p>Как выглядит subtree. Одна команда добавляет, другая обновляет:</p>
+<div class="code" data-copy="git subtree add --prefix=Libs/printf --squash https://github.com/eyalroz/printf.git v6.4.0
+git subtree pull --prefix=Libs/printf --squash https://github.com/eyalroz/printf.git v6.4.1"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git subtree add --prefix=Libs/printf --squash https://github.com/eyalroz/printf.git v6.4.0</span>
+<span class="ps">$ </span><span class="cmd">git subtree pull --prefix=Libs/printf --squash https://github.com/eyalroz/printf.git v6.4.1</span></code></pre></div>
+<p>После этого <code>Libs/printf</code> – обычная папка с файлами. Ни коллеге, ни серверу ничего особенного делать не нужно. Плата за удобство: репозиторий растёт, а кто автор строки внутри библиотеки, уже не видно.</p>
+<p><strong>Лицензия нужна в любом случае.</strong> Файл <code>LICENSE</code> библиотеки остаётся рядом с её кодом. Что можно и чего нельзя с каждой лицензией, разберём в уроке 2.9, он готовится.</p>
+<span id="b-s814"></span>
+<h2 id="14-zadanie">14. Задание<a aria-label="Ссылка на раздел" class="hl" href="#14-zadanie">#</a></h2>
+<ol><li>
+Поставьте в своём проекте метки <code>v0.1.0</code>, <code>v0.2.0</code>, <code>v0.3.0</code> и отправьте их. Откройте на сайте вкладку <strong>Tags</strong> и сравнение <code>compare/v0.1.0...v0.2.0</code>. Пример – раздел 2.
+</li><li>
+Придумайте следующий номер. Сейчас 1.0.0. (а) Исправили опечатку в тексте терминала. (б) Добавили команду <code>status</code>. (в) Поменяли скорость UART со 115200 на 9600. (г) Готовите следующую большую версию и хотите дать её попробовать другу.
+</li></ol>
+<details class="answer"><summary>Ответ 2</summary><div><p>(а) 1.0.1: исправление. (б) 1.1.0: новое, старое работает. (в) 2.0.0: старая настройка терминала больше не подходит, человек увидит мусор. (г) 2.0.0-rc.1 или 1.1.0-rc.1, смотря что внутри. Дефис и <code>rc</code> предупреждают, что выпуск пробный.</p></div></details>
+<ol start="3"><li>
+Выпустите релиз <code>v0.3.0</code> руками. Впишите известную ошибку и способ её обойти. Порядок – раздел 3.
+</li><li>
+Найдите сломанную кнопку сами: <code>git bisect start v0.3.0 v0.2.0</code>, пять проверок, <code>git bisect reset</code>. Подойдёт плата или <code>Плата_на_экране</code>. Порядок – раздел 5.
+</li></ol>
+<details class="answer"><summary>Ответ 4</summary><div><p>Коммит с сообщением «Кнопка: убран режим 100 мс». В готовом проекте это <code>785abb4</code>, в вашем хеш другой. Получился иной – посмотрите <code>git bisect log</code>. Чаще всего причина такая: после переключения коммита проект не пересобрали, и на плате осталась прежняя прошивка.</p></div></details>
+<ol start="5"><li>
+Плата не нужна. Самая первая прошивка проекта занимала 8,8 КБ, версия 0.1.0 – уже 14. Найдите коммит, на котором размер перевалил за 11 КБ. Хороший – первый коммит проекта, его покажет <code>git log --oneline --reverse | head -1</code>. Плохой – <code>v0.1.0</code>. Проверяет скрипт <a class="fl" href="../files/kurs-02-practice.zip" download title="Скачать архив с этими файлами"><code>practice/bisect/razmer.sh</code></a>: собирает и сравнивает размер с числом, которое вы написали после его имени. Нужна сборка из терминала, раздел 7. Без неё собирайте в CubeIDE и складывайте числа <code>text</code> и <code>data</code> в конце журнала.
+</li></ol>
+<details class="answer"><summary>Ответ 5</summary><div><p><code>git bisect start v0.1.0 f6a4295</code>, где <code>f6a4295</code> – первый коммит. Дальше ищет скрипт. Строки самого Git из вывода убраны:</p>
+<div class="code" data-copy="git bisect run sh /d/KURS/02_GitHub/practice/bisect/razmer.sh 11000"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="ps">$ </span><span class="cmd">git bisect run sh /d/KURS/02_GitHub/practice/bisect/razmer.sh 11000</span>
+<span class="go">88a2c49 Error_Handler: частое мигание при ошибке: 9556 байт</span>
+<span class="go">6220421 CubeMX: LD2 горит при запуске, UART_Print перенесена в USER CODE 4: 13800 байт</span>
+<span class="go">b7405c1 UART: частота ядра в приветствии: 13508 байт</span>
+<span class="go">d8f7529 Период мигания 500 мс, как в задании: 9556 байт</span>
+<span class="go">b7405c19b9176069b03bb1ccbf5790d53b2a750e is the first 'bad' commit</span>
+<span class="go">…</span>
+<span class="go">    UART: частота ядра в приветствии</span>
+<span class="go">…</span></code></pre></div>
+<p>Виноват <code>snprintf</code>: он пришёл в прошивку вместе со строкой про частоту ядра и добавил 4 КБ. Ошибки тут нет, это цена удобного вывода чисел. Но теперь вы знаете, где искать, если места не хватает. В конце – <code>git bisect reset</code>.</p></div></details>
+<ol start="6"><li>
+Исправьте кнопку и выпустите <code>v1.0.0-rc.1</code>, затем <code>v1.0.0</code>. Порядок – разделы 6 и 8.
+</li></ol>
+<p><strong>Как понять, что получилось.</strong> В терминале первая строка – <code>blink_f446 v1.0.0</code>. На странице Releases рядом с <code>v1.0.0</code> стоит <strong>Latest</strong>, под ним девять ваших файлов и два архива. Задачи #3 и #7 закрыты. <code>git status</code> пишет <code>On branch main</code>, а не <code>HEAD detached</code>.</p>
+<span id="b-s815"></span>
+<h2 id="15-chastye-oshibki">15. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#15-chastye-oshibki">#</a></h2>
+<div class="tw"><table><thead><tr><th>Что вы видите</th><th>Почему</th><th>Что делать</th></tr></thead><tbody><tr><td><code>fatal: tag 'v0.3.0' already exists</code></td><td>Такая метка уже есть</td><td>Ещё не отправляли – <code>git tag -d v0.3.0</code> и поставить заново. Отправляли – взять следующий номер</td></tr><tr><td>На GitHub нет метки</td><td><code>git push</code> их не отправляет</td><td><code>git push origin v0.3.0</code></td></tr><tr><td>В терминале <code>654c243</code> вместо версии</td><td>Проект скачан без истории: <code>--depth 1</code> или нет <code>fetch-depth: 0</code></td><td><code>git fetch --unshallow</code>. На сервере – <code>fetch-depth: 0</code></td></tr><tr><td><code>fatal: No names found, cannot describe anything</code></td><td>Меток нет совсем</td><td><code>git fetch --tags</code>, а если их и не было – поставить первую</td></tr><tr><td>Версия <code>unknown</code></td><td>Проект скачан архивом, Git внутри нет</td><td>Взять через <code>git clone</code></td></tr><tr><td>Версия с хвостом <code>-dirty</code></td><td>Есть правки без коммита</td><td><code>git status</code>, затем коммит</td></tr><tr><td><code>git bisect</code> обвинил коммит, где меняли только README</td><td>Один из ответов неверный</td><td><code>git bisect log</code> и раздел 5, «Если что-то пошло не так»</td></tr><tr><td><code>You are currently bisecting</code></td><td>Поиск не закончен</td><td><code>git bisect reset</code></td></tr><tr><td><code>a release with the same tag name already exists</code></td><td>Такой релиз уже есть, возможно, черновик</td><td>Открыть Releases, закончить или удалить его</td></tr><tr><td><code>Resource not accessible by integration</code></td><td>У job нет права на запись</td><td><code>permissions: contents: write</code></td></tr><tr><td><code>stm32g0xx_hal.h: No such file or directory</code> в чужом проекте</td><td>Подмодуль не скачан</td><td><code>git submodule update --init</code></td></tr><tr><td><code>modified: Libs/printf (new commits)</code> сразу после <code>git pull</code></td><td>Библиотеку обновил коллега</td><td><code>git submodule update</code>, без <code>git add</code></td></tr></tbody></table></div>
+<span id="b-s816"></span>
+<h2 id="16-proverte-sebya">16. Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#16-proverte-sebya">#</a></h2>
+<div class="qz" data-q="m02/8-1" data-t="self" data-v="f2c854"><ol><li class="q">
+Чем релиз отличается от метки?
+<details class="qa"><summary>Показать ответ</summary><div>Метка – имя коммита в Git. Релиз – страница на GitHub с описанием и файлами, он стоит на метке.</div></details></li><li class="q">
+Версия 1.9.3, добавили новую команду. Какой номер следующий?
+<details class="qa"><summary>Показать ответ</summary><div>1.10.0.</div></details></li><li class="q">
+Почему отправленную метку не двигают?
+<details class="qa"><summary>Показать ответ</summary><div>У тех, кто её уже забрал, останется старая, и под одним номером будут две разные прошивки.</div></details></li><li class="q">
+Прошивка назвала себя <code>v0.3.0-4-g1a2b3c4-dirty</code>. Что вы о ней знаете?
+<details class="qa"><summary>Показать ответ</summary><div>Сделана через четыре коммита после версии 0.3.0, последний из них <code>1a2b3c4</code>, и внутри есть правки без коммита. Повторить её не получится.</div></details></li><li class="q">
+Между хорошей и плохой версией 200 коммитов. Сколько примерно проверок сделает <code>git bisect</code>?
+<details class="qa"><summary>Показать ответ</summary><div>Восемь.</div></details></li><li class="q">
+Коммит посередине не собирается. Что ответить?
+<details class="qa"><summary>Показать ответ</summary><div><code>git bisect skip</code>.</div></details></li><li class="q">
+Зачем перед 1.0.0 выпустили 1.0.0-rc.1?
+<details class="qa"><summary>Показать ответ</summary><div>Чтобы проверить выпуск целиком, вместе со сборкой на сервере и скачиванием, пока его не взяли люди.</div></details></li><li class="q">
+Исправление нужно и в новой версии, и в старой. С какой начать?
+<details class="qa"><summary>Показать ответ</summary><div>С <code>main</code>, потом <code>cherry-pick</code> в старую ветку.</div></details></li><li class="q">
+Скачали чужой проект, папка с драйвером пустая. Что это и что делать?
+<details class="qa"><summary>Показать ответ</summary><div>Это submodule. <code>git submodule update --init</code>.</div></details></li></ol></div>
+
+<p><strong>Что дальше.</strong> Кнопка работает, прошивка знает своё имя, версия 1.0.0 выпущена. Следующий урок – 2.9: приёмы, которые экономят время на GitHub, и как выбрать чужой проект, на который можно положиться. Он готовится.</p>
+<span id="b-s817"></span>
+<h2 id="17-istochniki">17. Источники<a aria-label="Ссылка на раздел" class="hl" href="#17-istochniki">#</a></h2>
+<ul><li>
+Книга Pro Git на русском: <a href="https://git-scm.com/book/ru/v2/Основы-Git-Работа-с-тегами" rel="noopener noreferrer" target="_blank">метки</a>, <a href="https://git-scm.com/book/ru/v2/Инструменты-Git-Обнаружение-ошибок-с-помощью-Git" rel="noopener noreferrer" target="_blank">bisect и blame</a>, <a href="https://git-scm.com/book/ru/v2/Инструменты-Git-Подмодули" rel="noopener noreferrer" target="_blank">подмодули</a>.
+</li><li>
+Справка Git, на английском: <a href="https://git-scm.com/docs/git-describe" rel="noopener noreferrer" target="_blank">git describe</a>, <a href="https://git-scm.com/docs/git-bisect" rel="noopener noreferrer" target="_blank">git bisect</a>, <a href="https://git-scm.com/docs/git-worktree" rel="noopener noreferrer" target="_blank">git worktree</a>, <a href="https://git-scm.com/docs/git-submodule" rel="noopener noreferrer" target="_blank">git submodule</a>.
+</li><li>
+Документация GitHub на русском: <a href="https://docs.github.com/ru/repositories/releasing-projects-on-github/managing-releases-in-a-repository" rel="noopener noreferrer" target="_blank">управление выпусками</a>, <a href="https://docs.github.com/ru/repositories/releasing-projects-on-github/about-releases" rel="noopener noreferrer" target="_blank">сколько можно хранить</a>, <a href="https://docs.github.com/ru/repositories/releasing-projects-on-github/automatically-generated-release-notes" rel="noopener noreferrer" target="_blank">заметки о выпуске</a>, <a href="https://docs.github.com/ru/code-security/concepts/supply-chain-security/immutable-releases" rel="noopener noreferrer" target="_blank">неизменяемые выпуски</a>.
+</li><li>
+Правила: <a href="https://semver.org/lang/ru/" rel="noopener noreferrer" target="_blank">Semantic Versioning на русском</a>, <a href="https://keepachangelog.com/ru/1.1.0/" rel="noopener noreferrer" target="_blank">как вести журнал изменений</a>.
+</li><li>
+О версиях прошивок, на английском: <a href="https://interrupt.nordicsemi.com/blog/release-versioning/" rel="noopener noreferrer" target="_blank">Interrupt</a>, <a href="https://embeddedartistry.com/blog/2016/12/21/giving-your-firmware-build-a-version/" rel="noopener noreferrer" target="_blank">Embedded Artistry</a>.
+</li><li>
+О ветках, на английском: <a href="https://nvie.com/posts/a-successful-git-branching-model/" rel="noopener noreferrer" target="_blank">статья о Git Flow</a> с поправкой автора 2020 года.
+</li><li>
+Проекты: <a href="https://github.com/odriverobotics/ODrive" rel="noopener noreferrer" target="_blank">ODrive</a> (MIT), <a href="https://github.com/PX4/PX4-Autopilot" rel="noopener noreferrer" target="_blank">PX4</a> (BSD-3-Clause), <a href="https://github.com/Klipper3d/klipper" rel="noopener noreferrer" target="_blank">Klipper</a> (GPL-3.0), <a href="https://github.com/bitcraze/crazyflie-firmware" rel="noopener noreferrer" target="_blank">Crazyflie</a> (GPL-3.0), <a href="https://github.com/eyalroz/printf" rel="noopener noreferrer" target="_blank">printf</a> (MIT), <a href="https://github.com/STMicroelectronics/STM32CubeG0" rel="noopener noreferrer" target="_blank">STM32CubeG0</a>. Строки версии HAL – из драйвера ST, лицензия BSD-3-Clause.
+</li><li>
+Интерактивное упражнение GitHub, на английском: <a href="https://github.com/skills/release-based-workflow" rel="noopener noreferrer" target="_blank">Release-based workflow</a>.
+</li></ul>
+<p><em>Что проверено. Команды выполнены в Git 2.56.1, вывод взят оттуда. GitHub заменён копией репозитория на диске: аккаунт к проекту не подключён. Сценарий с релизом выполнен программой act 0.2.99 на Ubuntu 24.04, создание релиза принимала программа, которая изображает GitHub. Прошивки собраны arm-none-eabi-gcc 13.2 без предупреждений, версия 1.0.0 – ещё и 14.2, этот номер ставит winget. Поиск коммита пройден в симуляторе Renode: вручную и скриптом. Скрипт для платы проверен с папкой вместо диска. Подмодули проверены на настоящих eyalroz/printf и STM32CubeG0. На настоящих платах и в Windows ничего не проверялось, команды winget взяты из каталога пакетов. Страницы сайта описаны по документации от декабря 2026 года.</em></p>
+<footer class="lf"><button type="button" class="done" data-done="m02/8.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m02/7.html"><small>Назад</small>GitHub Actions: сборка и проверка на сервере</a><a class="rn" href="../road.html#b12"><small>Дальше по маршруту, урок ещё пишется</small>2.9 Фишки GitHub и чтение чужих STM32-проектов</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-zachem-proshivke-nomer">1. Зачем прошивке номер</a></li><li class="l2"><a href="#kak-vybirayut-nomer">Как выбирают номер</a></li><li class="l1"><a href="#2-metki-imya-dlya-kommita">2. Метки: имя для коммита</a></li><li class="l2"><a href="#chto-teper-mozhno">Что теперь можно</a></li><li class="l1"><a href="#3-pervyy-reliz">3. Первый релиз</a></li><li class="l1"><a href="#4-proshivka-sama-govorit-kto-ona">4. Прошивка сама говорит, кто она</a></li><li class="l2"><a href="#komanda-git-describe">Команда git describe</a></li><li class="l2"><a href="#kak-stroka-popadaet-v-proshivku">Как строка попадает в прошивку</a></li><li class="l2"><a href="#ne-zabyt-pro-server">Не забыть про сервер</a></li><li class="l2"><a href="#tak-delayut-v-nastoyaschih-proektah">Так делают в настоящих проектах</a></li><li class="l1"><a href="#5-v-kakom-kommite-slomali-knopku">5. В каком коммите сломали кнопку</a></li><li class="l2"><a href="#poisk">Поиск</a></li><li class="l2"><a href="#chitaem-vinovnika">Читаем виновника</a></li><li class="l2"><a href="#esli-chto-to-poshlo-ne-tak">Если что-то пошло не так</a></li><li class="l1"><a href="#6-ispravlyaem-knopku">6. Исправляем кнопку</a></li><li class="l2"><a href="#chtoby-takoe-ne-povtorilos">Чтобы такое не повторилось</a></li><li class="l1"><a href="#7-pust-ischet-kompyuter-mozhno-pozzhe">7. Пусть ищет компьютер (можно позже)</a></li><li class="l2"><a href="#sobiraet-kompyuter-smotrite-vy">Собирает компьютер, смотрите вы</a></li><li class="l2"><a href="#bez-platy-simulyator">Без платы: симулятор</a></li><li class="l1"><a href="#8-reliz-po-metke">8. Релиз по метке</a></li><li class="l2"><a href="#zhurnal-izmeneniy">Журнал изменений</a></li><li class="l2"><a href="#novyy-job">Новый job</a></li><li class="l2"><a href="#snachala-kandidat">Сначала кандидат</a></li><li class="l2"><a href="#dva-poleznyh-dobavleniya">Два полезных добавления</a></li><li class="l1"><a href="#9-ispravit-staruyu-versiyu-mozhno-pozzhe">9. Исправить старую версию (можно позже)</a></li><li class="l1"><a href="#10-poryadki-s-vetkami-mozhno-pozzhe">10. Порядки с ветками (можно позже)</a></li><li class="l1"><a href="#11-pustaya-papka-v-chuzhom-proekte">11. Пустая папка в чужом проекте</a></li><li class="l1"><a href="#12-biblioteka-cherez-submodule-mozhno-pozzhe">12. Библиотека через submodule (можно позже)</a></li><li class="l2"><a href="#chto-uvidit-kollega">Что увидит коллега</a></li><li class="l2"><a href="#novaya-versiya-biblioteki">Новая версия библиотеки</a></li><li class="l1"><a href="#13-submodule-subtree-ili-kopiya-mozhno-pozzhe">13. Submodule, subtree или копия (можно позже)</a></li><li class="l1"><a href="#14-zadanie">14. Задание</a></li><li class="l1"><a href="#15-chastye-oshibki">15. Частые ошибки</a></li><li class="l1"><a href="#16-proverte-sebya">16. Проверьте себя</a></li><li class="l1"><a href="#17-istochniki">17. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?7bdd9964"></script>
+</body>
+</html>

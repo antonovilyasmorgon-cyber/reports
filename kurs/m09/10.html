@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>9.10 Плата, которую легко собрать и проверить: DFM, контрольные точки, панели · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
-<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
-<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?7bdd9964">
+<link rel="stylesheet" href="../assets/web.css?7bdd9964">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="9.10 Плата, которую легко собрать и проверить: DFM, контрольные точки, панели">
 <a class="skip" href="#main">К содержанию</a>
@@ -21,247 +22,239 @@
 <aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
 <a class="mod" href="index.html">09 Altium и платы</a><p>Уровень 1: основы</p><ol><li data-l="m09/1.html"><a href="../m09/1.html"><span>9.1</span>Как читать схему и зачем нужна каждая деталь</a></li><li data-l="m09/2.html"><a href="../m09/2.html"><span>9.2</span>Делители и фильтры: что это, зачем и как считать</a></li><li data-l="m09/3.html"><a href="../m09/3.html"><span>9.3</span>Altium с нуля: проект, библиотеки, схема</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m09/4.html"><a href="../m09/4.html"><span>9.4</span>Расстановка: где и почему стоит каждая деталь</a></li><li data-l="m09/5.html"><a href="../m09/5.html"><span>9.5</span>Правила и трассировка: ширина, зазоры, земля, пары</a></li><li data-l="m09/6.html"><a href="../m09/6.html"><span>9.6</span>Проверка и заказ: DRC, Gerber, BOM</a></li><li data-l="m09/10.html"><a href="../m09/10.html" aria-current="page"><span>9.10</span>Плата, которую легко собрать и проверить: DFM, контрольные точки, панели</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m09/7.html"><a href="../m09/7.html"><span>9.7</span>Большой проект, этапы 1-3: задача, питание, микроконтроллер</a></li><li data-l="m09/8.html"><a href="../m09/8.html"><span>9.8</span>Большой проект, этапы 4-6: CAN, RS-485, USB, память, Ethernet</a></li><li data-l="m09/9.html"><a href="../m09/9.html"><span>9.9</span>Большой проект, этапы 7-9: плата, ошибки и третья версия</a></li><li data-l="m09/11.html"><a href="../m09/11.html"><span>9.11</span>Четыре слоя, корпуса QFN и BGA, антенна Wi-Fi</a></li></ol><p>Дополнительно</p><ol><li data-l="m09/luchshie-gaydy-po-razvodke.html"><a href="../m09/luchshie-gaydy-po-razvodke.html"><span>+</span>Лучшие гайды по разводке плат: что читать и когда</a></li></ol></div></details></aside>
 <main id="main"><article>
-<header class="lh"><p class="crumb"><a href="index.html">Altium и платы</a><span>9.10</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>25 мин чтения</span></p>
-<h1>Плата, которую легко собрать и проверить: DFM, контрольные точки, панели</h1><dl class="pass"><div><dt>Что нужно знать до урока</dt><dd>уроки <a href="../m09/5.html">9.5</a> и <a href="../m09/6.html">9.6</a></dd></div><div><dt>Что получится</dt><dd>плата с запасом по нормам завода, контрольными точками, реперными точками и готовая панель</dd></div><div><dt>Примеры</dt><dd>измерения по файлу платы CNCU-01 (GPL-3.0)</dd></div></dl></header>
+<header class="lh"><div class="crumb"><a href="index.html">Altium и платы</a><span>9.10</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>чтение 25 мин</span><span>практика 2 ч</span><details class="rd"><summary aria-label="Размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>Плата, которую легко собрать и проверить: DFM, контрольные точки, панели</h1><dl class="pass"><div><dt>Что нужно знать до урока</dt><dd>уроки <a href="../m09/5.html">9.5</a> и <a href="../m09/6.html">9.6</a></dd></div><div><dt>Что получится</dt><dd>плата с запасом по нормам завода, контрольными точками, реперными точками и готовая панель</dd></div><div><dt>Практика</dt><dd>Около 2 часов: панель на бумаге, контрольные точки на своей плате</dd></div><div><dt>Примеры</dt><dd>измерения по файлу платы CNCU-01 (GPL-3.0)</dd></div></dl></header>
 <details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#zachem-eto-nuzhno-esli-plata-i-tak-rabotaet">Зачем это нужно, если плата и так работает</a></li><li class="l1"><a href="#normy-zavoda">Нормы завода</a></li><li class="l2"><a href="#predel-i-rabochee-znachenie">Предел и рабочее значение</a></li><li class="l2"><a href="#dopuski-o-kotoryh-zabyvayut">Допуски, о которых забывают</a></li><li class="l2"><a href="#kak-vnesti-normy-v-altium">Как внести нормы в Altium</a></li><li class="l1"><a href="#chtoby-detali-pripayalis-rovno">Чтобы детали припаялись ровно</a></li><li class="l1"><a href="#kontrolnye-tochki">Контрольные точки</a></li><li class="l2"><a href="#chto-eto-i-zachem">Что это и зачем</a></li><li class="l2"><a href="#kakie-cepi-vyvesti">Какие цепи вывести</a></li><li class="l2"><a href="#razmer-i-mesto">Размер и место</a></li><li class="l2"><a href="#kak-sdelat-v-altium">Как сделать в Altium</a></li><li class="l1"><a href="#repernye-tochki">Реперные точки</a></li><li class="l1"><a href="#panel">Панель</a></li><li class="l2"><a href="#kogda-ona-nuzhna">Когда она нужна</a></li><li class="l2"><a href="#chem-razdelit-platy">Чем разделить платы</a></li><li class="l2"><a href="#keramika-u-linii-razloma">Керамика у линии разлома</a></li><li class="l2"><a href="#panel-v-altium-po-shagam">Панель в Altium по шагам</a></li><li class="l1"><a href="#proverka-pered-otpravkoy-v-seriyu">Проверка перед отправкой в серию</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
-<h2 id="zachem-eto-nuzhno-esli-plata-i-tak-rabotaet"><span id="b-s1"></span>Зачем это нужно, если плата и так работает<a aria-label="Ссылка на раздел" class="hl" href="#zachem-eto-nuzhno-esli-plata-i-tak-rabotaet">#</a></h2>
-<p>Одну плату вы соберёте руками и простите ей всё. Подпилите край, перевернёте деталь, поймаете щупом ножку микросхемы. Когда плат двадцать, каждая такая мелочь повторится двадцать раз. Когда плат тысяча, она станет браком.</p>
-<p>Проектирование с оглядкой на завод называют <strong>DFM</strong> (design for manufacturing), с оглядкой на проверку <strong>DFT</strong> (design for test). Почти всё из этого урока ничего не стоит, если сделать сразу.</p>
-<p class="tcap">Таблица 9.10.1. Четыре темы урока</p>
+<h2 id="zachem-eto-nuzhno-esli-plata-i-tak-rabotaet"><span id="b-s1"></span>Зачем это нужно, если плата и так работает<a aria-label="Ссылка на раздел" class="hl" href="#zachem-eto-nuzhno-esli-plata-i-tak-rabotaet">#</a></h2>
+<p>Одну плату вы соберёте руками и простите ей всё. Подпилите край, перевернёте деталь, поймаете щупом ножку микросхемы. Когда плат двадцать, каждая такая мелочь повторится двадцать раз. Когда плат тысяча, она станет браком.</p>
+<p>Проектирование с оглядкой на завод называют <strong>DFM</strong> (design for manufacturing), с оглядкой на проверку <strong>DFT</strong> (design for test). Почти всё из этого урока ничего не стоит, если сделать сразу.</p>
+<p class="tcap"><b>Таблица 9.10.1.</b> Четыре темы урока</p>
 <div class="tw"><table><thead><tr><th>Тема</th><th>Вопрос</th><th>Кому это нужно</th></tr></thead><tbody><tr><td>Нормы завода</td><td>Сможет ли завод сделать плату без брака?</td><td>Всем, даже для одной платы</td></tr><tr><td>Сборка</td><td>Припаяет ли автомат детали ровно?</td><td>Если собирает завод</td></tr><tr><td>Контрольные точки</td><td>Как быстро понять, что плата жива?</td><td>Всем</td></tr><tr><td>Панель и реперные точки</td><td>Как делать платы не по одной?</td><td>Мелкие платы и серия</td></tr></tbody></table></div>
-<p>Как организовать саму проверку серии и написать программу стенда, рассказано в модуле 12, урок 12.24. Здесь только то, что рисуют на плате.</p>
+<p>Как организовать саму проверку серии и написать программу стенда, рассказано в <a href="../m12/index.html">модуле 12</a>, урок 12.24 <small class="soon-m">готовится</small>. Здесь только то, что рисуют на плате.</p>
 <h2 id="normy-zavoda"><span id="b-s2"></span>Нормы завода<a aria-label="Ссылка на раздел" class="hl" href="#normy-zavoda">#</a></h2>
-<h3 id="predel-i-rabochee-znachenie">Предел и рабочее значение<a aria-label="Ссылка на раздел" class="hl" href="#predel-i-rabochee-znachenie">#</a></h3>
-<p>У каждого числа есть два значения. <strong>Предел</strong> означает, что завод за это берётся. <strong>Рабочее</strong> означает, что брака почти не будет и цена обычная. Проектируйте по рабочему, к пределу подходите только там, где иначе не помещается.</p>
-<p class="tcap">Таблица 9.10.2. Нормы JLCPCB для меди 1 oz, декабрь 2026 года, и наши рабочие значения</p>
-<div class="tw"><table><thead><tr><th>Что</th><th>Предел</th><th>Рабочее</th><th>Что будет, если нарушить</th></tr></thead><tbody><tr><td>Дорожка и зазор, 2 слоя</td><td>0,10 / 0,10 мм</td><td>0,2 / 0,2 мм</td><td>Обрыв или замыкание</td></tr><tr><td>Дорожка и зазор, 4 слоя</td><td>0,09 / 0,09 мм</td><td>0,15 / 0,15 мм</td><td>То же</td></tr><tr><td>Переходное: отверстие / площадка</td><td>0,15 / 0,25 мм</td><td>0,3 / 0,6 мм</td><td>Сверло уходит за край площадки</td></tr><tr><td>Кольцо вокруг вывода детали</td><td>0,18 мм</td><td>0,25-0,3 мм</td><td>Площадка отрывается при пайке</td></tr><tr><td>Отверстие без металла</td><td>0,5 мм</td><td>от 1 мм</td><td>Завод попросит исправить</td></tr><tr><td>Прорезь с металлом</td><td>0,5 мм</td><td>от 0,8 мм</td><td>Лапки разъёма USB не влезут</td></tr><tr><td>Полоска маски, зелёная</td><td>0,10 мм</td><td>0,12 мм</td><td>Припой замкнёт соседние ножки</td></tr><tr><td>Полоска маски, чёрная и белая</td><td>0,13 мм</td><td>0,15 мм</td><td>То же</td></tr><tr><td>Медь до фрезерованного края</td><td>0,2 мм</td><td>0,3-0,5 мм</td><td>Медь торчит из края, риск замыкания</td></tr><tr><td>Медь до линии V-cut</td><td>0,4 мм</td><td>1 мм</td><td>Нож режет дорожку</td></tr><tr><td>Линия и высота надписи</td><td>0,15 и 1,0 мм</td><td>0,15 и 1,2 мм</td><td>Надпись не прочитать</td></tr></tbody></table></div>
-<p>Столбец «предел» взят со <a href="https://jlcpcb.com/capabilities/Capabilities" rel="noopener noreferrer" target="_blank">страницы завода</a>. Столбец «рабочее» это наш выбор с запасом. У другого завода числа другие.</p>
-<aside class="co co-warn"><p class="co-t">Осторожно. Толстая медь меняет всё</p><p>При меди 2 oz (70 мкм) предел дорожки и зазора у того же завода уже 0,16 мм, а полоска маски 0,20 мм. Причина простая: чем толще медь, тем дольше её травят, и раствор подъедает дорожку сбоку. Сначала выберите толщину меди, потом настраивайте правила.</p></aside>
-<h3 id="dopuski-o-kotoryh-zabyvayut">Допуски, о которых забывают<a aria-label="Ссылка на раздел" class="hl" href="#dopuski-o-kotoryh-zabyvayut">#</a></h3>
+<h3 id="predel-i-rabochee-znachenie">Предел и рабочее значение<a aria-label="Ссылка на раздел" class="hl" href="#predel-i-rabochee-znachenie">#</a></h3>
+<p>У каждого числа есть два значения. <strong>Предел</strong> означает, что завод за это берётся. <strong>Рабочее</strong> означает, что брака почти не будет и цена обычная. Проектируйте по рабочему, к пределу подходите только там, где иначе не помещается.</p>
+<p class="tcap"><b>Таблица 9.10.2.</b> Нормы JLCPCB для меди 1 oz, декабрь 2026 года, и наши рабочие значения</p>
+<div class="tw"><table><thead><tr><th>Что</th><th>Предел</th><th>Рабочее</th><th>Что будет, если нарушить</th></tr></thead><tbody><tr><td>Дорожка и зазор, 2 слоя</td><td>0,10 / 0,10 мм</td><td>0,2 / 0,2 мм</td><td>Обрыв или замыкание</td></tr><tr><td>Дорожка и зазор, 4 слоя</td><td>0,09 / 0,09 мм</td><td>0,15 / 0,15 мм</td><td>То же</td></tr><tr><td>Переходное: отверстие / площадка</td><td>0,15 / 0,25 мм</td><td>0,3 / 0,6 мм</td><td>Сверло уходит за край площадки</td></tr><tr><td>Кольцо вокруг вывода детали</td><td>0,18 мм</td><td>0,25-0,3 мм</td><td>Площадка отрывается при пайке</td></tr><tr><td>Отверстие без металла</td><td>0,5 мм</td><td>от 1 мм</td><td>Завод попросит исправить</td></tr><tr><td>Прорезь с металлом</td><td>0,5 мм</td><td>от 0,8 мм</td><td>Лапки разъёма USB не влезут</td></tr><tr><td>Полоска маски, зелёная</td><td>0,10 мм</td><td>0,12 мм</td><td>Припой замкнёт соседние ножки</td></tr><tr><td>Полоска маски, чёрная и белая</td><td>0,13 мм</td><td>0,15 мм</td><td>То же</td></tr><tr><td>Медь до фрезерованного края</td><td>0,2 мм</td><td>0,3-0,5 мм</td><td>Медь торчит из края, риск замыкания</td></tr><tr><td>Медь до линии V-cut</td><td>0,4 мм</td><td>1 мм</td><td>Нож режет дорожку</td></tr><tr><td>Линия и высота надписи</td><td>0,15 и 1,0 мм</td><td>0,15 и 1,2 мм</td><td>Надпись не прочитать</td></tr></tbody></table></div>
+<p>Столбец «предел» взят со <a href="https://jlcpcb.com/capabilities/Capabilities" rel="noopener noreferrer" target="_blank">страницы завода</a>. Столбец «рабочее» это наш выбор с запасом. У другого завода числа другие.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Толстая медь меняет всё</p><p>При меди 2 oz (70 мкм) предел дорожки и зазора у того же завода уже 0,16 мм, а полоска маски 0,20 мм. Причина простая: чем толще медь, тем дольше её травят, и раствор подъедает дорожку сбоку. Сначала выберите толщину меди, потом настраивайте правила.</p></aside>
+<h3 id="dopuski-o-kotoryh-zabyvayut">Допуски, о которых забывают<a aria-label="Ссылка на раздел" class="hl" href="#dopuski-o-kotoryh-zabyvayut">#</a></h3>
 <p>Завод делает не точно то, что вы нарисовали.</p>
 <ul><li>
-<strong>Отверстие под вывод</strong> получится от 0,08 мм меньше до 0,13 мм больше. Для вывода диаметром 0,9 мм рисуйте 1,1 мм, иначе он может не войти.
+<strong>Отверстие под вывод</strong> получится от 0,08 мм меньше до 0,13 мм больше. Для вывода диаметром 0,9 мм рисуйте 1,1 мм, иначе он может не войти.
 </li><li>
-<strong>Толщина платы</strong> 1,6 мм может быть от 1,44 до 1,76 мм (±10 %). Это важно для разъёмов, которые надевают на край платы.
+<strong>Толщина платы</strong> 1,6 мм может быть от 1,44 до 1,76 мм (±10 %). Это важно для разъёмов, которые надевают на край платы.
 </li><li>
-<strong>Квадратный вывод</strong> считают по диагонали: штырь 0,64 × 0,64 мм имеет диагональ 0,9 мм. Поэтому для обычной гребёнки берут отверстие 1,0-1,1 мм.
+<strong>Квадратный вывод</strong> считают по диагонали: штырь 0,64 × 0,64 мм имеет диагональ 0,9 мм. Поэтому для обычной гребёнки берут отверстие 1,0-1,1 мм.
 </li><li>
-<strong>Размер после разлома по V-cut</strong> гуляет на ±0,4 мм. Если плата встаёт в корпус вплотную, фрезеруйте контур.
+<strong>Размер после разлома по V-cut</strong> гуляет на ±0,4 мм. Если плата встаёт в корпус вплотную, фрезеруйте контур.
 </li></ul>
-<h3 id="kak-vnesti-normy-v-altium">Как внести нормы в Altium<a aria-label="Ссылка на раздел" class="hl" href="#kak-vnesti-normy-v-altium">#</a></h3>
+<h3 id="kak-vnesti-normy-v-altium">Как внести нормы в Altium<a aria-label="Ссылка на раздел" class="hl" href="#kak-vnesti-normy-v-altium">#</a></h3>
 <ol><li>
 <strong>Design » Rules.</strong>
 </li><li>
-Впишите рабочие значения в Clearance, Width, Routing Via Style, Hole Size, Minimum Annular Ring, Minimum Solder Mask Sliver, Silk To Solder Mask, Board Outline Clearance.
+Впишите рабочие значения в Clearance, Width, Routing Via Style, Hole Size, Minimum Annular Ring, Minimum Solder Mask Sliver, Silk To Solder Mask, Board Outline Clearance.
 </li><li>
-Щёлкните правой кнопкой по дереву правил и выберите <strong>Export Rules</strong>. Получится файл <code>.RUL</code>.
+Щёлкните правой кнопкой по дереву правил и выберите <strong>Export Rules</strong>. Получится файл <code>.RUL</code>.
 </li><li>
-В следующем проекте выберите там же <strong>Import Rules</strong>. Настраивать заново не придётся.
+В следующем проекте выберите там же <strong>Import Rules</strong>. Настраивать заново не придётся.
 </li></ol>
-<aside class="co co-tip"><p class="co-t">Совет. Свой файл правил</p><p>Держите по файлу на каждый завод: <code>JLC_2sl_1oz.RUL</code>, <code>JLC_4sl_1oz.RUL</code>. Дату проверки пишите в имени папки или рядом в текстовом файле.</p></aside>
+<aside class="co co-tip"><p class="co-t">Совет. Свой файл правил</p><p>Держите по файлу на каждый завод: <code>JLC_2sl_1oz.RUL</code>, <code>JLC_4sl_1oz.RUL</code>. Дату проверки пишите в имени папки или рядом в текстовом файле.</p></aside>
 <h2 id="chtoby-detali-pripayalis-rovno"><span id="b-s6"></span>Чтобы детали припаялись ровно<a aria-label="Ссылка на раздел" class="hl" href="#chtoby-detali-pripayalis-rovno">#</a></h2>
-<figure><img alt="Три частые ошибки сборки" decoding="async" height="609" loading="lazy" src="../img/6df0b10e66bf1c.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 9.10.1. Три частые ошибки сборки</figcaption></figure>
-<figure id="p-1f270154"><img alt="Так выглядит нормальная пайка. Слева детали стоят на пасте, она серая и матовая. Справа та же плата после печи: паста расплавилась, поднялась по ножкам и блестит" data-kind="jpg" decoding="async" height="564" loading="lazy" src="../img/1f27015456e404.webp" style="max-width:min(100%,725px)" width="1648"/><figcaption>Рис. 9.10.2. Так выглядит нормальная пайка. Слева детали стоят на пасте, она серая и матовая. Справа та же плата после печи: паста расплавилась, поднялась по ножкам и блестит<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/electronics-assembly" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Nate)</a>, CC BY-SA 4.0, обрезано, два снимка рядом</figcaption></figure>
-<p><strong>Деталь встала на торец.</strong> По-английски это tombstoning, «надгробие». Паста на одной площадке расплавилась раньше, и поверхностное натяжение подняло деталь. Чем мельче корпус, тем чаще это бывает: 0402 страдает намного сильнее, чем 0805. Лечение: одинаковые дорожки к обеим площадкам и тепловые мостики там, где площадка лежит в полигоне.</p>
-<p><strong>Припой утёк в отверстие.</strong> Переходное отверстие прямо в площадке работает как капилляр. Ставьте его рядом и закрывайте маской. Если места нет, закажите заполненные и закрытые медью отверстия, это платная опция.</p>
-<p><strong>Нет места.</strong> Мы измерили CNCU-01: самые близкие соседи, например C51 и C48 или R17 и R13, стоят в 0,4 мм между площадками. Автомат справится, а заменить одну такую деталь паяльником трудно. Рабочий ориентир 0,5 мм для мелочи и 1 мм там, где вы ждёте замен.</p>
+<figure><img alt="Три частые ошибки сборки" decoding="async" height="609" loading="lazy" src="../img/c1acdbaf28fc54.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption><b>Рис. 9.10.1.</b> Три частые ошибки сборки</figcaption></figure>
+<figure id="p-b4b59821"><img alt="Так выглядит нормальная пайка. Слева детали стоят на пасте, она серая и матовая. Справа та же плата после печи: паста расплавилась, поднялась по ножкам и блестит" data-kind="jpg" decoding="async" height="564" loading="lazy" src="../img/b4b598216ae472.webp" style="max-width:min(100%,725px)" width="1648"/><figcaption><b>Рис. 9.10.2.</b> Так выглядит нормальная пайка. Слева детали стоят на пасте, она серая и матовая. Справа та же плата после печи: паста расплавилась, поднялась по ножкам и блестит<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/electronics-assembly" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Nate)</a>, CC BY-SA 4.0, обрезано, два снимка рядом</figcaption></figure>
+<p><strong>Деталь встала на торец.</strong> По-английски это tombstoning, «надгробие». Паста на одной площадке расплавилась раньше, и поверхностное натяжение подняло деталь. Чем мельче корпус, тем чаще это бывает: 0402 страдает намного сильнее, чем 0805. Лечение: одинаковые дорожки к обеим площадкам и тепловые мостики там, где площадка лежит в полигоне.</p>
+<p><strong>Припой утёк в отверстие.</strong> Переходное отверстие прямо в площадке работает как капилляр. Ставьте его рядом и закрывайте маской. Если места нет, закажите заполненные и закрытые медью отверстия, это платная опция.</p>
+<p><strong>Нет места.</strong> Мы измерили CNCU-01: самые близкие соседи, например C51 и C48 или R17 и R13, стоят в 0,4 мм между площадками. Автомат справится, а заменить одну такую деталь паяльником трудно. Рабочий ориентир 0,5 мм для мелочи и 1 мм там, где вы ждёте замен.</p>
 <p>Ещё три правила:</p>
 <ul><li>
-<strong>Полярность видна после пайки.</strong> Точка у первой ножки и полоска диода не должны прятаться под корпусом.
+<strong>Полярность видна после пайки.</strong> Точка у первой ножки и полоска диода не должны прятаться под корпусом.
 </li><li>
-<strong>Тяжёлые детали с одной стороны.</strong> При пайке второй стороны первая висит вниз. Мелочь держится на припое, а дроссель или разъём может упасть.
+<strong>Тяжёлые детали с одной стороны.</strong> При пайке второй стороны первая висит вниз. Мелочь держится на припое, а дроссель или разъём может упасть.
 </li><li>
-<strong>Одна сторона дешевле.</strong> У JLCPCB сборка Economic паяет только одну сторону. Сборка Standard умеет обе, но требует технологические поля и реперные точки (<a href="https://jlcpcb.com/capabilities/pcb-assembly-capabilities" rel="noopener noreferrer" target="_blank">таблица</a>).
+<strong>Одна сторона дешевле.</strong> У JLCPCB сборка Economic паяет только одну сторону. Сборка Standard умеет обе, но требует технологические поля и реперные точки (<a href="https://jlcpcb.com/capabilities/pcb-assembly-capabilities" rel="noopener noreferrer" target="_blank">таблица</a>).
 </li></ul>
 <h2 id="kontrolnye-tochki"><span id="b-s7"></span>Контрольные точки<a aria-label="Ссылка на раздел" class="hl" href="#kontrolnye-tochki">#</a></h2>
-<h3 id="chto-eto-i-zachem">Что это и зачем<a aria-label="Ссылка на раздел" class="hl" href="#chto-eto-i-zachem">#</a></h3>
-<p>Контрольная точка это голая площадка, к которой удобно прижать щуп. На схеме её обозначают TP1, TP2 и так далее. Без них вы ловите щупом ножку с шагом 0,5 мм. Щуп соскользнёт, замкнёт соседние ножки, и исправная плата сгорит.</p>
-<figure><img alt="Проверка платы на стенде и сами точки" decoding="async" height="665" loading="lazy" src="../img/b0b0328a69bfcb.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 9.10.3. Проверка платы на стенде и сами точки</figcaption></figure>
-<p>В серии щупы ставят на стенд: плату кладут сверху, прижимают, и десятки пружинных игл касаются точек сразу. По-английски это bed of nails, «кровать с гвоздями». Другой способ называется flying probe: несколько игл сами летают по плате. Он медленнее, зато не нужен отдельный стенд.</p>
-<figure id="p-13320473"><img alt="Стенд для проверки готовых плат: плату прижимают к пружинным контактам, результат показывают светодиоды" data-kind="jpg" decoding="async" height="795" loading="lazy" src="../img/1332047379e950.webp" style="max-width:min(100%,453px)" width="1200"/><figcaption>Рис. 9.10.4. Стенд для проверки готовых плат: плату прижимают к пружинным контактам, результат показывают светодиоды<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/electronics-assembly" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Nate)</a>, CC BY-SA 4.0</figcaption></figure>
+<h3 id="chto-eto-i-zachem">Что это и зачем<a aria-label="Ссылка на раздел" class="hl" href="#chto-eto-i-zachem">#</a></h3>
+<p>Контрольная точка это голая площадка, к которой удобно прижать щуп. На схеме её обозначают TP1, TP2 и так далее. Без них вы ловите щупом ножку с шагом 0,5 мм. Щуп соскользнёт, замкнёт соседние ножки, и исправная плата сгорит.</p>
+<figure><img alt="Проверка платы на стенде и сами точки" decoding="async" height="665" loading="lazy" src="../img/1e5b9f33d0d4f3.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption><b>Рис. 9.10.3.</b> Проверка платы на стенде и сами точки</figcaption></figure>
+<p>В серии щупы ставят на стенд: плату кладут сверху, прижимают, и десятки пружинных игл касаются точек сразу. По-английски это bed of nails, «кровать с гвоздями». Другой способ называется flying probe: несколько игл сами летают по плате. Он медленнее, зато не нужен отдельный стенд.</p>
+<figure id="p-9abc619d"><img alt="Стенд для проверки готовых плат: плату прижимают к пружинным контактам, результат показывают светодиоды" data-kind="jpg" decoding="async" height="795" loading="lazy" src="../img/9abc619d5a727b.webp" style="max-width:min(100%,453px)" width="1200"/><figcaption><b>Рис. 9.10.4.</b> Стенд для проверки готовых плат: плату прижимают к пружинным контактам, результат показывают светодиоды<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/electronics-assembly" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Nate)</a>, CC BY-SA 4.0</figcaption></figure>
 <h3 id="kakie-cepi-vyvesti">Какие цепи вывести<a aria-label="Ссылка на раздел" class="hl" href="#kakie-cepi-vyvesti">#</a></h3>
-<p class="tcap">Таблица 9.10.3. Точки для платы с STM32</p>
+<p class="tcap"><b>Таблица 9.10.3.</b> Точки для платы с STM32</p>
 <div class="tw"><table><thead><tr><th>Цепь</th><th>Что проверяют</th><th>Замечание</th></tr></thead><tbody><tr><td>GND, 2-4 штуки</td><td>Общий провод для щупа</td><td>В разных углах, хотя бы одна под «крокодил»</td></tr><tr><td>Вход питания, 5V, 3V3</td><td>Напряжение до первого включения процессора</td><td>По одной на каждое напряжение</td></tr><tr><td>SWDIO, SWCLK, NRST</td><td>Прошивка на стенде</td><td>Можно взять сам разъём отладки</td></tr><tr><td>BOOT0</td><td>Вход во встроенный загрузчик</td><td>Если нет кнопки или перемычки</td></tr><tr><td>TX и RX отладочного UART</td><td>Плата сама сообщает результат проверки</td><td>Самая полезная пара</td></tr><tr><td>Выход важного узла</td><td>Опорное напряжение АЦП, выход усилителя</td><td>То, что вы будете искать при поломке</td></tr></tbody></table></div>
-<figure id="p-6dff9117"><img alt="Выводы SWCLK и SWDIO на маленькой плате: рядом подписано, что это. Третий вывод, F.RST, сбрасывает настройки этого модуля" data-kind="jpg" decoding="async" height="613" loading="lazy" src="../img/6dff9117ffd476.webp" style="max-width:min(100%,408px)" width="841"/><figcaption>Рис. 9.10.5. Выводы SWCLK и SWDIO на маленькой плате: рядом подписано, что это. Третий вывод, F.RST, сбрасывает настройки этого модуля<br/>Источник: <a href="https://learn.adafruit.com/assets/28021" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
-<p><strong>Чего не выводить.</strong> Кварц и антенну: щуп и лишняя медь меняют их работу. Быстрые пары USB и Ethernet: отросток к точке портит сигнал. Если без точки нельзя, ставьте её прямо на дорожку, без отростка.</p>
-<h3 id="razmer-i-mesto">Размер и место<a aria-label="Ссылка на раздел" class="hl" href="#razmer-i-mesto">#</a></h3>
+<figure id="p-3c10953a"><img alt="Выводы SWCLK и SWDIO на маленькой плате: рядом подписано, что это. Третий вывод, F.RST, сбрасывает настройки этого модуля" data-kind="jpg" decoding="async" height="613" loading="lazy" src="../img/3c10953a039c90.webp" style="max-width:min(100%,408px)" width="841"/><figcaption><b>Рис. 9.10.5.</b> Выводы SWCLK и SWDIO на маленькой плате: рядом подписано, что это. Третий вывод, F.RST, сбрасывает настройки этого модуля<br/>Источник: <a href="https://learn.adafruit.com/assets/28021" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0</figcaption></figure>
+<p><strong>Чего не выводить.</strong> Кварц и антенну: щуп и лишняя медь меняют их работу. Быстрые пары USB и Ethernet: отросток к точке портит сигнал. Если без точки нельзя, ставьте её прямо на дорожку, без отростка.</p>
+<h3 id="razmer-i-mesto">Размер и место<a aria-label="Ссылка на раздел" class="hl" href="#razmer-i-mesto">#</a></h3>
 <ul><li>
-Диаметр 1,0 мм. Меньше 0,8 мм игла начинает промахиваться.
+Диаметр 1,0 мм. Меньше 0,8 мм игла начинает промахиваться.
 </li><li>
-Между центрами 2,54 мм. Можно 1,27 мм, но иглы тоньше, дороже и чаще гнутся.
+Между центрами 2,54 мм. Можно 1,27 мм, но иглы тоньше, дороже и чаще гнутся.
 </li><li>
-Дальше 5 мм от деталей выше 5 мм, иначе держатель иглы упрётся.
+Дальше 5 мм от деталей выше 5 мм, иначе держатель иглы упрётся.
 </li><li>
-Все точки с одной стороны, лучше снизу. Стенд для двух сторон намного сложнее.
+Все точки с одной стороны, лучше снизу. Стенд для двух сторон намного сложнее.
 </li><li>
-Рядом надпись с именем цепи, а не только TP7.
+Рядом надпись с именем цепи, а не только TP7.
 </li></ul>
 <p>Числа взяты из <a href="https://www.pcbcart.com/article/content/test-point-design-ict-fp.html" rel="noopener noreferrer" target="_blank">руководства PCBCart</a>. Это разумное начало, точные требования даст тот, кто делает стенд.</p>
-<h3 id="kak-sdelat-v-altium">Как сделать в Altium<a aria-label="Ссылка на раздел" class="hl" href="#kak-sdelat-v-altium">#</a></h3>
-<p><strong>Способ 1. Отдельная деталь.</strong> Он самый понятный: точка видна и на схеме, и на плате.</p>
+<h3 id="kak-sdelat-v-altium">Как сделать в Altium<a aria-label="Ссылка на раздел" class="hl" href="#kak-sdelat-v-altium">#</a></h3>
+<p><strong>Способ 1. Отдельная деталь.</strong> Он самый понятный: точка видна и на схеме, и на плате.</p>
 <ol><li>
-В библиотеке символов создайте символ с одним выводом. Designator: <code>TP?</code>.
+В библиотеке символов создайте символ с одним выводом. Designator: <code>TP?</code>.
 </li><li>
-В свойствах символа выберите <strong>Type: Standard (No BOM)</strong>. Тогда точка не попадёт в список покупок.
+В свойствах символа выберите <strong>Type: Standard (No BOM)</strong>. Тогда точка не попадёт в список покупок.
 </li><li>
-В библиотеке корпусов поставьте одну круглую площадку 1,0 мм на слое Top Layer.
+В библиотеке корпусов поставьте одну круглую площадку 1,0 мм на слое Top Layer.
 </li><li>
-Отключите у неё пасту: в свойствах площадки, раздел Paste Mask. Иначе на точке вырастет бугор припоя.
+Отключите у неё пасту: в свойствах площадки, раздел Paste Mask. Иначе на точке вырастет бугор припоя.
 </li><li>
-На схеме подключите символ к нужной цепи и подпишите её.
+На схеме подключите символ к нужной цепи и подпишите её.
 </li></ol>
 <p><strong>Способ 2. Отметить готовую площадку или отверстие.</strong> Удобно, когда места нет.</p>
 <ol><li>
 Щёлкните по площадке или переходному отверстию.
 </li><li>
-В панели Properties найдите раздел <strong>Testpoint</strong> и отметьте <strong>Assembly</strong>, сторону Top или Bottom.
+В панели Properties найдите раздел <strong>Testpoint</strong> и отметьте <strong>Assembly</strong>, сторону Top или Bottom.
 </li><li>
-Снимите маску с этого отверстия, иначе игла упрётся в краску.
+Снимите маску с этого отверстия, иначе игла упрётся в краску.
 </li><li>
-<strong>Tools » Testpoint Manager</strong> покажет, у каких цепей точка есть, а у каких нет.
+<strong>Tools » Testpoint Manager</strong> покажет, у каких цепей точка есть, а у каких нет.
 </li><li>
-Отчёт с координатами: <strong>File » Assembly Outputs » Test Point Report</strong>. Его отдают изготовителю стенда.
+Отчёт с координатами: <strong>File » Assembly Outputs » Test Point Report</strong>. Его отдают изготовителю стенда.
 </li></ol>
-<p>Слово Fabrication рядом с Assembly относится к проверке пустой платы на заводе. Для своих плат она вам обычно не нужна: завод проверяет их по Gerber сам. Подробности в <a href="https://www.altium.com/documentation/altium-designer/pcb/adding-testpoints" rel="noopener noreferrer" target="_blank">документации Altium</a>.</p>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Что на CNCU-01</p><p>Отдельных контрольных точек на плате нет ни одной. Проверять питание приходится на выводах конденсаторов. Для первой версии это терпимо, для серии мы добавили бы шесть точек: GND, 24V, 5V, 3V3, TX и NRST.</p></aside>
+<p>Слово Fabrication рядом с Assembly относится к проверке пустой платы на заводе. Для своих плат она вам обычно не нужна: завод проверяет их по Gerber сам. Подробности в <a href="https://www.altium.com/ru/documentation/altium-designer/pcb/adding-testpoints" rel="noopener noreferrer" target="_blank">документации Altium</a>.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Что на CNCU-01</p><p>Отдельных контрольных точек на плате нет ни одной. Проверять питание приходится на выводах конденсаторов. Для первой версии это терпимо, для серии мы добавили бы шесть точек: GND, 24V, 5V, 3V3, TX и NRST.</p></aside>
 <h2 id="repernye-tochki"><span id="b-s12"></span>Реперные точки<a aria-label="Ссылка на раздел" class="hl" href="#repernye-tochki">#</a></h2>
-<p>Автомат, который ставит детали, смотрит на плату камерой. Ему нужны метки, по которым он поймёт, насколько плата сдвинута и повёрнута. Эти метки называют <strong>реперными точками</strong>, по-английски fiducial.</p>
-<figure><img alt="Реперная точка и её место" decoding="async" height="720" loading="lazy" src="../img/74580cb9869ec1.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption>Рис. 9.10.6. Реперная точка и её место</figcaption></figure>
-<figure id="p-9c38dd50"><img alt="Реперная точка на настоящей плате, слева вверху. Круглая медь без отверстия, маска вокруг неё снята" data-kind="jpg" decoding="async" height="555" loading="lazy" src="../img/9c38dd50e173bc.webp" style="max-width:min(100%,453px)" width="918"/><figcaption>Рис. 9.10.7. Реперная точка на настоящей плате, слева вверху. Круглая медь без отверстия, маска вокруг неё снята<br/>Источник: <a href="https://learn.adafruit.com/assets/28974" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0, обрезано</figcaption></figure>
+<p>Автомат, который ставит детали, смотрит на плату камерой. Ему нужны метки, по которым он поймёт, насколько плата сдвинута и повёрнута. Эти метки называют <strong>реперными точками</strong>, по-английски fiducial.</p>
+<figure><img alt="Реперная точка и её место" decoding="async" height="720" loading="lazy" src="../img/ce9c9a5f8e7ca7.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 9.10.6.</b> Реперная точка и её место</figcaption></figure>
+<figure id="p-716f078c"><img alt="Реперная точка на настоящей плате, слева вверху. Круглая медь без отверстия, маска вокруг неё снята" data-kind="jpg" decoding="async" height="555" loading="lazy" src="../img/716f078cd92721.webp" style="max-width:min(100%,453px)" width="918"/><figcaption><b>Рис. 9.10.7.</b> Реперная точка на настоящей плате, слева вверху. Круглая медь без отверстия, маска вокруг неё снята<br/>Источник: <a href="https://learn.adafruit.com/assets/28974" rel="noopener noreferrer" target="_blank">lady ada, Adafruit</a>, CC BY-SA 3.0, обрезано</figcaption></figure>
 <ul><li>
-Круг меди 1 мм без отверстия. Окно в маске 2 мм, внутри него нет ни меди, ни надписей.
+Круг меди 1 мм без отверстия. Окно в маске 2 мм, внутри него нет ни меди, ни надписей.
 </li><li>
-Три штуки по углам, как можно дальше друг от друга. Две точки покажут сдвиг и поворот, третья ещё и растяжение платы.
+Три штуки по углам, как можно дальше друг от друга. Две точки покажут сдвиг и поворот, третья ещё и растяжение платы.
 </li><li>
 <strong>Четвёртый угол оставляют пустым.</strong> Тогда перевёрнутую на 180° плату автомат заметит.
 </li><li>
-Если детали с двух сторон, точки нужны на обеих.
+Если детали с двух сторон, точки нужны на обеих.
 </li><li>
-У микросхем с шагом 0,5 мм и мельче ставят ещё две, по диагонали. Их называют местными.
+У микросхем с шагом 0,5 мм и мельче ставят ещё две, по диагонали. Их называют местными.
 </li><li>
-Центр точки не ближе 3,85 мм к краю: край платы зажат в транспортёре, и камера его не видит.
+Центр точки не ближе 3,85 мм к краю: край платы зажат в транспортёре, и камера его не видит.
 </li></ul>
 <p>Источники чисел: <a href="https://jlcpcb.com/blog/fiducial-marks" rel="noopener noreferrer" target="_blank">JLCPCB</a> и <a href="https://www.advancedpcb.com/en-us/resources/blog/fiducials/" rel="noopener noreferrer" target="_blank">Advanced PCB</a>. Там же сказано, что жёсткого стандарта на размер нет, последнее слово за сборщиком.</p>
-<p><strong>Как сделать в Altium.</strong> Новый корпус в библиотеке, одна круглая площадка 1,0 мм на Top Layer без пасты. Solder Mask Expansion задайте вручную 0,5 мм: 1 + 2 × 0,5 = 2 мм. Вокруг поставьте запрет для полигона: <strong>Place » Keepout</strong>, круг 2 мм. Символ с типом Standard (No BOM), имя FID1.</p>
+<p><strong>Как сделать в Altium.</strong> Новый корпус в библиотеке, одна круглая площадка 1,0 мм на Top Layer без пасты. Solder Mask Expansion задайте вручную 0,5 мм: 1 + 2 × 0,5 = 2 мм. Вокруг поставьте запрет для полигона: <strong>Place » Keepout</strong>, круг 2 мм. Символ с типом Standard (No BOM), имя FID1.</p>
 <p>Для платы, которую вы паяете сами, реперные точки не нужны. Но места они почти не занимают, поэтому их ставят заранее.</p>
 <h2 id="panel"><span id="b-s13"></span>Панель<a aria-label="Ссылка на раздел" class="hl" href="#panel">#</a></h2>
 <h3 id="kogda-ona-nuzhna">Когда она нужна<a aria-label="Ссылка на раздел" class="hl" href="#kogda-ona-nuzhna">#</a></h3>
-<p><strong>Панель</strong> это несколько плат в одном листе. Её делают в трёх случаях.</p>
+<p><strong>Панель</strong> это несколько плат в одном листе. Её делают в трёх случаях.</p>
 <ol><li>
-Плата слишком мала для автомата. Для сборки Standard у JLCPCB нужно не меньше 70 × 70 мм.
+Плата слишком мала для автомата. Для сборки Standard у JLCPCB нужно не меньше 70 × 70 мм.
 </li><li>
-Плат много. Лист из десяти штук ставят в станок один раз, а не десять.
+Плат много. Лист из десяти штук ставят в станок один раз, а не десять.
 </li><li>
-Край платы занят деталями, и транспортёру не за что держать. Тогда добавляют <strong>технологические поля</strong>, полоски шириной 5 мм, которые потом отламывают.
+Край платы занят деталями, и транспортёру не за что держать. Тогда добавляют <strong>технологические поля</strong>, полоски шириной 5 мм, которые потом отламывают.
 </li></ol>
-<figure id="p-be5938cb"><img alt="Настоящая панель: шестнадцать плат на одном листе, по краям видны технологические поля" data-kind="jpg" decoding="async" height="795" loading="lazy" src="../img/be5938cbb360f7.webp" style="max-width:min(100%,453px)" width="1200"/><figcaption>Рис. 9.10.8. Настоящая панель: шестнадцать плат на одном листе, по краям видны технологические поля<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/electronics-assembly" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Nate)</a>, CC BY-SA 4.0</figcaption></figure>
-<figure><img alt="Панель 2 × 2 с полями, отверстиями и реперными точками" decoding="async" height="1244" loading="lazy" src="../img/a1d5c0ff4fd172.webp" style="max-width:min(100%,634px)" width="1800"/><figcaption>Рис. 9.10.9. Панель 2 × 2 с полями, отверстиями и реперными точками</figcaption></figure>
-<p>Проверим размер на рис. 9.10.9. Две платы по 50 мм дают ширину 100 мм. Две по 40 мм и два поля по 5 мм дают высоту 2 × 40 + 2 × 5 = 90 мм. Обе стороны больше 70 мм, значит, подходит.</p>
-<p>Реперная точка стоит в поле шириной 5 мм. Её центр в 3,85 мм от наружного края, до линии разлома остаётся 1,15 мм. Окно в маске радиусом 1 мм как раз помещается. Отсюда и взялось это странное число.</p>
+<figure id="p-66952a27"><img alt="Настоящая панель: шестнадцать плат на одном листе, по краям видны технологические поля" data-kind="jpg" decoding="async" height="795" loading="lazy" src="../img/66952a274c6cc2.webp" style="max-width:min(100%,453px)" width="1200"/><figcaption><b>Рис. 9.10.8.</b> Настоящая панель: шестнадцать плат на одном листе, по краям видны технологические поля<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/electronics-assembly" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Nate)</a>, CC BY-SA 4.0</figcaption></figure>
+<figure><img alt="Панель 2 × 2 с полями, отверстиями и реперными точками" decoding="async" height="1244" loading="lazy" src="../img/c904de1f098675.webp" style="max-width:min(100%,634px)" width="1800"/><figcaption><b>Рис. 9.10.9.</b> Панель 2 × 2 с полями, отверстиями и реперными точками</figcaption></figure>
+<p>Проверим размер на рис. 9.10.9. Две платы по 50 мм дают ширину 100 мм. Две по 40 мм и два поля по 5 мм дают высоту 2 × 40 + 2 × 5 = 90 мм. Обе стороны больше 70 мм, значит, подходит.</p>
+<p>Реперная точка стоит в поле шириной 5 мм. Её центр в 3,85 мм от наружного края, до линии разлома остаётся 1,15 мм. Окно в маске радиусом 1 мм как раз помещается. Отсюда и взялось это странное число.</p>
 <h3 id="chem-razdelit-platy">Чем разделить платы<a aria-label="Ссылка на раздел" class="hl" href="#chem-razdelit-platy">#</a></h3>
-<figure><img alt="Два способа разделения" decoding="async" height="690" loading="lazy" src="../img/966dffef6cdb92.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 9.10.10. Два способа разделения</figcaption></figure>
-<figure id="p-deb994ff"><img alt="Перемычки на настоящей панели: маленькие платы держатся на тонких мостиках с мелкими отверстиями и отламываются руками" data-kind="jpg" decoding="async" height="217" loading="lazy" src="../img/deb994ff677cb0.webp" style="max-width:min(100%,430px)" width="508"/><figcaption>Рис. 9.10.11. Перемычки на настоящей панели: маленькие платы держатся на тонких мостиках с мелкими отверстиями и отламываются руками<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/pcb-basics" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: SFUptownMaker)</a>, CC BY-SA 4.0</figcaption></figure>
-<p class="tcap">Таблица 9.10.4. V-cut или перемычки</p>
-<div class="tw"><table><thead><tr><th></th><th>V-cut</th><th>Перемычки с отверстиями</th></tr></thead><tbody><tr><td>Как выглядит</td><td>Прямой надрез сверху и снизу</td><td>Мостики с рядом мелких отверстий</td></tr><tr><td>Форма платы</td><td>Только прямоугольная, линия через весь лист</td><td>Любая</td></tr><tr><td>Место между платами</td><td>0 мм</td><td>1,6-2 мм</td></tr><tr><td>Край после разлома</td><td>Ровный, чуть шершавый</td><td>Зубчики, их подпиливают</td></tr><tr><td>Нагрузка при разломе</td><td>По всей длине</td><td>Только у мостиков</td></tr><tr><td>Ограничения</td><td>Толщина от 0,6 мм, панель 70-475 мм</td><td>5-8 отверстий по 0,6 мм, промежуток между ними 0,35-0,4 мм</td></tr><tr><td>Детали, висящие за край</td><td>Нельзя</td><td>Можно, если под ними вырез</td></tr></tbody></table></div>
+<figure><img alt="Два способа разделения" decoding="async" height="690" loading="lazy" src="../img/c471a1db9693b7.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption><b>Рис. 9.10.10.</b> Два способа разделения</figcaption></figure>
+<figure id="p-c52ff767"><img alt="Перемычки на настоящей панели: маленькие платы держатся на тонких мостиках с мелкими отверстиями и отламываются руками" data-kind="jpg" decoding="async" height="217" loading="lazy" src="../img/c52ff767ac09ed.webp" style="max-width:min(100%,430px)" width="508"/><figcaption><b>Рис. 9.10.11.</b> Перемычки на настоящей панели: маленькие платы держатся на тонких мостиках с мелкими отверстиями и отламываются руками<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/pcb-basics" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: SFUptownMaker)</a>, CC BY-SA 4.0</figcaption></figure>
+<p class="tcap"><b>Таблица 9.10.4.</b> V-cut или перемычки</p>
+<div class="tw"><table><thead><tr><th></th><th>V-cut</th><th>Перемычки с отверстиями</th></tr></thead><tbody><tr><td>Как выглядит</td><td>Прямой надрез сверху и снизу</td><td>Мостики с рядом мелких отверстий</td></tr><tr><td>Форма платы</td><td>Только прямоугольная, линия через весь лист</td><td>Любая</td></tr><tr><td>Место между платами</td><td>0 мм</td><td>1,6-2 мм</td></tr><tr><td>Край после разлома</td><td>Ровный, чуть шершавый</td><td>Зубчики, их подпиливают</td></tr><tr><td>Нагрузка при разломе</td><td>По всей длине</td><td>Только у мостиков</td></tr><tr><td>Ограничения</td><td>Толщина от 0,6 мм, панель 70-475 мм</td><td>5-8 отверстий по 0,6 мм, промежуток между ними 0,35-0,4 мм</td></tr><tr><td>Детали, висящие за край</td><td>Нельзя</td><td>Можно, если под ними вырез</td></tr></tbody></table></div>
 <p>Числа из руководств JLCPCB: <a href="https://jlcpcb.com/blog/v-cut-panelization-standards" rel="noopener noreferrer" target="_blank">V-cut</a>, <a href="https://jlcpcb.com/blog/mouse-bite-panelization-guide" rel="noopener noreferrer" target="_blank">перемычки</a>.</p>
-<aside class="co co-warn"><p class="co-t">Осторожно. Разъём USB, который торчит за край</p><p>На рис. 9.10.9 разъёмы правых плат смотрят на соседей. Если корпус разъёма выступает за край на 1 мм, он ляжет на чужую плату. Выход: перемычки вместо V-cut или поворот плат на 180°, чтобы все разъёмы смотрели наружу.</p></aside>
-<h3 id="keramika-u-linii-razloma">Керамика у линии разлома<a aria-label="Ссылка на раздел" class="hl" href="#keramika-u-linii-razloma">#</a></h3>
-<figure><img alt="Почему трескаются конденсаторы" decoding="async" height="630" loading="lazy" src="../img/5154ba868b0bdf.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption>Рис. 9.10.12. Почему трескаются конденсаторы</figcaption></figure>
-<p>Плату ломают руками или роликом, и она изгибается. Керамический конденсатор изгибаться не умеет и трескается от угла площадки. Снаружи трещины не видно. Хуже всего, что конденсатор может замкнуть накоротко не сразу, а через месяц, когда внутрь попадёт влага.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Разъём USB, который торчит за край</p><p>На рис. 9.10.9 разъёмы правых плат смотрят на соседей. Если корпус разъёма выступает за край на 1 мм, он ляжет на чужую плату. Выход: перемычки вместо V-cut или поворот плат на 180°, чтобы все разъёмы смотрели наружу.</p></aside>
+<h3 id="keramika-u-linii-razloma">Керамика у линии разлома<a aria-label="Ссылка на раздел" class="hl" href="#keramika-u-linii-razloma">#</a></h3>
+<figure><img alt="Почему трескаются конденсаторы" decoding="async" height="630" loading="lazy" src="../img/52baf2dd3b9f29.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption><b>Рис. 9.10.12.</b> Почему трескаются конденсаторы</figcaption></figure>
+<p>Плату ломают руками или роликом, и она изгибается. Керамический конденсатор изгибаться не умеет и трескается от угла площадки. Снаружи трещины не видно. Хуже всего, что конденсатор может замкнуть накоротко не сразу, а через месяц, когда внутрь попадёт влага.</p>
 <ul><li>
 Ставьте конденсатор <strong>вдоль</strong> линии разлома. Murata называет это самым действенным способом (<a href="https://article.murata.com/article/layout-helps-prevent-chip-mlcc-from-cracking" rel="noopener noreferrer" target="_blank">статья</a>).
 </li><li>
-Держите его подальше от линии. Наш ориентир 5 мм, для корпусов 1206 и крупнее больше.
+Держите его подальше от линии. Наш ориентир 5 мм, для корпусов 1206 и крупнее больше.
 </li><li>
-Если отодвинуть нельзя, рядом делают прорезь: она не пускает изгиб к детали.
+Если отодвинуть нельзя, рядом делают прорезь: она не пускает изгиб к детали.
 </li><li>
-Те же правила действуют у винтов и у разъёмов, в которые с силой втыкают кабель.
+Те же правила действуют у винтов и у разъёмов, в которые с силой втыкают кабель.
 </li></ul>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Два настоящих примера с CNCU-01</p><p>Мы измерили расстояние от площадок до края. У C11 (0603, 100 нФ) оно 1,1 мм, у C53 (1206, 100 пФ, 1000 В) 1,5 мм. Оба стоят вдоль края, это хорошо. Плата заказана по одной и фрезерована, поэтому линии разлома рядом нет. Но делать из неё панель с V-cut по левому краю нельзя, пока эти детали не отодвинут.</p></aside>
-<h3 id="panel-v-altium-po-shagam">Панель в Altium по шагам<a aria-label="Ссылка на раздел" class="hl" href="#panel-v-altium-po-shagam">#</a></h3>
-<p>Сначала закончите одну плату и пройдите проверки из урока <a href="../m09/6.html">9.6</a>. Потом:</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Два настоящих примера с CNCU-01</p><p>Мы измерили расстояние от площадок до края. У C11 (0603, 100 нФ) оно 1,1 мм, у C53 (1206, 100 пФ, 1000 В) 1,5 мм. Оба стоят вдоль края, это хорошо. Плата заказана по одной и фрезерована, поэтому линии разлома рядом нет. Но делать из неё панель с V-cut по левому краю нельзя, пока эти детали не отодвинут.</p></aside>
+<h3 id="panel-v-altium-po-shagam">Панель в Altium по шагам<a aria-label="Ссылка на раздел" class="hl" href="#panel-v-altium-po-shagam">#</a></h3>
+<p>Сначала закончите одну плату и пройдите проверки из урока <a href="../m09/6.html">9.6</a>. Потом:</p>
 <ol><li>
-<strong>File » New » PCB.</strong> Сохраните в проект как <code>STM32_Mini_Panel.PcbDoc</code>.
+<strong>File » New » PCB.</strong> Сохраните в проект как <code>STM32_Mini_Panel.PcbDoc</code>.
 </li><li>
-Задайте лист 100 × 90 мм: нарисуйте прямоугольник на механическом слое, выделите его и выберите <strong>Design » Board Shape » Define Board Shape from Selected Objects</strong>.
+Задайте лист 100 × 90 мм: нарисуйте прямоугольник на механическом слое, выделите его и выберите <strong>Design » Board Shape » Define Board Shape from Selected Objects</strong>.
 </li><li>
 <strong>Place » Embedded Board Array/Panelize.</strong> До щелчка нажмите <strong>Tab</strong>.
 </li><li>
-В поле <strong>PCB Document</strong> выберите файл своей платы.
+В поле <strong>PCB Document</strong> выберите файл своей платы.
 </li><li>
 <strong>Column Count</strong> 2, <strong>Row Count</strong> 2.
 </li><li>
-<strong>Column Spacing</strong> 50 мм, <strong>Row Spacing</strong> 40 мм. Это шаг, а не зазор: расстояние от начала одной платы до начала следующей. Для перемычек с зазором 2 мм было бы 52 и 42.
+<strong>Column Spacing</strong> 50 мм, <strong>Row Spacing</strong> 40 мм. Это шаг, а не зазор: расстояние от начала одной платы до начала следующей. Для перемычек с зазором 2 мм было бы 52 и 42.
 </li><li>
-Щёлкните в точке 0; 5 мм. Снизу и сверху останутся поля по 5 мм.
+Щёлкните в точке 0; 5 мм. Снизу и сверху останутся поля по 5 мм.
 </li><li>
 Если Altium спросит про разные слои, согласитесь на автоматическую подгонку.
 </li><li>
-На отдельном механическом слое проведите линии V-cut через весь лист и подпишите текстом <code>V-CUT</code>.
+На отдельном механическом слое проведите линии V-cut через весь лист и подпишите текстом <code>V-CUT</code>.
 </li><li>
-В поля поставьте реперные точки и четыре отверстия 2 мм без металла.
+В поля поставьте реперные точки и четыре отверстия 2 мм без металла.
 </li><li>
-Выпустите Gerber <strong>из файла панели</strong>, а не из платы.
+Выпустите Gerber <strong>из файла панели</strong>, а не из платы.
 </li></ol>
-<p>Панель хранит ссылку на плату. Исправили плату, панель обновилась. Копировать дорожки вручную не нужно. Все поля описаны в <a href="https://www.altium.com/documentation/altium-designer/pcb/board-panelization" rel="noopener noreferrer" target="_blank">документации Altium</a>.</p>
-<aside class="co co-tip"><p class="co-t">Совет. Можно не рисовать самому</p><p>При заказе у JLCPCB есть пункт Panel by JLCPCB: загружаете одну плату и пишете, сколько штук в ряд. Поля и точки завод добавит сам. Для первых заказов так проще, для серии лучше своя панель: вы точно знаете, что где стоит.</p></aside>
-<h2 id="proverka-pered-otpravkoy-v-seriyu"><span id="b-s18"></span>Проверка перед отправкой в серию<a aria-label="Ссылка на раздел" class="hl" href="#proverka-pered-otpravkoy-v-seriyu">#</a></h2>
+<p>Панель хранит ссылку на плату. Исправили плату, панель обновилась. Копировать дорожки вручную не нужно. Все поля описаны в <a href="https://www.altium.com/ru/documentation/altium-designer/pcb/board-panelization" rel="noopener noreferrer" target="_blank">документации Altium</a>, на русском.</p>
+<aside class="co co-tip"><p class="co-t">Совет. Можно не рисовать самому</p><p>При заказе у JLCPCB есть пункт Panel by JLCPCB: загружаете одну плату и пишете, сколько штук в ряд. Поля и точки завод добавит сам. Для первых заказов так проще, для серии лучше своя панель: вы точно знаете, что где стоит.</p></aside>
+<h2 id="proverka-pered-otpravkoy-v-seriyu"><span id="b-s18"></span>Проверка перед отправкой в серию<a aria-label="Ссылка на раздел" class="hl" href="#proverka-pered-otpravkoy-v-seriyu">#</a></h2>
 <aside class="co co-check"><p class="co-t">Проверьте себя. Двенадцать вопросов</p><ol><li>
-Все размеры не меньше рабочих, а не предельных?
+Все размеры не меньше рабочих, а не предельных?
 </li><li>
-Отверстия под выводы больше выводов на 0,2 мм?
+Отверстия под выводы больше выводов на 0,2 мм?
 </li><li>
-Нет открытых отверстий в площадках?
+Нет открытых отверстий в площадках?
 </li><li>
-У мелких деталей в полигоне есть мостики?
+У мелких деталей в полигоне есть мостики?
 </li><li>
-Соседние площадки не ближе 0,5 мм?
+Соседние площадки не ближе 0,5 мм?
 </li><li>
-Первая ножка и полярность видны после пайки?
+Первая ножка и полярность видны после пайки?
 </li><li>
-На каждое питание, землю, NRST и UART есть контрольная точка?
+На каждое питание, землю, NRST и UART есть контрольная точка?
 </li><li>
-Точки с одной стороны и дальше 5 мм от высоких деталей?
+Точки с одной стороны и дальше 5 мм от высоких деталей?
 </li><li>
 Три реперные точки стоят, четвёртый угол пустой?
 </li><li>
-Точки TP и FID не попали в BOM?
+Точки TP и FID не попали в BOM?
 </li><li>
-Керамика стоит вдоль линий разлома и дальше 5 мм от них?
+Керамика стоит вдоль линий разлома и дальше 5 мм от них?
 </li><li>
 Размер панели внутри пределов завода?
 </li></ol></aside>
-<aside class="co co-task"><p class="co-t">Задание. Задание</p><ol><li>
-Плата 30 × 25 мм, нужна сборка Standard у JLCPCB. Соберите самую маленькую панель с V-cut и полями по 5 мм сверху и снизу. Сколько плат в ней будет?
-</li><li>
-Та же плата, но с перемычками и зазором 2 мм. Какие Column Spacing и Row Spacing вписать?
-</li><li>
-Штырь круглый, диаметр 1,0 мм. Какое отверстие нарисовать?
-</li><li>
-Найдите в своём проекте из урока <a href="../m09/3.html">9.3</a> место для точек GND, 3V3, TX и NRST.
-</li></ol></aside>
-<details class="answer"><summary>Ответ. Ответы</summary><div><ul><li>
-Задание 1. По ширине 3 × 30 = 90 мм, двух не хватает: 60 мм меньше 70. По высоте 3 × 25 + 10 = 85 мм, два ряда дают 60 мм и не подходят. Всего 3 × 3 = 9 плат, лист 90 × 85 мм.
-</li><li>
-Задание 2. 32 мм и 27 мм.
-</li><li>
-Задание 3. 1,2 мм. Если завод сделает на 0,08 мм меньше, останется 1,12 мм, и штырь войдёт.
-</li><li>
-Задание 4. Удобнее всего нижняя сторона рядом с разъёмом SWD: эти цепи там уже есть.
-</li></ul></div></details>
+<aside class="co co-task"><p class="co-t">Задание</p><ol><li>
+Плата 30 × 25 мм, нужна сборка Standard у JLCPCB. Соберите самую маленькую панель с V-cut и полями по 5 мм сверху и снизу. Плату можно повернуть. Сколько плат будет в панели?
+<details class="qa"><summary>Показать решение</summary><div>Плату выгодно повернуть: 25 мм по ширине, 30 мм по высоте. Три в ряд дают 3 × 25 = 75 мм. Два ряда и поля: 2 × 30 + 10 = 70 мм, ровно предел. Всего 6 плат, лист 75 × 70 мм. Без поворота нужны три платы в ряд и три ряда, это 9 плат и лист 90 × 85 мм.</div></details></li><li>
+Та же плата без поворота, 30 мм по ширине, но с перемычками и зазором 2 мм. Какие Column Spacing и Row Spacing вписать?
+<details class="qa"><summary>Показать решение</summary><div>32 мм и 27 мм.</div></details></li><li>
+Штырь круглый, диаметр 1,0 мм. Какое отверстие нарисовать?
+<details class="qa"><summary>Показать решение</summary><div>1,2 мм. Если завод сделает на 0,08 мм меньше, останется 1,12 мм, и штырь войдёт.</div></details></li><li>
+Найдите в своём проекте из урока <a href="../m09/3.html">9.3</a> место для точек GND, 3V3, TX и NRST.
+<details class="qa"><summary>Показать решение</summary><div>Удобнее всего нижняя сторона рядом с разъёмом SWD: эти цепи там уже есть.</div></details></li></ol></aside>
+
 <h2 id="istochniki"><span id="b-s19"></span>Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
 <ul><li>
-JLCPCB: <a href="https://jlcpcb.com/capabilities/Capabilities" rel="noopener noreferrer" target="_blank">возможности</a>, <a href="https://jlcpcb.com/capabilities/pcb-assembly-capabilities" rel="noopener noreferrer" target="_blank">сборка</a>, <a href="https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order" rel="noopener noreferrer" target="_blank">поля и реперные точки</a>, <a href="https://jlcpcb.com/help/article/specifications-for-adding-process-edges-and-positioning-holes" rel="noopener noreferrer" target="_blank">отверстия и поля</a>, <a href="https://jlcpcb.com/help/article/PCB-Panelization" rel="noopener noreferrer" target="_blank">панели</a>.
+JLCPCB: <a href="https://jlcpcb.com/capabilities/Capabilities" rel="noopener noreferrer" target="_blank">возможности</a>, <a href="https://jlcpcb.com/capabilities/pcb-assembly-capabilities" rel="noopener noreferrer" target="_blank">сборка</a>, <a href="https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order" rel="noopener noreferrer" target="_blank">поля и реперные точки</a>, <a href="https://jlcpcb.com/help/article/specifications-for-adding-process-edges-and-positioning-holes" rel="noopener noreferrer" target="_blank">отверстия и поля</a>, <a href="https://jlcpcb.com/help/article/PCB-Panelization" rel="noopener noreferrer" target="_blank">панели</a>.
 </li><li>
-PCBWay: <a href="https://pcbway.com/pcb_prototype/Panel_Requirements_for_Assembly.html" rel="noopener noreferrer" target="_blank">требования к панели для сборки</a>. Полезно сравнить: окно реперной точки там 1,7 мм, а не 2.
+PCBWay: <a href="https://pcbway.com/pcb_prototype/Panel_Requirements_for_Assembly.html" rel="noopener noreferrer" target="_blank">требования к панели для сборки</a>. Полезно сравнить: окно реперной точки там 1,7 мм, а не 2.
 </li><li>
-Altium: <a href="https://www.altium.com/documentation/altium-designer/pcb/adding-testpoints" rel="noopener noreferrer" target="_blank">контрольные точки</a>, <a href="https://www.altium.com/documentation/altium-designer/pcb/board-panelization" rel="noopener noreferrer" target="_blank">панели</a>.
+Altium, на русском: <a href="https://www.altium.com/ru/documentation/altium-designer/pcb/adding-testpoints" rel="noopener noreferrer" target="_blank">контрольные точки</a>, <a href="https://www.altium.com/ru/documentation/altium-designer/pcb/board-panelization" rel="noopener noreferrer" target="_blank">панели</a>.
 </li><li>
 <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">CNCU-01</a>, GPL-3.0. Расстояния измерены нами по файлу платы.
 </li><li>
-Рисунки сделаны для урока. Панель из примера мы не заказывали и на заводе не проверяли.
+Рисунки сделаны для урока. Панель из примера мы не заказывали и на заводе не проверяли.
 </li><li>
-Фото: уроки <a href="https://learn.sparkfun.com" rel="noopener noreferrer" target="_blank">SparkFun</a> (CC BY-SA 4.0) и <a href="https://learn.adafruit.com" rel="noopener noreferrer" target="_blank">Adafruit</a> (CC BY-SA 3.0). Автор и ссылка стоят под каждым снимком.
+Фото: уроки <a href="https://learn.sparkfun.com" rel="noopener noreferrer" target="_blank">SparkFun</a> (CC BY-SA 4.0) и <a href="https://learn.adafruit.com" rel="noopener noreferrer" target="_blank">Adafruit</a> (CC BY-SA 3.0). Автор и ссылка стоят под каждым снимком.
 </li></ul>
 <footer class="lf"><button type="button" class="done" data-done="m09/10.html">Отметить пройденным</button>
 <p></p></footer>
@@ -273,6 +266,6 @@ Altium: <a href="https://www.altium.com/documentation/altium-designer/pcb/adding
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?8f72f9eb"></script>
+<script src="../assets/site.js?7bdd9964"></script>
 </body>
 </html>

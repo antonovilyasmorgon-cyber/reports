@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title> Карточка устройства · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
-<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
-<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?7bdd9964">
+<link rel="stylesheet" href="../assets/web.css?7bdd9964">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="Карточка устройства">
 <a class="skip" href="#main">К содержанию</a>
@@ -21,13 +22,13 @@
 <aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
 <a class="mod" href="index.html">08 Даташиты и оптимизация</a><p>Уровень 1: основы</p><ol><li data-l="m08/1.html"><a href="../m08/1.html"><span>8.1</span>Как читать даташит и где что искать</a></li><li data-l="m08/2.html"><a href="../m08/2.html"><span>8.2</span>Питание, уровни и токи: можно ли это подключить</a></li><li data-l="m08/3.html"><a href="../m08/3.html"><span>8.3</span>Карта регистров: читаем, пишем, меняем отдельные биты</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m08/4.html"><a href="../m08/4.html"><span>8.4</span>Драйвер BME280 с нуля по даташиту</a></li><li data-l="m08/5.html"><a href="../m08/5.html"><span>8.5</span>Временные диаграммы: I2C и SPI на бумаге и на деле</a></li><li data-l="m08/6.html"><a href="../m08/6.html"><span>8.6</span>Устройства с другим характером: SHT31, INA219, память 24Cxx</a></li><li data-l="m08/7.html"><a href="../m08/7.html"><span>8.7</span>Незнакомое устройство: порядок работы, errata и поиск причины молчания</a></li><li data-l="m08/8.html"><a href="../m08/8.html"><span>8.8</span>Измеряем код: размер и такты</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m08/9.html"><a href="../m08/9.html"><span>8.9</span>Уменьшаем код: с 37 КБ до 2,5 КБ</a></li><li data-l="m08/10.html"><a href="../m08/10.html"><span>8.10</span>Ускоряем код: таблицы, целые числа, DMA</a></li><li data-l="m08/11.html"><a href="../m08/11.html"><span>8.11</span>Прибор целиком на регистрах, без HAL</a></li></ol><p>Дополнительно</p><ol><li data-l="m08/kartochka-ustroystva-blank.html"><a href="../m08/kartochka-ustroystva-blank.html" aria-current="page"><span>+</span>Карточка устройства</a></li><li data-l="m08/chek-list-ustroystvo-molchit.html"><a href="../m08/chek-list-ustroystvo-molchit.html"><span>+</span>Чек-лист «Устройство молчит»</a></li></ol></div></details></aside>
 <main id="main"><article>
-<header class="lh"><p class="crumb"><a href="index.html">Даташиты и оптимизация</a><span>дополнение</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>5 мин чтения</span></p>
+<header class="lh"><div class="crumb"><a href="index.html">Даташиты и оптимизация</a><span>дополнение</span><span class="lv" title="Уровень 1: основы"><span class="vh">Уровень 1</span><i class="on"></i><i></i><i></i></span><span>чтение 5 мин</span><details class="rd"><summary aria-label="Размер букв и шрифт"><b>Аа</b></summary></details></div>
 <h1>Карточка устройства</h1></header>
 <details class="toc-m"><summary>Содержание урока</summary><ol></ol></details>
 <div class="tw"><table><tbody><tr><td><strong>Устройство</strong></td><td></td></tr><tr><td><strong>Файл даташита, версия, дата</strong></td><td></td></tr><tr><td><strong>Модуль, где куплен</strong></td><td></td></tr></tbody></table></div>
-<p>Заполняйте по даташиту производителя. В последний столбец пишите страницу или номер таблицы.</p>
-<p class="tcap">Таблица 1.1. Ответы из даташита</p>
-<div class="tw"><table><thead><tr><th>Вопрос</th><th>Ответ</th><th>Где нашли</th></tr></thead><tbody><tr><td>Что измеряет или делает</td><td></td><td></td></tr><tr><td>Рабочее питание (min и max)</td><td></td><td></td></tr><tr><td>Предел питания (absolute maximum)</td><td></td><td></td></tr><tr><td>Предел на ножках связи</td><td></td><td></td></tr><tr><td>Ток в работе и во сне (max)</td><td></td><td></td></tr><tr><td>Интерфейс и максимальная скорость</td><td></td><td></td></tr><tr><td>Адрес I2C, 7 бит, и от чего он зависит</td><td></td><td></td></tr><tr><td>Как проверить связь (регистр и число)</td><td></td><td></td></tr><tr><td>Размер регистра, порядок байтов</td><td></td><td></td></tr><tr><td>Как сбросить</td><td></td><td></td></tr><tr><td>Сколько ждать после включения</td><td></td><td></td></tr><tr><td>Сколько длится измерение</td><td></td><td></td></tr><tr><td>Нужные подтяжки и конденсаторы</td><td></td><td></td></tr><tr><td>Ножки, которые нельзя оставлять в воздухе</td><td></td><td></td></tr><tr><td>Что записать, чтобы начать работу</td><td></td><td></td></tr><tr><td>Известные ошибки (errata)</td><td></td><td></td></tr></tbody></table></div>
+<p>Заполняйте по даташиту производителя. В последний столбец пишите страницу или номер таблицы.</p>
+<p class="tcap"><b>Таблица 8.1.1.</b> Ответы из даташита</p>
+<div class="tw"><table><thead><tr><th>Вопрос</th><th>Ответ</th><th>Где нашли</th></tr></thead><tbody><tr><td>Что измеряет или делает</td><td></td><td></td></tr><tr><td>Рабочее питание (min и max)</td><td></td><td></td></tr><tr><td>Предел питания (absolute maximum)</td><td></td><td></td></tr><tr><td>Предел на ножках связи</td><td></td><td></td></tr><tr><td>Ток в работе и во сне (max)</td><td></td><td></td></tr><tr><td>Интерфейс и максимальная скорость</td><td></td><td></td></tr><tr><td>Адрес I2C, 7 бит, и от чего он зависит</td><td></td><td></td></tr><tr><td>Как проверить связь (регистр и число)</td><td></td><td></td></tr><tr><td>Размер регистра, порядок байтов</td><td></td><td></td></tr><tr><td>Как сбросить</td><td></td><td></td></tr><tr><td>Сколько ждать после включения</td><td></td><td></td></tr><tr><td>Сколько длится измерение</td><td></td><td></td></tr><tr><td>Нужные подтяжки и конденсаторы</td><td></td><td></td></tr><tr><td>Ножки, которые нельзя оставлять в воздухе</td><td></td><td></td></tr><tr><td>Что записать, чтобы начать работу</td><td></td><td></td></tr><tr><td>Известные ошибки (errata)</td><td></td><td></td></tr></tbody></table></div>
 <footer class="lf"><button type="button" class="done" data-done="m08/kartochka-ustroystva-blank.html">Отметить пройденным</button>
 <p></p></footer>
 <nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m08/11.html"><small>Назад</small>Прибор целиком на регистрах, без HAL</a><a class="next" href="../m08/chek-list-ustroystvo-molchit.html"><small>Дальше</small>Чек-лист «Устройство молчит»</a></nav>
@@ -38,6 +39,6 @@
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?8f72f9eb"></script>
+<script src="../assets/site.js?7bdd9964"></script>
 </body>
 </html>

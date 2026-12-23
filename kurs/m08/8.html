@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>8.8 Измеряем код: размер и такты · KURS</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?8f72f9eb">
-<link rel="stylesheet" href="../assets/web.css?8f72f9eb">
-<script>try{var t=localStorage.getItem('theme');if(t=='dark'||t=='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?7bdd9964">
+<link rel="stylesheet" href="../assets/web.css?7bdd9964">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
 </head>
 <body class="lesson" data-root="../" data-title="8.8 Измеряем код: размер и такты">
 <a class="skip" href="#main">К содержанию</a>
@@ -21,14 +22,14 @@
 <aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
 <a class="mod" href="index.html">08 Даташиты и оптимизация</a><p>Уровень 1: основы</p><ol><li data-l="m08/1.html"><a href="../m08/1.html"><span>8.1</span>Как читать даташит и где что искать</a></li><li data-l="m08/2.html"><a href="../m08/2.html"><span>8.2</span>Питание, уровни и токи: можно ли это подключить</a></li><li data-l="m08/3.html"><a href="../m08/3.html"><span>8.3</span>Карта регистров: читаем, пишем, меняем отдельные биты</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m08/4.html"><a href="../m08/4.html"><span>8.4</span>Драйвер BME280 с нуля по даташиту</a></li><li data-l="m08/5.html"><a href="../m08/5.html"><span>8.5</span>Временные диаграммы: I2C и SPI на бумаге и на деле</a></li><li data-l="m08/6.html"><a href="../m08/6.html"><span>8.6</span>Устройства с другим характером: SHT31, INA219, память 24Cxx</a></li><li data-l="m08/7.html"><a href="../m08/7.html"><span>8.7</span>Незнакомое устройство: порядок работы, errata и поиск причины молчания</a></li><li data-l="m08/8.html"><a href="../m08/8.html" aria-current="page"><span>8.8</span>Измеряем код: размер и такты</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m08/9.html"><a href="../m08/9.html"><span>8.9</span>Уменьшаем код: с 37 КБ до 2,5 КБ</a></li><li data-l="m08/10.html"><a href="../m08/10.html"><span>8.10</span>Ускоряем код: таблицы, целые числа, DMA</a></li><li data-l="m08/11.html"><a href="../m08/11.html"><span>8.11</span>Прибор целиком на регистрах, без HAL</a></li></ol><p>Дополнительно</p><ol><li data-l="m08/kartochka-ustroystva-blank.html"><a href="../m08/kartochka-ustroystva-blank.html"><span>+</span>Карточка устройства</a></li><li data-l="m08/chek-list-ustroystvo-molchit.html"><a href="../m08/chek-list-ustroystvo-molchit.html"><span>+</span>Чек-лист «Устройство молчит»</a></li></ol></div></details></aside>
 <main id="main"><article>
-<header class="lh"><p class="crumb"><a href="index.html">Даташиты и оптимизация</a><span>8.8</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>15 мин чтения</span></p>
-<h1>Измеряем код: размер и такты</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Модуль 08, урок 4; модуль 06, глава 5 (Build Analyzer)</dd></div><div><dt>Что у вас будет в конце</dt><dd>Отчёт о своей программе: сколько байт занимает каждая функция и сколько тактов она работает</dd></div><div><dt>Детали</dt><dd>Только плата, датчик не нужен</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE. В разделе 6 сказано, что меняется для G071RB и H743ZI2</dd></div><div><dt>Что проверено</dt><dd>Размеры настоящие, из собранных прошивок. В симуляторе посчитаны выполненные команды, а не такты. Такты вы измерите на своей плате</dd></div></dl></header>
-<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-snachala-izmerit-potom-menyat">1. Сначала измерить, потом менять</a></li><li class="l1"><a href="#2-kuda-uhodit-pamyat">2. Куда уходит память</a></li><li class="l2"><a href="#kto-zanyal-mesto">Кто занял место</a></li><li class="l1"><a href="#3-stek-pamyat-kotoruyu-ne-vidno">3. Стек: память, которую не видно</a></li><li class="l1"><a href="#4-skolko-taktov-rabotaet-funkciya">4. Сколько тактов работает функция</a></li><li class="l2"><a href="#tri-pravila-chestnogo-zamera">Три правила честного замера</a></li><li class="l1"><a href="#5-praktika">5. Практика</a></li><li class="l2"><a href="#chto-vidno-iz-tablicy">Что видно из таблицы</a></li><li class="l1"><a href="#6-drugie-platy-g071rb-i-h743zi2">6. Другие платы: G071RB и H743ZI2</a></li><li class="l1"><a href="#7-chastye-oshibki">7. Частые ошибки</a></li><li class="l1"><a href="#8-zadaniya">8. Задания</a></li><li class="l1"><a href="#9-otvety">9. Ответы</a></li><li class="l1"><a href="#10-proverte-sebya">10. Проверьте себя</a></li><li class="l1"><a href="#11-istochniki">11. Источники</a></li></ol></details>
+<header class="lh"><div class="crumb"><a href="index.html">Даташиты и оптимизация</a><span>8.8</span><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span><span>чтение 15 мин</span><span>практика 1,5 ч</span><details class="rd"><summary aria-label="Размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>Измеряем код: размер и такты</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Урок <a href="../m08/4.html">8.4</a>; урок <a href="../m06/5.html">6.5</a> (Build Analyzer)</dd></div><div><dt>Что у вас будет в конце</dt><dd>Отчёт о своей программе: сколько байт занимает каждая функция и сколько тактов она работает</dd></div><div><dt>Детали</dt><dd>Только плата, датчик не нужен</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE. В разделе 6 сказано, что меняется для G071RB и H743ZI2</dd></div><div><dt>Практика</dt><dd>Примерно 1,5 часа: измерить размер и такты своей программы, три задания</dd></div><div><dt>Что проверено</dt><dd>Размеры настоящие, из собранных прошивок. В симуляторе посчитаны выполненные команды, а не такты. Такты вы измерите на своей плате</dd></div></dl><div class="fls"><a class="bt" href="../files/kurs-8.8.zip" download>Скачать файлы урока</a><small>ZIP, 11 КБ</small><p>Внутри: <code>bench8.c</code>, <code>bench8.h</code>, <code>bme280.c</code>, <code>bme280.h</code>, <code>cyc.c</code>, <code>cyc.h</code>, <code>dev_reg.c</code> и ещё 3. <span>Распаковывайте архивы в одну общую папку, например KURS на диске D: внутри те же пути, что в уроках.</span></p></div></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-snachala-izmerit-potom-menyat">1. Сначала измерить, потом менять</a></li><li class="l1"><a href="#2-kuda-uhodit-pamyat">2. Куда уходит память</a></li><li class="l2"><a href="#kto-zanyal-mesto">Кто занял место</a></li><li class="l1"><a href="#3-stek-pamyat-kotoruyu-ne-vidno">3. Стек: память, которую не видно</a></li><li class="l1"><a href="#4-skolko-taktov-rabotaet-funkciya">4. Сколько тактов работает функция</a></li><li class="l2"><a href="#tri-pravila-chestnogo-zamera">Три правила честного замера</a></li><li class="l1"><a href="#5-praktika">5. Практика</a></li><li class="l2"><a href="#chto-vidno-iz-tablicy">Что видно из таблицы</a></li><li class="l1"><a href="#6-drugie-platy-g071rb-i-h743zi2">6. Другие платы: G071RB и H743ZI2</a></li><li class="l1"><a href="#7-chastye-oshibki">7. Частые ошибки</a></li><li class="l1"><a href="#8-zadaniya">8. Задания</a></li><li class="l1"><a href="#10-proverte-sebya">10. Проверьте себя</a></li><li class="l1"><a href="#11-istochniki">11. Источники</a></li></ol></details>
 <h2 id="1-snachala-izmerit-potom-menyat"><span id="b-s1"></span>1. Сначала измерить, потом менять<a aria-label="Ссылка на раздел" class="hl" href="#1-snachala-izmerit-potom-menyat">#</a></h2>
-<p>Программа медленная или не помещается в память. Первая мысль: переписать то, что кажется тяжёлым. Почти всегда это не то место.</p>
-<p>Правило этого и двух следующих уроков простое:</p>
+<p>Программа медленная или не помещается в память. Первая мысль: переписать то, что кажется тяжёлым. Почти всегда это не то место.</p>
+<p>Правило этого и двух следующих уроков простое:</p>
 <ol><li>
-Измерили и записали число.
+Измерили и записали число.
 </li><li>
 Изменили <strong>одну</strong> вещь.
 </li><li>
@@ -36,38 +37,38 @@
 </li><li>
 Проверили, что программа по-прежнему считает правильно.
 </li></ol>
-<p>Ещё раньше спросите себя, нужно ли это вообще. Если прошивка занимает 13 КБ из 512, уменьшать её незачем. Код чаще читают, чем пишут, и понятная программа дороже сэкономленного килобайта.</p>
+<p>Ещё раньше спросите себя, нужно ли это вообще. Если прошивка занимает 13 КБ из 512, уменьшать её незачем. Код чаще читают, чем пишут, и понятная программа дороже сэкономленного килобайта.</p>
 <h2 id="2-kuda-uhodit-pamyat"><span id="b-s2"></span>2. Куда уходит память<a aria-label="Ссылка на раздел" class="hl" href="#2-kuda-uhodit-pamyat">#</a></h2>
-<figure><img alt="Что где лежит" decoding="async" height="840" loading="lazy" src="../img/a5e08ca0e7e690.webp" style="max-width:min(100%,612px)" width="1800"/><figcaption>Рис. 8.1. Что где лежит<br/>Источник: схема автора курса</figcaption></figure>
-<p>После сборки CubeIDE печатает строку, вот она для прошивки из урока 4:</p>
-<div class="code out"><div class="code-h"><span>Вывод в терминале</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>   text    data     bss     dec     hex filename
+<figure><img alt="Что где лежит" decoding="async" height="840" loading="lazy" src="../img/a5e08ca0e7e690.webp" style="max-width:min(100%,612px)" width="1800"/><figcaption><b>Рис. 8.8.1.</b> Что где лежит<br/>Источник: схема автора курса</figcaption></figure>
+<p>После сборки CubeIDE печатает строку, вот она для прошивки из урока <a href="../m08/4.html">8.4</a>:</p>
+<div class="code out"><div class="code-h"><span>Вывод в терминале</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>   text    data     bss     dec     hex filename
   12756     100    2060   14916    3a44 fw.elf</code></pre></div>
 <ul><li>
-<strong>text</strong>: команды и постоянные данные. Лежат во Flash.
+<strong>text</strong>: команды и постоянные данные. Лежат во Flash.
 </li><li>
-<strong>data</strong>: переменные с начальным значением. Занимают место дважды: значения хранятся во Flash, а работают в RAM.
+<strong>data</strong>: переменные с начальным значением. Занимают место дважды: значения хранятся во Flash, а работают в RAM.
 </li><li>
-<strong>bss</strong>: переменные, которые стартуют с нуля. Только RAM. Сюда же попал запас под стек и кучу, 1536 байт.
+<strong>bss</strong>: переменные, которые стартуют с нуля. Только RAM. Сюда же попал запас под стек и кучу, 1536 байт.
 </li></ul>
-<p>Итого <strong>Flash = text + data</strong>, 12 856 байт. <strong>RAM = data + bss</strong>, 2160 байт.</p>
+<p>Итого <strong>Flash = text + data</strong>, 12 856 байт. <strong>RAM = data + bss</strong>, 2160 байт.</p>
 <h3 id="kto-zanyal-mesto">Кто занял место<a aria-label="Ссылка на раздел" class="hl" href="#kto-zanyal-mesto">#</a></h3>
-<p>Общая цифра не говорит, что уменьшать. Нужен список. В CubeIDE его показывает <strong>Build Analyzer</strong>, вкладка Memory Details. То же умеет команда:</p>
+<p>Общая цифра не говорит, что уменьшать. Нужен список. В CubeIDE его показывает <strong>Build Analyzer</strong>, вкладка Memory Details. То же умеет команда:</p>
 <div class="code"><div class="code-h"><span>Терминал, папка Debug или Release проекта</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>arm-none-eabi-nm --size-sort -S -r project.elf</code></pre></div>
-<p class="tcap">Таблица 8.1. Самые большие функции в прошивке урока 4</p>
+<p class="tcap"><b>Таблица 8.8.1.</b> Самые большие функции в прошивке урока <a href="../m08/4.html">8.4</a></p>
 <div class="tw"><table><thead><tr><th>Функция</th><th>Байт</th><th>Откуда</th></tr></thead><tbody><tr><td><code>HAL_RCC_OscConfig</code></td><td>924</td><td>настройка тактов</td></tr><tr><td><code>__udivmoddi4</code></td><td>700</td><td>деление 64-битных чисел, для давления</td></tr><tr><td><code>_printf_i</code></td><td>644</td><td><code>snprintf</code>, печать целых</td></tr><tr><td><code>HAL_I2C_Mem_Read</code></td><td>628</td><td>чтение регистров</td></tr><tr><td><code>_svfprintf_r</code></td><td>568</td><td><code>snprintf</code>, разбор строки формата</td></tr><tr><td><code>bme280_compensate</code></td><td>486</td><td><strong>наш код</strong></td></tr></tbody></table></div>
-<p>А вот вся прошивка по частям:</p>
-<figure><img alt="Из чего состоит прошивка урока 4 для F446RE" decoding="async" height="720" loading="lazy" src="../img/d8c64ff64f2be3.webp" style="max-width:min(100%,657px)" width="1760"/><figcaption>Рис. 8.2. Из чего состоит прошивка урока 4 для F446RE<br/>Источник: расчёт автора курса по файлу .map, сборка -Os</figcaption></figure>
-<p>Весь наш драйвер вместе с печатью это 1333 байта, десятая часть. Можно неделю сокращать формулы и сэкономить 200 байт. А HAL и <code>snprintf</code> вместе занимают почти три четверти. С них и начнём в уроке 9.</p>
+<p>А вот вся прошивка по частям:</p>
+<figure><img alt="Из чего состоит прошивка урока 8.4 для F446RE" decoding="async" height="720" loading="lazy" src="../img/d8c64ff64f2be3.webp" style="max-width:min(100%,657px)" width="1760"/><figcaption><b>Рис. 8.8.2.</b> Из чего состоит прошивка урока 8.4 для F446RE<br/>Источник: расчёт автора курса по файлу .map, сборка -Os</figcaption></figure>
+<p>Весь наш драйвер вместе с печатью это 1333 байта, десятая часть. Можно неделю сокращать формулы и сэкономить 200 байт. А HAL и <code>snprintf</code> вместе занимают почти три четверти. С них и начнём в уроке <a href="../m08/9.html">8.9</a>.</p>
 <h2 id="3-stek-pamyat-kotoruyu-ne-vidno"><span id="b-s4"></span>3. Стек: память, которую не видно<a aria-label="Ссылка на раздел" class="hl" href="#3-stek-pamyat-kotoruyu-ne-vidno">#</a></h2>
-<p>Локальные переменные живут в стеке, и в строке <code>text data bss</code> их нет. Если стека не хватит, программа испортит чужие данные и упадёт в случайном месте.</p>
-<p>Компилятор умеет сказать, сколько берёт каждая функция. Включите: <strong>Properties &gt; C/C++ Build &gt; Settings &gt; MCU/MPU GCC Compiler &gt; Miscellaneous</strong>, добавьте <code>-fstack-usage</code>. Рядом с объектными файлами появятся файлы <code>.su</code>:</p>
-<p class="tcap">Таблица 8.2. Стек функций урока 4</p>
+<p>Локальные переменные живут в стеке, и в строке <code>text data bss</code> их нет. Если стека не хватит, программа испортит чужие данные и упадёт в случайном месте.</p>
+<p>Компилятор умеет сказать, сколько берёт каждая функция. Включите: <strong>Properties &gt; C/C++ Build &gt; Settings &gt; MCU/MPU GCC Compiler &gt; Miscellaneous</strong>, добавьте <code>-fstack-usage</code>. Рядом с объектными файлами появятся файлы <code>.su</code>:</p>
+<p class="tcap"><b>Таблица 8.8.2.</b> Стек функций урока <a href="../m08/4.html">8.4</a></p>
 <div class="tw"><table><thead><tr><th>Функция</th><th>Байт</th><th>Почему</th></tr></thead><tbody><tr><td><code>weather_print</code></td><td>136</td><td>внутри массив <code>line[80]</code></td></tr><tr><td><code>bme280_init</code></td><td>48</td><td>поправки <code>a[26]</code> и <code>b[7]</code></td></tr><tr><td><code>bme280_compensate</code></td><td>48</td><td>промежуточные числа</td></tr><tr><td><code>reg_read</code></td><td>0</td><td>ничего своего не хранит</td></tr></tbody></table></div>
-<p>Стек вложенных вызовов складывается: <code>weather_print</code> вызывает <code>bme280_read</code>, та вызывает <code>reg_burst</code>, а та вызывает HAL.</p>
+<p>Стек вложенных вызовов складывается: <code>weather_print</code> вызывает <code>bme280_read</code>, та вызывает <code>reg_burst</code>, а та вызывает HAL.</p>
 <h2 id="4-skolko-taktov-rabotaet-funkciya"><span id="b-s5"></span>4. Сколько тактов работает функция<a aria-label="Ссылка на раздел" class="hl" href="#4-skolko-taktov-rabotaet-funkciya">#</a></h2>
-<p><code>HAL_GetTick</code> считает миллисекунды. За одну миллисекунду F446 на 84 МГц делает 84 000 тактов, так что для одной функции это слишком грубо.</p>
-<p>В ядрах Cortex-M4 и M7 есть готовый счётчик, <code>DWT-&gt;CYCCNT</code>. Он прибавляет единицу каждый такт. Прочитали до, прочитали после, вычли.</p>
-<div class="code"><div class="code-h"><span>Core/Src/cyc.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">cyc_init</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<p><code>HAL_GetTick</code> считает миллисекунды. За одну миллисекунду F446 на 84 МГц делает 84 000 тактов, так что для одной функции это слишком грубо.</p>
+<p>В ядрах Cortex-M4 и M7 есть готовый счётчик, <code>DWT-&gt;CYCCNT</code>. Он прибавляет единицу каждый такт. Прочитали до, прочитали после, вычли.</p>
+<div class="code"><div class="code-h"><span>Core/<wbr/>Src/<wbr/>cyc.c</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">cyc_init</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
 <span class="y-p">{</span>
 <span class="y-cp">#if defined(DWT) &amp;&amp; defined(DWT_CTRL_CYCCNTENA_Msk)</span>
 <span class="y-w">    </span><span class="y-n">CoreDebug</span><span class="y-o">-&gt;</span><span class="y-n">DEMCR</span><span class="y-w"> </span><span class="y-o">|=</span><span class="y-w"> </span><span class="y-n">CoreDebug_DEMCR_TRCENA_Msk</span><span class="y-p">;</span><span class="y-w">     </span><span class="y-cm">/* включить блок отладки и замеров */</span>
@@ -79,66 +80,66 @@
 <span class="y-cp">#endif</span>
 <span class="y-p">}</span></code></pre></div>
 <h3 id="tri-pravila-chestnogo-zamera">Три правила честного замера<a aria-label="Ссылка на раздел" class="hl" href="#tri-pravila-chestnogo-zamera">#</a></h3>
-<p><strong>Вычесть цену замера.</strong> Вызов функции и чтение счётчика тоже стоят тактов. Измеряем пустую функцию и вычитаем.</p>
-<p><strong>Измерять много раз.</strong> Смотрим наименьшее и наибольшее. Наименьшее показывает саму функцию. Наибольшее показывает её же, но с прерыванием посередине или с первым чтением из Flash.</p>
-<p><strong>Не дать компилятору схитрить.</strong> Если результат никому не нужен, компилятор выбросит вычисление, и вы намерите ноль.</p>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Как мы сами попались</p><p>В первой версии пустая функция была обычной. Компилятор увидел, что она пустая, и убрал вызов. Измеритель перестал вычитать цену вызова, и каждая функция «подорожала» на 2 команды. Заметили случайно: сверили <code>GPIOA-&gt;BSRR</code> с дизассемблером, там 3 команды, а программа показала 5. Помогло слово <code>volatile</code>:</p>
+<p><strong>Вычесть цену замера.</strong> Вызов функции и чтение счётчика тоже стоят тактов. Измеряем пустую функцию и вычитаем.</p>
+<p><strong>Измерять много раз.</strong> Смотрим наименьшее и наибольшее. Наименьшее показывает саму функцию. Наибольшее показывает её же, но с прерыванием посередине или с первым чтением из Flash.</p>
+<p><strong>Не дать компилятору схитрить.</strong> Если результат никому не нужен, компилятор выбросит вычисление, и вы намерите ноль.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Как мы сами попались</p><p>В первой версии пустая функция была обычной. Компилятор увидел, что она пустая, и убрал вызов. Измеритель перестал вычитать цену вызова, и каждая функция «подорожала» на 2 команды. Заметили случайно: сверили <code>GPIOA-&gt;BSRR</code> с дизассемблером, там 3 команды, а программа показала 5. Помогло слово <code>volatile</code>:</p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-o">*</span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-n">empty_fn</span><span class="y-p">)(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">nothing</span><span class="y-p">;</span></code></pre></div></aside>
-<p>Поэтому и входные данные в <code>bench8.c</code> объявлены <code>volatile</code>: иначе ответ будет посчитан заранее, ещё на вашем компьютере.</p>
+<p>Поэтому и входные данные в <code>bench8.c</code> объявлены <code>volatile</code>: иначе ответ будет посчитан заранее, ещё на вашем компьютере.</p>
 <h2 id="5-praktika"><span id="b-s7"></span>5. Практика<a aria-label="Ссылка на раздел" class="hl" href="#5-praktika">#</a></h2>
-<p>Возьмите проект с UART. Скопируйте <code>cyc</code>, <code>bench8</code>, <code>bme280</code>, <code>dev_reg</code> и <code>sht31</code> из <code>Урок_08_measure</code>. Включите I2C1, хотя датчик не нужен: без этого не соберётся <code>dev_reg.c</code>.</p>
-<div class="code"><div class="code-h"><span>Core/Src/main.c, добавить в свои метки</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* USER CODE BEGIN Includes */</span>
+<p>Возьмите проект с UART. Скопируйте <code>cyc</code>, <code>bench8</code>, <code>bme280</code>, <code>dev_reg</code> и <code>sht31</code> из <a class="fl" href="../files/kurs-8.8.zip" download title="Скачать архив с этими файлами"><code>Урок_08_measure</code></a>. Включите I2C1, хотя датчик не нужен: без этого не соберётся <code>dev_reg.c</code>.</p>
+<div class="code"><div class="code-h"><span>Core/<wbr/>Src/<wbr/>main.c, добавить в свои метки</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-cm">/* USER CODE BEGIN Includes */</span>
 <span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"bench8.h"</span>
 <span class="y-cm">/* USER CODE END Includes */</span>
 
 <span class="y-w">  </span><span class="y-cm">/* USER CODE BEGIN 2 */</span>
 <span class="y-w">  </span><span class="y-n">bench8</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">huart2</span><span class="y-p">);</span>
 <span class="y-w">  </span><span class="y-cm">/* USER CODE END 2 */</span></code></pre></div>
-<p>Чтобы измерить свою функцию, оберните её и добавьте строку:</p>
+<p>Чтобы измерить свою функцию, оберните её и добавьте строку:</p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">f_my</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">my_function</span><span class="y-p">();</span><span class="y-w"> </span><span class="y-p">}</span>
 <span class="y-p">...</span>
 <span class="y-n">cyc_report</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">huart2</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"my_function"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">f_my</span><span class="y-p">);</span></code></pre></div>
-<p class="tcap">Таблица 8.3. Сборка -Os. Запишите свои такты в последний столбец</p>
-<div class="tw"><table><thead><tr><th>Что выполняем</th><th>F446, команд</th><th>G071, команд</th><th>H743, команд</th><th>Моя плата, тактов</th></tr></thead><tbody><tr><td><code>bme280_compensate</code></td><td>257</td><td>1263</td><td>257</td><td></td></tr><tr><td>CRC от 2 байт</td><td>176</td><td>184</td><td>176</td><td></td></tr><tr><td><code>snprintf("%lu.%02lu")</code></td><td>945</td><td>1642</td><td>945</td><td></td></tr><tr><td><code>float * float</code></td><td>5</td><td>126</td><td>5</td><td></td></tr><tr><td><code>float * double</code></td><td>83</td><td>395</td><td>7</td><td></td></tr><tr><td><code>HAL_GPIO_WritePin</code></td><td>6</td><td>11</td><td>6</td><td></td></tr><tr><td><code>GPIOA-&gt;BSRR = …</code></td><td>3</td><td>5</td><td>3</td><td></td></tr></tbody></table></div>
-<aside class="co co-warn"><p class="co-t">Осторожно. Команды это ещё не такты</p><p>Эти числа посчитал симулятор: сколько команд выполнило ядро. Тактов на плате будет больше. Одни команды занимают несколько тактов, например деление. Ещё ядро ждёт Flash. А Cortex-M7, наоборот, иногда выполняет две команды за такт. Для сравнения «что тяжелее» команд хватает, для расчёта времени нужны такты.</p></aside>
+<p class="tcap"><b>Таблица 8.8.3.</b> Сборка -Os. Запишите свои такты в последний столбец</p>
+<div class="tw"><table><thead><tr><th>Что выполняем</th><th>F446, команд</th><th>G071, команд</th><th>H743, команд</th><th>Моя плата, тактов</th></tr></thead><tbody><tr><td><code>bme280_compensate</code></td><td>257</td><td>1263</td><td>257</td><td></td></tr><tr><td>CRC от 2 байт</td><td>176</td><td>184</td><td>176</td><td></td></tr><tr><td><code>snprintf("%lu.%02lu")</code></td><td>945</td><td>1642</td><td>945</td><td></td></tr><tr><td><code>float * float</code></td><td>5</td><td>126</td><td>5</td><td></td></tr><tr><td><code>float * double</code></td><td>83</td><td>395</td><td>7</td><td></td></tr><tr><td><code>HAL_GPIO_WritePin</code></td><td>6</td><td>11</td><td>6</td><td></td></tr><tr><td><code>GPIOA-&gt;BSRR = …</code></td><td>3</td><td>5</td><td>3</td><td></td></tr></tbody></table></div>
+<aside class="co co-warn"><p class="co-t">Осторожно. Команды это ещё не такты</p><p>Эти числа посчитал симулятор: сколько команд выполнило ядро. Тактов на плате будет больше. Одни команды занимают несколько тактов, например деление. Ещё ядро ждёт Flash. А Cortex-M7, наоборот, иногда выполняет две команды за такт. Для сравнения «что тяжелее» команд хватает, для расчёта времени нужны такты.</p></aside>
 <h3 id="chto-vidno-iz-tablicy">Что видно из таблицы<a aria-label="Ссылка на раздел" class="hl" href="#chto-vidno-iz-tablicy">#</a></h3>
 <ul><li>
-<code><strong>snprintf</strong></code><strong> в 4 раза тяжелее всего расчёта BME280.</strong> Напечатать число дороже, чем посчитать.
+<code><strong>snprintf</strong></code><strong> в 4 раза тяжелее всего расчёта BME280.</strong> Напечатать число дороже, чем посчитать.
 </li><li>
-<code><strong>1.0001</strong></code><strong> вместо </strong><code><strong>1.0001f</strong></code><strong> стоит в 16 раз больше</strong> на F446. Без буквы f это double, а FPU у F446 умеет только float. У H743 есть и double, там разницы почти нет.
+<code><strong>1.0001</strong></code><strong> вместо </strong><code><strong>1.0001f</strong></code><strong> стоит в 16 раз больше</strong> на F446. Без буквы f это double, а FPU у F446 умеет только float. У H743 есть и double, там разницы почти нет.
 </li><li>
-<strong>У G071 нет FPU совсем</strong>, и умножение float вызывает функцию.
+<strong>У G071 нет FPU совсем</strong>, и умножение float вызывает функцию.
 </li><li>
-<strong>HAL для ножки</strong> это 3 лишние команды. Из-за них переходить на регистры не стоит, если ножка не дёргается миллион раз в секунду.
+<strong>HAL для ножки</strong> это 3 лишние команды. Из-за них переходить на регистры не стоит, если ножка не дёргается миллион раз в секунду.
 </li></ul>
-<h2 id="6-drugie-platy-g071rb-i-h743zi2"><span id="b-s9"></span>6. Другие платы: G071RB и H743ZI2<a aria-label="Ссылка на раздел" class="hl" href="#6-drugie-platy-g071rb-i-h743zi2">#</a></h2>
-<p><strong>G071RB.</strong> У ядра Cortex-M0+ счётчика CYCCNT нет. Функция <code>cyc_now</code> сама берёт другой способ: складывает миллисекунды HAL и остаток таймера SysTick. Он считает такты вниз, от 63 999 до 0. Результат тоже в тактах. Мы проверили этот вариант отдельно: замеры не скачут и не уходят в минус, разброс 1 единица.</p>
-<p><strong>H743ZI2.</strong> Блок DWT сначала отпирают записью в <code>LAR</code>. Ещё у H743 есть кэш. Первый запуск функции будет намного медленнее следующих, поэтому min и max разойдутся сильно. Передайте <code>&amp;huart3</code>.</p>
-<p class="tcap">Таблица 8.4. Прошивка урока 4 на трёх платах, -Os</p>
-<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>text</td><td>12 756</td><td>13 548</td><td>15 520</td></tr><tr><td>data</td><td>100</td><td>100</td><td>104</td></tr><tr><td>bss</td><td>2060</td><td>2132</td><td>2136</td></tr><tr><td>Доля Flash</td><td>2,5 %</td><td>10,4 %</td><td>0,7 %</td></tr></tbody></table></div>
+<h2 id="6-drugie-platy-g071rb-i-h743zi2"><span id="b-s9"></span>6. Другие платы: G071RB и H743ZI2<a aria-label="Ссылка на раздел" class="hl" href="#6-drugie-platy-g071rb-i-h743zi2">#</a></h2>
+<p><strong>G071RB.</strong> У ядра Cortex-M0+ счётчика CYCCNT нет. Функция <code>cyc_now</code> сама берёт другой способ: складывает миллисекунды HAL и остаток таймера SysTick. Он считает такты вниз, от 63 999 до 0. Результат тоже в тактах. Мы проверили этот вариант отдельно: замеры не скачут и не уходят в минус, разброс 1 единица.</p>
+<p><strong>H743ZI2.</strong> Блок DWT сначала отпирают записью в <code>LAR</code>. Ещё у H743 есть кэш. Первый запуск функции будет намного медленнее следующих, поэтому min и max разойдутся сильно. Передайте <code>&amp;huart3</code>.</p>
+<p class="tcap"><b>Таблица 8.8.4.</b> Прошивка урока <a href="../m08/4.html">8.4</a> на трёх платах, -Os</p>
+<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>text</td><td>12 756</td><td>13 548</td><td>15 520</td></tr><tr><td>data</td><td>100</td><td>100</td><td>104</td></tr><tr><td>bss</td><td>2060</td><td>2132</td><td>2136</td></tr><tr><td>Доля Flash</td><td>2,5 %</td><td>10,4 %</td><td>0,7 %</td></tr></tbody></table></div>
 <h2 id="7-chastye-oshibki"><span id="b-s10"></span>7. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#7-chastye-oshibki">#</a></h2>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Такты всегда 0</p><p>Счётчик не включён: забыли <code>cyc_init</code>. Или функция ничего не делает, и компилятор её убрал.</p></aside>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Сравнили Debug с Release</p><p>В Debug стоит <code>-O0</code>, и код в несколько раз длиннее. Сравнивайте варианты только при одинаковых настройках и записывайте их рядом с числом.</p></aside>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Измерили HAL_Delay(1) и удивились</p><p>Получится от 1 до 2 мс, а не ровно 1. HAL прибавляет одну миллисекунду, чтобы не ждать меньше, чем просили.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Такты всегда 0</p><p>Счётчик не включён: забыли <code>cyc_init</code>. Или функция ничего не делает, и компилятор её убрал.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Сравнили Debug с Release</p><p>В Debug стоит <code>-O0</code>, и код в несколько раз длиннее. Сравнивайте варианты только при одинаковых настройках и записывайте их рядом с числом.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Измерили HAL_Delay(1) и удивились</p><p>Получится от 1 до 2 мс, а не ровно 1. HAL прибавляет одну миллисекунду, чтобы не ждать меньше, чем просили.</p></aside>
 <h2 id="8-zadaniya"><span id="b-s11"></span>8. Задания<a aria-label="Ссылка на раздел" class="hl" href="#8-zadaniya">#</a></h2>
-<aside class="co co-task"><p class="co-t">Задание. Задание 1. Время в микросекундах</p><p>Функция заняла 4200 тактов на F446RE при 84 МГц. Сколько это микросекунд? А на G071RB при 64 МГц?</p></aside>
-<aside class="co co-task"><p class="co-t">Задание. Задание 2. Свой отчёт</p><p>Соберите любой свой проект в Release. Выпишите пять самых больших функций. Сколько из них написали вы?</p></aside>
-<aside class="co co-task"><p class="co-t">Задание. Задание 3. Массив</p><p>Добавьте в программу <code>uint8_t buf[1000];</code> снаружи функций. Потом <code>uint8_t buf[1000] = {1};</code>. А потом <code>const uint8_t buf[1000] = {1};</code>. Как меняются text, data и bss? Чтобы компилятор не выбросил массив, прочитайте из него что-нибудь.</p></aside>
-<h2 id="9-otvety"><span id="b-s12"></span>9. Ответы<a aria-label="Ссылка на раздел" class="hl" href="#9-otvety">#</a></h2>
-<details class="answer"><summary>Ответ. Задание 1</summary><div><p>4200 / 84 = 50 мкс. На G071RB 4200 / 64 = 65,6 мкс. Но на G071 и самих тактов обычно нужно больше.</p></div></details>
-<details class="answer"><summary>Ответ. Задание 2</summary><div><p>Обычно от нуля до двух. Остальное HAL и библиотека C.</p></div></details>
-<details class="answer"><summary>Ответ. Задание 3</summary><div><p>Первый: bss вырастет на 1000. Второй: data вырастет на 1000, то есть место уйдёт и во Flash, и в RAM, хотя единица там только одна. Третий: вырастет text, RAM не изменится. Поэтому таблицы всегда объявляют <code>const</code>.</p></div></details>
+<aside class="co co-task"><p class="co-t">Задание 1. Время в микросекундах</p><p>Функция заняла 4200 тактов на F446RE при 84 МГц. Сколько это микросекунд? А на G071RB при 64 МГц?</p><details class="qa"><summary>Показать решение</summary><div><p>4200 / 84 = 50 мкс. На G071RB 4200 / 64 = 65,6 мкс. Но на G071 и самих тактов обычно нужно больше.</p></div></details></aside>
+<aside class="co co-task"><p class="co-t">Задание 2. Свой отчёт</p><p>Соберите любой свой проект в Release. Выпишите пять самых больших функций. Сколько из них написали вы?</p><details class="qa"><summary>Показать решение</summary><div><p>Обычно от нуля до двух. Остальное HAL и библиотека C.</p></div></details></aside>
+<aside class="co co-task"><p class="co-t">Задание 3. Массив</p><p>Добавьте в программу <code>uint8_t buf[1000];</code> снаружи функций. Потом <code>uint8_t buf[1000] = {1};</code>. А потом <code>const uint8_t buf[1000] = {1};</code>. Как меняются text, data и bss? Чтобы компилятор не выбросил массив, прочитайте из него что-нибудь.</p><details class="qa"><summary>Показать решение</summary><div><p>Первый: bss вырастет на 1000. Второй: data вырастет на 1000, то есть место уйдёт и во Flash, и в RAM, хотя единица там только одна. Третий: вырастет text, RAM не изменится. Поэтому таблицы всегда объявляют <code>const</code>.</p></div></details></aside>
+
+
+
+
 <h2 id="10-proverte-sebya"><span id="b-s13"></span>10. Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#10-proverte-sebya">#</a></h2>
 <aside class="co co-check"><p class="co-t">Проверьте себя. Вы готовы дальше, если можете</p><ul><li>
-посчитать занятые Flash и RAM по строке <code>text data bss</code>;
+посчитать занятые Flash и RAM по строке <code>text data bss</code>;
 </li><li>
-найти самые большие функции в прошивке;
+найти самые большие функции в прошивке;
 </li><li>
-измерить функцию в тактах и объяснить разницу min и max;
+измерить функцию в тактах и объяснить разницу min и max;
 </li><li>
-сказать, зачем в замерах <code>volatile</code>.
+сказать, зачем в замерах <code>volatile</code>.
 </li></ul></aside>
-<p>На этом уровень 2 закончен. Следующий урок: берём эту же прошивку и уменьшаем её по шагам.</p>
+<p>На этом уровень 2 закончен. В уроке <a href="../m08/9.html">8.9</a> возьмём эту же прошивку и уменьшим её по шагам.</p>
 <h2 id="11-istochniki"><span id="b-s14"></span>11. Источники<a aria-label="Ссылка на раздел" class="hl" href="#11-istochniki">#</a></h2>
 <ol><li>
 Arm. <a href="https://developer.arm.com/documentation/100166/0001" rel="noopener noreferrer" target="_blank">Cortex-M4 Technical Reference Manual</a>, раздел Data Watchpoint and Trace Unit.
@@ -153,12 +154,12 @@ GCC. <a href="https://gcc.gnu.org/onlinedocs/gcc/Developer-Options.html" rel="no
 <p></p></footer>
 <nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m08/7.html"><small>Назад</small>Незнакомое устройство: порядок работы, errata и поиск причины молчания</a><a class="next" href="../m08/9.html"><small>Дальше</small>Уменьшаем код: с 37 КБ до 2,5 КБ</a></nav>
 </article></main>
-<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-snachala-izmerit-potom-menyat">1. Сначала измерить, потом менять</a></li><li class="l1"><a href="#2-kuda-uhodit-pamyat">2. Куда уходит память</a></li><li class="l2"><a href="#kto-zanyal-mesto">Кто занял место</a></li><li class="l1"><a href="#3-stek-pamyat-kotoruyu-ne-vidno">3. Стек: память, которую не видно</a></li><li class="l1"><a href="#4-skolko-taktov-rabotaet-funkciya">4. Сколько тактов работает функция</a></li><li class="l2"><a href="#tri-pravila-chestnogo-zamera">Три правила честного замера</a></li><li class="l1"><a href="#5-praktika">5. Практика</a></li><li class="l2"><a href="#chto-vidno-iz-tablicy">Что видно из таблицы</a></li><li class="l1"><a href="#6-drugie-platy-g071rb-i-h743zi2">6. Другие платы: G071RB и H743ZI2</a></li><li class="l1"><a href="#7-chastye-oshibki">7. Частые ошибки</a></li><li class="l1"><a href="#8-zadaniya">8. Задания</a></li><li class="l1"><a href="#9-otvety">9. Ответы</a></li><li class="l1"><a href="#10-proverte-sebya">10. Проверьте себя</a></li><li class="l1"><a href="#11-istochniki">11. Источники</a></li></ol></aside>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-snachala-izmerit-potom-menyat">1. Сначала измерить, потом менять</a></li><li class="l1"><a href="#2-kuda-uhodit-pamyat">2. Куда уходит память</a></li><li class="l2"><a href="#kto-zanyal-mesto">Кто занял место</a></li><li class="l1"><a href="#3-stek-pamyat-kotoruyu-ne-vidno">3. Стек: память, которую не видно</a></li><li class="l1"><a href="#4-skolko-taktov-rabotaet-funkciya">4. Сколько тактов работает функция</a></li><li class="l2"><a href="#tri-pravila-chestnogo-zamera">Три правила честного замера</a></li><li class="l1"><a href="#5-praktika">5. Практика</a></li><li class="l2"><a href="#chto-vidno-iz-tablicy">Что видно из таблицы</a></li><li class="l1"><a href="#6-drugie-platy-g071rb-i-h743zi2">6. Другие платы: G071RB и H743ZI2</a></li><li class="l1"><a href="#7-chastye-oshibki">7. Частые ошибки</a></li><li class="l1"><a href="#8-zadaniya">8. Задания</a></li><li class="l1"><a href="#10-proverte-sebya">10. Проверьте себя</a></li><li class="l1"><a href="#11-istochniki">11. Источники</a></li></ol></aside>
 </div>
 <dialog class="sd" aria-label="Поиск">
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?8f72f9eb"></script>
+<script src="../assets/site.js?7bdd9964"></script>
 </body>
 </html>
