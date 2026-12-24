@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18.7 Заказ платы: Gerber, список деталей, координаты и сборка · KURS</title><meta name="description" content="Комплект файлов, по которому завод сделает плату и поставит мелкие детали, цена до цента и план: что паять самим и что измерить при первом включении">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="18.7 Заказ платы: Gerber, список деталей, координаты и сборка"><meta property="og:description" content="Комплект файлов, по которому завод сделает плату и поставит мелкие детали, цена до цента и план: что паять самим и что измерить при первом включении"><meta property="og:url" content="https://antiplagiat.com.by/kurs/m18/7.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg?ca9dec33" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?ca9dec33">
+<link rel="stylesheet" href="../assets/nav.css?ca9dec33">
+<link rel="stylesheet" href="../assets/web.css?ca9dec33">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="18.7 Заказ платы: Gerber, список деталей, координаты и сборка">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html" aria-label="KURS, главная"><i></i>KURS</a>
+<a class="mb" href="../levels.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg><span class="mb-d">Уроки</span><span class="mb-p">Меню</span><svg class="mb-v" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></a>
+<nav aria-label="Разделы сайта"><a href="../road.html">Дорожная карта</a><a href="../projects.html">Проекты</a><a href="../cheats/index.html">Шпаргалки</a><a href="../repeat.html">Повторение</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search aria-label="Поиск по курсу"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля" style="--n:5"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">18 KiCad</a><p>Уровень 1: основы</p><ol><li data-l="m18/1.html"><a href="../m18/1.html"><span>18.1</span>KiCad с нуля: установка, окна и осмотр готовой платы</a></li><li data-l="m18/2.html"><a href="../m18/2.html"><span>18.2</span>Первая плата за вечер: кнопка и светодиод</a></li><li data-l="m18/3.html"><a href="../m18/3.html"><span>18.3</span>Схема подробно: плата климат-контроллера на трёх листах</a></li><li data-l="m18/4.html"><a href="../m18/4.html"><span>18.4</span>Символы и посадочные места: найти, проверить, нарисовать свои</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m18/5.html"><a href="../m18/5.html"><span>18.5</span>Контур, правила завода и расстановка деталей</a></li><li data-l="m18/6.html"><a href="../m18/6.html"><span>18.6</span>Дорожки, земля и проверка DRC</a></li><li data-l="m18/7.html"><a href="../m18/7.html" aria-current="page"><span>18.7</span>Заказ платы: Gerber, список деталей, координаты и сборка</a></li><li data-l="m18/8.html"><a href="../m18/8.html"><span>18.8</span>Проверить схему до пайки: моделирование внутри KiCad</a></li><li class="soon"><div><span>18.9</span>Чужие проекты: открыть плату Altium и KiCad и найти слабые места</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>18.10</span>Климат-контроллер на своём микроконтроллере, часть 1: схема</div></li><li class="soon"><div><span>18.11</span>Климат-контроллер на своём микроконтроллере, часть 2: плата</div></li><li class="soon"><div><span>18.12</span>Климат-контроллер на своём микроконтроллере, часть 3: заказ и первый запуск</div></li><li class="soon"><div><span>18.13</span>Свои правила проверки, команды kicad-cli и автоматическая сборка файлов</div></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><div class="crumb"><a href="index.html">KiCad</a><span>18.7</span><span class="lvt" title="Практика"><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span>уровень 2</span><span>чтение 70 мин</span><span>практика 5 ч</span><span class="nob">без платы</span><details class="rd"><summary aria-label="Аа: размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>Заказ платы: Gerber, список деталей, координаты и сборка</h1><dl class="pass"><div><dt>Что нужно знать до урока</dt><dd>урок <a href="../m18/6.html">18.6</a>: плата готова, DRC показывает три нуля. Урок <a href="../m09/6.html">9.6</a>: четыре проверки перед заказом</dd></div><div><dt>Что у вас получится</dt><dd>комплект файлов, по которому завод сделает плату и поставит мелкие детали, цена до цента и план: что паять самим и что измерить при первом включении</dd></div><div><dt>Что понадобится</dt><dd>компьютер с KiCad 10 и браузер. Плата из урока <a href="../m18/6.html">18.6</a> или готовая: <code class="c-l">18_<wbr>KiCad\<wbr>Проекты\<wbr>climate_<wbr>shield</code>. Плата не нужна, платить тоже не нужно: урок останавливается перед кнопкой оплаты</dd></div><div><dt>Практика</dt><dd>Около 5 часов. Удобно за три вечера: файлы платы, сборка на заводе, пайка с задачами</dd></div><div><dt>Версия программы</dt><dd>KiCad 10.0.9 от 12 декабря 2026 года. Цены и страницы заводов смотрели 24 декабря 2026 года</dd></div></dl><div class="fls"><a class="bt" href="../files/kurs-18.zip" download>Скачать файлы модуля 18</a><small>ZIP, 3,7 МБ</small><p>Внутри: <code>button_led</code>, <code>button_led_err</code>, <code>button_led_v2</code>, <code>climate_shield</code>, <code>climate_shield_18_3</code>, <code>climate_shield_18_4</code>, <code>climate_shield_18_5</code> и ещё 17. <span>Один архив на весь модуль, второй раз скачивать не нужно.</span></p></div></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#zavod-uvidit-tolko-fayly">Завод увидит только файлы</a></li><li class="l1"><a href="#chto-my-sdelaem">Что мы сделаем</a></li><li class="l1"><a href="#chast-1-golaya-plata">Часть 1. Голая плата</a></li><li class="l2"><a href="#shag-1-uznat-cenu">Шаг 1. Узнать цену</a></li><li class="l2"><a href="#shag-2-posledniy-vzglyad-na-proekt">Шаг 2. Последний взгляд на проект</a></li><li class="l2"><a href="#shag-3-risunki-sloev">Шаг 3. Рисунки слоёв</a></li><li class="l2"><a href="#shag-4-otverstiya">Шаг 4. Отверстия</a></li><li class="l2"><a href="#shag-5-sobrat-arhiv">Шаг 5. Собрать архив</a></li><li class="l2"><a href="#shag-6-posmotret-glazami-zavoda">Шаг 6. Посмотреть глазами завода</a></li><li class="l2"><a href="#shag-7-zapolnit-formu">Шаг 7. Заполнить форму</a></li><li class="l2"><a href="#dostavka-i-poshlina">Доставка и пошлина</a></li><li class="l1"><a href="#chast-2-zavod-stavit-detali">Часть 2. Завод ставит детали</a></li><li class="l2"><a href="#shag-8-reshit-kto-chto-payaet">Шаг 8. Решить, кто что паяет</a></li><li class="l2"><a href="#shag-9-dat-kazhdoy-detali-nomer">Шаг 9. Дать каждой детали номер</a></li><li class="l2"><a href="#shag-10-otmetit-chto-zavod-ne-stavit">Шаг 10. Отметить, что завод не ставит</a></li><li class="l2"><a href="#shag-11-spisok-detaley">Шаг 11. Список деталей</a></li><li class="l2"><a href="#shag-12-koordinaty">Шаг 12. Координаты</a></li><li class="l2"><a href="#shag-13-povernut-tri-detali">Шаг 13. Повернуть три детали</a></li><li class="l2"><a href="#shag-14-zagruzit-sborku-i-proverit-kartinku">Шаг 14. Загрузить сборку и проверить картинку</a></li><li class="l1"><a href="#chast-3-plata-prishla">Часть 3. Плата пришла</a></li><li class="l2"><a href="#shag-15-spisok-dlya-payki-na-ekrane">Шаг 15. Список для пайки на экране</a></li><li class="l2"><a href="#shag-16-vpayat-shest-detaley">Шаг 16. Впаять шесть деталей</a></li><li class="l2"><a href="#shag-17-vklyuchit-v-pervyy-raz">Шаг 17. Включить в первый раз</a></li><li class="l1"><a href="#to-zhe-odnoy-knopkoy">То же одной кнопкой</a></li><li class="l1"><a href="#proverka-dfm">Проверка DFM</a></li><li class="l1"><a href="#drugie-zavody">Другие заводы</a></li><li class="l1"><a href="#kak-eto-ustroeno-na-rabote">Как это устроено на работе</a></li><li class="l1"><a href="#esli-chto-to-poshlo-ne-tak">Если что-то пошло не так</a></li><li class="l1"><a href="#zadaniya">Задания</a></li><li class="l1"><a href="#proverte-sebya">Проверьте себя</a></li><li class="l1"><a href="#chto-zapomnit">Что запомнить</a></li><li class="l1"><a href="#klavishi-uroka">Клавиши урока</a></li><li class="l1"><a href="#chto-dalshe">Что дальше</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
+<aside class="co co-check rep"><details open><summary class="co-t">Вспомните</summary><p>Два вопроса из прошлых уроков. Отвечайте по памяти, не подглядывая. Ошибка тоже поможет запомнить. <a href="../study.html#why">Зачем это нужно</a></p><div class="qz" data-q="rep-18.7" data-v="859983" data-t="test"><ol><li class="q" data-h="116c9b" data-id="18.6-a" data-r="2"><p class="q-t">На плате две дорожки: питание и сигнал. Вы ведёте их одной и той же командой KiCad. Откуда программа узнаёт, какую ширину дать каждой?</p><div class="q-o wide" role="group" aria-label="Варианты ответа"><button type="button">Из тока, который программа считает по схеме</button><button type="button">Из размера площадки, с которой начали дорожку</button><button type="button">Из класса, к которому отнесена цепь</button></div><p class="q-w" hidden><b></b> Класс цепи хранит ширину и зазор. Ток программа не знает: ширину под него рассчитываете вы и вписываете в класс до разводки. <span class="q-if">Перечитайте: <a href="../m18/6.html#shag-2-dve-probnye-dorozhki">урок 18.6, раздел «Шаг 2. Две пробные дорожки»</a>.</span></p></li><li class="q" data-h="4a1c57" data-id="18.5-b" data-r="2"><p class="q-t">Ваша плата надевается сверху на другую плату, штырями вниз. Вы приложили распечатку 1:1, и ряды отверстий вышли зеркальными. Что забыли сделать в KiCad с деталью, у которой эти штыри?</p><div class="q-o wide" role="group" aria-label="Варианты ответа"><button type="button">Закрепить деталь галочкой Locked</button><button type="button">Повернуть деталь на 180° клавишей R</button><button type="button">Перевернуть деталь клавишей F</button></div><p class="q-w" hidden><b></b> Деталь снизу платы переносят на нижнюю сторону. Поворот оставляет её сверху, и ряды остаются зеркальными. Проверка DRC об этом молчит. <span class="q-if">Перечитайте: <a href="../m18/5.html#shag-5-gnezda-nucleo-i-razemy">урок 18.5, раздел «Шаг 5. Гнёзда NUCLEO и разъёмы»</a>.</span></p></li></ol></div></details></aside><details class="bf bf-l"><summary>Коротко: главное в этом уроке</summary><ul><li>Завод делает плату по файлам, а не по проекту. Архив Gerber перед отправкой открывают и смотрят по слоям.</li><li>Каждой детали нужен номер на складе завода: поле LCSC Part # в таблице полей символов.</li><li>Вариант factory с отметками DNP говорит, какие детали завод не ставит, и не трогает ваш список.</li><li>Нулевой угол у KiCad и у завода разный. Первую ножку каждой микросхемы проверяют на картинке расстановки.</li><li>Новую плату включают по шагам: сопротивление, напряжения, потом программа.</li></ul><p class="bf-c">Шпаргалки: <a href="../cheats/kicad.html#fayly-dlya-zavoda">KiCad: Файлы для завода</a>, <a href="../cheats/kicad.html#pered-zakazom">KiCad: Перед заказом</a></p><p class="tgs"><a class="tg" href="../tech/kicad.html">KiCad</a><a class="tg" href="../tech/pechatnye-platy.html">Печатные платы</a><a class="tg" href="../tech/payka.html">Пайка</a><a class="tg" href="../tech/dokumentaciya.html">Документация</a><a class="tg" href="../tech/proekt.html">Проект</a></p></details><h2 id="zavod-uvidit-tolko-fayly"><span id="b-s1"></span>Завод увидит только файлы<a aria-label="Ссылка на раздел" class="hl" href="#zavod-uvidit-tolko-fayly">#</a></h2>
+<p>Плата готова, DRC показывает три нуля. Кажется, осталось нажать «Заказать».</p>
+<p>Но завод не откроет ваш проект. Он получит папку рисунков и две таблицы и сделает ровно то, что в них написано. Если отправить их в том виде, в каком их записал KiCad, случится вот что. Автомат возьмёт микросхему U1 и положит её боком, ножками мимо площадок. Транзистор Q1 и защита D5 лягут задом наперёд. DRC об этом молчит, потому что он проверяет проект, а не файлы.</p>
+<p>В этом уроке мы посмотрим на плату глазами завода, найдём такие места и исправим их до оплаты.</p>
+<h2 id="chto-my-sdelaem"><span id="b-s2"></span>Что мы сделаем<a aria-label="Ссылка на раздел" class="hl" href="#chto-my-sdelaem">#</a></h2>
+<figure><img alt="Мелкие детали поставит завод, крупные впаяем сами" decoding="async" height="696" loading="lazy" src="../img/fab3a1186f6110.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption><b>Рис. 18.7.1.</b> Мелкие детали поставит завод, крупные впаяем сами</figcaption></figure>
+<p class="tcap"><b>Таблица 18.7.1.</b> Какой файл кому нужен</p>
+<div class="tw"><table><thead><tr><th>Файл</th><th>Кому</th><th>О чём говорит</th></tr></thead><tbody><tr><td><code class="c-l">climate_<wbr>shield_<wbr>v1.0_<wbr>gerber<wbr>.zip</code></td><td>Тем, кто делает плату</td><td>Где медь, где лак, где отверстия</td></tr><tr><td><code class="c-l">climate_<wbr>shield_<wbr>BOM<wbr>.csv</code></td><td>Складу завода</td><td>Какие детали взять</td></tr><tr><td><code class="c-l">climate_<wbr>shield_<wbr>CPL<wbr>.csv</code></td><td>Автомату, который ставит детали</td><td>Куда положить деталь и как повернуть</td></tr><tr><td><code class="cw">ibom.html</code></td><td>Вам</td><td>Где на плате какая деталь, для пайки</td></tr></tbody></table></div>
+<p>Первый файл нужен всегда. Второй и третий нужны, только если детали ставит завод. Четвёртый сделаем для себя.</p>
+<p>Заказывать плату не обязательно. Большую часть пути мы пройдём вместе, без регистрации и денег. Сами мы эту плату не заказывали и файлы на сайт не загружали. Там, где дальше идём по инструкции завода, так и написано.</p>
+<h2 id="chast-1-golaya-plata"><span id="b-s3"></span>Часть 1. Голая плата<a aria-label="Ссылка на раздел" class="hl" href="#chast-1-golaya-plata">#</a></h2>
+<h3 id="shag-1-uznat-cenu">Шаг 1. Узнать цену<a aria-label="Ссылка на раздел" class="hl" href="#shag-1-uznat-cenu">#</a></h3>
+<p>Начнём с цены: от неё зависит, что выбирать дальше. Для примера возьмём завод JLCPCB. Он показывает цену сразу, без регистрации, и держит склад деталей для сборки. Другие заводы сравним в конце урока.</p>
+<ol><li>
+Откройте <a href="https://cart.jlcpcb.com/quote" rel="noopener noreferrer" target="_blank">форму заказа</a>.
+</li><li>
+В строке <strong>Dimensions</strong> впишите размер платы: <code>73</code> и <code>53.34</code>. Дробную часть здесь пишут через точку.
+</li><li>
+В строке <strong>PCB Qty</strong> оставьте <code>5</code>. Меньше пяти этот завод не делает.
+</li><li>
+Справа найдите <strong>Calculated Price</strong>. Это цена всех пяти плат, без доставки.
+</li></ol>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Угадайте, прежде чем менять размер</p><p>Плата из урока <a href="../m18/2.html">18.2</a> в пять с половиной раз меньше: 32 × 22 мм. Сколько будут стоить пять таких?</p></aside>
+<p>Впишите <code>32</code> и <code>22</code>. Цена почти не изменилась: 2,10 доллара вместо 2,00. Завод собирает платы разных людей на один большой лист и до размера примерно 100 × 100 мм берёт одну цену. Десять центов добавились за обработку краёв, для маленьких плат её считают отдельно.</p>
+<p class="tcap"><b>Таблица 18.7.2.</b> Что меняет цену пяти плат</p>
+<div class="tw"><table><thead><tr><th>Что выбрано</th><th>Цена, долларов</th></tr></thead><tbody><tr><td>73 × 53,34 мм, остальное как стоит</td><td>2,00</td></tr><tr><td>То же, чёрный лак. Делают на день дольше</td><td>2,00</td></tr><tr><td>То же, покрытие LeadFree HASL, о нём в шаге 7</td><td>3,20</td></tr><tr><td>То же, покрытие золотом, ENIG</td><td>19,00</td></tr><tr><td>То же, медь вдвое толще, 2 oz</td><td>36,40</td></tr><tr><td>Плата 120 × 100 мм</td><td>9,80</td></tr><tr><td>Плата 200 × 100 мм</td><td>13,70</td></tr></tbody></table></div>
+<p>Вывод такой: пока плата не больше 100 × 100 мм, экономить на размере незачем. А толстую медь и золото берут, только когда без них нельзя.</p>
+<h3 id="shag-2-posledniy-vzglyad-na-proekt">Шаг 2. Последний взгляд на проект<a aria-label="Ссылка на раздел" class="hl" href="#shag-2-posledniy-vzglyad-na-proekt">#</a></h3>
+<p>Файлы делают с готовой платы. Поправите её потом, и все файлы придётся делать заново.</p>
+<ol><li>
+Откройте проект. Если берёте готовый, скопируйте папку <code class="c-l">18_<wbr>KiCad\<wbr>Проекты\<wbr>climate_<wbr>shield</code> в <code>D:\STM32\KiCad</code>.
+</li><li>
+В окне платы нажмите <code>B</code>, чтобы обновить заливку, и <code>Ctrl+S</code>.
+</li><li>
+Запустите DRC, как в уроке <a href="../m18/6.html">18.6</a>. Должно быть три нуля.
+</li><li>
+Найдите на плате надпись с версией: <code>v1.0</code>.
+</li><li>
+Сделайте коммит.
+</li></ol>
+<p>Папку с файлами для завода в Git не кладут: из проекта их всегда можно сделать снова. Добавьте в <code>.gitignore</code> строку <code>production/</code>. Подробнее об этом в уроке <a href="../m02/10.html">2.10</a>.</p>
+<h3 id="shag-3-risunki-sloev">Шаг 3. Рисунки слоёв<a aria-label="Ссылка на раздел" class="hl" href="#shag-3-risunki-sloev">#</a></h3>
+<p>Рисунки слоёв называются Gerber. В уроке <a href="../m18/2.html">18.2</a> вы уже их делали. Теперь настроим окно так, как просит завод.</p>
+<figure><img alt="Все файлы для завода живут в этом меню" decoding="async" height="410" loading="lazy" src="../img/4a653b620088e9.webp" style="max-width:min(100%,408px)" width="560"/><figcaption><b>Рис. 18.7.2.</b> Все файлы для завода живут в этом меню</figcaption></figure>
+<ol><li>
+В окне платы выберите <strong>File » Fabrication Outputs » Gerbers (.gbr)…</strong> (Файлы для производства).
+</li><li>
+В строку <strong>Output directory</strong> (Каталог назначения) впишите <code>production/gerber</code>, номер 1. Всё для завода соберём в папке <code>production</code>.
+</li><li>
+В столбце <strong>Include Layers</strong> (Включить слои) отметьте девять слоёв, номер 2: с двух сторон медь, пасту, надписи и маску, и ещё контур Edge.Cuts.
+</li><li>
+Поставьте <strong>Use Protel filename extensions</strong> (Использовать Protel расширения файлов), номер 3. У каждого слоя появится своё окончание имени, и по нему завод узнает слой.
+</li><li>
+Проверьте галочку <strong>Check zone fills before plotting</strong>, номер 4. Если вы забыли обновить заливку, программа напомнит.
+</li><li>
+Нажмите <strong>Plot</strong> (Чертить), номер 5. Внизу появится список файлов и слово <code>Done</code>.
+</li></ol>
+<figure><img alt="Номерами отмечено, что изменить и что нажать" decoding="async" height="795" loading="lazy" src="../img/c39a189b10989c.webp" style="max-width:min(100%,702px)" width="1040"/><figcaption><b>Рис. 18.7.3.</b> Номерами отмечено, что изменить и что нажать</figcaption></figure>
+<p>Остальные галочки уже стоят так, как советует завод. Опасна здесь одна: <strong>Use drill/place file origin</strong>. Она меняет точку, от которой считают координаты. Включите её в одном окне и забудьте в другом, и отверстия окажутся в стороне от платы. Мы снимаем её везде.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Почему у слова Warnings жёлтая единица</p><p>Это предупреждение <code>Width correction constrained</code>. Оно относится к формату PostScript для принтеров. На Gerber не влияет.</p></aside>
+<aside aria-label="Дополнительно: видео к разделу «Шаг 3. Рисунки слоёв #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу. Если ролик на английском, включите в плеере субтитры, а в их настройках перевод на русский</p><ul><li><a href="https://www.youtube.com/watch?v=oToTIMg_vO4" rel="noopener noreferrer" target="_blank" title="YouTube: KiCad 5 GRBL генерация файлов для производства">Файлы для завода</a><small>весь ролик, 5 минут, на русском, канал GEEKMATIC</small><p>В ролике старый KiCad 5: окна и кнопки другие, порядок работы тот же.</p></li><li><a href="https://www.youtube.com/watch?v=lUr3CgoCkj0&amp;t=70s" rel="noopener noreferrer" target="_blank" title="YouTube: KiCad Tutorial: Generate Gerber Files &amp; BOM | Order Your First PCB from JLCPCB">Gerber и файл сверления</a><small>1:10–⁠4:00, 3 минуты, на английском, канал Roborear</small></li></ul></aside><h3 id="shag-4-otverstiya">Шаг 4. Отверстия<a aria-label="Ссылка на раздел" class="hl" href="#shag-4-otverstiya">#</a></h3>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Угадайте, прежде чем считать</p><p>Сколько отверстий просверлит завод? Вспомните, у каких деталей есть ножки и что ещё на плате сверлят.</p></aside>
+<ol><li>
+В том же окне нажмите <strong>Generate Drill Files…</strong> (Сформировать файлы сверловки), номер 6.
+</li><li>
+Поставьте <strong>Use alternate drill mode for oval holes</strong>, номер 1 на рис. 18.7.4. Так завод просит описывать овальные отверстия. У нас их нет, но настройка сохранится для следующих плат.
+</li><li>
+Проверьте, что галочка <strong>PTH and NPTH in single file</strong> снята. PTH это отверстия с медью внутри, NPTH без меди. Они должны лежать в разных файлах.
+</li><li>
+Нажмите <strong>Generate</strong>, номер 2.
+</li><li>
+Нажмите <strong>Generate Report File…</strong>, номер 3, и сохраните отчёт в папку <code>production</code>.
+</li></ol>
+<figure><img alt="Окно сверловки" decoding="async" height="537" loading="lazy" src="../img/9bd0a665d92aae.webp" style="max-width:min(100%,521px)" width="676"/><figcaption><b>Рис. 18.7.4.</b> Окно сверловки</figcaption></figure>
+<p>Откройте отчёт в Блокноте:</p>
+<div class="code"><div class="code-h"><span>production\<wbr/>climate_<wbr/>shield-drl.rpt, сокращено</span><button class="copy" type="button">Копировать</button></div><pre style="--n:6" tabindex="0"><code>T1  0.300mm  0.0118"  (30 holes))
+T2  1.000mm  0.0394"  (42 holes))
+T3  1.300mm  0.0512"  (9 holes))
+
+Total plated holes count 81
+Total unplated holes count 0</code></pre></div>
+<p>Сверим с платой.</p>
+<ul><li>
+<strong>30 отверстий 0,3 мм.</strong> Это переходные отверстия.
+</li><li>
+<strong>42 отверстия 1,0 мм.</strong> Это обычные ножки: 32 у штырей A1, шесть у датчика J1, две у JP1 и две у катушки реле.
+</li><li>
+<strong>9 отверстий 1,3 мм.</strong> Это толстые ножки: три контакта реле и по три у клемм J3 и J4.
+</li></ul>
+<p>Всё сошлось: 30 + 42 + 9 = 81. Окажется меньше, чем ножек на плате, значит, какая-то деталь в файл не попала.</p>
+<h3 id="shag-5-sobrat-arhiv">Шаг 5. Собрать архив<a aria-label="Ссылка на раздел" class="hl" href="#shag-5-sobrat-arhiv">#</a></h3>
+<ol><li>
+Откройте в Проводнике папку <code class="c-l">D:\<wbr>STM32\<wbr>KiCad\<wbr>climate_<wbr>shield\<wbr>production\<wbr>gerber</code>. В ней 12 файлов.
+</li><li>
+Выделите все, <code>Ctrl+A</code>, и сожмите в ZIP, как в уроке <a href="../m18/2.html">18.2</a>.
+</li><li>
+Назовите архив <code class="c-l">climate_<wbr>shield_<wbr>v1.0_<wbr>gerber<wbr>.zip</code> и перенесите на папку выше, в <code>production</code>.
+</li></ol>
+<p>Имя пишите латинскими буквами и без пробелов, так просит завод. Номер версии в имени пригодится через месяц, когда архивов станет три.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Поправили плату, начните заново</p><p>Удалите папку <code>production</code> целиком и повторите шаги 3–⁠5. Старый файл рядом с новыми почти невозможно заметить. Если сомневаетесь, откройте любой Gerber в Блокноте: во второй строке, после слова <code>CreationDate</code>, стоит дата, когда он сделан.</p></aside>
+<h3 id="shag-6-posmotret-glazami-zavoda">Шаг 6. Посмотреть глазами завода<a aria-label="Ссылка на раздел" class="hl" href="#shag-6-posmotret-glazami-zavoda">#</a></h3>
+<ol><li>
+В главном окне KiCad откройте <strong>Gerber Viewer</strong> (Просмотр Gerber-файлов).
+</li><li>
+Выберите <strong>File » Open Zip Archive File…</strong> и свой архив. Смотрим именно архив, ведь его и получит завод. Сообщение <code class="cw">Skipped file</code> про файл <code>.gbrjob</code> нормальное: это опись, а не рисунок.
+</li><li>
+Щёлкните правой кнопкой по списку слоёв справа и выберите <strong>Always Hide All Layers But Active</strong> (Всегда скрывать все слои кроме активного), номер 1 на рис. 18.7.5. Теперь щелчок по имени слоя показывает только его.
+</li><li>
+Пройдите по слоям и сверьтесь с табл. 18.7.3.
+</li></ol>
+<p class="tcap"><b>Таблица 18.7.3.</b> Что искать на каждом слое</p>
+<div class="tw tcs" style='--h2:"Конец имени: ";--h3:"Что должно быть: "'><table><thead><tr><th>Слой</th><th>Конец имени</th><th>Что должно быть</th></tr></thead><tbody><tr><td>Edge_Cuts</td><td><code class="cw">.gm1</code></td><td>Одна замкнутая линия и больше ничего</td></tr><tr><td>PTH</td><td><code class="cw">-PTH.drl</code></td><td>Все отверстия внутри контура</td></tr><tr><td>NPTH</td><td><code class="cw">-NPTH.drl</code></td><td>Пусто. Отверстий без меди у нас нет</td></tr><tr><td>F_Cu</td><td><code class="cw">.gtl</code></td><td>Залито почти всё. Вокруг дорожек реле широкий пустой край</td></tr><tr><td>B_Cu</td><td><code class="cw">.gbl</code></td><td>Земля и шесть дорожек</td></tr><tr><td>F_Mask</td><td><code class="cw">.gts</code></td><td>Окна в лаке: над каждой площадкой и над TP1–TP3</td></tr><tr><td>B_Mask</td><td><code class="cw">.gbs</code></td><td>Окна только над ножками. Снизу деталей нет</td></tr><tr><td>F_Silkscreen</td><td><code class="cw">.gto</code></td><td>Надписи читаются, версия <code class="cw">v1.0</code></td></tr><tr><td>B_Silkscreen</td><td><code class="cw">.gbo</code></td><td>Одна надпись A1, и она за контуром</td></tr><tr><td>F_Paste</td><td><code class="cw">.gtp</code></td><td>Только мелкие детали. Ножек здесь нет</td></tr><tr><td>B_Paste</td><td><code class="cw">.gbp</code></td><td>Пусто</td></tr></tbody></table></div>
+<figure><img alt="Слева все слои вместе. Справа меню, которое включает просмотр по одному" decoding="async" height="893" loading="lazy" src="../img/d938b7b5a6c8b5.webp" style="max-width:min(100%,739px)" width="1385"/><figcaption><b>Рис. 18.7.5.</b> Слева все слои вместе. Справа меню, которое включает просмотр по одному</figcaption></figure>
+<figure><img alt="Шесть главных слоёв по отдельности" decoding="async" height="968" loading="lazy" src="../img/e014d12703054f.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption><b>Рис. 18.7.6.</b> Шесть главных слоёв по отдельности</figcaption></figure>
+<p>Надпись A1 на нижней стороне мы нашли именно на этом шаге. Она стоит за краем платы, и завод её отрежет. Вреда от этого нет, поэтому мы её оставили.</p>
+<p>Осталось проверить размер.</p>
+<ol><li>
+Щёлкните в списке по слою Edge_Cuts.
+</li><li>
+Справа наверху откройте список сетки и выберите <code class="cw">0.1000 mm</code>. Линейка прыгает по сетке, и крупная сетка исказит размер.
+</li><li>
+Подведите курсор к левому краю контура и нажмите <code>Ctrl+Shift+M</code> (<strong>Tools » Measure Tool</strong>, Измерительный инструмент).
+</li><li>
+Щёлкните и ведите курсор к правому краю. Рядом появится <code class="cw">x: 73.000 mm</code>.
+</li><li>
+Так же измерьте высоту. Получится около 53,3 мм.
+</li></ol>
+<figure><img alt="Линейка в Gerber Viewer" decoding="async" height="712" loading="lazy" src="../img/6dfce8eb0a6b44.webp" style="max-width:min(100%,634px)" width="1302"/><figcaption><b>Рис. 18.7.7.</b> Линейка в Gerber Viewer</figcaption></figure>
+<aside aria-label="Дополнительно: видео к разделу «Шаг 6. Посмотреть глазами завода #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=lUr3CgoCkj0&amp;t=256s" rel="noopener noreferrer" target="_blank" title="YouTube: KiCad Tutorial: Generate Gerber Files &amp; BOM | Order Your First PCB from JLCPCB">Проверяем файлы слой за слоем</a><small>4:16–⁠7:50, 4 минуты, на английском, канал Roborear</small></li></ul></aside><h3 id="shag-7-zapolnit-formu">Шаг 7. Заполнить форму<a aria-label="Ссылка на раздел" class="hl" href="#shag-7-zapolnit-formu">#</a></h3>
+<p>Вернитесь к форме заказа. Настоящий заказ начинается с кнопки <strong>Add gerber file</strong>: сайт прочитает архив, нарисует плату и сам впишет размер и число слоёв. Сверьте их: 73 × 53,34 мм и 2 слоя. Чтобы только узнать цену, архив не нужен. На рисунке мы вписали размер руками.</p>
+<figure><img alt="Форма с нашими ответами" decoding="async" height="1010" loading="lazy" src="../img/8f487540f08a7f.webp" style="max-width:min(100%,748px)" width="1500"/><figcaption><b>Рис. 18.7.8.</b> Форма с нашими ответами</figcaption></figure>
+<p class="tcap"><b>Таблица 18.7.4.</b> Что выбрать</p>
+<div class="tw tcs num" style='--h3:"Наш ответ: ";--h4:"Почему: "'><table><thead><tr><th class="thin">№</th><th>Поле</th><th>Наш ответ</th><th>Почему</th></tr></thead><tbody><tr><td>1</td><td>Add gerber file</td><td>Архив из шага 5</td><td>Из него завод сделает плату</td></tr><tr><td>2</td><td>Layers</td><td>2</td><td>Медь сверху и снизу</td></tr><tr><td>3</td><td>Dimensions</td><td>73 × 53.34 mm</td><td>Размер контура</td></tr><tr><td>4</td><td>PCB Qty</td><td>5</td><td>Меньше не делают, а запасные пригодятся</td></tr><tr><td>5</td><td>PCB Thickness</td><td>1.6mm</td><td>Обычная толщина, крепкая и недорогая</td></tr><tr><td>6</td><td>PCB Color</td><td>Green</td><td>Чёрную плату делают на день дольше</td></tr><tr><td>7</td><td>Surface Finish</td><td>LeadFree HASL</td><td>Легко паять паяльником</td></tr><tr><td>8</td><td>Calculated Price</td><td>3,20 доллара</td><td>Пять плат без доставки</td></tr><tr><td>9</td><td>Shipping Estimate</td><td>По вкусу</td><td>Доставка, о ней ниже</td></tr></tbody></table></div>
+<p><strong>Surface Finish</strong> это то, чем покрыты площадки, чтобы медь не потемнела до пайки.</p>
+<ul><li>
+<strong>OSP.</strong> Тонкая плёнка. Самое дешёвое покрытие, форма предлагает его первым. Рассчитано на пайку в печи.
+</li><li>
+<strong>HASL (with lead).</strong> Слой припоя со свинцом.
+</li><li>
+<strong>LeadFree HASL.</strong> Слой припоя без свинца. Берём его: площадка уже смочена припоем, и паяльником работать проще.
+</li><li>
+<strong>ENIG.</strong> Никель и тонкий слой золота. Площадки идеально ровные. Это нужно микросхемам с очень частыми ножками.
+</li></ul>
+<p>Ниже на странице есть ещё строки. Менять их не надо, но полезно знать, что они значат.</p>
+<p class="tcap"><b>Таблица 18.7.5.</b> Остальные поля</p>
+<div class="tw tcs" style='--h2:"Как стоит: ";--h3:"Что это: "'><table><thead><tr><th>Поле</th><th>Как стоит</th><th>Что это</th></tr></thead><tbody><tr><td>Outer Copper Weight</td><td class="nw">1 oz</td><td>Толщина меди 35 мкм. По ней мы считали ширину дорожек</td></tr><tr><td>Via Covering</td><td>Tented</td><td>Переходные отверстия закрыты лаком, припой в них не затечёт</td></tr><tr><td>Confirm Production file</td><td>No</td><td>Выберите Yes, и завод пришлёт готовые к производству файлы на согласие. Ответить надо за 48 часов</td></tr><tr><td>Mark on PCB</td><td>Remove Mark</td><td>Номер заказа на плате печатать не будут</td></tr><tr><td>Electrical Test</td><td>Flying Probe Fully Test</td><td>Каждую плату проверят щупами на обрывы и замыкания</td></tr></tbody></table></div>
+<aside aria-label="Дополнительно: видео к разделу «Шаг 7. Заполнить форму #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=lUr3CgoCkj0&amp;t=470s" rel="noopener noreferrer" target="_blank" title="YouTube: KiCad Tutorial: Generate Gerber Files &amp; BOM | Order Your First PCB from JLCPCB">Загружаем на сайт завода</a><small>7:50–⁠10:06, 2 минуты, на английском, канал Roborear</small><p>Количество, цвет, покрытие.</p></li></ul></aside><h3 id="dostavka-i-poshlina">Доставка и пошлина<a aria-label="Ссылка на раздел" class="hl" href="#dostavka-i-poshlina">#</a></h3>
+<p>Щёлкните по названию способа доставки, номер 9. Откроется таблица, наверху выберите свою страну. У нас для примера Германия, одна из стран Евросоюза.</p>
+<figure><img alt="Способы доставки пяти плат" decoding="async" height="791" loading="lazy" src="../img/411ca5b8d7c598.webp" style="max-width:min(100%,476px)" width="1200"/><figcaption><b>Рис. 18.7.9.</b> Способы доставки пяти плат</figcaption></figure>
+<p>Дешёвая доставка идёт дольше. Global Standard Direct Line за 1,50 доллара едет 9–⁠11 рабочих дней, EuroPacket за 5,50 доллара 4–⁠7. Курьер привезёт за 2–⁠5 рабочих дней, но возьмёт 21–⁠24 доллара. Это в семь раз больше, чем стоят сами платы.</p>
+<p>Буквы <strong>DDP</strong> значат, что пошлина и налог уже внутри цены. Без них деньги попросит перевозчик, когда привезёт посылку. В Евросоюзе с 1 июля 2026 года за недорогие посылки берут <a href="https://trade.ec.europa.eu/access-to-markets/en/news/eu-applies-eu3-customs-duty-item-low-value-e-commerce-consignments" rel="noopener noreferrer" target="_blank">3 евро за каждый вид товара</a>, и ещё налог.</p>
+<p>Итого за пять голых плат: 3,20 + 5,50 = 8,70 доллара и пошлина. Делают их два дня, едут одну-две недели.</p>
+<aside class="co co-tip"><p class="co-t">Совет. Здесь удобно прерваться</p><p>Комплект для голой платы готов: архив, отчёт о сверловке и цена. В следующий раз откройте схему проекта и начните с части 2.</p></aside>
+<h2 id="chast-2-zavod-stavit-detali"><span id="b-s12"></span>Часть 2. Завод ставит детали<a aria-label="Ссылка на раздел" class="hl" href="#chast-2-zavod-stavit-detali">#</a></h2>
+<h3 id="shag-8-reshit-kto-chto-payaet">Шаг 8. Решить, кто что паяет<a aria-label="Ссылка на раздел" class="hl" href="#shag-8-reshit-kto-chto-payaet">#</a></h3>
+<p>Мелкие детали без ножек, их называют SMD, паяют не по одной, а все сразу. На площадки наносят <strong>паяльную пасту</strong>: крошечные шарики припоя, смешанные с флюсом, веществом, которое очищает медь. Сверху кладут детали и греют всю плату, пока паста не расплавится.</p>
+<figure id="p-c18e1a17"><img alt="Так это делают дома" decoding="async" height="936" loading="lazy" src="../img/c18e1a17f7e9af.webp" style="max-width:min(100%,589px)" width="1136"/><figcaption><b>Рис. 18.7.10.</b> Так это делают дома<br/>Источник: <a href="https://doi.org/10.1016/j.ohx.2024.e00617" rel="noopener noreferrer" target="_blank">R. Prince, K. Roy, N. Jesudason, M. Belinga и другие</a>, CC BY 4.0, кадры обрезаны</figcaption></figure>
+<p>На заводе порядок тот же, только детали ставит автомат. Посчитаем, сколько стоит собрать пять наших плат. На каждой 20 мелких деталей и 52 места пайки.</p>
+<p class="tcap"><b>Таблица 18.7.6.</b> Сборка пяти плат</p>
+<div class="tw"><table><thead><tr><th>За что платим</th><th>Долларов</th></tr></thead><tbody><tr><td>Подготовка линии</td><td>8,18</td></tr><tr><td>Трафарет для пасты</td><td>1,53</td></tr><tr><td>Пайка: 52 места × 5 плат × 0,0016</td><td>0,42</td></tr><tr><td>Две редкие детали, D5 и J2: 2 × 3,07</td><td>6,14</td></tr><tr><td>Сами детали: 0,76 на плату × 5</td><td>3,80</td></tr><tr><td>Всего</td><td>20,07</td></tr></tbody></table></div>
+<p>Самая неожиданная строка здесь четвёртая. Завод делит склад на две части. Детали <strong>Basic</strong> (основные) всегда заряжены в автомат. Детали <strong>Extended</strong> (все остальные) рабочий приносит со склада и заряжает ради вашего заказа. За каждую такую деталь берут 3,07 доллара, даже если она стоит семь центов. Поэтому деталь сначала ищут среди Basic.</p>
+<p>А детали с ножками? Их впаивают вручную: 3,58 доллара за заказ и 0,0164 за каждую ножку. У нас 51 ножка на плату, это ещё 7,76 доллара за пять плат, не считая самих деталей. Дома впаять их нетрудно, этому учит урок <a href="../m11/4.html">11.4</a>.</p>
+<p>Поэтому делим работу так. Двадцать мелких деталей ставит завод. Шесть крупных впаяем сами: штыри A1, гнездо датчика J1, клеммы J3 и J4, перемычку JP1 и реле K1.</p>
+<p>Хотите паять мелкие детали сами, закажите вместе с платами трафарет: переключатель <strong>Stencil</strong> в самом низу формы. Тогда часть 2 вам не понадобится, кроме шагов 9 и 11: по списку с номерами удобно покупать детали.</p>
+<aside aria-label="Дополнительно: видео к разделу «Шаг 8. Решить, кто что паяет #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=nyzxgNChe1E" rel="noopener noreferrer" target="_blank" title="YouTube: ЗАКАЗЫВАЮ ПЛАТУ И ЕЕ СБОРКУ В КИТАЕ - 04 - ОТ ИДЕИ ДО ЖЕЛЕЗА">Заказываем плату и её сборку</a><small>весь ролик, 7 минут, на русском, канал Kirill Ivanychev</small><p>Ролик 2021 года, сайт завода мог измениться.</p></li></ul></aside><h3 id="shag-9-dat-kazhdoy-detali-nomer">Шаг 9. Дать каждой детали номер<a aria-label="Ссылка на раздел" class="hl" href="#shag-9-dat-kazhdoy-detali-nomer">#</a></h3>
+<p>На схеме у R6 написано <code>10k</code>. Схеме этого хватает, складу нет: по запросу «10k 0805» каталог завода находит больше пятнадцати тысяч деталей. Заводу нужен номер детали на его складе. У JLCPCB это номер LCSC, например <code>C17414</code>.</p>
+<p>Сначала найдём один номер сами.</p>
+<ol><li>
+Откройте <a href="https://jlcpcb.com/parts" rel="noopener noreferrer" target="_blank">каталог деталей</a>. Впишите значение и корпус, <code class="cw">10k 0805</code>, номер 1 на рис. 18.7.11.
+</li><li>
+Поставьте галочку <strong>Basic</strong>, номер 2, и нажмите <strong>Apply</strong>.
+</li><li>
+Номер детали стоит под её названием, номер 3. Рядом остаток на складе, номер 4, и цена, номер 5.
+</li></ol>
+<figure><img alt="Как найти резистор на складе завода" decoding="async" height="491" loading="lazy" src="../img/6bf56f1565e4c7.webp" style="max-width:min(100%,739px)" width="1622"/><figcaption><b>Рис. 18.7.11.</b> Как найти резистор на складе завода</figcaption></figure>
+<p>Щёлкните по названию, и откроется страница детали. Одного номера мало, нужно убедиться, что деталь подходит. Вот на что смотреть, на примере микросхемы U1.</p>
+<figure><img alt="Страница микросхемы SP3485EN" decoding="async" height="550" loading="lazy" src="../img/5d305f5dbe2da1.webp" style="max-width:min(100%,739px)" width="1800"/><figcaption><b>Рис. 18.7.12.</b> Страница микросхемы SP3485EN</figcaption></figure>
+<p class="tcap"><b>Таблица 18.7.7.</b> Страница детали</p>
+<div class="tw"><table><thead><tr><th class="thin">№</th><th>Строка</th><th>Что проверить</th></tr></thead><tbody><tr><td>1</td><td>Basic или Extended</td><td>Extended добавит 3,07 доллара к заказу</td></tr><tr><td>2</td><td>JLCPCB Part #</td><td>Этот номер пойдёт в схему</td></tr><tr><td>3</td><td>Package</td><td>Корпус тот же, что на плате: SOIC-8</td></tr><tr><td>4</td><td>Description</td><td>Питание 3,3 В и рабочая температура подходят</td></tr><tr><td>5</td><td>In Stock</td><td>На складе с запасом, а не последние десять штук</td></tr><tr><td>6</td><td>Цена</td><td>За одну штуку</td></tr><tr><td>7</td><td>PCBA Type</td><td>Есть слово Economic, значит, подходит для дешёвой сборки</td></tr></tbody></table></div>
+<p>Так мы проверили все пятнадцать номеров. Возьмите готовые.</p>
+<p class="tcap"><b>Таблица 18.7.8.</b> Номера деталей нашей платы, каталог JLCPCB</p>
+<div class="tw"><table><thead><tr><th>Детали</th><th>Значение</th><th>LCSC Part #</th><th>Что это</th></tr></thead><tbody><tr><td>C1, C2</td><td>10uF</td><td>C15850</td><td>Конденсатор, 25 В</td></tr><tr><td>C3, C4</td><td>100nF</td><td>C49678</td><td>Конденсатор, 50 В</td></tr><tr><td>D1</td><td>LED green</td><td>C2297</td><td>Зелёный светодиод</td></tr><tr><td>D2</td><td>LED red</td><td>C84256</td><td>Красный светодиод</td></tr><tr><td>D3</td><td>1N4148W</td><td>C81598</td><td>Диод у катушки реле</td></tr><tr><td>D4</td><td>LED yellow</td><td>C2296</td><td>Жёлтый светодиод</td></tr><tr><td>D5</td><td>SM712</td><td>C502564</td><td>Защита RS-⁠485, Extended</td></tr><tr><td>J2</td><td>Qwiic</td><td>C160404</td><td>Разъём, Extended</td></tr><tr><td>Q1</td><td>AO3400A</td><td>C20917</td><td>Транзистор</td></tr><tr><td>R1, R7</td><td>1k</td><td>C17513</td><td>Резистор</td></tr><tr><td>R4</td><td>470</td><td>C17710</td><td>Резистор</td></tr><tr><td>R5</td><td>100</td><td>C17408</td><td>Резистор</td></tr><tr><td>R6, R8, R9</td><td>10k</td><td>C17414</td><td>Резистор</td></tr><tr><td>R10</td><td>120</td><td>C17437</td><td>Резистор</td></tr><tr><td>U1</td><td>SP3485EN</td><td>C8963</td><td>Микросхема RS-⁠485</td></tr></tbody></table></div>
+<aside class="co co-note"><p class="co-t">К сведению. Что нашлось на странице зелёного светодиода</p><p>В уроке <a href="../m18/3.html">18.3</a> мы считали, что на зелёном светодиоде падает 2,1 В, и получили ток 1,2 мА. На странице C2297 написано 2,6–⁠3,1 В. Значит, ток будет меньше, от 0,2 до 0,7 мА. Светодиод яркий, и для лампочки «питание есть» этого хватит. Захотите ярче, поставьте R1 на 470 Ом. По слову «зелёный» такое не угадать, видно только на странице детали.</p></aside>
+<p>Теперь впишем номера в схему. Открывать двадцать деталей по одной не нужно, в KiCad есть общая таблица.</p>
+<figure><img alt="Команда в меню Tools и окно с именем поля" decoding="async" height="521" loading="lazy" src="../img/add170b4ac0a38.webp" style="max-width:min(100%,521px)" width="675"/><figcaption><b>Рис. 18.7.13.</b> Команда в меню Tools и окно с именем поля</figcaption></figure>
+<ol><li>
+Откройте схему и выберите <strong>Tools » Bulk Edit Symbol Fields…</strong> (Массовое редактирование полей символов).
+</li><li>
+В списке <strong>View presets</strong> слева внизу, номер 1 на рис. 18.7.14, выберите <strong>Grouped By Value and Footprint</strong> (Группировать по значению и посад. месту). Одинаковые детали сложатся в одну строку.
+</li><li>
+Нажмите «плюс» под списком полей, номер 2. Имя поля: <code class="cw">LCSC Part #</code>. Пишите точно так, по этому имени номер находят и завод, и плагины.
+</li><li>
+Снимите галочки <strong>Include</strong> у полей Datasheet, <code>${QUANTITY}</code> и <code>${DNP}</code>, номер 3. Лишние столбцы пропадут.
+</li><li>
+Нажмите на шестерёнку, номер 5, и снимите галочку <strong>Include 'DNP' Symbols</strong>. Из таблицы уйдут R2 и R3: в уроке <a href="../m18/3.html">18.3</a> мы решили их не ставить.
+</li><li>
+Щёлкните по клетке в столбце LCSC Part #, номер 4, впишите номер и нажмите <code>Enter</code>. Программа сама перейдёт на строку ниже. В строке «R6, R8, R9» один номер получат сразу три резистора.
+</li><li>
+Исправьте значения светодиодов на <code class="cw">LED green</code>, <code class="cw">LED red</code> и <code class="cw">LED yellow</code>. Русские слова завод не прочитает.
+</li><li>
+Нажмите <strong>Apply, Save Schematic &amp; Continue</strong> (Применить, сохранить схему и продолжить). Окно не закрывайте.
+</li></ol>
+<figure><img alt="Таблица после заполнения" decoding="async" height="793" loading="lazy" src="../img/8dc7a9a81347d7.webp" style="max-width:min(100%,739px)" width="1282"/><figcaption><b>Рис. 18.7.14.</b> Таблица после заполнения</figcaption></figure>
+<figure><img alt="Меню шестерёнки. Снимите верхнюю галочку" decoding="async" height="138" loading="lazy" src="../img/b34f2a4c6b4d64.webp" style="max-width:min(100%,385px)" width="452"/><figcaption><b>Рис. 18.7.15.</b> Меню шестерёнки. Снимите верхнюю галочку</figcaption></figure>
+<p>Шесть строк остались без номера. Это те детали, которые мы паяем сами.</p>
+<aside aria-label="Дополнительно: видео к разделу «Шаг 9. Дать каждой детали номер #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=UenkcsrWw68" rel="noopener noreferrer" target="_blank" title="YouTube: How to add Manufacturing Part Number in KiCad | Part 32 | How to KiCad | Ampnics">Записать номер детали в схему</a><small>весь ролик, 2 минуты, на английском, канал Ampnics</small><p>В ролике KiCad 9, в уроке KiCad 10.</p></li></ul></aside><h3 id="shag-10-otmetit-chto-zavod-ne-stavit">Шаг 10. Отметить, что завод не ставит<a aria-label="Ссылка на раздел" class="hl" href="#shag-10-otmetit-chto-zavod-ne-stavit">#</a></h3>
+<p>Завод спросит про каждую строку без номера: какую деталь взять? Нужно сразу сказать, что их ставить не надо. Для этого у детали есть отметка <strong>DNP</strong>, do not populate, «не устанавливать».</p>
+<p>Но отметьте вы так реле, и оно пропадёт из вашего собственного списка. А вам его паять. В KiCad 10 для этого есть <strong>варианты</strong>. Схема одна, а наборов отметок несколько. Вариант по умолчанию оставим себе, второй сделаем для завода.</p>
+<ol><li>
+Под списком <strong>Schematic variants</strong> (Варианты схемы) нажмите «плюс», номер 1 на рис. 18.7.16. Имя варианта: <code>factory</code>.
+</li><li>
+Щёлкните по строке <code>factory</code>, номер 2. Теперь ваши отметки попадут только в этот вариант.
+</li><li>
+Поставьте галочку <strong>Include</strong> у поля <code>${DNP}</code>. В таблице появится столбец DNP.
+</li><li>
+Отметьте в нём A1, J1, J3, J4, JP1 и K1, номер 3. Клетки пожелтеют: так программа показывает отличие от варианта по умолчанию.
+</li><li>
+Нажмите <strong>Apply, Save Schematic &amp; Continue</strong>, номер 4.
+</li></ol>
+<figure><img alt="Вариант factory: шесть деталей завод не ставит" decoding="async" height="793" loading="lazy" src="../img/f26aea4351a941.webp" style="max-width:min(100%,739px)" width="1282"/><figcaption><b>Рис. 18.7.16.</b> Вариант factory: шесть деталей завод не ставит</figcaption></figure>
+<p>После этого шесть отмеченных строк пропадут из таблицы. Так и должно быть: в варианте <code>factory</code> остались только детали завода. Щёлкните по <code class="cw">&lt; Default &gt;</code>, и они вернутся. Потом снова выберите <code>factory</code>.</p>
+<p>На схеме варианты тоже видно. Когда закроете таблицу, найдите на верхней панели справа список с именем варианта. В варианте <code>factory</code> реле, клеммы и штыри перечёркнуты.</p>
+<figure><img alt="Схема в варианте factory. R2 и R3 перечёркнуты в обоих вариантах" decoding="async" height="645" loading="lazy" src="../img/2e6360a5cb611a.webp" style="max-width:min(100%,589px)" width="946"/><figcaption><b>Рис. 18.7.17.</b> Схема в варианте factory. R2 и R3 перечёркнуты в обоих вариантах</figcaption></figure>
+<aside class="co co-tip"><p class="co-t">Совет. Одна плата, два прибора</p><p>Вариантами делают и разные версии прибора: с RS-⁠485 подороже и без него подешевле. Плата одна, отличаются только списки деталей.</p></aside>
+<h3 id="shag-11-spisok-detaley">Шаг 11. Список деталей<a aria-label="Ссылка на раздел" class="hl" href="#shag-11-spisok-detaley">#</a></h3>
+<p>Список деталей называют <strong>BOM</strong>, bill of materials. Завод ждёт в нём столбцы со своими именами: вместо Reference слово <code>Designator</code>, вместо Value слово <code>Comment</code>. Переименуем их один раз и запомним как набор.</p>
+<ol><li>
+В том же окне, в столбце <strong>BOM Name</strong> слева, замените <code>Reference</code> на <code>Designator</code>, а <code>Value</code> на <code>Comment</code>, номер 1 на рис. 18.7.18. Строка <code>factory</code> должна быть выбрана.
+</li><li>
+Снимите <strong>Include</strong> у <code>${DNP}</code>. Перечёркнутые детали в список не попадут, и столбец больше не нужен.
+</li><li>
+Перейдите на вкладку <strong>Export</strong>. Нажмите кнопку обновления над полем <strong>Preview</strong>. В каждой строке должно быть четыре значения.
+</li><li>
+Если номеров склада нет, снимите и снова поставьте <strong>Include</strong> у поля LCSC Part #, номер 2. У нас так было каждый раз после добавления поля.
+</li><li>
+В списке <strong>View presets</strong> выберите <strong>Save preset…</strong> и назовите набор <code>JLCPCB</code>, номер 3. Для следующей платы останется выбрать его.
+</li><li>
+В поле <strong>Output file</strong> впишите <code>production/<wbr>${PROJECTNAME}_BOM<wbr>.csv</code>, номер 4. Вместо <code>${PROJECTNAME}</code> программа подставит имя проекта.
+</li><li>
+Нажмите <strong>Export</strong>, номер 5. Закройте сообщение и таблицу кнопкой <strong>OK</strong>.
+</li></ol>
+<figure><img alt="Вкладка Export" decoding="async" height="793" loading="lazy" src="../img/3acda98a6e2d2a.webp" style="max-width:min(100%,739px)" width="1282"/><figcaption><b>Рис. 18.7.18.</b> Вкладка Export</figcaption></figure>
+<p>Проверьте себя: в списке 15 строк и 20 деталей. Реле и клемм нет.</p>
+<aside aria-label="Дополнительно: видео к разделу «Шаг 11. Список деталей #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=S8HFABOk4Y0" rel="noopener noreferrer" target="_blank" title="YouTube: Kicad 5 список компонентов схемы уроки">Список деталей</a><small>весь ролик, 5 минут, на русском, канал GEEKMATIC</small><p>В ролике старый KiCad 5: окна и кнопки другие, порядок работы тот же.</p></li><li><a href="https://www.youtube.com/watch?v=13Jb2aWWwks&amp;t=202s" rel="noopener noreferrer" target="_blank" title="YouTube: KiCad Tutorial for Beginners #11 - Gerber Files &amp; BOM, the Final Step to Making Your PCB a Reality!">Готовим список деталей</a><small>3:22–⁠13:22, 10 минут, на английском, канал Steppe School</small></li></ul></aside><h3 id="shag-12-koordinaty">Шаг 12. Координаты<a aria-label="Ссылка на раздел" class="hl" href="#shag-12-koordinaty">#</a></h3>
+<p>Автомату нужно знать, куда положить каждую деталь. Но плата ещё не знает ни номеров, ни варианта: они появились только в схеме. Сначала перенесём их.</p>
+<ol><li>
+Перейдите в окно платы и нажмите <code>F8</code> (<strong>Tools » Update PCB from Schematic…</strong>). В списке будут строки вроде <code>Add K1 'Do not place' attribute to variant factory</code>. Нажмите <strong>Update PCB</strong>, потом <strong>Close</strong>.
+</li><li>
+Запустите DRC. Останутся три нуля: детали с мест не сдвинулись, файлы Gerber переделывать не надо.
+</li><li>
+Сохраните плату, <code>Ctrl+S</code>.
+</li><li>
+Выберите <strong>File » Fabrication Outputs » Component Placement (.pos, .gbr)…</strong> (Расположение компонентов).
+</li><li>
+Заполните окно по табл. 18.7.9 и нажмите <strong>Generate Position File</strong>, номер 6.
+</li></ol>
+<figure><img alt="Изменения, которые F8 перенесёт на плату" decoding="async" height="336" loading="lazy" src="../img/17ad5054b34025.webp" style="max-width:min(100%,476px)" width="732"/><figcaption><b>Рис. 18.7.19.</b> Изменения, которые F8 перенесёт на плату</figcaption></figure>
+<figure><img alt="Окно координат" decoding="async" height="648" loading="lazy" src="../img/9a3ccaa5c0e647.webp" style="max-width:min(100%,476px)" width="722"/><figcaption><b>Рис. 18.7.20.</b> Окно координат</figcaption></figure>
+<p class="tcap"><b>Таблица 18.7.9.</b> Настройки окна</p>
+<div class="tw tcs num" style='--h3:"Почему: "'><table><thead><tr><th class="thin">№</th><th>Настройка</th><th>Почему</th></tr></thead><tbody><tr><td>1</td><td>Design variant: factory</td><td>В другом варианте попадут реле и клеммы</td></tr><tr><td>2</td><td>Output directory: <code class="cw">production</code></td><td>Рядом с остальными файлами</td></tr><tr><td>3</td><td>Format: CSV</td><td>Обычная таблица</td></tr><tr><td>4</td><td>Do Not Populate и Exclude from BOM: отметить обе</td><td>Перечёркнутые детали и контрольные точки ставить не надо</td></tr><tr><td>5</td><td>Use drill/place file origin: <strong>снять</strong></td><td>Сначала она стоит. А координаты нужны от той же точки, что в Gerber</td></tr></tbody></table></div>
+<p>Внизу программа напишет <code>Component count: 20</code>. Столько же деталей в BOM. Значит, списки говорят об одном и том же.</p>
+<aside aria-label="Дополнительно: видео к разделу «Шаг 12. Координаты #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=f0rFdkqX6n8" rel="noopener noreferrer" target="_blank" title="YouTube: How to export Pick &amp; Place File in KiCad | Part 23 | How to KiCad | KiCad 9.0 | Ampnics">Координаты деталей для автомата</a><small>весь ролик, 2 минуты, на английском, канал Ampnics</small><p>В ролике KiCad 9, в уроке KiCad 10.</p></li></ul></aside><h3 id="shag-13-povernut-tri-detali">Шаг 13. Повернуть три детали<a aria-label="Ссылка на раздел" class="hl" href="#shag-13-povernut-tri-detali">#</a></h3>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Угадайте, прежде чем читать дальше</p><p>Откройте <code class="c-l">climate_<wbr>shield-all-pos<wbr>.csv</code> в Блокноте и найдите строку U1. Угол в ней 0. На плате микросхема стоит правильно, точкой к треугольнику. Почему же автомат положит её боком?</p></aside>
+<p>Угол считают от нуля, а ноль у каждого свой. В библиотеке KiCad микросхема под углом 0 лежит первой ножкой вверх налево. В библиотеке завода при том же угле первая ножка внизу слева, а ножки смотрят вверх и вниз. Автомат видит угол 0, ничего не поворачивает и кладёт деталь так, как она лежит у завода.</p>
+<figure><img alt="Золотое: площадки нашей платы. Серое: ножки детали. Красная точка: первая ножка" decoding="async" height="958" loading="lazy" src="../img/c0fa1c69cd42ec.webp" style="max-width:min(100%,680px)" width="1574"/><figcaption><b>Рис. 18.7.21.</b> Золотое: площадки нашей платы. Серое: ножки детали. Красная точка: первая ножка</figcaption></figure>
+<p>Мы сравнили ножки всех двадцати деталей с библиотекой завода. У семнадцати ноль совпал, у трёх нет.</p>
+<p>Откройте файл в Блокноте. Excel здесь мешает: с русскими настройками он может понять запятые и точки по-своему и испортить числа.</p>
+<p>Первым делом замените первую строку. Завод ждёт свои имена столбцов.</p>
+<div class="code"><div class="code-h"><span>Было</span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code>Ref,Val,Package,PosX,PosY,Rot,Side</code></pre></div>
+<div class="code"><div class="code-h"><span>Стало</span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code>Designator,Comment,Package,Mid X,Mid Y,Rotation,Layer</code></pre></div>
+<p>Теперь исправьте угол в трёх строках. Это предпоследнее число.</p>
+<p class="tcap"><b>Таблица 18.7.10.</b> Три поворота</p>
+<div class="tw"><table><thead><tr><th class="thin">Деталь</th><th>Было</th><th>Стало</th><th class="thin">Корпус</th></tr></thead><tbody><tr><td>U1</td><td>0.000000</td><td>270.000000</td><td>SOIC-8</td></tr><tr><td>Q1</td><td>0.000000</td><td>180.000000</td><td>SOT-23</td></tr><tr><td>D5</td><td>0.000000</td><td>180.000000</td><td>SOT-23</td></tr></tbody></table></div>
+<p>Сохраните файл под именем <code>climate_shield_CPL.csv</code>. CPL это component placement list, список расстановки.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему все Y отрицательные</p><p>На экране KiCad ось Y смотрит вниз, а в файлах для завода вверх. Поэтому перед числом появляется минус. В Gerber он тоже есть, и картинки совпадут.</p></aside>
+<p><strong>А если деталь другая и угла в таблице нет?</strong> Есть три способа.</p>
+<ul><li>
+Посмотреть картинку расстановки при заказе, она в следующем шаге. Там видно каждую деталь, и повернуть её можно кнопкой.
+</li><li>
+Помнить, кто подводит чаще. У нас это корпуса SOIC и SOT-23. Резисторы, конденсаторы и светодиоды совпали.
+</li><li>
+Поручить повороты плагину, о нём раздел «То же одной кнопкой».
+</li></ul>
+<h3 id="shag-14-zagruzit-sborku-i-proverit-kartinku">Шаг 14. Загрузить сборку и проверить картинку<a aria-label="Ссылка на раздел" class="hl" href="#shag-14-zagruzit-sborku-i-proverit-kartinku">#</a></h3>
+<p>Внизу формы заказа есть переключатель <strong>PCB Assembly</strong>. Включите его, и откроются настройки сборки. Сборку заказывают сразу вместе с платами, добавить её к готовому заказу нельзя.</p>
+<figure><img alt="Настройки сборки. Отмечены четыре строки, на которые стоит посмотреть" decoding="async" height="550" loading="lazy" src="../img/360ed2871cf26e.webp" style="max-width:min(100%,566px)" width="1086"/><figcaption><b>Рис. 18.7.22.</b> Настройки сборки. Отмечены четыре строки, на которые стоит посмотреть</figcaption></figure>
+<ul><li>
+<strong>PCBA Type: Economic</strong>, номер 1. Дешёвая сборка: от 2 до 50 плат, детали с одной стороны, до края не меньше 0,3 мм. Наша плата подходит.
+</li><li>
+<strong>PCBA Qty: 5 или 2</strong>, номер 2. Собрать можно и не все платы.
+</li><li>
+<strong>Confirm Parts Placement</strong>, номер 3. Для первого заказа выберите <strong>Yes</strong>. Инженер завода проверит расстановку за 4–⁠6 часов и пришлёт её вам на согласие. Не ответите за 72 часа, и заказ пойдёт дальше сам.
+</li><li>
+<strong>Parts Selection: By Customer</strong>, номер 4. Детали берут по вашим номерам. Подбор вручную стоит 10 долларов.
+</li></ul>
+<p>Дальше понадобятся архив и учётная запись, поэтому снимков у нас нет. Порядок взят из <a href="https://jlcpcb.com/help/article/how-do-i-place-a-pcba-order" rel="noopener noreferrer" target="_blank">инструкции завода</a>, там есть картинка каждого окна.</p>
+<ol><li>
+Нажмите <strong>Confirm</strong>. Сайт покажет плату сверху и снизу. Нажмите <strong>Next</strong>.
+</li><li>
+Загрузите <code>climate_shield_BOM.csv</code> и <code>climate_shield_CPL.csv</code>. Нажмите <strong>Process BOM &amp; CPL</strong>.
+</li><li>
+Откроется таблица деталей. Сверьте каждую строку. Надпись <code>No Parts Selected</code> значит, что деталь не нашлась или закончилась. Кнопка <strong>Search</strong> поможет подобрать другую.
+</li><li>
+Нажмите <strong>Next</strong>. Откроется картинка платы с деталями. Проверьте её по табл. 18.7.11, это главное место всего заказа.
+</li><li>
+На странице <strong>Quote &amp; Order</strong> посмотрите итог. Здесь мы остановимся. Дальше идут корзина, адрес, доставка и оплата.
+</li></ol>
+<p class="tcap"><b>Таблица 18.7.11.</b> Что проверить на картинке расстановки</p>
+<div class="tw"><table><thead><tr><th>Деталь</th><th>Как должна стоять</th></tr></thead><tbody><tr><td>U1</td><td>Точка на корпусе у белого треугольника. Ножки лежат на площадках</td></tr><tr><td>Q1, D5</td><td>Две ножки слева, одна справа</td></tr><tr><td>D3</td><td>Полоса на корпусе сверху</td></tr><tr><td>D1, D2</td><td>Метка катода слева, где белая рамка закрыта</td></tr><tr><td>D4</td><td>Метка катода снизу</td></tr><tr><td>J2</td><td>Отверстие для кабеля смотрит наружу</td></tr><tr><td>Остальные</td><td>Каждая на своих площадках. Если сдвинуты все сразу, у файлов разное начало координат</td></tr></tbody></table></div>
+<aside class="co co-warn"><p class="co-t">Осторожно. Инженер завода помогает, но отвечаете вы</p><p>Завод пишет, что поправит неверный поворот по меткам на плате. Поэтому у каждой микросхемы должна быть видна метка первой ножки. Но рассчитывать на это не стоит: деталь ставят по вашему файлу и по картинке, которую вы подтвердили.</p></aside>
+<aside class="co co-tip"><p class="co-t">Совет. Здесь удобно прерваться</p><p>Все файлы для завода готовы. Сравните свою папку с нашей: <code class="c-l">18_<wbr>KiCad\<wbr>Проекты\<wbr>climate_<wbr>shield_<wbr>order\<wbr>production</code>. Сделайте коммит и поставьте метку версии, например <code>board-v1</code>, как в уроке <a href="../m02/10.html">2.10</a>. По ней через год вы закажете точно такую же плату. В следующий раз начните с части 3.</p></aside>
+<h2 id="chast-3-plata-prishla"><span id="b-s20"></span>Часть 3. Плата пришла<a aria-label="Ссылка на раздел" class="hl" href="#chast-3-plata-prishla">#</a></h2>
+<h3 id="shag-15-spisok-dlya-payki-na-ekrane">Шаг 15. Список для пайки на экране<a aria-label="Ссылка на раздел" class="hl" href="#shag-15-spisok-dlya-payki-na-ekrane">#</a></h3>
+<p>Представьте: перед вами плата и шесть пакетиков с деталями. Где на плате JP1? Можно искать мелкие буквы под лампой. Удобнее <strong>интерактивный список</strong>. Это страница в браузере, где щелчок по строке подсвечивает деталь на рисунке платы.</p>
+<p>Такую страницу делает плагин Interactive Html Bom.</p>
+<ol><li>
+В главном окне KiCad откройте <strong>Plugin and Content Manager</strong> (Менеджер плагинов и контента). Каталог загрузится из интернета.
+</li><li>
+На вкладке <strong>Plugins</strong> найдите <code>Interactive Html Bom</code> и нажмите <strong>Install</strong> (Установить), потом внизу <strong>Apply Pending Changes</strong> (Применить ожидающие изменения).
+</li><li>
+Закройте окно платы и откройте снова. На верхней панели появится зелёный значок, номер 2 на рис. 18.7.23.
+</li><li>
+В списке слева от него, номер 1, выберите <code class="cw">&lt; Default &gt;</code>. В варианте <code>factory</code> реле и клеммы спрятаны, а паять нам как раз их.
+</li><li>
+Щёлкните по зелёному значку. На вкладке <strong>General</strong> впишите папку <code>production</code> и поставьте две галочки, номера 1 и 2 на рис. 18.7.24. На вкладке <strong>Fields</strong> отметьте LCSC Part #, номер 3.
+</li><li>
+Нажмите <strong>Generate BOM</strong>. Файл <code>production\ibom.html</code> откроется в браузере.
+</li></ol>
+<figure><img alt="Слева вариант, справа значок плагина" decoding="async" height="124" loading="lazy" src="../img/49801cb644726e.webp" style="max-width:min(100%,385px)" width="720"/><figcaption><b>Рис. 18.7.23.</b> Слева вариант, справа значок плагина</figcaption></figure>
+<figure><img alt="Что изменить в окне плагина" decoding="async" height="401" loading="lazy" src="../img/56e73c7c1c711f.webp" style="max-width:min(100%,634px)" width="972"/><figcaption><b>Рис. 18.7.24.</b> Что изменить в окне плагина</figcaption></figure>
+<figure><img alt="Щёлкнули по строке K1, и реле загорелось с обеих сторон платы" decoding="async" height="903" loading="lazy" src="../img/36ce4cf234ebdb.webp" style="max-width:min(100%,739px)" width="1575"/><figcaption><b>Рис. 18.7.25.</b> Щёлкнули по строке K1, и реле загорелось с обеих сторон платы</figcaption></figure>
+<p>В столбце <strong>Sourced</strong> отмечайте, что деталь у вас есть, в столбце <strong>Placed</strong> что она впаяна. Страница работает без интернета, её можно отправить тому, кто паяет. R2 и R3 в списке тоже видны, но их мы не ставим.</p>
+<aside aria-label="Дополнительно: видео к разделу «Шаг 15. Список для пайки на экране #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=ri8O4wKbPzw" rel="noopener noreferrer" target="_blank" title="YouTube: How to use interactive HTML BOM in KiCad | Part 34 | How to KiCad | Ampnics">Интерактивный список для ручной пайки</a><small>весь ролик, 2 минуты, на английском, канал Ampnics</small></li></ul></aside><h3 id="shag-16-vpayat-shest-detaley">Шаг 16. Впаять шесть деталей<a aria-label="Ссылка на раздел" class="hl" href="#shag-16-vpayat-shest-detaley">#</a></h3>
+<p>Сначала штыри A1, потом остальные, от низких к высоким.</p>
+<figure><img alt="Порядок пайки" decoding="async" height="940" loading="lazy" src="../img/cf6f76b50b5fff.webp" style="max-width:min(100%,634px)" width="1287"/><figcaption><b>Рис. 18.7.26.</b> Порядок пайки</figcaption></figure>
+<p class="tcap"><b>Таблица 18.7.12.</b> Что купить и как паять</p>
+<div class="tw tcs num" style='--h3:"Что купить: ";--h4:"Как паять: "'><table><thead><tr><th class="thin">№</th><th class="thin">Деталь</th><th>Что купить</th><th>Как паять</th></tr></thead><tbody><tr><td>1</td><td>A1</td><td>Гребёнка штырей, шаг 2,54 мм: на 10, 8, 8 и 6 контактов</td><td>Отключите NUCLEO от USB. Вставьте штыри длинной стороной в её гнёзда, наденьте плату сверху и паяйте сверху. Гнёзда удержат штыри ровно</td></tr><tr><td>2</td><td>JP1</td><td>Два штыря и съёмная перемычка</td><td>Дальше паяем снизу. Припаяйте одну ножку, поправьте деталь, потом вторую</td></tr><tr><td>3</td><td>J1</td><td>Гнездо на 6 контактов, шаг 2,54 мм</td><td>Гнездо, а не сам датчик: так его можно снять. Датчик пока отложите</td></tr><tr><td>4</td><td>J3, J4</td><td>Клемма на 3 провода, шаг 5,08 мм</td><td>Отверстия для проводов смотрят к краю платы</td></tr><tr><td>5</td><td>K1</td><td>Реле SRD-05VDC-SL-C</td><td>Пять ножек стоят не симметрично, другой стороной реле не войдёт</td></tr></tbody></table></div>
+<p>Штыри A1 паяют первыми, потому что реле встанет в двух миллиметрах от нижнего ряда, и паяльник туда уже не подойдёт. Как держать паяльник и как выглядит хорошая пайка, показано в уроке <a href="../m11/4.html">11.4</a>.</p>
+<h3 id="shag-17-vklyuchit-v-pervyy-raz">Шаг 17. Включить в первый раз<a aria-label="Ссылка на раздел" class="hl" href="#shag-17-vklyuchit-v-pervyy-raz">#</a></h3>
+<p>Новую плату никогда не включают сразу целиком. Сначала мультиметр без питания, потом напряжения, потом программа. На каждом шаге прибавляется немного нового, и если что-то не так, вы знаете, где искать.</p>
+<figure><img alt="Где измерять. Номера те же, что в таблице" decoding="async" height="940" loading="lazy" src="../img/6b8f49654a3a27.webp" style="max-width:min(100%,634px)" width="1287"/><figcaption><b>Рис. 18.7.27.</b> Где измерять. Номера те же, что в таблице</figcaption></figure>
+<p class="tcap"><b>Таблица 18.7.13.</b> Проверка по порядку</p>
+<div class="tw tcs num" style='--h3:"Что должно быть: "'><table><thead><tr><th class="thin">Шаг</th><th>Что сделать</th><th>Что должно быть</th></tr></thead><tbody><tr><td>1</td><td>Плата лежит на столе, датчика нет. Мультиметр в режиме прозвонки, щупы на TP1 и TP3, точки 1 и 3</td><td>Не пищит. Короткий писк в начале допустим: заряжается конденсатор</td></tr><tr><td>2</td><td>Щупы на TP2 и TP3, точки 2 и 3</td><td>Не пищит</td></tr><tr><td>3</td><td>Наденьте перемычку на JP1, точка 4. Режим сопротивления, щупы на A и B клеммы J4</td><td>Около 120 Ом, это R10</td></tr><tr><td>4</td><td>Отключите USB, наденьте плату на NUCLEO, подключите USB. Напряжение между TP2 и TP3</td><td class="nw">3,3 В</td></tr><tr><td>5</td><td>Напряжение между TP1 и TP3</td><td>От 4,6 до 5,1 В</td></tr><tr><td>6</td><td>Посмотрите на D1, точка 5</td><td>Горит зелёный</td></tr><tr><td>7</td><td>Отключите USB, вставьте датчик в J1: ножка VCC датчика у надписи VCC на плате. Подключите USB</td><td>D1 горит, датчик холодный</td></tr></tbody></table></div>
+<p>Запищало на шаге 1 или 2? На NUCLEO плату не надевайте. Замыкание ищут без питания, под лупой. Чаще всего это мостик припоя, как на фотографии.</p>
+<figure id="p-099c410c"><img alt="Две ножки соединены каплей припоя. Мостик убирают паяльником с медной оплёткой" decoding="async" height="211" loading="lazy" src="../img/099c410c701ca0.webp" style="max-width:min(100%,430px)" width="788"/><figcaption><b>Рис. 18.7.28.</b> Две ножки соединены каплей припоя. Мостик убирают паяльником с медной оплёткой<br/>Источник: <a href="https://doi.org/10.1016/j.ohx.2024.e00617" rel="noopener noreferrer" target="_blank">R. Prince, K. Roy, N. Jesudason, M. Belinga и другие</a>, CC BY 4.0</figcaption></figure>
+<p>Теперь короткая программа. Она проверит реле и сигнал аварии. Создайте проект, как в уроке <a href="../m03/1.html">3.1</a>, и настройте два вывода.</p>
+<p class="tcap"><b>Таблица 18.7.14.</b> Настройка в CubeMX</p>
+<div class="tw"><table><thead><tr><th class="thin">Вывод</th><th>Режим</th><th>GPIO output level</th><th>User Label</th></tr></thead><tbody><tr><td>PB5</td><td>GPIO_Output</td><td>Low</td><td><code class="cw">RELAY</code></td></tr><tr><td>PB4</td><td>GPIO_Output</td><td>Low</td><td><code class="cw">ALARM</code></td></tr></tbody></table></div>
+<div class="code"><div class="code-h"><span>Core/<wbr/>Src/<wbr/>main.c, внутри while (1)</span><button class="copy" type="button">Копировать</button></div><pre style="--n:7" tabindex="0"><code><span class="y-cm">/* USER CODE BEGIN 3 */</span>
+<span class="y-n">HAL_GPIO_WritePin</span><span class="y-p">(</span><span class="y-n">ALARM_GPIO_Port</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">ALARM_Pin</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_RESET</span><span class="y-p">);</span>
+<span class="y-n">HAL_GPIO_WritePin</span><span class="y-p">(</span><span class="y-n">RELAY_GPIO_Port</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">RELAY_Pin</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_SET</span><span class="y-p">);</span><span class="y-w">    </span><span class="y-cm">/* щелчок, D4 горит */</span>
+<span class="y-n">HAL_Delay</span><span class="y-p">(</span><span class="y-mi">1000</span><span class="y-p">);</span>
+<span class="y-n">HAL_GPIO_WritePin</span><span class="y-p">(</span><span class="y-n">RELAY_GPIO_Port</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">RELAY_Pin</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_RESET</span><span class="y-p">);</span><span class="y-w">  </span><span class="y-cm">/* щелчок, D4 погас */</span>
+<span class="y-n">HAL_GPIO_WritePin</span><span class="y-p">(</span><span class="y-n">ALARM_GPIO_Port</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">ALARM_Pin</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_SET</span><span class="y-p">);</span><span class="y-w">    </span><span class="y-cm">/* D2 горит */</span>
+<span class="y-n">HAL_Delay</span><span class="y-p">(</span><span class="y-mi">1000</span><span class="y-p">);</span></code></pre></div>
+<p>Раз в секунду реле щёлкает, жёлтый D4 и красный D2 горят по очереди. На рис. 18.7.27 это точки 6 и 7.</p>
+<p>Осталось проверить датчик и RS-⁠485. Готовые программы у вас есть, выводы те же.</p>
+<ul><li>
+<strong>Датчик.</strong> Запустите сканер из урока <a href="../m03/7.html">3.7</a>. Он найдёт адрес <code>0x76</code>.
+</li><li>
+<strong>RS-⁠485.</strong> Возьмите пример 4 из урока <a href="../m03/10.html">3.10</a>. Плата заменяет модуль и его провода, остаются только A, B и GND.
+</li></ul>
+<aside class="co co-warn"><p class="co-t">Осторожно. К клемме J3 пока ничего не подключайте</p><p>Щелчок слышно и без нагрузки. Наша плата рассчитана на 24 В и 3 А, это написано у клеммы. Сеть 230 В к ней подключать нельзя.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Реле работает наоборот</p><p>В готовых программах <a href="../m05/index.html">модуля 5</a> реле включает низкий уровень: там стоит покупной модуль. На нашей плате его включает высокий. В файле <code>board.h</code> поставьте <code>BOARD_RELAY_ACTIVE_LOW</code> в 0, а в CubeMX у вывода RELAY выберите Output Push Pull и уровень Low.</p></aside>
+<aside class="co co-tip"><p class="co-t">Совет. Здесь удобно прерваться</p><p>Плата проверена, самое трудное позади. Дальше короткий путь к тем же файлам, проверка глазами завода и задачи.</p></aside>
+<aside aria-label="Дополнительно: видео к разделу «Шаг 17. Включить в первый раз #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=B-CbDfrfJRk&amp;t=470s" rel="noopener noreferrer" target="_blank" title="YouTube: FPGA/SoC Board Bring-Up Tutorial (Zynq Part 1) - Phil's Lab #96">Новая плата: с чего начинают проверку</a><small>7:50–⁠11:00, 3 минуты, на английском, канал Phil’s Lab</small><p>Замыкания, напряжения, генераторы. Плата в ролике намного сложнее нашей, порядок проверки похож.</p></li></ul></aside><h2 id="to-zhe-odnoy-knopkoy"><span id="b-s24"></span>То же одной кнопкой<a aria-label="Ссылка на раздел" class="hl" href="#to-zhe-odnoy-knopkoy">#</a></h2>
+<p>Шаги 3–⁠13 мы прошли руками, чтобы понимать каждый файл. В следующий раз их сделает плагин <strong>Fabrication Toolkit</strong>. Он собирает архив Gerber, список деталей и координаты сразу, с именами столбцов, которые ждёт завод. И сам поворачивает корпуса, которые знает.</p>
+<figure><img alt="Каталог плагинов: 1 вкладка, 2 поиск, 3 установить, 4 применить" decoding="async" height="833" loading="lazy" src="../img/4bd0fe40a5ad5b.webp" style="max-width:min(100%,693px)" width="1182"/><figcaption><b>Рис. 18.7.29.</b> Каталог плагинов: 1 вкладка, 2 поиск, 3 установить, 4 применить</figcaption></figure>
+<ol><li>
+Установите плагин так же, как в шаге 15: номера 1–⁠4 на рисунке.
+</li><li>
+Откройте плату и нажмите новый значок на верхней панели.
+</li><li>
+Оставьте галочки <strong>Apply automatic component translations</strong> (повернуть детали) и <strong>Apply automatic fill for all zones</strong> (обновить заливку). Нажмите <strong>Generate</strong>.
+</li><li>
+В папке <code>production</code> появятся архив, <code>bom.csv</code>, <code>positions.csv</code> и два служебных файла.
+</li></ol>
+<p>Порядок взят из <a href="https://jlcpcb.com/help/article/how-to-generate-the-bom-and-centroid-file-from-kicad" rel="noopener noreferrer" target="_blank">инструкции завода</a>, сами мы этот плагин не запускали. Он знает частые корпуса, но не все. Поэтому картинку расстановки смотрите и после него.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Не перепутайте плагин</p><p>На соседней вкладке есть PCBWay Fabrication Toolkit и ещё несколько похожих названий, они для других заводов. Нужный называется просто Fabrication Toolkit, его автор Benny Megidish.</p></aside>
+<aside aria-label="Дополнительно: видео к разделу «То же одной кнопкой #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=h6kIzuPo3eo&amp;t=322s" rel="noopener noreferrer" target="_blank" title="YouTube: KiCad + JLC PCBA service = 🥲‼️">Плата со сборкой: расширение Fabrication Toolkit</a><small>5:22–⁠17:00, 12 минут, на английском, канал Playduino</small><p>Файлы, выбор деталей и поворот.</p></li></ul></aside><h2 id="proverka-dfm"><span id="b-s25"></span>Проверка DFM<a aria-label="Ссылка на раздел" class="hl" href="#proverka-dfm">#</a></h2>
+<p>DRC проверял плату по числам, которые вписали мы. У завода свои числа. Проверка по ним называется <strong>DFM</strong>, design for manufacturing: удобно ли это изготовить. У JLCPCB она бесплатная: <a href="https://jlcdfm.com" rel="noopener noreferrer" target="_blank">сайт JLCDFM</a> или программа для Windows.</p>
+<ol><li>
+Откройте сайт и нажмите <strong>View Example</strong>. Загрузится чужая плата, входить не нужно.
+</li><li>
+Слева список проверок. У каждой три числа: сколько найдено красных, жёлтых и зелёных мест. Красное опасно, жёлтое рискованно, зелёное хорошо.
+</li><li>
+Нажмите <strong>Details</strong>. Откроется список мест, а под ним объяснение и границы.
+</li></ol>
+<figure><img alt="Отчёт о чужой плате с самого сайта" decoding="async" height="684" loading="lazy" src="../img/ad0b9070c2a5ee.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption><b>Рис. 18.7.30.</b> Отчёт о чужой плате с самого сайта</figcaption></figure>
+<p class="tcap"><b>Таблица 18.7.15.</b> Самые полезные строки отчёта</p>
+<div class="tw tcs" style='--h2:"Красное, меньше: ";--h3:"Жёлтое, меньше: ";--h4:"Чем грозит: "'><table><thead><tr><th>Проверка</th><th>Красное, меньше</th><th>Жёлтое, меньше</th><th>Чем грозит</th></tr></thead><tbody><tr><td>Trace spacing, зазор между дорожками</td><td class="nw">0,10 мм</td><td class="nw">0,15 мм</td><td>Замыкание</td></tr><tr><td>Trace width, ширина дорожки</td><td class="nw">0,10 мм</td><td class="nw">0,13 мм</td><td>Обрыв</td></tr><tr><td>Annular ring, медь вокруг отверстия</td><td class="nw">0,10 мм</td><td class="nw">0,15 мм</td><td>Сверло прорежет край</td></tr><tr><td>Pad to board edge, площадка до края</td><td class="nw">0,13 мм</td><td class="nw">0,20 мм</td><td>Фреза заденет медь</td></tr><tr><td>Plated through-hole to trace, отверстие до дорожки</td><td class="nw">0,18 мм</td><td class="nw">0,23 мм</td><td>Замыкание</td></tr><tr><td>Soldermask bridge, полоска лака между площадками</td><td class="nw">0,10 мм</td><td class="nw">0,15 мм</td><td>Припой соединит ножки</td></tr><tr><td>Silkscreen line width, линия надписи</td><td class="nw">0,10 мм</td><td class="nw">0,15 мм</td><td>Бледная печать</td></tr><tr><td>Silkscreen to hole, надпись до отверстия</td><td class="nw">0,13 мм</td><td class="nw">0,18 мм</td><td>Пропадёт кусочек буквы</td></tr></tbody></table></div>
+<p>Свою плату мы туда не отправляли, а посчитали те же расстояния по её файлу. Вот чего ждать в отчёте.</p>
+<ul><li>
+<strong>Жёлтое, линии надписей.</strong> Рамки деталей в библиотеке KiCad нарисованы линией 0,12 мм. Могут получиться бледными.
+</li><li>
+<strong>Жёлтое, надпись до площадки.</strong> У TP1–TP3 кружок краски стоит в 0,14 мм от площадки.
+</li><li>
+<strong>Красное, надпись на отверстии.</strong> В трёх местах буква или рамка задевает переходное отверстие.
+</li></ul>
+<p>Всё это только краска, и паять она не мешает. Медь, отверстия и лак в норме. Отсюда простое правило: красное и жёлтое про медь, отверстия и лак исправляют всегда, про надписи решают по месту.</p>
+<aside aria-label="Дополнительно: видео к разделу «Проверка DFM #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=L5ayeMTnUfk" rel="noopener noreferrer" target="_blank" title="YouTube: Готовим плату к выпуску на NextPCB">Проверка файлов на сайте завода</a><small>0:00–⁠4:37, 5 минут, на русском, канал Kirill Ivanychev</small><p>Отчёт DFM и как его читать. На примере завода NextPCB.</p></li></ul></aside><h2 id="drugie-zavody"><span id="b-s26"></span>Другие заводы<a aria-label="Ссылка на раздел" class="hl" href="#drugie-zavody">#</a></h2>
+<p class="tcap"><b>Таблица 18.7.16.</b> Кого ещё можно выбрать</p>
+<div class="tw tcs" style='--h2:"Условия: ";--h3:"Чем удобен: "'><table><thead><tr><th>Завод</th><th>Условия</th><th>Чем удобен</th></tr></thead><tbody><tr><td><a href="https://jlcpcb.com" rel="noopener noreferrer" target="_blank">JLCPCB</a></td><td>От 5 плат, от 2 долларов</td><td>Свой склад деталей, сборка от 2 плат</td></tr><tr><td><a href="https://www.nextpcb.com/pcb-prototype" rel="noopener noreferrer" target="_blank">NextPCB</a></td><td>Любое количество, от 5 долларов до размера 100 × 100 мм</td><td>Своя бесплатная проверка DFM и плагин для KiCad</td></tr><tr><td><a href="https://aisler.net/en/products/boards" rel="noopener noreferrer" target="_blank">AISLER</a></td><td>От 3 плат, от 14,20 евро вместе с доставкой</td><td>Делает в Европе, принимает проект KiCad целиком</td></tr><tr><td><a href="https://www.pcbway.com" rel="noopener noreferrer" target="_blank">PCBWay</a></td><td>Цену считает форма на сайте</td><td>Плагин есть в каталоге KiCad</td></tr></tbody></table></div>
+<p>Архив Gerber одинаков для всех, поэтому сравнить цены можно за десять минут. Меняются номера деталей: номер LCSC понимает JLCPCB. Другим нужен номер производителя, MPN, например <code>SP3485EN-L/TR</code>. Его вписывают вторым полем, так же, как в шаге 9.</p>
+<aside aria-label="Дополнительно: видео к разделу «Другие заводы #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=rUjghRKmiqY" rel="noopener noreferrer" target="_blank" title="YouTube: Как и где заказать платы с монтажом? Еще один интересный производитель - NextPCB">Заказ платы с монтажом</a><small>весь ролик, 22 минуты, на русском, канал NR.electronics</small><p>Завод NextPCB. Ролик 2024 года.</p></li></ul></aside><h2 id="kak-eto-ustroeno-na-rabote"><span id="b-s27"></span>Как это устроено на работе<a aria-label="Ссылка на раздел" class="hl" href="#kak-eto-ustroeno-na-rabote">#</a></h2>
+<ul><li>
+Файлы для завода делают не щелчками, а одной командой: человек однажды забудет слой, программа не забудет. Это тема урока 18.13 <small class="soon-m">готовится</small>.
+</li><li>
+Проекту ставят метку версии, а файлы прикладывают к релизу. Через год по метке закажут точно такую же плату.
+</li><li>
+Для важных микросхем заранее записывают замену. Склад может опустеть за день.
+</li><li>
+Сначала заказывают пять плат, проверяют и только потом партию. Для партии делают панель и точки для проверочного стенда, об этом урок <a href="../m09/10.html">9.10</a>.
+</li></ul>
+<h2 id="esli-chto-to-poshlo-ne-tak"><span id="b-s28"></span>Если что-то пошло не так<a aria-label="Ссылка на раздел" class="hl" href="#esli-chto-to-poshlo-ne-tak">#</a></h2>
+<p class="tcap"><b>Таблица 18.7.17.</b> Частые вопросы этого урока</p>
+<div class="tw"><table><thead><tr><th>Что видите</th><th>Что делать</th></tr></thead><tbody><tr><td>В Preview нет столбца LCSC Part #</td><td>Снимите и снова поставьте <strong>Include</strong> у этого поля</td></tr><tr><td>В BOM попали реле и клеммы</td><td>В окне выбран вариант <code class="cw">&lt; Default &gt;</code>. Щёлкните по <code class="cw">factory</code></td></tr><tr><td>В окне координат нет варианта <code class="cw">factory</code></td><td>Плата о нём ещё не знает. Нажмите <code class="cw">F8</code> и <strong>Update PCB</strong></td></tr><tr><td><code class="c-l">Component count: 26</code></td><td>Выбран вариант <code class="cw">&lt; Default &gt;</code>: попали шесть деталей, которые вы паяете сами</td></tr><tr><td><code class="c-l">Component count: 23</code></td><td>Снята галочка Exclude from BOM: попали контрольные точки TP1–TP3</td></tr><tr><td>В списке для пайки нет реле</td><td>Перед запуском плагина был выбран вариант <code class="cw">factory</code></td></tr><tr><td>Значок плагина не появился</td><td>В окне платы выберите <strong>Tools » External Plugins » Refresh Plugins</strong></td></tr><tr><td>Каталог плагинов пуст</td><td>Нет связи с сайтом KiCad. Проверьте интернет и нажмите <strong>Refresh</strong></td></tr><tr><td>Excel показал весь файл одним столбцом</td><td>Файл цел, Excel ждёт точку с запятой. Правьте в Блокноте</td></tr><tr><td>Отверстия в Gerber Viewer лежат в стороне от платы</td><td>В одном из окон стояла галочка <strong>Use drill/place file origin</strong>. Снимите её и сделайте файлы заново</td></tr></tbody></table></div>
+<h2 id="zadaniya"><span id="b-s29"></span>Задания<a aria-label="Ссылка на раздел" class="hl" href="#zadaniya">#</a></h2>
+<p>Задачи 1–⁠3 сделайте обязательно. Четвёртая проверяет, поняли ли вы, откуда берутся номера деталей. Пятую удобно решать с открытой схемой. Скопируйте папку <code class="c-l">18_<wbr>KiCad\<wbr>Проекты\<wbr>order_<wbr>tasks</code> в <code>D:\STM32\KiCad</code>. Готовые ответы лежат рядом, в <code>order_answers</code>.</p>
+<aside class="co co-task"><p class="co-t">Задание. Задача 1. Комплект для платы с кнопкой</p><p><strong>С чего начать:</strong> шаги 3–⁠6.</p>
+<p><strong>Что дано:</strong> плата из урока <a href="../m18/2.html">18.2</a>, вторая версия: <code class="c-l">18_<wbr>KiCad\<wbr>Проекты\<wbr>button_<wbr>led_<wbr>v2</code>. Размер 38 × 25 мм, все детали с ножками.</p>
+<p><strong>Что сделать:</strong></p>
+<ol><li>
+Скопируйте проект к себе. Сделайте Gerber и сверловку в папку <code>production/gerber</code>, соберите архив <code class="c-l">button_<wbr>led_<wbr>v2.0_<wbr>gerber<wbr>.zip</code>.
+</li><li>
+Сохраните отчёт о сверловке. Объясните каждую строку: какие детали стоят в этих отверстиях.
+</li><li>
+Откройте архив в Gerber Viewer. Какие слои пустые и почему?
+</li><li>
+Узнайте в форме завода цену пяти плат с покрытием LeadFree HASL.
+</li><li>
+Решите, нужны ли для этой платы BOM и координаты.
+</li></ol>
+<p><strong>Как должно получиться:</strong> 12 файлов в архиве, все отверстия внутри контура.</p>
+<p><strong>Как проверить себя:</strong> отверстий с медью 16, без меди 2.</p></aside>
+<details class="answer"><summary>Ответ 1</summary><div><p class="tcap"><b>Таблица 18.7.18.</b> Отверстия платы button_led_v2</p>
+<div class="tw"><table><thead><tr><th>Отверстия</th><th>Сколько</th><th>Что в них стоит</th></tr></thead><tbody><tr><td>0,8 мм, с медью</td><td>6</td><td>R1, R2 и C1, по две ножки</td></tr><tr><td>0,9 мм, с медью</td><td>2</td><td>Светодиод D1</td></tr><tr><td>1,0 мм, с медью</td><td>4</td><td>Разъём J1</td></tr><tr><td>1,1 мм, с медью</td><td>4</td><td>Кнопка SW1</td></tr><tr><td>3,2 мм, без меди</td><td>2</td><td>Винты</td></tr></tbody></table></div>
+<p>Пустых слоёв три. F_Paste и B_Paste пусты, потому что паста нужна только деталям SMD. B_Silkscreen пуст, потому что снизу нет надписей.</p>
+<p>Цена 3,20 доллара: 2,00 сама плата, 1,10 покрытие и 0,10 обработка краёв.</p>
+<p>BOM и координаты заводу не нужны: все детали с ножками, вы впаяете их сами. Готовый комплект: <code class="c-l">order_<wbr>answers\<wbr>button_<wbr>led_<wbr>v2\<wbr>production</code>.</p></div></details>
+<aside class="co co-task"><p class="co-t">Задание. Задача 2. Как сделать сборку дешевле</p><p><strong>С чего начать:</strong> таблица цен в шаге 8.</p>
+<p><strong>Что дано:</strong> сборка пяти плат стоит 20,07 доллара. Защита D5 стоит 0,07 доллара, у неё 3 места пайки. Разъём J2 стоит 0,23 доллара, у него 6 мест пайки.</p>
+<p><strong>Что сделать:</strong></p>
+<ol><li>
+Посчитайте цену, если завод соберёт две платы вместо пяти.
+</li><li>
+Посчитайте цену, если завод соберёт пять плат, но без D5 и J2.
+</li><li>
+Сравните. Что выгоднее и чем за это придётся заплатить?
+</li></ol>
+<p><strong>Подсказка.</strong> Подготовка линии и трафарет не зависят ни от числа плат, ни от числа деталей.</p>
+<p><strong>Как должно получиться:</strong> две суммы и вывод в два-три предложения.</p>
+<p><strong>Как проверить себя:</strong> обе суммы меньше 20,07 доллара, и одна из них заметно меньше другой.</p></aside>
+<details class="answer"><summary>Ответ 2</summary><div><p class="tcap"><b>Таблица 18.7.19.</b> Два способа сэкономить</p>
+<div class="tw"><table><thead><tr><th>За что платим</th><th>Две платы</th><th>Пять плат без D5 и J2</th></tr></thead><tbody><tr><td>Подготовка линии</td><td>8,18</td><td>8,18</td></tr><tr><td>Трафарет</td><td>1,53</td><td>1,53</td></tr><tr><td>Пайка</td><td>52 × 2 × 0,0016 = 0,17</td><td>43 × 5 × 0,0016 = 0,34</td></tr><tr><td>Редкие детали</td><td>6,14</td><td>0</td></tr><tr><td>Сами детали</td><td>0,76 × 2 = 1,52</td><td>0,46 × 5 = 2,30</td></tr><tr><td>Всего</td><td>17,54</td><td>12,35</td></tr></tbody></table></div>
+<p>Три платы из пяти убрали, а сэкономили всего 2,53 доллара: почти вся цена уходит на подготовку. Две редкие детали экономят 7,72 доллара.</p>
+<p>Но за это платят удобством и надёжностью. Без J2 не будет разъёма Qwiic, и если он вам не нужен, это честная экономия. Без D5 линия RS-⁠485 останется без защиты: разряд из длинного провода придёт прямо в микросхему. Поэтому D5 мы бы оставили.</p></div></details>
+<aside class="co co-task"><p class="co-t">Задание. Задача 3. Шесть ошибок в чужом комплекте</p><p><strong>С чего начать:</strong> шаг 6 и таблица слоёв, потом шаги 11 и 13.</p>
+<p><strong>Что дано:</strong> папка <code>order_tasks\broken_set</code>. В ней архив, BOM и координаты платы <code>climate_shield</code> v1.0. Комплект собирали в спешке.</p>
+<p><strong>Что сделать:</strong></p>
+<ol><li>
+Откройте архив в Gerber Viewer, пройдите по слоям и найдите три ошибки.
+</li><li>
+Откройте обе таблицы в Блокноте и найдите ещё три. Сравнивайте с номерами из шага 9.
+</li><li>
+О каждой ошибке запишите, чем она кончится и как её исправить.
+</li></ol>
+<p><strong>Подсказка.</strong> В архиве одного слоя нет, один файл сдвинут, один остался от старой версии. В таблицах одной детали нет, у другой чужой номер, третья не повёрнута.</p>
+<p><strong>Как должно получиться:</strong> шесть строк «что не так, чем грозит, что сделать».</p>
+<p><strong>Как проверить себя:</strong> после исправления в архиве 11 слоёв, в BOM 20 деталей, а у U1 угол 270.</p></aside>
+<details class="answer"><summary>Ответ 3</summary><div><figure><img alt="Две ошибки видны сразу" decoding="async" height="619" loading="lazy" src="../img/49bc54666f1f89.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption><b>Рис. 18.7.31.</b> Две ошибки видны сразу</figcaption></figure>
+<p class="tcap"><b>Таблица 18.7.20.</b> Шесть ошибок</p>
+<div class="tw tcs" style='--h2:"Чем кончится: ";--h3:"Как исправить: "'><table><thead><tr><th>Что не так</th><th>Чем кончится</th><th>Как исправить</th></tr></thead><tbody><tr><td>Нет слоя F_Mask, в списке 10 слоёв</td><td>Завод остановит заказ или закроет лаком все площадки</td><td>Отметить F.Mask и сделать Gerber заново</td></tr><tr><td>Все отверстия лежат в стороне от платы</td><td>Плату просверлят мимо площадок</td><td>Снять <strong>Use drill/place file origin</strong>, она стояла только у сверловки</td></tr><tr><td>На слое надписей стоит v0.9</td><td>Файл от прошлой версии. Что ещё в нём старое, неизвестно</td><td>Удалить папку и сделать все файлы заново</td></tr><tr><td>В BOM нет C4</td><td>Микросхема U1 останется без конденсатора, связь будет сбоить</td><td>Проверить в таблице полей номер и отметку DNP у C4</td></tr><tr><td>У R10 номер C17414</td><td>Вместо 120 Ом поставят 10 кОм, и линия останется без согласования</td><td>Вписать C17437</td></tr><tr><td>У U1 угол 0</td><td>Микросхема ляжет боком</td><td>Поставить 270</td></tr></tbody></table></div>
+<p>Заметьте: ни одну из этих ошибок DRC не найдёт. Правильный комплект: <code class="c-l">climate_<wbr>shield_<wbr>order\<wbr>production</code>.</p></div></details>
+<aside class="co co-task"><p class="co-t">Задание. Задача 4. Деталь закончилась</p><p><strong>С чего начать:</strong> шаг 9 и таблица «Страница детали».</p>
+<p><strong>Что дано:</strong> вы собрались заказать пять плат, а микросхема SP3485EN на складе закончилась. В каталоге нашлось пять похожих. У всех тот же порядок ножек и подходящий корпус, все из списка Extended.</p>
+<p class="tcap"><b>Таблица 18.7.21.</b> Кем заменить SP3485EN</p>
+<div class="tw"><table><thead><tr><th>Номер</th><th>Название</th><th>Питание</th><th>На складе</th><th class="thin">Цена</th></tr></thead><tbody><tr><td>C7063</td><td>SN75176BDR</td><td class="nw nw-l">4,75–5,25 В</td><td class="nw">139 060</td><td>0,16</td></tr><tr><td>C668206</td><td>MAX485ESA</td><td class="nw">5 В</td><td class="nw">43 268</td><td>0,22</td></tr><tr><td>C29780287</td><td>SP3485EEN-JSM</td><td class="nw">3,3 В</td><td class="nw">2 743</td><td>0,17</td></tr><tr><td>C50338835</td><td>SP3485EARZ</td><td class="nw">3,3 В</td><td>55</td><td>0,25</td></tr><tr><td>C2692302</td><td>SP3485CN</td><td class="nw nw-l">3,0–3,6 В</td><td>0</td><td>1,17</td></tr></tbody></table></div>
+<p><strong>Что сделать:</strong></p>
+<ol><li>
+Выберите замену. О каждой из остальных скажите одной фразой, почему не она.
+</li><li>
+Впишите новый номер и значение в таблицу полей и сделайте BOM заново.
+</li><li>
+Ответьте: надо ли менять плату и координаты? Сколько теперь стоит сборка?
+</li></ol>
+<p><strong>Подсказка.</strong> Посмотрите на схему: от какого напряжения питается U1?</p>
+<p><strong>Как должно получиться:</strong> новый файл BOM, в котором изменилась одна строка.</p>
+<p><strong>Как проверить себя:</strong> в BOM по-прежнему 15 строк и 20 деталей.</p></aside>
+<details class="answer"><summary>Ответ 4</summary><div><p>Подходит <strong>C29780287</strong>: питание 3,3 В, как на нашей плате, и запас на складе большой.</p>
+<ul><li>
+<strong>C7063 и C668206</strong> рассчитаны на 5 В. От 3,3 В их работа не гарантирована. Больше всего на складе и дешевле, но не для нас.
+</li><li>
+<strong>C50338835</strong> подходит по всему, но осталось 55 штук. Пока идёт проверка заказа, их могут раскупить.
+</li><li>
+<strong>C2692302</strong> нет на складе.
+</li></ul>
+<p>Плату менять не нужно: корпус и ножки те же. В координатах тоже всё по-старому, угол 270. Мы сверили эту деталь с библиотекой завода. Изменится одна строка BOM: <code>U1</code>, <code>SP3485EEN</code>, <code>C29780287</code>.</p>
+<p>Сборка подорожает: новая деталь из списка Extended, это плюс 3,07 доллара. Сама она дешевле на шесть центов, на пяти платах это 0,30. Выходит 20,07 + 3,07 − 0,30 = 22,84 доллара. Готовые файлы: <code class="c-l">order_<wbr>answers\<wbr>new_<wbr>transceiver</code>.</p></div></details>
+<aside class="co co-task"><p class="co-t">Задание. Задача 5. Пять плат, и у каждой своя беда</p><p><strong>С чего начать:</strong> таблица «Проверка по порядку» в шаге 17 и схема проекта.</p>
+<p><strong>Что дано:</strong> пять собранных плат <code>climate_shield</code>. Случаи придуманы, но такое бывает.</p>
+<p class="tcap"><b>Таблица 18.7.22.</b> Что видно</p>
+<div class="tw"><table><thead><tr><th class="thin">Плата</th><th>Что с ней</th></tr></thead><tbody><tr><td>А</td><td>На шаге 2 мультиметр пищит. На шаге 1 тихо</td></tr><tr><td>Б</td><td>Напряжения верные: 3,3 В и 5 В. Но D1 не горит</td></tr><tr><td>В</td><td>Программа из шага 17 запущена, жёлтый D4 мигает, а реле не щёлкает</td></tr><tr><td>Г</td><td>Сканер I2C никого не находит. На ножке VCC датчика 3,3 В</td></tr><tr><td>Д</td><td>После включения U1 сразу стала горячей, а на TP2 только 2,4 В</td></tr></tbody></table></div>
+<p><strong>Что сделать:</strong> для каждой платы запишите три вещи. Какая деталь под подозрением? Что измерить или посмотреть, чтобы убедиться? Как починить?</p>
+<p><strong>Подсказка.</strong> Двигайтесь от того, что работает. Если D4 мигает, значит, программа, вывод PB5 и транзистор исправны.</p>
+<p><strong>Как должно получиться:</strong> пять коротких записей, в каждой одна главная причина.</p>
+<p><strong>Как проверить себя:</strong> найдите на схеме каждую названную деталь. Объясняет ли она всё, что видно на плате?</p></aside>
+<details class="answer"><summary>Ответ 5</summary><div><p class="tcap"><b>Таблица 18.7.23.</b> Причины и ремонт</p>
+<div class="tw tcs num" style='--h3:"Как убедиться: ";--h4:"Как починить: "'><table><thead><tr><th class="thin">Плата</th><th>Причина</th><th>Как убедиться</th><th>Как починить</th></tr></thead><tbody><tr><td>А</td><td>3,3 В замкнуты на землю</td><td>Осмотреть места, где эти цепи рядом. Первым разъём J2: его контакты 1 и 2, земля и 3,3 В, стоят через 1 мм. Потом C2, C3 и C4</td><td>Убрать мостик оплёткой и прозвонить снова</td></tr><tr><td>Б</td><td>Обрыв в цепочке R1, D1</td><td>Измерить напряжение между D1.2 и TP3. Есть 3,3 В, виноват светодиод: стоит наоборот или не припаян. Ноль, виноват R1</td><td>Перепаять. Метка катода смотрит туда, где рамка закрыта</td></tr><tr><td>В</td><td>Ток не идёт через катушку. D4 и катушка включены рядом, поэтому 5 В и Q1 в порядке</td><td>Без питания измерить сопротивление между двумя площадками катушки. Должно быть около 70 Ом</td><td>Пропаять ножки катушки K1</td></tr><tr><td>Г</td><td>Питание у датчика есть, нет связи</td><td>Осмотреть пайку SCL и SDA у J1. Измерить напряжение на них: в покое около 3,3 В</td><td>Пропаять гнездо. Если 3,3 В нет и пайка хорошая, на вашем модуле нет резисторов подтяжки: впаяйте R2 и R3 по 4,7 кОм</td></tr><tr><td>Д</td><td>U1 стоит повёрнутой</td><td>Сразу отключить питание. Точка на корпусе не у белого треугольника</td><td>Снять феном и поставить новую: старая могла сгореть</td></tr></tbody></table></div>
+<p>Плата Д это та самая ошибка, с которой начался урок. На картинке расстановки её видно за минуту.</p></div></details>
+<h2 id="proverte-sebya"><span id="b-s30"></span>Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#proverte-sebya">#</a></h2>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Шесть вопросов</p><div class="qz" data-q="m18/7-1" data-t="self" data-v="d1ea25"><ol><li class="q" data-h="4d5b46">
+Завод делает только голую плату, детали вы паяете сами. Какой файл ему нужен, а какие нет?
+<details class="qa"><summary>Показать ответ</summary><div>Архив Gerber, в нём же лежит сверловка. BOM и координаты не нужны: по ним ставят детали.</div></details></li><li class="q" data-h="ab3531">
+DRC показывает три нуля. Почему автомат всё равно может положить микросхему боком?
+<details class="qa"><summary>Показать ответ</summary><div>У KiCad и у завода разный нулевой угол. DRC сравнивает плату с правилами проекта, а о библиотеке завода ничего не знает.</div></details></li><li class="q" data-h="601a54">
+Зачем нужен вариант <code>factory</code>, если можно просто отметить у реле DNP?
+<details class="qa"><summary>Показать ответ</summary><div>Тогда реле пропало бы и из вашего списка для пайки. Вариант хранит отметки отдельно: завод реле не ставит, а вы о нём помните.</div></details></li><li class="q" data-h="9671f7">
+В окне координат написано <code>Component count: 26</code>, а в BOM 20 деталей. Что проверить?
+<details class="qa"><summary>Показать ответ</summary><div>Какой вариант выбран. 26 это 20 деталей завода и шесть ваших, значит, стоит <code class="cw">&lt; Default &gt;</code>.</div></details></li><li class="q" data-h="860c50">
+Защитный диод стоит семь центов. Почему с ним сборка дороже на три доллара?
+<details class="qa"><summary>Показать ответ</summary><div>Он из списка Extended. Его приносят со склада и заряжают в автомат ради вашего заказа.</div></details></li><li class="q" data-h="5af01d">
+Объясните, почему сначала измеряют сопротивление и только потом подают питание.
+<details class="qa"><summary>Показать ответ</summary><div>Без питания замыкание ничего не испортит, прибор просто запищит. С питанием через то же место пойдёт большой ток, и сгореть может не только плата, но и NUCLEO.</div></details></li></ol></div></aside>
+<h2 id="chto-zapomnit"><span id="b-s31"></span>Что запомнить<a aria-label="Ссылка на раздел" class="hl" href="#chto-zapomnit">#</a></h2>
+<ul><li>
+Завод делает то, что написано в файлах. Перед отправкой смотрите файлы, а не проект.
+</li><li>
+Каждой детали нужен номер на складе. Одного значения «10k» мало.
+</li><li>
+Вариант <code>factory</code> хранит отметки для завода и не трогает ваш список.
+</li><li>
+У KiCad и у завода разный нулевой угол. Первую ножку каждой микросхемы проверяйте на картинке расстановки.
+</li><li>
+Новую плату включают по шагам: сопротивление, напряжения, потом программа.
+</li></ul>
+<h2 id="klavishi-uroka"><span id="b-s32"></span>Клавиши урока<a aria-label="Ссылка на раздел" class="hl" href="#klavishi-uroka">#</a></h2>
+<p class="tcap"><b>Таблица 18.7.24.</b> Клавиши</p>
+<div class="tw tcs" style='--h2:"Где в меню: ";--h3:"Что делает: "'><table><thead><tr><th>Клавиша</th><th>Где в меню</th><th>Что делает</th></tr></thead><tbody><tr><td><code>B</code></td><td>Edit » Fill All Zones</td><td>Обновить заливку перед выгрузкой</td></tr><tr><td><code class="cw">F8</code></td><td>Tools » Update PCB from Schematic…</td><td>Перенести на плату номера, значения и вариант</td></tr><tr><td><code class="c-l">Ctrl+Shift+M</code></td><td>Tools » Measure Tool</td><td>Линейка, в том числе в Gerber Viewer</td></tr><tr><td><code class="cw">Enter</code></td><td>в таблице полей</td><td>Записать и перейти на строку ниже</td></tr><tr><td><code class="cw">Alt+3</code></td><td>View » 3D Viewer</td><td>Объёмный вид платы</td></tr></tbody></table></div>
+<h2 id="chto-dalshe"><span id="b-s33"></span>Что дальше<a aria-label="Ссылка на раздел" class="hl" href="#chto-dalshe">#</a></h2>
+<p>Плату можно заказывать. Но кое-что мы до сих пор принимали на веру. Например, что катушка реле при выключении даёт опасный выброс напряжения, а диод D3 его гасит. В уроке <a href="../m18/8.html">18.8</a> соберём этот узел в симуляторе прямо в KiCad и увидим выброс своими глазами. Начните с того же проекта: откройте лист «Реле».</p>
+<h2 id="istochniki"><span id="b-s34"></span>Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
+<ul><li>
+JLCPCB, инструкции на английском: <a href="https://jlcpcb.com/help/article/how-to-generate-gerber-and-drill-files-in-kicad-9" rel="noopener noreferrer" target="_blank">Gerber и сверловка из KiCad</a>, <a href="https://jlcpcb.com/help/article/how-to-generate-the-bom-and-centroid-file-from-kicad" rel="noopener noreferrer" target="_blank">список деталей и координаты из KiCad</a>, <a href="https://jlcpcb.com/help/article/how-do-i-place-a-pcba-order" rel="noopener noreferrer" target="_blank">как заказать сборку</a>.
+</li><li>
+JLCPCB, правила и цены: <a href="https://jlcpcb.com/help/article/pcb-assembly-price" rel="noopener noreferrer" target="_blank">цена сборки</a>, <a href="https://jlcpcb.com/help/article/pcb-assembly-faqs-part-2" rel="noopener noreferrer" target="_blank">ответы о повороте деталей</a>, <a href="https://jlcpcb.com/capabilities/pcb-assembly-capabilities" rel="noopener noreferrer" target="_blank">пределы сборки</a>.
+</li><li>
+<a href="https://jlcdfm.com" rel="noopener noreferrer" target="_blank">JLCDFM</a>: пример отчёта и границы проверок.
+</li><li>
+KiCad 10: <a href="https://docs.kicad.org/10.0/en/eeschema/eeschema.html" rel="noopener noreferrer" target="_blank">редактор схем</a>, <a href="https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html" rel="noopener noreferrer" target="_blank">редактор плат</a>, <a href="https://docs.kicad.org/10.0/en/gerbview/gerbview.html" rel="noopener noreferrer" target="_blank">просмотр Gerber</a>.
+</li><li>
+Плагин <a href="https://github.com/openscopeproject/InteractiveHtmlBom" rel="noopener noreferrer" target="_blank">Interactive Html Bom</a>, лицензия MIT.
+</li><li>
+Пошлина Евросоюза: <a href="https://trade.ec.europa.eu/access-to-markets/en/news/eu-applies-eu3-customs-duty-item-low-value-e-commerce-consignments" rel="noopener noreferrer" target="_blank">сайт Access2Markets</a> и <a href="https://jlcpcb.com/help/article/eu-customs-reform-faq" rel="noopener noreferrer" target="_blank">ответы JLCPCB</a>.
+</li><li>
+Файлы, снимки и расчёты сделаны нами в KiCad 10.0.9. Плату мы не заказывали и на заводы ничего не отправляли.
+</li></ul><span hidden data-own="18.7-a 18.7-b 18.7-c"></span>
+<footer class="lf"><button type="button" class="done" data-done="m18/7.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m18/6.html"><small>Назад</small>Дорожки, земля и проверка DRC</a><a class="next" href="../m18/8.html"><small>Дальше</small>Проверить схему до пайки: моделирование внутри KiCad</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#zavod-uvidit-tolko-fayly">Завод увидит только файлы</a></li><li class="l1"><a href="#chto-my-sdelaem">Что мы сделаем</a></li><li class="l1"><a href="#chast-1-golaya-plata">Часть 1. Голая плата</a></li><li class="l2"><a href="#shag-1-uznat-cenu">Шаг 1. Узнать цену</a></li><li class="l2"><a href="#shag-2-posledniy-vzglyad-na-proekt">Шаг 2. Последний взгляд на проект</a></li><li class="l2"><a href="#shag-3-risunki-sloev">Шаг 3. Рисунки слоёв</a></li><li class="l2"><a href="#shag-4-otverstiya">Шаг 4. Отверстия</a></li><li class="l2"><a href="#shag-5-sobrat-arhiv">Шаг 5. Собрать архив</a></li><li class="l2"><a href="#shag-6-posmotret-glazami-zavoda">Шаг 6. Посмотреть глазами завода</a></li><li class="l2"><a href="#shag-7-zapolnit-formu">Шаг 7. Заполнить форму</a></li><li class="l2"><a href="#dostavka-i-poshlina">Доставка и пошлина</a></li><li class="l1"><a href="#chast-2-zavod-stavit-detali">Часть 2. Завод ставит детали</a></li><li class="l2"><a href="#shag-8-reshit-kto-chto-payaet">Шаг 8. Решить, кто что паяет</a></li><li class="l2"><a href="#shag-9-dat-kazhdoy-detali-nomer">Шаг 9. Дать каждой детали номер</a></li><li class="l2"><a href="#shag-10-otmetit-chto-zavod-ne-stavit">Шаг 10. Отметить, что завод не ставит</a></li><li class="l2"><a href="#shag-11-spisok-detaley">Шаг 11. Список деталей</a></li><li class="l2"><a href="#shag-12-koordinaty">Шаг 12. Координаты</a></li><li class="l2"><a href="#shag-13-povernut-tri-detali">Шаг 13. Повернуть три детали</a></li><li class="l2"><a href="#shag-14-zagruzit-sborku-i-proverit-kartinku">Шаг 14. Загрузить сборку и проверить картинку</a></li><li class="l1"><a href="#chast-3-plata-prishla">Часть 3. Плата пришла</a></li><li class="l2"><a href="#shag-15-spisok-dlya-payki-na-ekrane">Шаг 15. Список для пайки на экране</a></li><li class="l2"><a href="#shag-16-vpayat-shest-detaley">Шаг 16. Впаять шесть деталей</a></li><li class="l2"><a href="#shag-17-vklyuchit-v-pervyy-raz">Шаг 17. Включить в первый раз</a></li><li class="l1"><a href="#to-zhe-odnoy-knopkoy">То же одной кнопкой</a></li><li class="l1"><a href="#proverka-dfm">Проверка DFM</a></li><li class="l1"><a href="#drugie-zavody">Другие заводы</a></li><li class="l1"><a href="#kak-eto-ustroeno-na-rabote">Как это устроено на работе</a></li><li class="l1"><a href="#esli-chto-to-poshlo-ne-tak">Если что-то пошло не так</a></li><li class="l1"><a href="#zadaniya">Задания</a></li><li class="l1"><a href="#proverte-sebya">Проверьте себя</a></li><li class="l1"><a href="#chto-zapomnit">Что запомнить</a></li><li class="l1"><a href="#klavishi-uroka">Клавиши урока</a></li><li class="l1"><a href="#chto-dalshe">Что дальше</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Что найти?" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?ca9dec33"></script>
+<script src="../assets/recall.js?ca9dec33"></script>
+<script src="../assets/nav.js?ca9dec33"></script>
+</body>
+</html>

@@ -55,9 +55,14 @@
     rd.addEventListener('keydown', function (e) { if (e.key === 'Escape') { rd.open = false; $('summary', rd).focus(); } });
   }
 
-  // широкие таблицы: подсказка сверху, первый столбец остаётся на месте
+  // широкие таблицы. Не хватает чуть-чуть: ужимаем поля, буквы и шапку (класс tight), и листать не надо. Остальным подсказка сверху, первый столбец остаётся на месте
   function wide() {
-    var t = $$('.tw'), m = t.map(function (e) { var c = $('tr > *', e); return [e.scrollWidth - e.clientWidth, c ? c.offsetWidth : 0, e.clientWidth]; });
+    var t = $$('.tw'), over = function (e) { return e.scrollWidth - e.clientWidth; };
+    t.forEach(function (e) { e.classList.remove('tight'); });
+    var near = t.map(over).map(function (v, i) { return v > 1 && v < 110 ? t[i] : null; }).filter(Boolean);
+    near.forEach(function (e) { e.classList.add('tight'); });
+    near.map(over).forEach(function (v, i) { if (v > 1) near[i].classList.remove('tight'); });
+    var m = t.map(function (e) { var c = $('tr > *', e); return [e.scrollWidth - e.clientWidth, c ? c.offsetWidth : 0, e.clientWidth]; });
     t.forEach(function (e, i) {
       var w = m[i][0] > 6, h = e.previousElementSibling, on = h && h.classList.contains('swh');
       e.classList.toggle('fix', w && m[i][1] < m[i][2] * .42);
@@ -116,6 +121,9 @@
   }
   paint();
   var cont = $('.cont:not([data-next])'), last = store.get('last', null);
+  // «Что нового»: точка у строки на главной, пока человек, который уже здесь учится, не открыл страницу
+  $$('.fresh').forEach(function (a) { a.classList.toggle('on', !!last && store.get('seen', '') !== a.dataset.fresh); });
+  if ($('.freshp')) store.set('seen', $('.freshp').dataset.fresh || '');
   if (cont && last && /^m\d\d\/[\w-]+\.html$/.test(last.u)) {
     var on1 = done[last.u] && /^m\d\d\/[\w-]+\.html(#[\w-]*)?$/.test(last.n || '') && !/index\.html/.test(last.n);
     if (on1) $('small', cont).textContent = 'Следующий урок';
@@ -177,13 +185,22 @@
 
   // поиск
   // сначала приходят заголовки (140 КБ), по ним уже можно искать; тексты уроков (3 МБ) догружаются следом
-  var data = null, wait = null, full = null, ready = false;
+  var data = null, wait = null, full = null, ready = false, find, ver = (d.currentScript.src.split('?')[1] || '');      // тот же номер сборки, что у site.js: заголовки и тексты всегда от одной сборки
   function script(name) {
-    return new Promise(function (ok, no) { var s = d.createElement('script'); s.src = root + 'assets/' + name; s.onload = ok; s.onerror = no; d.head.appendChild(s); });
+    return new Promise(function (ok, no) { var s = d.createElement('script'); s.src = root + 'assets/' + name + (ver && '?' + ver); s.onload = ok; s.onerror = no; d.head.appendChild(s); });
   }
+  var lib = null;
+  function engine() { return lib || (lib = script('search.js').catch(function (e) { lib = null; throw e; })); }
+  // слова для фильтров: сначала как написаны, а когда придёт search.js, с окончаниями и синонимами. Ответ: на каждое слово список его форм
+  function terms(q, again) {
+    if (window.KURS_SEARCH) return window.KURS_SEARCH.words(q);
+    if (q.trim()) engine().then(again, function () { });
+    return norm(q).split(/\s+/).filter(Boolean).map(function (w) { return [w]; });
+  }
+  function has(text, ws) { return ws.every(function (f) { return f.some(function (w) { return text.indexOf(w) >= 0; }); }); }
   function load() {
-    return wait || (wait = script('search-heads.js').then(function () {
-      data = window.KURS_DATA;
+    return wait || (wait = Promise.all([engine(), script('search-heads.js')]).then(function () {
+      data = window.KURS_DATA; find = window.KURS_SEARCH.find(data, function () { return ready; });
       data.s.forEach(function (r) { r[3] = r[4] = ''; r[5] = norm(r[2]); });
       data.p.forEach(function (p) { p[5] = p[4]; p[4] = norm(p[1]); });
       full = script('search-text.js').then(spread);
@@ -201,61 +218,11 @@
       })();
     });
   }
-  function norm(s) { return s.toLowerCase().replace(/ё/g, 'е'); }
-  // русские окончания отбрасываем, чтобы «кнопки» находило «кнопку»
-  function stem(w) {
-    if (!/^[а-я]{5,}$/.test(w)) return w;
-    var s = w.replace(/(иями|ями|ами|ого|его|ому|ему|ыми|ими|иях|ться|ешь|ить|ать|ять|еть|ов|ев|ей|ой|ый|ий|ая|яя|ое|ее|ые|ие|ую|юю|ом|ем|ам|ям|ах|ях|ию|ия|ии|а|я|о|е|и|ы|у|ю|ь|й)$/, '');
-    return s.length >= 4 ? s : w.slice(0, 4);
-  }
-  function find(q, kind, max) {
-    var words = norm(q).split(/[^\wа-я.\-+#>]+/).filter(Boolean), full = norm(q).trim(), res = [];
-    // «как прошить плату»: служебные слова не ищем, если есть другие
-    var main = words.filter(function (x) { return !/^(как|что|это|где|для|чем|или|при|под|над|без|если|чтобы|почему|зачем|не|ни|на|по|из|от|до|за|ли|же|бы|а|в|и|к|о|с|у)$/.test(x); });
-    var ts = (main.length ? main : words).map(stem);
-    if (!ts.length) return res;
-    // сколько раз страница называет каждое слово: урок, где слово разбирают, выше урока, где оно встретилось мимоходом
-    var all = {}, top = ts.map(function () { return 1; }), w = ts.map(function () { return 0; }), sum = 0;
-    // HAL_UART_Transmit: урок с UART в названии подходит больше, чем урок, где функция просто встретилась
-    var bits = ts.map(function (t) { return /_/.test(t) ? t.split('_').filter(function (x) { return x.length > 2 && x !== 'hal'; }) : []; });
-    data.s.forEach(function (r) {
-      var c = all[r[0]] = all[r[0]] || ts.map(function () { return 0; });
-      ts.forEach(function (t, i) { for (var x = r[4].indexOf(t); x >= 0; x = r[4].indexOf(t, x + t.length)) c[i]++; if (c[i] > top[i]) top[i] = c[i]; });
-    });
-    // редкое слово запроса важнее частого: в «двоичное число» главное «двоичное»
-    for (var k in all) ts.forEach(function (t, i) { if (all[k][i]) w[i]++; });
-    w = w.map(function (n) { return Math.log(1 + data.p.length / (n || 1)); });
-    w.forEach(function (x) { sum += x; });
-    w = w.map(function (x) { return x * ts.length / sum; });
-    data.s.forEach(function (r) {
-      var p = data.p[r[0]]; if (kind && p[3] !== kind) return;
-      var sc = 0;
-      for (var i = 0; i < ts.length; i++) {
-        var t = ts[i], a = 0;
-        var h = r[5].indexOf(t);
-        if (h >= 0) a += /\w$/.test(t) && /\w/.test(r[5].charAt(h + t.length)) ? 7 : 12;      // «bme280» внутри имени функции bme280_calc слабее целого слова
-        if (p[4].indexOf(t) >= 0) a += r[1] ? 3 : 14;
-        var x = r[4].indexOf(t), n = 0; while (x >= 0 && n < 6) { n++; x = r[4].indexOf(t, x + 1); }
-        a += n && 2 + n; if (!a) return;
-        if (bits[i].some(function (x) { return p[4].indexOf(x) >= 0; })) a += 8;
-        sc += (a + 12 * all[r[0]][i] / top[i]) * w[i];
-      }
-      if (ts.length > 1 && r[5].indexOf(full) >= 0) sc += 15; else if (ts.length > 1 && r[4].indexOf(full) >= 0) sc += 7;
-      if (r[5].replace(/^[\d.]+\s+/, '') === full) sc += 10;      // раздел так и называется
-      if (ts.length > 1 && !r[1] && ts.every(function (t) { return p[4].indexOf(t) >= 0; })) sc += 10;      // в названии страницы есть все слова
-      if (!r[1] && p[4].indexOf(ts[0]) === 0) sc += 6;      // название страницы начинается с этого слова
-      if (p[3] === 'c') sc += 4; else if (p[5]) sc += (3 - p[5]) * 4;      // начальный уровень выше
-      if (/источник|содержание/.test(r[5])) sc -= 8;
-      res.push([sc, r, p]);
-    });
-    res.sort(function (a, b) { return b[0] - a[0]; });
-    var per = {}; res = res.filter(function (x) { var k = x[1][0]; per[k] = (per[k] || 0) + 1; return per[k] <= (kind ? 6 : 2); });
-    return res.slice(0, max || 30).map(function (x) { return { p: x[2], r: x[1], t: ts }; });
-  }
+  function norm(s) { return s.toLowerCase().replace(/ё/g, 'е').replace(/[\u00ad\u200b\u2060]/g, ''); }        // невидимые знаки в «кбит/с» и «Wi-Fi» не мешают искать
   function mark(el, text, ts) {
     var n = norm(text), i = 0;
     while (i < text.length) {
-      var b = -1, l = 0; ts.forEach(function (t) { var k = n.indexOf(t, i); if (k >= 0 && (b < 0 || k < b)) { b = k; l = t.length; } });
+      var b = -1, l = 0; ts.forEach(function (t) { var k = window.KURS_SEARCH.at(n, t, i); if (k >= 0 && (b < 0 || k < b)) { b = k; l = t.length; } });
       if (b < 0) break;
       el.appendChild(d.createTextNode(text.slice(i, b))); var m = d.createElement('mark'); m.textContent = text.slice(b, b + l); el.appendChild(m); i = b + l;
     }
@@ -264,26 +231,36 @@
   function show(box, hits, q) {
     box.textContent = '';
     if (!hits.length) { var p = d.createElement('p'); p.textContent = q.trim() ? 'Ничего не нашлось. Попробуйте одно слово или его начало.' : ''; box.appendChild(p); return; }
+    if (hits.said && hits.said.length) { var w = d.createElement('p'); w.className = 'sd-w'; w.setAttribute('role', 'status'); w.textContent = 'Опечатка? ' + hits.said.map(function (x) { return 'Вместо «' + x[0] + '» ищу «' + x[1] + '»'; }).join('. ') + '.'; box.appendChild(w); }
     hits.forEach(function (h) {
       var a = d.createElement('a'); a.className = 'hit'; a.href = root + h.p[0] + (h.r[1] ? '#' + h.r[1] : '');
       var i = d.createElement('i'); i.textContent = h.p[2] + (h.r[2] ? ': ' + h.p[1] : ''); a.appendChild(i); a.appendChild(d.createElement('br'));
       var b = d.createElement('b'); mark(b, h.r[2] || h.p[1], h.t); a.appendChild(b);
-      var x = h.r[4], at = -1; h.t.some(function (t) { at = x.indexOf(t); return at >= 0; });
+      var x = h.r[4], at = -1; h.t.some(function (t) { at = window.KURS_SEARCH.at(x, t, 0); return at >= 0; });
       var from = Math.max(0, at - 50); if (from) { var sp = h.r[3].indexOf(' ', from); if (sp > 0 && sp < at) from = sp + 1; }
       var s = d.createElement('small'), t = h.r[3].slice(from, from + 170); mark(s, (from ? '… ' : '') + t + (h.r[3].length > from + 170 ? ' …' : ''), h.t); a.appendChild(s);
       box.appendChild(a);
     });
   }
   var dlg = $('.sd'), inp = $('input', dlg), box = $('.sd-r', dlg), tm;
+  // пустое окно подсказывает, что спросить можно обычными словами
+  function hints() {
+    box.textContent = ''; box.appendChild(el('p', '', 'Спросите обычными словами, например:')); var r = box.appendChild(el('div', 'sd-q'));
+    ['плата не видна компьютеру', 'дребезг кнопки', 'подключить дисплей', 'отменить коммит', 'как читать даташит', 'что купить'].forEach(function (t) {
+      var b = r.appendChild(el('button', '', t));
+      b.addEventListener('click', function () { inp.value = t; inp.dispatchEvent(new Event('input')); inp.focus(); });
+    });
+  }
   function hook(input, out, kind) {
     var note = function (t) { var p = d.createElement('p'); p.className = 'sd-w'; p.setAttribute('role', 'status'); p.textContent = t; return p; };
     // тексты ещё едут: показываем то, что нашлось в заголовках, и говорим, что поиск не закончен
     var draw = function () {
       var q = input.value.trim().length > 1 ? input.value : '', hits = q ? find(q, kind) : [];
+      if (!q && out === box) return hints();
       if (ready || !q) return show(out, hits, q);
       if (hits.length) show(out, hits, q); else out.textContent = '';
-      out.appendChild(note('Ищу в текстах уроков…'));
-      full.then(function () { if (input.value === q) draw(); }, function () { var p = $('.sd-w', out); if (p) p.textContent = 'Тексты уроков не загрузились, здесь только заголовки. Проверьте интернет и нажмите ещё раз.'; });
+      var p = out.appendChild(note('Ищу в текстах уроков…'));
+      full.then(function () { if (input.value === q) draw(); }, function () { p.textContent = 'Тексты уроков не загрузились, здесь только заголовки. Проверьте интернет и нажмите ещё раз.'; });
     };
     input.addEventListener('input', function () {
       clearTimeout(tm); tm = setTimeout(function () {
@@ -293,7 +270,7 @@
     });
   }
   hook(inp, box, '');
-  function open() { if (!dlg.open) dlg.showModal(); inp.focus(); inp.select(); load().catch(function () { }); }
+  function open() { if (!dlg.open) dlg.showModal(); inp.focus(); inp.select(); if (!inp.value.trim()) hints(); load().catch(function () { }); }
   d.addEventListener('click', function (e) {
     if (e.target.closest('[data-search]')) open();
     else if (e.target === dlg || e.target.closest('[data-close]') || (e.target.closest('.sd .hit'))) dlg.close();
@@ -333,7 +310,8 @@
   window.KURS_FITS = fits;      // тем же сравнением пользуется recall.js
   $$('.qz').forEach(function (z) {
     var id = z.dataset.q, self = z.dataset.t === 'self', qs = $$('.q', z), sum = z.appendChild(el('div', 'qz-s')),
-      a = saved[id] && saved[id].v === z.dataset.v ? saved[id].a : [];
+      hs = qs.map(function (q) { return q.dataset.h; }), named = hs.every(Boolean), was = saved[id] || {},      // ответ хранится по имени вопроса (qkeys.py), прежние записи – по номеру версии
+      a = was.h && named ? hs.map(function (h) { return was.h[h]; }) : was.v && z.dataset.v.split(' ').indexOf(was.v) >= 0 ? was.a : [];
     sum.setAttribute('role', 'status');
     function right(q) { return q.dataset.r.split(' ').map(Number); }
     function good(i) {        // верно ли отвечено на вопрос i, null: ответа ещё нет
@@ -348,7 +326,9 @@
       qs.forEach(function (q, i) { var g = good(i); if (g === null) r.left++; else if (g) r.good++; else r.bad.push(i + 1); });
       return r;
     }
-    function answer(i, v) { a[i] = v; saved[id] = { v: z.dataset.v, a: a }; store.set('q', saved); draw(i); total(); result(); }
+    function keep() { var o = {}; hs.forEach(function (h, i) { if (a[i] != null) o[h] = a[i]; }); saved[id] = named ? { h: o } : { v: z.dataset.v, a: a }; store.set('q', saved); }
+    if (was.v && a.length) keep();
+    function answer(i, v) { a[i] = v; keep(); draw(i); total(); result(); }
     function draw(i) {
       var q = qs[i], g = good(i), has = g !== null, w = $('.q-w', q), f = $('.q-f', q), gap = $$('.gap', q), show = q.dataset.show, r, p;
       q.classList.toggle('is-ok', g === true); q.classList.toggle('is-no', g === false);
@@ -481,10 +461,10 @@
   var ff = $('[data-filter]');
   if (ff) {
     var secs = $$('.cheat > section'), txt = secs.map(function (s) { return norm(s.textContent); });
-    ff.addEventListener('input', function () {
-      var ts = norm(ff.value).split(/\s+/).filter(Boolean).map(stem), any = false, lastSec = null;
+    ff.addEventListener('input', function sift() {
+      var ts = terms(ff.value, sift), any = false, lastSec = null;
       secs.forEach(function (s, i) {
-        var hit = ts.every(function (t) { return txt[i].indexOf(t) >= 0; });
+        var hit = has(txt[i], ts);
         if (s.classList.contains('sec')) { lastSec = s; s.hidden = !hit; } else { s.hidden = !hit; if (hit && lastSec) lastSec.hidden = false; }
         any = any || hit;
       });
@@ -493,5 +473,5 @@
   }
 
   // общие помощники для nav.js
-  window.KURS = { $: $, $$: $$, el: el, root: root, script: script, norm: norm, stem: stem, done: function () { return store.get('done', {}); } };
+  window.KURS = { $: $, $$: $$, el: el, root: root, script: script, norm: norm, terms: terms, has: has, done: function () { return store.get('done', {}); } };
 })();

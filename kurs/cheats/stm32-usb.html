@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STM32: USB как COM-порт · Шпаргалки · KURS</title><meta name="description" content="Плата сама становится COM-портом. Провода, настройка CubeMX, printf и команды через USB, почему порт не появился">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="STM32: USB как COM-порт · Шпаргалки"><meta property="og:description" content="Плата сама становится COM-портом. Провода, настройка CubeMX, printf и команды через USB, почему порт не появился"><meta property="og:url" content="https://antiplagiat.com.by/kurs/cheats/stm32-usb.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg?ca9dec33" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?ca9dec33">
+<link rel="stylesheet" href="../assets/nav.css?ca9dec33">
+<link rel="stylesheet" href="../assets/web.css?ca9dec33">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+</head>
+<body class="lesson cheats" data-root="../">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html" aria-label="KURS, главная"><i></i>KURS</a>
+<a class="mb" href="../levels.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg><span class="mb-d">Уроки</span><span class="mb-p">Меню</span><svg class="mb-v" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></a>
+<nav aria-label="Разделы сайта"><a href="../road.html">Дорожная карта</a><a href="../projects.html">Проекты</a><a href="../cheats/index.html" aria-current="page">Шпаргалки</a><a href="../repeat.html">Повторение</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search aria-label="Поиск по курсу"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
+</header>
+<div class="lay"><aside class="side" aria-label="Все шпаргалки"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Все шпаргалки</summary><div><a class="mod" href="index.html">Шпаргалки</a><p>Команды</p><ol><li><a href="git.html">Git и GitHub</a></li><li><a href="linux.html">Linux и bash</a></li><li><a href="docker.html">Docker</a></li><li><a href="windows-terminal.html">Терминал Windows</a></li><li><a href="ssh-putty.html">SSH, PuTTY и порт из Python</a></li><li><a href="gdb-flash.html">Прошивка и отладка из терминала</a></li><li><a href="cmake-gcc.html">CMake, Ninja и компилятор ARM</a></li><li><a href="zephyr-west.html">Zephyr и west</a></li><li><a href="python.html">Python для инженера</a></li></ol><p>STM32</p><ol><li><a href="c-syntax.html">Язык C для микроконтроллера</a></li><li><a href="stm32-start.html">STM32: каркас программы</a></li><li><a href="stm32-gpio.html">STM32: светодиод и кнопка</a></li><li><a href="stm32-uart.html">STM32: UART и printf</a></li><li><a href="stm32-timers-pwm.html">STM32: таймеры и ШИМ</a></li><li><a href="stm32-adc-dac.html">STM32: АЦП и ЦАП</a></li><li><a href="stm32-i2c-spi.html">STM32: I2C и SPI</a></li><li><a href="stm32-system.html">STM32: сброс, сон, часы, настройки</a></li><li><a href="stm32-patterns.html">Готовые алгоритмы</a></li><li><a href="registers-bits.html">Регистры STM32</a></li><li><a href="stm32-boards.html">Три платы Nucleo</a></li><li><a href="cubemx.html">CubeMX и CubeIDE</a></li><li><a href="stm32-usb.html" aria-current="page">STM32: USB как COM-порт</a></li></ol><p>Модули</p><ol><li><a href="modules-sensors.html">Датчики</a></li><li><a href="modules-wifi-ble.html">Wi-⁠Fi и Bluetooth</a></li><li><a href="modules-displays-motors.html">Экраны, лента, реле и моторы</a></li><li><a href="modules-input.html">Клавиатура, пульт, RFID, индикаторы</a></li><li><a href="modules-data.html">Весы, термопара, GPS, радио, карта памяти</a></li></ol><p>ESP32</p><ol><li><a href="esp32-start.html">ESP32, основные блоки</a></li><li><a href="esp32-net.html">ESP32, Wi-⁠Fi и сеть</a></li></ol><p>RTOS</p><ol><li><a href="freertos.html">FreeRTOS</a></li><li><a href="zephyr.html">Zephyr</a></li></ol><p>Связь</p><ol><li><a href="modbus.html">Modbus RTU</a></li><li><a href="buses.html">Какую шину выбрать</a></li><li><a href="can.html">CAN и CAN FD</a></li><li><a href="network.html">Сеть</a></li></ol><p>Электроника</p><ol><li><a href="formulas.html">Формулы</a></li><li><a href="components-marking.html">Маркировка и корпуса</a></li><li><a href="measuring.html">Мультиметр и осциллограф</a></li><li><a href="soldering.html">Пайка</a></li><li><a href="logic.html">Цифровая логика</a></li><li><a href="circuits.html">Теория цепей</a></li><li><a href="maths.html">Математика</a></li><li><a href="datasheet.html">Даташит и выбор микросхемы</a></li><li><a href="schematics.html">Готовые схемы</a></li><li><a href="connectors.html">Разъёмы и провода</a></li></ol><p>Altium и KiCad</p><ol><li><a href="altium.html">Altium Designer</a></li><li><a href="kicad.html">KiCad</a></li></ol><p>Если не работает</p><ol><li><a href="not-working.html">Не работает</a></li></ol><p>Английский для инженера</p><ol><li><a href="../m14/shpargalka-na-pechat.html">Шпаргалка на печать</a></li><li><a href="../m14/gotovye-frazy.html">Готовые фразы</a></li><li><a href="../m14/sokrascheniya.html">Сокращения инженера</a></li><li><a href="../m14/slovar-ot-a-do-ya.html">Словарь от A до Я</a></li><li><a href="../m14/slovar-v-kartinkah.html">Словарь в картинках</a></li><li><a href="../m14/nadpisi-v-programmah-i-na-priborah.html">Надписи в программах, на приборах и упаковках</a></li></ol></div></details></aside>
+<main id="main"><article class="cheat"><header class="lh"><div class="crumb"><a href="index.html">Шпаргалки</a><span>STM32</span><details class="rd"><summary aria-label="Аа: размер букв и шрифт"><b>Аа</b></summary></details></div><h1>STM32: USB как COM-порт</h1><p class="lead">Плата сама становится COM-портом. Провода, настройка CubeMX, printf и команды через USB, почему порт не появился</p>
+<label class="flt"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" data-filter placeholder="Найти на этой странице" aria-label="Найти на этой странице"></label></header>
+<p class="none" hidden>На этой странице такого нет. Попробуйте <button type="button" data-search>поиск по всему курсу</button>.</p>
+<details class="toc-m"><summary>Содержание</summary><ol><li class="l1"><a href="#podgotovka">Подготовка</a></li><li class="l2"><a href="#provoda-na-nucleo-f446re">Провода на NUCLEO-F446RE</a></li><li class="l2"><a href="#nastroyka-v-cubemx">Настройка в CubeMX</a></li><li class="l1"><a href="#otpravit">Отправить</a></li><li class="l2"><a href="#odna-stroka-raz-v-sekundu">Одна строка раз в секунду</a></li><li class="l2"><a href="#ochered-nichego-ne-teryaetsya">Очередь: ничего не теряется</a></li><li class="l2"><a href="#printf-v-port-usb">printf в порт USB</a></li><li class="l2"><a href="#dozhdatsya-poka-otkroyut-port">Дождаться, пока откроют порт</a></li><li class="l1"><a href="#prinyat">Принять</a></li><li class="l2"><a href="#komandy-s-klaviatury">Команды с клавиатуры</a></li><li class="l1"><a href="#port-ne-poyavilsya">Порт не появился</a></li><li class="l1"><a href="#usb-na-svoey-plate">USB на своей плате</a></li></ol></details>
+<p class="f f-when"><b>Когда нужно:</b> на своей плате нет ST-LINK, а показания хочется видеть на компьютере. Данные идут в десятки раз быстрее, чем по UART, и скорость в терминале можно ставить любую.</p>
+
+
+<p class="f f-ok"><b>Проверено:</b> код вставлен в файл CubeMX так, как сказано ниже, собран с библиотекой USB от ST и запущен на модели USB с виртуальным компьютером для F446RE и H743ZI2. На настоящей плате не проверялся. У G071RB блока USB нет.</p>
+
+
+<section class="sec" id="podgotovka"><h2>Подготовка</h2>
+
+
+</section>
+<section class="card" id="provoda-na-nucleo-f446re"><h3>Провода на NUCLEO-F446RE</h3>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Провод кабеля</th>
+<th>Контакт CN10</th>
+<th class="thin">Ножка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D+, зелёный</td>
+<td>12</td>
+<td>PA12</td>
+</tr>
+<tr class="even">
+<td>D-, белый</td>
+<td>14</td>
+<td>PA11</td>
+</tr>
+<tr class="odd">
+<td>Земля, чёрный</td>
+<td>20</td>
+<td>GND</td>
+</tr>
+<tr class="even">
+<td>+5 В, красный</td>
+<td>Никуда, заизолируйте</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p>Кабель к ST-LINK остаётся на месте: по нему идут питание и прошивка. Через ряд от PA12, на контакте 8, стоит 5 В. Прозвоните провода до включения, ошибка может сжечь порт компьютера.</p>
+
+
+<p>На NUCLEO-H743ZI2 гнездо уже есть, CN13. Сначала вставляйте CN1, потом CN13.</p>
+
+
+</section>
+<section class="card" id="nastroyka-v-cubemx"><h3>Настройка в CubeMX</h3>
+
+
+<ol type="1">
+<li>RCC, High Speed Clock: BYPASS Clock Source. Это 8 МГц от ST-LINK.</li>
+<li>USB_OTG_FS, Mode: Device_Only.</li>
+<li>USB_DEVICE, Class For FS IP: Communication Device Class.</li>
+<li>Clock Configuration: вход 8 МГц, источник HSE, M = 8, N = 336, P = 4, Q = 7. Ядро получит 84 МГц, USB ровно 48 МГц.</li>
+</ol>
+
+
+<p>На H743ZI2 вместо пунктов 1 и 4 выберите для USB источник HSI48.</p>
+
+
+<p class="f f-warn"><b>Частая ошибка:</b> такт от HSI. Он неточный, порт то появляется, то пропадает, а Windows пишет «Неизвестное USB-устройство».</p>
+
+
+</section>
+<section class="sec" id="otpravit"><h2>Отправить</h2>
+
+
+</section>
+<section class="card" id="odna-stroka-raz-v-sekundu"><h3>Одна строка раз в секунду</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> проверить, что USB вообще работает.</p>
+
+
+<p class="f f-x"><b>Куда вставить:</b> <code>main.c</code>, вверху <code>#include "usbd_cdc_if.h"</code>.</p>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:4" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-n">text</span><span class="y-p">[</span><span class="y-mi">40</span><span class="y-p">];</span><span class="y-w">  </span><span class="y-cm">/* static: см. ниже */</span>
+<span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">snprintf</span><span class="y-p">(</span><span class="y-n">text</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">text</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-s">"%lu</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">,</span>
+<span class="y-w">                   </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-w"> </span><span class="y-kt">long</span><span class="y-p">)</span><span class="y-n">HAL_GetTick</span><span class="y-p">());</span>
+<span class="y-n">CDC_Transmit_FS</span><span class="y-p">((</span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-p">)</span><span class="y-n">text</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint16_t</span><span class="y-p">)</span><span class="y-n">len</span><span class="y-p">);</span></code></pre></div>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Ответ <code class="c-l">CDC_<wbr>Transmit_<wbr>FS</code></th>
+<th>Что со строкой</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code class="cw">USBD_OK</code></td>
+<td>Уйдёт, когда компьютер попросит</td>
+</tr>
+<tr class="even">
+<td><code class="cw">USBD_BUSY</code></td>
+<td>Прошлая ещё не ушла, эта потеряна</td>
+</tr>
+<tr class="odd">
+<td><code class="cw">USBD_FAIL</code></td>
+<td>Компьютер ещё не настроил плату, эта потеряна</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p>Функция не ждёт и не копирует данные. Поэтому две строки подряд не отправить. А массив должен жить, пока он не ушёл, для этого слово <code>static</code>. Для журнала берите очередь.</p>
+
+
+</section>
+<section class="card" id="ochered-nichego-ne-teryaetsya"><h3>Очередь: ничего не теряется</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> <code>printf</code>, команды с клавиатуры, поток измерений.</p>
+
+
+<p class="f f-x"><b>Куда вставить:</b> файл <code>usbd_cdc_if.c</code>, <code>USER CODE BEGIN PRIVATE_FUNCTIONS_DECLARATION</code>.</p>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:58" tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;stdbool.h&gt;</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;string.h&gt;</span>
+<span class="y-cp">#define USB_TX 1024U  </span><span class="y-cm">/* обе очереди: степень двойки */</span>
+<span class="y-cp">#define USB_RX 256U</span>
+<span class="y-k">extern</span><span class="y-w"> </span><span class="y-n">USBD_HandleTypeDef</span><span class="y-w"> </span><span class="y-n">hUsbDeviceFS</span><span class="y-p">;</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w">           </span><span class="y-n">tx_buf</span><span class="y-p">[</span><span class="y-n">USB_TX</span><span class="y-p">],</span><span class="y-w"> </span><span class="y-n">rx_buf</span><span class="y-p">[</span><span class="y-n">USB_RX</span><span class="y-p">];</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">tx_in</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">tx_out</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">tx_now</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">rx_in</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">rx_out</span><span class="y-p">;</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">bool</span><span class="y-w">     </span><span class="y-n">rx_wait</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">is_open</span><span class="y-p">;</span>
+<span class="y-cm">/* 115200, один стоп-бит, без чётности, 8 бит:</span>
+<span class="y-cm"> * их спрашивает и задаёт терминал */</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">port_set</span><span class="y-p">[</span><span class="y-mi">7</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-mh">0x00</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mh">0xC2</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mh">0x01</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mh">0x00</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">8</span><span class="y-w"> </span><span class="y-p">};</span>
+
+<span class="y-cm">/* Отдать библиотеке следующий кусок.</span>
+<span class="y-cm"> * Только из прерывания USB или когда оно выключено */</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">tx_next</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">at</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">tx_out</span><span class="y-w"> </span><span class="y-o">%</span><span class="y-w"> </span><span class="y-n">USB_TX</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">n</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">tx_in</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">tx_out</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">tx_now</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-mi">0U</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-n">n</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0U</span>
+<span class="y-w">      </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-n">hUsbDeviceFS</span><span class="y-p">.</span><span class="y-n">dev_state</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">USBD_STATE_CONFIGURED</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">n</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-n">USB_TX</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">at</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-n">n</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">USB_TX</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">at</span><span class="y-p">;</span><span class="y-w">  </span><span class="y-cm">/* до конца массива */</span>
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">CDC_Transmit_FS</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">tx_buf</span><span class="y-p">[</span><span class="y-n">at</span><span class="y-p">],</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint16_t</span><span class="y-p">)</span><span class="y-n">n</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">USBD_OK</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-n">tx_now</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">n</span><span class="y-p">;</span>
+<span class="y-p">}</span>
+
+<span class="y-cm">/* порт открыт в терминале */</span>
+<span class="y-kt">bool</span><span class="y-w"> </span><span class="y-nf">Usb_IsOpen</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">is_open</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span>
+
+<span class="y-cm">/* Кладёт байты в очередь и не ждёт. Вернёт, сколько поместилось */</span>
+<span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-nf">Usb_Write</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">data</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">from</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">data</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">room</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">USB_TX</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">tx_in</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">tx_out</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">len</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-n">room</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">room</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-o">++</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-n">tx_buf</span><span class="y-p">[(</span><span class="y-n">tx_in</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">%</span><span class="y-w"> </span><span class="y-n">USB_TX</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">from</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">];</span>
+<span class="y-w">  </span><span class="y-n">HAL_NVIC_DisableIRQ</span><span class="y-p">(</span><span class="y-n">OTG_FS_IRQn</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">tx_in</span><span class="y-w"> </span><span class="y-o">+=</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">tx_next</span><span class="y-p">();</span>
+<span class="y-w">  </span><span class="y-n">HAL_NVIC_EnableIRQ</span><span class="y-p">(</span><span class="y-n">OTG_FS_IRQn</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-p">;</span>
+<span class="y-p">}</span>
+
+<span class="y-cm">/* Байт с компьютера или -1, если ничего не пришло */</span>
+<span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">Usb_Get</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">rx_in</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">rx_out</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">-1</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">c</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">rx_buf</span><span class="y-p">[</span><span class="y-n">rx_out</span><span class="y-w"> </span><span class="y-o">%</span><span class="y-w"> </span><span class="y-n">USB_RX</span><span class="y-p">];</span>
+<span class="y-w">  </span><span class="y-n">rx_out</span><span class="y-o">++</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-cm">/* место снова есть */</span>
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">rx_wait</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-n">USB_RX</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">rx_in</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">rx_out</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-mi">64U</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">rx_wait</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">false</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">HAL_NVIC_DisableIRQ</span><span class="y-p">(</span><span class="y-n">OTG_FS_IRQn</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">USBD_CDC_ReceivePacket</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hUsbDeviceFS</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">HAL_NVIC_EnableIRQ</span><span class="y-p">(</span><span class="y-n">OTG_FS_IRQn</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-p">}</span>
+<span class="y-w">  </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">c</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+
+
+<p>Дальше по нескольку строк в пять функций того же файла. Они уже есть, добавьте только это:</p>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:26" tabindex="0"><code><span class="y-cm">/* CDC_Init_FS: перед return */</span>
+<span class="y-w">  </span><span class="y-n">tx_now</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">rx_wait</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">false</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">is_open</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">false</span><span class="y-p">;</span>
+
+<span class="y-cm">/* CDC_DeInit_FS: перед return */</span>
+<span class="y-w">  </span><span class="y-n">tx_now</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">is_open</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">false</span><span class="y-p">;</span>
+
+<span class="y-cm">/* CDC_Control_FS: заполнить три пустых case */</span>
+<span class="y-w">    </span><span class="y-k">case</span><span class="y-w"> </span><span class="y-no">CDC_SET_LINE_CODING</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-n">memcpy</span><span class="y-p">(</span><span class="y-n">port_set</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">pbuf</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">7</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-k">break</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">case</span><span class="y-w"> </span><span class="y-no">CDC_GET_LINE_CODING</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-n">memcpy</span><span class="y-p">(</span><span class="y-n">pbuf</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">port_set</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">7</span><span class="y-p">);</span><span class="y-w"> </span><span class="y-k">break</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">case</span><span class="y-w"> </span><span class="y-no">CDC_SET_CONTROL_LINE_STATE</span><span class="y-p">:</span>
+<span class="y-w">      </span><span class="y-n">is_open</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(((</span><span class="y-n">USBD_SetupReqTypedef</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-p">)</span><span class="y-n">pbuf</span><span class="y-p">)</span><span class="y-o">-&gt;</span><span class="y-n">wValue</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-mi">1U</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-mi">0U</span><span class="y-p">;</span>
+<span class="y-w">      </span><span class="y-n">tx_next</span><span class="y-p">();</span>
+<span class="y-w">      </span><span class="y-k">break</span><span class="y-p">;</span>
+
+<span class="y-cm">/* CDC_Receive_FS: вместо двух строк CubeMX */</span>
+<span class="y-w">  </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">Len</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-o">++</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-n">rx_buf</span><span class="y-p">[(</span><span class="y-n">rx_in</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">%</span><span class="y-w"> </span><span class="y-n">USB_RX</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">Buf</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">];</span>
+<span class="y-w">  </span><span class="y-n">rx_in</span><span class="y-w"> </span><span class="y-o">+=</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">Len</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">USB_RX</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">rx_in</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">rx_out</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-mi">64U</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-n">USBD_CDC_ReceivePacket</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">hUsbDeviceFS</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-n">rx_wait</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">true</span><span class="y-p">;</span><span class="y-w">  </span><span class="y-cm">/* компьютер подождёт */</span>
+
+<span class="y-cm">/* CDC_TransmitCplt_FS: перед return */</span>
+<span class="y-w">  </span><span class="y-n">tx_out</span><span class="y-w"> </span><span class="y-o">+=</span><span class="y-w"> </span><span class="y-n">tx_now</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">tx_now</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">tx_next</span><span class="y-p">();</span></code></pre></div>
+
+
+<p>На других чипах прерывание называется иначе: посмотрите <code>HAL_NVIC_EnableIRQ</code> в файле <code>usbd_conf.c</code>.</p>
+
+
+</section>
+<section class="card" id="printf-v-port-usb"><h3>printf в порт USB</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> у платы нет ST-Link, а сообщения хочется видеть в PuTTY.</p>
+
+
+<p class="f f-x"><b>Куда вставить:</b> <code>main.c</code>, <code>USER CODE BEGIN 0</code>, вверху <code>&lt;stdbool.h&gt;</code> и <code>&lt;stdio.h&gt;</code>. В <code>USER CODE BEGIN 2</code> добавьте <code>setvbuf(stdout, NULL, _IONBF, 0);</code>.</p>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code><span class="y-kt">bool</span><span class="y-w">     </span><span class="y-nf">Usb_IsOpen</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">);</span>
+<span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-nf">Usb_Write</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">data</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-p">);</span>
+<span class="y-kt">int</span><span class="y-w">      </span><span class="y-nf">Usb_Get</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">);</span></code></pre></div>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:11" tabindex="0"><code><span class="y-cm">/* printf печатает в порт USB. Порт закрыт: текст выбрасываем.</span>
+<span class="y-cm"> * Очередь полна: ждём, но не дольше 50 мс */</span>
+<span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">_write</span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">file</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">data</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">t0</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">HAL_GetTick</span><span class="y-p">();</span>
+<span class="y-w">  </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">done</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-n">file</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">Usb_IsOpen</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-n">done</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-n">HAL_GetTick</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">t0</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-mi">50U</span><span class="y-p">)</span>
+<span class="y-w">    </span><span class="y-n">done</span><span class="y-w"> </span><span class="y-o">+=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-p">)</span><span class="y-n">Usb_Write</span><span class="y-p">(</span><span class="y-n">data</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">done</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-p">)(</span><span class="y-n">len</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">done</span><span class="y-p">));</span>
+<span class="y-w">  </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+
+
+<p class="f f-warn"><b>Осторожно:</b> не вызывайте <code>printf</code> из прерываний.</p>
+
+
+</section>
+<section class="card" id="dozhdatsya-poka-otkroyut-port"><h3>Дождаться, пока откроют порт</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> увидеть первые строки. Без этого они уйдут раньше, чем вы откроете PuTTY.</p>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-o">!</span><span class="y-n">Usb_IsOpen</span><span class="y-p">())</span><span class="y-w"> </span><span class="y-n">HAL_Delay</span><span class="y-p">(</span><span class="y-mi">10</span><span class="y-p">);</span>
+<span class="y-n">HAL_Delay</span><span class="y-p">(</span><span class="y-mi">100</span><span class="y-p">);</span>
+<span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"Старт</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">);</span></code></pre></div>
+
+
+<p>В готовом приборе так не делайте: без компьютера он не запустится.</p>
+
+
+</section>
+<section class="sec" id="prinyat"><h2>Принять</h2>
+
+
+</section>
+<section class="card" id="komandy-s-klaviatury"><h3>Команды с клавиатуры</h3>
+
+
+<p>Возьмите <code>Command()</code> и <code>Console_Poll()</code> со страницы <a href="stm32-uart.html">UART и printf</a> и замените в них <code>Uart_Get()</code> на <code>Usb_Get()</code>. Больше ничего менять не нужно.</p>
+
+
+<p>PuTTY сама не показывает, что вы печатаете. Включите: Terminal, Local echo, Force on.</p>
+
+
+<p>Программа занята и не читает: компьютер подождёт, байты не пропадут. У UART такого нет.</p>
+
+
+</section>
+<section class="sec" id="port-ne-poyavilsya"><h2>Порт не появился</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Что видно</th>
+<th>Что проверить</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ничего не изменилось</td>
+<td>Кабель только для зарядки. Провод D+ не на месте. Программа не дошла до <code class="c-l">MX_<wbr>USB_<wbr>DEVICE_<wbr>Init()</code></td>
+</tr>
+<tr class="even">
+<td>«Неизвестное USB-устройство», код 43</td>
+<td>Такт USB не 48 МГц. Реже перепутаны D+ и D- или нет земли</td>
+</tr>
+<tr class="odd">
+<td>Порт есть, PuTTY пишет <code class="c-l">Unable to configure serial port</code></td>
+<td>Не заполнены <code class="c-l">CDC_<wbr>SET_<wbr>LINE_<wbr>CODING</code> и <code class="c-l">CDC_<wbr>GET_<wbr>LINE_<wbr>CODING</code></td>
+</tr>
+<tr class="even">
+<td>Порт есть, в окне пусто</td>
+<td>Открыт порт ST-LINK, а не USB. Или программа не включает DTR: в C# нужно <code class="c-l">Dtr<wbr>Enable = true</code></td>
+</tr>
+<tr class="odd">
+<td>Дошла первая буква, остальные нет</td>
+<td>В <code class="c-l">CDC_<wbr>Receive_<wbr>FS</code> нет <code class="c-l">USBD_<wbr>CDC_<wbr>Receive<wbr>Packet</code></td>
+</tr>
+<tr class="even">
+<td>После прошивки PuTTY сообщает об ошибке</td>
+<td>Порт пропадал вместе с платой. Правая кнопка на заголовке окна, Restart Session</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p>В Windows 10 и 11 драйвер уже есть. В Linux порт называется <code>/dev/ttyACM0</code>.</p>
+
+
+</section>
+<section class="sec" id="usb-na-svoey-plate"><h2>USB на своей плате</h2>
+
+
+<ul>
+<li>F401, F411 и F446 нужен кварц. G4, G0B1 и H743 обходятся своим генератором HSI48.</li>
+<li>У F103 поставьте резистор 1,5 кОм от D+ к 3,3 В. У остальных он внутри.</li>
+<li>У гнезда Type-⁠C два резистора 5,1 кОм: <a href="connectors.html">рисунок</a>.</li>
+<li>У самого гнезда поставьте защиту от статики, USBLC6-2SC6.</li>
+<li>Пока компьютер не настроил плату, берите не больше 100 мА, потом до 500.</li>
+<li>Есть своё питание: дайте чипу видеть 5 В кабеля через делитель на PA9 и включите Activate_VBUS.</li>
+</ul>
+
+
+<p>Подробно: <a href="../m10/13.html">USB: плата становится COM-портом</a>, <a href="schematics.html">Готовые схемы</a>.</p>
+
+
+</section></article></main><aside class="toc" aria-label="Содержание"><p>На странице</p><ol><li class="l1"><a href="#podgotovka">Подготовка</a></li><li class="l2"><a href="#provoda-na-nucleo-f446re">Провода на NUCLEO-F446RE</a></li><li class="l2"><a href="#nastroyka-v-cubemx">Настройка в CubeMX</a></li><li class="l1"><a href="#otpravit">Отправить</a></li><li class="l2"><a href="#odna-stroka-raz-v-sekundu">Одна строка раз в секунду</a></li><li class="l2"><a href="#ochered-nichego-ne-teryaetsya">Очередь: ничего не теряется</a></li><li class="l2"><a href="#printf-v-port-usb">printf в порт USB</a></li><li class="l2"><a href="#dozhdatsya-poka-otkroyut-port">Дождаться, пока откроют порт</a></li><li class="l1"><a href="#prinyat">Принять</a></li><li class="l2"><a href="#komandy-s-klaviatury">Команды с клавиатуры</a></li><li class="l1"><a href="#port-ne-poyavilsya">Порт не появился</a></li><li class="l1"><a href="#usb-na-svoey-plate">USB на своей плате</a></li></ol></aside></div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Что найти?" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?ca9dec33"></script>
+<script src="../assets/recall.js?ca9dec33"></script>
+<script src="../assets/nav.js?ca9dec33"></script>
+</body>
+</html>

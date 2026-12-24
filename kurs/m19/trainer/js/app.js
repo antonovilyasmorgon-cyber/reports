@@ -25,10 +25,12 @@
     $('#wipe').onclick = e => { const b = e.target; if (!b.dataset.s) { b.dataset.s = 1; b.textContent = 'Точно стереть слова и результаты? Нажмите ещё раз'; return; } Object.keys(localStorage).filter(k => k.startsWith('kurs:t19:')).forEach(k => localStorage.removeItem(k)); home(); };
   }
 
+  // готовые файлы к уроку: в папке files, у тренажёра одним файлом – рядом с ним
+  const FILES = { 14: ['phone_stand_step.zip', 'Четыре готовые детали подставки, формат STEP, архив 37 КБ. Распакуйте его и откройте каждую деталь в SOLIDWORKS: File, Open.'] };
   function lesson(n) {
     const l = LSN.find(x => x.n === n && x.a); if (!l) return home(); title(l.t); here.textContent = 'Урок 19.' + n; const nx = LSN.find(x => x.n === n + 1 && x.a), first = l.a.findIndex((a, i) => !res(n + '/' + (i + 1)));
     main.innerHTML = `<div class="hero2"><div><h1>${esc(l.t)}</h1><p>${esc(l.d)}. Идите по порядку: каждое задание опирается на предыдущее. За один раз хватит двух или трёх.</p></div><a class="tb site" href="../${n}.html">Открыть урок 19.${n}</a></div>
-      <ol class="tk">${l.a.map((a, i) => { const k = KIND[a.k] || KIND.choice, r = res(n + '/' + (i + 1)); return `<li><a href="#${n}/${i + 1}" ${i === first ? 'class="cur"' : ''}>${icon(k[0])}<b>${esc(a.t || k[1])}</b><small>${a.t && a.t !== k[1] ? k[1] + ', ' : ''}${k[2](a.c)}</small><span class="m">${r ? `<b>${r.ok} из ${r.n}</b>${r.lv ? '<br>уровень ' + r.lv : ''}` : i === first ? 'начните здесь' : ''}</span></a></li>`; }).join('')}</ol>
+      <ol class="tk">${l.a.map((a, i) => { const k = KIND[a.k] || KIND.choice, r = res(n + '/' + (i + 1)); return `<li><a href="#${n}/${i + 1}" ${i === first ? 'class="cur"' : ''}>${icon(k[0])}<b>${esc(a.t || k[1])}</b><small>${a.t && a.t !== k[1] ? k[1] + ', ' : ''}${k[2](a.c)}</small><span class="m">${r ? `<b>${r.ok} из ${r.n}</b>${r.lv ? '<br>уровень ' + r.lv : ''}` : i === first ? 'начните здесь' : ''}</span></a></li>`; }).join('')}</ol>${FILES[n] ? `<p class="fls"><a class="tb" href="${window.ONE19 ? '' : 'files/'}${FILES[n][0]}" download>${icon('folder')}Файлы урока</a><span>${FILES[n][1]}</span></p>` : ''}
       <div class="nx" style="margin-top:22px">${nx ? `<a class="tb" href="#${nx.n}">Следующий урок: 19.${nx.n}</a>` : ''}<a class="tb" href="#">Все уроки</a></div>`;
   }
 
@@ -44,7 +46,7 @@
     main.innerHTML = `<div class="hd"><h1>${esc(a.t || q[1])}${a.en ? ` <span lang="en">${esc(a.en)}</span>` : ''}</h1><a class="tb sm" href="#${n}">Задание ${k} из ${l.a.length}</a></div><div class="play"></div>`; window.scrollTo(0, 0);
     T.players[a.k]($('.play', main), a, me).catch(e => { console.error(e); main.append(html(`<p class="fbk no">Не получилось открыть задание: ${esc(e.message)}. Обновите страницу.</p>`)); });
   }
-  const meshes = L => Promise.all([...new Set(L.map(id => WRD[id] && WRD[id].p.startsWith('3:') && WMESH[WRD[id].p.slice(2).split('@')[0]]).filter(Boolean).concat(L.some(id => WRD[id].p.startsWith('3:') && SC[WRD[id].p.slice(2).split('@')[0]]) ? [] : []))].map(m => T.load('data/' + m + '.js')));
+  const meshes = L => Promise.all([...new Set(L.map(id => WRD[id] && WRD[id].p.startsWith('3:') && WMESH[WRD[id].p.slice(2).split('@')[0]]).filter(Boolean).flatMap(x => x.split(',')))].map(m => T.load('data/' + m + '.js')));
 
   async function review() {
     title('Повторение'); here.textContent = 'Повторение'; const me = ctx = { key: 'review' }; const C = T.cards.all(); let L = T.cards.due().filter(k => WRD[k]).slice(0, 20), early = false;

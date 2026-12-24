@@ -143,10 +143,10 @@
       lv = l ? l[1] : ''; tag = t ? t[1] : ''; return true;
     }
     function apply(write) {
-      var ws = K.norm(q.value).split(/\s+/).filter(Boolean).map(K.stem), n = 0;
+      var ws = K.terms(q.value, function () { apply(); }), n = 0;
       rows.forEach(function (r, i) {
         var ok = (!lv || r.dataset.lv === lv) && (!tag || (' ' + r.dataset.t + ' ').indexOf(' ' + tag + ' ') >= 0) && (!nb.checked || r.dataset.nb !== undefined) &&
-          (!nd.checked || !done[r.dataset.l]) && ws.every(function (w) { return text[i].indexOf(w) >= 0; });
+          (!nd.checked || !done[r.dataset.l]) && K.has(text[i], ws);
         r.hidden = !ok; if (ok) n += +r.dataset.w || 1;
       });
       secs.forEach(function (s) { s.hidden = !$('[data-lv]:not([hidden])', s); });

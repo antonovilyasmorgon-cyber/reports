@@ -136,9 +136,9 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 /* список уроков */
 .ls{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .ls>li{border-bottom:1px solid var(--line)}
-.ls li>:not(.st,.bf){display:grid;grid-template-columns:calc(var(--n,4)*.5625rem + 14px) 1fr;gap:3px 12px;align-items:baseline;padding:13px 8px;color:var(--ink);text-decoration:none}
-.ls a:hover{background:var(--card)}
-.ls a:hover b{color:var(--lnk);text-decoration:underline}
+.ls>li>:not(.st,.bf){display:grid;grid-template-columns:calc(var(--n,4)*.5625rem + 14px) 1fr;gap:3px 12px;align-items:baseline;padding:13px 8px;color:var(--ink);text-decoration:none}
+.ls>li>a:hover{background:var(--card)}
+.ls>li>a:hover b{color:var(--lnk);text-decoration:underline}
 .ls .n{font:600 .9375rem var(--mono);color:var(--cu);white-space:nowrap}
 .ls b{font-weight:600;font-size:1.125rem;line-height:1.35}
 .ls small{display:block;color:var(--mut);font-size:1rem;line-height:1.45;margin-top:1px}
@@ -170,11 +170,11 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .blk>p{margin:8px 0 14px;max-width:46rem;color:var(--mut)}.blk>.aft{margin:12px 0 0;color:var(--ink)}
 .ls small i{display:block;font-style:normal;font-size:.96875rem}
 .side-r{margin-top:72px}.side-r>h2{font-size:2.125rem}
-.side-r details{border-top:1px solid var(--line);scroll-margin-top:0}.side-r details:last-child{border-bottom:1px solid var(--line)}
-.side-r summary{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:14px 8px;cursor:pointer;font-size:1.1875rem}
-.side-r summary b{font-weight:600}.side-r summary:hover b{color:var(--lnk);text-decoration:underline}
-.side-r summary b:before{content:"+";display:inline-block;width:1.2em;color:var(--cu);font-family:var(--f)}.side-r [open] summary b:before{content:"−"}
-.side-r details>p{margin:0 8px 14px;max-width:46rem;color:var(--mut)}.side-r details .ls{margin-bottom:18px}
+.side-r>details{border-top:1px solid var(--line);scroll-margin-top:0}.side-r>details:last-child{border-bottom:1px solid var(--line)}
+.side-r>details>summary{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:14px 8px;cursor:pointer;font-size:1.1875rem}
+.side-r>details>summary b{font-weight:600;padding-left:1.2em;text-indent:-1.2em}.side-r>details>summary:hover b{color:var(--lnk);text-decoration:underline}
+.side-r>details>summary b:before{content:"+";display:inline-block;width:1.2em;color:var(--cu);font-family:var(--f)}.side-r>details[open]>summary b:before{content:"−"}
+.side-r>details>p{margin:0 8px 14px;max-width:46rem;color:var(--mut)}.side-r details .ls{margin-bottom:18px}
 .nb .rn{grid-column:1/-1;border-color:var(--pad)}
 .lay.two-col{grid-template-columns:minmax(0,1fr) 260px;max-width:1120px}
 
@@ -269,13 +269,19 @@ background:linear-gradient(90deg,var(--card) 40%,transparent) 0 0/44px 100% no-r
 linear-gradient(90deg,#0004,transparent) 0 0/14px 100% no-repeat scroll,linear-gradient(270deg,#0004,transparent) 100% 0/14px 100% no-repeat scroll,var(--card)}
 .swh{display:flex;align-items:center;gap:7px;margin:0 0 7px!important;font:500 .96875rem/1.35 var(--f);color:var(--mut)}.swh svg{width:18px;height:18px}
 table{border-collapse:collapse;width:100%;font-size:1.03125rem;line-height:1.47}
-th,td{text-align:left;vertical-align:top;padding:10px 14px}thead th,tbody:first-child>tr:first-child>td{min-width:84px}table .thin{min-width:0!important}td.nw,.cw{white-space:nowrap}.cl{overflow-wrap:break-word}@media (max-width:640px){td.nw-l{white-space:normal}}
+th,td{text-align:left;vertical-align:top;padding:10px 14px}thead th,tbody:first-child>tr:first-child>td{min-width:84px}table .thin{min-width:0!important}td.nw,.cw{white-space:nowrap}.c-l{overflow-wrap:break-word}@media (max-width:640px){td.nw-l{white-space:normal}}
 th{background:var(--mask2);font-weight:650}
 td{border-top:1px solid var(--line)}td img{height:auto}
 tbody tr:first-child td{border-top:0}
 td p:last-child,td ul{margin:0}
 .tw.fix td:first-child,.tw.fix th:first-child{position:sticky;left:0;z-index:1;box-shadow:1px 0 0 var(--line),7px 0 9px -8px #0008}
 .tw.fix td:first-child{background:var(--card)}
+/* таблица, которой не хватило чуть-чуть ширины (site.js, wide) */
+.tight table{font-size:.9375rem;line-height:1.42}.tight th,.tight td{padding:8px 6px}.tight th{hyphens:auto}.tight thead th,.tight tbody:first-child>tr:first-child>td{min-width:58px}
+/* отметки на телефоне и копия в файле (keep.js, страница «Повторение») */
+.kp-b{display:flex;flex-wrap:wrap;gap:10px}.kp [hidden]{display:none}.kp-s:empty{display:none}.kp-c svg{display:block;width:100%;max-width:100%;height:auto;border-radius:10px}.kp-i{margin:20px 0;padding:16px 20px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card)}.kp-i>p:first-child{margin-top:0}.kp-i>p:last-child{margin-bottom:0}.kp-r{color:var(--mut)}.kp-r button{padding:0;border:0;background:none;color:var(--lnk);text-decoration:underline;text-underline-offset:3px;font-size:inherit}
+/* список покупок: в первом столбце название и слова для поиска, им нужно место */
+@media(min-width:641px){.shop td:first-child{min-width:206px}}
 /* врезки */
 .co,.answer{margin:24px 0;padding:17px 20px;border-radius:8px;background:var(--gry2);--c:var(--mut)}
 .co-t{font-weight:700;font-size:1.125rem;color:var(--c);margin-bottom:6px!important;line-height:1.35}
@@ -297,7 +303,7 @@ td p:last-child,td ul{margin:0}
 .q-t{margin:0 0 12px!important;font-weight:600;font-size:1.15625rem}
 .gap{display:inline-block;min-width:3em;border-bottom:2px solid var(--pad);line-height:1.1}
 .gap.on{display:inline;border-color:var(--ok);color:var(--ok)}
-.q-o{display:flex;flex-wrap:wrap;gap:10px}.q-o.wide{flex-direction:column}
+.q-o{display:flex;flex-wrap:wrap;gap:10px}.q-o button{overflow-wrap:anywhere}.q-o.wide{flex-direction:column}
 .q button:not(.copy),.qz-s button,.say-b button{min-height:46px;padding:9px 18px;border:1.5px solid var(--edge);border-radius:9px;background:var(--card);color:var(--ink);font-size:1.0625rem;line-height:1.35;text-align:left}
 .q button:not(.copy):hover,.qz-s button:hover,.say-b button:hover{border-color:var(--mask);background:var(--mask2)}
 .q button[aria-pressed=true]{border-color:var(--mask);box-shadow:inset 0 0 0 1px var(--mask)}
@@ -318,7 +324,7 @@ td p:last-child,td ul{margin:0}
 .qa summary::-webkit-details-marker{display:none}.qa summary:hover{border-color:var(--mask);background:var(--mask2)}
 .qa>div{margin-top:12px;padding:12px 18px;border-left:4px solid var(--ok);border-radius:0 8px 8px 0;background:var(--ok2);color:var(--ink)}
 .qa>div>:last-child{margin-bottom:0}.qa p{margin-bottom:.6em}.qa code,.q-w code{background:var(--card)}
-.q-n{color:var(--ink)}
+.q-n{color:var(--ink)}.qa .q-p{padding-left:0!important}
 .q-ex{margin:0 0 14px;padding:12px 18px;border-left:4px solid var(--mask);border-radius:0 8px 8px 0;background:var(--mask2);max-width:var(--text)}
 .q-ex p{margin:0 0 .45em}.q-ex p:last-child{margin:0}.q-ex code{background:var(--card)}.q-ex .q-p{display:flex;flex-wrap:wrap;gap:4px 20px;padding:0!important}.q-ex .say{display:inline-block;padding:5px}
 .q-help{margin:0 0 16px!important;font-size:1.0625rem}.q-ck{margin-top:-18px;margin-bottom:36px}
@@ -356,7 +362,7 @@ td .say:after,.q .say:after,.q-ex .say:after,figcaption .say:after,.say-h i,.rec
 .say-h i{display:inline-block;width:.95em;height:.95em}
 /* неразрывный пробел держит значок у последнего слова: отдельно на новую строку он не уходит */
 td .say:after,.q .say:after,.q-ex .say:after,figcaption .say:after{content:"\a0";padding-left:.78em;margin-left:.2em}
-.rec{white-space:nowrap}.rec:before{content:"\a0";padding-left:.78em;margin-right:.3em}
+.rec{white-space:nowrap}@media (max-width:359px){.rec{white-space:normal;overflow-wrap:anywhere}}.rec:before{content:"\a0";padding-left:.78em;margin-right:.3em}
 .say:hover{background:var(--mask2)}.say.on{background:var(--lnk);color:var(--card);text-decoration-color:transparent}.say.on:after{background:var(--card)}.say.off{color:var(--mut)}
 td .say,figcaption .say{padding:5px 5px;margin:0 -5px;text-decoration:none}
 .toc-m+.say-h{margin-top:22px!important}.say-h{display:block;margin:0 0 14px!important;padding:10px 14px;border-radius:8px;background:var(--mask2);font:500 1rem/1.45 var(--f)}.say-h i{margin:0 .15em -.13em}.say-h u{text-decoration:underline dotted var(--lnk) 2px;text-underline-offset:4px}
@@ -414,7 +420,13 @@ input::placeholder{color:var(--mut);opacity:1}
 .f-ok{font-size:1.0625rem;color:var(--mut)}.f-ok b{color:var(--mask)}
 .cheat [hidden]{display:none}
 .task-list{list-style:none;padding-left:0}.task-list label{display:flex;gap:11px;align-items:baseline;padding:3px 0;cursor:pointer}.task-list input{flex:none;width:18px;height:18px;margin:0;translate:0 3px;accent-color:var(--mask)}.task-list label:has(:checked){color:var(--mut)}
-.hint{margin:14px 0 0;color:var(--mut)}
+.hint{margin:14px 0 0;color:var(--mut)}.shm{list-style:none;padding:0;margin:0 0 20px;columns:2 16rem;column-gap:32px}.brd .shm li{break-inside:avoid;margin:0;padding:0 0 10px}.shm b{display:block;color:var(--ink)}.brd h4{margin:22px 0 10px;color:var(--cu)}
+/* «Что нового»: строка на главной и страница */
+.fresh{display:block;width:fit-content;margin:14px 0 0;padding:10px 0;color:var(--mut);text-underline-offset:4px}.fresh:hover{color:var(--lnk)}
+.fresh.on:before{content:"";display:inline-block;width:9px;height:9px;margin-right:10px;border-radius:50%;background:var(--cu)}
+.freshp section{margin-top:46px}.freshp h3{margin:26px 0 10px}.freshp .dir-m{border-bottom:1px solid var(--line)}.freshp .dir-m .ls{margin:0 0 18px}
+.fresh-c{margin:0 0 18px;padding-left:1.2em}.fresh-c li{margin:8px 0}.fresh-c small{display:block;color:var(--mut);font-size:.9375rem}
+.vnote{margin:10px 0 16px;padding:6px 0 6px 14px;border-left:3px solid var(--edge);color:var(--mut);font-size:.96875rem}
 
 /* авторы картинок */
 .credits h2{font-size:1.5625rem;margin:48px 0 12px}.credits p{max-width:46rem}.credits small{color:var(--mut);font-size:.9375rem}
@@ -454,19 +466,19 @@ article{padding-top:20px;font-size:1.125rem}.pass div{grid-template-columns:1fr;
 .chip{display:block;margin-top:26px;border-left:16px solid var(--ic)}.ic{display:none}
 .pins,.pins.r{flex-direction:column;padding:0}.pins a,.pins.l a{flex-direction:row;text-align:left;min-height:56px}.pins .pad{width:22px}.pins.l .pad{border-radius:0 3px 3px 0}
 .pins a:hover .pad{width:28px}
-.ls li>:not(.st,.bf){grid-template-columns:calc(var(--n,4)*.5625rem + 6px) 1fr;padding:13px 0}
+.ls>li>:not(.st,.bf){grid-template-columns:calc(var(--n,4)*.5625rem + 6px) 1fr;padding:13px 0}
 .st{padding:0 0 14px calc(var(--n,4)*.5625rem + 18px)}
 .mh{gap:16px}.pin{font-size:1.25rem;padding:12px 9px}
 .nb{grid-template-columns:1fr}.nb .next{grid-column:1}
 .top nav a[href$="levels.html"]{display:none}
-.credits th,.credits td{min-width:0;padding:8px 9px;overflow-wrap:anywhere}.credits table{table-layout:fixed;font-size:.96875rem}.credits td:first-child{width:auto}
+.credits td:first-child{width:auto}
 .home h2,.lev>h2,.side-r>h2,.levels h2{font-size:1.6875rem}.blk h3{font-size:1.3125rem}
 .rd>div{width:min(318px,calc(100vw - 32px))}
 .crumb{position:relative;padding-right:62px;min-height:34px;gap:2px 14px}.rd{position:absolute;right:0;top:0}
 article h2{font-size:1.625rem;margin-top:48px}article h2.part{font-size:1.875rem}article h3{font-size:1.3125rem;margin-top:34px}article h4{font-size:1.15625rem}
 .co{padding:15px 16px}.pass{padding:4px 15px}
-.qz>ol{padding:0 14px}.q{padding:15px 0 17px}.q:before{top:16px;line-height:1.734375rem}.q-t{padding-left:27px}.q-p{padding-left:27px}.q-o:not(.wide) button{flex:1 1 auto;text-align:center}.qz-s button{margin-left:0}.qr{padding:15px 16px}.qr li{font-size:1.1875rem}.qa>div{padding:11px 14px}
-table{font-size:1rem}th,td{padding:9px 11px}td{hyphens:auto}
+.qz>ol{padding:0 14px}.q{padding:15px 0 17px}.q:before{top:16px;line-height:1.734375rem}.q-t,.q-p,.qz[data-t=self]>ol>.q{padding-left:27px}.qz[data-t=self] .q-p{padding-left:0}.ipa{white-space:normal}.q-o:not(.wide) button{flex:1 1 auto;text-align:center}.qz-s button{margin-left:0}.qr{padding:15px 16px}.qr li{font-size:1.1875rem}.qa>div{padding:11px 14px}
+table{font-size:1rem}th,td{padding:9px 8px}thead th,tbody:first-child>tr:first-child>td{min-width:72px}td{hyphens:auto}
 pre{padding:13px 14px}pre code{font-size:.875rem}}
 /* таблицы с длинным текстом на телефоне: строка становится карточкой (tables.py ставит классы и имена столбцов) */
 @media screen and (max-width:640px){
@@ -474,7 +486,7 @@ pre{padding:13px 14px}pre code{font-size:.875rem}}
 :is(.tcs,.voc)>table>thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 :is(.tcs,.voc)>table,:is(.tcs,.voc) tbody{display:block}
 :is(.tcs,.voc) tr{display:block;padding:13px 14px 14px}:is(.tcs,.voc) tr+tr{border-top:1px solid var(--edge)}
-:is(.tcs,.voc) td{display:block;min-width:0;padding:0;border:0;overflow-wrap:break-word}
+:is(.tcs,.voc) td.nw{white-space:normal}:is(.tcs,.voc) td{display:block;min-width:0;padding:0;border:0;overflow-wrap:break-word}
 .tcs td+td{margin-top:5px}.tcs td:first-child{font-weight:600}
 .tcs td+td:before{content:var(--h);color:var(--mut)}
 .tcs td:nth-child(2){--h:var(--h2)}.tcs td:nth-child(3){--h:var(--h3)}.tcs td:nth-child(4){--h:var(--h4)}.tcs td:nth-child(5){--h:var(--h5)}.tcs td:nth-child(6){--h:var(--h6)}
@@ -558,10 +570,17 @@ pre{padding:13px 14px}pre code{font-size:.875rem}}
 @media(max-width:860px){.fin{grid-template-columns:1fr}}
 @media(max-width:359px){.hero h1{font-size:1.75rem}}
 .sd-w{color:var(--mut);padding:12px 4px;margin:0}
+.sd-q{display:flex;flex-wrap:wrap;gap:8px;padding:2px 14px 16px}.sd-q button{min-height:44px;padding:7px 16px;border:1.5px solid var(--edge);border-radius:999px;background:var(--card);color:var(--ink);font-size:1rem;line-height:1.25;text-align:left}.sd-q button:hover{border-color:var(--mask);background:var(--mask2)}
 /* Код за краем экрана браузер не раскладывает, пока до него не долистали. Высота блока известна заранее: число строк --n × 1,5rem и поля.
    Поля стоят у code, а не у pre: Firefox считает их у pre иначе, и страница прыгала бы при листании */
 pre{padding:0;content-visibility:auto;contain-intrinsic-height:calc(var(--n,8)*1.5rem + 28px)}
 pre code{display:block;width:max-content;min-width:100%;padding:14px 16px;line-height:1.5rem}
 @media(max-width:860px){pre{padding:0;contain-intrinsic-height:calc(var(--n,8)*1.5rem + 26px)}pre code{padding:13px 14px}}
 :root[data-code=wrap] pre{content-visibility:visible}:root[data-code=wrap] pre code{width:auto}
+/* команда терминала длиннее экрана переносится, а не прячется за краем */
+.cheat .term pre{content-visibility:visible;white-space:pre-wrap}.cheat .term pre code{width:auto;overflow-wrap:anywhere}
+.cheat .tl{display:block;padding-left:2ch;text-indent:-2ch}
+.cheat .toc-m{margin:0 0 26px}
+/* ноутбук 1280 px (Full HD с масштабом 150 %): столбцы по краям чуть уже, и строка кода в 70 знаков помещается */
+@media (min-width:1181px) and (max-width:1365px){.lay:has(>main>.cheat){grid-template-columns:232px minmax(0,1fr) 196px;gap:28px}}
 @media print{pre{content-visibility:visible}pre code{width:auto}}

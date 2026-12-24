@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12.39 Виртуальная машина, снимок и SSH: второй компьютер для опытов и старых программ · KURS</title><meta name="description" content="Поставить Linux внутри Windows, ничего в Windows не меняя. Сломать его и вернуть за минуту. Входить в него по ключу. Сохранить среду сборки так, чтобы через годы получить ту же прошивку до байта">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="12.39 Виртуальная машина, снимок и SSH: второй компьютер для опытов и старых программ"><meta property="og:description" content="Поставить Linux внутри Windows, ничего в Windows не меняя. Сломать его и вернуть за минуту. Входить в него по ключу. Сохранить среду сборки так, чтобы через годы получить ту же прошивку до байта"><meta property="og:url" content="https://antiplagiat.com.by/kurs/m12/39.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg?ca9dec33" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?ca9dec33">
+<link rel="stylesheet" href="../assets/nav.css?ca9dec33">
+<link rel="stylesheet" href="../assets/web.css?ca9dec33">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="12.39 Виртуальная машина, снимок и SSH: второй компьютер для опытов и старых программ">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html" aria-label="KURS, главная"><i></i>KURS</a>
+<a class="mb" href="../levels.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg><span class="mb-d">Уроки</span><span class="mb-p">Меню</span><svg class="mb-v" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></a>
+<nav aria-label="Разделы сайта"><a href="../road.html">Дорожная карта</a><a href="../projects.html">Проекты</a><a href="../cheats/index.html">Шпаргалки</a><a href="../repeat.html">Повторение</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search aria-label="Поиск по курсу"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля" style="--n:5"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">12 Инженерная практика</a><p>Уровень 1: основы</p><ol><li data-l="m12/1.html"><a href="../m12/1.html"><span>12.1</span>Законы цепи: Ом, Кирхгоф, мощность, эквивалентный источник</a></li><li data-l="m12/2.html"><a href="../m12/2.html"><span>12.2</span>Транзистор как ключ: реле, лента, нагрузка 12 В от ножки 3,3 В</a></li><li data-l="m12/3.html"><a href="../m12/3.html"><span>12.3</span>Моделирование схем: LTspice и ngspice</a></li><li data-l="m12/4.html"><a href="../m12/4.html"><span>12.4</span>Командная строка и основы Linux</a></li><li data-l="m12/5.html"><a href="../m12/5.html"><span>12.5</span>Python для инженера: чтение порта, графики, проверка прибора</a></li><li data-l="m12/6.html"><a href="../m12/6.html"><span>12.6</span>Стиль кода и модули: код, который можно читать через год</a></li><li data-l="m12/32.html"><a href="../m12/32.html"><span>12.32</span>Числа инженера: приставки, децибелы, двоичная и шестнадцатеричная запись</a></li><li data-l="m12/37.html"><a href="../m12/37.html"><span>12.37</span>Сети простыми словами: адрес, порт, имя, роутер</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m12/7.html"><a href="../m12/7.html"><span>12.7</span>Операционный усилитель: слабый сигнал для АЦП</a></li><li data-l="m12/8.html"><a href="../m12/8.html"><span>12.8</span>Питание, часть 1: бюджет тока, линейный стабилизатор и тепло</a></li><li data-l="m12/9.html"><a href="../m12/9.html"><span>12.9</span>Питание, часть 2: импульсный преобразователь</a></li><li data-l="m12/10.html"><a href="../m12/10.html"><span>12.10</span>Аккумуляторы: зарядка, защита, остаток заряда и время работы</a></li><li data-l="m12/11.html"><a href="../m12/11.html"><span>12.11</span>Управление: от «включил-выключил» до ПИД</a></li><li data-l="m12/12.html"><a href="../m12/12.html"><span>12.12</span>Силовая электроника: мост, драйвер, мотор и тепло</a></li><li data-l="m12/13.html"><a href="../m12/13.html"><span>12.13</span>Защита входов: статика, 24 В, перепутанные провода</a></li><li data-l="m12/14.html"><a href="../m12/14.html"><span>12.14</span>ЭМС: откуда помехи и как их убирать</a></li><li data-l="m12/15.html"><a href="../m12/15.html"><span>12.15</span>Архитектура прошивки: слои, события, ошибки</a></li><li data-l="m12/16.html"><a href="../m12/16.html"><span>12.16</span>Тесты прошивки на компьютере</a></li><li data-l="m12/17.html"><a href="../m12/17.html"><span>12.17</span>Программы, которые ищут ошибки в коде</a></li><li data-l="m12/23.html"><a href="../m12/23.html"><span>12.23</span>Выбор и закупка деталей</a></li><li class="soon"><div><span>12.26</span>Техническое задание, документы, работа в команде</div></li><li class="soon"><div><span>12.30</span>ИИ-помощники: как спрашивать и как проверять их код</div></li><li class="soon"><div><span>12.31</span>Собеседование и портфолио</div></li><li class="soon"><div><span>12.33</span>Провода, разъёмы, обжим, корпус</div></li><li class="soon"><div><span>12.34</span>Погрешность и калибровка: насколько верить числу на экране</div></li><li data-l="m12/35.html"><a href="../m12/35.html"><span>12.35</span>Свой протокол и программа для компьютера</a></li><li data-l="m12/39.html"><a href="../m12/39.html" aria-current="page"><span>12.39</span>Виртуальная машина, снимок и SSH: второй компьютер для опытов и старых программ</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m12/18.html"><a href="../m12/18.html"><span>12.18</span>CMake: прошивка и проверки одной командой, без IDE</a></li><li class="soon"><div><span>12.19</span>Обновление прошивки: подпись, откат, обрыв питания</div></li><li class="soon"><div><span>12.20</span>Безопасность устройства: угрозы, ключи, закон ЕС</div></li><li class="soon"><div><span>12.21</span>C++ на микроконтроллере: что брать и чего избегать</div></li><li class="soon"><div><span>12.22</span>Соседние области: Embedded Linux и ПЛИС</div></li><li class="soon"><div><span>12.24</span>Производство: от одной платы к серии, стенд проверки</div></li><li class="soon"><div><span>12.25</span>Стандарты и маркировка CE: что читать и в каком порядке</div></li><li class="soon"><div><span>12.27</span>Большой пример: прибор от задачи до серии</div></li><li data-l="m12/28.html"><a href="../m12/28.html"><span>12.28</span>Docker: одинаковая сборка прошивки на любом компьютере</a></li><li data-l="m12/36.html"><a href="../m12/36.html"><span>12.36</span>Сеть 230 В: что знать до того, как подключать</a></li><li data-l="m12/38.html"><a href="../m12/38.html"><span>12.38</span>Свой сервер для прибора: MQTT, база и график в контейнерах</a></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><div class="crumb"><a href="index.html">Инженерная практика</a><span>12.39</span><span class="lvt" title="Практика"><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span>уровень 2</span><span>чтение 50 мин</span><span>практика 4 ч</span><span class="nob">без платы</span><details class="rd"><summary aria-label="Аа: размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>Виртуальная машина, снимок и SSH: второй компьютер для опытов и старых программ</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Урок <a href="../m12/4.html">12.4</a> (терминал). Из урока <a href="../m12/37.html">12.37</a> пригодятся порт и проброс порта, коротко они повторены здесь</dd></div><div><dt>Что вы сможете сделать</dt><dd>Поставить Linux внутри Windows, ничего в Windows не меняя. Сломать его и вернуть за минуту. Входить в него по ключу. Сохранить среду сборки так, чтобы через годы получить ту же прошивку до байта</dd></div><div><dt>Что понадобится</dt><dd>Компьютер с Windows 10 или 11, от 8 ГБ памяти, 20 ГБ на диске, скачать около 3 ГБ. Плата не нужна. Если она есть, в разделе 11 на ней замигает светодиод</dd></div><div><dt>Практика</dt><dd>Около 4 часов, удобно за три вечера: разделы 1–⁠6 своя машина, 7–⁠9 вход по SSH и файлы, 10–⁠13 снимок, старая среда и задания</dd></div><div><dt>Что проверено</dt><dd>Ubuntu 26.04.1 поставлена в эмуляторе QEMU, там пройдены вход, ключ, файлы и сборка прошивки. В VirtualBox 7.2.24 проверены проброс порта, снимок, поломка и возврат, система там запускалась в упрощённом виде. Всё это на Linux, в Windows не запускали</dd></div></dl><div class="fls"><a class="bt" href="../files/kurs-12.39.zip" download>Скачать файлы урока</a><small>ZIP, 7 КБ</small><p>Внутри: <code>blink</code>, <code>slomat.sh</code>, <code>snimok.py</code>. <span>Распаковывайте архивы в одну общую папку, например KURS на диске D: внутри те же пути, что в уроках.</span></p></div></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-priboru-shest-let-a-sobrat-ego-negde">1. Прибору шесть лет, а собрать его негде</a></li><li class="l1"><a href="#2-kompyuter-vnutri-kompyutera">2. Компьютер внутри компьютера</a></li><li class="l1"><a href="#3-podoydet-li-vash-kompyuter">3. Подойдёт ли ваш компьютер</a></li><li class="l1"><a href="#4-sobiraem-kompyuter-iz-polzunkov">4. Собираем компьютер из ползунков</a></li><li class="l1"><a href="#5-stavim-linux">5. Ставим Linux</a></li><li class="l1"><a href="#6-pervyy-vhod-chto-eto-za-kompyuter">6. Первый вход: что это за компьютер</a></li><li class="l1"><a href="#7-ssh-voyti-iz-svoego-terminala">7. SSH: войти из своего терминала</a></li><li class="l1"><a href="#8-klyuch-vmesto-parolya">8. Ключ вместо пароля</a></li><li class="l1"><a href="#9-fayly-tuda-i-obratno">9. Файлы туда и обратно</a></li><li class="l1"><a href="#10-snimok-slomat-i-vernut">10. Снимок: сломать и вернуть</a></li><li class="l2"><a href="#kak-eto-sdelano-tak-bystro">Как это сделано так быстро</a></li><li class="l1"><a href="#11-sreda-kotoraya-ne-stareet">11. Среда, которая не стареет</a></li><li class="l2"><a href="#esli-staraya-sreda-zhivet-tolko-v-windows">Если старая среда живёт только в Windows</a></li><li class="l1"><a href="#12-mashina-wsl-ili-konteyner">12. Машина, WSL или контейнер</a></li><li class="l1"><a href="#13-zadaniya">13. Задания</a></li><li class="l1"><a href="#14-chastye-oshibki">14. Частые ошибки</a></li><li class="l1"><a href="#15-proverte-sebya">15. Проверьте себя</a></li><li class="l1"><a href="#16-na-chem-ostanovilis">16. На чём остановились</a></li><li class="l1"><a href="#17-spravochnik-pri-pervom-chtenii-propustite">17. Справочник: при первом чтении пропустите</a></li><li class="l2"><a href="#vidy-seti">Виды сети</a></li><li class="l2"><a href="#komandy-bez-okna">Команды без окна</a></li><li class="l2"><a href="#programmator-vnutri-mashiny">Программатор внутри машины</a></li><li class="l2"><a href="#esli-set-molchit-vhod-po-trem-provodam">Если сеть молчит: вход по трём проводам</a></li><li class="l2"><a href="#dopolneniya-gostevoy-os">Дополнения гостевой ОС</a></li><li class="l2"><a href="#extension-pack">Extension Pack</a></li><li class="l1"><a href="#18-istochniki">18. Источники</a></li></ol></details>
+<aside class="co co-check rep"><details open><summary class="co-t">Вспомните</summary><p>Три вопроса из прошлых уроков. Отвечайте по памяти, не подглядывая. Ошибка тоже поможет запомнить. <a href="../study.html#why">Зачем это нужно</a></p><div class="qz" data-q="rep-12.39" data-v="283d9b" data-t="test"><ol><li class="q" data-h="c88f24" data-id="12.35-a" data-a="[&quot;1000&quot;]" data-show="1000"><p class="q-t">Прибор прислал число двумя байтами: E8 03, младший байт первым. Сколько это?</p><form class="q-f"><input type="text" aria-label="Ваш ответ" placeholder="Ваш ответ" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button>Проверить</button></form><p class="q-w" hidden><b></b> Старший байт 03, младший E8, вместе 0x03E8. Это 3 · 256 + 232 = 1000. <span class="q-if">Перечитайте: <a href="../m12/35.html#4-kak-chislo-stanovitsya-baytami">урок 12.35, раздел «Как число становится байтами»</a>.</span></p></li><li class="q" data-h="731e8f" data-id="12.17-b"><p class="q-t">Почему предупреждений в проекте должно быть ноль, а не просто мало?</p><details class="qa"><summary>Показать ответ</summary><div><p>Иначе новое затеряется среди старых.</p><p class="q-n">Если всегда висит 37 старых предупреждений, 38-е никто не заметит. А оно может быть настоящей ошибкой. Подробнее: <a href="../m12/17.html#ispravit-a-ne-zatknut">урок 12.17, раздел «Исправить, а не заткнуть»</a>.</p></div></details></li><li class="q" data-h="1e022a" data-id="8.12-c" data-r="3"><p class="q-t">Летом термометр был точен, а в мороз −25 °C показал +231. Где искать ошибку?</p><div class="q-o wide" role="group" aria-label="Варианты ответа"><button type="button">В датчике: он боится холода</button><button type="button">В проводах: теряются биты</button><button type="button">В питании: батарейка замёрзла</button><button type="button">В типе: взяли <code>uint16_t</code></button></div><p class="q-w" hidden><b></b> Знак числа лежит в старшем бите. Тип без знака считает этот бит частью числа. Для температуры нужен <code>int16_t</code>. <span class="q-if">Перечитайте: <a href="../m08/12.html#otkuda-beretsya-minus">урок 8.12, раздел «Откуда берётся минус»</a>.</span></p></li></ol></div></details></aside><details class="bf bf-l"><summary>Коротко: главное в этом уроке</summary><ul><li>Беда: старый проект собирается только старой средой, а чужое и новое страшно пробовать на своём Windows. Выход: виртуальная машина, второй компьютер внутри вашего.</li><li>Машина видит только свой файл диска. Что бы вы в ней ни стёрли, Windows этого не заметит.</li><li>Перед опасным шагом делают снимок, возврат занимает минуту. Файлы, появившиеся после снимка, при возврате пропадают, а копию снимок не заменяет.</li><li>Входят по SSH: проброс порта 2222 на 22 и ключ вместо пароля. Файл <code>.pub</code> кладут на машину, второй файл не отдают никому.</li><li>Рядом с выпуском прошивки хранят паспорт среды и контрольную сумму. Тогда через годы видно, что прошивка вышла та же до байта.</li></ul><p class="bf-c">Шпаргалки: <a href="../cheats/ssh-putty.html#ssh">SSH</a>, <a href="../cheats/linux.html#set">Linux и bash: Сеть</a>, <a href="../cheats/windows-terminal.html#linux-vnutri-windows-wsl">Терминал Windows: Linux внутри Windows (WSL)</a></p><p class="tgs"><a class="tg" href="../tech/set.html">Сеть</a><a class="tg" href="../tech/linux.html">Linux</a><a class="tg" href="../tech/sborka.html">Сборка</a></p></details><h2 id="1-priboru-shest-let-a-sobrat-ego-negde"><span id="b-s1"></span>1. Прибору шесть лет, а собрать его негде<a aria-label="Ссылка на раздел" class="hl" href="#1-priboru-shest-let-a-sobrat-ego-negde">#</a></h2>
+<p>К вам принесли прибор 2020 года. Нужно поменять в прошивке одно число. Проект собирается только старой средой, у вас давно новая, и вместе они не живут. Ставить старую на рабочий компьютер страшно: вдруг сломается то, чем вы пользуетесь каждый день.</p>
+<p>Бывает и проще. Хочется попробовать Linux или свой сервер, а экспериментировать на своём Windows жалко.</p>
+<p>В обоих случаях нужен второй компьютер, который не страшно испортить.</p>
+<h2 id="2-kompyuter-vnutri-kompyutera"><span id="b-s2"></span>2. Компьютер внутри компьютера<a aria-label="Ссылка на раздел" class="hl" href="#2-kompyuter-vnutri-kompyutera">#</a></h2>
+<p>Покупать его не придётся. Программа VirtualBox изображает железо: процессор, память, диск, сетевую карту. На это железо ставят обычный Linux, и он не знает, что настоящего компьютера под ним нет. Это и есть <strong>виртуальная машина</strong>, дальше просто машина.</p>
+<ul><li>
+<strong>Опыты без страха.</strong> Что бы вы ни стёрли внутри, Windows этого не заметит.
+</li><li>
+<strong>Снимок.</strong> Машину можно запомнить целиком и вернуть в это состояние за минуту.
+</li><li>
+<strong>Среда, которая не стареет.</strong> Система, компилятор и проект лежат вместе и откроются через много лет такими же.
+</li></ul>
+<p>Сидеть в окне машины неудобно: туда не вставить текст из буфера. Поэтому входить будем из своего терминала по <strong>SSH</strong>. Точно так же входят на сервер в другом городе и на Raspberry Pi без монитора.</p>
+<figure><img alt="К концу раздела 8 у вас будет так же: слева терминал Windows, справа окно машины, и это два разных компьютера" decoding="async" height="232" loading="lazy" src="../img/8ec03bb3e59f36.webp" style="max-width:min(100%,725px)" width="924"/><figcaption><b>Рис. 12.39.1.</b> К концу раздела 8 у вас будет так же: слева терминал Windows, справа окно машины, и это два разных компьютера<br/>Источник: снимок программ урока</figcaption></figure>
+<p>Чтение займёт около часа. Остальное время уйдёт на установку и опыты.</p>
+<aside aria-label="Дополнительно: видео к разделу «2. Компьютер внутри компьютера #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=C8YkihDg30I" rel="noopener noreferrer" target="_blank" title="YouTube: ВИРТУАЛИЗАЦИЯ НА ПАЛЬЦАХ">Виртуализация на пальцах</a><small>весь ролик, 10 минут, на русском, канал Alek OS</small></li></ul></aside><h2 id="3-podoydet-li-vash-kompyuter"><span id="b-s3"></span>3. Подойдёт ли ваш компьютер<a aria-label="Ссылка на раздел" class="hl" href="#3-podoydet-li-vash-kompyuter">#</a></h2>
+<p>Нажмите Ctrl+Shift+Esc, откроется Диспетчер задач. Вам нужна вкладка «Производительность».</p>
+<p class="tcap"><b>Таблица 12.39.1.</b> Проверка за минуту</p>
+<div class="tw"><table><thead><tr><th>Что</th><th>Сколько нужно</th><th>Где смотреть</th></tr></thead><tbody><tr><td>Память</td><td>от 8 ГБ. Машина возьмёт 2 ГБ, пока работает</td><td>«Память», число справа вверху</td></tr><tr><td>Виртуализация</td><td>«Включено»</td><td>«ЦП», строка справа внизу</td></tr><tr><td>Место на диске</td><td class="nw">20 ГБ</td><td>«Этот компьютер» в Проводнике</td></tr></tbody></table></div>
+<p><strong>Виртуализация</strong> это помощь самого процессора. Он следит, чтобы машина не вылезла за свои границы, поэтому она работает почти в полную силу. Если написано «Отключено», её включают в настройках UEFI, до загрузки Windows. Путь туда: «Параметры», «Система», «Восстановление», «Особые варианты загрузки», «Перезагрузить сейчас», затем раздел об устранении неполадок, «Дополнительные параметры», «Параметры встроенного ПО UEFI» [1]. Дальше у каждого производителя своё меню. Ищите <code>Intel Virtualization Technology</code>, <code>VT-x</code> или <code class="cw">SVM Mode</code>.</p>
+<aside class="co co-note"><p class="co-t">К сведению. VirtualBox не единственный</p><p>Мы берём VirtualBox: он открыт, бесплатен и на работе, одинаков в Windows, Linux и macOS. Но знайте о нём вот что. В декабре 2026 года стало известно, что из команды ушли ведущие разработчики и правок почти нет. Oracle это не объясняет, а бывшие авторы думают продолжить программу под новым именем [2]. Версия 7.2.24 вышла 15 декабря, она работает и закрывает найденные дыры.</p>
+<p>Навыки не пропадут. В VMware Workstation Pro, теперь она тоже бесплатна для всех [9], и в Hyper-V из Windows Pro есть те же машины, снимки и проброс портов.</p></aside>
+<aside aria-label="Дополнительно: видео к разделу «3. Подойдёт ли ваш компьютер #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=nRFo2N3x3Xs" rel="noopener noreferrer" target="_blank" title="YouTube: Как ВКЛЮЧИТЬ ВИРТУАЛИЗАЦИЮ ПРОЦЕССОРА в BIOS | На примере UEFI BIOS | AMD Ryzen 7 | SVM Mode in BIOS">Как включить виртуализацию в BIOS</a><small>весь ролик, 8 минут, на русском, канал Yuran'ka</small><p>Сначала проверка в Диспетчере задач. Показано на одной плате с процессором AMD. У вас меню может называться иначе.</p></li></ul></aside><h2 id="4-sobiraem-kompyuter-iz-polzunkov"><span id="b-s4"></span>4. Собираем компьютер из ползунков<a aria-label="Ссылка на раздел" class="hl" href="#4-sobiraem-kompyuter-iz-polzunkov">#</a></h2>
+<p><strong>Шаг 1.</strong> Скачайте VirtualBox со страницы загрузок [3], строка «Windows hosts». Установите, соглашаясь со всем. Папку установки не меняйте: в чужой папке установщик придирается к правам и может отказаться [4]. Если он попросит Microsoft Visual C++ Redistributable, поставьте его с сайта Microsoft и запустите установку ещё раз.</p>
+<p><strong>Шаг 2.</strong> Скачайте Ubuntu Server 26.04 LTS [5], файл <code class="c-l">ubuntu-26.04.1-live-server-amd64<wbr>.iso</code>, 2,7 ГБ. Файл ISO это содержимое установочного диска.</p>
+<p><strong>Шаг 3.</strong> Проверьте, что он дошёл целиком. Откройте PowerShell в папке загрузок:</p>
+<div class="code"><div class="code-h"><span>PowerShell</span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code>&gt; (Get-FileHash .\ubuntu-26.04.1-live-server-amd64.iso).Hash
+CC8A95CDE20F6CED61A322420DE00F10CC3C90CED545DAA46CB9C1A117F1D927</code></pre></div>
+<p>Сравните сумму со строкой в файле <code>SHA256SUMS</code> на сайте Ubuntu, буквы там маленькие. Не совпала, значит файл скачался с ошибкой, и установка сломается где-нибудь посередине. Для версии 26.04.1 сумма должна быть именно такой.</p>
+<p><strong>Шаг 4.</strong> В VirtualBox нажмите «Создать» и заполните три раздела формы.</p>
+<p class="tcap"><b>Таблица 12.39.2.</b> Что вписать и почему. В английской версии те же поля названы словами в скобках</p>
+<div class="tw tcs" style='--h2:"Значение: ";--h3:"Почему: "'><table><thead><tr><th>Поле</th><th>Значение</th><th>Почему</th></tr></thead><tbody><tr><td>Имя ВМ (VM Name)</td><td><code class="cw">lab</code></td><td>Пишите латиницей: по этому имени машину зовут в командах</td></tr><tr><td>Папка ВМ (VM Folder)</td><td>например <code class="cw">D:\VM</code></td><td>Там ляжет файл диска. Выберите диск, где больше места</td></tr><tr><td>Образ ISO (ISO Image)</td><td>скачанный файл</td><td>С него пойдёт установка</td></tr><tr><td>Осуществить установку автоматически (Proceed with Unattended Installation)</td><td><strong>снять галочку</strong></td><td>Автомат не поставит сервер SSH, а он нам нужен</td></tr><tr><td>Основная память (Base Memory)</td><td class="nw">2048 МБ</td><td>Ubuntu Server хватает 1,5 ГБ [6]. Больше половины своей памяти не отдавайте</td></tr><tr><td>Число ЦПУ (Number of CPUs)</td><td>2</td><td>Не больше половины ядер, иначе станет тесно Windows [4]</td></tr><tr><td>Размер диска (Disk Size)</td><td class="nw">25 ГБ</td><td>Это предел. Сам файл растёт по мере заполнения</td></tr></tbody></table></div>
+<figure><img alt="А: имя и файл установки. Б: память и процессор. В: диск" decoding="async" height="697" loading="lazy" src="../img/e1dff0fa13a22e.webp" style="max-width:min(100%,566px)" width="686"/><figcaption><b>Рис. 12.39.2.</b> А: имя и файл установки. Б: память и процессор. В: диск<br/>Источник: VirtualBox 7.2.24, снимок автора</figcaption></figure>
+<p>В поле «Версия ОС» стоит Ubuntu 25.04: более новой программа не знает. Оставьте, на работу это не влияет. Нажмите «Готово». Машина появилась в списке, она выключена, и диск у неё пустой.</p>
+<aside aria-label="Дополнительно: видео к разделу «4. Собираем компьютер из ползунков #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=hPR9IBsDdwc&amp;t=20s" rel="noopener noreferrer" target="_blank" title="YouTube: Linux для начинающих / Урок #2 – Установка VirtualBox и Ubuntu">Ставим VirtualBox и создаём машину</a><small>0:20–⁠8:32, 8 минут, на русском, канал Гоша Дударь</small><p>Ролик 2021 года, окна могут немного отличаться.</p></li></ul></aside><h2 id="5-stavim-linux"><span id="b-s5"></span>5. Ставим Linux<a aria-label="Ссылка на раздел" class="hl" href="#5-stavim-linux">#</a></h2>
+<p>Нажмите «Запустить» (Start). Откроется окно, это экран машины. Через минуту в нём появится установщик. Мышь здесь не работает: по экрану ходят стрелками и клавишей Tab, пробел ставит галочку, Enter нажимает кнопку. Если окно забрало себе мышь и клавиатуру, их возвращает правый Ctrl.</p>
+<p class="tcap"><b>Таблица 12.39.3.</b> Экран за экраном</p>
+<div class="tw"><table><thead><tr><th>Заголовок экрана</th><th>Что сделать</th></tr></thead><tbody><tr><td>Willkommen! Bienvenue!</td><td>English. Тогда любое сообщение об ошибке находится поиском</td></tr><tr><td>Keyboard configuration</td><td>Done</td></tr><tr><td>Choose the type of installation</td><td>Ubuntu Server уже отмечен. Done</td></tr><tr><td>Network configuration</td><td>Подождите, пока появится адрес <code class="cw">10.0.2.15</code>. Done</td></tr><tr><td>Proxy configuration</td><td>Оставьте пустым. Done</td></tr><tr><td>Ubuntu archive mirror</td><td>Дождитесь, пока закончится проверка. Done. Без интернета установка тоже пройдёт</td></tr><tr><td>Guided storage configuration</td><td>Снимите галочку «Set up this disk as an LVM group», рис. 12.39.3, А. Done</td></tr><tr><td>Storage configuration</td><td>Done, в красном вопросе «Confirm destructive action» выберите Continue</td></tr><tr><td>Profile configuration</td><td>Имена как на рис. 12.39.3, Б. Пароль придумайте свой и запишите</td></tr><tr><td>Upgrade to Ubuntu Pro</td><td>Skip Ubuntu Pro setup for now, Continue</td></tr><tr><td>SSH configuration</td><td><strong>Поставьте галочку Install OpenSSH server</strong>, рис. 12.39.3, В. Done</td></tr><tr><td>Featured server snaps</td><td>Ничего не отмечайте. Done</td></tr></tbody></table></div>
+<figure><img alt="Три экрана, где легко ошибиться. А: снять LVM. Б: имена. В: включить SSH" decoding="async" height="677" loading="lazy" src="../img/4eb725df530f98.webp" style="max-width:min(100%,725px)" width="1094"/><figcaption><b>Рис. 12.39.3.</b> Три экрана, где легко ошибиться. А: снять LVM. Б: имена. В: включить SSH<br/>Источник: Ubuntu Server 26.04.1, снимок автора из QEMU. В VirtualBox диск называется VBOX_HARDDISK</figcaption></figure>
+<aside class="co co-tip"><p class="co-t">Совет. Данные пропадут, но не ваши</p><p>Перед установкой Ubuntu предупреждает: «This will result in the loss of data on the disks selected to be formatted». Речь о диске машины, то есть о новом пустом файле <code>lab.vdi</code>. Настоящих дисков вашего компьютера машина не видит, стереть их она не может.</p></aside>
+<p><strong>Зачем снимать LVM.</strong> С этой галочкой установщик отдаёт системе только часть диска: у нас вышло 11,5 ГБ из 25, остальное лежало без дела. Без неё система получает все 25 ГБ.</p>
+<p>Копирование идёт само, обычно 5–⁠15 минут (оценка автора, зависит от диска). Когда внизу появится «Reboot Now», нажмите Enter. На просьбу «Please remove the installation medium, then press ENTER» тоже нажмите Enter. Установочный диск VirtualBox вынет сам. Если после перезагрузки снова открылся установщик, выключите машину и уберите образ руками: «Настроить», «Носители», щёлкнуть по имени ISO, значок диска справа, «Изъять диск из виртуального привода».</p>
+<aside aria-label="Дополнительно: видео к разделу «5. Ставим Linux #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=hPR9IBsDdwc&amp;t=512s" rel="noopener noreferrer" target="_blank" title="YouTube: Linux для начинающих / Урок #2 – Установка VirtualBox и Ubuntu">Ставим Ubuntu, с возможными ошибками</a><small>8:32–⁠16:46, 8 минут, на русском, канал Гоша Дударь</small><p>Ролик 2021 года, окна могут немного отличаться.</p></li></ul></aside><h2 id="6-pervyy-vhod-chto-eto-za-kompyuter"><span id="b-s6"></span>6. Первый вход: что это за компьютер<a aria-label="Ссылка на раздел" class="hl" href="#6-pervyy-vhod-chto-eto-za-kompyuter">#</a></h2>
+<p>Когда загрузка закончится, в окне появится <code class="cw">lab login:</code>. В самый первый раз поверх него побегут десятки служебных строк: машина делает себе ключи. Подождите полминуты и нажмите Enter, приглашение вернётся.</p>
+<p>Введите <code>student</code>, Enter, потом пароль. Пока вы его набираете, на экране не появляется ничего, даже звёздочек. Так и задумано.</p>
+<p><strong>Что вы увидите?</strong> Машине достались 2048 МБ памяти и диск 25 ГБ, а у вашего компьютера, например, 16 ГБ и терабайт. Какие числа она назовёт?</p>
+<div class="code"><div class="code-h"><span>Окно машины lab. Часть строк пропущена</span><button class="copy" type="button">Копировать</button></div><pre style="--n:13" tabindex="0"><code>student@lab:~$ hostnamectl
+ Static hostname: lab
+  Virtualization: oracle
+Operating System: Ubuntu 26.04.1 LTS
+          Kernel: Linux 7.0.0-30-generic
+student@lab:~$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           1.6Gi       383Mi       1.0Gi       4.8Mi       398Mi       1.2Gi
+student@lab:~$ df -h /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        25G  6.8G   17G  30% /
+student@lab:~$ ip -br a
+enp0s3           UP             10.0.2.15/24 metric 100</code></pre></div>
+<p>Свои 2 ГБ и 25 ГБ, минус то, что Linux забрал на служебные нужды. Про остальное железо машина ничего не знает.</p>
+<figure><img alt="Программа, машина и контейнер на одном компьютере. Пунктиром обведено то, что внутри считает себя отдельным компьютером" decoding="async" height="817" loading="lazy" src="../img/018bdd71d8c4cb.webp" style="max-width:min(100%,702px)" width="1786"/><figcaption><b>Рис. 12.39.4.</b> Программа, машина и контейнер на одном компьютере. Пунктиром обведено то, что внутри считает себя отдельным компьютером<br/>Источник: рисунок автора</figcaption></figure>
+<p class="tcap"><b>Таблица 12.39.4.</b> Слова, которые встретятся в любом описании</p>
+<div class="tw"><table><thead><tr><th>Слово</th><th>Что значит</th></tr></thead><tbody><tr><td>Хост (host)</td><td>ваш настоящий компьютер с Windows</td></tr><tr><td>Гость (guest)</td><td>система внутри машины, у нас Ubuntu</td></tr><tr><td>Гипервизор</td><td>программа, которая делит железо между машинами, у нас VirtualBox</td></tr><tr><td>Ядро (kernel)</td><td>главная часть системы: раздаёт программам процессор, память и файлы. У машины оно своё</td></tr></tbody></table></div>
+<p><strong>Почему машина не портит Windows.</strong> Она видит только то, что ей показали. Её диск это обычный файл <code>lab.vdi</code> на вашем диске. Сотрите внутри хоть всё, пострадает содержимое этого файла.</p>
+<p>Посмотрите на него в Проводнике, папка <code>VirtualBox VMs\lab</code> лежит в вашем профиле. Внутри машина видит 25 ГБ, а файл сразу после установки занимает 3,5 ГБ. Он растёт по мере того, как система пишет на диск.</p>
+<p>Выключают машину так же бережно, как настоящий компьютер: <code class="cw">sudo poweroff</code>. Закроете окно крестиком, и VirtualBox спросит, что сделать. «Сохранить состояние» замораживает машину на полуслове, потом она продолжит с того же места. «Выключить машину» это выдернуть шнур из розетки.</p>
+<aside class="co co-tip"><p class="co-t">Совет. Здесь удобно прерваться</p><p>У вас есть второй компьютер с Linux, он включается, пускает вас и не трогает Windows. В следующий раз понадобится только он. Дальше уйдём из его окна в обычный терминал.</p></aside>
+<h2 id="7-ssh-voyti-iz-svoego-terminala"><span id="b-s7"></span>7. SSH: войти из своего терминала<a aria-label="Ссылка на раздел" class="hl" href="#7-ssh-voyti-iz-svoego-terminala">#</a></h2>
+<p>В окне машины нельзя вставить команду из буфера и пролистать вывод назад. А у сервера в другом городе или у компьютера размером с ладонь такого окна нет совсем. Поэтому в Linux входят по сети.</p>
+<figure id="p-3d5e869b"><img alt="Настоящий второй компьютер, Raspberry Pi. Ни монитора, ни клавиатуры, внутрь попадают по SSH" data-kind="jpg" decoding="async" height="1000" loading="lazy" src="../img/3d5e869b43d44c.webp" style="max-width:min(100%,385px)" width="1000"/><figcaption><b>Рис. 12.39.5.</b> Настоящий второй компьютер, Raspberry Pi. Ни монитора, ни клавиатуры, внутрь попадают по SSH<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/headless-raspberry-pi-setup" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Shawn Hymel)</a>, CC BY-SA 4.0</figcaption></figure>
+<p><strong>SSH</strong> (Secure Shell) это терминал на расстоянии. Всё, что вы набираете, и всё, что приходит в ответ, идёт по сети зашифрованным. На машине работает программа <code>sshd</code>, она ждёт на порту 22. Вы ставили её галочкой. У вас программа <code>ssh</code>, в Windows 10 и 11 она уже есть [7].</p>
+<p>Осталось найти дорогу. Адрес машины <code>10.0.2.15</code>, но эта маленькая сеть живёт внутри VirtualBox, и из Windows туда не попасть. VirtualBox здесь играет роль домашнего роутера с NAT: наружу выпускает, внутрь не пускает (урок <a href="../m12/37.html">12.37</a>). Значит, нужен проброс порта.</p>
+<figure><img alt="Правило проброса: пришли на порт 2222 этого компьютера, попали на порт 22 машины" decoding="async" height="541" loading="lazy" src="../img/4d18fef0c33d22.webp" style="max-width:min(100%,725px)" width="1786"/><figcaption><b>Рис. 12.39.6.</b> Правило проброса: пришли на порт 2222 этого компьютера, попали на порт 22 машины<br/>Источник: рисунок автора</figcaption></figure>
+<p>Выберите машину и нажмите «Настроить». Вверху переключитесь на «Расширенные» (Expert), без этого нужной кнопки не видно. Дальше «Сеть», «Проброс портов», зелёный плюс, и заполните строку как на рисунке. Машину для этого выключать не нужно.</p>
+<figure><img alt="А: где кнопка. Б: одно правило" decoding="async" height="437" loading="lazy" src="../img/9d4722896f5a85.webp" style="max-width:min(100%,725px)" width="1010"/><figcaption><b>Рис. 12.39.7.</b> А: где кнопка. Б: одно правило<br/>Источник: VirtualBox 7.2.24, снимок автора</figcaption></figure>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему адрес хоста 127.0.0.1, а не пусто</p><p>С адресом <code>127.0.0.1</code> дверь видна только с вашего компьютера. Оставите поле пустым, и порт 2222 откроется всем, кто сидит в той же сети, например в общежитии или в кафе.</p></aside>
+<p>Откройте PowerShell:</p>
+<div class="code"><div class="code-h"><span>PowerShell. Длинное приветствие пропущено</span><button class="copy" type="button">Копировать</button></div><pre style="--n:10" tabindex="0"><code>&gt; ssh -p 2222 student@127.0.0.1
+The authenticity of host '[127.0.0.1]:2222 ([127.0.0.1]:2222)' can't be established.
+ED25519 key fingerprint is SHA256:cpoNOxGSZqpsTxG1onsJd/RGv8ptaPLcO4dKqrBJzYk.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+student@127.0.0.1's password:
+Welcome to Ubuntu 26.04.1 LTS (GNU/Linux 7.0.0-30-generic x86_64)
+...
+student@lab:~$</code></pre></div>
+<p>Разберём команду. <code class="cw">-p 2222</code> это порт, <code>student</code> имя на машине, <code>127.0.0.1</code> этот же компьютер, а дальше сработает правило. Приглашение сменилось на <code>student@lab:~$</code>: теперь каждая команда выполняется там. Выйти обратно в Windows можно командой <code>exit</code>.</p>
+<p><strong>Что за вопрос про отпечаток.</strong> При первом входе <code>ssh</code> честно говорит: я этот компьютер не знаю. Отпечаток это короткая сумма от ключа машины, как номер паспорта. Проверить его можно один раз в окне самой машины, где подмены быть не может:</p>
+<div class="code"><div class="code-h"><span>Окно машины lab</span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code>student@lab:~$ ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+256 SHA256:cpoNOxGSZqpsTxG1onsJd/RGv8ptaPLcO4dKqrBJzYk root@lab (ED25519)</code></pre></div>
+<p>Совпало, пишите <code>yes</code>. Дальше <code>ssh</code> запомнит машину в файле <code>known_hosts</code> и будет сверять сам. Если отпечаток вдруг сменится, он откажется входить, об этом в разделе 14.</p>
+<aside aria-label="Дополнительно: видео к разделу «7. SSH: войти из своего терминала #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=JdpcvDCxGfQ" rel="noopener noreferrer" target="_blank" title="YouTube: Linux - SSH подключение к удаленному Linux с Linux и Windows">SSH: подключаемся к Linux с Linux и Windows</a><small>весь ролик, 15 минут, на русском, канал ADV-IT</small><p>Из Windows через PuTTY или MobaXterm.</p></li></ul></aside><h2 id="8-klyuch-vmesto-parolya"><span id="b-s8"></span>8. Ключ вместо пароля<a aria-label="Ссылка на раздел" class="hl" href="#8-klyuch-vmesto-parolya">#</a></h2>
+<p>Пароль приходится набирать каждый раз. Скрипт его сам не введёт, а чужой человек может подобрать. Инженеры входят по <strong>ключу</strong>. Это два файла, которые делают вместе. Закрытый похож на ключ от квартиры, открытый на замок, который подходит только к нему.</p>
+<figure><img alt="Замок кладут на машину один раз. Ключ никуда не отправляется, им только подписывают ответ" decoding="async" height="608" loading="lazy" src="../img/f6bb2fa914a221.webp" style="max-width:min(100%,702px)" width="1786"/><figcaption><b>Рис. 12.39.8.</b> Замок кладут на машину один раз. Ключ никуда не отправляется, им только подписывают ответ<br/>Источник: рисунок автора</figcaption></figure>
+<p>Замок можно раздать на сотню серверов и показать кому угодно, открыть он ничего не поможет. Ключ не покидает ваш компьютер. При каждом входе у обеих сторон появляется новое общее число, <code>ssh</code> подписывает его ключом, а машина проверяет подпись замком. Подслушать и повторить не выйдет: в следующий раз число будет другое.</p>
+<p><strong>Сделайте пару.</strong> Команда одна и та же в Windows и в Linux. На вопрос о месте нажмите Enter. Фраза защитит ключ, если его украдут вместе с ноутбуком. Для учебной машины её можно оставить пустой.</p>
+<div class="code"><div class="code-h"><span>PowerShell. Начало пути у вас будет своё</span><button class="copy" type="button">Копировать</button></div><pre style="--n:9" tabindex="0"><code>&gt; ssh-keygen -t ed25519
+Generating public/private ed25519 key pair.
+Enter file in which to save the key (.../.ssh/id_ed25519):
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved in .../.ssh/id_ed25519
+Your public key has been saved in .../.ssh/id_ed25519.pub
+The key fingerprint is:
+SHA256:TTAVKPOM13sTVw0XWsJMMSUAoY7rC63KvYseyOM7cdM</code></pre></div>
+<p>Файл <code>id_ed25519</code> это ключ, <code>id_ed25519.pub</code> это замок.</p>
+<p><strong>Положите замок на машину.</strong> В Linux для этого есть <code>ssh-copy-id</code>, в Windows её нет, поэтому перешлём файл сами. Пароль спросят в последний раз.</p>
+<div class="code"><div class="code-h"><span>PowerShell. Обе строки вставьте вместе</span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code>Get-Content $HOME\.ssh\id_ed25519.pub |
+    ssh -p 2222 student@127.0.0.1 "cat &gt;&gt; .ssh/authorized_keys"</code></pre></div>
+<p>Прочитайте её слева направо: вывести замок, передать по конвейеру (урок <a href="../m12/4.html">12.4</a>) в <code>ssh</code>, а там дописать в конец файла <code>authorized_keys</code>. Это список замков, на которые машина согласна. Две стрелки <code>&gt;&gt;</code> важны: одна стёрла бы чужие замки.</p>
+<p><strong>Дайте машине короткое имя</strong>, чтобы не набирать порт и адрес. Для этого есть файл <code>config</code> в той же папке <code>.ssh</code>. Создайте его командой: Блокнот приделал бы к имени <code>.txt</code>, и <code>ssh</code> такой файл не заметит.</p>
+<div class="code"><div class="code-h"><span>PowerShell</span><button class="copy" type="button">Копировать</button></div><pre style="--n:6" tabindex="0"><code>Add-Content -Encoding ascii $HOME\.ssh\config @"
+Host lab
+    HostName 127.0.0.1
+    Port 2222
+    User student
+"@</code></pre></div>
+<p>Теперь вход выглядит так:</p>
+<div class="code"><div class="code-h"><span>PowerShell</span><button class="copy" type="button">Копировать</button></div><pre style="--n:8" tabindex="0"><code>&gt; ssh lab
+Welcome to Ubuntu 26.04.1 LTS (GNU/Linux 7.0.0-30-generic x86_64)
+...
+student@lab:~$ exit
+logout
+Connection to 127.0.0.1 closed.
+&gt; ssh lab "uname -r"
+7.0.0-30-generic</code></pre></div>
+<p>Одна команда вместо сеанса тоже годится: её вывод придёт к вам, и вы останетесь в Windows. Так работают скрипты, серверы сборки и VS Code, когда открывает папку на другом компьютере.</p>
+<aside aria-label="Дополнительно: видео к разделу «8. Ключ вместо пароля #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=-KOMKBtL_7I" rel="noopener noreferrer" target="_blank" title="YouTube: Linux и SSH | Использование ключа вместо Пароля | SSH Key Pair">Ключ SSH вместо пароля</a><small>весь ролик, 18 минут, на русском, канал ADV-IT</small><p>Ключ создают в Linux и в Windows.</p></li></ul></aside><h2 id="9-fayly-tuda-i-obratno"><span id="b-s9"></span>9. Файлы туда и обратно<a aria-label="Ссылка на раздел" class="hl" href="#9-fayly-tuda-i-obratno">#</a></h2>
+<p><code>scp</code> копирует файлы через тот же вход и с тем же ключом. До двоеточия стоит имя машины, после него путь на ней. Пусто после двоеточия значит «в домашнюю папку».</p>
+<p class="tcap"><b>Таблица 12.39.5.</b> Копирование в четыре строки</p>
+<div class="tw"><table><thead><tr><th>Команда в Windows</th><th>Что сделает</th></tr></thead><tbody><tr><td><code class="c-l">scp slomat<wbr>.sh lab:</code></td><td>положит файл в <code class="c-l">/<wbr>home/<wbr>student</code></td></tr><tr><td><code class="c-l">scp <span class="cw">-r</span> blink lab:</code></td><td>положит папку целиком</td></tr><tr><td><code class="c-l">scp lab:blink/<wbr>blink<wbr>.bin .</code></td><td>заберёт файл в текущую папку, она обозначена точкой</td></tr><tr><td><code class="c-l">ssh lab "ls blink"</code></td><td>покажет, что там лежит</td></tr></tbody></table></div>
+<p>Возьмите папку урока <a class="fl" href="../files/kurs-12.39.zip" download title="Скачать архив с этими файлами"><code>Код/Урок_12.39</code></a> и отправьте в машину две вещи, они понадобятся дальше:</p>
+<div class="code"><div class="code-h"><span>PowerShell в папке Урок_<wbr/>12.39</span><button class="copy" type="button">Копировать</button></div><pre style="--n:11" tabindex="0"><code>&gt; scp slomat.sh lab:
+slomat.sh                          100%  845   191.6KB/s   00:00
+&gt; scp -r blink lab:
+board.h                            100% 2500   416.0KB/s   00:00
+Makefile                           100%  877   318.1KB/s   00:00
+flash.ld                           100%  599   246.6KB/s   00:00
+start.c                            100%  907   408.1KB/s   00:00
+main.c                             100% 2458   766.6KB/s   00:00
+&gt; ssh lab "ls"
+blink
+slomat.sh</code></pre></div>
+<aside class="co co-tip"><p class="co-t">Совет. Здесь удобно прерваться</p><p>Вы входите в Linux одной короткой командой, без пароля, и гоняете файлы в обе стороны. Дальше начинается то, ради чего машину ставили: будем её ломать.</p></aside>
+<aside aria-label="Дополнительно: видео к разделу «9. Файлы туда и обратно #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу. Если ролик на английском, включите в плеере субтитры, а в их настройках перевод на русский</p><ul><li><a href="https://www.youtube.com/watch?v=3s_GVX_i80g" rel="noopener noreferrer" target="_blank" title="YouTube: SCP - Transfer Files using SSH Command Line on Windows 11">Команда scp в Windows 11</a><small>весь ролик, 10 минут, на английском, канал SavvyNik</small><p>Скопировать файл и папку.</p></li></ul></aside><h2 id="10-snimok-slomat-i-vernut"><span id="b-s10"></span>10. Снимок: сломать и вернуть<a aria-label="Ссылка на раздел" class="hl" href="#10-snimok-slomat-i-vernut">#</a></h2>
+<p><strong>Шаг 1. Снимок.</strong> Выключите машину командой <code>ssh <span class="cw">-t</span> lab sudo poweroff</code>. В окне VirtualBox щёлкните по значку с фотоаппаратом, это вкладка «Снимки». Нажмите «Сделать», имя <code>clean</code>. Секунда, и готово.</p>
+<figure><img alt="Вкладка «Снимки» после снимка. «Текущее состояние» это машина, какая она сейчас" decoding="async" height="158" loading="lazy" src="../img/da8435a1e0046d.webp" style="max-width:min(100%,612px)" width="764"/><figcaption><b>Рис. 12.39.9.</b> Вкладка «Снимки» после снимка. «Текущее состояние» это машина, какая она сейчас<br/>Источник: VirtualBox 7.2.24, снимок автора</figcaption></figure>
+<p><strong>Шаг 2. Поломка.</strong> Запустите машину и войдите. Сломает её скрипт <code>slomat.sh</code>: он стирает ядро Linux. Сначала прочитайте, что внутри:</p>
+<div class="code"><div class="code-h"><span>Код/<wbr/>Урок_<wbr/>12.39/<wbr/>slomat.sh</span><button class="copy" type="button">Копировать</button></div><pre style="--n:14" tabindex="0"><code># Защита от ошибки: на любом другом компьютере скрипт ничего не тронет
+if [ "$(hostname)" != "lab" ] || [ "$(systemd-detect-virt)" != "oracle" ]; then
+    echo "Это не машина lab в VirtualBox. Ничего не трогаю."
+    exit 1
+fi
+
+read -r -p "Снимок сделан? Наберите yes: " answer
+if [ "$answer" != "yes" ]; then
+    echo "Сначала снимок."
+    exit 1
+fi
+
+sudo rm -v /boot/vmlinuz*
+echo "Ядро стёрто. Теперь перезагрузите машину: sudo reboot"</code></pre></div>
+<p>Первая проверка здесь не для красоты. Команды, которые что-то стирают, однажды набирают не в том окне. Поэтому опасный скрипт сначала спрашивает, где он: имя компьютера <code>lab</code>, а <code>systemd-detect-virt</code> отвечает <code>oracle</code> только внутри VirtualBox.</p>
+<div class="code"><div class="code-h"><span>PowerShell, дальше внутри машины. Последняя строка обрезана</span><button class="copy" type="button">Копировать</button></div><pre style="--n:10" tabindex="0"><code>&gt; ssh lab
+student@lab:~$ bash slomat.sh
+Снимок сделан? Наберите yes: yes
+[sudo: authenticate] Password: ***********
+removed '/boot/vmlinuz'
+removed '/boot/vmlinuz-7.0.0-30-generic'
+removed '/boot/vmlinuz.old'
+Ядро стёрто. Теперь перезагрузите машину: sudo reboot
+student@lab:~$ ls /boot
+System.map-7.0.0-30-generic  config-7.0.0-30-generic  grub  initrd.img  ...</code></pre></div>
+<p><strong>Что вы увидите?</strong> Ядра на диске больше нет, а машина отвечает как ни в чём не бывало: ядро давно в памяти. Чем кончится <code class="cw">sudo reboot</code>?</p>
+<figure><img alt="Окно машины после перезагрузки. «Файл ядра не найден. Сначала загрузите ядро»" decoding="async" height="127" loading="lazy" src="../img/a902c198d68cce.webp" style="max-width:min(100%,544px)" width="642"/><figcaption><b>Рис. 12.39.10.</b> Окно машины после перезагрузки. «Файл ядра не найден. Сначала загрузите ядро»<br/>Источник: VirtualBox 7.2.24, снимок автора</figcaption></figure>
+<p>Это конец. Загрузчик ищет ядро, не находит и останавливается. Настоящий сервер в таком виде чинят с загрузочной флешки.</p>
+<p><strong>Шаг 3. Возврат.</strong> Закройте окно машины крестиком. Выберите «Выключить машину», поставьте галочку под ней и нажмите OK.</p>
+<figure><img alt="Выключить и сразу вернуться к снимку" decoding="async" height="208" loading="lazy" src="../img/8aed491377ea41.webp" style="max-width:min(100%,340px)" width="341"/><figcaption><b>Рис. 12.39.11.</b> Выключить и сразу вернуться к снимку<br/>Источник: VirtualBox 7.2.24, снимок автора</figcaption></figure>
+<p>Запустите машину снова и войдите.</p>
+<div class="code"><div class="code-h"><span>PowerShell. Начало последней строки обрезано</span><button class="copy" type="button">Копировать</button></div><pre style="--n:4" tabindex="0"><code>&gt; ssh lab
+Last login: Thu Dec 24 02:32:29 2026 from 10.0.2.2
+student@lab:~$ ls /boot
+...  initrd.img.old  vmlinuz  vmlinuz-7.0.0-30-generic  vmlinuz.old</code></pre></div>
+<p>Ядро на месте. Посмотрите и на первую строку: машина помнит вход, который был до снимка. Как вы её ломали, она не знает.</p>
+<p>Если снимков несколько, откройте вкладку «Снимки», выберите строку и нажмите «Восстановить». Программа предложит сперва сохранить нынешнее состояние, и галочка уже стоит. Хранить поломку незачем, снимите её.</p>
+<h3 id="kak-eto-sdelano-tak-bystro">Как это сделано так быстро<a aria-label="Ссылка на раздел" class="hl" href="#kak-eto-sdelano-tak-bystro">#</a></h3>
+<p>VirtualBox не копирует диск. В момент снимка он перестаёт писать в <code>lab.vdi</code> и заводит рядом новый файл, куда складывает только изменения. Возврат это выбросить файл изменений и завести чистый.</p>
+<figure><img alt="Снимок это не копия, а граница: до неё диск больше не меняется" decoding="async" height="570" loading="lazy" src="../img/e3687fb6a1ffe8.webp" style="max-width:min(100%,702px)" width="1786"/><figcaption><b>Рис. 12.39.12.</b> Снимок это не копия, а граница: до неё диск больше не меняется<br/>Источник: рисунок автора</figcaption></figure>
+<p>У меня <code>lab.vdi</code> весил 3 467 743 744 байта и после снимка не изменился ни на один. Рядом, в папке <code>Snapshots</code>, появился файл на 2 МБ. Запуск и поломка довели его до 12 МБ. При возврате VirtualBox выбросил эти 12 МБ и завёл новый файл, опять на 2 МБ. На всё ушло меньше четырёх секунд.</p>
+<p class="tcap"><b>Таблица 12.39.6.</b> Чего снимок не умеет</p>
+<div class="tw"><table><thead><tr><th>Ожидание</th><th>На самом деле</th></tr></thead><tbody><tr><td>«Это резервная копия»</td><td>Он лежит на том же диске и без <code class="cw">lab.vdi</code> бесполезен. Копия это выгрузка в отдельный файл, раздел 11</td></tr><tr><td>«Мои файлы останутся»</td><td>Возврат стирает всё, что появилось после снимка. Нужное сначала заберите через <code class="cw">scp</code> или <code class="cw">git push</code></td></tr><tr><td>«Пусть лежит вечно»</td><td>Файл изменений растёт. Ненужный снимок удаляют, тогда изменения вливаются в диск, и это может занять минуты</td></tr></tbody></table></div>
+<p>Снимок делают перед любым шагом, после которого трудно вернуться: перед обновлением системы, установкой незнакомой программы, правкой настроек сервера.</p>
+<aside aria-label="Дополнительно: видео к разделу «10. Снимок: сломать и вернуть #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=zBLH7Ahxy3c" rel="noopener noreferrer" target="_blank" title="YouTube: VirtualBox. Snapshot (снимок).">Снимок: что это, зачем нужен и как сделать</a><small>весь ролик, 7 минут, на русском, канал ITRuBiker</small></li><li><a href="https://www.youtube.com/watch?v=YAX59wWbVE0&amp;t=95s" rel="noopener noreferrer" target="_blank" title="YouTube: How to Take and Restore Snapshots in VirtualBox">Возвращаемся к снимку</a><small>1:35–⁠2:55, 1 минута, на английском, канал DevOpsCamp</small></li></ul></aside><h2 id="11-sreda-kotoraya-ne-stareet"><span id="b-s12"></span>11. Среда, которая не стареет<a aria-label="Ссылка на раздел" class="hl" href="#11-sreda-kotoraya-ne-stareet">#</a></h2>
+<p>Вернёмся к прибору из начала урока. Почему нельзя просто собрать старый проект новым компилятором? Проверим на приборе «Автополив» из урока <a href="../m12/15.html">12.15</a>. Исходный код один, компиляторы из двух выпусков Ubuntu, ключи одинаковые:</p>
+<p class="tcap"><b>Таблица 12.39.7.</b> Один исходный код, два компилятора</p>
+<div class="tw"><table><thead><tr><th></th><th>gcc 13.2.1</th><th>gcc 14.2.1</th></tr></thead><tbody><tr><td>Где стоит</td><td>Ubuntu 24.04</td><td>Ubuntu 26.04</td></tr><tr><td>Размер <code class="cw">fw.bin</code></td><td class="nw nw-l">12 776 байт</td><td class="nw nw-l">12 812 байт</td></tr><tr><td>Файлов <code class="cw">.o</code> с другим машинным кодом</td><td>образец</td><td>13 из 27</td></tr></tbody></table></div>
+<p>Обе прошивки рабочие, но это <strong>разные</strong> прошивки. У новой другие задержки и другой расход памяти, поэтому прибор надо испытывать заново. А просили поменять одно число.</p>
+<p>Поэтому среду, которой собрали выпуск, сохраняют вместе с проектом. Соберём такую.</p>
+<p><strong>Поставьте компилятор</strong> внутри машины:</p>
+<div class="code term"><div class="code-h"><span>Внутри машины lab</span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code><span class="tl">sudo<span class="y-w"> </span>apt<span class="y-w"> </span>update
+</span><span class="tl">sudo<span class="y-w"> </span>apt<span class="y-w"> </span>install<span class="y-w"> </span><span class="cw">--no-install-recommends</span><span class="y-w"> </span>make<span class="y-w"> </span><span class="cw">gcc-arm-none-eabi</span><span class="y-w"> </span><span class="cw">libnewlib-arm-none-eabi</span></span></code></pre></div>
+<p>Скачается около 120 МБ. Без <code>--no-install-recommends</code> добавится библиотека C++ ещё на 490 МБ, нам она не нужна.</p>
+<p><strong>Соберите прошивку</strong> из папки <code>blink</code>, которую вы туда скопировали. Она маленькая: мигает светодиодом и раз в секунду пишет в порт, каким компилятором собрана.</p>
+<div class="code"><div class="code-h"><span>Внутри машины lab</span><button class="copy" type="button">Копировать</button></div><pre style="--n:9" tabindex="0"><code>student@lab:~$ cd blink
+student@lab:~/blink$ make
+arm-none-eabi-gcc -mcpu=cortex-m4 -DBOARD_F446 ... -o blink.elf
+arm-none-eabi-objcopy -O binary blink.elf blink.bin
+arm-none-eabi-size blink.elf
+   text    data     bss     dec     hex filename
+    368       0       4     372     174 blink.elf
+sha256sum blink.bin
+7670583b9c06e13112426903d2d3a3ab76843cf64a6064e45c6b18d6897dc681  blink.bin</code></pre></div>
+<p>Последняя строка это контрольная сумма файла, как у образа Ubuntu в разделе 4. Одинаковые файлы дают одинаковую сумму, отличие в одном бите меняет её целиком.</p>
+<p><strong>Что вы увидите?</strong> Сотрите собранное командой <code class="cw">make clean</code> и соберите ещё раз. Сумма останется прежней?</p>
+<div class="code"><div class="code-h"><span>Внутри машины lab</span><button class="copy" type="button">Копировать</button></div><pre style="--n:5" tabindex="0"><code>student@lab:~/blink$ make clean
+rm -f blink.elf blink.bin
+student@lab:~/blink$ make
+...
+7670583b9c06e13112426903d2d3a3ab76843cf64a6064e45c6b18d6897dc681  blink.bin</code></pre></div>
+<p>Прежней. Тот же код и тот же компилятор дают тот же файл до последнего байта. У автора на другом компьютере вышла та же самая сумма. Сверьте со своей. Это называют <strong>воспроизводимой сборкой</strong> [10]. На ней и держится наш план: через шесть лет вы включите машину, соберёте старый выпуск, сверите сумму с записанной и поймёте, что среда та самая. Только после этого меняйте число.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Что ломает повторяемость</p><p>Дата и время сборки внутри прошивки. Стоит написать в коде <code>__TIME__</code>, и сумма станет новой при каждой сборке. Берите вместо времени номер версии или номер коммита.</p></aside>
+<p><strong>Проверьте на плате</strong>, если она есть. Заберите файл и бросьте его на диск <code>NODE_F446RE</code>, который появляется при подключении NUCLEO:</p>
+<div class="code"><div class="code-h"><span>PowerShell</span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code>scp lab:blink/blink.bin .</code></pre></div>
+<p>LD2 вспыхивает раз в секунду, а в PuTTY на скорости 115200 бежит строка <code>blink 1.0, gcc 14.2.1 20241119</code>. Для NUCLEO-G071RB собирайте <code class="cw">make clean</code> и <code class="cw">make BOARD=g071</code>, для H743ZI2 <code class="cw">make BOARD=h743</code>. Адреса регистров всех трёх плат лежат в файле <code>board.h</code>.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Если платы нет</p><p><strong>Сейчас.</strong> Запустите <code>blink.elf</code> на плате на экране: скопируйте его из машины и перетащите на <code>F446RE.bat</code> из папки <a href="../board.html"><code>Плата_на_экране</code></a> (урок <a href="../m01/9.html">1.9</a>). Светодиод и строка в порту будут те же.</p>
+<p><strong>С платой.</strong> Перетащите <code>blink.bin</code> на диск <code>NODE_F446RE</code> и откройте порт в PuTTY.</p></aside>
+<p><strong>Запишите паспорт среды и закройте её:</strong></p>
+<div class="code"><div class="code-h"><span>Внутри машины lab, папка blink</span><button class="copy" type="button">Копировать</button></div><pre style="--n:5" tabindex="0"><code>grep PRETTY_NAME /etc/os-release &gt; ~/sreda.txt
+dpkg-query -W gcc-arm-none-eabi binutils-arm-none-eabi \
+    libnewlib-arm-none-eabi make &gt;&gt; ~/sreda.txt
+sha256sum blink.bin &gt;&gt; ~/sreda.txt
+cat ~/sreda.txt</code></pre></div>
+<div class="code"><div class="code-h"><span>sreda.txt</span><button class="copy" type="button">Копировать</button></div><pre style="--n:6" tabindex="0"><code>PRETTY_NAME="Ubuntu 26.04.1 LTS"
+binutils-arm-none-eabi   2.45.50.20251209-1ubuntu1+23build1
+gcc-arm-none-eabi        15:14.2.rel1-1
+libnewlib-arm-none-eabi  4.6.0.20260123-1
+make                     4.4.1-3
+7670583b9c06e13112426903d2d3a3ab76843cf64a6064e45c6b18d6897dc681  blink.bin</code></pre></div>
+<ol><li>
+Заберите паспорт: <code>scp lab:sreda.txt .</code> и положите его в репозиторий проекта, рядом с выпуском.
+</li><li>
+Запретите машине меняться самой. По ночам Ubuntu ставит обновления безопасности, даже если её не просят. Выключает это <code>sudo systemctl disable <span class="cw">--now</span> apt-daily-upgrade.timer</code>.
+</li><li>
+Выключите машину и сделайте снимок <code>gcc14-blink-1.0</code>.
+</li><li>
+Выгрузите машину в один файл: меню «Файл», «Экспорт конфигураций», получится <code>lab.ova</code>. Держите его на другом диске.
+</li><li>
+Больше ничего в этой машине не обновляйте. Для новых дел заведите другую.
+</li></ol>
+<p>На другом компьютере <code>lab.ova</code> открывают кнопкой «Импорт», и машина встаёт такой, какой была.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Старая система и интернет</p><p>Машина без обновлений со временем обрастает известными дырами. Наружу её не показывайте, а если сеть ей не нужна, выньте шнур: «Настроить», «Сеть», снять «Подключить виртуальный кабель».</p></aside>
+<h3 id="esli-staraya-sreda-zhivet-tolko-v-windows">Если старая среда живёт только в Windows<a aria-label="Ссылка на раздел" class="hl" href="#esli-staraya-sreda-zhivet-tolko-v-windows">#</a></h3>
+<p>Всё то же, только внутри ставят Windows. Прибавляются две заботы. Windows в машине нужна своя лицензия. Для проб Microsoft раздаёт Windows 11 Enterprise на 90 дней, для рабочих выпусков она не годится [11]. И лицензия самой среды может быть привязана к компьютеру. У Keil номер компьютера считают в том числе по сетевой карте [12]. В машине карта другая, поэтому сначала спросите продавца, а при переносе машины сохраняйте её MAC-адрес.</p>
+<h2 id="12-mashina-wsl-ili-konteyner"><span id="b-s14"></span>12. Машина, WSL или контейнер<a aria-label="Ссылка на раздел" class="hl" href="#12-mashina-wsl-ili-konteyner">#</a></h2>
+<p>Linux внутри Windows можно получить тремя способами. Вернитесь к рис. 12.39.4: разница в том, что у каждого своё, а что общее.</p>
+<p class="tcap"><b>Таблица 12.39.8.</b> Что выбрать</p>
+<div class="tw tcs" style='--h2:"Виртуальная машина: ";--h3:"WSL (урок 12.4): ";--h4:"Контейнер (урок 12.28): "'><table><thead><tr><th></th><th>Виртуальная машина</th><th>WSL (урок <a href="../m12/4.html">12.4</a>)</th><th>Контейнер (урок <a href="../m12/28.html">12.28</a>)</th></tr></thead><tbody><tr><td>Ядро</td><td>своё, любое</td><td>одно от Microsoft на все Linux [13]</td><td>общее с тем Linux, где запущен</td></tr><tr><td>Запуск</td><td>около минуты</td><td>секунды</td><td>доли секунды</td></tr><tr><td>Вернуть как было</td><td>снимок, одна кнопка</td><td>выгрузить в файл заранее</td><td>выбросить и собрать заново по рецепту</td></tr><tr><td>Windows внутри</td><td>можно</td><td>нет</td><td>нет</td></tr><tr><td>Программатор по USB</td><td>меню «Устройства»</td><td>программа usbipd</td><td>через Linux, где он запущен</td></tr><tr><td>Берут для</td><td>чужих, старых и опасных систем</td><td>gcc, скриптов и тестов каждый день</td><td>серверов и сборки, одинаковой у всей команды</td></tr></tbody></table></div>
+<p>WSL 2 внутри тоже лёгкая виртуальная машина [13], только Microsoft спрятала её настройки. Кнопки «снимок» там нет, зато всю систему можно выгрузить в файл и поднять из него:</p>
+<div class="code"><div class="code-h"><span>PowerShell</span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code>wsl --export Ubuntu D:\VM\ubuntu.tar
+wsl --import Ubuntu-opyt D:\VM\opyt D:\VM\ubuntu.tar</code></pre></div>
+<p>Вторая команда заводит отдельную копию для опытов, первая система остаётся нетронутой. Команду <code class="cw">wsl --unregister</code> без копии не запускайте: она стирает систему со всеми файлами [14].</p>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Объясните, почему</p><p>Контейнер запускается за доли секунды, а машина за минуту. Подсказка на рис. 12.39.4: посмотрите, что каждому из них приходится загружать.</p></aside>
+<details class="answer"><summary>Ответ</summary><div><p>Машина включается как настоящий компьютер: загрузчик, своё ядро, потом все службы Linux. Контейнеру ядро грузить не надо, оно уже работает. Он запускает одну вашу программу, только показывает ей отдельную папку вместо всего диска. Как это сделано, разберёт урок <a href="../m12/28.html">12.28</a>.</p></div></details>
+<aside aria-label="Дополнительно: видео к разделу «12. Машина, WSL или контейнер #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=XcGZTpIpNbU" rel="noopener noreferrer" target="_blank" title="YouTube: Виртуалки, Docker или LXC - что выбрать для твоей HOMELAB?">Виртуальная машина и контейнер: чем отличаются</a><small>0:00–⁠6:35, 7 минут, на русском, канал DonEx Code</small><p>Автор выбирает для домашнего сервера, вместо VirtualBox у него Proxmox.</p></li><li><a href="https://www.youtube.com/watch?v=Kc0VqwnyXO4" rel="noopener noreferrer" target="_blank" title="YouTube: Windows Subsystem for Linux (WSL) - A good alternative to virtual machines">WSL вместо виртуальной машины</a><small>весь ролик, 9 минут, на английском, канал Adil Alsuhaim</small><p>Инструменты Linux прямо в Windows, без отдельной машины.</p></li></ul></aside><h2 id="13-zadaniya"><span id="b-s15"></span>13. Задания<a aria-label="Ссылка на раздел" class="hl" href="#13-zadaniya">#</a></h2>
+<p>Перед заданием, где меняете саму машину, сделайте снимок. Теперь это одна минута.</p>
+<p><strong>1. Допишите две строки.</strong> На столе лежит Raspberry Pi, у неё адрес <code>192.168.1.20</code>, пользователь <code>pi</code> и обычный порт 22. Сделайте так, чтобы входить в неё командой <code class="cw">ssh pi</code>:</p>
+<div class="code"><div class="code-h"><span>Добавьте в конец файла .ssh\<wbr/>config</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code>Host pi
+    ...
+    ...</code></pre></div>
+<p>Самой Raspberry не нужно. <code class="cw">ssh -G</code> никуда не подключается, а только показывает, куда собралась.</p>
+<p><em>Образец.</em> Блок <code class="cw">Host lab</code> из раздела 8.</p>
+<div class="code"><div class="code-h"><span>Должно получиться</span><button class="copy" type="button">Копировать</button></div><pre style="--n:5" tabindex="0"><code>&gt; ssh -G pi | Select-String "^(user|hostname|port) "
+
+user pi
+hostname 192.168.1.20
+port 22</code></pre></div>
+<details class="answer"><summary>Ответ</summary><div><div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code>Host pi
+    HostName 192.168.1.20
+    User pi</code></pre></div>
+<p>Порт 22 можно не писать, <code>ssh</code> берёт его сама. По имени <code>pi</code> теперь работает и <code class="cw">scp файл pi:</code>.</p></div></details>
+<p><strong>2. Прибор внутри машины.</strong> Перенесите блок питания из урока <a href="../m12/37.html">12.37</a> в <code>lab</code> и спросите его из Windows.</p>
+<p><em>Образец.</em> Раздел 7, правило для порта 22.</p>
+<ol><li>
+Скопируйте в машину <code>psu.py</code> и <code>page.html</code>, войдите и запустите <code class="cw">python3 psu.py</code>.
+</li><li>
+Добавьте второе правило проброса для порта 5025.
+</li><li>
+В другом окне PowerShell спросите: <code>python ask.py 127.0.0.1 "*IDN?"</code>.
+</li></ol>
+<p>Сначала ответа не будет, так и задумано. Найдите причину и исправьте, чтобы вышло так:</p>
+<div class="code"><div class="code-h"><span>Должно получиться</span><button class="copy" type="button">Копировать</button></div><pre style="--n:6" tabindex="0"><code>&gt; python ask.py 127.0.0.1 "*IDN?" "VOLT 5" "OUTP ON" "MEAS:VOLT?"
+Соединение есть: 127.0.0.1, порт 5025
+  *IDN?  KURS,PS-30,0001,1.0
+  VOLT 5
+  OUTP ON
+  MEAS:VOLT?  5.000</code></pre></div>
+<details class="answer"><summary>Ответ</summary><div><p>Правило: имя <code>scpi</code>, протокол TCP, адрес хоста <code>127.0.0.1</code>, порт хоста 5025, порт гостя 5025.</p>
+<p>Первая попытка кончается так:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code>Соединение есть: 127.0.0.1, порт 5025
+Оборвалось. 127.0.0.1:5025 соединение принял и тут же сбросил. [...]</code></pre></div>
+<p>Дверь со стороны Windows открывает сама VirtualBox, поэтому соединение есть всегда. Дальше она идёт к машине по адресу <code>10.0.2.15</code>, а прибор слушает только <code>127.0.0.1</code>, то есть себя самого. Запустите <code>python3 psu.py <span class="cw">--lan</span></code>, и он начнёт отвечать всем.</p>
+<p>Запомните эту примету: проброс впускает, а потом обрыв. Значит, правило есть, а за ним пусто.</p></div></details>
+<p><strong>3. Вход только по ключу.</strong> Серверы в интернете круглые сутки обходят чужие программы и подбирают пароли. Запретите вход по паролю совсем.</p>
+<p>Настройки лежат в папке <code>/etc/ssh/sshd_config.d</code>. Файлы читаются по алфавиту, и побеждает <strong>первое</strong> встреченное значение, а не последнее [15]. Посмотрите, что там уже есть: <code>sudo cat /etc/ssh/sshd_config.d/*</code>. Нужная строка: <code>PasswordAuthentication no</code>. Перезапуск: <code>sudo systemctl restart ssh</code>.</p>
+<p>Старое окно не закрывайте, пока не проверили вход в новом. Это правило спасло много серверов.</p>
+<p><em>Образец.</em> Строка <code>sudo sshd <span class="cw">-T</span> | grep <span class="cw">-i</span> ^passwordauth</code> показывает, какое значение победило.</p>
+<div class="code"><div class="code-h"><span>Должно получиться</span><button class="copy" type="button">Копировать</button></div><pre style="--n:4" tabindex="0"><code>&gt; ssh -o PubkeyAuthentication=no lab
+student@127.0.0.1: Permission denied (publickey).
+&gt; ssh lab "uname -r"
+7.0.0-30-generic</code></pre></div>
+<details class="answer"><summary>Ответ</summary><div><div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code>echo "PasswordAuthentication no" | sudo tee /etc/ssh/sshd_config.d/10-key-only.conf
+sudo sshd -t
+sudo systemctl restart ssh</code></pre></div>
+<p><code class="cw">sshd -t</code> проверяет файл до перезапуска, при ошибке назовёт строку. В имени важно число: в <code>50-cloud-init.conf</code> установщик уже написал <code>PasswordAuthentication yes</code>. Назовёте свой файл <code>99-key-only.conf</code>, он прочтётся вторым, и ничего не изменится.</p></div></details>
+<p><strong>4. Найдите поломку.</strong> Ключ на месте, вчера всё работало, а сегодня машина спрашивает пароль. Сломайте сами одной командой:</p>
+<div class="code term"><div class="code-h"><span>PowerShell</span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code><span class="tl">ssh<span class="y-w"> </span>lab<span class="y-w"> </span><span class="y-s2">"chmod 666 .ssh/authorized_keys"</span></span></code></pre></div>
+<p>Теперь войдите ещё раз, уже с паролем. Если вы сделали задание 3, сначала верните снимок. Найдите в журнале сервера, за что он отказал ключу, и почините.</p>
+<p><em>Образец.</em> Журнал службы читают так: <code>journalctl <span class="cw">-u</span> ssh <span class="cw">-n</span> 5</code>.</p>
+<p><em>Должно получиться:</em> <code class="cw">ssh lab</code> снова входит без пароля. И ответьте, почему <code>sshd</code> придирается к правам на файл с открытыми ключами: они ведь не секрет.</p>
+<details class="answer"><summary>Ответ</summary><div><p>В журнале будет строка:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code>Authentication refused: bad ownership or modes for file
+/home/student/.ssh/authorized_keys</code></pre></div>
+<p>Права 666 разрешают писать в файл любому пользователю этого компьютера. Прочесть чужой замок не страшно, а вот <strong>дописать свой</strong> значит получить вход. Поэтому <code>sshd</code> такому файлу не верит. Починка: <code>chmod 600 .ssh/authorized_keys</code>, для папки <code class="cw">chmod 700 .ssh</code>.</p>
+<p>Чаще всего так выходит, когда <code>.ssh</code> копируют с флешки или из архива.</p></div></details>
+<p><strong>5. Снимок одной командой.</strong> Для этого нужен Python (урок <a href="../m12/5.html">12.5</a>). Напишите программу <code>snimok.py</code>: без имени она показывает снимки машины, с именем делает новый и ставит в его название дату.</p>
+<p><em>Образец.</em> VirtualBox умеет всё то же без окна, командой <code>VBoxManage</code>. В Windows она лежит в <code>C:\Program Files\Oracle\VirtualBox</code>. Вам хватит двух строк:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code>VBoxManage snapshot lab list --machinereadable
+VBoxManage snapshot lab take ИМЯ</code></pre></div>
+<p>Запустить чужую команду из Python и забрать её вывод помогает <code>subprocess.run</code>:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:4" tabindex="0"><code>import subprocess
+VBOX = r"C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
+done = subprocess.run([VBOX, "list", "vms"], capture_output=True, text=True)
+print(done.returncode, done.stdout)      # 0 значит «получилось»</code></pre></div>
+<p><em>Должно получиться</em> вот так, дата будет ваша:</p>
+<div class="code"><div class="code-h"><span>PowerShell</span><button class="copy" type="button">Копировать</button></div><pre style="--n:8" tabindex="0"><code>&gt; python snimok.py lab
+Снимков: 1
+  * clean
+&gt; python snimok.py lab before-update
+Сделан снимок 2026-12-24_06-12_before-update
+Снимков: 2
+    clean
+  * 2026-12-24_06-12_before-update</code></pre></div>
+<details class="answer"><summary>Ответ</summary><div><p>Разобранная программа лежит рядом с уроком: <a class="fl" href="../files/kurs-12.39.zip" download title="Скачать архив с этими файлами"><code>Код/Урок_12.39/snimok.py</code></a>. Посмотрите в ней две вещи. Путь к <code>VBoxManage</code> записан целиком, потому что в <code>PATH</code> её нет. Если VirtualBox отказала, программа печатает её слова и возвращает 1, чтобы скрипт, который её вызвал, не пошёл дальше.</p></div></details>
+<h2 id="14-chastye-oshibki"><span id="b-s16"></span>14. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#14-chastye-oshibki">#</a></h2>
+<p class="tcap"><b>Таблица 12.39.9.</b> На чём спотыкаются</p>
+<div class="tw tcs" style='--h2:"Почему: ";--h3:"Что сделать: "'><table><thead><tr><th>Что видно</th><th>Почему</th><th>Что сделать</th></tr></thead><tbody><tr><td><code class="c-l">VT-x is not available (VERR_<wbr>VMX_<wbr>NO_<wbr>VMX)</code> или <code class="c-l">AMD-V is disabled in the BIOS (VERR_<wbr>SVM_<wbr>DISABLED)</code></td><td>виртуализация выключена</td><td>включить её в UEFI, раздел 3</td></tr><tr><td>Внизу окна машины зелёная черепаха, внутри всё медленно</td><td>в Windows уже работает другой гипервизор, его включают WSL и Docker</td><td>оставить как есть. Если его выключить, перестанут запускаться WSL и Docker</td></tr><tr><td>После установки снова открылся установщик</td><td>образ остался в приводе</td><td>«Изъять диск», раздел 5</td></tr><tr><td><code class="c-l">Connection refused</code></td><td>машина выключена или нет правила проброса</td><td>запустить, проверить правило</td></tr><tr><td><code class="c-l">kex_<wbr>exchange_<wbr>identification</code>, в конце <code class="c-l">Connection reset</code></td><td>правило есть, а <code class="cw">sshd</code> молчит: машина ещё загружается или галочку OpenSSH при установке не поставили</td><td>подождать минуту. Не помогло, тогда в окне машины <code class="c-l">sudo apt install openssh-server</code></td></tr><tr><td><code class="c-l">Permission denied, please try again.</code></td><td>не то имя или пароль</td><td>войти с ними же в окне машины, там видно, кто прав</td></tr><tr><td><code class="c-l">WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!</code></td><td>на этом порту отвечает другая машина</td><td>поставили её заново? Тогда <code>ssh-keygen <span class="cw">-R</span> "[127.0.0.1]:2222"</code> и войти снова. Ничего не меняли? Не входите: по дороге мог встать чужой</td></tr><tr><td><code class="c-l">Could not resolve hostname lab</code></td><td><code class="cw">ssh</code> не нашёл файл настроек</td><td><code class="c-l">dir $HOME\<wbr>.ssh</code>. Там <code class="cw">config.txt</code>? Уберите <code class="cw">.txt</code> командой <code class="cw">ren</code></td></tr><tr><td>Диск 25 ГБ, а <code class="cw">df -h /</code> показывает 12</td><td>при установке остался LVM</td><td><code class="c-l">sudo lvextend <span class="cw">-r</span> <span class="cw">-l</span> +100%FREE /<wbr>dev/<wbr>ubuntu-vg/<wbr>ubuntu-lv</code> отдаст системе остальное, прямо на ходу</td></tr><tr><td><code class="c-l">Waiting for cache lock: Could not get lock /<wbr>var/<wbr>lib/<wbr>dpkg/<wbr>lock-frontend</code></td><td>в первые минуты Ubuntu сама ставит обновления</td><td>подождать, <code class="cw">apt</code> продолжит сам</td></tr><tr><td>Пропали файлы</td><td>вернулись к снимку, который старше их</td><td>вернуть нельзя. Нужное держат в Git</td></tr></tbody></table></div>
+<h2 id="15-proverte-sebya"><span id="b-s17"></span>15. Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#15-proverte-sebya">#</a></h2>
+<details class="answer"><summary>Ответьте вслух, потом сверьтесь</summary><div><ol><li>
+Вы пишете <code class="cw">-p 2222</code>, а <code>sshd</code> ждёт на порту 22. Где меняется номер?
+</li><li>
+Какой файл можно отправить коллеге в чат: <code>id_ed25519</code> или <code>id_ed25519.pub</code>? Что делать, если перепутали?
+</li><li>
+Вы час писали код внутри машины, а потом вернулись к снимку <code>clean</code>. Где теперь код?
+</li><li>
+Через три года сумма <code>blink.bin</code> не совпала с записанной. Можно ли уже менять в прошивке число?
+</li><li>
+Коллега говорит: «Снимок есть, копия не нужна». Что ответите?
+</li></ol></div></details>
+<details class="answer"><summary>Ответы</summary><div><ol><li>
+В VirtualBox. Она ждёт в Windows на 2222 и передаёт всё на порт 22 машины. Сама машина о числе 2222 не знает.
+</li><li>
+Файл <code>.pub</code>, это замок. С закрытым ключом чужой войдёт всюду, где лежит ваш замок. Перепутали: ключ считается украденным. Сделайте новую пару, а старую строку удалите из <code>authorized_keys</code> на всех серверах.
+</li><li>
+Его нет: возврат выбрасывает всё, что появилось после снимка. Поэтому код живёт в Git.
+</li><li>
+Рано. Не совпала, значит, среда или код уже не те. Найдите отличие по <code>sreda.txt</code> и добейтесь прежней суммы, потом меняйте число. Иначе в приборе окажутся два изменения, и второе никто не проверял.
+</li><li>
+Снимок лежит на том же диске и без файла <code>lab.vdi</code> бесполезен. Умрёт диск, пропадут оба. Копия это <code>lab.ova</code> в другом месте.
+</li></ol></div></details>
+<h2 id="16-na-chem-ostanovilis"><span id="b-s18"></span>16. На чём остановились<a aria-label="Ссылка на раздел" class="hl" href="#16-na-chem-ostanovilis">#</a></h2>
+<p>Теперь у вас есть второй компьютер с Linux. Вы входите в него по ключу, не боитесь его сломать и можете собрать в нём ту же прошивку через годы. Сохраните <code>sreda.txt</code> в репозиторий: <code class="cw">git add .</code>, <code>git commit <span class="cw">-m</span> "Урок 12.39: среда сборки и вход по ключу"</code>.</p>
+<p>Дальше урок <a href="../m12/28.html">12.28</a>: контейнеры, то есть отдельная среда за доли секунды. Потом урок <a href="../m12/38.html">12.38</a>, свой сервер для показаний прибора. Машину <code>lab</code> и снимок <code>clean</code> не удаляйте, они пригодятся в обоих.</p>
+<h2 id="17-spravochnik-pri-pervom-chtenii-propustite"><span id="b-s19"></span>17. Справочник: при первом чтении пропустите<a aria-label="Ссылка на раздел" class="hl" href="#17-spravochnik-pri-pervom-chtenii-propustite">#</a></h2>
+<h3 id="vidy-seti">Виды сети<a aria-label="Ссылка на раздел" class="hl" href="#vidy-seti">#</a></h3>
+<p class="tcap"><b>Таблица 12.39.10.</b> Кто кого видит [4]</p>
+<div class="tw"><table><thead><tr><th>Тип подключения</th><th>Windows → машина</th><th>Соседи → машина</th><th>Машина → интернет</th><th>Машина ↔ машина</th></tr></thead><tbody><tr><td>NAT, он стоит сразу</td><td>через проброс</td><td>через проброс</td><td>да</td><td>нет</td></tr><tr><td>Сеть NAT</td><td>через проброс</td><td>через проброс</td><td>да</td><td>да</td></tr><tr><td>Сетевой мост</td><td>да</td><td>да</td><td>да</td><td>да</td></tr><tr><td>Виртуальный адаптер хоста</td><td>да</td><td>нет</td><td>нет</td><td>да</td></tr><tr><td>Внутренняя сеть</td><td>нет</td><td>нет</td><td>нет</td><td>да</td></tr></tbody></table></div>
+<p><strong>Сетевой мост</strong> делает машину отдельным жильцом вашей сети: роутер выдаёт ей свой адрес, и телефон видит её как любой другой прибор. Удобно, когда к серверу в машине должен подключаться ESP32. Адрес узнают командой <code class="cw">ip a</code>, проброс не нужен.</p>
+<aside aria-label="Дополнительно: видео к разделу «Виды сети #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=MRF49ksuUuE" rel="noopener noreferrer" target="_blank" title="YouTube: VirtualBox. Настройка сети">Настройка сети в VirtualBox</a><small>весь ролик, 17 минут, на русском, канал ITSM Dao. Лекции по IT</small><p>Какие бывают подключения и чем отличаются.</p></li></ul></aside><h3 id="komandy-bez-okna">Команды без окна<a aria-label="Ссылка на раздел" class="hl" href="#komandy-bez-okna">#</a></h3>
+<p><code>VBoxManage</code> лежит в <code>C:\Program Files\Oracle\VirtualBox</code>. Чтобы не писать путь каждый раз, добавьте папку в <code>PATH</code> (урок <a href="../m12/4.html">12.4</a>).</p>
+<p class="tcap"><b>Таблица 12.39.11.</b> Самые нужные</p>
+<div class="tw"><table><thead><tr><th>Команда</th><th>Что сделает</th></tr></thead><tbody><tr><td><code class="c-l">VBox<wbr>Manage list vms</code></td><td>покажет все машины</td></tr><tr><td><code class="c-l">VBox<wbr>Manage startvm lab <span class="cw">--type</span> headless</code></td><td>запустит без окна, работать только по SSH</td></tr><tr><td><code class="c-l">VBox<wbr>Manage controlvm lab acpipowerbutton</code></td><td>нажмёт кнопку питания, машина выключится бережно</td></tr><tr><td><code class="c-l">VBox<wbr>Manage snapshot lab take clean</code></td><td>сделает снимок</td></tr><tr><td><code class="c-l">VBox<wbr>Manage snapshot lab restore clean</code></td><td>вернёт к снимку, машина должна быть выключена</td></tr><tr><td><code class="c-l">VBox<wbr>Manage controlvm lab natpf1 "scpi,<wbr>tcp,<wbr>127.0.0.1,<wbr>5025,,<wbr>5025"</code></td><td>добавит правило проброса на ходу</td></tr><tr><td><code class="c-l">VBox<wbr>Manage export lab <span class="cw">-o</span> lab<wbr>.ova</code></td><td>выгрузит машину в файл</td></tr></tbody></table></div>
+<h3 id="programmator-vnutri-mashiny">Программатор внутри машины<a aria-label="Ссылка на раздел" class="hl" href="#programmator-vnutri-mashiny">#</a></h3>
+<p>По руководству [4]: «Настроить», «USB», «Включить контроллер USB», выбрать USB 3.0. Запустите машину и в меню её окна «Устройства», «USB» отметьте ST-LINK. Он пропадёт из Windows и появится в машине, проверить можно командой <code>lsusb</code>. Одновременно в двух местах он работать не может. Проще прошивать из Windows, а в машине только собирать.</p>
+<aside aria-label="Дополнительно: видео к разделу «Программатор внутри машины #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=_0_wGGEvDxc" rel="noopener noreferrer" target="_blank" title="YouTube: Как настроить USB (2.0 или 3.0) в VirtualBox. Подключаем внешнюю флешку или другое устройство.">USB-устройство внутри виртуальной машины</a><small>весь ролик, 3 минуты, на русском, канал X3M Slider</small><p>На примере флешки. Автор ставит ещё Extension Pack. В VirtualBox 7 для USB он не нужен.</p></li></ul></aside><h3 id="esli-set-molchit-vhod-po-trem-provodam">Если сеть молчит: вход по трём проводам<a aria-label="Ссылка на раздел" class="hl" href="#esli-set-molchit-vhod-po-trem-provodam">#</a></h3>
+<p>У Raspberry Pi и у многих плат с Linux есть запасной вход, и он вам знаком. Это UART на 115200, те же PuTTY и переходник USB–UART, что в уроках о STM32.</p>
+<figure id="p-3d5bf6e8"><img alt="Raspberry Pi и переходник USB–UART: земля, TX и RX. Питание у платы своё, отдельным кабелем" data-kind="jpg" decoding="async" height="667" loading="lazy" src="../img/3d5bf6e83b31b0.webp" style="max-width:min(100%,430px)" width="1000"/><figcaption><b>Рис. 12.39.13.</b> Raspberry Pi и переходник USB–UART: земля, TX и RX. Питание у платы своё, отдельным кабелем<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/headless-raspberry-pi-setup" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: Shawn Hymel)</a>, CC BY-SA 4.0</figcaption></figure>
+<p>В файл <code>config.txt</code> на карте памяти дописывают <code>enable_uart=1</code> [16]. TX платы это ножка 8, RX ножка 10, их соединяют крест-накрест. Переходник нужен на 3,3 В: от 5 В ножки Raspberry Pi портятся [17]. В порту видна вся загрузка строка за строкой, поэтому так ищут и причину, по которой плата не включилась.</p>
+<h3 id="dopolneniya-gostevoy-os">Дополнения гостевой ОС<a aria-label="Ссылка на раздел" class="hl" href="#dopolneniya-gostevoy-os">#</a></h3>
+<p>Их ставят в машину с рабочим столом. Они дают общий буфер обмена, общую папку и экран по размеру окна. Нашему серверу они не нужны: буфер есть в терминале, а файлы ходят через <code>scp</code>.</p>
+<aside aria-label="Дополнительно: видео к разделу «Дополнения гостевой ОС #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=sD-Vo-D-Vkw&amp;t=1605s" rel="noopener noreferrer" target="_blank" title="YouTube: Как установить Ubuntu 22.04 на Virtual Box, подробное руководство для начинающих">Дополнения гостевой ОС</a><small>26:45–⁠35:40, 9 минут, на русском, канал Linux из коробки</small><p>В ролике Ubuntu 22.04.</p></li></ul></aside><h3 id="extension-pack">Extension Pack<a aria-label="Ссылка на раздел" class="hl" href="#extension-pack">#</a></h3>
+<p>VirtualBox предлагает ещё один файл, Extension Pack. Для урока он не нужен. Сама программа свободна и дома, и на работе, а это дополнение бесплатно только для личного пользования и учёбы, фирмам нужна лицензия [8]. На рабочий компьютер его не скачивайте, пока не спросили.</p>
+<h2 id="18-istochniki"><span id="b-s26"></span>18. Источники<a aria-label="Ссылка на раздел" class="hl" href="#18-istochniki">#</a></h2>
+<ol><li>
+Microsoft, как включить виртуализацию. <a href="https://support.microsoft.com/ru-RU/Windows/Experience/enable-virtualization-on-windows" rel="noopener noreferrer" target="_blank">support.microsoft.com</a>
+</li><li>
+Что происходит с VirtualBox: <a href="https://itsfoss.com/news/virtualbox-development-slowdown/" rel="noopener noreferrer" target="_blank">itsfoss.com</a> и <a href="https://www.phoronix.com/news/VirtualBox-Fork-Likely" rel="noopener noreferrer" target="_blank">phoronix.com/news/VirtualBox-Fork-Likely</a>
+</li><li>
+VirtualBox, страница загрузок. <a href="https://www.virtualbox.org/wiki/Downloads" rel="noopener noreferrer" target="_blank">virtualbox.org/wiki/Downloads</a>
+</li><li>
+Oracle, руководство VirtualBox 7.2. <a href="https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/" rel="noopener noreferrer" target="_blank">docs.oracle.com</a>
+</li><li>
+Ubuntu Server, образ. <a href="https://ubuntu.com/download/server" rel="noopener noreferrer" target="_blank">ubuntu.com/download/server</a> Контрольные суммы: <a href="https://releases.ubuntu.com/26.04/SHA256SUMS" rel="noopener noreferrer" target="_blank">releases.ubuntu.com/26.04/SHA256SUMS</a>
+</li><li>
+Ubuntu 26.04 LTS, требования и сроки поддержки. <a href="https://documentation.ubuntu.com/release-notes/26.04/" rel="noopener noreferrer" target="_blank">documentation.ubuntu.com/release-notes/26.04/</a>
+</li><li>
+Microsoft, ключи OpenSSH в Windows. <a href="https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_keymanagement" rel="noopener noreferrer" target="_blank">learn.microsoft.com</a>
+</li><li>
+VirtualBox, вопросы о лицензии. <a href="https://www.virtualbox.org/wiki/Licensing_FAQ" rel="noopener noreferrer" target="_blank">virtualbox.org/wiki/Licensing_FAQ</a>
+</li><li>
+Broadcom, VMware Workstation Pro и Fusion Pro бесплатны. <a href="https://knowledge.broadcom.com/external/article/368667/vmware-desktop-hypervisor.html" rel="noopener noreferrer" target="_blank">knowledge.broadcom.com</a>
+</li><li>
+Reproducible Builds, что такое воспроизводимая сборка и что ей мешает. <a href="https://reproducible-builds.org/docs/definition/" rel="noopener noreferrer" target="_blank">reproducible-builds.org/docs/definition/</a> и <a href="https://reproducible-builds.org/docs/timestamps/" rel="noopener noreferrer" target="_blank">reproducible-builds.org/docs/timestamps/</a>
+</li><li>
+Microsoft, пробная Windows 11 Enterprise на 90 дней. <a href="https://learn.microsoft.com/en-us/answers/a/13096804" rel="noopener noreferrer" target="_blank">learn.microsoft.com/en-us/answers/a/13096804</a>
+</li><li>
+Keil, как считается номер компьютера. <a href="https://www.keil.com/support/man/docs/license/license_sul_install.asp" rel="noopener noreferrer" target="_blank">keil.com</a>
+</li><li>
+Microsoft, что такое WSL 2. <a href="https://learn.microsoft.com/en-us/windows/wsl/about" rel="noopener noreferrer" target="_blank">learn.microsoft.com/en-us/windows/wsl/about</a>
+</li><li>
+Microsoft, команды WSL. <a href="https://learn.microsoft.com/en-us/windows/wsl/basic-commands" rel="noopener noreferrer" target="_blank">learn.microsoft.com</a>
+</li><li>
+OpenSSH, настройки сервера: первое значение побеждает. <a href="https://man.openbsd.org/sshd_config" rel="noopener noreferrer" target="_blank">man.openbsd.org/sshd_config</a>
+</li><li>
+Raspberry Pi, файл config.txt. <a href="https://www.raspberrypi.com/documentation/computers/config_txt.html" rel="noopener noreferrer" target="_blank">raspberrypi.com</a>
+</li><li>
+SparkFun, Raspberry Pi без монитора. <a href="https://learn.sparkfun.com/tutorials/headless-raspberry-pi-setup/serial-terminal" rel="noopener noreferrer" target="_blank">learn.sparkfun.com</a>
+</li></ol><span hidden data-own="12.39-a 12.39-b 12.39-c"></span>
+<footer class="lf"><button type="button" class="done" data-done="m12/39.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m12/38.html"><small>Назад</small>Свой сервер для прибора: MQTT, база и график в контейнерах</a><a class="rn" href="../m02/10.html"><small>Дальше в ветке «Код и инструменты как на работе»</small>2.10 Git для электроники: платы KiCad и Altium</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-priboru-shest-let-a-sobrat-ego-negde">1. Прибору шесть лет, а собрать его негде</a></li><li class="l1"><a href="#2-kompyuter-vnutri-kompyutera">2. Компьютер внутри компьютера</a></li><li class="l1"><a href="#3-podoydet-li-vash-kompyuter">3. Подойдёт ли ваш компьютер</a></li><li class="l1"><a href="#4-sobiraem-kompyuter-iz-polzunkov">4. Собираем компьютер из ползунков</a></li><li class="l1"><a href="#5-stavim-linux">5. Ставим Linux</a></li><li class="l1"><a href="#6-pervyy-vhod-chto-eto-za-kompyuter">6. Первый вход: что это за компьютер</a></li><li class="l1"><a href="#7-ssh-voyti-iz-svoego-terminala">7. SSH: войти из своего терминала</a></li><li class="l1"><a href="#8-klyuch-vmesto-parolya">8. Ключ вместо пароля</a></li><li class="l1"><a href="#9-fayly-tuda-i-obratno">9. Файлы туда и обратно</a></li><li class="l1"><a href="#10-snimok-slomat-i-vernut">10. Снимок: сломать и вернуть</a></li><li class="l2"><a href="#kak-eto-sdelano-tak-bystro">Как это сделано так быстро</a></li><li class="l1"><a href="#11-sreda-kotoraya-ne-stareet">11. Среда, которая не стареет</a></li><li class="l2"><a href="#esli-staraya-sreda-zhivet-tolko-v-windows">Если старая среда живёт только в Windows</a></li><li class="l1"><a href="#12-mashina-wsl-ili-konteyner">12. Машина, WSL или контейнер</a></li><li class="l1"><a href="#13-zadaniya">13. Задания</a></li><li class="l1"><a href="#14-chastye-oshibki">14. Частые ошибки</a></li><li class="l1"><a href="#15-proverte-sebya">15. Проверьте себя</a></li><li class="l1"><a href="#16-na-chem-ostanovilis">16. На чём остановились</a></li><li class="l1"><a href="#17-spravochnik-pri-pervom-chtenii-propustite">17. Справочник: при первом чтении пропустите</a></li><li class="l2"><a href="#vidy-seti">Виды сети</a></li><li class="l2"><a href="#komandy-bez-okna">Команды без окна</a></li><li class="l2"><a href="#programmator-vnutri-mashiny">Программатор внутри машины</a></li><li class="l2"><a href="#esli-set-molchit-vhod-po-trem-provodam">Если сеть молчит: вход по трём проводам</a></li><li class="l2"><a href="#dopolneniya-gostevoy-os">Дополнения гостевой ОС</a></li><li class="l2"><a href="#extension-pack">Extension Pack</a></li><li class="l1"><a href="#18-istochniki">18. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Что найти?" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?ca9dec33"></script>
+<script src="../assets/recall.js?ca9dec33"></script>
+<script src="../assets/nav.js?ca9dec33"></script>
+</body>
+</html>
