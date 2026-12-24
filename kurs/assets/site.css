@@ -15,14 +15,14 @@
 --red:#8f201b;--red2:#fbe9e7;--blue:#174e7e;--blue2:#e6eff7;--vio:#5b3c8c;--vio2:#efeaf7;--gry2:#e9eeeb;
 --code:#fafbfa;--ck:#80255f;--cs:#7a3f0a;--cc:#2d5f43;--cn:#1a5189;--cf:#0a4f6c;--cp:#6c348c;--ic:#17251f;--ich:#e6eee9;
 --f:KT,"Segoe UI",system-ui,sans-serif;--fh:KH,KT,"Segoe UI",system-ui,sans-serif;--fr:var(--f);--mono:KM,Consolas,"Cascadia Mono",monospace;--top:56px;--text:43.5rem}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
 --bg:#101a16;--card:#17231e;--ink:#e6ede9;--mut:#b2c1ba;--line:#2b3b34;--edge:#6f867b;--mask:#7fd3b1;--mask2:#1b342a;--lnk:#7fd3b1;--cu:#eab584;--pad:#dfa066;--cu2:#38291a;
 --red:#f7aaa4;--red2:#3b2220;--blue:#9cc8ec;--blue2:#1a2c3b;--vio:#cdb8ee;--vio2:#2b2438;--gry2:#202d27;
 --code:#131e19;--ck:#eda9d0;--cs:#e8bb8a;--cc:#a0c5af;--cn:#9fc9f1;--cf:#8fd2e5;--cp:#d2b4ec;--ic:#25352d;--ich:#e6eee9}}
-:root[data-theme=dark]{color-scheme:dark;
+@media screen{:root[data-theme=dark]{color-scheme:dark;
 --bg:#101a16;--card:#17231e;--ink:#e6ede9;--mut:#b2c1ba;--line:#2b3b34;--edge:#6f867b;--mask:#7fd3b1;--mask2:#1b342a;--lnk:#7fd3b1;--cu:#eab584;--pad:#dfa066;--cu2:#38291a;
 --red:#f7aaa4;--red2:#3b2220;--blue:#9cc8ec;--blue2:#1a2c3b;--vio:#cdb8ee;--vio2:#2b2438;--gry2:#202d27;
---code:#131e19;--ck:#eda9d0;--cs:#e8bb8a;--cc:#a0c5af;--cn:#9fc9f1;--cf:#8fd2e5;--cp:#d2b4ec;--ic:#25352d;--ich:#e6eee9}
+--code:#131e19;--ck:#eda9d0;--cs:#e8bb8a;--cc:#a0c5af;--cn:#9fc9f1;--cf:#8fd2e5;--cp:#d2b4ec;--ic:#25352d;--ich:#e6eee9}}
 /* кнопка «Аа»: размер букв и шрифт текста. Все размеры букв заданы в rem, поэтому растут вместе */
 :root[data-size=s]{--k:.92}:root[data-size=l]{--k:1.12}:root[data-size=xl]{--k:1.26}
 :root[data-font=book]{--fr:KB,Georgia,"Times New Roman",serif}
@@ -102,15 +102,19 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .cont[hidden]{display:none}
 .cont small{display:block;color:var(--mask);font-size:.9375rem}
 .cont:hover b{text-decoration:underline}
+.cont span{display:block;margin-top:4px;color:var(--mut);line-height:1.45}.mh+.cont{margin:26px 0 40px;padding:18px 22px;border:1px solid var(--edge)}.mh+.cont b{font:720 1.375rem/1.25 var(--fh)}
+.side .tr{display:inline-block;margin:-4px 0 14px;font-weight:600}
+/* тренажёр: кнопки не мельче пальца, неверные варианты после ответа остаются читаемыми */
+.trainer .crumb{margin:0 0 12px}.trainer .d-dp{padding-top:26px}.trainer .d-s,.trainer .d-s.d-sm{width:44px;height:44px}.trainer .d-s.d-big{width:84px;height:84px}.trainer .d-b.d-sm{min-height:44px}.trainer .d-ls>li{grid-template-columns:44px minmax(0,5fr) minmax(0,6fr)}.trainer .d-card .d-e{grid-template-columns:44px minmax(0,1fr)}.trainer .d-opt .d-b:disabled{opacity:1}.trainer .d-opt .d-b:disabled:not(.d-ok):not(.d-no){border-style:dashed;background:none;color:var(--mut)}
+@media(max-width:640px){.trainer .d-ls>li{grid-template-columns:44px minmax(0,1fr)}}
 .hero .cont{max-width:34rem;margin:22px auto 0;text-align:center}
 .sub{margin:-6px 0 14px;color:var(--mut)}
-.two{display:grid;grid-template-columns:1.45fr 1fr;gap:48px}
 .lvs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .lvs a{display:grid;grid-template-columns:auto 1fr auto;column-gap:12px;align-items:center;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none}
 .lvs a:hover{border-color:var(--mask)}
 .lvs small{grid-column:1/-1;color:var(--mut);font-size:1rem;line-height:1.45;margin-top:4px}
 .m{color:var(--mut);font-size:.9375rem;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ls .m{text-align:right}.ls .m span{display:block}
+.ls .m{grid-column:2;white-space:normal}.ls .m>span{white-space:nowrap}.ls .m>span:not(:last-child):after{content:" ·"}
 .soon-m{padding:1px 7px;border-radius:9px;background:var(--gry2);color:var(--mut);font:500 .8125em/1.3 var(--f);white-space:nowrap}
 .lvs .m{grid-row:1;grid-column:3}
 .lvs.rc a{grid-template-columns:1fr auto}.lvs.rc .m{grid-column:2}.lvs+h2{margin-top:40px}
@@ -131,8 +135,8 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 
 /* список уроков */
 .ls{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.ls li{border-bottom:1px solid var(--line)}
-.ls li>:not(.st){display:grid;grid-template-columns:calc(var(--n,4)*.5625rem + 14px) 1fr auto;gap:4px 12px;align-items:baseline;padding:13px 8px;color:var(--ink);text-decoration:none}
+.ls>li{border-bottom:1px solid var(--line)}
+.ls li>:not(.st,.bf){display:grid;grid-template-columns:calc(var(--n,4)*.5625rem + 14px) 1fr;gap:3px 12px;align-items:baseline;padding:13px 8px;color:var(--ink);text-decoration:none}
 .ls a:hover{background:var(--card)}
 .ls a:hover b{color:var(--lnk);text-decoration:underline}
 .ls .n{font:600 .9375rem var(--mono);color:var(--cu);white-space:nowrap}
@@ -140,9 +144,8 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .ls small{display:block;color:var(--mut);font-size:1rem;line-height:1.45;margin-top:1px}
 .ls small em{font-style:normal;color:var(--ink)}
 .ls .soon>*{color:var(--mut)}.ls .soon b{font-weight:500}.ls .soon .n{color:var(--mut)}
-.gl li>:not(.st){grid-template-columns:1fr auto}
 .st{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0 8px 14px calc(var(--n,4)*.5625rem + 34px)}
-.ls .st li{border:0}.ls .st li>a{display:block;padding:3px 10px}
+.ls .st li>a{display:block;padding:3px 10px}
 .st a{border:1px solid var(--edge);border-radius:6px;color:var(--ink);text-decoration:none;font-size:.96875rem;line-height:1.4;background:var(--card)}
 .st a:hover{border-color:var(--mask);background:var(--mask2)}.st b{font:600 .875rem var(--mono);color:var(--cu);margin-right:4px}
 .ls .is-done .m:before,.side .is-done a:after{content:"✓ ";color:var(--mask);font-weight:700}
@@ -160,17 +163,6 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 /* маршрут: блоки соединены дорожкой, как на плате */
 .road h2 .lv{margin-right:12px}.road>p,.side-r>p{margin:18px 0}
 .road .cont{margin:22px 0 0}
-.map{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--line)}
-.map>li{display:grid;grid-template-columns:160px 1fr;gap:6px 20px;padding:16px 0;border-bottom:1px solid var(--line)}
-.map p{margin:5px 0 0;display:flex;gap:10px;align-items:center;font-weight:600;align-self:start}
-.map ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 0}
-.map ol li{display:flex;align-items:center}
-.map ol:not(.br) li+li:before{content:"";width:16px;height:2px;background:var(--pad)}
-.map .br{gap:8px}
-.map a{display:block;padding:5px 12px;border:1.5px solid var(--edge);border-radius:6px;background:var(--card);color:var(--ink);text-decoration:none;font-size:1rem;line-height:1.4}
-.map ol:not(.br) a{border-color:var(--pad)}
-.map a:hover{background:var(--cu2)}
-.map a b{font:600 .875rem var(--mono);color:var(--cu);margin-right:3px}
 .lev{margin-top:72px}.lev>h2{font-size:2.125rem}
 .blk{margin-top:38px;scroll-margin-top:12px}
 .blk h3{font-size:1.5rem;display:flex;gap:12px;align-items:baseline}
@@ -181,7 +173,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .side-r details{border-top:1px solid var(--line);scroll-margin-top:0}.side-r details:last-child{border-bottom:1px solid var(--line)}
 .side-r summary{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:14px 8px;cursor:pointer;font-size:1.1875rem}
 .side-r summary b{font-weight:600}.side-r summary:hover b{color:var(--lnk);text-decoration:underline}
-.side-r summary b:before{content:"+";display:inline-block;width:1.2em;color:var(--cu);font-family:var(--mono)}.side-r [open] summary b:before{content:"−"}
+.side-r summary b:before{content:"+";display:inline-block;width:1.2em;color:var(--cu);font-family:var(--f)}.side-r [open] summary b:before{content:"−"}
 .side-r details>p{margin:0 8px 14px;max-width:46rem;color:var(--mut)}.side-r details .ls{margin-bottom:18px}
 .nb .rn{grid-column:1/-1;border-color:var(--pad)}
 .lay.two-col{grid-template-columns:minmax(0,1fr) 260px;max-width:1120px}
@@ -211,7 +203,7 @@ article{max-width:49rem;margin:0 auto;padding:32px 0 80px;overflow-wrap:break-wo
 article .crumb,article .pass,article table,article figcaption,article .code-h,article .tcap,article .fnote,.lf,.nb,.toc-m{font-family:var(--f)}
 .crumb{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin:0 0 12px;font-size:1rem;line-height:1.5;color:var(--mut)}
 .crumb .bk{flex-basis:100%;height:0}
-.lh h1{max-width:var(--text)}
+.lh h1{max-width:var(--text)}.lh-tr{margin:14px 0 0}.lh-tr a{font-weight:600}.lh-tr span{color:var(--mut)}
 /* кнопка «Аа» */
 .rd{position:relative;margin-left:auto}
 .rd summary{list-style:none;display:flex;align-items:center;gap:8px;height:34px;padding:0 13px;border:1px solid var(--edge);border-radius:7px;color:var(--ink);cursor:pointer;font-size:.96875rem}
@@ -255,10 +247,15 @@ article .lead{margin:14px 0 0;font-size:1.3125rem}
 code{font:460 .89em var(--mono);font-variant-ligatures:none;background:var(--gry2);padding:.1em .34em;border-radius:4px;overflow-wrap:anywhere}
 strong code,b code,th code,h2 code,h3 code,h4 code{font-weight:600}
 .nw{white-space:nowrap}.ipa{font-family:KI,"Segoe UI",sans-serif;font-size:1.03em;white-space:nowrap}
-article a,article em{overflow-wrap:anywhere}
+article a,article em{overflow-wrap:anywhere}article td a,article td em{overflow-wrap:break-word}
+.lead+.cg{margin-top:34px}
 math{font-family:KMath,"Cambria Math",math;font-size:1.1em}
 .mth{display:block;overflow-x:auto;overflow-y:hidden;padding:5px 0;scrollbar-width:thin}
 .mth math{font-size:1.16em}
+.mw{text-align:center;line-height:1.1}.mw>span{display:inline-block;max-width:100%}
+/* тень справа: формула не поместилась, её можно подвинуть. --bk это цвет рамки, в которой она стоит */
+.co,.answer{--bk:var(--gry2)}.co-why{--bk:var(--blue2)}.co-tip{--bk:var(--mask2)}.co-warn{--bk:var(--cu2)}.co-err{--bk:var(--red2)}.co-task,.co-check{--bk:var(--vio2)}
+.mth{background:linear-gradient(270deg,var(--bk,var(--bg)) 40%,transparent) 100% 0/40px 100% no-repeat local,linear-gradient(270deg,color-mix(in srgb,var(--edge) 60%,transparent),transparent) 100% 0/12px 100% no-repeat scroll}
 figure{margin:30px 0;text-align:center}
 figure img{display:block;margin:0 auto;height:auto;background:#fff;border-radius:6px;cursor:zoom-in;border:1px solid var(--line)}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px;align-items:start;margin:30px 0}.duo figure{margin:0}
@@ -272,9 +269,9 @@ background:linear-gradient(90deg,var(--card) 40%,transparent) 0 0/44px 100% no-r
 linear-gradient(90deg,#0004,transparent) 0 0/14px 100% no-repeat scroll,linear-gradient(270deg,#0004,transparent) 100% 0/14px 100% no-repeat scroll,var(--card)}
 .swh{display:flex;align-items:center;gap:7px;margin:0 0 7px!important;font:500 .96875rem/1.35 var(--f);color:var(--mut)}.swh svg{width:18px;height:18px}
 table{border-collapse:collapse;width:100%;font-size:1.03125rem;line-height:1.47}
-th,td{text-align:left;vertical-align:top;padding:10px 14px;min-width:84px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px}thead th,tbody:first-child>tr:first-child>td{min-width:84px}table .thin{min-width:0!important}td.nw,.cw{white-space:nowrap}.cl{overflow-wrap:break-word}@media (max-width:640px){td.nw-l{white-space:normal}}
 th{background:var(--mask2);font-weight:650}
-td{border-top:1px solid var(--line)}
+td{border-top:1px solid var(--line)}td img{height:auto}
 tbody tr:first-child td{border-top:0}
 td p:last-child,td ul{margin:0}
 .tw.fix td:first-child,.tw.fix th:first-child{position:sticky;left:0;z-index:1;box-shadow:1px 0 0 var(--line),7px 0 9px -8px #0008}
@@ -301,8 +298,8 @@ td p:last-child,td ul{margin:0}
 .gap{display:inline-block;min-width:3em;border-bottom:2px solid var(--pad);line-height:1.1}
 .gap.on{display:inline;border-color:var(--ok);color:var(--ok)}
 .q-o{display:flex;flex-wrap:wrap;gap:10px}.q-o.wide{flex-direction:column}
-.q button,.qz-s button,.say-b button{min-height:46px;padding:9px 18px;border:1.5px solid var(--edge);border-radius:9px;background:var(--card);color:var(--ink);font-size:1.0625rem;line-height:1.35;text-align:left}
-.q button:hover,.qz-s button:hover,.say-b button:hover{border-color:var(--mask);background:var(--mask2)}
+.q button:not(.copy),.qz-s button,.say-b button{min-height:46px;padding:9px 18px;border:1.5px solid var(--edge);border-radius:9px;background:var(--card);color:var(--ink);font-size:1.0625rem;line-height:1.35;text-align:left}
+.q button:not(.copy):hover,.qz-s button:hover,.say-b button:hover{border-color:var(--mask);background:var(--mask2)}
 .q button[aria-pressed=true]{border-color:var(--mask);box-shadow:inset 0 0 0 1px var(--mask)}
 .q-o [aria-disabled=true]{cursor:default}
 .q-o button.off,.q-o button.off:hover{border-color:var(--line);background:none;color:var(--mut)}
@@ -322,6 +319,25 @@ td p:last-child,td ul{margin:0}
 .qa>div{margin-top:12px;padding:12px 18px;border-left:4px solid var(--ok);border-radius:0 8px 8px 0;background:var(--ok2);color:var(--ink)}
 .qa>div>:last-child{margin-bottom:0}.qa p{margin-bottom:.6em}.qa code,.q-w code{background:var(--card)}
 .q-n{color:var(--ink)}
+.q-ex{margin:0 0 14px;padding:12px 18px;border-left:4px solid var(--mask);border-radius:0 8px 8px 0;background:var(--mask2);max-width:var(--text)}
+.q-ex p{margin:0 0 .45em}.q-ex p:last-child{margin:0}.q-ex code{background:var(--card)}.q-ex .q-p{display:flex;flex-wrap:wrap;gap:4px 20px;padding:0!important}.q-ex .say{display:inline-block;padding:5px}
+.q-help{margin:0 0 16px!important;font-size:1.0625rem}.q-ck{margin-top:-18px;margin-bottom:36px}
+.q-ck label{display:flex;gap:12px;align-items:flex-start;padding:7px 0;cursor:pointer}.q-ck input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--ok)}
+/* ролики YouTube (video.py): дополнение, поэтому без рамки и цвета, мельче текста урока */
+.yt{max-width:var(--text);margin:30px 0 10px;padding:13px 0 0;border-top:1px solid var(--line);font-family:var(--f);font-size:1.0625rem;line-height:1.5}
+.yt .yt-h{margin:0;color:var(--mut);font-size:1rem}
+.yt ul,.yt-l{list-style:none;margin:0!important;padding:0!important}
+.yt li,.yt-l li{position:relative;margin:0!important;padding:9px 0 9px 27px}
+.yt li:before,.yt-l li:before{content:"";position:absolute;left:4px;top:calc(9px + .37em);border:.38em solid transparent;border-left:.62em solid var(--mut)}
+.yt small,.yt-l small{display:block;color:var(--mut);font-size:1rem}
+.yt li p{margin:1px 0 0;color:var(--ink)}
+.yt summary{display:inline-flex;align-items:center;min-height:44px;color:var(--lnk);font-weight:600;cursor:pointer;list-style:none}
+.yt summary::-webkit-details-marker{display:none}.yt summary:hover{text-decoration:underline}.yt [open]>summary{display:none}
+.videos section{margin-top:56px;scroll-margin-top:20px}.videos h2{font-size:1.6875rem}.videos h3{font-size:1.1875rem;margin:26px 0 4px}
+.videos h3 a{color:inherit;text-decoration:none}.videos h3 a:hover{text-decoration:underline}.videos .jump{flex-wrap:wrap;gap:4px 22px}
+.videos .hint{max-width:var(--text);margin:14px 0 22px}.videos h2 .n{margin-right:11px;color:var(--cu);font:600 1.375rem var(--mono)}.jump .n{margin-right:5px}
+.brd>*{max-width:var(--text)}.brd figure,.brd .tw{max-width:none}.brd figure img{max-width:min(100%,900px)}.brd figure{text-align:left;margin:34px 0 0}.brd figure img,.brd figcaption{margin-left:0}.brd h2+.tw{margin-top:18px}.brd .fls{margin-top:24px}
+.brd .lead p{margin:0}.brd section li{margin:8px 0}.brd td:first-child{white-space:nowrap;font-weight:600}.ask dt{font-weight:600;margin-top:18px}.ask dd{margin:4px 0 0}.able dd{line-height:1.9}
 .q-m{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 2px!important}.q-m button{min-height:44px}
 .q-m button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:var(--card);font-weight:600}
 .is-no .q-m button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
@@ -336,17 +352,21 @@ td p:last-child,td ul{margin:0}
 tr.sel td{background:var(--mask2)!important;font-weight:600}
 /* слова и звуки: нажатие играет запись */
 .say{color:inherit;text-decoration:underline dotted var(--lnk) 2px;text-underline-offset:4px;border-radius:5px;padding:2px 3px;margin:0 -3px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-td .say:after,.q .say:after,.say-h i{content:"";display:inline-block;width:.95em;height:.95em;margin:0 1px -.13em .28em;background:var(--lnk);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7.500v5h3.200L11 16.500v-13L6.200 7.500z' fill='%23000'/%3E%3Cpath d='M14 7.200a4 4 0 0 1 0 5.600M16.300 4.800a7.300 7.300 0 0 1 0 10.400'/%3E%3C/svg%3E")}
+td .say:after,.q .say:after,.q-ex .say:after,figcaption .say:after,.say-h i,.rec:before{background:var(--lnk);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7.500v5h3.200L11 16.500v-13L6.200 7.500z' fill='%23000'/%3E%3Cpath d='M14 7.200a4 4 0 0 1 0 5.600M16.300 4.800a7.300 7.300 0 0 1 0 10.400'/%3E%3C/svg%3E")}
+.say-h i{display:inline-block;width:.95em;height:.95em}
+/* неразрывный пробел держит значок у последнего слова: отдельно на новую строку он не уходит */
+td .say:after,.q .say:after,.q-ex .say:after,figcaption .say:after{content:"\a0";padding-left:.78em;margin-left:.2em}
+.rec{white-space:nowrap}.rec:before{content:"\a0";padding-left:.78em;margin-right:.3em}
 .say:hover{background:var(--mask2)}.say.on{background:var(--lnk);color:var(--card);text-decoration-color:transparent}.say.on:after{background:var(--card)}.say.off{color:var(--mut)}
-td .say{display:inline-block;padding:5px 5px;margin:-5px -5px;text-decoration:none}
-.say-h{display:block;margin:0 0 14px!important;padding:10px 14px;border-radius:8px;background:var(--mask2);font:500 1rem/1.45 var(--f)}.say-h i{margin:0 .15em -.13em}.say-h u{text-decoration:underline dotted var(--lnk) 2px;text-underline-offset:4px}
+td .say,figcaption .say{padding:5px 5px;margin:0 -5px;text-decoration:none}
+.toc-m+.say-h{margin-top:22px!important}.say-h{display:block;margin:0 0 14px!important;padding:10px 14px;border-radius:8px;background:var(--mask2);font:500 1rem/1.45 var(--f)}.say-h i{margin:0 .15em -.13em}.say-h u{text-decoration:underline dotted var(--lnk) 2px;text-underline-offset:4px}
 .say-b{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px!important;font-family:var(--f)}.say-b button{min-height:42px;padding:7px 16px;font-size:1rem;font-weight:600}
 .say-b button[aria-pressed=true]{background:var(--mask);border-color:var(--mask);color:var(--bg)}
 .qz-a{display:block;width:100%;max-width:30rem;margin:0 0 16px}
 /* код */
 .code{--pb:var(--code);margin:0 0 24px;border:1px solid var(--line);border-radius:8px;background:var(--pb);overflow:hidden}
 .code-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 5px 4px 16px;border-bottom:1px solid var(--line);font-size:.9375rem;color:var(--mut);min-height:38px}
-.code-h span{overflow-wrap:anywhere;line-height:1.35}
+.code-h span{overflow-wrap:anywhere;line-height:1.35}.code-h a{color:inherit}
 .copy{border:0;background:none;color:var(--lnk);border-radius:5px;padding:5px 12px;font-size:.9375rem;font-weight:600;flex:none}
 .copy:hover{background:var(--mask2)}
 pre{margin:0;padding:14px 16px;font-size:.9375rem;line-height:1.6;overflow-x:auto;tab-size:4;scrollbar-width:thin}
@@ -416,6 +436,7 @@ input::placeholder{color:var(--mut);opacity:1}
 mark{background:var(--cu2);color:inherit;border-radius:2px;box-shadow:0 0 0 1px var(--cu2)}
 .cr{margin-top:12px}.cr .hit{border-bottom:1px solid var(--line);border-radius:0}
 /* увеличенная картинка */
+.cheat p>img{display:block;max-width:100%;height:auto;margin:14px 0;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:zoom-in}
 .zoom{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#0b1410f2;overflow:auto;overscroll-behavior:contain}
 .zoom[open]{display:grid}
 .zoom img{margin:auto;max-width:96vw;max-height:94dvh;background:#fff;cursor:zoom-in;border-radius:4px}
@@ -433,11 +454,10 @@ article{padding-top:20px;font-size:1.125rem}.pass div{grid-template-columns:1fr;
 .chip{display:block;margin-top:26px;border-left:16px solid var(--ic)}.ic{display:none}
 .pins,.pins.r{flex-direction:column;padding:0}.pins a,.pins.l a{flex-direction:row;text-align:left;min-height:56px}.pins .pad{width:22px}.pins.l .pad{border-radius:0 3px 3px 0}
 .pins a:hover .pad{width:28px}
-.two{grid-template-columns:1fr;gap:44px}.ls li>:not(.st){grid-template-columns:calc(var(--n,4)*.5625rem + 6px) 1fr;padding:13px 0}.ls .m{grid-column:2;white-space:normal;text-align:left}.ls .m span{display:inline}.ls .m span+span:before{content:"· "}.gl li>:not(.st){grid-template-columns:1fr auto}
+.ls li>:not(.st,.bf){grid-template-columns:calc(var(--n,4)*.5625rem + 6px) 1fr;padding:13px 0}
 .st{padding:0 0 14px calc(var(--n,4)*.5625rem + 18px)}
 .mh{gap:16px}.pin{font-size:1.25rem;padding:12px 9px}
 .nb{grid-template-columns:1fr}.nb .next{grid-column:1}
-.map>li{grid-template-columns:1fr}.map a{padding:5px 9px}.map ol:not(.br) li+li:before{width:9px}.lev,.side-r{margin-top:52px}.side-r summary{font-size:1.125rem}.side-r summary .m{white-space:normal;text-align:right}
 .top nav a[href$="levels.html"]{display:none}
 .credits th,.credits td{min-width:0;padding:8px 9px;overflow-wrap:anywhere}.credits table{table-layout:fixed;font-size:.96875rem}.credits td:first-child{width:auto}
 .home h2,.lev>h2,.side-r>h2,.levels h2{font-size:1.6875rem}.blk h3{font-size:1.3125rem}
@@ -446,8 +466,21 @@ article{padding-top:20px;font-size:1.125rem}.pass div{grid-template-columns:1fr;
 article h2{font-size:1.625rem;margin-top:48px}article h2.part{font-size:1.875rem}article h3{font-size:1.3125rem;margin-top:34px}article h4{font-size:1.15625rem}
 .co{padding:15px 16px}.pass{padding:4px 15px}
 .qz>ol{padding:0 14px}.q{padding:15px 0 17px}.q:before{top:16px;line-height:1.734375rem}.q-t{padding-left:27px}.q-p{padding-left:27px}.q-o:not(.wide) button{flex:1 1 auto;text-align:center}.qz-s button{margin-left:0}.qr{padding:15px 16px}.qr li{font-size:1.1875rem}.qa>div{padding:11px 14px}
-table{font-size:1rem}th,td{padding:9px 11px}
+table{font-size:1rem}th,td{padding:9px 11px}td{hyphens:auto}
 pre{padding:13px 14px}pre code{font-size:.875rem}}
+/* таблицы с длинным текстом на телефоне: строка становится карточкой (tables.py ставит классы и имена столбцов) */
+@media screen and (max-width:640px){
+.tw.tcs,.tw.voc{overflow:visible;background:var(--card)}
+:is(.tcs,.voc)>table>thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:is(.tcs,.voc)>table,:is(.tcs,.voc) tbody{display:block}
+:is(.tcs,.voc) tr{display:block;padding:13px 14px 14px}:is(.tcs,.voc) tr+tr{border-top:1px solid var(--edge)}
+:is(.tcs,.voc) td{display:block;min-width:0;padding:0;border:0;overflow-wrap:break-word}
+.tcs td+td{margin-top:5px}.tcs td:first-child{font-weight:600}
+.tcs td+td:before{content:var(--h);color:var(--mut)}
+.tcs td:nth-child(2){--h:var(--h2)}.tcs td:nth-child(3){--h:var(--h3)}.tcs td:nth-child(4){--h:var(--h4)}.tcs td:nth-child(5){--h:var(--h5)}.tcs td:nth-child(6){--h:var(--h6)}
+.tcs.num td:first-child{float:left;margin-right:.6em;color:var(--cu)}.tcs.num td:nth-child(2){margin-top:0;font-weight:600}.tcs.num td:nth-child(2):before{content:none}
+.voc tr{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,12fr);gap:5px 14px}.voc td:nth-child(3){grid-column:1/-1}
+}
 /* смена темы, как на основном сайте: все цвета вместе перетекают за 0,45 с.
    Плавно меняются сами переменные, поэтому и длинные уроки не тормозят.
    Новую цветовую переменную добавить в оба списка. */
@@ -466,6 +499,8 @@ pre{padding:13px 14px}pre code{font-size:.875rem}}
 @property --cf{syntax:"<color>";inherits:true;initial-value:#888}@property --cp{syntax:"<color>";inherits:true;initial-value:#888}
 @property --ic{syntax:"<color>";inherits:true;initial-value:#888}@property --ich{syntax:"<color>";inherits:true;initial-value:#888}
 @property --btn{syntax:"<color>";inherits:true;initial-value:#888}@property --btnt{syntax:"<color>";inherits:true;initial-value:#888}
+::view-transition{pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:ease}
 :root.theming{transition:.45s ease;transition-property:--bg,--card,--ink,--mut,--line,--edge,--mask,--mask2,--lnk,--cu,--pad,--cu2,--red,--red2,--blue,--blue2,--vio,--vio2,--gry2,--code,--ck,--cs,--cc,--cn,--cf,--cp,--ic,--ich,--btn,--btnt}
 [data-theme-toggle] svg{width:18px;height:18px;stroke-width:2;transition:transform .45s ease}
 [data-theme-toggle]:active svg{transform:rotate(40deg) scale(.9)}
@@ -475,6 +510,58 @@ pre{padding:13px 14px}pre code{font-size:.875rem}}
 :root[data-theme=dark] [data-theme-toggle] .moon{display:block}
 @media(prefers-reduced-motion:reduce){:root.theming,[data-theme-toggle] svg{transition:none}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-@media print{.top,.side,.toc,.toc-m,.nb,.lf,.copy,.hl,.rd,.say-b,.qz-s,.swh{display:none!important}.lay{display:block}article{max-width:none}pre{white-space:pre-wrap}body{background:#fff}}
+/* сдвоенная таблица «Слово, Смысл, Слово, Смысл»: правая половина встаёт под левую, алфавит идёт по порядку */
+@media screen and (max-width:640px){
+.tw.dbl{overflow:visible}.dbl>table,.dbl thead{display:block}
+.dbl thead tr,.dbl tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tri thead tr,.tri tbody{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dbl tbody tr{display:contents}.dbl th{min-width:0!important}
+.dbl td{min-width:0!important;border:0;border-top:1px solid var(--line)!important;overflow-wrap:break-word}.dbl td:empty{display:none}
+.dbl:not(.tri) td:nth-child(n+3),.tri td:nth-child(n+4){order:1}
+.dbl:not(.tri) th:nth-child(n+3),.tri th:nth-child(n+4){display:none}
+}
+@media print{.top,.side,.toc,.toc-m,.nb,.lf,.copy,.hl,.rd,.say-b,.qz-s,.swh,.flt,.yt,.dlb,.fls,.say-h,.q-p,.qz-a,.jump,.find{display:none!important}.say:after,.rec:before,.fl:after{display:none!important}.say,.rec,.fl{color:inherit!important;text-decoration:none!important;border:0!important}h2,h3,h4{break-after:avoid}tr,figure,li.q{break-inside:avoid}.lay{display:block}article{max-width:none}pre{white-space:pre-wrap}body{background:#fff}}
 @media(max-width:400px){.top{padding:0 10px;gap:5px}.top nav a{padding:6px 5px;font-size:14.5px}}
 @media(max-width:374px){.top nav a{padding:6px 4px;font-size:14px}.top{gap:3px}}
+
+/* повторение: «Вспомните» в начале урока, repeat.html, check/N.html, study.html (recall.py, recall.js) */
+.rep summary{display:flex;align-items:center;min-height:44px;margin:-8px 0 0!important;cursor:pointer;list-style:none}
+.rep summary::-webkit-details-marker{display:none}
+.rep summary:before,.rpt-l summary:before{content:"+";width:1.1em;font-family:var(--f);font-weight:650}.rep [open]>summary:before,.rpt-l[open] summary:before{content:"−"}
+.rep summary:hover{text-decoration:underline}.rep details:not([open])>summary{margin:-8px 0!important}
+.rep .qz-s button{border-color:var(--vio)}
+.aft .chk{display:block;width:fit-content;margin-top:8px;padding:8px 0;font-weight:600}
+.rpt article{margin:0;padding:0}.rpt h2{margin-top:52px}.rpt>h2{font-size:1.625rem}
+.rpt-n{margin:30px 0 0;font-size:1.25rem;font-weight:600;max-width:var(--text)}
+.rpt-q .qz{margin:14px 0 0}.rpt-b{margin:20px 0 0}.rpt-b .bt{cursor:pointer;font-family:var(--f)}
+.rpt-l{margin:44px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rpt-l summary{display:flex;align-items:center;min-height:56px;font-size:1.1875rem;font-weight:600;cursor:pointer;list-style:none}
+.rpt-l summary::-webkit-details-marker{display:none}.rpt-l summary:hover{text-decoration:underline}
+.rpt-l h2{margin:22px 0 4px;font-size:1.125rem}.rpt-l ul{list-style:none;margin:0;padding:0}.rpt-l ul:last-child{margin-bottom:20px}
+.rpt-l label{display:flex;gap:12px;align-items:center;min-height:44px;padding:5px 0;cursor:pointer;line-height:1.35}
+.rpt-l input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--mask)}
+.rpt-l b{font:600 .9375rem var(--mono);color:var(--cu);margin-right:6px}
+.due{display:block;width:fit-content;margin:18px 0 0;padding:11px 18px;border:1.5px solid var(--edge);border-radius:8px;color:var(--ink);text-decoration:none}.due[hidden]{display:none}
+.due:hover{border-color:var(--mask);background:var(--mask2)}.hero .due{margin-left:auto;margin-right:auto}
+.study article{font-family:var(--f)}
+@media(max-width:860px){.top nav a[href$="repeat.html"]{display:none}.hero .due{margin-left:0}}
+@media print{.rep,.rpt-q,.rpt-n,.rpt-l,.due,.chk{display:none!important}}
+/* тесты по уровням (exam.py): под вопросом стоят код и рисунки, в приёмке галочки, подсказки открываются по одной */
+.exl{margin:26px 0 0}.exl .chk{display:inline-block;padding:11px 18px;border:1.5px solid var(--edge);border-radius:8px;color:var(--ink);font-weight:600;text-decoration:none}.exl .chk:hover{border-color:var(--mask);background:var(--mask2)}
+.q>p:not([class]){margin:0 0 12px}.q>.code{margin:0 0 14px}.q>figure{margin:4px 0 16px}
+.hint{margin:10px 0}.ck{display:flex;gap:10px;align-items:center;min-height:32px;cursor:pointer}article li.ckl{list-style:none;margin-left:-1.4em}article li.ckl .ck,.tw td>.ck{align-items:flex-start;min-height:0}article li.ckl .ck{padding:4px 0}article li.ckl .ck input{margin-top:3px}.tw td>.ck{margin-bottom:4px}td.cb{width:46px}.ck input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--mask)}
+@media screen and (max-width:640px){.tcs.acc tr{display:grid;grid-template-columns:auto 1fr;gap:0 12px}.tcs.acc td:first-child{float:none;margin:0;grid-row:1/4}.ck{min-height:44px;margin:-10px 0;align-items:center}article li.ckl .ck{margin:0;padding:8px 0}.tw td>.ck{margin:0 0 4px}.tw td.cb>.ck{min-height:44px;margin:-10px -14px;padding:10px 14px}}
+@media print{.exl{display:none}}
+.fin{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fin li{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1px solid var(--edge);border-radius:8px;background:var(--card)}
+.fin b{font-size:1.1875rem}.fin small{color:var(--mut);font-size:1rem;line-height:1.45}.fin span{margin-top:auto;padding-top:6px;font-weight:600}
+.sht{display:inline-flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.sht input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--mask)}
+@media(max-width:860px){.fin{grid-template-columns:1fr}}
+@media(max-width:359px){.hero h1{font-size:1.75rem}}
+.sd-w{color:var(--mut);padding:12px 4px;margin:0}
+/* Код за краем экрана браузер не раскладывает, пока до него не долистали. Высота блока известна заранее: число строк --n × 1,5rem и поля.
+   Поля стоят у code, а не у pre: Firefox считает их у pre иначе, и страница прыгала бы при листании */
+pre{padding:0;content-visibility:auto;contain-intrinsic-height:calc(var(--n,8)*1.5rem + 28px)}
+pre code{display:block;width:max-content;min-width:100%;padding:14px 16px;line-height:1.5rem}
+@media(max-width:860px){pre{padding:0;contain-intrinsic-height:calc(var(--n,8)*1.5rem + 26px)}pre code{padding:13px 14px}}
+:root[data-code=wrap] pre{content-visibility:visible}:root[data-code=wrap] pre code{width:auto}
+@media print{pre{content-visibility:visible}pre code{width:auto}}

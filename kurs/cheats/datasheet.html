@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Даташит и выбор микросхемы · Шпаргалки · KURS</title><meta name="description" content="Какой документ открыть, что искать, четыре проверки до подключения, незнакомый датчик, регистры, диаграммы, как читать имя STM32">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="Даташит и выбор микросхемы · Шпаргалки"><meta property="og:description" content="Какой документ открыть, что искать, четыре проверки до подключения, незнакомый датчик, регистры, диаграммы, как читать имя STM32"><meta property="og:url" content="https://antiplagiat.com.by/kurs/cheats/datasheet.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg?a2c6616e" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?a2c6616e">
+<link rel="stylesheet" href="../assets/nav.css?a2c6616e">
+<link rel="stylesheet" href="../assets/web.css?a2c6616e">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+</head>
+<body class="lesson cheats" data-root="../">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html" aria-label="KURS, главная"><i></i>KURS</a>
+<a class="mb" href="../levels.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg><span class="mb-d">Уроки</span><span class="mb-p">Меню</span><svg class="mb-v" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></a>
+<nav aria-label="Разделы сайта"><a href="../road.html">Дорожная карта</a><a href="../projects.html">Проекты</a><a href="../cheats/index.html" aria-current="page">Шпаргалки</a><a href="../repeat.html">Повторение</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search aria-label="Поиск по курсу"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
+</header>
+<div class="lay"><aside class="side" aria-label="Все шпаргалки"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Все шпаргалки</summary><div><a class="mod" href="index.html">Шпаргалки</a><p>Команды</p><ol><li><a href="git.html">Git и GitHub</a></li><li><a href="linux.html">Linux и bash</a></li><li><a href="docker.html">Docker</a></li><li><a href="windows-terminal.html">Терминал Windows</a></li><li><a href="ssh-putty.html">SSH, PuTTY и порт из Python</a></li><li><a href="gdb-flash.html">Прошивка и отладка из терминала</a></li><li><a href="cmake-gcc.html">CMake, Ninja и компилятор ARM</a></li><li><a href="zephyr-west.html">Zephyr и west</a></li><li><a href="python.html">Python для инженера</a></li></ol><p>STM32</p><ol><li><a href="c-syntax.html">Язык C для микроконтроллера</a></li><li><a href="stm32-start.html">STM32: каркас программы</a></li><li><a href="stm32-gpio.html">STM32: светодиод и кнопка</a></li><li><a href="stm32-uart.html">STM32: UART и printf</a></li><li><a href="stm32-timers-pwm.html">STM32: таймеры и ШИМ</a></li><li><a href="stm32-adc-dac.html">STM32: АЦП и ЦАП</a></li><li><a href="stm32-i2c-spi.html">STM32: I2C и SPI</a></li><li><a href="stm32-system.html">STM32: сброс, сон, часы, настройки</a></li><li><a href="stm32-patterns.html">Готовые алгоритмы</a></li><li><a href="registers-bits.html">Регистры STM32</a></li><li><a href="stm32-boards.html">Три платы Nucleo</a></li><li><a href="cubemx.html">CubeMX и CubeIDE</a></li></ol><p>Модули</p><ol><li><a href="modules-sensors.html">Датчики</a></li><li><a href="modules-wifi-ble.html">Wi-Fi и Bluetooth</a></li><li><a href="modules-displays-motors.html">Экраны, лента, реле и моторы</a></li><li><a href="modules-input.html">Клавиатура, пульт, RFID, индикаторы</a></li><li><a href="modules-data.html">Весы, термопара, GPS, радио, карта памяти</a></li></ol><p>ESP32</p><ol><li><a href="esp32-start.html">ESP32, основные блоки</a></li><li><a href="esp32-net.html">ESP32, Wi-Fi и сеть</a></li></ol><p>RTOS</p><ol><li><a href="freertos.html">FreeRTOS</a></li><li><a href="zephyr.html">Zephyr</a></li></ol><p>Связь</p><ol><li><a href="modbus.html">Modbus RTU</a></li><li><a href="buses.html">Какую шину выбрать</a></li><li><a href="can.html">CAN и CAN FD</a></li></ol><p>Электроника</p><ol><li><a href="formulas.html">Формулы</a></li><li><a href="components-marking.html">Маркировка и корпуса</a></li><li><a href="measuring.html">Мультиметр и осциллограф</a></li><li><a href="soldering.html">Пайка</a></li><li><a href="logic.html">Цифровая логика</a></li><li><a href="circuits.html">Теория цепей</a></li><li><a href="maths.html">Математика</a></li><li><a href="datasheet.html" aria-current="page">Даташит и выбор микросхемы</a></li><li><a href="schematics.html">Готовые схемы</a></li></ol><p>Altium и KiCad</p><ol><li><a href="altium.html">Altium Designer</a></li><li><a href="kicad.html">KiCad</a></li></ol><p>Если не работает</p><ol><li><a href="not-working.html">Не работает</a></li></ol><p>Английский для инженера</p><ol><li><a href="../m14/shpargalka-na-pechat.html">Шпаргалка на печать</a></li><li><a href="../m14/gotovye-frazy.html">Готовые фразы</a></li><li><a href="../m14/sokrascheniya.html">Сокращения инженера</a></li><li><a href="../m14/slovar-ot-a-do-ya.html">Словарь от A до Я</a></li><li><a href="../m14/slovar-v-kartinkah.html">Словарь в картинках</a></li><li><a href="../m14/nadpisi-v-programmah-i-na-priborah.html">Надписи в программах, на приборах и упаковках</a></li></ol></div></details></aside>
+<main id="main"><article class="cheat"><header class="lh"><div class="crumb"><a href="index.html">Шпаргалки</a><span>Электроника</span><details class="rd"><summary aria-label="Аа: размер букв и шрифт"><b>Аа</b></summary></details></div><h1>Даташит и выбор микросхемы</h1><p class="lead">Какой документ открыть, что искать, четыре проверки до подключения, незнакомый датчик, регистры, диаграммы, как читать имя STM32</p>
+<label class="flt"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" data-filter placeholder="Найти на этой странице" aria-label="Найти на этой странице"></label></header>
+<p class="none" hidden>На этой странице такого нет. Попробуйте <button type="button" data-search>поиск по всему курсу</button>.</p>
+<p>Даташит не читают подряд. К нему приходят с вопросом.</p>
+
+
+<section class="sec" id="nayti-otvet"><h2>Найти ответ</h2>
+
+
+</section>
+<section class="card" id="kakoy-dokument-otkryt"><h3>Какой документ открыть</h3>
+
+
+<div class="tw tcs" style='--h2:"Документ: ";--h3:"F446RE: ";--h4:"G071RB: ";--h5:"H743ZI2: "'><table>
+<thead>
+<tr class="header">
+<th>Вопрос</th>
+<th>Документ</th>
+<th>F446RE</th>
+<th>G071RB</th>
+<th>H743ZI2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ножки, напряжения, токи, корпус</td>
+<td>Datasheet</td>
+<td>DS10693</td>
+<td>DS12232</td>
+<td>DS12110</td>
+</tr>
+<tr class="even">
+<td>Что делает регистр и бит</td>
+<td>Reference manual</td>
+<td>RM0390</td>
+<td>RM0444</td>
+<td>RM0433</td>
+</tr>
+<tr class="odd">
+<td>Чип работает не так, как написано</td>
+<td>Errata sheet</td>
+<td>ES0298</td>
+<td>ES0418</td>
+<td>ES0392</td>
+</tr>
+<tr class="even">
+<td>Разъёмы, перемычки, светодиоды платы</td>
+<td>User manual</td>
+<td>UM1724</td>
+<td>UM2324</td>
+<td>UM2407</td>
+</tr>
+<tr class="odd">
+<td>Ядро, NVIC, SysTick</td>
+<td>Programming manual</td>
+<td>PM0214</td>
+<td>PM0223</td>
+<td>PM0253</td>
+</tr>
+<tr class="even">
+<td>Как правильно применить</td>
+<td>Application note</td>
+<td>AN...</td>
+<td>AN...</td>
+<td>AN...</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p>Наберите номер на st.com. У датчика почти всё в одном файле, берите его на сайте завода: на сборниках лежат старые версии. Как пользоваться функциями HAL, написано в начале файлов вроде <code>stm32f4xx_hal_uart.c</code>.</p>
+
+
+</section>
+<section class="card" id="chto-nabrat-v-ctrl-f"><h3>Что набрать в Ctrl+F</h3>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Вопрос</th>
+<th>Слова для поиска</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Чем питать</td>
+<td><code class="cl">operating conditions</code>, <code class="cl">supply voltage</code></td>
+</tr>
+<tr class="even">
+<td>От чего сгорит</td>
+<td><code class="cl">absolute maximum</code></td>
+</tr>
+<tr class="odd">
+<td>Какая ножка что делает</td>
+<td><code class="cl">pin description</code>, <code class="cw">pinout</code></td>
+</tr>
+<tr class="even">
+<td>Как подключить</td>
+<td><code class="cl">typical application</code>, <code class="cl">application circuit</code></td>
+</tr>
+<tr class="odd">
+<td>Какой адрес I2C</td>
+<td><code class="cl">slave address</code>, <code class="cl">device address</code></td>
+</tr>
+<tr class="even">
+<td>Какие есть регистры</td>
+<td><code class="cl">register map</code>, <code>memory map</code></td>
+</tr>
+<tr class="odd">
+<td>Живой ли чип</td>
+<td><code>chip id</code>, <code>who am i</code>, <code>reset value</code></td>
+</tr>
+<tr class="even">
+<td>Сколько ждать после включения</td>
+<td><code class="cw">start-up</code>, <code class="cw">power-on</code></td>
+</tr>
+<tr class="odd">
+<td>Сколько длится замер</td>
+<td><code class="cl">conversion time</code>, <code class="cl">measurement time</code></td>
+</tr>
+<tr class="even">
+<td>Сколько берёт тока</td>
+<td><code class="cl">supply current</code>, <code class="cw">sleep</code>, <code class="cw">standby</code></td>
+</tr>
+<tr class="odd">
+<td>Можно ли подать 5 В</td>
+<td><code class="cl">5 V tolerant</code>, <code class="cw">FT</code></td>
+</tr>
+<tr class="even">
+<td>С какого напряжения единица</td>
+<td><code class="cw">VIH</code>, <code>input high</code></td>
+</tr>
+<tr class="odd">
+<td>Как перезапустить</td>
+<td><code>soft reset</code></td>
+</tr>
+<tr class="even">
+<td>Известная ошибка чипа</td>
+<td><code class="cw">limitation</code>, <code class="cw">workaround</code></td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section>
+<section class="card" id="prochitat-stroku-tablicy"><h3>Прочитать строку таблицы</h3>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Столбец</th>
+<th>Что значит</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Min, Max</td>
+<td>Завод это обещает. Считайте по ним</td>
+</tr>
+<tr class="even">
+<td>Typ</td>
+<td>Обычно так, но обещания нет</td>
+</tr>
+<tr class="odd">
+<td>Condition</td>
+<td>Когда число верно. Другие условия: другое число</td>
+</tr>
+<tr class="even">
+<td>Unit</td>
+<td>мкА и мА отличаются в тысячу раз</td>
+</tr>
+<tr class="odd">
+<td>Цифра в скобках</td>
+<td>Сноска, прочитайте её всегда</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p class="f f-warn"><b>Осторожно:</b> таблица Absolute maximum это граница поломки, а не рабочий режим. Подробно: <a href="../m08/1.html">Как читать даташит</a>, <a href="../m14/9.html">Читаем документы на английском</a>.</p>
+
+
+</section>
+<section class="sec" id="do-podklyucheniya"><h2>До подключения</h2>
+
+
+</section>
+<section class="card" id="chetyre-proverki"><h3>Четыре проверки</h3>
+
+
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:4" tabindex="0"><code>питание    Min &lt;= напряжение на модуле &lt;= Max      таблица Operating conditions
+предел     напряжение на ножке &lt;= предел входа     обычно питание чипа + 0,3 В
+уровни     VOH передатчика &gt; VIH приёмника, VOL передатчика &lt; VIL приёмника
+ток        ножка STM32 до 8 мА, Nucleo-64 от USB до 300 мА</code></pre></div>
+
+
+<p>Проверяйте в обе стороны: от платы к модулю и обратно.</p>
+
+
+<ul>
+<li>5 В терпят только ножки STM32 с пометкой FT, и только с выключенными подтяжками.</li>
+<li>Датчик на 3,3 В от пяти вольт сгорит. На модуле может стоять свой стабилизатор, а может и не стоять: ищите его схему.</li>
+<li>Уровни не сошлись: питайте оба от 3,3 В или поставьте преобразователь. Подробнее на странице <a href="buses.html">Шины</a>.</li>
+</ul>
+
+
+<p>Подробно: <a href="../m08/2.html">Питание, уровни, токи</a>.</p>
+
+
+</section>
+<section class="card" id="kartochka-ustroystva"><h3>Карточка устройства</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> чтобы через месяц не искать заново. Скопируйте и заполните, рядом пишите номер страницы.</p>
+
+
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:10" tabindex="0"><code>Чип, версия и дата даташита:
+Питание min...max, предел:
+Предел на ножках связи:
+Адрес, 7 бит, и от какой ножки зависит:
+Проверка связи, регистр и число:
+Размер регистра, порядок байтов, знак:
+Что записать, чтобы начать замер:
+Сколько ждать, по столбцу Max:
+Подтяжки, конденсаторы, ножки, которые нельзя оставлять в воздухе:
+Ошибки чипа, errata:</code></pre></div>
+
+
+<p>Такой же бланк для печати лежит в папке модуля 08, файл <code>Карточка_устройства_бланк.docx</code>.</p>
+
+
+</section>
+<section class="sec" id="neznakomaya-mikroshema"><h2>Незнакомая микросхема</h2>
+
+
+</section>
+<section class="card" id="ot-korobki-do-pervogo-chisla"><h3>От коробки до первого числа</h3>
+
+
+<ol type="1">
+<li>Питание и предел. Не нашли: дальше не идите.</li>
+<li>Адрес. Сверьте со <a href="stm32-i2c-spi.html">сканером шины</a>. Адрес в даташите бывает уже сдвинут: 0x46 и 0x23 это один и тот же датчик.</li>
+<li>Что идёт после адреса: номер регистра или команда.</li>
+<li>Проверка связи: номер чипа. Номера нет: прочитайте регистр, у которого известно значение после включения.</li>
+<li>Разбудить, настроить, запустить замер. После включения многие чипы спят.</li>
+<li>Подождать время замера по столбцу Max.</li>
+<li>Собрать число: порядок байтов, знак, сдвиг. Готовый код: <a href="c-syntax.html">Байты датчика превратить в число</a>.</li>
+<li>Подставить пример из даташита. Не сошлось: ошибка у вас, датчик пока не нужен.</li>
+<li>Открыть errata, если всё верно, а не работает.</li>
+</ol>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Устройство</th>
+<th>После адреса</th>
+<th>Замер готов</th>
+<th>Число</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BME280</td>
+<td>Номер регистра</td>
+<td>Бит 3 в 0xF3 стал нулём</td>
+<td>20 бит и заводские поправки</td>
+</tr>
+<tr class="even">
+<td>BH1750</td>
+<td>Команда, 1 байт</td>
+<td>Через 180 мс</td>
+<td>16 бит, делить на 1,2</td>
+</tr>
+<tr class="odd">
+<td>SHT31</td>
+<td>Команда, 2 байта</td>
+<td>Через 15 мс</td>
+<td>16 бит и CRC</td>
+</tr>
+<tr class="even">
+<td>Память 24C32</td>
+<td>Адрес ячейки, 2 байта</td>
+<td>Через 10 мс после записи</td>
+<td>Ваши байты</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p>Код для этих датчиков готов: <a href="modules-sensors.html">Датчики</a>. Подробно: <a href="../m08/7.html">Незнакомое устройство</a>, <a href="../m08/6.html">SHT31, INA219 и EEPROM</a>.</p>
+
+
+</section>
+<section class="card" id="karta-registrov"><h3>Карта регистров</h3>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Что написано</th>
+<th>Что значит</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code class="cw">0xF4</code></td>
+<td>Номер регистра, как номер ящика в шкафу</td>
+</tr>
+<tr class="even">
+<td><code>r</code>, <code>w</code>, <code class="cw">rw</code></td>
+<td>Читать, писать, и то и другое</td>
+</tr>
+<tr class="odd">
+<td><code>Reset value</code></td>
+<td>Что лежит внутри после включения</td>
+</tr>
+<tr class="even">
+<td><code class="cw">osrs_t[2:0]</code></td>
+<td>Поле из трёх битов: 2, 1 и 0</td>
+</tr>
+<tr class="odd">
+<td><code class="cw">Reserved</code></td>
+<td>Не менять. Прочитать, поменять свои биты, записать обратно</td>
+</tr>
+<tr class="even">
+<td><code class="cw">rc_w1</code></td>
+<td>Сбросить флаг записью единицы</td>
+</tr>
+<tr class="odd">
+<td><code class="cw">rc_w0</code></td>
+<td>Сбросить флаг записью нуля</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p>Поля складывают сдвигами. Регистр 0xF4 датчика BME280:</p>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code><span class="y-cp">#define OSRS_T_X1   (1U &lt;&lt; 5)                    </span><span class="y-cm">/* температура, биты 7...5, значение 001 */</span>
+<span class="y-cp">#define OSRS_P_X1   (1U &lt;&lt; 2)                    </span><span class="y-cm">/* давление, биты 4...2, значение 001 */</span>
+<span class="y-cp">#define MODE_FORCED (1U &lt;&lt; 0)                    </span><span class="y-cm">/* один замер, биты 1...0 */</span></code></pre></div>
+
+
+<p>Вместе <code>OSRS_T_X1 | OSRS_P_X1 | MODE_FORCED</code> это 0x25. Поменять одно поле и не задеть соседние: <a href="c-syntax.html">Биты</a>. Подробно: <a href="../m08/3.html">Карта регистров</a>.</p>
+
+
+</section>
+<section class="card" id="diagramma-kogda-provod-gotov"><h3>Диаграмма: когда провод готов</h3>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>На рисунке</th>
+<th>Что значит</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Две линии сразу, вверху и внизу</td>
+<td>Данные, любые</td>
+</tr>
+<tr class="even">
+<td>Линии крест-накрест</td>
+<td>Данные меняются, читать нельзя</td>
+</tr>
+<tr class="odd">
+<td>Линия посередине, Hi-Z</td>
+<td>Провод никто не держит</td>
+</tr>
+<tr class="even">
+<td>Штриховка, don't care</td>
+<td>Значение не важно</td>
+</tr>
+<tr class="odd">
+<td><code class="cw">tsu</code>, setup</td>
+<td>Сколько данным стоять до фронта</td>
+</tr>
+<tr class="even">
+<td><code class="cw">th</code>, hold</td>
+<td>Сколько данным стоять после фронта</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Режим SPI</th>
+<th>SCK в покое</th>
+<th>Бит читают</th>
+<th>Поля в CubeMX</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>На подъёме</td>
+<td>CPOL Low, CPHA 1 Edge</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0</td>
+<td>На спаде</td>
+<td>CPOL Low, CPHA 2 Edge</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>1</td>
+<td>На спаде</td>
+<td>CPOL High, CPHA 1 Edge</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>1</td>
+<td>На подъёме</td>
+<td>CPOL High, CPHA 2 Edge</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p>Скорость берут ниже Max: у BME280 до 10 МГц, шина 84 МГц, делитель 16, выйдет 5,25 МГц. Вместо номера 0x60 приходит 0x30 или 0xB0: неверный режим. Подробно: <a href="../m08/5.html">Временные диаграммы</a>.</p>
+
+
+</section>
+<section class="card" id="slova-ot-kotoryh-menyaetsya-smysl"><h3>Слова, от которых меняется смысл</h3>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Слово</th>
+<th>Перевод</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>must, shall</td>
+<td>Обязательно</td>
+</tr>
+<tr class="even">
+<td>should</td>
+<td>Советуют</td>
+</tr>
+<tr class="odd">
+<td>must not, do not</td>
+<td>Нельзя</td>
+</tr>
+<tr class="even">
+<td>may, can</td>
+<td>Можно</td>
+</tr>
+<tr class="odd">
+<td>reserved</td>
+<td>Не трогать</td>
+</tr>
+<tr class="even">
+<td>leave floating, not connected</td>
+<td>Ни к чему не подключать</td>
+</tr>
+<tr class="odd">
+<td>active low, <code>#</code>, черта над именем</td>
+<td>Срабатывает от нуля</td>
+</tr>
+<tr class="even">
+<td>open drain</td>
+<td>Умеет только тянуть к земле, нужна подтяжка</td>
+</tr>
+<tr class="odd">
+<td>by hardware, by software</td>
+<td>Делает сам блок, делаете вы</td>
+</tr>
+<tr class="even">
+<td>up to</td>
+<td>Не больше, в лучшем случае</td>
+</tr>
+<tr class="odd">
+<td>one-shot, forced</td>
+<td>Один замер, потом сон</td>
+</tr>
+<tr class="even">
+<td>not to scale</td>
+<td>Рисунок не в масштабе, линейкой не мерить</td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section>
+<section class="sec" id="vybrat-mikroshemu"><h2>Выбрать микросхему</h2>
+
+
+</section>
+<section class="card" id="prochitat-imya-stm32"><h3>Прочитать имя STM32</h3>
+
+
+<p><code>STM32F446RET6</code> это F4, номер 46, 64 ножки, 512 КБ, LQFP, до 85 °C.</p>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Место</th>
+<th>Что значат буквы</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ножки</td>
+<td>K 32, C 48, R 64, V 100, Z 144, I 176</td>
+</tr>
+<tr class="even">
+<td>Flash</td>
+<td>8: 64 КБ, B: 128 КБ, C: 256 КБ, E: 512 КБ, G: 1 МБ, I: 2 МБ</td>
+</tr>
+<tr class="odd">
+<td>Корпус</td>
+<td>T: LQFP, можно паять дома. U: ножки под корпусом. H, I, J, K: шарики, BGA. Y: размером с кристалл</td>
+</tr>
+<tr class="even">
+<td>Температура</td>
+<td>6: до 85 °C, 7: до 105 °C, 3: до 125 °C</td>
+</tr>
+<tr class="odd">
+<td>TR в конце</td>
+<td>Намотаны на ленту, для завода</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p>Размера RAM в имени нет, он в даташите.</p>
+
+
+</section>
+<section class="card" id="vosem-voprosov-do-pokupki"><h3>Восемь вопросов до покупки</h3>
+
+
+<ol type="1">
+<li>Какие блоки? UART, I2C, SPI, АЦП, отдельно редкое: Ethernet, CAN, экран, USB.</li>
+<li>Сколько ножек? Сложите все, прибавьте две на отладку и четверть в запас.</li>
+<li>Сколько памяти? Соберите самую тяжёлую часть, займите не больше половины.</li>
+<li>Какая скорость? Кнопки, датчики, Modbus: M0+. Мотор, звук, дробные числа: M4, M33. Экран и сеть: M7.</li>
+<li>Чем питаем? От батарейки сначала сравните ток в Stop и Standby.</li>
+<li>Кто паяет? Сами: буква T.</li>
+<li>Есть ли в продаже? Статус Active и склад хотя бы у двух продавцов.</li>
+<li>Куда расти? Та же ножка в ножку, но с большей памятью.</li>
+</ol>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Прибор</th>
+<th>Семейство</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Простой, для начала</td>
+<td>G0, самый дешёвый C0</td>
+</tr>
+<tr class="even">
+<td>На батарейке</td>
+<td>L0, L4, U0, U3, U5</td>
+</tr>
+<tr class="odd">
+<td>Мотор, блок питания</td>
+<td>G4</td>
+</tr>
+<tr class="even">
+<td>Много UART, CAN, расчёты</td>
+<td>F4, H5</td>
+</tr>
+<tr class="odd">
+<td>Экран, сеть, звук</td>
+<td>H7</td>
+</tr>
+<tr class="even">
+<td>Bluetooth LE</td>
+<td>WB, WB0, WBA</td>
+</tr>
+<tr class="odd">
+<td>Радио на километры, LoRa</td>
+<td>WL</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p class="f f-x"><b>Где искать:</b> CubeMX, File &gt; New Project, вкладка MCU/MPU Selector. Слева отметьте корпус, память и блоки. Замена на то же место платы: в открытом проекте Pinout &gt; List Pinout Compatible MCUs, <code>Alt+L</code>.</p>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Статус на сайте</th>
+<th>Что делать</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Active</td>
+<td>Брать</td>
+</tr>
+<tr class="even">
+<td>NRND</td>
+<td>Для нового прибора не советуют</td>
+</tr>
+<tr class="odd">
+<td>Obsolete</td>
+<td>Сняли с производства, искать замену</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p>Подробно: <a href="../m01/8.html">Выбор микросхемы</a>.</p>
+
+
+</section>
+<section class="card" id="vybrat-datchik"><h3>Выбрать датчик</h3>
+
+
+<ul>
+<li>Точность (accuracy), а не шаг (resolution). Датчик с шагом 0,01 °C может врать на целый градус.</li>
+<li>Питание 3,3 В, тогда не нужен преобразователь уровней.</li>
+<li>Свободный адрес на вашей шине.</li>
+<li>Есть ли готовый модуль. Чип без ножек дома припаять трудно.</li>
+<li>Сколько берёт тока во сне, если прибор на батарейке.</li>
+<li>Настоящий ли он. Номер чипа прочитайте сразу, у модулей BME280 часто внутри BMP280.</li>
+</ul>
+
+
+<p class="f f-ok"><b>Проверено:</b> номера документов сверены с st.com, числа датчиков с их даташитами, режимы SPI с RM0390.</p>
+
+
+</section></article></main><aside class="toc" aria-label="Содержание"><p>На странице</p><ol><li class="l1"><a href="#nayti-otvet">Найти ответ</a></li><li class="l2"><a href="#kakoy-dokument-otkryt">Какой документ открыть</a></li><li class="l2"><a href="#chto-nabrat-v-ctrl-f">Что набрать в Ctrl+F</a></li><li class="l2"><a href="#prochitat-stroku-tablicy">Прочитать строку таблицы</a></li><li class="l1"><a href="#do-podklyucheniya">До подключения</a></li><li class="l2"><a href="#chetyre-proverki">Четыре проверки</a></li><li class="l2"><a href="#kartochka-ustroystva">Карточка устройства</a></li><li class="l1"><a href="#neznakomaya-mikroshema">Незнакомая микросхема</a></li><li class="l2"><a href="#ot-korobki-do-pervogo-chisla">От коробки до первого числа</a></li><li class="l2"><a href="#karta-registrov">Карта регистров</a></li><li class="l2"><a href="#diagramma-kogda-provod-gotov">Диаграмма: когда провод готов</a></li><li class="l2"><a href="#slova-ot-kotoryh-menyaetsya-smysl">Слова, от которых меняется смысл</a></li><li class="l1"><a href="#vybrat-mikroshemu">Выбрать микросхему</a></li><li class="l2"><a href="#prochitat-imya-stm32">Прочитать имя STM32</a></li><li class="l2"><a href="#vosem-voprosov-do-pokupki">Восемь вопросов до покупки</a></li><li class="l2"><a href="#vybrat-datchik">Выбрать датчик</a></li></ol></aside></div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?a2c6616e"></script>
+<script src="../assets/recall.js?a2c6616e"></script>
+<script src="../assets/nav.js?a2c6616e"></script>
+</body>
+</html>

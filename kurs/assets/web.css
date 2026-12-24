@@ -2,12 +2,12 @@
 :root{
 --bg:#fff;--card:#fff;--ink:#14213d;--mut:#444d62;--line:#dfe3ea;--edge:#868fa3;--mask:#14213d;--mask2:#f1f3f7;--lnk:#1b469f;--cu:#3d4869;--cu2:#fff6c2;--pad:#ffe45c;
 --gry2:#f1f3f7;--red:#98241f;--red2:#fdeceb;--blue:#43337d;--blue2:#f1ecff;--vio:#1a533c;--vio2:#e4f8ee;--code:#f9fafc;--ic:#14213d;--ich:#fff;--btn:#14213d;--btnt:#fff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]){
 --bg:#0e1320;--card:#131a2b;--ink:#e8ecf5;--mut:#b8c1d3;--line:#2a3550;--edge:#6c7894;--mask:#e8ecf5;--mask2:#1b2338;--lnk:#b3caff;--cu:#c9d1e4;--cu2:#35321c;--pad:#ffe45c;
 --gry2:#1b2338;--red:#f7aaa4;--red2:#381f27;--blue:#dccfff;--blue2:#231f3a;--vio:#a6e8c8;--vio2:#142b27;--code:#131a2b;--ic:#263049;--ich:#fff;--btn:#e8ecf5;--btnt:#0e1320}}
-:root[data-theme=dark]{
+@media screen{:root[data-theme=dark]{
 --bg:#0e1320;--card:#131a2b;--ink:#e8ecf5;--mut:#b8c1d3;--line:#2a3550;--edge:#6c7894;--mask:#e8ecf5;--mask2:#1b2338;--lnk:#b3caff;--cu:#c9d1e4;--cu2:#35321c;--pad:#ffe45c;
---gry2:#1b2338;--red:#f7aaa4;--red2:#381f27;--blue:#dccfff;--blue2:#231f3a;--vio:#a6e8c8;--vio2:#142b27;--code:#131a2b;--ic:#263049;--ich:#fff;--btn:#e8ecf5;--btnt:#0e1320}
+--gry2:#1b2338;--red:#f7aaa4;--red2:#381f27;--blue:#dccfff;--blue2:#231f3a;--vio:#a6e8c8;--vio2:#142b27;--code:#131a2b;--ic:#263049;--ich:#fff;--btn:#e8ecf5;--btnt:#0e1320}}
 .qz,.qr,.qa{--ok:var(--vio);--ok2:var(--vio2)}
 .wrap,.hero{max-width:1120px}
 .find,.ib,.flt,.copy,.jump a,.bt,.rd summary,.qa summary,.q-m button,.q-go,.qz-s button,.say-b button{border-radius:999px}
@@ -25,4 +25,13 @@ mark{background:#ffe45c;color:#14213d;box-shadow:none}
 .out .code-h,.code:has(.go,.ps) .code-h{border-color:#263049;color:#b8c1d3}
 .out .copy,.code:has(.go,.ps) .copy{color:#a6e8c8}.out .copy:hover,.code:has(.go,.ps) .copy:hover{background:#263049}
 .ps{color:#ffe45c}.go{color:#bdc6d8}
-@media(max-width:860px){.top nav a[data-home]{display:none}}
+/* навигация: линии дорожной карты тёмные, а номера жёлтые, как значки на главном сайте */
+.mb,.tg,.fb-l button,.fb-t button,.mn-h button{border-radius:999px}
+.rm-b,.rs{--w:color-mix(in srgb,var(--ink) 62%,var(--bg))}
+.rm .k,.rs b{background:#ffe45c;color:#14213d}.rm .st.is-done .k{background:#a6e8c8}
+.rm-0 .st{background:var(--cu2)}
+.rm-w circle{fill:#ffe45c;stroke:var(--ink)}
+.fb-l button[aria-pressed=true],.fb-t button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnt)}
+.mn-b[aria-expanded=true]{box-shadow:inset 4px 0 0 #ffe45c}
+/* на сайте в шапке на одну ссылку больше, поэтому поиск сворачивается в значок раньше, чем в nav.css */
+@media(min-width:1010px) and (max-width:1160px){.top{gap:12px;padding:0 18px}.top nav{gap:2px}.top nav a{padding:6px 9px}.find{min-width:0;padding:0 10px}.find span,.find kbd{display:none}}

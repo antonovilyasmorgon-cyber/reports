@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12.18 CMake: прошивка и проверки одной командой, без IDE · KURS</title><meta name="description" content="Собрать прошивку одной командой на любом компьютере. Один и тот же код собрать для трёх плат и для проверок. Дополнить проект CMake, который создал CubeMX">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="12.18 CMake: прошивка и проверки одной командой, без IDE"><meta property="og:description" content="Собрать прошивку одной командой на любом компьютере. Один и тот же код собрать для трёх плат и для проверок. Дополнить проект CMake, который создал CubeMX"><meta property="og:url" content="https://antiplagiat.com.by/kurs/m12/18.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg?a2c6616e" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?a2c6616e">
+<link rel="stylesheet" href="../assets/nav.css?a2c6616e">
+<link rel="stylesheet" href="../assets/web.css?a2c6616e">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="12.18 CMake: прошивка и проверки одной командой, без IDE">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html" aria-label="KURS, главная"><i></i>KURS</a>
+<a class="mb" href="../levels.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg><span class="mb-d">Уроки</span><span class="mb-p">Меню</span><svg class="mb-v" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></a>
+<nav aria-label="Разделы сайта"><a href="../road.html">Дорожная карта</a><a href="../projects.html">Проекты</a><a href="../cheats/index.html">Шпаргалки</a><a href="../repeat.html">Повторение</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search aria-label="Поиск по курсу"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля" style="--n:5"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">12 Инженерная практика</a><p>Уровень 1: основы</p><ol><li data-l="m12/1.html"><a href="../m12/1.html"><span>12.1</span>Законы цепи: Ом, Кирхгоф, мощность, эквивалентный источник</a></li><li data-l="m12/2.html"><a href="../m12/2.html"><span>12.2</span>Транзистор как ключ: реле, лента, нагрузка 12 В от ножки 3,3 В</a></li><li data-l="m12/3.html"><a href="../m12/3.html"><span>12.3</span>Моделирование схем: LTspice и ngspice</a></li><li data-l="m12/4.html"><a href="../m12/4.html"><span>12.4</span>Командная строка и основы Linux</a></li><li data-l="m12/5.html"><a href="../m12/5.html"><span>12.5</span>Python для инженера: чтение порта, графики, проверка прибора</a></li><li data-l="m12/6.html"><a href="../m12/6.html"><span>12.6</span>Стиль кода и модули: код, который можно читать через год</a></li><li data-l="m12/32.html"><a href="../m12/32.html"><span>12.32</span>Числа инженера: приставки, децибелы, двоичная и шестнадцатеричная запись</a></li><li data-l="m12/37.html"><a href="../m12/37.html"><span>12.37</span>Сети простыми словами: адрес, порт, имя, роутер</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m12/7.html"><a href="../m12/7.html"><span>12.7</span>Операционный усилитель: слабый сигнал для АЦП</a></li><li data-l="m12/8.html"><a href="../m12/8.html"><span>12.8</span>Питание, часть 1: бюджет тока, линейный стабилизатор и тепло</a></li><li data-l="m12/9.html"><a href="../m12/9.html"><span>12.9</span>Питание, часть 2: импульсный преобразователь</a></li><li data-l="m12/10.html"><a href="../m12/10.html"><span>12.10</span>Аккумуляторы: зарядка, защита, остаток заряда и время работы</a></li><li data-l="m12/11.html"><a href="../m12/11.html"><span>12.11</span>Управление: от «включил-выключил» до ПИД</a></li><li data-l="m12/12.html"><a href="../m12/12.html"><span>12.12</span>Силовая электроника: мост, драйвер, мотор и тепло</a></li><li data-l="m12/13.html"><a href="../m12/13.html"><span>12.13</span>Защита входов: статика, 24 В, перепутанные провода</a></li><li data-l="m12/14.html"><a href="../m12/14.html"><span>12.14</span>ЭМС: откуда помехи и как их убирать</a></li><li data-l="m12/15.html"><a href="../m12/15.html"><span>12.15</span>Архитектура прошивки: слои, события, ошибки</a></li><li data-l="m12/16.html"><a href="../m12/16.html"><span>12.16</span>Тесты прошивки на компьютере</a></li><li data-l="m12/17.html"><a href="../m12/17.html"><span>12.17</span>Программы, которые ищут ошибки в коде</a></li><li class="soon"><div><span>12.23</span>Выбор и закупка деталей</div></li><li class="soon"><div><span>12.26</span>Техническое задание, документы, работа в команде</div></li><li class="soon"><div><span>12.30</span>ИИ-помощники: как спрашивать и как проверять их код</div></li><li class="soon"><div><span>12.31</span>Собеседование и портфолио</div></li><li class="soon"><div><span>12.33</span>Провода, разъёмы, обжим, корпус</div></li><li class="soon"><div><span>12.34</span>Погрешность и калибровка: насколько верить числу на экране</div></li><li data-l="m12/35.html"><a href="../m12/35.html"><span>12.35</span>Свой протокол и программа для компьютера</a></li><li class="soon"><div><span>12.39</span>Виртуальная машина, снимок и SSH: второй компьютер для опытов и старых программ</div></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m12/18.html"><a href="../m12/18.html" aria-current="page"><span>12.18</span>CMake: прошивка и проверки одной командой, без IDE</a></li><li class="soon"><div><span>12.19</span>Обновление прошивки: подпись, откат, обрыв питания</div></li><li class="soon"><div><span>12.20</span>Безопасность устройства: угрозы, ключи, закон ЕС</div></li><li class="soon"><div><span>12.21</span>C++ на микроконтроллере: что брать и чего избегать</div></li><li class="soon"><div><span>12.22</span>Соседние области: Embedded Linux и ПЛИС</div></li><li class="soon"><div><span>12.24</span>Производство: от одной платы к серии, стенд проверки</div></li><li class="soon"><div><span>12.25</span>Стандарты и маркировка CE: что читать и в каком порядке</div></li><li class="soon"><div><span>12.27</span>Большой пример: прибор от задачи до серии</div></li><li class="soon"><div><span>12.28</span>Docker: одинаковая сборка прошивки на любом компьютере</div></li><li data-l="m12/36.html"><a href="../m12/36.html"><span>12.36</span>Сеть 230 В: что знать до того, как подключать</a></li><li class="soon"><div><span>12.38</span>Свой сервер для прибора: MQTT, база и график в контейнерах</div></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><div class="crumb"><a href="index.html">Инженерная практика</a><span>12.18</span><span class="lvt" title="Продвинутый"><span class="lv" title="Уровень 3: продвинутый"><span class="vh">Уровень 3</span><i class="on"></i><i class="on"></i><i class="on"></i></span>уровень 3</span><span>чтение 45 мин</span><span>практика 4 ч</span><span class="nob">можно без платы</span><details class="rd"><summary aria-label="Аа: размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>CMake: прошивка и проверки одной командой, без IDE</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Урок <a href="../m12/4.html">12.4</a> (терминал и Path), урок <a href="../m12/16.html">12.16</a> (проверки прошивки на компьютере), урок <a href="../m06/9.html">6.9</a> (карта памяти, файл .ld)</dd></div><div><dt>Что вы сможете сделать</dt><dd>Собрать прошивку одной командой на любом компьютере. Один и тот же код собрать для трёх плат и для проверок. Дополнить проект CMake, который создал CubeMX</dd></div><div><dt>Что понадобится</dt><dd>Компьютер и четыре бесплатные программы, они перечислены в разделе 3. Если есть плата NUCLEO, на ней замигает светодиод. Если её нет, он замигает на «<a href="../board.html">Плате на экране</a>»</dd></div><div><dt>Практика</dt><dd>Около 4 часов, удобно за три вечера: разделы 1–⁠5 первая сборка, 6–⁠9 прошивка для трёх плат, 10–⁠13 проверки, проект CubeMX и задания</dd></div><div><dt>Что проверено</dt><dd>Все команды и ошибки получены запуском в Linux с CMake 3.28 и 4.5: файлы прошивки совпали до байта. Прошивки для трёх плат работали в программе «<a href="../board.html">Плата на экране</a>». В Windows, в CubeMX и на настоящей плате не запускали</dd></div></dl><div class="fls"><a class="bt" href="../files/kurs-12.18.zip" download>Скачать файлы урока</a><small>ZIP, 28 КБ</small><p>Внутри: <code>1_start</code>, <code>2_beacon</code>, <code>3_crc8</code>, <code>4_broken</code>, <code>solutions</code>. <span>Распаковывайте архивы в одну общую папку, например KURS на диске D: внутри те же пути, что в уроках.</span></p></div></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-u-menya-sobiraetsya">1. У меня собирается</a></li><li class="l1"><a href="#2-odno-opisanie-na-vseh">2. Одно описание на всех</a></li><li class="l1"><a href="#3-snachala-zapustite-gotovoe">3. Сначала запустите готовое</a></li><li class="l1"><a href="#4-samyy-malenkiy-proekt">4. Самый маленький проект</a></li><li class="l1"><a href="#5-pochemu-vtoraya-sborka-bystraya">5. Почему вторая сборка быстрая</a></li><li class="l1"><a href="#6-biblioteka-kod-kotoryy-ne-znaet-pro-platu">6. Библиотека: код, который не знает про плату</a></li><li class="l1"><a href="#7-chuzhoy-kompilyator">7. Чужой компилятор</a></li><li class="l1"><a href="#8-iz-fayla-elf-na-platu">8. Из файла .elf на плату</a></li><li class="l1"><a href="#9-presety-dlinnye-komandy-s-imenem">9. Пресеты: длинные команды с именем</a></li><li class="l1"><a href="#10-proverki-ctest">10. Проверки: CTest</a></li><li class="l1"><a href="#11-proekt-kotoryy-sozdal-cubemx">11. Проект, который создал CubeMX</a></li><li class="l1"><a href="#12-zadaniya">12. Задания</a></li><li class="l1"><a href="#13-chastye-oshibki">13. Частые ошибки</a></li><li class="l1"><a href="#14-proverte-sebya">14. Проверьте себя</a></li><li class="l1"><a href="#15-na-chem-ostanovilis">15. На чём остановились</a></li><li class="l1"><a href="#16-spravochnik-pri-pervom-chtenii-propustite">16. Справочник: при первом чтении пропустите</a></li><li class="l2"><a href="#komandy-na-kazhdyy-den">Команды на каждый день</a></li><li class="l2"><a href="#gde-make-i-makefile">Где make и Makefile</a></li><li class="l2"><a href="#spisok-faylov-rukami-ili-zvezdochkoy">Список файлов: руками или звёздочкой</a></li><li class="l2"><a href="#proverka-koda-i-podskazki-redaktora">Проверка кода и подсказки редактора</a></li><li class="l2"><a href="#bolshaya-proshivka-s-bibliotekoy-c">Большая прошивка с библиотекой C</a></li><li class="l1"><a href="#17-istochniki">17. Источники</a></li></ol></details>
+<aside class="co co-check rep"><details open><summary class="co-t">Вспомните</summary><p>Три вопроса из прошлых уроков. Отвечайте по памяти, не подглядывая. Ошибка тоже поможет запомнить. <a href="../study.html#why">Зачем это нужно</a></p><div class="qz" data-q="rep-12.18" data-v="7bc0f0" data-t="test"><ol><li class="q" data-id="8.11-a" data-r="0"><p class="q-t">UART настроен регистрами, такты ему поданы, байты пишутся в регистр данных, а на ножке TX тишина. Что забыли?</p><div class="q-o" role="group" aria-label="Варианты ответа"><button type="button">Отдать ножку блоку UART</button><button type="button">Включить подтяжку на TX</button><button type="button">Снять галочку Use HAL</button><button type="button">Повторить запись скорости</button></div><p class="q-w" hidden><b></b> После сброса ножка работает как обычный вход. Её переводят в режим альтернативной функции и пишут номер функции из даташита. В CubeMX это один щелчок. <span class="q-if">Перечитайте: <a href="../m08/11.html#funkciya-nozhki">урок 8.11, раздел «Функция ножки»</a>.</span></p></li><li class="q" data-id="6.11-b" data-r="3"><p class="q-t">CubeIDE перестала запускаться. Проекты нужны сегодня. С чего начать?</p><div class="q-o wide" role="group" aria-label="Варианты ответа"><button type="button">Сразу переустановить CubeIDE</button><button type="button">Удалить рабочее пространство целиком</button><button type="button">Создать все проекты заново</button><button type="button">Переименовать папку <code>.metadata</code></button></div><p class="q-w" hidden><b></b> В <code>.metadata</code> лежат служебные настройки. Чаще всего портятся они, а переустановка их не меняет. Проекты целы, их импортируют заново. <span class="q-if">Перечитайте: <a href="../m06/11.html#12-esli-sama-cubeide-slomalas">урок 6.11, раздел «Если сама CubeIDE сломалась»</a>.</span></p></li><li class="q" data-id="2.10-c" data-r="2"><p class="q-t">Платы заказаны, метка <code>board-v2</code> стоит. Через час в плате нашли ошибку. Что делать с меткой?</p><div class="q-o wide" role="group" aria-label="Варианты ответа"><button type="button">Удалить её и поставить заново, когда исправите</button><button type="button">Передвинуть её на коммит с исправлением</button><button type="button">Не трогать, новую плату назвать <code>board-v3</code></button><button type="button">Переименовать в <code>board-v1</code></button></div><p class="q-w" hidden><b></b> Метка показывает, что приедет с завода. Передвинете её – и плату в руках будет не с чем сравнить. <span class="q-if">Перечитайте: <a href="../m02/10.html#10-zakaz-platy">урок 2.10, раздел «Заказ платы»</a>.</span></p></li></ol></div></details></aside><details class="bf bf-l"><summary>Коротко: главное в этом уроке</summary><ul><li>Беда: проект собирается только у автора, потому что список файлов и ключи спрятаны в настройках среды. Выход: описать сборку в файле <code>CMakeLists.txt</code> рядом с кодом.</li><li>CMake составляет список команд, Ninja выполняет только те, что устарели. После правки одного файла сборка занимает доли секунды.</li><li>Логику делают библиотекой, <code>add_library</code>. Прошивка и проверки берут её через <code>target_link_libraries</code>, а путь к заголовку передаёт слово <code>PUBLIC</code>.</li><li>Чужой компилятор задаёт файл инструментов, длинные ключи прячут в пресет: <code>cmake --workflow --preset f446</code>.</li><li>Настройки CMake запоминает. Правка файла инструментов не подействовала: начните заново, <code>cmake --fresh --preset ИМЯ</code>.</li></ul><p class="bf-c">Шпаргалки: <a href="../cheats/cmake-gcc.html#chasche-vsego">CMake, Ninja и компилятор ARM: Чаще всего</a>, <a href="../cheats/cmake-gcc.html#svoy-proekt-na-cmake">CMake, Ninja и компилятор ARM: Свой проект на CMake</a>, <a href="../cheats/cmake-gcc.html#oshibki-sborki">CMake, Ninja и компилятор ARM: Ошибки сборки</a></p><p class="tgs"><a class="tg" href="../tech/sborka.html">Сборка</a><a class="tg" href="../tech/testy.html">Тесты</a><a class="tg" href="../tech/cubemx.html">CubeMX</a></p></details><h2 id="1-u-menya-sobiraetsya"><span id="b-s1"></span>1. У меня собирается<a aria-label="Ссылка на раздел" class="hl" href="#1-u-menya-sobiraetsya">#</a></h2>
+<p>Вы отдали проект коллеге. У вас он собирается, у него нет: другая версия CubeIDE, другая папка, лишняя галочка в настройках. Где искать разницу, непонятно. Список файлов и ключи компилятора среда держит у себя, в файле <code>.cproject</code>, и человеку его читать тяжело.</p>
+<p>С проверками из урока <a href="../m12/16.html">12.16</a> ещё одна беда. Их собирает отдельный скрипт, и список файлов в нём свой. Добавили файл в прошивку, забыли добавить в скрипт, и проверки проверяют уже не ту программу.</p>
+<h2 id="2-odno-opisanie-na-vseh"><span id="b-s2"></span>2. Одно описание на всех<a aria-label="Ссылка на раздел" class="hl" href="#2-odno-opisanie-na-vseh">#</a></h2>
+<p>Запишем всё, что нужно для сборки, в обычный текстовый файл рядом с кодом. Он называется <code>CMakeLists.txt</code>. В нём сказано, какие файлы собрать и что из них получится. Файл лежит в Git вместе с программой, поэтому у коллеги он точно такой же.</p>
+<p>Читает его программа <strong>CMake</strong>. Сама она ничего не компилирует, а составляет точный список команд. Выполняет его вторая программа, <strong>Ninja</strong>. Она запускает компилятор только для тех файлов, которые изменились.</p>
+<figure><img alt="Вы один раз описали проект, дальше всё делают программы" decoding="async" height="656" loading="lazy" src="../img/9d1bac89eff37f.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 12.18.1.</b> Вы один раз описали проект, дальше всё делают программы</figcaption></figure>
+<p>Теперь прошивку собирает одна команда. Она одинакова на вашем компьютере, у коллеги и на сервере GitHub:</p>
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code>cmake<span class="y-w"> </span>--workflow<span class="y-w"> </span>--preset<span class="y-w"> </span>f446</code></pre></div>
+<p>Чтение займёт около 40 минут. Остальное время уйдёт на сборку и задания.</p>
+<h2 id="3-snachala-zapustite-gotovoe"><span id="b-s3"></span>3. Сначала запустите готовое<a aria-label="Ссылка на раздел" class="hl" href="#3-snachala-zapustite-gotovoe">#</a></h2>
+<p>Нужны четыре программы. Первые три вы могли поставить в уроке <a href="../m02/7.html">2.7</a>, четвёртую в уроке <a href="../m12/16.html">12.16</a>. Команды вводят в PowerShell.</p>
+<p class="tcap"><b>Таблица 12.18.1.</b> Что поставить и как проверить</p>
+<div class="tw tcs" style='--h2:"Как поставить: ";--h3:"Проверка: ";--h4:"Зачем: "'><table><thead><tr><th>Программа</th><th>Как поставить</th><th>Проверка</th><th>Зачем</th></tr></thead><tbody><tr><td>CMake, от версии 3.25</td><td><code class="cl">winget install Kitware<wbr>.CMake</code></td><td><code class="cl">cmake --version</code></td><td>читает описание</td></tr><tr><td>Ninja</td><td><code class="cl">winget install Ninja-build<wbr>.Ninja</code></td><td><code class="cl">ninja --version</code></td><td>запускает компилятор</td></tr><tr><td>Компилятор для платы</td><td><code class="cl">winget install Arm<wbr>.Gnu<wbr>Arm<wbr>Embedded<wbr>Toolchain</code></td><td><code class="cl">arm-none-eabi-gcc --version</code></td><td>делает прошивку</td></tr><tr><td>Компилятор для компьютера</td><td>урок <a href="../m12/16.html">12.16</a>, раздел 2</td><td><code class="cl">gcc --version</code></td><td>делает проверки</td></tr></tbody></table></div>
+<p>Закройте терминал и откройте снова: о новых программах он узнаёт только при запуске. В WSL и в Linux всё ставит одна команда: <code>sudo apt install cmake ninja-build gcc gcc-arm-none-eabi</code>.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Терминал не находит arm-none-eabi-gcc</p><p>С декабря 2026 года этот пакет ставит новую версию, 16.2, новым установщиком [1]. В инструкции Arm сказано, что после него папку с программами подключают сами [2]. Добавьте её в <code>Path</code> (урок <a href="../m12/4.html">12.4</a>) и откройте терминал заново:</p>
+<p><code>C:\Program Files\Arm\GNU Toolchain mingw-w64-x86_64-arm-none-eabi\bin</code></p></aside>
+<p>Скопируйте папку <a class="fl" href="../files/kurs-12.18.zip" download title="Скачать архив с этими файлами"><code>Код/Урок_12.18/2_beacon</code></a> в <code>D:\STM32\beacon</code>. Русских букв и пробелов в пути быть не должно. Откройте терминал в этой папке и наберите:</p>
+<div class="code"><div class="code-h"><span>PowerShell, папка D:\<wbr/>STM32\<wbr/>beacon. Середина ответа пропущена</span><button class="copy" type="button">Копировать</button></div><pre style="--n:12" tabindex="0"><code>&gt; cmake --workflow --preset tests
+Executing workflow step 1 of 3: configure preset "tests"
+…
+[4/4] Linking C executable tests/test_morse
+
+Executing workflow step 3 of 3: test preset "tests"
+1/4 Test #1: sos ..............................   Passed    0.00 sec
+2/4 Test #2: paris ............................   Passed    0.00 sec
+3/4 Test #3: spaces ...........................   Passed    0.00 sec
+4/4 Test #4: unknown ..........................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 4</code></pre></div>
+<p>Это были проверки на компьютере. Ответы в уроке сняты в Linux: в Windows к именам программ добавится <code>.exe</code>, а черта в путях местами будет обратной. Теперь прошивка из того же кода:</p>
+<div class="code"><div class="code-h"><span>Последние строки ответа</span><button class="copy" type="button">Копировать</button></div><pre style="--n:6" tabindex="0"><code>&gt; cmake --workflow --preset f446
+…
+[5/5] Linking C executable beacon.elf
+Memory region         Used Size  Region Size  %age Used
+           FLASH:         784 B       128 KB      0.60%
+             RAM:           4 B       128 KB      0.00%</code></pre></div>
+<p>Готовая прошивка лежит в <code>build\f446\beacon.bin</code>. Перетащите её на диск платы, он называется <code>NODE_F446RE</code> или <code>NOD_F446RE</code>. Светодиод LD2 начнёт передавать SOS азбукой Морзе: три коротких сигнала, три длинных, три коротких. В PuTTY на скорости 115200 каждые пять секунд появляется строка <code>beacon 1.0: SOS</code>. Для других плат напишите вместо <code>f446</code> слово <code>g071</code> или <code>h743</code>.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Если платы нет</p><p><strong>Запустить.</strong> Перетащите файл <code>build\f446\beacon.elf</code> на <code>F446RE.bat</code> в папке <a href="../board.html"><code>Плата_на_экране</code></a> (урок <a href="../m01/9.html">1.9</a>).</p>
+<p><strong>Нажать и ввести.</strong> Ничего: маяк работает сам.</p>
+<p><strong>Увидеть.</strong> LD2 передаёт SOS, справа раз в пять секунд добавляется строка, как на рисунке ниже.</p>
+<p><strong>Только на плате.</strong> В этом уроке всё можно сделать на экране.</p></aside>
+<figure><img alt="Маяк на «Плате на экране»: LD2 горит, маяк начал второй круг" decoding="async" height="640" loading="lazy" src="../img/9f3a7e495141af.webp" style="max-width:min(100%,702px)" width="1180"/><figcaption><b>Рис. 12.18.2.</b> Маяк на «Плате на экране»: LD2 горит, маяк начал второй круг<br/>Источник: программа «Плата на экране», снимок автора</figcaption></figure>
+<h2 id="4-samyy-malenkiy-proekt"><span id="b-s4"></span>4. Самый маленький проект<a aria-label="Ссылка на раздел" class="hl" href="#4-samyy-malenkiy-proekt">#</a></h2>
+<p>Маяк состоит из многих файлов, начнём с малого. В папке <code>1_start</code> лежит программа, которая переводит градусы Фаренгейта в градусы Цельсия: <code>main.c</code>, <code>celsius.c</code> и <code>celsius.h</code>. Описание сборки занимает три строки.</p>
+<div class="code"><div class="code-h"><span>1_<wbr/>start/<wbr/>CMakeLists.txt</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code>cmake_minimum_required(VERSION 3.25)      # не старее этой версии CMake
+project(start LANGUAGES C)                # имя проекта и язык
+add_executable(start main.c celsius.c)    # программа start и её файлы</code></pre></div>
+<p>Каждая строка это команда: сначала имя, потом в скобках слова через пробел. Запятых нет. После <code>#</code> идёт примечание.</p>
+<ul><li>
+<code>cmake_minimum_required</code> всегда первая. Старый CMake остановится на ней и честно скажет, что он старый.
+</li><li>
+<code>project</code> даёт имя проекту. На этой строке CMake ищет компилятор.
+</li><li>
+<code>add_executable</code> объявляет <strong>цель</strong>: то, что должно получиться. Первое слово это имя цели, дальше файлы <code>.c</code>. Заголовки <code>.h</code> перечислять не нужно, почему, расскажет следующий раздел.
+</li></ul>
+<p>Скопируйте папку в <code>D:\STM32\start</code> и откройте в ней терминал. Команд две:</p>
+<div class="code"><div class="code-h"><span>PowerShell, папка D:\<wbr/>STM32\<wbr/>start</span><button class="copy" type="button">Копировать</button></div><pre style="--n:9" tabindex="0"><code>&gt; cmake -B build -G Ninja
+…
+-- Build files have been written to: D:/STM32/start/build
+&gt; cmake --build build
+[1/3] Building C object CMakeFiles/start.dir/celsius.c.o
+[2/3] Building C object CMakeFiles/start.dir/main.c.o
+[3/3] Linking C executable start
+&gt; .\build\start.exe
+77 F = 25 C</code></pre></div>
+<p>Первая команда это <strong>настройка</strong>. CMake читает описание, находит компилятор и пишет список команд, файл <code>build.ninja</code>. Ключ <code>-B build</code> значит «складывай всё в папку build», ключ <code>-G Ninja</code> значит «команды пиши для Ninja». Не пропускайте его: в Windows CMake может выбрать Visual Studio, которой у вас нет.</p>
+<p>Вторая команда это <strong>сборка</strong>. Она запускает Ninja, а тот компилятор.</p>
+<p>Папку <code>build</code> целиком делают программы. Её можно стереть в любую минуту и получить заново двумя командами. В Git её не кладут: впишите строку <code>build/</code> в файл <code>.gitignore</code> (урок <a href="../m02/1.html">2.1</a>).</p>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Объясните, почему</p><p>Если положить <code>build</code> в Git, коллеге не придётся собирать проект с нуля. Почему так всё-таки не делают?</p></aside>
+<details class="answer"><summary>Ответ</summary><div><p>Внутри записаны полные пути и компилятор вашего компьютера. На чужом CMake остановится сам: «The current CMakeCache.txt directory … is different than the directory … where CMakeCache.txt was created». К тому же любая сборка меняла бы файлы в Git, и в истории стало бы трудно найти настоящие правки.</p></div></details>
+<h2 id="5-pochemu-vtoraya-sborka-bystraya"><span id="b-s5"></span>5. Почему вторая сборка быстрая<a aria-label="Ссылка на раздел" class="hl" href="#5-pochemu-vtoraya-sborka-bystraya">#</a></h2>
+<p>Проверим, что делает Ninja, когда изменилось не всё. Сначала угадайте ответ, потом выполните команду.</p>
+<aside class="co co-task"><p class="co-t">Задание. Что вы увидите?</p><ol><li>
+Наберите <code>cmake --build build</code> ещё раз, ничего не меняя.
+</li><li>
+Измените что-нибудь в <code>celsius.c</code>, сохраните и соберите. Сколько будет шагов?
+</li><li>
+Допишите пустую строку в <code>celsius.h</code> и соберите. В описании этого файла нет. Заметит ли его Ninja?
+</li></ol></aside>
+<div class="code"><div class="code-h"><span>Ответы по порядку</span><button class="copy" type="button">Копировать</button></div><pre style="--n:8" tabindex="0"><code>ninja: no work to do.
+
+[1/2] Building C object CMakeFiles/start.dir/celsius.c.o
+[2/2] Linking C executable start
+
+[1/3] Building C object CMakeFiles/start.dir/celsius.c.o
+[2/3] Building C object CMakeFiles/start.dir/main.c.o
+[3/3] Linking C executable start</code></pre></div>
+<p>Правило простое. У каждого файла есть время изменения. Если исходник новее результата, результат делают заново. Изменился один файл <code>.c</code>, значит нужно собрать его и ещё раз связать программу.</p>
+<p>О заголовках рассказывает сам компилятор. По ключу <code>-MD</code> он записывает рядом с результатом список всех файлов, которые прочитал через <code>#include</code>. Ninja помнит эти списки, поэтому после правки <code>celsius.h</code> собирает оба файла, где он подключён.</p>
+<p>На большом проекте это часы вашей жизни. Мы собрали под CMake девять проверок автополива из урока <a href="../m12/16.html">12.16</a> и измерили время на одном компьютере с четырьмя ядрами:</p>
+<p class="tcap"><b>Таблица 12.18.2.</b> Сколько ждать</p>
+<div class="tw"><table><thead><tr><th>Что сделали</th><th>Скрипт урока <a href="../m12/16.html">12.16</a></th><th>CMake и Ninja</th></tr></thead><tbody><tr><td>Собрать всё с нуля и проверить</td><td class="nw">8,4 с</td><td class="nw">3,6 с</td></tr><tr><td>Поправить один файл, собрать и проверить</td><td class="nw">8,4 с</td><td class="nw">3,1 с</td></tr><tr><td>Только сборка после правки</td><td class="nw">5,6 с</td><td class="nw">0,2 с</td></tr></tbody></table></div>
+<p>Скрипт каждый раз собирает всё заново, и делает это по одному файлу. Ninja помнит, что уже готово, и занимает все ядра сразу. Почти три секунды в обоих случаях занимает сама проверка со случайными испытаниями.</p>
+<aside class="co co-tip"><p class="co-t">Совет. Здесь удобно прерваться</p><p>Маленький проект собран, и вы знаете, что делают обе команды. Дальше прошивка для платы, это работа на следующий вечер.</p></aside>
+<h2 id="6-biblioteka-kod-kotoryy-ne-znaet-pro-platu"><span id="b-s6"></span>6. Библиотека: код, который не знает про плату<a aria-label="Ссылка на раздел" class="hl" href="#6-biblioteka-kod-kotoryy-ne-znaet-pro-platu">#</a></h2>
+<p>Вернёмся к маяку. Вот его папки:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:7" tabindex="0"><code>beacon
+├── CMakeLists.txt      что из чего состоит
+├── CMakePresets.json   готовые наборы настроек, раздел 9
+├── cmake               компиляторы и платы, раздел 7
+├── morse               азбука Морзе
+├── board               прошивка: светодиод, порт, таймер
+└── tests               проверки для компьютера</code></pre></div>
+<p>В папке <code>morse</code> решено главное: когда светить и сколько. Про светодиод и плату она не знает ничего, как слой логики в уроке <a href="../m12/15.html">12.15</a>. Функция <code>Morse_Next</code> отдаёт сигнал по кускам. Число +3 значит «светить три точки», число −1 значит «молчать одну точку».</p>
+<figure><img alt="Маяк передаёт SOS. Полоска это горящий светодиод" decoding="async" height="484" loading="lazy" src="../img/4b5fd727e6b9e2.webp" style="max-width:min(100%,748px)" width="1786"/><figcaption><b>Рис. 12.18.3.</b> Маяк передаёт SOS. Полоска это горящий светодиод</figcaption></figure>
+<p>Длины взяты из правил: тире равно трём точкам, пауза внутри буквы одна точка, между буквами три, между словами семь [3].</p>
+<p>Этот код нужен и прошивке, и проверкам. Поэтому из него сделана <strong>библиотека</strong>: отдельная цель, которую берут другие цели.</p>
+<div class="code"><div class="code-h"><span>morse/<wbr/>CMakeLists.txt</span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code>add_library(morse STATIC morse.c)
+target_include_directories(morse PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})</code></pre></div>
+<p>Первая строка собирает <code>morse.c</code> в файл <code>libmorse.a</code>. Вторая говорит, где лежит <code>morse.h</code>. Доллар и фигурные скобки, <code>${ИМЯ}</code>, подставляют значение переменной. Здесь это папка, в которой лежит сам файл описания.</p>
+<p>Чтобы взять библиотеку, хватает одной строки. Она есть и у прошивки, и у проверок:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code>target_link_libraries(beacon PRIVATE morse)        # в board/CMakeLists.txt
+target_link_libraries(test_morse PRIVATE morse)    # в tests/CMakeLists.txt</code></pre></div>
+<figure><img alt="Одну библиотеку берут две программы" decoding="async" height="579" loading="lazy" src="../img/e4963e99fcb4cb.webp" style="max-width:min(100%,657px)" width="1710"/><figcaption><b>Рис. 12.18.4.</b> Одну библиотеку берут две программы</figcaption></figure>
+<p>Слова <code>PUBLIC</code> и <code>PRIVATE</code> решают, кому достанется настройка:</p>
+<p class="tcap"><b>Таблица 12.18.3.</b> Кому достаётся настройка цели</p>
+<div class="tw tcs" style='--h2:"Самой цели: ";--h3:"Тем, кто её берёт: ";--h4:"Для чего: "'><table><thead><tr><th>Слово</th><th>Самой цели</th><th>Тем, кто её берёт</th><th>Для чего</th></tr></thead><tbody><tr><td><code class="cw">PRIVATE</code></td><td>да</td><td>нет</td><td>всё, что нужно только внутри</td></tr><tr><td><code class="cw">PUBLIC</code></td><td>да</td><td>да</td><td>папка с заголовком библиотеки</td></tr><tr><td><code class="cw">INTERFACE</code></td><td>нет</td><td>да</td><td>библиотека, в которой своего файла <code class="cw">.c</code> нет</td></tr></tbody></table></div>
+<aside class="co co-task"><p class="co-t">Задание. Что вы увидите?</p><p>Замените в <code>morse/CMakeLists.txt</code> слово <code>PUBLIC</code> на <code>PRIVATE</code> и соберите прошивку. Что сломается: сама библиотека или тот, кто её берёт?</p></aside>
+<div class="code"><div class="code-h"><span>cmake --workflow --preset f446, главная строка</span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code>D:/STM32/beacon/board/main.c:3:10: fatal error: morse.h: No such file or directory</code></pre></div>
+<p>Сломалась прошивка. Библиотека знает, где её заголовок, но другим об этом больше не говорит. Верните <code>PUBLIC</code>.</p>
+<p>Собирает всё вместе описание в корне проекта:</p>
+<div class="code"><div class="code-h"><span>CMakeLists.txt</span><button class="copy" type="button">Копировать</button></div><pre style="--n:14" tabindex="0"><code>cmake_minimum_required(VERSION 3.25)
+project(beacon VERSION 1.0 LANGUAGES C)
+
+set(CMAKE_C_STANDARD 11)
+add_compile_options(-Wall -Wextra)        # строгие предупреждения для всех файлов
+
+add_subdirectory(morse)                   # логика: ей всё равно, где работать
+
+if(CMAKE_CROSSCOMPILING)                  # компилятор чужой: собираем для платы
+    add_subdirectory(board)
+else()                                    # компилятор этого компьютера
+    enable_testing()
+    add_subdirectory(tests)
+endif()</code></pre></div>
+<p><code>add_subdirectory</code> открывает описание в другой папке. Библиотека нужна всегда, а дальше выбор: для платы собираем <code>board</code>, для компьютера <code>tests</code>. Откуда CMake знает, какой сейчас случай, расскажет следующий раздел.</p>
+<h2 id="7-chuzhoy-kompilyator"><span id="b-s7"></span>7. Чужой компилятор<a aria-label="Ссылка на раздел" class="hl" href="#7-chuzhoy-kompilyator">#</a></h2>
+<p>Обычный gcc делает программы для того компьютера, на котором работает сам. Прошивка будет работать на другом процессоре. Для неё нужен другой компилятор, <code>arm-none-eabi-gcc</code>, и такая сборка называется <strong>кросс-компиляцией</strong>.</p>
+<p>Сказать о другом компиляторе надо в самом начале, пока CMake не нашёл обычный. Для этого есть <strong>файл инструментов</strong> (toolchain file). CMake читает его раньше всех остальных.</p>
+<div class="code"><div class="code-h"><span>cmake/<wbr/>arm-gcc.cmake, общее для трёх плат</span><button class="copy" type="button">Копировать</button></div><pre style="--n:7" tabindex="0"><code>set(CMAKE_SYSTEM_NAME Generic)                    # на плате нет ни Windows, ни Linux
+set(CMAKE_SYSTEM_PROCESSOR arm)
+set(CMAKE_C_COMPILER arm-none-eabi-gcc)
+
+set(CMAKE_C_FLAGS_INIT
+    "${CPU} -mthumb -ffreestanding -ffunction-sections -fdata-sections")
+set(CMAKE_EXE_LINKER_FLAGS_INIT "-nostdlib -Wl,--gc-sections,--build-id=none")</code></pre></div>
+<ul><li>
+<code>CMAKE_SYSTEM_NAME</code> говорит, что программа будет работать не здесь. Увидев это, CMake включает переменную <code>CMAKE_CROSSCOMPILING</code>. По ней корневое описание и выбирает <code>board</code>.
+</li><li>
+<code>CMAKE_C_FLAGS_INIT</code> это начальные ключи для каждого файла: какое ядро, какие команды процессора, стандартной библиотеки нет.
+</li><li>
+Пара <code>-ffunction-sections</code> и <code>--gc-sections</code> выбрасывает из прошивки функции, которые никто не вызвал (урок <a href="../m06/5.html">6.5</a>).
+</li></ul>
+<p>Что отличается у плат, вынесено в три коротких файла:</p>
+<div class="code"><div class="code-h"><span>cmake/<wbr/>f446.cmake</span><button class="copy" type="button">Копировать</button></div><pre style="--n:4" tabindex="0"><code>set(CPU "-mcpu=cortex-m4")
+set(BOARD F446)
+set(RAM_SIZE 0x20000)          # 128 КБ
+include(${CMAKE_CURRENT_LIST_DIR}/arm-gcc.cmake)</code></pre></div>
+<p class="tcap"><b>Таблица 12.18.4.</b> Три платы, один код</p>
+<div class="tw"><table><thead><tr><th>Файл</th><th>Плата</th><th>Ядро</th><th>Память RAM</th><th>Светодиод</th><th>Прошивка</th></tr></thead><tbody><tr><td><code class="cw">f446.cmake</code></td><td>NUCLEO-F446RE</td><td>Cortex-M4</td><td class="nw">128 КБ</td><td>LD2, ножка PA5</td><td>784 байта</td></tr><tr><td><code class="cw">g071.cmake</code></td><td>NUCLEO-G071RB</td><td>Cortex-M0+</td><td class="nw">36 КБ</td><td>LD4, ножка PA5</td><td>824 байта</td></tr><tr><td><code class="cw">h743.cmake</code></td><td>NUCLEO-H743ZI2</td><td>Cortex-M7</td><td>128 КБ, область DTCM</td><td>LD1, ножка PB0</td><td class="nw nw-l">796 байт</td></tr></tbody></table></div>
+<p>Адреса регистров для каждой платы лежат в <code>board/board.h</code>. На G071 прошивка чуть больше: у маленького ядра Cortex-M0+ команд меньше, и одно и то же действие занимает больше байтов.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Ключи из файла инструментов запоминаются</p><p>CMake берёт их один раз, при первой настройке папки. Вы поправили ядро в <code>cmake/f446.cmake</code>, собрали, а Ninja отвечает <code>no work to do</code>: старые ключи остались в силе. После правки файла инструментов начинайте с чистого листа:</p>
+<p><code>cmake --fresh --preset f446</code></p></aside>
+<h2 id="8-iz-fayla-elf-na-platu"><span id="b-s8"></span>8. Из файла .elf на плату<a aria-label="Ссылка на раздел" class="hl" href="#8-iz-fayla-elf-na-platu">#</a></h2>
+<div class="code"><div class="code-h"><span>board/<wbr/>CMakeLists.txt</span><button class="copy" type="button">Копировать</button></div><pre style="--n:23" tabindex="0"><code>set(TEXT "SOS" CACHE STRING "Что передаёт маяк, латиницей")
+
+add_executable(beacon main.c start.c)
+target_link_libraries(beacon PRIVATE morse)
+target_compile_definitions(beacon PRIVATE
+    BOARD_${BOARD}                        # какую плату выбрать в board.h
+    TEXT="${TEXT}"
+    VERSION="${PROJECT_VERSION}")
+
+set(MAP ${CMAKE_CURRENT_SOURCE_DIR}/flash.ld)
+target_link_options(beacon PRIVATE
+    -T${MAP} -Wl,--defsym=RAM_SIZE=${RAM_SIZE}
+    -Wl,-Map=beacon.map -Wl,--print-memory-usage)
+set_target_properties(beacon PROPERTIES
+    SUFFIX .elf
+    RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}
+    LINK_DEPENDS ${MAP})                  # карту памяти поменяли: собрать заново
+
+# После сборки сделать из .elf файл .bin, его бросают на диск платы
+add_custom_command(TARGET beacon POST_BUILD
+    COMMAND ${CMAKE_OBJCOPY} -O binary
+            $&lt;TARGET_FILE:beacon&gt; ${CMAKE_BINARY_DIR}/beacon.bin
+    VERBATIM)</code></pre></div>
+<p>Читайте сверху вниз, частей здесь пять.</p>
+<ul><li>
+<strong>Настройка </strong><code><strong>TEXT</strong></code><strong>.</strong> Её можно задать из командной строки, об этом сейчас ниже.
+</li><li>
+<strong>Цель и библиотека.</strong> Это вы уже видели.
+</li><li>
+<strong>Слова для программы.</strong> <code>target_compile_definitions</code> превращается в ключи <code>-DBOARD_F446</code> и <code>-DTEXT="SOS"</code>. Для кода это то же самое, что <code>#define</code>. Версию <code>1.0</code> подставила команда <code>project</code>.
+</li><li>
+<strong>Компоновка.</strong> <code>flash.ld</code> это карта памяти из урока <a href="../m06/9.html">6.9</a>. <code>RAM_SIZE</code> приходит из файла платы, поэтому карта одна на троих. <code>--print-memory-usage</code> печатает таблицу с занятой памятью. <code>LINK_DEPENDS</code> говорит Ninja, что от карты зависит прошивка: сам он об этом не догадается.
+</li><li>
+<strong>Последний шаг.</strong> <code>add_custom_command</code> запускает после сборки любую команду. Здесь она делает из <code>.elf</code> файл <code>.bin</code>.
+</li></ul>
+<p>Пусть маяк передаёт имя. Настройку меняют ключом <code>-D</code>:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code>&gt; cmake --preset f446 -DTEXT=ANNA
+&gt; cmake --build --preset f446</code></pre></div>
+<p>Прошейте плату, в порту появится <code>beacon 1.0: ANNA</code>.</p>
+<aside class="co co-task"><p class="co-t">Задание. Что вы увидите?</p><p>Теперь настройте папку ещё раз, уже без <code>-DTEXT</code>, и соберите. Что передаёт маяк: SOS или ANNA?</p></aside>
+<div class="code"><div class="code-h"><span>Ответ</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code>&gt; cmake --preset f446
+&gt; cmake --build --preset f446
+ninja: no work to do.</code></pre></div>
+<p>Он по-прежнему передаёт ANNA. Слово <code>CACHE</code> в первой строке значит «запомни». Все такие настройки CMake хранит в файле <code>build/f446/CMakeCache.txt</code>. Значение <code>"SOS"</code> в описании только начальное: оно берётся, когда в памяти ещё пусто.</p>
+<p>Посмотреть, что запомнено, можно командой <code>cmake -L build/f446</code>. Забыть всё и начать сначала помогает уже знакомый ключ <code>--fresh</code>.</p>
+<h2 id="9-presety-dlinnye-komandy-s-imenem"><span id="b-s9"></span>9. Пресеты: длинные команды с именем<a aria-label="Ссылка на раздел" class="hl" href="#9-presety-dlinnye-komandy-s-imenem">#</a></h2>
+<p>Вот та же прошивка без пресета:</p>
+<div class="code"><div class="code-h"><span>PowerShell. Знак ` в конце строки значит «продолжение ниже»</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code>&gt; cmake -B build/f446 -G Ninja --toolchain cmake/f446.cmake `
+    -DCMAKE_BUILD_TYPE=MinSizeRel
+&gt; cmake --build build/f446</code></pre></div>
+<p>Работает так же, байт в байт. Но набирать это каждый день никто не станет, и однажды один ключ забудут. Поэтому ключи записывают в файл <code>CMakePresets.json</code> и дают им имя. Это и есть <strong>пресет</strong>.</p>
+<div class="code"><div class="code-h"><span>CMakePresets.json, начало</span><button class="copy" type="button">Копировать</button></div><pre style="--n:11" tabindex="0"><code><span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-s">"version"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-mi">6</span><span class="y-p">,</span>
+<span class="y-w">  </span><span class="y-s">"configurePresets"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-p">[</span>
+<span class="y-w">    </span><span class="y-p">{</span>
+<span class="y-w">      </span><span class="y-s">"name"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"base"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"hidden"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-nb">true</span><span class="y-p">,</span>
+<span class="y-w">      </span><span class="y-s">"generator"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"Ninja"</span><span class="y-p">,</span>
+<span class="y-w">      </span><span class="y-s">"binaryDir"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"${sourceDir}/build/${presetName}"</span><span class="y-p">,</span>
+<span class="y-w">      </span><span class="y-s">"cacheVariables"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-s">"CMAKE_BUILD_TYPE"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"MinSizeRel"</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-p">},</span>
+<span class="y-w">    </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-s">"name"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"f446"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"inherits"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"base"</span><span class="y-p">,</span>
+<span class="y-w">      </span><span class="y-s">"toolchainFile"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"${sourceDir}/cmake/f446.cmake"</span><span class="y-w"> </span><span class="y-p">},</span></code></pre></div>
+<p>Общее лежит в пресете <code>base</code>. Он скрыт, <code>hidden</code>: сам по себе не нужен. Остальные берут его настройки словом <code>inherits</code> и добавляют свои. У каждого пресета своя папка внутри <code>build</code>, поэтому прошивки разных плат не мешают друг другу.</p>
+<p>Ниже в файле есть ещё три списка: <code>buildPresets</code> для сборки, <code>testPresets</code> для проверок и <code>workflowPresets</code>. Последний связывает шаги в цепочку, и её запускает одна команда <code>cmake --workflow --preset ИМЯ</code>. Какие имена есть в проекте, покажет <code>cmake --list-presets</code>.</p>
+<p>Личные настройки кладут в файл <code>CMakeUserPresets.json</code> рядом. Он устроен так же, но в Git его не отправляют [4].</p>
+<p><code>CMAKE_BUILD_TYPE</code> выбирает, что важнее. Мы собрали маяк четырьмя способами:</p>
+<p class="tcap"><b>Таблица 12.18.5.</b> Типы сборки, прошивка для F446</p>
+<div class="tw tcs" style='--h2:"Ключи: ";--h3:"Размер: ";--h4:"Когда брать: "'><table><thead><tr><th>Тип</th><th class="thin">Ключи</th><th>Размер</th><th>Когда брать</th></tr></thead><tbody><tr><td><code class="cw">Debug</code></td><td><code class="cw">-g</code></td><td class="nw nw-l">1380 байт</td><td>отладка по шагам</td></tr><tr><td><code class="cw">Release</code></td><td><code class="cw">-O3</code></td><td class="nw nw-l">1096 байт</td><td>важна скорость</td></tr><tr><td><code class="cl">Rel<wbr>With<wbr>Deb<wbr>Info</code></td><td><code>-O2 -g</code></td><td class="nw nw-l">1020 байт</td><td>и быстро, и видно в отладчике</td></tr><tr><td><code class="cw">MinSizeRel</code></td><td><code class="cw">-Os</code></td><td>784 байта</td><td>важен размер, для маленького чипа это обычный выбор</td></tr></tbody></table></div>
+<aside class="co co-tip"><p class="co-t">Совет. Здесь удобно прерваться</p><p>У вас собирается прошивка для трёх плат. На третий вечер остались проверки, проект из CubeMX и задания.</p></aside>
+<h2 id="10-proverki-ctest"><span id="b-s10"></span>10. Проверки: CTest<a aria-label="Ссылка на раздел" class="hl" href="#10-proverki-ctest">#</a></h2>
+<p>Вместе с CMake ставится программа <strong>CTest</strong>. Она запускает проверки и считает, сколько прошло. Проверка для неё это обычная программа. Вернула 0, значит всё верно, вернула другое число, значит ошибка (код возврата, урок <a href="../m12/4.html">12.4</a>).</p>
+<div class="code"><div class="code-h"><span>tests/<wbr/>CMakeLists.txt</span><button class="copy" type="button">Копировать</button></div><pre style="--n:7" tabindex="0"><code>add_executable(test_morse test_morse.c)
+target_link_libraries(test_morse PRIVATE morse)
+
+# Одна программа, четыре проверки. CTest запускает её с разными словами
+foreach(name IN ITEMS sos paris spaces unknown)
+    add_test(NAME ${name} COMMAND test_morse ${name})
+endforeach()</code></pre></div>
+<p>Вот одна из проверок. По слову PARIS радисты меряют скорость: вместе с паузой после него оно длится ровно 50 точек [5].</p>
+<div class="code"><div class="code-h"><span>tests/<wbr/>test_<wbr/>morse.c, проверка paris</span><button class="copy" type="button">Копировать</button></div><pre style="--n:16" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">paris</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">Morse</span><span class="y-w"> </span><span class="y-n">m</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">total</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">step</span><span class="y-p">;</span>
+
+<span class="y-w">    </span><span class="y-n">Morse_Start</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">m</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"paris"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">((</span><span class="y-n">step</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">Morse_Next</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">m</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">total</span><span class="y-w"> </span><span class="y-o">+=</span><span class="y-w"> </span><span class="y-n">step</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-w"> </span><span class="y-o">?</span><span class="y-w"> </span><span class="y-n">step</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-n">step</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">total</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-mi">50</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"paris: ждали 50 точек, вышло %d</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">total</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<aside class="co co-task"><p class="co-t">Задание. Что вы увидите?</p><p>Ошибитесь нарочно: поставьте в <code>morse/morse.c</code> длину тире 2 вместо 3, <code>DASH = 2</code>. Прошивка соберётся без единого предупреждения. А проверки?</p></aside>
+<div class="code"><div class="code-h"><span>cmake --workflow --preset tests, часть ответа</span><button class="copy" type="button">Копировать</button></div><pre style="--n:7" tabindex="0"><code>1/4 Test #1: sos ..............................***Failed    0.00 sec
+"SOS", шаг 6: ждали 3, пришло 2
+
+2/4 Test #2: paris ............................***Failed    0.00 sec
+paris: ждали 50 точек, вышло 46
+…
+0% tests passed, 4 tests failed out of 4</code></pre></div>
+<p>Компилятор проверяет, правильно ли написан код. Что тире должно быть длиннее, знает только проверка. Верните 3.</p>
+<p>Запустить одну проверку можно по имени: <code>ctest --preset tests -R paris</code>.</p>
+<p>Серверу GitHub нужны те же две команды. Компилятор для платы ставится там так, как в уроке <a href="../m02/7.html">2.7</a>:</p>
+<div class="code"><div class="code-h"><span>.github/<wbr/>workflows/<wbr/>firmware.yml, шаги сборки</span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code><span class="y-w">      </span><span class="y-p y-p-Indicator">-</span><span class="y-w"> </span><span class="y-nt">run</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">cmake --workflow --preset tests</span>
+<span class="y-w">      </span><span class="y-p y-p-Indicator">-</span><span class="y-w"> </span><span class="y-nt">run</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">cmake --workflow --preset f446</span></code></pre></div>
+<p>Если проверка не прошла, CTest возвращает не ноль, сервер это видит и красит галочку в красный. Отдельного списка файлов для сервера больше нет.</p>
+<h2 id="11-proekt-kotoryy-sozdal-cubemx"><span id="b-s11"></span>11. Проект, который создал CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#11-proekt-kotoryy-sozdal-cubemx">#</a></h2>
+<p>Всё это умеет и CubeMX. На вкладке Project Manager в строке Toolchain / IDE выберите CMake и нажмите Generate Code. В папке проекта появятся знакомые файлы:</p>
+<p class="tcap"><b>Таблица 12.18.6.</b> Чей это файл</p>
+<div class="tw tcs" style='--h2:"Кто его меняет: ";--h3:"Что с ним делать: "'><table><thead><tr><th>Файл</th><th>Кто его меняет</th><th>Что с ним делать</th></tr></thead><tbody><tr><td><code class="cl">CMake<wbr>Lists<wbr>.txt</code> в корне</td><td>вы, CubeMX создаёт его один раз [6]</td><td>добавлять свои файлы и библиотеки</td></tr><tr><td><code class="cl">cmake/<wbr>stm32cubemx/<wbr>CMake<wbr>Lists<wbr>.txt</code></td><td>CubeMX, при каждой генерации</td><td>не трогать: правки пропадут</td></tr><tr><td><code class="cl">cmake/<wbr>gcc-arm-none-eabi<wbr>.cmake</code></td><td>CubeMX</td><td>не трогать без нужды: здесь ядро и карта памяти</td></tr><tr><td><code class="cl">CMake<wbr>Presets<wbr>.json</code></td><td>вы</td><td>можно добавить свои пресеты [6]</td></tr></tbody></table></div>
+<p>Добавим в такой проект нашу библиотеку. Подойдёт любой проект CubeMX, где мигает светодиод. Если его нет, возьмите учебный из <a href="../m02/index.html">модуля 2</a>:</p>
+<div class="code" data-copy="git clone D:/KURS/02_GitHub/practice/checkpoints/glava_09.bundle mayak_hal"><div class="code-h"><span>Git Bash, папка D:\<wbr/>STM32</span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git clone D:/KURS/02_GitHub/practice/checkpoints/glava_09.bundle mayak_hal</span></code></pre></div>
+<p><strong>Шаг 1.</strong> Скопируйте в проект папку <code>morse</code> из маяка.</p>
+<p><strong>Шаг 2.</strong> Поменяйте две строки в корневом <code>CMakeLists.txt</code>:</p>
+<div class="code"><div class="code-h"><span>CMakeLists.txt в корне: первая строка новая, во второй добавлено слово morse</span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code>add_subdirectory(morse)
+target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE stm32cubemx morse)</code></pre></div>
+<p><strong>Шаг 3.</strong> Подключите <code>#include "morse.h"</code> и замените мигание. В учебном проекте это функция <code>App_Loop</code> в файле <code>App/app.c</code>:</p>
+<div class="code"><div class="code-h"><span>App/<wbr/>app.c</span><button class="copy" type="button">Копировать</button></div><pre style="--n:15" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-n">Morse</span><span class="y-w"> </span><span class="y-n">beacon</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">text</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"SOS"</span><span class="y-w"> </span><span class="y-p">};</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">App_Loop</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">step</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">Morse_Next</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">beacon</span><span class="y-p">);</span><span class="y-w">             </span><span class="y-cm">/* сколько точек светить или молчать */</span>
+
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">step</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">Morse_Start</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">beacon</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"SOS"</span><span class="y-p">);</span><span class="y-w">              </span><span class="y-cm">/* текст кончился, начать сначала */</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-p">}</span>
+<span class="y-w">  </span><span class="y-n">HAL_GPIO_WritePin</span><span class="y-p">(</span><span class="y-n">LED_GPIO_Port</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LED_Pin</span><span class="y-p">,</span>
+<span class="y-w">                    </span><span class="y-p">(</span><span class="y-n">step</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">?</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_SET</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_RESET</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">HAL_Delay</span><span class="y-p">((</span><span class="y-kt">uint32_t</span><span class="y-p">)((</span><span class="y-n">step</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">?</span><span class="y-w"> </span><span class="y-n">step</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-n">step</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-mi">150U</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+<p><strong>Шаг 4.</strong> Соберите: <code>cmake --preset F446RE</code>, затем <code>cmake --build --preset F446RE</code>. В конце будет <code>[28/28] Linking C executable blink_f446.elf</code>, и LD2 передаст SOS. Компилятор предупредит, что функцию <code>Print_Status</code> теперь никто не вызывает, её можно удалить.</p>
+<p>Файл <code>morse.c</code> не изменился ни на букву. Он уже работает в четырёх местах: на трёх платах без HAL и в проекте с HAL. И в пятом, на вашем компьютере, где его проверяют.</p>
+<p><strong>Где открывать такой проект.</strong> В терминале, как сейчас. В VS Code с дополнением STM32CubeIDE: сборка там идёт через CMake, и старые проекты CubeIDE оно переводит в CMake само [7]. В обычной CubeIDE: File, New, STM32 CMake Project (урок <a href="../m06/11.html">6.11</a>). ST обещает развивать обе среды [8], а проект на CMake открывается в любой.</p>
+<h2 id="12-zadaniya"><span id="b-s12"></span>12. Задания<a aria-label="Ссылка на раздел" class="hl" href="#12-zadaniya">#</a></h2>
+<p>Времени уйдёт около полутора часов. Файлы лежат в папке <a class="fl" href="../files/kurs-12.18.zip" download title="Скачать архив с этими файлами"><code>Код/Урок_12.18</code></a>, готовые решения в <code>solutions</code>, но сначала попробуйте сами.</p>
+<aside class="co co-task"><p class="co-t">Задание 1. Пять пропусков, 10 минут</p><p><strong>Образец:</strong> <code>1_start</code> и <code>morse</code> из маяка. <strong>Дано:</strong> папка <code>3_crc8</code>, в ней библиотека, которая считает контрольную сумму, и программа <code>main.c</code>. В описании вместо пяти слов стоит <code>____</code>. Впишите их.</p>
+<p><strong>Готово, если</strong> <code>cmake -B build -G Ninja</code> и <code>cmake --build build</code> прошли, а <code>.\build\check.exe</code> пишет <code>crc8("123456789") = 0xF4, должно быть 0xF4</code>.</p></aside>
+<details class="answer"><summary>Ответ</summary><div><div class="code"><div class="code-h"><span>3_<wbr/>crc8/<wbr/>CMakeLists.txt</span><button class="copy" type="button">Копировать</button></div><pre style="--n:8" tabindex="0"><code>cmake_minimum_required(VERSION 3.25)
+project(crc LANGUAGES C)
+
+add_library(crc8 STATIC crc8/crc8.c)
+target_include_directories(crc8 PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/crc8)
+
+add_executable(check main.c)
+target_link_libraries(check PRIVATE crc8)</code></pre></div>
+<p>Имя проекта может быть любым. Остальное проверьте по одному: путь к <code>.c</code> пишут от папки с описанием. <code>PUBLIC</code> нужен, потому что <code>crc8.h</code> подключает и <code>main.c</code>.</p></div></details>
+<aside class="co co-task"><p class="co-t">Задание 2. Свой пресет, 10 минут</p><p><strong>Образец:</strong> раздел 9. Сделайте файл <code>CMakeUserPresets.json</code> с пресетом <code>anna</code>: плата F446, текст ваше имя латиницей.</p>
+<p><strong>Готово, если</strong> <code>cmake --list-presets</code> показывает новое имя, а после <code>cmake --workflow --preset anna</code> маяк передаёт ваше имя и пишет его в порт.</p></aside>
+<details class="answer"><summary>Ответ</summary><div><div class="code"><div class="code-h"><span>CMakeUserPresets.json</span><button class="copy" type="button">Копировать</button></div><pre style="--n:14" tabindex="0"><code><span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-s">"version"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-mi">6</span><span class="y-p">,</span>
+<span class="y-w">  </span><span class="y-s">"configurePresets"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-p">[</span>
+<span class="y-w">    </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-s">"name"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"anna"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"inherits"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"f446"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"cacheVariables"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-s">"TEXT"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"ANNA"</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">  </span><span class="y-p">],</span>
+<span class="y-w">  </span><span class="y-s">"buildPresets"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-p">[</span>
+<span class="y-w">    </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-s">"name"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"anna"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"configurePreset"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"anna"</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">  </span><span class="y-p">],</span>
+<span class="y-w">  </span><span class="y-s">"workflowPresets"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-p">[</span>
+<span class="y-w">    </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-s">"name"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"anna"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"steps"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-p">[</span>
+<span class="y-w">      </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-s">"type"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"configure"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"name"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"anna"</span><span class="y-w"> </span><span class="y-p">},</span>
+<span class="y-w">      </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-s">"type"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"build"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"name"</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"anna"</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-p">]</span><span class="y-w"> </span><span class="y-p">}</span>
+<span class="y-w">  </span><span class="y-p">]</span>
+<span class="y-p">}</span></code></pre></div>
+<p>В порту <code>beacon 1.0: ANNA</code>. Прошивка лежит в <code>build/anna</code>: имя папки подставил пресет <code>base</code>. Прошивка из <code>build/f446</code> осталась прежней.</p></div></details>
+<aside class="co co-task"><p class="co-t">Задание 3. Собирается, а маяк молчит, 25 минут</p><p>Коллега прислал папку <code>4_broken</code> и пишет: «Всё собирается, проверки не ругаются, а плата молчит». Найдите три ошибки. Подсказка: читайте весь ответ программ, а не только последнюю строку.</p>
+<p><strong>Готово, если</strong> проходят все четыре проверки, а прошивка для F446 снова занимает 784 байта.</p></aside>
+<details class="answer"><summary>Ответ</summary><div><p><strong>Первая ошибка</strong> видна в проверках. Программа отвечает <code>No tests were found!!!</code> и всё равно возвращает 0. Проверки не прошли, их просто не было. В корневом описании пропала строка <code>enable_testing()</code>.</p>
+<p>Верните её, и появится <strong>вторая ошибка</strong>: проверки запустились и упали, <code>paris: ждали 50 точек, вышло 46</code>. В <code>morse.c</code> стоит <code>DASH = 2</code>, нужно 3.</p>
+<p><strong>Третья ошибка</strong> в прошивке. Вот что напечатала сборка:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code>ld: warning: cannot find entry symbol Reset_Handler; defaulting to 08000000
+           FLASH:           0 B       128 KB      0.00%</code></pre></div>
+<p>Прошивка пустая. В <code>board/CMakeLists.txt</code> забыт файл <code>start.c</code>, а в нём <code>Reset_Handler</code>, с которого всё начинается. Компоновщик не нашёл начало, решил, что ничего не нужно, и выбросил весь код.</p>
+<p>Чтобы первая ошибка больше не пряталась, в маяке есть настройка <code>"noTestsAction": "error"</code> в пресете проверок. С ней «проверок не найдено» тоже считается ошибкой.</p></div></details>
+<aside class="co co-task"><p class="co-t">Задание 4. Скорость маяка, 25 минут</p><p>Радисты меряют скорость в словах PARIS за минуту. Сделайте настройку <code>WPM</code>, чтобы скорость меняла команда <code>cmake --preset f446 -DWPM=12</code>. По умолчанию пусть будет 8.</p>
+<p><strong>Подсказка.</strong> Слово длится 50 точек, поэтому точка в миллисекундах это 60000 / 50 / WPM, то есть 1200 / WPM. Считает команда <code>math(EXPR DOT_MS "1200 / ${WPM}")</code>. <strong>Образец:</strong> как <code>TEXT</code> попадает в программу, раздел 8.</p>
+<p><strong>Готово, если</strong> при <code>WPM=12</code> строка в порту появляется раз в 3,4 секунды, а не раз в 5,1.</p></aside>
+<details class="answer"><summary>Ответ</summary><div><p>В <code>board/CMakeLists.txt</code> после строки с <code>TEXT</code>:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code>set(WPM 8 CACHE STRING "Скорость, слов в минуту")
+math(EXPR DOT_MS "1200 / ${WPM}")          # слово PARIS длится 50 точек</code></pre></div>
+<p>В список <code>target_compile_definitions</code> добавьте строку <code>DOT_MS=${DOT_MS}</code>. Из <code>board/main.c</code> удалите <code>enum { DOT_MS = 150 };</code>. Если забыть, компилятор скажет <code>expected identifier before numeric constant</code>: он уже подставил вместо <code>DOT_MS</code> число 150.</p>
+<p>Проверка счётом: SOS с паузой это 34 точки. При 12 словах в минуту точка длится 100 мс, круг 3,4 секунды. На «<a href="../board.html">Плате на экране</a>» за 12 секунд пришло четыре строки, так и должно быть. Без ключа прошивка получается прежней до байта: 1200 / 8 = 150.</p></div></details>
+<aside class="co co-task"><p class="co-t">Задание 5. Автополив под CTest, 40 минут</p><p>Возьмите копию папки <a class="fl" href="../files/kurs-12.16.zip" download title="Скачать архив с этими файлами"><code>Урок_12.16</code></a> и напишите для неё <code>CMakeLists.txt</code>, чтобы девять проверок запускал CTest. <strong>Похожее место:</strong> раздел 10 и папка <code>tests</code> маяка.</p>
+<p><strong>Подсказки.</strong> Нужны три библиотеки: <code>unity</code> из папки <code>unity</code>, <code>app</code> из шести файлов папки <code>app</code>, <code>port_pc</code> из <code>pc/port_pc.c</code>. Восемь проверок отличаются только именем, им подойдёт <code>foreach</code>. Девятая, <code>test_port</code>, берёт настоящий <code>board/port_stm32.c</code> и поддельный HAL из <code>tests/fake_hal</code>.</p>
+<p><strong>Готово, если</strong> <code>ctest --test-dir build</code> пишет <code>100% tests passed, 0 tests failed out of 9</code>, а после правки <code>app/button.c</code> сборка занимает доли секунды.</p></aside>
+<details class="answer"><summary>Ответ</summary><div><p>Файл <code>solutions/CMakeLists_poliv.txt</code>, положите его в копию папки под именем <code>CMakeLists.txt</code>. Главная часть:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:11" tabindex="0"><code>add_library(app STATIC
+    app/app.c app/button.c app/error_log.c
+    app/event_queue.c app/moisture.c app/watering.c)
+target_include_directories(app PUBLIC app port)
+
+foreach(name IN ITEMS
+        app button error_log event_queue moisture night random watering)
+    add_executable(test_${name} tests/test_${name}.c)
+    target_link_libraries(test_${name} PRIVATE app port_pc unity)
+    add_test(NAME ${name} COMMAND test_${name})
+endforeach()</code></pre></div>
+<p>Каждый файл логики теперь собирается один раз, а не девять: проверки берут готовую библиотеку. Отсюда и выигрыш в таблице раздела 5.</p></div></details>
+<h2 id="13-chastye-oshibki"><span id="b-s13"></span>13. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#13-chastye-oshibki">#</a></h2>
+<p class="tcap"><b>Таблица 12.18.7.</b> Что написано, почему и что делать</p>
+<div class="tw tcs" style='--h2:"Почему: ";--h3:"Что сделать: "'><table><thead><tr><th>Что вы видите</th><th>Почему</th><th>Что сделать</th></tr></thead><tbody><tr><td><code class="cl">unable to find a build program corresponding to "Ninja"</code></td><td>Ninja не поставлен или терминал о нём не знает</td><td>Поставить, открыть терминал заново</td></tr><tr><td><code class="cl">arm-none-eabi-gcc is not a full path and was not found in the PATH</code></td><td>То же с компилятором для платы</td><td>Папку в <code class="cw">Path</code>, раздел 3</td></tr><tr><td><code class="cl">Could not read presets … File not found</code></td><td>Вы не в той папке</td><td>Перейти туда, где лежит <code class="cl">CMake<wbr>Presets<wbr>.json</code></td></tr><tr><td><code class="cl">CMake 3.25 or higher is required</code></td><td>Старый CMake, например в Ubuntu 22.04</td><td>Обновить CMake</td></tr><tr><td><code class="cl">Compatibility with CMake &lt; 3.5 has been removed</code></td><td>Старый чужой проект и новый CMake 4 [9]</td><td>В проекте поднять версию в <code class="cl">cmake_<wbr>minimum_<wbr>required</code></td></tr><tr><td><code class="cl">morse<wbr>.h: No such file or directory</code></td><td>Цель не взяла библиотеку или у папки стоит <code class="cw">PRIVATE</code></td><td><code class="cl">target_<wbr>link_<wbr>libraries</code>, раздел 6</td></tr><tr><td><code class="cl">undefined reference to 'Morse_<wbr>Next'</code></td><td>Файл <code class="cw">.c</code> не вписан ни в одну цель</td><td>Добавить его в <code class="cw">add_library</code> или <code class="cl">add_<wbr>executable</code></td></tr><tr><td><code>FLASH: 0 B</code></td><td>В цели нет <code class="cw">start.c</code> или в карте памяти другое имя входа</td><td>Задание 3</td></tr><tr><td><code class="cl">no work to do</code>, а правка не действует</td><td>Правили файл инструментов или настройку, которую CMake запомнил</td><td><code class="cl">cmake --fresh --preset ИМЯ</code></td></tr><tr><td>Вместо русских букв непонятные знаки</td><td>Окно терминала ждёт другую кодировку</td><td>Набрать <code>chcp 65001</code> и запустить снова</td></tr><tr><td><code class="cl">CMake<wbr>Cache<wbr>.txt directory … is different</code></td><td>Папку проекта перенесли вместе с <code class="cw">build</code></td><td>Удалить <code class="cw">build</code>, настроить заново</td></tr></tbody></table></div>
+<h2 id="14-proverte-sebya"><span id="b-s14"></span>14. Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#14-proverte-sebya">#</a></h2>
+<details class="answer"><summary>Ответьте вслух, потом сверьтесь</summary><div><ol><li>
+Что делает CMake и что делает Ninja?
+</li><li>
+Вы поправили один файл <code>.c</code> из сорока. Сколько шагов сделает сборка и почему?
+</li><li>
+Чем <code>PUBLIC</code> отличается от <code>PRIVATE</code>?
+</li><li>
+Вы набрали <code>cmake --preset f446 -DTEXT=ANNA</code>, а на следующий день просто <code>cmake --preset f446</code>. Что передаёт маяк?
+</li><li>
+Сервер показывает зелёную галочку. Почему этого мало, чтобы верить проверкам?
+</li></ol></div></details>
+<details class="answer"><summary>Ответы</summary><div><ol><li>
+CMake читает описание и составляет список команд. Ninja выполняет те из них, для которых исходник новее результата.
+</li><li>
+Два: собрать этот файл и заново связать программу. Остальные 39 результатов новее своих исходников.
+</li><li>
+Настройка с <code>PUBLIC</code> достаётся и самой цели, и всем, кто её берёт. С <code>PRIVATE</code> остаётся внутри.
+</li><li>
+ANNA. Настройка с <code>CACHE</code> хранится в папке сборки, пока её не изменят или не начнут с <code>--fresh</code>.
+</li><li>
+Проверок могло не быть вовсе: <code>No tests were found!!!</code> тоже возвращает 0. Поэтому в маяке стоит <code>"noTestsAction": "error"</code>, а в ответе смотрят, сколько проверок прошло.
+</li></ol></div></details>
+<h2 id="15-na-chem-ostanovilis"><span id="b-s15"></span>15. На чём остановились<a aria-label="Ссылка на раздел" class="hl" href="#15-na-chem-ostanovilis">#</a></h2>
+<p>Сейчас у вас есть проект, который одна команда собирает для трёх плат, а другая проверяет на компьютере. Вы понимаете каждую строку его описания и умеете добавить свою библиотеку в проект из CubeMX.</p>
+<p>Сохраните работу: <code>git add .</code> и <code>git commit -m "Маяк: сборка через CMake"</code>. Посмотрите в <code>git status</code>, что папки <code>build</code> в списке нет.</p>
+<p>В следующий раз начните с урока 12.28 (готовится). CMake описал, что собирать. Docker так же запишет в файл, чем собирать: те же версии компилятора и программ на любом компьютере.</p>
+<h2 id="16-spravochnik-pri-pervom-chtenii-propustite"><span id="b-s16"></span>16. Справочник: при первом чтении пропустите<a aria-label="Ссылка на раздел" class="hl" href="#16-spravochnik-pri-pervom-chtenii-propustite">#</a></h2>
+<h3 id="komandy-na-kazhdyy-den">Команды на каждый день<a aria-label="Ссылка на раздел" class="hl" href="#komandy-na-kazhdyy-den">#</a></h3>
+<p class="tcap"><b>Таблица 12.18.8.</b> Что набирать</p>
+<div class="tw"><table><thead><tr><th>Команда</th><th>Что делает</th></tr></thead><tbody><tr><td><code class="cl">cmake --list-presets</code></td><td>показать пресеты проекта</td></tr><tr><td><code class="cl">cmake --workflow --preset ИМЯ</code></td><td>всё сразу: настроить, собрать, проверить</td></tr><tr><td><code class="cl">cmake --preset ИМЯ</code></td><td>только настроить</td></tr><tr><td><code class="cl">cmake --build --preset ИМЯ</code></td><td>только собрать</td></tr><tr><td><code class="cl">cmake --build --preset ИМЯ --clean-first</code></td><td>стереть результаты и собрать всё</td></tr><tr><td><code class="cl">cmake --build --preset ИМЯ --verbose</code></td><td>показать команды компилятора целиком</td></tr><tr><td><code class="cl">cmake --fresh --preset ИМЯ</code></td><td>забыть запомненное и настроить заново</td></tr><tr><td><code class="cl">cmake -L build/<wbr>ИМЯ</code></td><td>показать запомненные настройки</td></tr><tr><td><code class="cl">ninja -C build/<wbr>ИМЯ -d explain</code></td><td>объяснить, почему файл собирается заново</td></tr><tr><td><code class="cl">ctest --preset tests -R слово</code></td><td>только проверки, в имени которых есть слово</td></tr></tbody></table></div>
+<h3 id="gde-make-i-makefile">Где make и Makefile<a aria-label="Ссылка на раздел" class="hl" href="#gde-make-i-makefile">#</a></h3>
+<p>До Ninja ту же работу делала программа <strong>make</strong>, и она до сих пор встречается в проектах. Её файл <code>Makefile</code> пишут руками. Вот он для программы из раздела 4:</p>
+<div class="code"><div class="code-h"><span>Makefile. Отступ перед gcc это клавиша Tab, не пробелы</span><button class="copy" type="button">Копировать</button></div><pre style="--n:8" tabindex="0"><code>start: main.o celsius.o
+    gcc main.o celsius.o -o start
+
+main.o: main.c celsius.h
+    gcc -c main.c
+
+celsius.o: celsius.c celsius.h
+    gcc -c celsius.c</code></pre></div>
+<p>Каждое <strong>правило</strong> это цель, двоеточие и то, из чего она делается. Ниже команда. Первое правило связывает программу, два других собирают файлы. Команда <code>make</code> смотрит на время файлов, как и Ninja:</p>
+<div class="code" data-copy="make
+make"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:6" tabindex="0"><code><span class="ps">$ </span><span class="cmd">make</span>
+<span class="go">gcc -c main.c</span>
+<span class="go">gcc -c celsius.c</span>
+<span class="go">gcc main.o celsius.o -o start</span>
+<span class="ps">$ </span><span class="cmd">make</span>
+<span class="go">make: 'start' is up to date.</span></code></pre></div>
+<p>Поправили <code>celsius.c</code>, и <code>make</code> повторит две команды из трёх. Чтобы добавить модуль, пишут третье правило и дописывают его в первое. Заголовки здесь перечислены руками: забыли один, и программа тихо соберётся из старых частей. Поэтому в новых проектах такие файлы пишет CMake. Ключ <code>-G "Unix Makefiles"</code> велит ему составить Makefile вместо <code>build.ninja</code>.</p>
+<h3 id="spisok-faylov-rukami-ili-zvezdochkoy">Список файлов: руками или звёздочкой<a aria-label="Ссылка на раздел" class="hl" href="#spisok-faylov-rukami-ili-zvezdochkoy">#</a></h3>
+<p>CMake умеет собрать все файлы папки сразу: <code>file(GLOB SRC src/*.c)</code>. Соблазн большой, но есть подвох. Список составляется при настройке. Добавили файл, собрали, а он не вошёл, и CMake об этом молчит. Поэтому файлы перечисляют по одному. Так и в Git видно, что в прошивку вошёл новый файл.</p>
+<h3 id="proverka-koda-i-podskazki-redaktora">Проверка кода и подсказки редактора<a aria-label="Ссылка на раздел" class="hl" href="#proverka-koda-i-podskazki-redaktora">#</a></h3>
+<p>Ключ <code>-DCMAKE_EXPORT_COMPILE_COMMANDS=ON</code> при настройке создаёт в папке сборки файл <code>compile_commands.json</code>: какой командой собран каждый файл. По нему cppcheck из урока <a href="../m12/17.html">12.17</a> сам узнаёт папки и ключи: <code>cppcheck --project=build/f446/compile_commands.json</code>. Этот же файл понимают редакторы, когда ищут, откуда пришла функция.</p>
+<h3 id="bolshaya-proshivka-s-bibliotekoy-c">Большая прошивка с библиотекой C<a aria-label="Ссылка на раздел" class="hl" href="#bolshaya-proshivka-s-bibliotekoy-c">#</a></h3>
+<p>В маяке нет стандартной библиотеки, поэтому ему хватает ключа <code>-nostdlib</code>. Проекту с <code>printf</code> и HAL нужны другие строки: <code>--specs=nano.specs</code> и ключи блока вычислений с плавающей точкой. Готовый образец лежит в любом проекте CubeMX, файл <code>cmake/gcc-arm-none-eabi.cmake</code>. Там же есть строка <code>CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY</code>. Она нужна потому, что CMake в начале собирает пробную программу, а для платы без карты памяти она не свяжется.</p>
+<aside aria-label="Дополнительно: видео по теме урока" class="yt"><p class="yt-h">Дополнительно: видео по теме урока. Если ролик на английском, включите в плеере субтитры, а в их настройках перевод на русский</p><ul><li><a href="https://www.youtube.com/watch?v=aZGze4PsGqw&amp;t=3386s" rel="noopener noreferrer" target="_blank" title='YouTube: Вебинар "Изучил Си — и что дальше? Путь от синтаксиса к реальному устройству"'>Makefile и CMake</a><small>56:26–⁠1:24:25, 28 минут, на русском, канал Академия программирования электронных устройств</small></li><li><a href="https://www.youtube.com/watch?v=cZ5HpFFIQF4&amp;t=1515s" rel="noopener noreferrer" target="_blank" title="YouTube: Visual Studio Code. Программирование и отладка STM32, CH32V. Сборка проекта и автоматизации.">Собираем проект в терминале через Makefile</a><small>25:15–⁠45:45, 20 минут, на русском, канал Олег Волков</small></li><li><a href="https://www.youtube.com/watch?v=jC5k-oGlhlg&amp;t=44s" rel="noopener noreferrer" target="_blank" title="YouTube: Программирование на C. Урок 20. MAKE. Наш первый Makefile. Часть 1">Первый Makefile</a><small>0:44–⁠12:47, 12 минут, на русском, канал narod stream</small><p>Правила и пересборка только изменённого. Показано на компьютере, без платы.</p></li></ul><details><summary>Ещё 4 ролика</summary><ul><li><a href="https://www.youtube.com/watch?v=R8QQVmczivw" rel="noopener noreferrer" target="_blank" title="YouTube: STM32. Led Blinking without any IDE. Arm-Gcc. Notepad. Cmd. Мигаем светодиодом без IDE.">Светодиод без всякой среды</a><small>весь ролик, 4 минуты, на русском, канал Stm32_Laboratory</small><p>Сборка командами arm-gcc.</p></li><li><a href="https://www.youtube.com/watch?v=9tWRdnyWGb8&amp;t=428s" rel="noopener noreferrer" target="_blank" title="YouTube: STM32 project managed with CMake | VIDEO 46">CMake для STM32: два главных файла</a><small>7:08–⁠24:58, 18 минут, на английском, канал Matej Blagšič</small><p>Файл компилятора и CMakeLists.txt.</p></li><li><a href="https://www.youtube.com/watch?v=9tWRdnyWGb8&amp;t=1498s" rel="noopener noreferrer" target="_blank" title="YouTube: STM32 project managed with CMake | VIDEO 46">Запускаем сборку командой</a><small>24:58–⁠30:34, 6 минут, на английском, канал Matej Blagšič</small></li><li><a href="https://www.youtube.com/watch?v=2tLybzseA0k&amp;t=125s" rel="noopener noreferrer" target="_blank" title="YouTube: A NEW way to use STM32CubeMX and STM32CubeIDE - STM32 Short #12">CubeMX создаёт проект CMake</a><small>2:05–⁠12:43, 11 минут, на английском, канал STM32World</small><p>До сборки в командной строке.</p></li></ul></details></aside><h2 id="17-istochniki"><span id="b-s22"></span>17. Источники<a aria-label="Ссылка на раздел" class="hl" href="#17-istochniki">#</a></h2>
+<ol><li>
+Каталог пакетов winget, Arm.GnuArmEmbeddedToolchain, версия 16.2.Rel1: <a href="https://www.wingetly.io/apps/arm/gnu-arm-embedded-toolchain" rel="noopener noreferrer" target="_blank">wingetly.io/apps/arm/gnu-arm-embedded-toolchain</a>
+</li><li>
+Arm. Install guides, Arm GNU Toolchain: <a href="https://learn.arm.com/install-guides/gcc/arm-gnu/" rel="noopener noreferrer" target="_blank">learn.arm.com/install-guides/gcc/arm-gnu/</a>
+</li><li>
+ITU-R M.1677-1, International Morse code: <a href="https://www.itu.int/rec/R-REC-M.1677-1-200910-I/" rel="noopener noreferrer" target="_blank">itu.int/rec/R-REC-M.1677-1-200910-I/</a>
+</li><li>
+CMake, cmake-presets(7): <a href="https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html" rel="noopener noreferrer" target="_blank">cmake.org</a>
+</li><li>
+ARRL. A Standard for Morse Timing Using the Farnsworth Technique: <a href="http://www.arrl.org/files/file/Technology/x9004008.pdf" rel="noopener noreferrer" target="_blank">arrl.org/files/file/Technology/x9004008.pdf</a>
+</li><li>
+ST Community. CMake integration in STM32CubeMX: <a href="https://community.st.com/stm32-mcus-60/cmake-integration-in-stm32cubemx-and-usage-in-stm32cubeide-for-visual-studio-code-158397" rel="noopener noreferrer" target="_blank">community.st.com</a>
+</li><li>
+ST Community. What's new in STM32CubeIDE for Visual Studio Code, March to November 2026: <a href="https://community.st.com/stm32-software-tools-165/what-s-new-in-stm32cubeide-for-visual-studio-code-march-to-november-2026-169773" rel="noopener noreferrer" target="_blank">community.st.com</a>
+</li><li>
+ST Community. What is the future for STM32 development environment: <a href="https://community.st.com/stm32cubeide-mcus-28/what-is-the-future-for-stm32-development-environment-166716" rel="noopener noreferrer" target="_blank">community.st.com</a>
+</li><li>
+CMake 4.0 Release Notes, раздел Deprecated and Removed Features: <a href="https://cmake.org/cmake/help/latest/release/4.0.html" rel="noopener noreferrer" target="_blank">cmake.org/cmake/help/latest/release/4.0.html</a>
+</li><li>
+CMake, cmake-toolchains(7) и cmake-buildsystem(7), раздел о PUBLIC, PRIVATE и INTERFACE: <a href="https://cmake.org/cmake/help/latest/manual/cmake-buildsystem.7.html" rel="noopener noreferrer" target="_blank">cmake.org</a>
+</li><li>
+CMake Tutorial, учебник на английском, по шагам: <a href="https://cmake.org/cmake/help/latest/guide/tutorial/index.html" rel="noopener noreferrer" target="_blank">cmake.org</a>
+</li><li>
+Ninja, руководство: <a href="https://ninja-build.org/manual.html" rel="noopener noreferrer" target="_blank">ninja-build.org/manual.html</a>
+</li></ol><span hidden data-own="12.18-a 12.18-b 12.18-c"></span>
+<footer class="lf"><button type="button" class="done" data-done="m12/18.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m12/17.html"><small>Назад</small>Программы, которые ищут ошибки в коде</a><a class="next" href="../m12/32.html"><small>Дальше</small>Числа инженера: приставки, децибелы, двоичная и шестнадцатеричная запись</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-u-menya-sobiraetsya">1. У меня собирается</a></li><li class="l1"><a href="#2-odno-opisanie-na-vseh">2. Одно описание на всех</a></li><li class="l1"><a href="#3-snachala-zapustite-gotovoe">3. Сначала запустите готовое</a></li><li class="l1"><a href="#4-samyy-malenkiy-proekt">4. Самый маленький проект</a></li><li class="l1"><a href="#5-pochemu-vtoraya-sborka-bystraya">5. Почему вторая сборка быстрая</a></li><li class="l1"><a href="#6-biblioteka-kod-kotoryy-ne-znaet-pro-platu">6. Библиотека: код, который не знает про плату</a></li><li class="l1"><a href="#7-chuzhoy-kompilyator">7. Чужой компилятор</a></li><li class="l1"><a href="#8-iz-fayla-elf-na-platu">8. Из файла .elf на плату</a></li><li class="l1"><a href="#9-presety-dlinnye-komandy-s-imenem">9. Пресеты: длинные команды с именем</a></li><li class="l1"><a href="#10-proverki-ctest">10. Проверки: CTest</a></li><li class="l1"><a href="#11-proekt-kotoryy-sozdal-cubemx">11. Проект, который создал CubeMX</a></li><li class="l1"><a href="#12-zadaniya">12. Задания</a></li><li class="l1"><a href="#13-chastye-oshibki">13. Частые ошибки</a></li><li class="l1"><a href="#14-proverte-sebya">14. Проверьте себя</a></li><li class="l1"><a href="#15-na-chem-ostanovilis">15. На чём остановились</a></li><li class="l1"><a href="#16-spravochnik-pri-pervom-chtenii-propustite">16. Справочник: при первом чтении пропустите</a></li><li class="l2"><a href="#komandy-na-kazhdyy-den">Команды на каждый день</a></li><li class="l2"><a href="#gde-make-i-makefile">Где make и Makefile</a></li><li class="l2"><a href="#spisok-faylov-rukami-ili-zvezdochkoy">Список файлов: руками или звёздочкой</a></li><li class="l2"><a href="#proverka-koda-i-podskazki-redaktora">Проверка кода и подсказки редактора</a></li><li class="l2"><a href="#bolshaya-proshivka-s-bibliotekoy-c">Большая прошивка с библиотекой C</a></li><li class="l1"><a href="#17-istochniki">17. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?a2c6616e"></script>
+<script src="../assets/recall.js?a2c6616e"></script>
+<script src="../assets/nav.js?a2c6616e"></script>
+</body>
+</html>

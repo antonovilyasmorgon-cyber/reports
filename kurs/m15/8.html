@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15.8 Память: настройки и файлы во flash · KURS</title><meta name="description" content="Термостат помнит температуру и имя комнаты после выключения питания. Регистратор пишет погоду в файл">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="15.8 Память: настройки и файлы во flash"><meta property="og:description" content="Термостат помнит температуру и имя комнаты после выключения питания. Регистратор пишет погоду в файл"><meta property="og:url" content="https://antiplagiat.com.by/kurs/m15/8.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg?a2c6616e" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?a2c6616e">
+<link rel="stylesheet" href="../assets/nav.css?a2c6616e">
+<link rel="stylesheet" href="../assets/web.css?a2c6616e">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="15.8 Память: настройки и файлы во flash">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html" aria-label="KURS, главная"><i></i>KURS</a>
+<a class="mb" href="../levels.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg><span class="mb-d">Уроки</span><span class="mb-p">Меню</span><svg class="mb-v" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></a>
+<nav aria-label="Разделы сайта"><a href="../road.html">Дорожная карта</a><a href="../projects.html">Проекты</a><a href="../cheats/index.html">Шпаргалки</a><a href="../repeat.html">Повторение</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search aria-label="Поиск по курсу"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля" style="--n:5"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">15 ESP32</a><p>Уровень 1: основы</p><ol><li data-l="m15/1.html"><a href="../m15/1.html"><span>15.1</span>Что такое ESP32: чип, модуль, плата, запуск</a></li><li data-l="m15/2.html"><a href="../m15/2.html"><span>15.2</span>Установка ESP-IDF и первая программа</a></li><li data-l="m15/3.html"><a href="../m15/3.html"><span>15.3</span>Выводы, кнопка, прерывания и таймер</a></li><li data-l="m15/4.html"><a href="../m15/4.html"><span>15.4</span>UART и свои команды</a></li><li data-l="m15/5.html"><a href="../m15/5.html"><span>15.5</span>Измеряем напряжение и управляем яркостью: АЦП и ШИМ</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m15/6.html"><a href="../m15/6.html"><span>15.6</span>I2C и SPI: датчик BME280</a></li><li data-l="m15/7.html"><a href="../m15/7.html"><span>15.7</span>FreeRTOS на двух ядрах</a></li><li data-l="m15/8.html"><a href="../m15/8.html" aria-current="page"><span>15.8</span>Память: настройки и файлы во flash</a></li><li class="soon"><div><span>15.9</span>Wi-Fi</div></li><li class="soon"><div><span>15.10</span>HTTP: страница на плате и запросы наружу</div></li><li class="soon"><div><span>15.11</span>MQTT</div></li><li class="soon"><div><span>15.12</span>Bluetooth LE</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>15.13</span>Обновление по воздуху (OTA)</div></li><li class="soon"><div><span>15.14</span>Глубокий сон и питание от батареи</div></li><li class="soon"><div><span>15.15</span>Безопасность: TLS, подпись, шифрование flash</div></li><li class="soon"><div><span>15.16</span>Поиск ошибок: Guru Meditation, дамп, JTAG</div></li><li class="soon"><div><span>15.17</span>ESP32 вместе с STM32</div></li><li class="soon"><div><span>15.18</span>Другие чипы: S3, C3, C6 и перенос программы</div></li></ol><p>Большой проект: климатическая станция</p><ol><li data-l="m15/project-1.html"><a href="../m15/project-1.html"><span>1–⁠4</span>Климатическая станция, этапы 1–⁠4: основа, датчик, реле, задачи</a></li><li data-l="m15/project-2.html"><a href="../m15/project-2.html"><span>5–⁠6</span>Климатическая станция, этапы 5–⁠6: настройки, команды, Wi-Fi</a></li><li data-l="m15/project-3.html"><a href="../m15/project-3.html"><span>7–⁠8</span>Климатическая станция, этапы 7–⁠8: страница в телефоне и MQTT</a></li><li data-l="m15/project-4.html"><a href="../m15/project-4.html"><span>9–⁠11</span>Климатическая станция, этапы 9–⁠11: обновление, STM32 и надёжность</a></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><div class="crumb"><a href="index.html">ESP32</a><span>15.8</span><span class="lvt" title="Практика"><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span>уровень 2</span><span>чтение 75 мин</span><span>практика 5 ч</span><span class="nob">можно без платы</span><details class="rd"><summary aria-label="Аа: размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>Память: настройки и файлы во flash</h1><dl class="pass"><div><dt>Что знать до урока</dt><dd>Урок <a href="../m15/4.html">15.4</a>: оттуда берём команды с клавиатуры. Регистратору погоды нужен датчик из урока <a href="../m15/6.html">15.6</a>, а заданию 2 – задачи из урока <a href="../m15/7.html">15.7</a></dd></div><div><dt>Что понадобится</dt><dd>Плата ESP32. Для регистратора BME280 на тех же четырёх проводах, что в уроке <a href="../m15/6.html">15.6</a>. Модуль microSD и карта – по желанию</dd></div><div><dt>Что получится</dt><dd>Термостат помнит температуру и имя комнаты после выключения питания. Регистратор пишет погоду в файл</dd></div><div><dt>Практика</dt><dd>Около 5 часов: шесть программ и пять заданий. Удобно за три вечера, урок разбит на три части</dd></div><div><dt>Как проверено</dt><dd>Все программы, и примеры, и решения, собраны в ESP-IDF 6.1.1 и запущены в эмуляторе QEMU, питание «выключали», закрывая его. Исключение – 15.8_sdcard: такой карты в эмуляторе нет, программа только собрана. На плате урок не проверялся</dd></div></dl><div class="fls"><a class="bt" href="../files/kurs-15.8.zip" download>Скачать файлы урока</a><small>ZIP, 66 КБ</small><p>15.8_settings, 15.8_counter, 15.8_map, 15.8_files, 15.8_logger, 15.8_sdcard и сломанная 15.8_broken. Датчик и кнопка без платы: «Код/без_платы». Ответы на задания: папка «Решения». <span>Распаковывайте архивы в одну общую папку, например KURS на диске D: внутри те же пути, что в уроках.</span></p></div></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#problema-morgnul-svet-i-vse-zabyto">Проблема: моргнул свет, и всё забыто</a></li><li class="l1"><a href="#reshenie-zapisat-vo-flash">Решение: записать во flash</a></li><li class="l1"><a href="#zapustite-gotovuyu-programmu">Запустите готовую программу</a></li><li class="l1"><a href="#chast-1-nastroyki">Часть 1. Настройки</a></li><li class="l2"><a href="#primer-1-schetchik-zapuskov">Пример 1. Счётчик запусков</a></li><li class="l2"><a href="#kak-ustroena-nvs">Как устроена NVS</a></li><li class="l2"><a href="#primer-2-nastroyki-komandami-razbiraem-15-8-settings">Пример 2. Настройки командами: разбираем 15.8_settings</a></li><li class="l2"><a href="#skolko-raz-mozhno-zapisat">Сколько раз можно записать</a></li><li class="l1"><a href="#chast-2-razdely">Часть 2. Разделы</a></li><li class="l2"><a href="#primer-3-karta-flash">Пример 3. Карта flash</a></li><li class="l2"><a href="#svoya-tablica-razdelov">Своя таблица разделов</a></li><li class="l2"><a href="#chto-stiraet-proshivka-a-chto-net">Что стирает прошивка, а что нет</a></li><li class="l1"><a href="#chast-3-fayly">Часть 3. Файлы</a></li><li class="l2"><a href="#primer-4-fayl-iz-proekta-i-fayl-kotoryy-pishet-plata">Пример 4. Файл из проекта и файл, который пишет плата</a></li><li class="l2"><a href="#kakuyu-faylovuyu-sistemu-vzyat">Какую файловую систему взять</a></li><li class="l2"><a href="#kak-perepisat-fayl-i-ne-poteryat-ego">Как переписать файл и не потерять его</a></li><li class="l2"><a href="#primer-5-registrator-pogody">Пример 5. Регистратор погоды</a></li><li class="l2"><a href="#karta-microsd">Карта microSD</a></li><li class="l1"><a href="#uprazhneniya">Упражнения</a></li><li class="l1"><a href="#chastye-oshibki">Частые ошибки</a></li><li class="l1"><a href="#proverte-sebya">Проверьте себя</a></li><li class="l1"><a href="#chto-zapomnit">Что запомнить</a></li><li class="l1"><a href="#spravochnik-funkcii-i-imena">Справочник: функции и имена</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
+<aside class="co co-check rep"><details open><summary class="co-t">Вспомните</summary><p>Три вопроса из прошлых уроков. Отвечайте по памяти, не подглядывая. Ошибка тоже поможет запомнить. <a href="../study.html#why">Зачем это нужно</a></p><div class="qz" data-q="rep-15.8" data-v="e1bd5a" data-t="test"><ol><li class="q" data-id="15.7-a" data-r="1"><p class="q-t">Сервер замолчал на пять секунд, а измерения в <code>15.7_meter</code> идут ровно. Почему?</p><div class="q-o wide" role="group" aria-label="Варианты ответа"><button type="button">Программа пропускает ответ сервера</button><button type="button">Их делает другая задача</button><button type="button">Второе ядро работает быстрее первого</button><button type="button">Их делает прерывание от таймера</button></div><p class="q-w" hidden><b></b> Ждёт только задача отправки. Измерения тем временем копятся в очереди, и она заберёт их позже. <span class="q-if">Перечитайте: <a href="../m15/7.html#primer-5-ochered-razbiraem-15-7-meter">урок 15.7, раздел «Пример 5. Очередь: разбираем 15.7_meter»</a>.</span></p></li><li class="q" data-id="15.6-b" data-r="0"><p class="q-t">Программу перенесли с STM32 HAL, и датчик 0x76 перестал отвечать. В журнале адрес 0xEC. Что поправить?</p><div class="q-o wide" role="group" aria-label="Варианты ответа"><button type="button">Убрать сдвиг <code>&lt;&lt; 1</code></button><button type="button">Подключить SDO к питанию</button><button type="button">Поставить резисторы посильнее</button><button type="button">Поменять местами SDA и SCL</button></div><p class="q-w" hidden><b></b> HAL ждёт адрес, сдвинутый на бит, а ESP-IDF берёт его как в документации: 0x76. <span class="q-if">Перечитайте: <a href="../m15/6.html#primer-2-nomer-chipa">урок 15.6, раздел «Пример 2. Номер чипа»</a>.</span></p></li><li class="q" data-id="15.2-c" data-a="[&quot;idf.py -p COM5 flash monitor&quot;, &quot;idf.py -p com5 flash monitor&quot;, &quot;idf.py flash monitor -p COM5&quot;, &quot;idf.py -p COM5 build flash monitor&quot;]" data-show="`idf.py -p COM5 flash monitor`"><p class="q-t">Какая одна команда собирает программу, записывает её на плату через COM5 и открывает монитор?</p><form class="q-f"><input type="text" aria-label="Ваш ответ" placeholder="Ваш ответ" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button>Проверить</button></form><p class="q-w" hidden><b></b> Слово <code>flash</code> само пересобирает то, что изменилось. Выход из монитора: Ctrl+]. <span class="q-if">Перечитайте: <a href="../m15/2.html#sobiraem-i-zapuskaem">урок 15.2, раздел «Собираем и запускаем»</a>.</span></p></li></ol></div></details></aside><details class="bf bf-l"><summary>Коротко: главное в этом уроке</summary><ul><li>Оперативная память без питания пустеет, flash помнит. Числа и короткие строки кладут в NVS, журналы и страницы – в файлы.</li><li>Имя записи и папки в NVS не длиннее 15 букв. Ответ каждой <code>nvs_set_…</code> проверяют, иначе о неудаче не узнать.</li><li>Flash изнашивается: около 100 000 стираний на страницу. Пишут, когда значение поменялось, а не по часам.</li><li>Прошивка настройки не трогает, поэтому запись в NVS главнее нового заводского значения. Стирает всё <code>idf.py erase-flash</code>.</li><li>Файл переписывают через временный и <code>rename</code>. Иначе обрыв питания посреди записи оставит его пустым.</li></ul><p class="bf-c">Шпаргалка: <a href="../cheats/esp32-start.html#pamyat-i-son">ESP32, основные блоки: Память и сон</a></p><p class="tgs"><a class="tg" href="../tech/esp32.html">ESP32</a><a class="tg" href="../tech/flash.html">Flash</a><a class="tg" href="../tech/nadezhnost.html">Надёжность</a><a class="tg" href="../tech/datchiki.html">Датчики</a></p></details><h2 id="problema-morgnul-svet-i-vse-zabyto"><span id="b-s1"></span>Проблема: моргнул свет, и всё забыто<a aria-label="Ссылка на раздел" class="hl" href="#problema-morgnul-svet-i-vse-zabyto">#</a></h2>
+<p>Термостат держит 25 градусов. Вы поставили 22,5, а потом моргнул свет:</p>
+<div class="code out"><div class="code-h"><span>Термостат без памяти</span><button class="copy" type="button">Копировать</button></div><pre style="--n:8" tabindex="0"><code>I (3903) thermostat: Держу 25.0 °C, комната room
+esp32&gt; set temp 22.5
+записано
+esp32&gt; get
+temp  22.5 °C
+name  room
+- - - - - - - питание выключили и включили - - - - - - -
+I (3170) thermostat: Держу 25.0 °C, комната room</code></pre></div>
+<p>Снова 25. Настройка лежала в переменной, переменная – в оперативной памяти, а та без питания пустеет. Если такой прибор стоит на даче, поправить его некому.</p>
+<h2 id="reshenie-zapisat-vo-flash"><span id="b-s2"></span>Решение: записать во flash<a aria-label="Ссылка на раздел" class="hl" href="#reshenie-zapisat-vo-flash">#</a></h2>
+<p>Сама программа ведь не пропадает. Она лежит во <strong>flash</strong>, отдельной микросхеме внутри модуля (урок <a href="../m15/1.html">15.1</a>). Там хватит места и для ваших данных.</p>
+<figure><img alt="Что пропадает без питания, а что остаётся" decoding="async" height="855" loading="lazy" src="../img/69203c8cc78322.webp" style="max-width:min(100%,702px)" width="1786"/><figcaption><b>Рис. 15.8.1.</b> Что пропадает без питания, а что остаётся</figcaption></figure>
+<p>Flash поделена на <strong>разделы</strong>, как диск компьютера. В одном программа. В другом <strong>NVS</strong>, записная книжка «имя = значение» для настроек. Третий можно отдать под <strong>файлы</strong>: журнал, страницу, картинку.</p>
+<p>Тот же термостат, но с записью. Между двумя запусками питание выключали:</p>
+<div class="code out"><div class="code-h"><span>Термостат с памятью, проект 15.8_<wbr/>settings</span><button class="copy" type="button">Копировать</button></div><pre style="--n:10" tabindex="0"><code>I (3667) thermostat: Держу 25.0 °C, комната room
+esp32&gt; set temp 22.5
+записано
+esp32&gt; set name kitchen
+записано
+- - - - - - - питание выключили и включили - - - - - - -
+I (3630) thermostat: Держу 22.5 °C, комната kitchen
+esp32&gt; get
+temp  22.5 °C
+name  kitchen</code></pre></div>
+<p>Урок разбит на три части, каждая примерно на полчаса чтения и час-полтора работы:</p>
+<ol><li>
+Настройки: записать число и строку, прочитать при запуске, не износить flash.
+</li><li>
+Разделы: что где лежит, своя таблица, что стирает прошивка.
+</li><li>
+Файлы: журнал погоды, обрыв питания посреди записи, карта microSD.
+</li></ol>
+<h2 id="zapustite-gotovuyu-programmu"><span id="b-s3"></span>Запустите готовую программу<a aria-label="Ссылка на раздел" class="hl" href="#zapustite-gotovuyu-programmu">#</a></h2>
+<p>Провода не нужны, хватит платы и кабеля.</p>
+<div class="code out"><div class="code-h"><span>Введите в терминале</span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code>cd D:\ESP32\15.8_settings
+idf.py -p COM5 flash monitor</code></pre></div>
+<p>Введите <code>set temp 22.5</code>, потом <code>set name kitchen</code>. Закройте монитор (Ctrl+]), вытащите кабель, вставьте снова и откройте монитор: <code>idf.py -p COM5 monitor</code>. Команда <code>get</code> покажет, что всё на месте. А <code>erase</code> вернёт заводские 25 градусов.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Если платы нет</p><p><strong>Запустить.</strong> <code>idf.py qemu monitor</code>. Чтобы «выключить питание», закройте монитор: Ctrl+]. А чтобы включить снова, скажите эмулятору взять прежнюю flash:</p>
+<p><code>idf.py qemu --flash-file build/qemu_flash.bin monitor</code></p>
+<p>Без <code>--flash-file</code> он каждый раз начинает с чистой. Так и нужно, когда вы поправили программу: новая попадёт в эмулятор только с чистой flash.</p>
+<p><strong>Нажать и ввести.</strong> Команды те же. Датчик для <code>15.8_logger</code> и задания 4 – папка <code>sim_bme280</code> из «Код/без_платы/components», кнопка для задания 3 – папка <code>sim_button</code> оттуда же. Скопируйте нужную в папку <code>components</code> проекта и выполните <code>idf.py reconfigure</code>. Остальным программам ничего не нужно.</p>
+<p><strong>Увидеть.</strong> Тот же вывод, что в уроке, он весь снят в эмуляторе.</p>
+<p><strong>Только на плате.</strong> Карта microSD, программа <code>15.8_sdcard</code>.</p></aside>
+<h2 id="chast-1-nastroyki"><span id="b-s4"></span>Часть 1. Настройки<a aria-label="Ссылка на раздел" class="hl" href="#chast-1-nastroyki">#</a></h2>
+<h3 id="primer-1-schetchik-zapuskov"><span id="b-s5"></span>Пример 1. Счётчик запусков<a aria-label="Ссылка на раздел" class="hl" href="#primer-1-schetchik-zapuskov">#</a></h3>
+<p>Начнём с одного числа. Программа при каждом запуске прибавляет к нему единицу.</p>
+<div class="code"><div class="code-h"><span>15.8_<wbr/>counter/<wbr/>main/<wbr/>main.c</span><button class="copy" type="button">Копировать</button></div><pre style="--n:29" tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_err.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_log.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"nvs.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"nvs_flash.h"</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">TAG</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"counter"</span><span class="y-p">;</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">app_main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-c1">// Включаем хранилище и открываем в нём свою папку</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">nvs_flash_init</span><span class="y-p">());</span>
+<span class="y-w">    </span><span class="y-n">nvs_handle_t</span><span class="y-w"> </span><span class="y-n">nvs</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">nvs_open</span><span class="y-p">(</span><span class="y-s">"counter"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">NVS_READWRITE</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">nvs</span><span class="y-p">));</span>
+
+<span class="y-w">    </span><span class="y-c1">// Читаем старое число. На самом первом запуске его ещё нет, это не беда</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">starts</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">nvs_get_u32</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"starts"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">starts</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">ESP_ERR_NVS_NOT_FOUND</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">err</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+
+<span class="y-w">    </span><span class="y-c1">// Прибавляем и записываем обратно</span>
+<span class="y-w">    </span><span class="y-n">starts</span><span class="y-o">++</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">nvs_set_u32</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"starts"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">starts</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">nvs_commit</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">nvs_close</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Запуск номер %lu"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">starts</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+<div class="code out"><div class="code-h"><span>Монитор: три включения подряд</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code>I (3150) counter: Запуск номер 1
+I (3175) counter: Запуск номер 2
+I (3337) counter: Запуск номер 3</code></pre></div>
+<aside class="co co-tip"><p class="co-t">Совет. На плате число прыгнет на два</p><p>Питание появилось – плата запустилась, это раз. Открыли монитор – он перезапустил плату, это два. Кнопка EN тоже считается.</p></aside>
+<h3 id="kak-ustroena-nvs"><span id="b-s6"></span>Как устроена NVS<a aria-label="Ссылка на раздел" class="hl" href="#kak-ustroena-nvs">#</a></h3>
+<p><strong>NVS</strong> – non-volatile storage, память, которая не забывает. Внутри это записи: имя, вид, значение.</p>
+<p><strong>Включить.</strong> <code>nvs_flash_init</code> находит раздел с именем <code>nvs</code> и проверяет его. Хватит одного раза при запуске.</p>
+<p><strong>Открыть папку.</strong> <code>nvs_open("counter", NVS_READWRITE, &amp;nvs)</code>. По-английски папка называется namespace, пространство имён. Нужна она вот зачем: Wi-Fi хранит свои настройки в этом же разделе, и имена могли бы совпасть. С <code>NVS_READONLY</code> папку открывают только для чтения. В <code>nvs</code> кладут описатель, по нему остальные функции узнают папку.</p>
+<p><strong>Прочитать.</strong> <code>nvs_get_u32</code> ищет запись и кладёт число в <code>starts</code>. Если записи нет, она вернёт <code>ESP_ERR_NVS_NOT_FOUND</code>, а переменную не тронет. Поэтому до чтения в неё кладут то, что годится для первого запуска.</p>
+<p><strong>Записать.</strong> <code>nvs_set_u32</code>, затем <code>nvs_commit</code>. В конце <code>nvs_close</code>.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Зачем nvs_commit</p><p>Попробуйте закомментировать эту строку, и пример всё равно сработает: нынешняя версия пишет сразу. Но документация этого не обещает. По ней запись вправе подождать до <code>nvs_commit</code>, и в новой версии так может стать.</p></aside>
+<p class="tcap"><b>Таблица 15.8.1.</b> Что можно хранить</p>
+<div class="tw"><table><thead><tr><th>Что храним</th><th>Записать</th><th>Прочитать</th></tr></thead><tbody><tr><td>целое число</td><td><code class="cw">nvs_set_u8</code>, <code class="cw">nvs_set_i32</code> и другие, от 8 до 64 бит</td><td><code class="cw">nvs_get_u8</code>, <code class="cw">nvs_get_i32</code></td></tr><tr><td>дробное число</td><td><code class="cl">nvs_<wbr>set_<wbr>float</code>, <code class="cl">nvs_<wbr>set_<wbr>double</code></td><td><code class="cl">nvs_<wbr>get_<wbr>float</code>, <code class="cl">nvs_<wbr>get_<wbr>double</code></td></tr><tr><td>строка, до 4000 байт</td><td><code class="cw">nvs_set_str</code></td><td><code class="cw">nvs_get_str</code></td></tr><tr><td>любые байты: структура, ключ</td><td><code class="cl">nvs_<wbr>set_<wbr>blob</code></td><td><code class="cl">nvs_<wbr>get_<wbr>blob</code></td></tr></tbody></table></div>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Две ошибки, о которых NVS говорит тихо</p><p><strong>Длинное имя.</strong> И запись, и папка называются не длиннее 15 латинских букв. <code>nvs_set_u32(nvs, "temperature_goal", 22)</code> ничего не запишет: здесь 16 букв. Функция вернёт <code>ESP_ERR_NVS_KEY_TOO_LONG</code>, но если ответ не проверить, вы этого не узнаете.</p>
+<p><strong>Другой вид.</strong> Записали через <code>nvs_set_u8</code>, читаете через <code>nvs_get_u32</code>. В ответ придёт <code>ESP_ERR_NVS_NOT_FOUND</code>, будто записи нет вовсе.</p></aside>
+<h3 id="primer-2-nastroyki-komandami-razbiraem-15-8-settings"><span id="b-s7"></span>Пример 2. Настройки командами: разбираем 15.8_settings<a aria-label="Ссылка на раздел" class="hl" href="#primer-2-nastroyki-komandami-razbiraem-15-8-settings">#</a></h3>
+<p>Настройки живут в отдельном файле, <code>settings.c</code>. Остальной программе видны структура и три функции:</p>
+<div class="code"><div class="code-h"><span>15.8_<wbr/>settings/<wbr/>main/<wbr/>settings.h</span><button class="copy" type="button">Копировать</button></div><pre style="--n:14" tabindex="0"><code><span class="y-cp">#define TEMP_MIN   5</span>
+<span class="y-cp">#define TEMP_MAX   40</span>
+<span class="y-cp">#define NAME_SIZE  16           </span><span class="y-c1">// 15 букв и ноль в конце</span>
+
+<span class="y-k">typedef</span><span class="y-w"> </span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">float</span><span class="y-w"> </span><span class="y-n">temp</span><span class="y-p">;</span><span class="y-w">                 </span><span class="y-c1">// сколько градусов держать</span>
+<span class="y-w">    </span><span class="y-kt">char</span><span class="y-w">  </span><span class="y-n">name</span><span class="y-p">[</span><span class="y-n">NAME_SIZE</span><span class="y-p">];</span><span class="y-w">      </span><span class="y-c1">// как зовут комнату</span>
+<span class="y-p">}</span><span class="y-w"> </span><span class="y-n">settings_t</span><span class="y-p">;</span>
+
+<span class="y-k">extern</span><span class="y-w"> </span><span class="y-n">settings_t</span><span class="y-w"> </span><span class="y-n">g_settings</span><span class="y-p">;</span>
+
+<span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">settings_load</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">);</span><span class="y-w">      </span><span class="y-c1">// прочитать из flash, один раз при запуске</span>
+<span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">settings_save</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">);</span><span class="y-w">      </span><span class="y-c1">// записать во flash то, что сейчас в g_settings</span>
+<span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">settings_erase</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">);</span><span class="y-w">     </span><span class="y-o">//</span><span class="y-w"> </span><span class="y-n">вернуть</span><span class="y-w"> </span><span class="y-n">заводские</span></code></pre></div>
+<p><code>g_settings</code> – копия в оперативной памяти. Термостат читает её сколько угодно раз, а flash трогают в двух случаях: при запуске и когда настройку поменяли.</p>
+<p>Включить NVS чуть сложнее, чем в примере 1:</p>
+<div class="code"><div class="code-h"><span>15.8_<wbr/>settings/<wbr/>main/<wbr/>settings.c: включить NVS</span><button class="copy" type="button">Копировать</button></div><pre style="--n:11" tabindex="0"><code><span class="y-c1">// Включить NVS. Непонятный раздел – стереть и начать с чистого</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">start_nvs</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">nvs_flash_init</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_ERR_NVS_NO_FREE_PAGES</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_ERR_NVS_NEW_VERSION_FOUND</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">ESP_LOGW</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"NVS не читается (%s), стираю"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">esp_err_to_name</span><span class="y-p">(</span><span class="y-n">err</span><span class="y-p">));</span>
+<span class="y-w">        </span><span class="y-n">ESP_RETURN_ON_ERROR</span><span class="y-p">(</span><span class="y-n">nvs_flash_erase</span><span class="y-p">(),</span><span class="y-w"> </span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"стереть NVS"</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">nvs_flash_init</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему раздел стирают, не спросив</p><p><code>nvs_flash_init</code> откажется работать, если раздел записан новой версией ESP-IDF или у него сменился размер. Можно было бы остановиться на этой ошибке. Но тогда прибор не включится вовсе, а человек рядом с ним не программист. Лучше работать с заводскими настройками и написать об этом в журнал.</p></aside>
+<div class="code"><div class="code-h"><span>15.8_<wbr/>settings/<wbr/>main/<wbr/>settings.c: прочитать</span><button class="copy" type="button">Копировать</button></div><pre style="--n:30" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">settings_t</span><span class="y-w"> </span><span class="y-n">FACTORY</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">temp</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mf">25.0f</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">name</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"room"</span><span class="y-w"> </span><span class="y-p">};</span>
+
+<span class="y-c1">// Записи может не быть, это нормально. Остальное – повод предупредить</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">check</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">key</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">ESP_ERR_NVS_NOT_FOUND</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">ESP_LOGW</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"%s: %s, остаётся заводское"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">key</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">esp_err_to_name</span><span class="y-p">(</span><span class="y-n">err</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span>
+
+<span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">settings_load</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">g_settings</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">FACTORY</span><span class="y-p">;</span><span class="y-w">       </span><span class="y-c1">// чего в NVS не найдём, то останется заводским</span>
+<span class="y-w">    </span><span class="y-n">ESP_RETURN_ON_ERROR</span><span class="y-p">(</span><span class="y-n">start_nvs</span><span class="y-p">(),</span><span class="y-w"> </span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"включить NVS"</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-n">nvs_handle_t</span><span class="y-w"> </span><span class="y-n">nvs</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">nvs_open</span><span class="y-p">(</span><span class="y-n">SPACE</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">NVS_READONLY</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">nvs</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_ERR_NVS_NOT_FOUND</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">;</span><span class="y-w">          </span><span class="y-c1">// папки ещё нет: ничего не записывали</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">ESP_RETURN_ON_ERROR</span><span class="y-p">(</span><span class="y-n">err</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"открыть папку"</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-n">check</span><span class="y-p">(</span><span class="y-s">"temp"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">nvs_get_float</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"temp"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">g_settings</span><span class="y-p">.</span><span class="y-n">temp</span><span class="y-p">));</span>
+
+<span class="y-w">    </span><span class="y-kt">size_t</span><span class="y-w"> </span><span class="y-n">size</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-w"> </span><span class="y-n">g_settings</span><span class="y-p">.</span><span class="y-n">name</span><span class="y-p">;</span><span class="y-w">       </span><span class="y-c1">// туда – сколько места, обратно – длина</span>
+<span class="y-w">    </span><span class="y-n">check</span><span class="y-p">(</span><span class="y-s">"name"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">nvs_get_str</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"name"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">g_settings</span><span class="y-p">.</span><span class="y-n">name</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">size</span><span class="y-p">));</span>
+
+<span class="y-w">    </span><span class="y-n">nvs_close</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<ul><li>
+Сначала в <code>g_settings</code> кладут заводские значения, поверх них – найденное в NVS. Добавите завтра третью настройку, и старые приборы возьмут для неё заводское значение.
+</li><li>
+<code>ESP_ERR_NVS_NOT_FOUND</code> от <code>nvs_open</code> значит, что папки ещё нет: самый первый запуск.
+</li><li>
+<code>check</code> предупреждает обо всём остальном. Одна испорченная запись не мешает прочитать вторую.
+</li><li>
+<code>nvs_get_str</code> через <code>&amp;size</code> получает размер массива, а возвращает длину строки. Поэтому перед вызовом там должен лежать размер. С нулём функция ответит <code>ESP_ERR_NVS_INVALID_LENGTH</code>.
+</li></ul>
+<div class="code"><div class="code-h"><span>15.8_<wbr/>settings/<wbr/>main/<wbr/>settings.c: записать</span><button class="copy" type="button">Копировать</button></div><pre style="--n:15" tabindex="0"><code><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">settings_save</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">nvs_handle_t</span><span class="y-w"> </span><span class="y-n">nvs</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">ESP_RETURN_ON_ERROR</span><span class="y-p">(</span><span class="y-n">nvs_open</span><span class="y-p">(</span><span class="y-n">SPACE</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">NVS_READWRITE</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">nvs</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"открыть папку"</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">nvs_set_float</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"temp"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">g_settings</span><span class="y-p">.</span><span class="y-n">temp</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">nvs_set_str</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"name"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">g_settings</span><span class="y-p">.</span><span class="y-n">name</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">nvs_commit</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">nvs_close</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Пишем обе настройки, хотя поменяли одну. Лишней работы нет: NVS сначала сравнивает, и то же самое значение не пишет.</p>
+<p>Команда <code>set</code> проверяет введённое, меняет <code>g_settings</code> и вызывает <code>settings_save</code>:</p>
+<div class="code"><div class="code-h"><span>15.8_<wbr/>settings/<wbr/>main/<wbr/>main.c: команда set</span><button class="copy" type="button">Копировать</button></div><pre style="--n:39" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">save</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">settings_save</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"не записалось: %s</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">esp_err_to_name</span><span class="y-p">(</span><span class="y-n">err</span><span class="y-p">));</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"записано</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-p">}</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">cmd_set</span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">argc</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">**</span><span class="y-n">argv</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">argc</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-mi">3</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"Нужно: set temp 22.5 или set name kitchen</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">key</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">argv</span><span class="y-p">[</span><span class="y-mi">1</span><span class="y-p">],</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">text</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">argv</span><span class="y-p">[</span><span class="y-mi">2</span><span class="y-p">];</span>
+
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">strcmp</span><span class="y-p">(</span><span class="y-n">key</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"temp"</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">end</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-kt">float</span><span class="y-w"> </span><span class="y-n">temp</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">strtof</span><span class="y-p">(</span><span class="y-n">text</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">end</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">end</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">text</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">end</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-sc">'\0'</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-o">!</span><span class="y-p">(</span><span class="y-n">temp</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-n">TEMP_MIN</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-n">temp</span><span class="y-w"> </span><span class="y-o">&lt;=</span><span class="y-w"> </span><span class="y-n">TEMP_MAX</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"Нужно число от %d до %d</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">TEMP_MIN</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">TEMP_MAX</span><span class="y-p">);</span>
+<span class="y-w">            </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-n">g_settings</span><span class="y-p">.</span><span class="y-n">temp</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">temp</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">strcmp</span><span class="y-p">(</span><span class="y-n">key</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"name"</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">strlen</span><span class="y-p">(</span><span class="y-n">text</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-n">NAME_SIZE</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"Имя длиннее %d букв</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">NAME_SIZE</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">);</span>
+<span class="y-w">            </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-n">strcpy</span><span class="y-p">(</span><span class="y-n">g_settings</span><span class="y-p">.</span><span class="y-n">name</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">text</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"Нет настройки '%s'</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">key</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">save</span><span class="y-p">();</span>
+<span class="y-p">}</span></code></pre></div>
+<ul><li>
+<code>strtof</code> превращает текст в число и ставит <code>end</code> туда, где остановилась. Если там не конец строки, ввели что-то лишнее.
+</li><li>
+Границы записаны через «не»: <code>!(temp &gt;= TEMP_MIN &amp;&amp; temp &lt;= TEMP_MAX)</code>. Так не пройдёт и <code>nan</code>, особое «не число», которое <code>strtof</code> понимает.
+</li></ul>
+<div class="code out"><div class="code-h"><span>Монитор: неправильный ввод</span><button class="copy" type="button">Копировать</button></div><pre style="--n:8" tabindex="0"><code>esp32&gt; set temp 99
+Нужно число от 5 до 40
+esp32&gt; set temp abc
+Нужно число от 5 до 40
+esp32&gt; set color red
+Нет настройки 'color'
+esp32&gt; set
+Нужно: set temp 22.5 или set name kitchen</code></pre></div>
+<p>Команда <code>list</code> печатает всё, что лежит в разделе, по порядку. Она пригодится и в других программах:</p>
+<div class="code"><div class="code-h"><span>15.8_<wbr/>settings/<wbr/>main/<wbr/>main.c: команда list</span><button class="copy" type="button">Копировать</button></div><pre style="--n:18" tabindex="0"><code><span class="y-c1">// Всё, что лежит в NVS, а не только наши настройки</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">cmd_list</span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">argc</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">**</span><span class="y-n">argv</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">nvs_iterator_t</span><span class="y-w"> </span><span class="y-n">it</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">nvs_entry_find</span><span class="y-p">(</span><span class="y-s">"nvs"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">NVS_TYPE_ANY</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">it</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">nvs_entry_info_t</span><span class="y-w"> </span><span class="y-n">e</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">nvs_entry_info</span><span class="y-p">(</span><span class="y-n">it</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">e</span><span class="y-p">));</span>
+<span class="y-w">        </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"%-12s %s</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">e</span><span class="y-p">.</span><span class="y-n">namespace_name</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">e</span><span class="y-p">.</span><span class="y-n">key</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">nvs_entry_next</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">it</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">nvs_release_iterator</span><span class="y-p">(</span><span class="y-n">it</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-n">nvs_stats_t</span><span class="y-w"> </span><span class="y-n">st</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">nvs_get_stats</span><span class="y-p">(</span><span class="y-s">"nvs"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">st</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"занято строк: %u, свободно: %u</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">st</span><span class="y-p">.</span><span class="y-n">used_entries</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">st</span><span class="y-p">.</span><span class="y-n">available_entries</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<p><code>nvs_entry_find</code> находит первую запись, <code>nvs_entry_next</code> – следующую. <code>NULL</code> вместо имени папки значит «все папки».</p>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Что вы увидите?</p><p>Введите <code>list</code>, потом <code>set temp 21</code> и снова <code>list</code>. Сколько строк было занято и сколько стало? Изменится ли порядок?</p></aside>
+<div class="code out"><div class="code-h"><span>Монитор</span><button class="copy" type="button">Копировать</button></div><pre style="--n:10" tabindex="0"><code>esp32&gt; list
+thermostat   temp
+thermostat   name
+занято строк: 4, свободно: 626
+esp32&gt; set temp 21
+записано
+esp32&gt; list
+thermostat   name
+thermostat   temp
+занято строк: 4, свободно: 626</code></pre></div>
+<p>Занято столько же, а <code>temp</code> переехала в конец. Новое значение NVS не пишет поверх старого. Она дописывает его после остальных, а старое зачёркивает.</p>
+<figure><img alt="Страница NVS, 4096 байт. Стирают её, только когда кончилось место" decoding="async" height="817" loading="lazy" src="../img/bd122a10d67ce1.webp" style="max-width:min(100%,748px)" width="1786"/><figcaption><b>Рис. 15.8.2.</b> Страница NVS, 4096 байт. Стирают её, только когда кончилось место</figcaption></figure>
+<p>Поэтому обрыв питания посреди записи не страшен: старое значение зачеркнут, только когда новое уже на месте. А четыре строки набрались так: одна – имя папки, одна – число, две – строка с её длиной.</p>
+<h3 id="skolko-raz-mozhno-zapisat"><span id="b-s8"></span>Сколько раз можно записать<a aria-label="Ссылка на раздел" class="hl" href="#skolko-raz-mozhno-zapisat">#</a></h3>
+<p>Стереть flash можно только страницей в 4096 байт, и каждая страница выдерживает около 100 000 стираний. NVS бережёт её: на странице 126 строк, и стирают её, когда кончились свободные.</p>
+<p>Посчитаем для раздела в 24 КБ. Это шесть страниц: 6 · 126 · 100 000 = 75 миллионов записей.</p>
+<p class="tcap"><b>Таблица 15.8.2.</b> На сколько хватит раздела nvs</p>
+<div class="tw"><table><thead><tr><th>Как часто пишем</th><th>Хватит на</th></tr></thead><tbody><tr><td>раз в минуту</td><td class="nw">140 лет</td></tr><tr><td>раз в секунду</td><td>2 года и 5 месяцев</td></tr><tr><td>десять раз в секунду</td><td>3 месяца</td></tr></tbody></table></div>
+<p>Отсюда правило: писать, когда значение поменяли, а не по часам. Счётчику моточасов хватит записи раз в десять минут. А если настройку крутят ручкой, запись откладывают, пока ручку не отпустят. Как это сделать, вы узнаете в задании 2.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Пока идёт запись, программа стоит</p><p>Команды программы процессор читает из той же flash. Поэтому на время записи и стирания останавливаются задачи на обоих ядрах. Строка пишется за доли миллисекунды, а страница стирается за десятки. Работают только прерывания, чей обработчик лежит в оперативной памяти: <code>IRAM_ATTR</code>, урок <a href="../m15/3.html">15.3</a>. Поэтому настройки станка пишут, когда мотор уже остановлен.</p></aside>
+<aside class="co co-note"><p class="co-t">К сведению. Здесь удобно прерваться</p><p>Работает: настройки переживают выключение. Сохраните проект в git: <code>git add .</code>, затем <code>git commit -m "Настройки во flash"</code>. Дальше – откуда берутся разделы и как завести свой.</p></aside>
+<h2 id="chast-2-razdely"><span id="b-s9"></span>Часть 2. Разделы<a aria-label="Ссылка на раздел" class="hl" href="#chast-2-razdely">#</a></h2>
+<h3 id="primer-3-karta-flash"><span id="b-s10"></span>Пример 3. Карта flash<a aria-label="Ссылка на раздел" class="hl" href="#primer-3-karta-flash">#</a></h3>
+<p>Эта программа печатает, что где лежит:</p>
+<div class="code"><div class="code-h"><span>15.8_<wbr/>map/<wbr/>main/<wbr/>main.c</span><button class="copy" type="button">Копировать</button></div><pre style="--n:35" tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;stdio.h&gt;</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_err.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_flash.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_partition.h"</span>
+
+<span class="y-cp">#define KB  1024</span>
+
+<span class="y-c1">// Место, которое не досталось ни одному разделу</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">print_free</span><span class="y-p">(</span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">from</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">to</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">to</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-n">from</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"%-10s 0x%06lx %6lu КБ</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"(free)"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">from</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">to</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">from</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-n">KB</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">app_main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">flash_size</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">id</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_flash_get_size</span><span class="y-p">(</span><span class="y-nb">NULL</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">flash_size</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_flash_read_id</span><span class="y-p">(</span><span class="y-nb">NULL</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">id</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"Микросхема flash: %lu КБ, номер 0x%06lx</span><span class="y-se">\n\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">flash_size</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-n">KB</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">id</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">end</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mh">0x9000</span><span class="y-p">;</span><span class="y-w">      </span><span class="y-c1">// до этого адреса – загрузчик и сама таблица</span>
+<span class="y-w">    </span><span class="y-n">esp_partition_iterator_t</span><span class="y-w"> </span><span class="y-n">it</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">esp_partition_find</span><span class="y-p">(</span><span class="y-n">ESP_PARTITION_TYPE_ANY</span><span class="y-p">,</span>
+<span class="y-w">                                                     </span><span class="y-n">ESP_PARTITION_SUBTYPE_ANY</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">it</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">esp_partition_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">p</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">esp_partition_get</span><span class="y-p">(</span><span class="y-n">it</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">print_free</span><span class="y-p">(</span><span class="y-n">end</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">p</span><span class="y-o">-&gt;</span><span class="y-n">address</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"%-10s 0x%06lx %6lu КБ  тип %d, подтип %d</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span>
+<span class="y-w">               </span><span class="y-n">p</span><span class="y-o">-&gt;</span><span class="y-n">label</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">p</span><span class="y-o">-&gt;</span><span class="y-n">address</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">p</span><span class="y-o">-&gt;</span><span class="y-n">size</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-n">KB</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">p</span><span class="y-o">-&gt;</span><span class="y-n">type</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">p</span><span class="y-o">-&gt;</span><span class="y-n">subtype</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">end</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">p</span><span class="y-o">-&gt;</span><span class="y-n">address</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">p</span><span class="y-o">-&gt;</span><span class="y-n">size</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-n">it</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">esp_partition_next</span><span class="y-p">(</span><span class="y-n">it</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">print_free</span><span class="y-p">(</span><span class="y-n">end</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">flash_size</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+<div class="code out"><div class="code-h"><span>Монитор</span><button class="copy" type="button">Копировать</button></div><pre style="--n:7" tabindex="0"><code>Микросхема flash: 4096 КБ, номер 0xc84016
+
+nvs        0x009000     24 КБ  тип 1, подтип 2
+phy_init   0x00f000      4 КБ  тип 1, подтип 1
+factory    0x010000   1536 КБ  тип 0, подтип 0
+storage    0x190000   1024 КБ  тип 1, подтип 131
+(free)     0x290000   1472 КБ</code></pre></div>
+<figure><img alt="То же на рисунке. Ширина полосок условная" decoding="async" height="598" loading="lazy" src="../img/20b94e060e1c04.webp" style="max-width:min(100%,748px)" width="1786"/><figcaption><b>Рис. 15.8.3.</b> То же на рисунке. Ширина полосок условная</figcaption></figure>
+<p><code>esp_partition_find</code> находит первый раздел, <code>esp_partition_next</code> – следующий, как с записями NVS. В структуре <code>esp_partition_t</code> лежат имя, адрес и размер.</p>
+<ul><li>
+Тип 0 – программа, тип 1 – данные. Подтип уточняет: 2 – NVS, 131 – LittleFS, о ней в третьей части.
+</li><li>
+<code>phy_init</code> заведён для настроек радио. Он крошечный, пусть будет.
+</li><li>
+Номер <code>0xc84016</code> микросхема называет сама. <code>c8</code> – изготовитель, GigaDevice. <code>16</code> – размер: 2 в степени 0x16, то есть 22, это 4 МБ. У вашей платы изготовитель может быть другим.
+</li></ul>
+<h3 id="svoya-tablica-razdelov"><span id="b-s11"></span>Своя таблица разделов<a aria-label="Ссылка на раздел" class="hl" href="#svoya-tablica-razdelov">#</a></h3>
+<p>Готовая таблица ESP-IDF отдаёт программе 1 МБ, а под файлы не оставляет ничего. Поэтому рядом с <code>CMakeLists.txt</code> кладут свою:</p>
+<div class="code"><div class="code-h"><span>15.8_<wbr/>map/<wbr/>partitions.csv</span><button class="copy" type="button">Копировать</button></div><pre style="--n:5" tabindex="0"><code># Имя,    тип,  подтип,   адрес, размер
+nvs,      data, nvs,      ,      24K
+phy_init, data, phy,      ,      4K
+factory,  app,  factory,  ,      1536K
+storage,  data, littlefs, ,      1M</code></pre></div>
+<div class="code"><div class="code-h"><span>15.8_<wbr/>map/<wbr/>sdkconfig.defaults</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code>CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"</code></pre></div>
+<ul><li>
+Адрес можно не писать, сборщик посчитает его сам.
+</li><li>
+Программу кладут по адресу, кратному 64 КБ, остальное – кратному 4 КБ.
+</li><li>
+Разделу <code>nvs</code> нужно не меньше 12 КБ: одна страница всегда в запасе.
+</li><li>
+Имена – до 15 букв.
+</li><li>
+Для обновления по воздуху нужны два места под программу, старую и новую. Такая таблица будет в уроке 15.13 <small class="soon-m">готовится</small>.
+</li></ul>
+<p>Хватает ли места программе, скажет сама сборка:</p>
+<div class="code out"><div class="code-h"><span>Последние строки idf.py build</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code>map.bin binary size 0x23200 bytes.
+Smallest app partition is 0x180000 bytes.
+0x15ce00 bytes (91%) free.</code></pre></div>
+<p>Эта программа крошечная, а большой проект с Wi-Fi, страницей и MQTT занимает 1166 КБ. В готовый раздел на 1 МБ он бы не поместился, поэтому 1536 КБ.</p>
+<h3 id="chto-stiraet-proshivka-a-chto-net"><span id="b-s12"></span>Что стирает прошивка, а что нет<a aria-label="Ссылка на раздел" class="hl" href="#chto-stiraet-proshivka-a-chto-net">#</a></h3>
+<p>Вы записали настройку, поправили программу и прошили её снова. Что станет с настройкой?</p>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Что вы увидите?</p><p>Включите <code>15.8_counter</code> несколько раз, потом прошейте её заново. Начнётся ли счёт с единицы?</p></aside>
+<p>Нет, он продолжится. Прошивка трогает только свои адреса: загрузчик, таблицу разделов и программу. Раздел <code>nvs</code> лежит между ними, и его она обходит.</p>
+<p class="tcap"><b>Таблица 15.8.3.</b> Команды и ваши данные</p>
+<div class="tw"><table><thead><tr><th>Команда</th><th>Что станет с настройками и файлами</th></tr></thead><tbody><tr><td><code class="cl">idf<wbr>.py flash</code></td><td>целы. Но если в проекте есть образ файлов, как в примере 4, раздел с файлами запишется заново</td></tr><tr><td><code class="cl">idf<wbr>.py app-flash</code></td><td>целы: пишется только программа</td></tr><tr><td><code class="cl">idf<wbr>.py erase-flash</code></td><td>стирается всё, и программа тоже. Потом прошейте заново</td></tr></tbody></table></div>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Поменяли заводское значение, а плата помнит старое</p><p>В <code>FACTORY</code> вместо 25 написали 20, прошили, а термостат по-прежнему держит 22,5. Всё верно: в NVS лежит запись, и она главнее. Введите <code>erase</code> или сотрите flash целиком.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Поменяли таблицу разделов</p><p>Раздел мог переехать, и на его новом месте лежат чужие байты. После правки таблицы сотрите flash: <code>idf.py -p COM5 erase-flash</code>. И учтите: у готовых приборов таблицу по воздуху не меняют (урок 15.13), поэтому запас оставляют сразу.</p></aside>
+<aside class="co co-note"><p class="co-t">К сведению. Здесь удобно прерваться</p><p>Работает: вы знаете, что где лежит, и завели раздел для файлов. Сохраните работу в git. Дальше – файлы, обычные <code>fopen</code> и <code>fprintf</code>.</p></aside>
+<h2 id="chast-3-fayly"><span id="b-s13"></span>Часть 3. Файлы<a aria-label="Ссылка на раздел" class="hl" href="#chast-3-fayly">#</a></h2>
+<p>Журнал, веб-страница, список – это уже не «имя = значение». Для них во flash заводят <strong>файловую систему</strong>: она помнит, какой кусок раздела какому файлу принадлежит.</p>
+<h3 id="primer-4-fayl-iz-proekta-i-fayl-kotoryy-pishet-plata"><span id="b-s14"></span>Пример 4. Файл из проекта и файл, который пишет плата<a aria-label="Ссылка на раздел" class="hl" href="#primer-4-fayl-iz-proekta-i-fayl-kotoryy-pishet-plata">#</a></h3>
+<div class="code"><div class="code-h"><span>15.8_<wbr/>files/<wbr/>main/<wbr/>main.c</span><button class="copy" type="button">Копировать</button></div><pre style="--n:40" tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;stdio.h&gt;</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_err.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_littlefs.h"</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">print_file</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">path</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">FILE</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">f</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">fopen</span><span class="y-p">(</span><span class="y-n">path</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"r"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">f</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"%s: нет такого файла</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">path</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"--- %s</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">path</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-n">line</span><span class="y-p">[</span><span class="y-mi">128</span><span class="y-p">];</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">fgets</span><span class="y-p">(</span><span class="y-n">line</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-w"> </span><span class="y-n">line</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">f</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"%s"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">line</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">fclose</span><span class="y-p">(</span><span class="y-n">f</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">app_main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">esp_vfs_littlefs_conf_t</span><span class="y-w"> </span><span class="y-n">conf</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">base_path</span><span class="y-w">              </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"/files"</span><span class="y-p">,</span><span class="y-w">     </span><span class="y-c1">// с этого начинаются все пути</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">partition_label</span><span class="y-w">        </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"storage"</span><span class="y-p">,</span><span class="y-w">    </span><span class="y-c1">// имя раздела из partitions.csv</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">format_if_mount_failed</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">true</span><span class="y-p">,</span><span class="y-w">         </span><span class="y-c1">// пустой раздел разметить</span>
+<span class="y-w">    </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_vfs_littlefs_register</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">conf</span><span class="y-p">));</span>
+
+<span class="y-w">    </span><span class="y-n">print_file</span><span class="y-p">(</span><span class="y-s">"/files/hello.txt"</span><span class="y-p">);</span><span class="y-w">             </span><span class="y-c1">// приехал вместе с прошивкой</span>
+
+<span class="y-w">    </span><span class="y-kt">FILE</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">f</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">fopen</span><span class="y-p">(</span><span class="y-s">"/files/starts.txt"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"a"</span><span class="y-p">);</span><span class="y-w">  </span><span class="y-c1">// a – дописать в конец</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">f</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"файл не открылся</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">fprintf</span><span class="y-p">(</span><span class="y-n">f</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"плату включили</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">fclose</span><span class="y-p">(</span><span class="y-n">f</span><span class="y-p">);</span><span class="y-w">                                  </span><span class="y-c1">// только теперь строка точно во flash</span>
+
+<span class="y-w">    </span><span class="y-n">print_file</span><span class="y-p">(</span><span class="y-s">"/files/starts.txt"</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+<p><code>esp_vfs_littlefs_register</code> подключает раздел <code>storage</code> к пути <code>/files</code>. Это называют «смонтировать». Дальше работают те же функции, что и на компьютере: <code>fopen</code>, <code>fgets</code>, <code>fprintf</code>, <code>fclose</code>.</p>
+<p>Первый файл приехал вместе с прошивкой. Он лежит в проекте, в папке <code>files</code>, а в раздел его кладёт одна строка:</p>
+<div class="code"><div class="code-h"><span>15.8_<wbr/>files/<wbr/>main/<wbr/>CMakeLists.txt</span><button class="copy" type="button">Копировать</button></div><pre style="--n:5" tabindex="0"><code>idf_component_register(SRCS "main.c"
+                       INCLUDE_DIRS ".")
+
+# Сделать из папки files образ для раздела storage и прошивать вместе с программой
+littlefs_create_partition_image(storage ../files FLASH_IN_PROJECT)</code></pre></div>
+<p>Файловая система называется LittleFS. В ESP-IDF её нет, она отдельная библиотека. Просят её в файле <code>main/idf_component.yml</code>, как готовый драйвер в уроке <a href="../m15/6.html">15.6</a>:</p>
+<div class="code"><div class="code-h"><span>15.8_<wbr/>files/<wbr/>main/<wbr/>idf_<wbr/>component.yml</span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code><span class="y-nt">dependencies</span><span class="y-p">:</span>
+<span class="y-w">  </span><span class="y-nt">joltwallet/littlefs</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-s">"1.21.1"</span></code></pre></div>
+<div class="code out"><div class="code-h"><span>Монитор: второе включение</span><button class="copy" type="button">Копировать</button></div><pre style="--n:6" tabindex="0"><code>--- /files/hello.txt
+Этот файл лежал в проекте, в папке files.
+В плату он попал вместе с прошивкой.
+--- /files/starts.txt
+плату включили
+плату включили</code></pre></div>
+<p class="tcap"><b>Таблица 15.8.4.</b> Второй параметр fopen</p>
+<div class="tw"><table><thead><tr><th class="thin">Буква</th><th>Что делает</th></tr></thead><tbody><tr><td><code class="cw">"r"</code></td><td>читать. Файла нет – вернёт <code class="cw">NULL</code></td></tr><tr><td><code class="cw">"w"</code></td><td>писать с нуля. Прежнее содержимое пропадёт сразу</td></tr><tr><td><code class="cw">"a"</code></td><td>дописывать в конец. Файла нет – создаст</td></tr></tbody></table></div>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Что вы увидите?</p><p>Замените букву <code>a</code> на <code>w</code>. Сколько строк «плату включили» будет в файле после третьего включения?</p></aside>
+<p>Одна. <code>w</code> каждый раз начинает файл с нуля.</p>
+<aside class="co co-tip"><p class="co-t">Совет. Ошибка при самом первом запуске</p><p>Если образа файлов нет, раздел сначала пуст, и в журнале появятся красная строка <code>Corrupted dir pair</code> и жёлтая <code>mount failed, formatting…</code>. Это нормально: библиотека не нашла файловой системы и разметила раздел. Во второй раз этих строк не будет.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Раздел назвали так же, как проект</p><p>Проект <code>files</code> собирается в <code>build/files.bin</code>. Образ раздела с именем <code>files</code> ляжет туда же и затрёт программу или сам пропадёт. Мы попались на этом, когда писали урок. Поэтому раздел зовут <code>storage</code>.</p></aside>
+<h3 id="kakuyu-faylovuyu-sistemu-vzyat"><span id="b-s15"></span>Какую файловую систему взять<a aria-label="Ссылка на раздел" class="hl" href="#kakuyu-faylovuyu-sistemu-vzyat">#</a></h3>
+<p class="tcap"><b>Таблица 15.8.5.</b> Три файловые системы в ESP-IDF</p>
+<div class="tw"><table><thead><tr><th></th><th>LittleFS</th><th>SPIFFS</th><th>FAT</th></tr></thead><tbody><tr><td>Где живёт</td><td>раздел flash</td><td>раздел flash</td><td>карта microSD, раздел flash</td></tr><tr><td>Папки</td><td>есть</td><td>нет</td><td>есть</td></tr><tr><td>Обрыв питания</td><td>рассчитана на него</td><td>частично, есть проверка</td><td>не защищена</td></tr><tr><td>Прочитает ли компьютер</td><td>нет</td><td>нет</td><td>да</td></tr><tr><td>Развивается ли</td><td>да</td><td>нет</td><td>да</td></tr></tbody></table></div>
+<p>Для раздела flash берите LittleFS, её советует и Espressif. Для карты – FAT, иначе компьютер карту не прочитает.</p>
+<p>SPIFFS вы встретите в старых статьях и видео. Функции для файлов те же, отличается только подключение: <code>esp_vfs_spiffs_register</code> вместо <code>esp_vfs_littlefs_register</code>. Как она находит файлы? Раздел поделён на блоки, в начале каждого – таблица: какая страница какому файлу принадлежит. Чтобы открыть файл, SPIFFS просматривает таблицы всех блоков. Поэтому большой и почти полный раздел у неё работает медленно.</p>
+<p>LittleFS держит сведения о файлах в парах блоков. Новую версию пишет во второй блок и только потом отказывается от первого. Обрыв питания оставит либо старую, либо новую, но целую.</p>
+<h3 id="kak-perepisat-fayl-i-ne-poteryat-ego"><span id="b-s16"></span>Как переписать файл и не потерять его<a aria-label="Ссылка на раздел" class="hl" href="#kak-perepisat-fayl-i-ne-poteryat-ego">#</a></h3>
+<p>Файловая система обрыв переживёт. А содержимое файла? Мы проверили в эмуляторе. Программа без остановки переписывала маленький файл через <code>fopen</code> с буквой <code>w</code>, а мы обрывали питание в случайный миг. Из 33 обрывов шесть оставили файл пустым.</p>
+<p>Причина в букве <code>w</code>: она опустошает файл сразу, а новый текст попадает во flash только на <code>fclose</code>. Поэтому пишут рядом, во временный файл, а потом переименовывают:</p>
+<figure><img alt="Временный файл и rename" decoding="async" height="760" loading="lazy" src="../img/b1a0c6dc1e4cd8.webp" style="max-width:min(100%,748px)" width="1786"/><figcaption><b>Рис. 15.8.4.</b> Временный файл и rename</figcaption></figure>
+<div class="code"><div class="code-h"><span>Переписать файл надёжно</span><button class="copy" type="button">Копировать</button></div><pre style="--n:9" tabindex="0"><code><span class="y-kt">FILE</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">f</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">fopen</span><span class="y-p">(</span><span class="y-s">"/files/tmp.txt"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"w"</span><span class="y-p">);</span>
+<span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">f</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">ESP_FAIL</span><span class="y-p">;</span>
+<span class="y-p">}</span>
+<span class="y-n">fprintf</span><span class="y-p">(</span><span class="y-n">f</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"%d</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">value</span><span class="y-p">);</span>
+<span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">fclose</span><span class="y-p">(</span><span class="y-n">f</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">ESP_FAIL</span><span class="y-p">;</span><span class="y-w">                </span><span class="y-c1">// не дописался – старый файл цел</span>
+<span class="y-p">}</span>
+<span class="y-k">return</span><span class="y-w"> </span><span class="y-n">rename</span><span class="y-p">(</span><span class="y-s">"/files/tmp.txt"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"/files/set.txt"</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-w"> </span><span class="y-o">?</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-n">ESP_FAIL</span><span class="y-p">;</span></code></pre></div>
+<p>С временным файлом мы обрывали питание 90 раз, и ни разу файл не пострадал. У NVS из 123 обрывов – тоже ни одной потери. Так что числа и короткие строки проще держать в ней.</p>
+<p>А журнал дописывают буквой <code>a</code>. Старые строки она не трогает, пропасть может только последняя.</p>
+<h3 id="primer-5-registrator-pogody"><span id="b-s17"></span>Пример 5. Регистратор погоды<a aria-label="Ссылка на раздел" class="hl" href="#primer-5-registrator-pogody">#</a></h3>
+<p>Соберём всё вместе. Раз в десять секунд плата меряет температуру, влажность и давление и дописывает строку в <code>log.csv</code>. Номер запуска берётся из NVS, как в примере 1. BME280 подключён так же, как в уроке <a href="../m15/6.html">15.6</a>: VIN к 3V3, GND к GND, SCL к GPIO22, SDA к GPIO21.</p>
+<div class="code out"><div class="code-h"><span>Монитор: второе включение</span><button class="copy" type="button">Копировать</button></div><pre style="--n:10" tabindex="0"><code>I (4323) logger: Запуск номер 2
+esp32&gt; cat log.csv
+start;second;temp;hum;press
+1;1;24.50;44.9;1006.5
+1;11;24.51;45.0;1006.6
+1;21;24.51;45.0;1006.5
+2;1;24.51;45.0;1006.6
+2;11;24.51;44.9;1006.6
+esp32&gt; df
+занято 8 КБ из 1024</code></pre></div>
+<p>Первый столбец – номер запуска, второй – секунды от него. Настоящих часов у платы пока нет, они появятся вместе с сетью.</p>
+<div class="code"><div class="code-h"><span>15.8_<wbr/>logger/<wbr/>main/<wbr/>main.c: дописать строку</span><button class="copy" type="button">Копировать</button></div><pre style="--n:27" tabindex="0"><code><span class="y-cp">#define PERIOD_MS    10000</span>
+<span class="y-cp">#define LOG_MAX      (100 * 1024)       </span><span class="y-c1">// журнал длиннее – начинаем новый</span>
+<span class="y-cp">#define DIR_FILES    "/files"</span>
+<span class="y-cp">#define LOG_NOW      DIR_FILES "/log.csv"</span>
+<span class="y-cp">#define LOG_OLD      DIR_FILES "/old.csv"</span>
+
+<span class="y-c1">// Дописать одно измерение в конец журнала</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">log_add</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">bme280_data_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">d</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-nc">stat</span><span class="y-w"> </span><span class="y-n">st</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">bool</span><span class="y-w"> </span><span class="y-n">fresh</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">stat</span><span class="y-p">(</span><span class="y-n">LOG_NOW</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">st</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w">           </span><span class="y-c1">// файла ещё нет</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-o">!</span><span class="y-n">fresh</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-n">st</span><span class="y-p">.</span><span class="y-n">st_size</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-n">LOG_MAX</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">rename</span><span class="y-p">(</span><span class="y-n">LOG_NOW</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LOG_OLD</span><span class="y-p">);</span><span class="y-w">                   </span><span class="y-c1">// прежний old.csv при этом исчезнет</span>
+<span class="y-w">        </span><span class="y-n">fresh</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">true</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+
+<span class="y-w">    </span><span class="y-kt">FILE</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">f</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">fopen</span><span class="y-p">(</span><span class="y-n">LOG_NOW</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"a"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">f</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">ESP_FAIL</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">fresh</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">fprintf</span><span class="y-p">(</span><span class="y-n">f</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"start;second;temp;hum;press</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">fprintf</span><span class="y-p">(</span><span class="y-n">f</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"%lu;%lld;%.2f;%.1f;%.1f</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">s_start</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">esp_timer_get_time</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">1000000</span><span class="y-p">,</span>
+<span class="y-w">            </span><span class="y-n">d</span><span class="y-o">-&gt;</span><span class="y-n">temp_c100</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mf">100.0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">d</span><span class="y-o">-&gt;</span><span class="y-n">hum_c100</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mf">100.0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">d</span><span class="y-o">-&gt;</span><span class="y-n">press_pa</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mf">100.0</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">fclose</span><span class="y-p">(</span><span class="y-n">f</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-w"> </span><span class="y-o">?</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-n">ESP_FAIL</span><span class="y-p">;</span><span class="y-w">      </span><span class="y-c1">// нет места – узнаем здесь</span>
+<span class="y-p">}</span></code></pre></div>
+<ul><li>
+<code>stat</code> спрашивает о файле. Не ноль – файла нет, и сначала нужна строка с названиями столбцов. Она поможет таблице в Excel.
+</li><li>
+<code>st.st_size</code> – длина файла. Перевалила за 100 КБ – старый журнал становится <code>old.csv</code>, и начинается новый. Больше двух файлов не накопится, и место не кончится никогда.
+</li><li>
+<code>rename</code> в LittleFS сама заменяет прежний <code>old.csv</code>.
+</li><li>
+<code>fprintf</code> складывает текст в память, во flash он идёт на <code>fclose</code>. Поэтому о нехватке места сообщит именно <code>fclose</code>, и её ответ проверяют.
+</li></ul>
+<p>Команды <code>ls</code>, <code>cat</code>, <code>rm</code> и <code>df</code> устроены просто. Вот самая длинная:</p>
+<div class="code"><div class="code-h"><span>15.8_<wbr/>logger/<wbr/>main/<wbr/>main.c: команда ls</span><button class="copy" type="button">Копировать</button></div><pre style="--n:18" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">cmd_ls</span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">argc</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">**</span><span class="y-n">argv</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">DIR</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">dir</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">opendir</span><span class="y-p">(</span><span class="y-n">DIR_FILES</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">dir</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-nc">dirent</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">e</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">((</span><span class="y-n">e</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">readdir</span><span class="y-p">(</span><span class="y-n">dir</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-n">path</span><span class="y-p">[</span><span class="y-mi">80</span><span class="y-p">];</span>
+<span class="y-w">        </span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-nc">stat</span><span class="y-w"> </span><span class="y-n">st</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-n">snprintf</span><span class="y-p">(</span><span class="y-n">path</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-w"> </span><span class="y-n">path</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">DIR_FILES</span><span class="y-w"> </span><span class="y-s">"/%.60s"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">e</span><span class="y-o">-&gt;</span><span class="y-n">d_name</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">stat</span><span class="y-p">(</span><span class="y-n">path</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">st</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"%7ld  %s</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">st</span><span class="y-p">.</span><span class="y-n">st_size</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">e</span><span class="y-o">-&gt;</span><span class="y-n">d_name</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">closedir</span><span class="y-p">(</span><span class="y-n">dir</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<p><code>opendir</code> открывает папку, <code>readdir</code> каждый раз отдаёт следующее имя, а <code>stat</code> добавляет размер.</p>
+<p><strong>Как забрать журнал.</strong> В мониторе нажмите Ctrl+T, затем Ctrl+L: всё, что он печатает, пойдёт ещё и в файл в папке проекта. Введите <code>cat log.csv</code> и снова нажмите Ctrl+T, Ctrl+L. Удалите из файла лишние строки сверху и снизу и смените окончание имени на <code>.csv</code>. Столбцы разделены точкой с запятой, Excel поймёт их сам. Если дробную часть он отделяет запятой, замените точки: Ctrl+H.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему образ файлов здесь не прошивают</p><p>В <code>15.8_files</code> раздел <code>storage</code> записывался вместе с программой. Здесь каждая прошивка стирала бы журнал. Поэтому строки <code>littlefs_create_partition_image</code> в проекте нет, а раздел размечает сама плата.</p></aside>
+<p><strong>На сколько хватит flash.</strong> Мы посчитали стирания в эмуляторе. 120 строк, каждая со своими <code>fopen</code> и <code>fclose</code>, стоили 112 стираний, почти по одному на строку. А те же 120 строк пачками по 60 – всего двух.</p>
+<p>Раздел в 1 МБ – это 256 блоков по 4096 байт, на всех 25,6 миллиона стираний. Пишем строку раз в десять секунд – хватит примерно на восемь лет, раз в секунду – на десять месяцев. Пишете часто – копите строки в памяти и дописывайте пачкой раз в минуту. Цена – при обрыве питания пропадёт эта минута.</p>
+<h3 id="karta-microsd"><span id="b-s18"></span>Карта microSD<a aria-label="Ссылка на раздел" class="hl" href="#karta-microsd">#</a></h3>
+<p>Нужны месяцы записей или фотографии – мегабайта не хватит, а на карту помещаются гигабайты. К тому же её читает компьютер. Карта понимает SPI, поэтому берём те же выводы, что у BME280 в уроке <a href="../m15/6.html">15.6</a>.</p>
+<aside class="co co-warn"><p class="co-t">Осторожно. Этот пример не запускался</p><p><code>15.8_sdcard</code> собран, но карты по SPI в эмуляторе нет. Работу с файлами мы проверили на карте, которую эмулятор умеет изображать, она подключена иначе. Само подключение по SPI проверите вы.</p></aside>
+<figure id="p-7d046749"><img alt="Модуль microSD и плата" data-kind="jpg" decoding="async" height="1341" loading="lazy" src="../img/7d046749707590.webp" style="max-width:min(100%,702px)" width="1700"/><figcaption><b>Рис. 15.8.5.</b> Модуль microSD и плата<br/>Источник: <a href="https://learn.adafruit.com/assets/9891" rel="noopener noreferrer" target="_blank">фото: Espressif Systems, github.com/espressif/esp-dev-kits (плата), lady ada, Adafruit (модуль)</a>, CC BY-SA 4.0 и CC BY-SA 3.0, обрезано, повёрнуто, провода и подписи добавлены</figcaption></figure>
+<p class="tcap"><b>Таблица 15.8.6.</b> Подключение</p>
+<div class="tw"><table><thead><tr><th>Модуль</th><th>ESP32</th><th>Зачем</th></tr></thead><tbody><tr><td>CLK или SCK</td><td>GPIO18</td><td>такты</td></tr><tr><td>DO или MISO</td><td>GPIO19</td><td>от карты к плате</td></tr><tr><td>DI или MOSI</td><td>GPIO23</td><td>от платы к карте</td></tr><tr><td>CS</td><td>GPIO5</td><td>«говорю с тобой»</td></tr><tr><td>GND</td><td>GND</td><td>общая земля</td></tr><tr><td>питание</td><td>5V или 3V3</td><td>смотрите на модуль, ниже</td></tr></tbody></table></div>
+<p><strong>Питание.</strong> Карте нужны 3,3 В. На больших модулях стоит стабилизатор, чёрный чип с тремя или пятью ножками, их питают от 5V. На маленьких его нет, и 5 В убьют карту: такие подключают к 3V3.</p>
+<div class="code"><div class="code-h"><span>15.8_<wbr/>sdcard/<wbr/>main/<wbr/>main.c: подключить карту</span><button class="copy" type="button">Копировать</button></div><pre style="--n:29" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">mount_card</span><span class="y-p">(</span><span class="y-n">sdmmc_card_t</span><span class="y-w"> </span><span class="y-o">**</span><span class="y-n">card</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">sdmmc_host_t</span><span class="y-w"> </span><span class="y-n">host</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">SDSPI_HOST_DEFAULT</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">host</span><span class="y-p">.</span><span class="y-n">slot</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">SPI3_HOST</span><span class="y-p">;</span><span class="y-w">                      </span><span class="y-c1">// те же выводы, что в уроке 15.6</span>
+<span class="y-w">    </span><span class="y-n">host</span><span class="y-p">.</span><span class="y-n">max_freq_khz</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">10000</span><span class="y-p">;</span><span class="y-w">                  </span><span class="y-c1">// 10 МГц: провода на столе длинные</span>
+
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">spi_bus_config_t</span><span class="y-w"> </span><span class="y-n">bus</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">sclk_io_num</span><span class="y-w">     </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">PIN_SCK</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">miso_io_num</span><span class="y-w">     </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">PIN_MISO</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">mosi_io_num</span><span class="y-w">     </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">PIN_MOSI</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">quadwp_io_num</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">-1</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">quadhd_io_num</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">-1</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">max_transfer_sz</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">4096</span><span class="y-p">,</span>
+<span class="y-w">    </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">spi_bus_initialize</span><span class="y-p">(</span><span class="y-n">host</span><span class="y-p">.</span><span class="y-n">slot</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">bus</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">SDSPI_DEFAULT_DMA</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+
+<span class="y-w">    </span><span class="y-n">sdspi_device_config_t</span><span class="y-w"> </span><span class="y-n">slot</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">SDSPI_DEVICE_CONFIG_DEFAULT</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">slot</span><span class="y-p">.</span><span class="y-n">host_id</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">host</span><span class="y-p">.</span><span class="y-n">slot</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">slot</span><span class="y-p">.</span><span class="y-n">gpio_cs</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">PIN_CS</span><span class="y-p">;</span>
+
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">esp_vfs_fat_mount_config_t</span><span class="y-w"> </span><span class="y-n">fat</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">format_if_mount_failed</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">false</span><span class="y-p">,</span><span class="y-w">        </span><span class="y-c1">// чужую карту без спроса не стирать</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">max_files</span><span class="y-w">              </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">4</span><span class="y-p">,</span>
+<span class="y-w">    </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">esp_vfs_fat_sdspi_mount</span><span class="y-p">(</span><span class="y-s">"/sd"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">host</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">slot</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">fat</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">card</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+<ul><li>
+<code>SDSPI_HOST_DEFAULT</code> и <code>SDSPI_DEVICE_CONFIG_DEFAULT</code> – готовые настройки, меняем только выводы, шину и скорость. 10 МГц вместо 20 – из-за проводов на макетной плате.
+</li><li>
+<code>format_if_mount_failed = false</code>: незнакомую карту не размечаем, на ней могут быть чужие файлы.
+</li><li>
+<code>esp_vfs_fat_sdspi_mount</code> подключает карту к пути <code>/sd</code>. Дальше опять <code>fopen</code>.
+</li></ul>
+<div class="code"><div class="code-h"><span>15.8_<wbr/>sdcard/<wbr/>main/<wbr/>main.c: записать и отпустить карту</span><button class="copy" type="button">Копировать</button></div><pre style="--n:23" tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">app_main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">sdmmc_card_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">card</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">mount_card</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">card</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">ESP_LOGE</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"карта не открылась: %s"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">esp_err_to_name</span><span class="y-p">(</span><span class="y-n">err</span><span class="y-p">));</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">sdmmc_card_print_info</span><span class="y-p">(</span><span class="y-n">stdout</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">card</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-kt">FILE</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">f</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">fopen</span><span class="y-p">(</span><span class="y-s">"/sd/log.csv"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"a"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">f</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">ESP_LOGE</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"файл не открылся"</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">fprintf</span><span class="y-p">(</span><span class="y-n">f</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"плату включили</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-kt">bool</span><span class="y-w"> </span><span class="y-n">ok</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">fclose</span><span class="y-p">(</span><span class="y-n">f</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"%s"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">ok</span><span class="y-w"> </span><span class="y-o">?</span><span class="y-w"> </span><span class="y-s">"строка записана"</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"карта не приняла строку"</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-c1">// Прежде чем вынимать карту, её отпускают: иначе хвост файла может пропасть</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_vfs_fat_sdcard_unmount</span><span class="y-p">(</span><span class="y-s">"/sd"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">card</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"карту можно вынуть"</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Карту заранее отформатируйте на компьютере в FAT32. Вынимайте её только после <code>esp_vfs_fat_sdcard_unmount</code>: FAT от обрыва не защищена. Имена файлов – до восьми букв и три после точки, для длинных включите <code>CONFIG_FATFS_LFN_HEAP=y</code>.</p>
+<p>Бывают и платы ESP32 с готовым держателем карты. Программа та же, номера выводов смотрите в описании платы.</p>
+<figure id="p-34390223"><img alt="Держатель карты на обратной стороне платы с ESP32" data-kind="jpg" decoding="async" height="400" loading="lazy" src="../img/3439022305b453.webp" style="max-width:min(100%,408px)" width="600"/><figcaption><b>Рис. 15.8.6.</b> Держатель карты на обратной стороне платы с ESP32<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/esp32-thing-plus-usb-c-hookup-guide" rel="noopener noreferrer" target="_blank">SparkFun Electronics (урок: santaimpersonator, Brudnerd)</a>, CC BY-SA 4.0</figcaption></figure>
+<h2 id="uprazhneniya"><span id="b-s19"></span>Упражнения<a aria-label="Ссылка на раздел" class="hl" href="#uprazhneniya">#</a></h2>
+<p>Сначала попробуйте сами, потом сверьтесь с ответом. Готовые проекты лежат в папке «Решения» рядом с уроком. Как и примеры, их копируют в <code>D:\ESP32</code> и собирают командой <code>idf.py -p COM5 flash monitor</code>. Нет платы – все пять заданий выполняются в эмуляторе. Датчик нужен только четвёртому, кнопка – третьему.</p>
+<aside class="co co-task"><p class="co-t">Задание 1. Лампа помнит, горела ли она</p><p>Возьмите <code>15.4_console</code>. Командой <code>led on</code> вы зажигаете лампу, но после выключения питания она гаснет. Пусть зажигается сама, если горела. Допишите две функции:</p>
+<div class="code"><div class="code-h"><span>Заготовка: допишите четыре места</span><button class="copy" type="button">Копировать</button></div><pre style="--n:24" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">s_on</span><span class="y-p">;</span><span class="y-w">        </span><span class="y-c1">// 0 – погашена, 1 – горит</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">lamp_load</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">nvs_handle_t</span><span class="y-w"> </span><span class="y-n">nvs</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-cm">/* 1: открыть папку "lamp" для чтения */</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-p">;</span><span class="y-w">             </span><span class="y-c1">// самый первый запуск: остаётся 0</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-cm">/* 2: прочитать запись "on" в s_on */</span>
+<span class="y-w">    </span><span class="y-n">nvs_close</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">lamp_save</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">nvs_handle_t</span><span class="y-w"> </span><span class="y-n">nvs</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">nvs_open</span><span class="y-p">(</span><span class="y-s">"lamp"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">NVS_READWRITE</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">nvs</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-cm">/* 3: записать s_on, ответ положить в err */</span>
+<span class="y-w">    </span><span class="y-cm">/* 4: если получилось, завершить запись */</span>
+<span class="y-w">    </span><span class="y-n">nvs_close</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<p>В <code>app_main</code> первыми строками вызовите <code>nvs_flash_init</code> и <code>lamp_load</code>, а <code>cmd_led</code> пусть меняет <code>s_on</code> и вызывает <code>lamp_save</code>. В начало файла добавьте <code>#include "nvs.h"</code> и <code>#include "nvs_flash.h"</code>, а в <code>PRIV_REQUIRES</code> – <code>nvs_flash</code>.</p>
+<p><strong>Подсказка.</strong> Число одно и маленькое, подойдут <code>nvs_get_u8</code> и <code>nvs_set_u8</code>. Образец обеих функций – <code>settings.c</code> из примера 2.</p></aside>
+<details class="answer"><summary>Ответ 1. Лампа помнит, горела ли она</summary><div><p>Проект <code>15.8_task1_lamp</code>. Дописаны две функции:</p>
+<div class="code"><div class="code-h"><span>Решения/<wbr/>15.8_<wbr/>task1_<wbr/>lamp/<wbr/>main/<wbr/>main.c</span><button class="copy" type="button">Копировать</button></div><pre style="--n:26" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">s_on</span><span class="y-p">;</span><span class="y-w">        </span><span class="y-c1">// 0 – погашена, 1 – горит</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">lamp_load</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">nvs_handle_t</span><span class="y-w"> </span><span class="y-n">nvs</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">nvs_open</span><span class="y-p">(</span><span class="y-s">"lamp"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">NVS_READONLY</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">nvs</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-p">;</span><span class="y-w">             </span><span class="y-c1">// самый первый запуск: остаётся 0</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">nvs_get_u8</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"on"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">s_on</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">nvs_close</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">lamp_save</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">nvs_handle_t</span><span class="y-w"> </span><span class="y-n">nvs</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">nvs_open</span><span class="y-p">(</span><span class="y-s">"lamp"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">NVS_READWRITE</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">nvs</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">nvs_set_u8</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"on"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">s_on</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">nvs_commit</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">nvs_close</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<div class="code out"><div class="code-h"><span>Монитор: зажгли, выключили питание, включили</span><button class="copy" type="button">Копировать</button></div><pre style="--n:5" tabindex="0"><code>Лампа после включения: погашена
+esp32&gt; led on
+led: on, записано
+- - - - - - - питание выключили и включили - - - - - - -
+Лампа после включения: горит</code></pre></div>
+<ul><li>
+В <code>lamp_load</code> папку открывают только для чтения. На первом запуске папки нет, <code>nvs_open</code> вернёт ошибку, и лампа останется погашенной.
+</li><li>
+Ответ <code>nvs_get_u8</code> здесь можно не проверять: если записи нет, в <code>s_on</code> останется 0.
+</li><li>
+<code>lamp_save</code> возвращает первую встреченную ошибку, а папку закрывает в любом случае.
+</li><li>
+<code>lamp_load</code> вызывают раньше <code>gpio_config</code>. Так лампа сразу получает нужное состояние и не мигает при включении.
+</li></ul></div></details>
+<aside class="co co-task"><p class="co-t">Задание 2. Записать, когда перестали крутить</p><p>Настройку крутят ручкой: 21, 21.5, 22, 22.5. Каждое значение пишется во flash, а нужно только последнее. Измените <code>15.8_settings</code>: новая температура действует сразу, а во flash попадает через пять секунд после последней команды <code>set</code>. Три команды подряд – одна запись.</p>
+<p><strong>Подсказка.</strong> Заведите задачу, которая спит на <code>ulTaskNotifyTake</code>, а <code>set</code> её толкает, как прерывание в примере 6 урока <a href="../m15/7.html">15.7</a>. Проснувшись, задача ждёт следующего толчка пять секунд. Он пришёл – ждёт снова.</p></aside>
+<details class="answer"><summary>Ответ 2. Записать, когда перестали крутить</summary><div><p>Проект <code>15.8_task2_lazy</code>. Команда <code>set</code> меняет только копию в памяти и толкает задачу <code>saver</code>. А та ждёт пять секунд тишины:</p>
+<div class="code"><div class="code-h"><span>Решения/<wbr/>15.8_<wbr/>task2_<wbr/>lazy/<wbr/>main/<wbr/>main.c</span><button class="copy" type="button">Копировать</button></div><pre style="--n:13" tabindex="0"><code><span class="y-cp">#define SAVE_DELAY_MS  5000</span>
+
+<span class="y-c1">// Ждёт, пока настройки перестанут менять, и пишет их одним разом</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">saver_task</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">arg</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-nb">true</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">ulTaskNotifyTake</span><span class="y-p">(</span><span class="y-n">pdTRUE</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">portMAX_DELAY</span><span class="y-p">);</span><span class="y-w">            </span><span class="y-c1">// что-то поменяли</span>
+<span class="y-w">        </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">ulTaskNotifyTake</span><span class="y-p">(</span><span class="y-n">pdTRUE</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-n">SAVE_DELAY_MS</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-p">}</span><span class="y-w">                                                   </span><span class="y-c1">// меняют ещё – ждём снова</span>
+<span class="y-w">        </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">settings_save</span><span class="y-p">();</span>
+<span class="y-w">        </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"%s"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-w"> </span><span class="y-o">?</span><span class="y-w"> </span><span class="y-s">"записано"</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-n">esp_err_to_name</span><span class="y-p">(</span><span class="y-n">err</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<div class="code out"><div class="code-h"><span>Монитор: три команды, одна запись</span><button class="copy" type="button">Копировать</button></div><pre style="--n:17" tabindex="0"><code>I (3262) thermostat: Держу 25.0 °C, комната room
+esp32&gt; set temp 21
+действует, запишу через 5 с
+esp32&gt; set temp 22
+действует, запишу через 5 с
+esp32&gt; set temp 22.5
+действует, запишу через 5 с
+I (11932) thermostat: записано
+- - - - - - - питание выключили и включили - - - - - - -
+I (3790) thermostat: Держу 22.5 °C, комната room
+esp32&gt; set temp 30
+действует, запишу через 5 с
+- - - - - - - питание выключили и включили - - - - - - -
+I (3615) thermostat: Держу 22.5 °C, комната room
+esp32&gt; get
+temp  22.5 °C
+name  room</code></pre></div>
+<ul><li>
+Первая <code>ulTaskNotifyTake</code> ждёт сколько угодно. Вторая ждёт пять секунд: дождалась нового толчка – начинает отсчёт заново, не дождалась – пора писать.
+</li><li>
+Вместо <code>return save();</code> в <code>cmd_set</code> теперь <code>xTaskNotifyGive(s_saver)</code>. Задачу создают до консоли, иначе толкать будет некого.
+</li><li>
+За экономию приходится платить. Во втором запуске питание пропало через две секунды после <code>set temp 30</code>, и эти 30 градусов забылись. Пять секунд – компромисс: больше терять обидно, меньше не спасёт от вращения ручки.
+</li></ul></div></details>
+<aside class="co co-task"><p class="co-t">Задание 3. Забыть всё по кнопке</p><p>У приборов есть скрытая кнопка сброса: подержал несколько секунд, и всё как с завода. Добавьте её в <code>15.8_counter</code>. Если держать BOOT три секунды, счётчик стирается, плата перезагружается и пишет «Запуск номер 1». Короткие нажатия ничего не делают.</p>
+<p><strong>Подсказка.</strong> Опрашивайте кнопку раз в 50 мс и складывайте время, пока она нажата. Отпустили – начинайте с нуля. Стирает <code>nvs_erase_all</code>, и после неё нужен <code>nvs_commit</code>. Без платы держит кнопку клавиша <code>6</code>.</p></aside>
+<details class="answer"><summary>Ответ 3. Забыть всё по кнопке</summary><div><p>Проект <code>15.8_task3_reset</code>:</p>
+<div class="code"><div class="code-h"><span>Решения/<wbr/>15.8_<wbr/>task3_<wbr/>reset/<wbr/>main/<wbr/>main.c</span><button class="copy" type="button">Копировать</button></div><pre style="--n:41" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">forget</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">nvs_handle_t</span><span class="y-w"> </span><span class="y-n">nvs</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">nvs_open</span><span class="y-p">(</span><span class="y-s">"counter"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">NVS_READWRITE</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">nvs</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">nvs_erase_all</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">));</span><span class="y-w">        </span><span class="y-c1">// только своя папка</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">nvs_commit</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">nvs_close</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">bool</span><span class="y-w"> </span><span class="y-nf">pressed</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">gpio_get_level</span><span class="y-p">(</span><span class="y-n">BTN_GPIO</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">app_main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">nvs_flash_init</span><span class="y-p">());</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">starts</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">count_start</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Запуск номер %lu"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">starts</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">gpio_config_t</span><span class="y-w"> </span><span class="y-n">btn</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">pin_bit_mask</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1ULL</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-n">BTN_GPIO</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">mode</span><span class="y-w">         </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">GPIO_MODE_INPUT</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">pull_up_en</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">GPIO_PULLUP_ENABLE</span><span class="y-p">,</span>
+<span class="y-w">    </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">gpio_config</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">btn</span><span class="y-p">));</span>
+
+<span class="y-w">    </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">held_ms</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-nb">true</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">held_ms</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">pressed</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">?</span><span class="y-w"> </span><span class="y-n">held_ms</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">STEP_MS</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w">    </span><span class="y-c1">// отпустили – счёт заново</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">held_ms</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-n">HOLD_MS</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">forget</span><span class="y-p">();</span>
+<span class="y-w">            </span><span class="y-n">ESP_LOGW</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Всё забыл. Отпустите кнопку"</span><span class="y-p">);</span>
+<span class="y-w">            </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">pressed</span><span class="y-p">())</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">                </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-n">STEP_MS</span><span class="y-p">));</span>
+<span class="y-w">            </span><span class="y-p">}</span>
+<span class="y-w">            </span><span class="y-n">esp_restart</span><span class="y-p">();</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-n">STEP_MS</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<div class="code out"><div class="code-h"><span>Монитор: третий запуск, BOOT держали шесть секунд</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code>I (3258) counter: Запуск номер 3
+W (7538) counter: Всё забыл. Отпустите кнопку
+I (9783) counter: Запуск номер 1</code></pre></div>
+<ul><li>
+<code>held_ms</code> растёт, пока кнопка нажата, и обнуляется, как только её отпустили. Короткое нажатие и дребезг до трёх секунд не дотянут.
+</li><li>
+<code>nvs_erase_all</code> стирает только папку <code>counter</code>. Настройки Wi-Fi и других программ останутся. Стереть вообще всё – <code>nvs_flash_erase()</code>.
+</li><li>
+Перед перезагрузкой ждём, пока кнопку отпустят. Иначе через три секунды программа сотрёт всё ещё раз.
+</li></ul></div></details>
+<aside class="co co-task"><p class="co-t">Задание 4. Рекорды температуры</p><p>Пусть термометр помнит самую низкую и самую высокую температуру за всю свою жизнь. Возьмите <code>15.6_bme280</code> и печатайте рядом с температурой оба рекорда. После выключения питания они остаются.</p>
+<p>Пишите во flash только новый рекорд, а не каждое измерение. И подумайте о дрожании: датчик то и дело показывает на сотую больше или меньше.</p>
+<p><strong>Подсказка.</strong> Что положить в рекорды до первого измерения, чтобы оно побило оба? Подойдут <code>INT32_MAX</code> и <code>INT32_MIN</code>.</p></aside>
+<details class="answer"><summary>Ответ 4. Рекорды температуры</summary><div><p>Проект <code>15.8_task4_records</code>:</p>
+<div class="code"><div class="code-h"><span>Решения/<wbr/>15.8_<wbr/>task4_<wbr/>records/<wbr/>main/<wbr/>main.c</span><button class="copy" type="button">Копировать</button></div><pre style="--n:19" tabindex="0"><code><span class="y-cp">#define STEP_C100    10         </span><span class="y-c1">// рекорд – это когда отличие хотя бы 0,1 градуса</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">int32_t</span><span class="y-w"> </span><span class="y-n">s_min</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">INT32_MAX</span><span class="y-p">;</span><span class="y-w">       </span><span class="y-c1">// так первое же измерение станет рекордом</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">int32_t</span><span class="y-w"> </span><span class="y-n">s_max</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">INT32_MIN</span><span class="y-p">;</span>
+
+<span class="y-c1">// Вернуть true, если рекорд побит и его надо записать</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">bool</span><span class="y-w"> </span><span class="y-nf">records_update</span><span class="y-p">(</span><span class="y-kt">int32_t</span><span class="y-w"> </span><span class="y-n">temp</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">bool</span><span class="y-w"> </span><span class="y-n">beaten</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">false</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">temp</span><span class="y-w"> </span><span class="y-o">&lt;=</span><span class="y-w"> </span><span class="y-n">s_min</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">STEP_C100</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">s_min</span><span class="y-w">  </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">temp</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-n">beaten</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">true</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">temp</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-n">s_max</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">STEP_C100</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">s_max</span><span class="y-w">  </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">temp</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-n">beaten</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">true</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">beaten</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Чтение и запись такие же, как в примере 2: <code>nvs_get_i32</code>, <code>nvs_set_i32</code>, записи <code>min</code> и <code>max</code>. В <code>main</code> запись стоит под условием:</p>
+<div class="code"><div class="code-h"><span>Решения/<wbr/>15.8_<wbr/>task4_<wbr/>records/<wbr/>main/<wbr/>main.c: главный цикл</span><button class="copy" type="button">Копировать</button></div><pre style="--n:11" tabindex="0"><code><span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-nb">true</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">bme280_data_t</span><span class="y-w"> </span><span class="y-n">d</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">bme280_read</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">sensor</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">d</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-kt">bool</span><span class="y-w"> </span><span class="y-n">beaten</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">records_update</span><span class="y-p">(</span><span class="y-n">d</span><span class="y-p">.</span><span class="y-n">temp_c100</span><span class="y-p">);</span>
+<span class="y-w">            </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"%.2f °C, рекорды %.2f и %.2f%s"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">d</span><span class="y-p">.</span><span class="y-n">temp_c100</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mf">100.0</span><span class="y-p">,</span>
+<span class="y-w">                     </span><span class="y-n">s_min</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mf">100.0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">s_max</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mf">100.0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">beaten</span><span class="y-w"> </span><span class="y-o">?</span><span class="y-w"> </span><span class="y-s">", записываю"</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">""</span><span class="y-p">);</span>
+<span class="y-w">            </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">beaten</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">                </span><span class="y-n">ESP_ERROR_CHECK_WITHOUT_ABORT</span><span class="y-p">(</span><span class="y-n">records_save</span><span class="y-p">());</span>
+<span class="y-w">            </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-mi">2000</span><span class="y-p">));</span></code></pre></div>
+<div class="code out"><div class="code-h"><span>Монитор: приложили палец, убрали, потом выключили и включили</span><button class="copy" type="button">Копировать</button></div><pre style="--n:11" tabindex="0"><code>I (3272) records: 24.50 °C, рекорды 24.50 и 24.50, записываю
+I (5422) records: 24.51 °C, рекорды 24.50 и 24.50
+I (7452) records: 26.28 °C, рекорды 24.50 и 26.28, записываю
+I (9592) records: 27.67 °C, рекорды 24.50 и 27.67, записываю
+I (11742) records: 26.83 °C, рекорды 24.50 и 27.67
+I (13762) records: 26.23 °C, рекорды 24.50 и 27.67
+I (15782) records: 25.79 °C, рекорды 24.50 и 27.67
+- - - - - - - питание выключили и включили - - - - - - -
+I (3368) records: 24.51 °C, рекорды 24.50 и 27.67
+I (5388) records: 24.51 °C, рекорды 24.50 и 27.67
+I (7408) records: 24.50 °C, рекорды 24.50 и 27.67</code></pre></div>
+<ul><li>
+Начальные значения взяты наоборот: минимум – самое большое число, максимум – самое маленькое. Поэтому первое же измерение побьёт оба рекорда.
+</li><li>
+Рекордом считаем отличие хотя бы в 0,1 градуса. Датчик дрожит на сотую вверх и вниз, и без порога программа писала бы каждую такую сотую.
+</li><li>
+Рекорды ставят всё реже, поэтому и записей всё меньше. За flash можно не волноваться.
+</li><li>
+<code>ESP_ERROR_CHECK_WITHOUT_ABORT</code> напишет об ошибке, но работу не остановит.
+</li></ul></div></details>
+<aside class="co co-task"><p class="co-t">Задание 5. Почините программу</p><p>Проект <code>15.8_broken</code>: насос помнит, сколько он работал и какая авария была последней, и ведёт журнал аварий. Каждый запуск – три секунды работы и перегрев. Включите его три раза. Вот что должно быть и что есть:</p>
+<div class="tw"><table><thead><tr><th></th><th>Должно быть</th><th>Есть</th></tr></thead><tbody><tr><td>работал</td><td class="nw">6 с</td><td class="nw">0 с</td></tr><tr><td>последняя авария</td><td>overheat</td><td>нет</td></tr><tr><td>журнал</td><td>две строки</td><td>одна строка</td></tr></tbody></table></div>
+<p>Ошибок три, по одной на каждую строку. Программа собирается без единого замечания.</p>
+<p><strong>Подсказка.</strong> Программа не смотрит, что ей отвечают функции NVS. Напечатайте ответы через <code>esp_err_to_name</code>, и две ошибки назовут себя сами. Третья – в одной букве.</p></aside>
+<details class="answer"><summary>Ответ 5. Почините программу</summary><div><p>Проект <code>15.8_task5_fixed</code>. Каждая ошибка отвечает за своё.</p>
+<p><strong>Секунды не сохраняются: слишком длинное имя.</strong> В <code>work_time_seconds</code> 17 букв, а можно 15. <code>nvs_set_u32</code> возвращала <code>ESP_ERR_NVS_KEY_TOO_LONG</code>, но её ответ никто не смотрел.</p>
+<p><strong>Авария «нет»: размер равен нулю.</strong> <code>size_t size = 0;</code> говорит <code>nvs_get_str</code>: места нет. Она отвечает <code>ESP_ERR_NVS_INVALID_LENGTH</code> и массив не трогает.</p>
+<p><strong>В журнале одна строка: буква </strong><code><strong>w</strong></code><strong>.</strong> Она каждый раз начинает файл с нуля.</p>
+<div class="code"><div class="code-h"><span>Решения/<wbr/>15.8_<wbr/>task5_<wbr/>fixed/<wbr/>main/<wbr/>main.c</span><button class="copy" type="button">Копировать</button></div><pre style="--n:34" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">load</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">nvs_handle_t</span><span class="y-w"> </span><span class="y-n">nvs</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">nvs_open</span><span class="y-p">(</span><span class="y-s">"pump"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">NVS_READONLY</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">nvs</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-p">;</span><span class="y-w">                         </span><span class="y-c1">// первый запуск</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">nvs_get_u32</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"seconds"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">s_seconds</span><span class="y-p">);</span><span class="y-w">        </span><span class="y-c1">// Было: имя из 17 букв, а можно 15</span>
+
+<span class="y-w">    </span><span class="y-kt">size_t</span><span class="y-w"> </span><span class="y-n">size</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-w"> </span><span class="y-n">s_alarm</span><span class="y-p">;</span><span class="y-w">                   </span><span class="y-c1">// Было: 0, то есть «места нет»</span>
+<span class="y-w">    </span><span class="y-n">nvs_get_str</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"alarm"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">s_alarm</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">size</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">nvs_close</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">save</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">nvs_handle_t</span><span class="y-w"> </span><span class="y-n">nvs</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">nvs_open</span><span class="y-p">(</span><span class="y-s">"pump"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">NVS_READWRITE</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">nvs</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-c1">// Ответы проверяем: первая ошибка тогда нашлась бы сама</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK_WITHOUT_ABORT</span><span class="y-p">(</span><span class="y-n">nvs_set_u32</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"seconds"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">s_seconds</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK_WITHOUT_ABORT</span><span class="y-p">(</span><span class="y-n">nvs_set_str</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"alarm"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">s_alarm</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK_WITHOUT_ABORT</span><span class="y-p">(</span><span class="y-n">nvs_commit</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">nvs_close</span><span class="y-p">(</span><span class="y-n">nvs</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-c1">// Строка в журнал аварий</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">log_add</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">FILE</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">f</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">fopen</span><span class="y-p">(</span><span class="y-s">"/files/alarms.txt"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"a"</span><span class="y-p">);</span><span class="y-w">       </span><span class="y-c1">// Было: "w", а это «начать с нуля»</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">f</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">fprintf</span><span class="y-p">(</span><span class="y-n">f</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"%lu с: %s</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">s_seconds</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">s_alarm</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">fclose</span><span class="y-p">(</span><span class="y-n">f</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+<div class="code out"><div class="code-h"><span>Монитор: третье включение</span><button class="copy" type="button">Копировать</button></div><pre style="--n:4" tabindex="0"><code>Насос работал 6 с, последняя авария: overheat
+Журнал аварий:
+  3 с: overheat
+  6 с: overheat</code></pre></div>
+<p>Все <code>nvs_set_…</code> теперь под <code>ESP_ERROR_CHECK_WITHOUT_ABORT</code>. С ней первая ошибка нашлась бы сама: в журнале появилась бы строка с <code>ESP_ERR_NVS_KEY_TOO_LONG</code> и номером строки программы.</p></div></details>
+<h2 id="chastye-oshibki"><span id="b-s20"></span>Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#chastye-oshibki">#</a></h2>
+<p class="tcap"><b>Таблица 15.8.7.</b> Признак и причина</p>
+<div class="tw"><table><thead><tr><th>Что видите</th><th>В чём дело</th></tr></thead><tbody><tr><td><code class="cl">ESP_<wbr>ERR_<wbr>NVS_<wbr>NOT_<wbr>INITIALIZED</code></td><td>до <code class="cw">nvs_open</code> не вызвали <code class="cl">nvs_<wbr>flash_<wbr>init</code></td></tr><tr><td>Настройка не сохраняется, ошибок нет</td><td>ответ <code class="cw">nvs_set_…</code> не проверяют. Чаще всего имя длиннее 15 букв или папка открыта с <code class="cl">NVS_<wbr>READONLY</code></td></tr><tr><td>После обновления настройка снова заводская</td><td>сменили вид: писали <code class="cw">u8</code>, читаете <code class="cw">u32</code>. Для NVS это другая запись</td></tr><tr><td><code class="cl">ESP_<wbr>ERR_<wbr>NVS_<wbr>INVALID_<wbr>LENGTH</code></td><td>массив короче строки, или в <code class="cw">size</code> до вызова лежало не то</td></tr><tr><td>В эмуляторе всё забывается</td><td>запускаете без <code class="cl">--flash-file</code>, и flash каждый раз чистая</td></tr><tr><td>В эмуляторе работает старая программа</td><td>запускаете с <code class="cl">--flash-file</code>, а в этом файле прежняя прошивка. Один раз запустите без него</td></tr><tr><td><code class="cl">Partitions tables occupies 4.6MB … does not fit in configured flash size 4MB</code></td><td>разделы не помещаются во flash. Проверьте размеры в <code class="cl">partitions<wbr>.csv</code></td></tr><tr><td><code class="cl">Partition factory invalid: Offset 0x11000 is not aligned to 0x10000</code></td><td>адрес программы не кратен 64 КБ. Проще всего не писать адреса совсем</td></tr><tr><td><code class="cw">fopen</code> вернула <code class="cw">NULL</code></td><td>путь начинается не с <code class="cw">/files</code>, раздел не подключён или кончилось место</td></tr><tr><td>Журнал пуст после перезагрузки</td><td>забыли <code class="cw">fclose</code></td></tr><tr><td>Карта: <code class="cl">ESP_<wbr>ERR_<wbr>TIMEOUT</code></td><td>нет контакта, перепутаны DI и DO или модулю мало 3,3 В</td></tr></tbody></table></div>
+<h2 id="proverte-sebya"><span id="b-s21"></span>Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#proverte-sebya">#</a></h2>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Вопросы</p><div class="qz" data-q="m15/8-1" data-t="self" data-v="e13be4"><ol><li class="q">
+<code>nvs_get_u32</code> вернула <code>ESP_ERR_NVS_NOT_FOUND</code>. Что лежит в переменной, и всегда ли это беда?
+<details class="qa"><summary>Показать ответ</summary><div>То, что лежало до вызова. На первом запуске так и должно быть: записи ещё нет. Беда, если запись точно была: проверьте имя и вид.</div></details></li><li class="q">
+Насос пишет в NVS моточасы раз в секунду. Чем это кончится и как исправить?
+<details class="qa"><summary>Показать ответ</summary><div>Раздел в 24 КБ износится примерно за два с половиной года. Счёт ведут в оперативной памяти, а пишут раз в десять минут. При обрыве питания потеряется не больше десяти минут.</div></details></li><li class="q">
+Вы поменяли в программе заводскую температуру и прошили плату, а она держит прежнюю. Почему?
+<details class="qa"><summary>Показать ответ</summary><div>В NVS лежит старая запись, она главнее заводской. Нужна команда <code>erase</code> или <code>idf.py erase-flash</code>.</div></details></li><li class="q">
+В проекте с журналом добавили <code>littlefs_create_partition_image(storage ../files FLASH_IN_PROJECT)</code>. Что станет с журналом при следующей прошивке?
+<details class="qa"><summary>Показать ответ</summary><div>Пропадёт. Весь раздел <code>storage</code> запишется заново, и в нём будет только то, что лежит в папке <code>files</code> проекта.</div></details></li><li class="q">
+Объясните, почему файл с настройками пишут через <code>tmp.txt</code> и <code>rename</code>, а журнал – нет.
+<details class="qa"><summary>Показать ответ</summary><div>Чтобы переписать файл, <code>fopen</code> с буквой <code>w</code> сразу опустошает его. Обрыв до <code>fclose</code> – и настроек нет совсем. А журнал дописывают с <code>a</code>: прежние строки остаются на месте, пропасть может только последняя.</div></details></li></ol></div></aside>
+<h2 id="chto-zapomnit"><span id="b-s22"></span>Что запомнить<a aria-label="Ссылка на раздел" class="hl" href="#chto-zapomnit">#</a></h2>
+<ul><li>
+Оперативная память без питания пустеет, flash помнит. При запуске читаем из flash, при изменении пишем.
+</li><li>
+Числа и короткие строки – в NVS, журналы и страницы – в файлы.
+</li><li>
+Имена в NVS не длиннее 15 букв. Ответ каждой <code>nvs_set_…</code> проверяют.
+</li><li>
+Flash изнашивается: пишут, когда значение поменялось, а не по часам.
+</li><li>
+Прошивка не стирает настройки. Стирает <code>idf.py erase-flash</code>.
+</li><li>
+Файл переписывают через временный и <code>rename</code>.
+</li></ul>
+<aside class="co co-note"><p class="co-t">К сведению. Остановка</p><p>Работает: термостат помнит настройки, а журнал погоды переживает обрыв питания. Сохраните проект в git: <code>git add .</code>, затем <code>git commit -m "Журнал погоды в файле"</code>. Файл <code>settings.c</code> пригодится уже в следующем уроке: там в NVS лягут имя и пароль сети.</p>
+<p>В следующий раз начните с урока 15.9 <small class="soon-m">готовится</small>: плата войдёт в домашний Wi-Fi.</p></aside>
+<h2 id="spravochnik-funkcii-i-imena"><span id="b-s23"></span>Справочник: функции и имена<a aria-label="Ссылка на раздел" class="hl" href="#spravochnik-funkcii-i-imena">#</a></h2>
+<p>При первом чтении пропустите.</p>
+<p class="tcap"><b>Таблица 15.8.8.</b> NVS, <code>nvs_flash.h</code> и <code>nvs.h</code></p>
+<div class="tw"><table><thead><tr><th>Функция</th><th>Что делает</th></tr></thead><tbody><tr><td><code class="cl">nvs_<wbr>flash_<wbr>init</code>, <code class="cl">nvs_<wbr>flash_<wbr>erase</code></td><td>включить раздел <code class="cw">nvs</code>; стереть его целиком</td></tr><tr><td><code class="cl">nvs_<wbr>flash_<wbr>init_<wbr>partition<wbr>("имя")</code></td><td>включить другой раздел, если их несколько</td></tr><tr><td><code class="cw">nvs_open</code>, <code class="cw">nvs_close</code></td><td>открыть и закрыть папку</td></tr><tr><td><code class="cw">nvs_set_…</code>, <code class="cw">nvs_get_…</code>, <code class="cw">nvs_commit</code></td><td>записать, прочитать, завершить запись</td></tr><tr><td><code class="cl">nvs_<wbr>get_<wbr>str<wbr>(nvs, "имя", NULL, &amp;size)</code></td><td>узнать длину строки, ничего не читая</td></tr><tr><td><code class="cl">nvs_<wbr>erase_<wbr>key</code>, <code class="cl">nvs_<wbr>erase_<wbr>all</code></td><td>стереть одну запись; всё в своей папке</td></tr><tr><td><code class="cl">nvs_<wbr>entry_<wbr>find</code>, <code class="cl">nvs_<wbr>entry_<wbr>next</code>, <code class="cl">nvs_<wbr>entry_<wbr>info</code></td><td>перебрать записи</td></tr><tr><td><code class="cl">nvs_<wbr>get_<wbr>stats</code></td><td>сколько строк занято и свободно</td></tr></tbody></table></div>
+<p class="tcap"><b>Таблица 15.8.9.</b> Разделы и файлы</p>
+<div class="tw"><table><thead><tr><th>Функция</th><th>Что делает</th></tr></thead><tbody><tr><td><code class="cl">esp_<wbr>partition_<wbr>find</code>, <code class="cl">esp_<wbr>partition_<wbr>next</code>, <code class="cl">esp_<wbr>partition_<wbr>get</code></td><td>перебрать разделы</td></tr><tr><td><code class="cl">esp_<wbr>partition_<wbr>read</code>, <code class="cl">esp_<wbr>partition_<wbr>write</code>, <code class="cl">esp_<wbr>partition_<wbr>erase_<wbr>range</code></td><td>работать с разделом напрямую, без файлов. Стирать только по 4096 байт</td></tr><tr><td><code class="cl">esp_<wbr>vfs_<wbr>littlefs_<wbr>register</code>, <code class="cl">esp_<wbr>littlefs_<wbr>info</code></td><td>подключить раздел; сколько места занято</td></tr><tr><td><code class="cl">esp_<wbr>littlefs_<wbr>format<wbr>("storage")</code></td><td>разметить заново, всё сотрётся</td></tr><tr><td><code class="cw">fopen</code>, <code class="cw">fgets</code>, <code class="cw">fprintf</code>, <code class="cw">fread</code>, <code class="cw">fwrite</code>, <code class="cw">fclose</code></td><td>файлы, как в обычном C</td></tr><tr><td><code class="cw">stat</code>, <code class="cw">rename</code>, <code class="cw">unlink</code></td><td>размер, новое имя, удалить</td></tr><tr><td><code class="cw">opendir</code>, <code class="cw">readdir</code>, <code class="cw">closedir</code></td><td>что лежит в папке</td></tr></tbody></table></div>
+<p><strong>Заводские настройки партии приборов.</strong> У каждого прибора свой номер и свой пароль. Их не вписывают в программу, а кладут в раздел <code>nvs</code> готовым образом: программа <code>nvs_partition_gen.py</code> из ESP-IDF делает его из таблицы CSV.</p>
+<p><strong>Настройки не секретны.</strong> Любой, у кого плата в руках, прочитает flash по USB, и пароль от Wi-Fi тоже. Как её зашифровать, разберём в уроке 15.15 <small class="soon-m">готовится</small>.</p>
+<p><strong>Arduino.</strong> NVS там называется <code>Preferences</code>: <code>prefs.begin("thermostat")</code>, <code>prefs.putFloat("temp", 22.5)</code>, <code>prefs.getFloat("temp", 25)</code>. Файлы – библиотека <code>LittleFS</code>, а таблицу разделов выбирают в меню Tools, пункт Partition Scheme.</p>
+<aside aria-label="Дополнительно: видео по теме урока" class="yt"><p class="yt-h">Дополнительно: видео по теме урока. Если ролик на английском, включите в плеере субтитры, а в их настройках перевод на русский</p><ul><li><a href="https://www.youtube.com/watch?v=vfU7ADLjBgY&amp;t=494s" rel="noopener noreferrer" target="_blank" title="YouTube: Программирование МК ESP32. Урок 33. Энергонезависимое хранилище данных NVS">NVS: записать и прочитать</a><small>8:14–⁠29:02, 21 минута, на русском, канал narod stream</small><p>Числа и строки. В ролике ESP-IDF 2022 года и среда Espressif IDE. Названия функций могли измениться, сверяйте с уроком.</p></li><li><a href="https://www.youtube.com/watch?v=YepdmDxlobM&amp;t=503s" rel="noopener noreferrer" target="_blank" title="YouTube: Программирование МК ESP32. Урок 35. NVS. Запись и чтение через PC">NVS с командами из терминала</a><small>8:23–⁠19:07, 11 минут, на русском, канал narod stream</small><p>В ролике ESP-IDF 2022 года и среда Espressif IDE. Названия функций могли измениться, сверяйте с уроком.</p></li><li><a href="https://www.youtube.com/watch?v=WHlVRAnYafs&amp;t=403s" rel="noopener noreferrer" target="_blank" title="YouTube: Программирование МК ESP32. Урок 29. Файловая система SPIFFS">Как устроена файловая система SPIFFS</a><small>6:43–⁠16:44, 10 минут, на русском, канал narod stream</small><p>В ролике ESP-IDF 2022 года и среда Espressif IDE. Названия функций могли измениться, сверяйте с уроком.</p></li></ul><details><summary>Ещё 3 ролика</summary><ul><li><a href="https://www.youtube.com/watch?v=V9-cgXag4Ko&amp;t=93s" rel="noopener noreferrer" target="_blank" title="YouTube: ESP32 - FILESYSTEMS with ESP-IDF // How to use Files and Folders">Память ESP32 и файлы</a><small>1:33–⁠10:21, 9 минут, на английском, канал Yuri R</small><p>Flash, таблица разделов и файл внутри прошивки.</p></li><li><a href="https://www.youtube.com/watch?v=umhYPVetd5g" rel="noopener noreferrer" target="_blank" title="YouTube: How to Partition ESP32 Flash?| NVS, OTA, Data &amp; Partition Table Guide">Таблица разделов</a><small>весь ролик, 19 минут, на английском, канал Embedded Programmer</small><p>NVS, OTA, данные и файлы.</p></li><li><a href="https://www.youtube.com/watch?v=x5ew5GjKLlQ&amp;t=97s" rel="noopener noreferrer" target="_blank" title="YouTube: ESP32 Non Volatile Storage - FRAM, Flash &amp; EEPROM">Виды памяти и NVS</a><small>1:37–⁠16:48, 15 минут, на английском, канал DroneBot Workshop</small><p>В ролике среда Arduino.</p></li></ul></details></aside><h2 id="istochniki"><span id="b-s24"></span>Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
+<ul><li>
+<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/nvs_flash.html" rel="noopener noreferrer" target="_blank">ESP-IDF: NVS</a>
+</li><li>
+<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/partition-tables.html" rel="noopener noreferrer" target="_blank">ESP-IDF: таблица разделов</a>
+</li><li>
+<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/file-system-considerations.html" rel="noopener noreferrer" target="_blank">ESP-IDF: какую файловую систему выбрать</a>
+</li><li>
+<a href="https://github.com/littlefs-project/littlefs/blob/master/DESIGN.md" rel="noopener noreferrer" target="_blank">LittleFS: как она переживает обрыв питания</a>
+</li><li>
+<a href="https://components.espressif.com/components/joltwallet/littlefs" rel="noopener noreferrer" target="_blank">Библиотека esp_littlefs</a>
+</li><li>
+Урок <a href="../m15/1.html">15.1</a> – где лежат программа и данные, урок <a href="../m15/2.html">15.2</a> – таблица разделов в журнале загрузчика
+</li></ul><span hidden data-own="15.8-a 15.8-b 15.8-c"></span>
+<footer class="lf"><button type="button" class="done" data-done="m15/8.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m15/7.html"><small>Назад</small>FreeRTOS на двух ядрах</a><a class="next" href="../m15/project-1.html"><small>Дальше</small>Климатическая станция, этапы 1–⁠4: основа, датчик, реле, задачи</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#problema-morgnul-svet-i-vse-zabyto">Проблема: моргнул свет, и всё забыто</a></li><li class="l1"><a href="#reshenie-zapisat-vo-flash">Решение: записать во flash</a></li><li class="l1"><a href="#zapustite-gotovuyu-programmu">Запустите готовую программу</a></li><li class="l1"><a href="#chast-1-nastroyki">Часть 1. Настройки</a></li><li class="l2"><a href="#primer-1-schetchik-zapuskov">Пример 1. Счётчик запусков</a></li><li class="l2"><a href="#kak-ustroena-nvs">Как устроена NVS</a></li><li class="l2"><a href="#primer-2-nastroyki-komandami-razbiraem-15-8-settings">Пример 2. Настройки командами: разбираем 15.8_settings</a></li><li class="l2"><a href="#skolko-raz-mozhno-zapisat">Сколько раз можно записать</a></li><li class="l1"><a href="#chast-2-razdely">Часть 2. Разделы</a></li><li class="l2"><a href="#primer-3-karta-flash">Пример 3. Карта flash</a></li><li class="l2"><a href="#svoya-tablica-razdelov">Своя таблица разделов</a></li><li class="l2"><a href="#chto-stiraet-proshivka-a-chto-net">Что стирает прошивка, а что нет</a></li><li class="l1"><a href="#chast-3-fayly">Часть 3. Файлы</a></li><li class="l2"><a href="#primer-4-fayl-iz-proekta-i-fayl-kotoryy-pishet-plata">Пример 4. Файл из проекта и файл, который пишет плата</a></li><li class="l2"><a href="#kakuyu-faylovuyu-sistemu-vzyat">Какую файловую систему взять</a></li><li class="l2"><a href="#kak-perepisat-fayl-i-ne-poteryat-ego">Как переписать файл и не потерять его</a></li><li class="l2"><a href="#primer-5-registrator-pogody">Пример 5. Регистратор погоды</a></li><li class="l2"><a href="#karta-microsd">Карта microSD</a></li><li class="l1"><a href="#uprazhneniya">Упражнения</a></li><li class="l1"><a href="#chastye-oshibki">Частые ошибки</a></li><li class="l1"><a href="#proverte-sebya">Проверьте себя</a></li><li class="l1"><a href="#chto-zapomnit">Что запомнить</a></li><li class="l1"><a href="#spravochnik-funkcii-i-imena">Справочник: функции и имена</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?a2c6616e"></script>
+<script src="../assets/recall.js?a2c6616e"></script>
+<script src="../assets/nav.js?a2c6616e"></script>
+</body>
+</html>

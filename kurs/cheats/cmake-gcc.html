@@ -3,23 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CMake, Ninja и компилятор ARM · Шпаргалки · KURS</title>
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?7bdd9964">
-<link rel="stylesheet" href="../assets/web.css?7bdd9964">
+<title>CMake, Ninja и компилятор ARM · Шпаргалки · KURS</title><meta name="description" content="Собрать прошивку без IDE, узнать размер, прочитать ошибку сборки">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="CMake, Ninja и компилятор ARM · Шпаргалки"><meta property="og:description" content="Собрать прошивку без IDE, узнать размер, прочитать ошибку сборки"><meta property="og:url" content="https://antiplagiat.com.by/kurs/cheats/cmake-gcc.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg?a2c6616e" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?a2c6616e">
+<link rel="stylesheet" href="../assets/nav.css?a2c6616e">
+<link rel="stylesheet" href="../assets/web.css?a2c6616e">
 <link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
 </head>
 <body class="lesson cheats" data-root="../">
 <a class="skip" href="#main">К содержанию</a>
 <header class="top">
-<a class="logo" href="../index.html"><i></i>KURS</a>
-<nav aria-label="Разделы сайта"><a href="../index.html">Модули</a><a href="../road.html">Маршрут</a><a href="../levels.html">Уровни</a><a href="../cheats/index.html" aria-current="page">Шпаргалки</a><a data-home href="../../index.html">Проверка текста</a></nav>
-<button type="button" class="find" data-search><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<a class="logo" href="../index.html" aria-label="KURS, главная"><i></i>KURS</a>
+<a class="mb" href="../levels.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg><span class="mb-d">Уроки</span><span class="mb-p">Меню</span><svg class="mb-v" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></a>
+<nav aria-label="Разделы сайта"><a href="../road.html">Дорожная карта</a><a href="../projects.html">Проекты</a><a href="../cheats/index.html" aria-current="page">Шпаргалки</a><a href="../repeat.html">Повторение</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search aria-label="Поиск по курсу"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
 <button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
 </header>
-<div class="lay"><aside class="side" aria-label="Все шпаргалки"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Все шпаргалки</summary><div><a class="mod" href="index.html">Шпаргалки</a><p>Команды</p><ol><li><a href="git.html">Git и GitHub</a></li><li><a href="linux.html">Linux и bash</a></li><li><a href="docker.html">Docker</a></li><li><a href="windows-terminal.html">Терминал Windows</a></li><li><a href="ssh-putty.html">SSH, PuTTY и порт из Python</a></li><li><a href="gdb-flash.html">Прошивка и отладка из терминала</a></li><li><a href="cmake-gcc.html" aria-current="page">CMake, Ninja и компилятор ARM</a></li><li><a href="zephyr-west.html">Zephyr и west</a></li></ol><p>STM32</p><ol><li><a href="c-syntax.html">Язык C для микроконтроллера</a></li><li><a href="stm32-start.html">STM32: каркас программы</a></li><li><a href="stm32-gpio.html">STM32: светодиод и кнопка</a></li><li><a href="stm32-uart.html">STM32: UART и printf</a></li><li><a href="stm32-timers-pwm.html">STM32: таймеры и ШИМ</a></li><li><a href="stm32-adc-dac.html">STM32: АЦП и ЦАП</a></li><li><a href="stm32-i2c-spi.html">STM32: I2C и SPI</a></li><li><a href="stm32-system.html">STM32: сброс, сон, часы, настройки</a></li><li><a href="stm32-patterns.html">Готовые алгоритмы</a></li><li><a href="registers-bits.html">Регистры STM32</a></li><li><a href="stm32-boards.html">Три платы Nucleo</a></li><li><a href="cubemx.html">CubeMX и CubeIDE</a></li></ol><p>Модули</p><ol><li><a href="modules-sensors.html">Датчики</a></li><li><a href="modules-wifi-ble.html">Wi-Fi и Bluetooth</a></li><li><a href="modules-displays-motors.html">Экраны, лента, реле и моторы</a></li></ol><p>RTOS</p><ol><li><a href="freertos.html">FreeRTOS</a></li><li><a href="zephyr.html">Zephyr</a></li></ol><p>Связь</p><ol><li><a href="modbus.html">Modbus RTU</a></li><li><a href="buses.html">Какую шину выбрать</a></li></ol><p>Электроника</p><ol><li><a href="formulas.html">Формулы</a></li><li><a href="components-marking.html">Маркировка и корпуса</a></li><li><a href="measuring.html">Мультиметр и осциллограф</a></li><li><a href="soldering.html">Пайка</a></li></ol><p>Altium</p><ol><li><a href="altium.html">Altium Designer</a></li></ol><p>Если не работает</p><ol><li><a href="not-working.html">Не работает</a></li></ol></div></details></aside>
-<main id="main"><article class="cheat"><header class="lh"><div class="crumb"><a href="index.html">Шпаргалки</a><span>Команды</span><details class="rd"><summary aria-label="Размер букв и шрифт"><b>Аа</b></summary></details></div><h1>CMake, Ninja и компилятор ARM</h1><p class="lead">Собрать прошивку без IDE, узнать размер, прочитать ошибку сборки</p>
+<div class="lay"><aside class="side" aria-label="Все шпаргалки"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Все шпаргалки</summary><div><a class="mod" href="index.html">Шпаргалки</a><p>Команды</p><ol><li><a href="git.html">Git и GitHub</a></li><li><a href="linux.html">Linux и bash</a></li><li><a href="docker.html">Docker</a></li><li><a href="windows-terminal.html">Терминал Windows</a></li><li><a href="ssh-putty.html">SSH, PuTTY и порт из Python</a></li><li><a href="gdb-flash.html">Прошивка и отладка из терминала</a></li><li><a href="cmake-gcc.html" aria-current="page">CMake, Ninja и компилятор ARM</a></li><li><a href="zephyr-west.html">Zephyr и west</a></li><li><a href="python.html">Python для инженера</a></li></ol><p>STM32</p><ol><li><a href="c-syntax.html">Язык C для микроконтроллера</a></li><li><a href="stm32-start.html">STM32: каркас программы</a></li><li><a href="stm32-gpio.html">STM32: светодиод и кнопка</a></li><li><a href="stm32-uart.html">STM32: UART и printf</a></li><li><a href="stm32-timers-pwm.html">STM32: таймеры и ШИМ</a></li><li><a href="stm32-adc-dac.html">STM32: АЦП и ЦАП</a></li><li><a href="stm32-i2c-spi.html">STM32: I2C и SPI</a></li><li><a href="stm32-system.html">STM32: сброс, сон, часы, настройки</a></li><li><a href="stm32-patterns.html">Готовые алгоритмы</a></li><li><a href="registers-bits.html">Регистры STM32</a></li><li><a href="stm32-boards.html">Три платы Nucleo</a></li><li><a href="cubemx.html">CubeMX и CubeIDE</a></li></ol><p>Модули</p><ol><li><a href="modules-sensors.html">Датчики</a></li><li><a href="modules-wifi-ble.html">Wi-Fi и Bluetooth</a></li><li><a href="modules-displays-motors.html">Экраны, лента, реле и моторы</a></li><li><a href="modules-input.html">Клавиатура, пульт, RFID, индикаторы</a></li><li><a href="modules-data.html">Весы, термопара, GPS, радио, карта памяти</a></li></ol><p>ESP32</p><ol><li><a href="esp32-start.html">ESP32, основные блоки</a></li><li><a href="esp32-net.html">ESP32, Wi-Fi и сеть</a></li></ol><p>RTOS</p><ol><li><a href="freertos.html">FreeRTOS</a></li><li><a href="zephyr.html">Zephyr</a></li></ol><p>Связь</p><ol><li><a href="modbus.html">Modbus RTU</a></li><li><a href="buses.html">Какую шину выбрать</a></li><li><a href="can.html">CAN и CAN FD</a></li></ol><p>Электроника</p><ol><li><a href="formulas.html">Формулы</a></li><li><a href="components-marking.html">Маркировка и корпуса</a></li><li><a href="measuring.html">Мультиметр и осциллограф</a></li><li><a href="soldering.html">Пайка</a></li><li><a href="logic.html">Цифровая логика</a></li><li><a href="circuits.html">Теория цепей</a></li><li><a href="maths.html">Математика</a></li><li><a href="datasheet.html">Даташит и выбор микросхемы</a></li><li><a href="schematics.html">Готовые схемы</a></li></ol><p>Altium и KiCad</p><ol><li><a href="altium.html">Altium Designer</a></li><li><a href="kicad.html">KiCad</a></li></ol><p>Если не работает</p><ol><li><a href="not-working.html">Не работает</a></li></ol><p>Английский для инженера</p><ol><li><a href="../m14/shpargalka-na-pechat.html">Шпаргалка на печать</a></li><li><a href="../m14/gotovye-frazy.html">Готовые фразы</a></li><li><a href="../m14/sokrascheniya.html">Сокращения инженера</a></li><li><a href="../m14/slovar-ot-a-do-ya.html">Словарь от A до Я</a></li><li><a href="../m14/slovar-v-kartinkah.html">Словарь в картинках</a></li><li><a href="../m14/nadpisi-v-programmah-i-na-priborah.html">Надписи в программах, на приборах и упаковках</a></li></ol></div></details></aside>
+<main id="main"><article class="cheat"><header class="lh"><div class="crumb"><a href="index.html">Шпаргалки</a><span>Команды</span><details class="rd"><summary aria-label="Аа: размер букв и шрифт"><b>Аа</b></summary></details></div><h1>CMake, Ninja и компилятор ARM</h1><p class="lead">Собрать прошивку без IDE, узнать размер, прочитать ошибку сборки</p>
 <label class="flt"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" data-filter placeholder="Найти на этой странице" aria-label="Найти на этой странице"></label></header>
 <p class="none" hidden>На этой странице такого нет. Попробуйте <button type="button" data-search>поиск по всему курсу</button>.</p>
 <section class="sec" id="chasche-vsego"><h2>Чаще всего</h2>
@@ -34,35 +37,35 @@
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>cmake --list-presets</code></td>
+<td><code class="cl">cmake --list-presets</code></td>
 <td>Какие варианты сборки есть в проекте</td>
 </tr>
 <tr class="even">
-<td><code>cmake --preset Debug</code></td>
+<td><code class="cl">cmake --preset Debug</code></td>
 <td>Настроить проект из CubeMX (в CubeMX выбрано Toolchain: CMake)</td>
 </tr>
 <tr class="odd">
-<td><code>cmake --build --preset Debug</code></td>
+<td><code class="cl">cmake --build --preset Debug</code></td>
 <td>Собрать его</td>
 </tr>
 <tr class="even">
-<td><code>cmake -G Ninja -B build</code></td>
+<td><code class="cl">cmake -G Ninja -B build</code></td>
 <td>Настроить проект без presets</td>
 </tr>
 <tr class="odd">
-<td><code>cmake --build build</code></td>
+<td><code class="cl">cmake --build build</code></td>
 <td>Собрать</td>
 </tr>
 <tr class="even">
-<td><code>cmake --build build -v</code></td>
+<td><code class="cl">cmake --build build -v</code></td>
 <td>Собрать и показать полные команды компилятора</td>
 </tr>
 <tr class="odd">
-<td><code>cmake --build build --target clean</code></td>
+<td><code class="cl">cmake --build build --target clean</code></td>
 <td>Удалить результат сборки</td>
 </tr>
 <tr class="even">
-<td><code>cmake --build build --clean-first</code></td>
+<td><code class="cl">cmake --build build --clean-first</code></td>
 <td>Собрать заново</td>
 </tr>
 </tbody>
@@ -83,7 +86,7 @@
 <p class="f f-when"><b>Когда нужно:</b> проект создан не в CubeMX. Файл <code>arm-gcc.cmake</code>, настройки для F446RE.</p>
 
 
-<div class="code"><div class="code-h"><span>CMake</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-nb">set</span><span class="y-p">(</span><span class="y-s">CMAKE_SYSTEM_NAME</span><span class="y-w"> </span><span class="y-s">Generic</span><span class="y-p">)</span>
+<div class="code"><div class="code-h"><span>CMake</span><button class="copy" type="button">Копировать</button></div><pre style="--n:12" tabindex="0"><code><span class="y-nb">set</span><span class="y-p">(</span><span class="y-s">CMAKE_SYSTEM_NAME</span><span class="y-w"> </span><span class="y-s">Generic</span><span class="y-p">)</span>
 <span class="y-nb">set</span><span class="y-p">(</span><span class="y-s">CMAKE_SYSTEM_PROCESSOR</span><span class="y-w"> </span><span class="y-s">arm</span><span class="y-p">)</span>
 <span class="y-nb">set</span><span class="y-p">(</span><span class="y-s">CMAKE_C_COMPILER</span><span class="y-w"> </span><span class="y-s">arm-none-eabi-gcc</span><span class="y-p">)</span>
 <span class="y-nb">set</span><span class="y-p">(</span><span class="y-s">CMAKE_ASM_COMPILER</span><span class="y-w"> </span><span class="y-s">arm-none-eabi-gcc</span><span class="y-p">)</span>
@@ -108,18 +111,18 @@
 <tbody>
 <tr class="odd">
 <td>F446RE</td>
-<td><code>-mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard</code></td>
-<td><code>STM32F446xx</code></td>
+<td><code class="cl">-mcpu=<wbr>cortex-m4 -mthumb -mfpu=<wbr>fpv4-sp-d16 -mfloat-abi=<wbr>hard</code></td>
+<td><code class="cw">STM32F446xx</code></td>
 </tr>
 <tr class="even">
 <td>G071RB</td>
-<td><code>-mcpu=cortex-m0plus -mthumb</code></td>
-<td><code>STM32G071xx</code></td>
+<td><code class="cl">-mcpu=<wbr>cortex-m0plus -mthumb</code></td>
+<td><code class="cw">STM32G071xx</code></td>
 </tr>
 <tr class="odd">
 <td>H743ZI2</td>
-<td><code>-mcpu=cortex-m7 -mthumb -mfpu=fpv5-d16 -mfloat-abi=hard</code></td>
-<td><code>STM32H743xx</code></td>
+<td><code class="cl">-mcpu=<wbr>cortex-m7 -mthumb -mfpu=<wbr>fpv5-d16 -mfloat-abi=<wbr>hard</code></td>
+<td><code class="cw">STM32H743xx</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -129,7 +132,7 @@
 <section class="card" id="cmakelists-txt"><h3>CMakeLists.txt</h3>
 
 
-<div class="code"><div class="code-h"><span>CMake</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code><span class="y-nb">cmake_minimum_required</span><span class="y-p">(</span><span class="y-s">VERSION</span><span class="y-w"> </span><span class="y-s">3.22</span><span class="y-p">)</span>
+<div class="code"><div class="code-h"><span>CMake</span><button class="copy" type="button">Копировать</button></div><pre style="--n:25" tabindex="0"><code><span class="y-nb">cmake_minimum_required</span><span class="y-p">(</span><span class="y-s">VERSION</span><span class="y-w"> </span><span class="y-s">3.22</span><span class="y-p">)</span>
 <span class="y-nb">project</span><span class="y-p">(</span><span class="y-s">blink</span><span class="y-w"> </span><span class="y-s">C</span><span class="y-w"> </span><span class="y-s">ASM</span><span class="y-p">)</span>
 <span class="y-nb">set</span><span class="y-p">(</span><span class="y-s">CMAKE_C_STANDARD</span><span class="y-w"> </span><span class="y-s">11</span><span class="y-p">)</span>
 
@@ -159,7 +162,7 @@
 <p>Собрать:</p>
 
 
-<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>cmake<span class="y-w"> </span>-G<span class="y-w"> </span>Ninja<span class="y-w"> </span>-B<span class="y-w"> </span>build<span class="y-w"> </span>-DCMAKE_TOOLCHAIN_FILE<span class="y-o">=</span>arm-gcc.cmake<span class="y-w"> </span>-DCMAKE_BUILD_TYPE<span class="y-o">=</span>Debug
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code>cmake<span class="y-w"> </span>-G<span class="y-w"> </span>Ninja<span class="y-w"> </span>-B<span class="y-w"> </span>build<span class="y-w"> </span>-DCMAKE_TOOLCHAIN_FILE<span class="y-o">=</span>arm-gcc.cmake<span class="y-w"> </span>-DCMAKE_BUILD_TYPE<span class="y-o">=</span>Debug
 cmake<span class="y-w"> </span>--build<span class="y-w"> </span>build</code></pre></div>
 
 
@@ -179,35 +182,38 @@ cmake<span class="y-w"> </span>--build<span class="y-w"> </span>build</code></pr
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>arm-none-eabi-size fw.elf</code></td>
+<td><code class="cl">arm-none-eabi-size fw<wbr>.elf</code></td>
 <td>Сколько занято flash и ОЗУ</td>
 </tr>
 <tr class="even">
-<td><code>arm-none-eabi-nm --size-sort -S -t d fw.elf</code></td>
+<td><code class="cl">arm-none-eabi-nm --size-sort -S -t d fw<wbr>.elf</code></td>
 <td>Функции и переменные по размеру, самые большие внизу</td>
 </tr>
 <tr class="odd">
-<td><code>arm-none-eabi-objdump -d -S fw.elf</code></td>
+<td><code class="cl">arm-none-eabi-objdump -d -S fw<wbr>.elf</code></td>
 <td>Команды процессора рядом с кодом на C</td>
 </tr>
 <tr class="even">
-<td><code>arm-none-eabi-objdump -h fw.elf</code></td>
+<td><code class="cl">arm-none-eabi-objdump -h fw<wbr>.elf</code></td>
 <td>Разделы и их адреса</td>
 </tr>
 <tr class="odd">
-<td><code>arm-none-eabi-addr2line -f -e fw.elf 0x08001234</code></td>
+<td><code class="cl">arm-none-eabi-addr2line -f -e fw<wbr>.elf 0x08001234</code></td>
 <td>В какой строке кода этот адрес</td>
 </tr>
 <tr class="even">
-<td><code>arm-none-eabi-objcopy -O binary fw.elf fw.bin</code></td>
-<td>Сделать <code>.bin</code></td>
+<td><code class="cl">arm-none-eabi-objcopy -O binary fw<wbr>.elf fw<wbr>.bin</code></td>
+<td>Сделать <code class="cw">.bin</code></td>
 </tr>
 </tbody>
 </table></div>
 
 
-<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre tabindex="0"><code>flash = text + data
-ОЗУ   = data + bss  (плюс стек и куча)</code></pre></div>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code>flash = text + data
+ОЗУ   = data + bss</code></pre></div>
+
+
+<p>Запас под стек и кучу из файла <code>.ld</code> уже внутри bss. В проекте CubeMX это 512 байт под кучу и 1024 под стек, поэтому даже в пустом проекте bss больше полутора килобайт.</p>
 
 
 </section>
@@ -223,50 +229,50 @@ cmake<span class="y-w"> </span>--build<span class="y-w"> </span>build</code></pr
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>-Og</code></td>
+<td><code class="cw">-Og</code></td>
 <td>Для отладки</td>
 </tr>
 <tr class="even">
-<td><code>-O2</code></td>
+<td><code class="cw">-O2</code></td>
 <td>Быстрее</td>
 </tr>
 <tr class="odd">
-<td><code>-Os</code></td>
+<td><code class="cw">-Os</code></td>
 <td>Меньше</td>
 </tr>
 <tr class="even">
-<td><code>-g3</code></td>
+<td><code class="cw">-g3</code></td>
 <td>Данные для отладчика, на размер прошивки не влияют</td>
 </tr>
 <tr class="odd">
-<td><code>-Wall -Wextra</code></td>
+<td><code class="cl">-Wall -Wextra</code></td>
 <td>Включить предупреждения. Ставьте всегда</td>
 </tr>
 <tr class="even">
-<td><code>-Werror</code></td>
+<td><code class="cw">-Werror</code></td>
 <td>Считать предупреждения ошибками</td>
 </tr>
 <tr class="odd">
-<td><code>-ffunction-sections -fdata-sections</code> и <code>-Wl,--gc-sections</code></td>
+<td><code class="cl">-ffunction-sections -fdata-sections</code> и <code class="cl">-Wl,<wbr>--gc-sections</code></td>
 <td>Выбросить неиспользуемый код</td>
 </tr>
 <tr class="even">
-<td><code>-flto</code></td>
+<td><code class="cw">-flto</code></td>
 <td>Оптимизация всей программы сразу</td>
 </tr>
 <tr class="odd">
-<td><code>-u _printf_float</code></td>
-<td>Разрешить <code>%f</code> в printf, это несколько лишних килобайт</td>
+<td><code class="cl">-u _printf_<wbr>float</code></td>
+<td>Разрешить <code class="cw">%f</code> в printf. Прибавит 10-17 КБ на F446RE и H743ZI2, около 20 КБ на G071RB</td>
 </tr>
 <tr class="even">
-<td><code>--specs=nano.specs</code></td>
+<td><code class="cl">--specs=<wbr>nano<wbr>.specs</code></td>
 <td>Маленькая библиотека C</td>
 </tr>
 </tbody>
 </table></div>
 
 
-<p>Подробно: <a href="../m06/5.html">Сборка и память</a>, <a href="../m06/9.html">Скрипт компоновщика</a>, <a href="../m08/9.html">Уменьшаем код</a>.</p>
+<p>Подробно: <a href="../m06/5.html">Сборка и память</a>, <a href="../m06/9.html">Скрипт компоновщика</a>, <a href="../m08/9.html">Уменьшаем код</a>, <a href="../m08/10.html">Ускоряем код</a>, <a href="../m12/16.html">Тесты на компьютере</a>, <a href="../m12/17.html">Поиск ошибок в коде</a>.</p>
 
 
 </section>
@@ -282,40 +288,40 @@ cmake<span class="y-w"> </span>--build<span class="y-w"> </span>build</code></pr
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>undefined reference to 'foo'</code></td>
+<td><code class="cl">undefined reference to 'foo'</code></td>
 <td>Файл с функцией не добавлен в сборку, или ошибка в имени</td>
 </tr>
 <tr class="even">
-<td><code>undefined reference to 'HAL_ADC_Init'</code></td>
-<td>Модуль HAL выключен. В CubeMX включите периферию или раскомментируйте строку в <code>stm32f4xx_hal_conf.h</code></td>
+<td><code class="cl">undefined reference to 'HAL_<wbr>ADC_<wbr>Init'</code></td>
+<td>Модуль HAL выключен. В CubeMX включите периферию или раскомментируйте строку в <code class="cl">stm32f4xx_<wbr>hal_<wbr>conf<wbr>.h</code></td>
 </tr>
 <tr class="odd">
-<td><code>multiple definition of 'x'</code></td>
-<td>Переменная объявлена в <code>.h</code>. В <code>.h</code> пишут <code>extern</code>, саму переменную в одном <code>.c</code></td>
+<td><code class="cl">multiple definition of 'x'</code></td>
+<td>Переменная объявлена в <code class="cw">.h</code>. В <code class="cw">.h</code> пишут <code class="cw">extern</code>, саму переменную в одном <code class="cw">.c</code></td>
 </tr>
 <tr class="even">
-<td><code>implicit declaration of function</code></td>
-<td>Не подключён нужный <code>.h</code></td>
+<td><code class="cl">implicit declaration of function</code></td>
+<td>Не подключён нужный <code class="cw">.h</code></td>
 </tr>
 <tr class="odd">
-<td><code>No such file or directory</code> у <code>.h</code></td>
+<td><code class="cl">No such file or directory</code> у <code class="cw">.h</code></td>
 <td>Папка не добавлена в пути поиска</td>
 </tr>
 <tr class="even">
-<td><code>region 'FLASH' overflowed by N bytes</code></td>
+<td><code class="cl">region 'FLASH' overflowed by N bytes</code></td>
 <td>Программа не помещается</td>
 </tr>
 <tr class="odd">
-<td><code>region 'RAM' overflowed</code></td>
+<td><code class="cl">region 'RAM' overflowed</code></td>
 <td>Слишком большие массивы</td>
 </tr>
 <tr class="even">
-<td><code>uses VFP register arguments</code></td>
-<td>Файлы собраны с разными ключами <code>-mfloat-abi</code></td>
+<td><code class="cl">uses VFP register arguments</code></td>
+<td>Файлы собраны с разными ключами <code class="cw">-mfloat-abi</code></td>
 </tr>
 <tr class="odd">
-<td><code>The float formatting support is not enabled</code></td>
-<td>Нужен ключ <code>-u _printf_float</code></td>
+<td><code class="cl">The float formatting support is not enabled</code></td>
+<td>Нужен ключ <code class="cl">-u _printf_<wbr>float</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -329,6 +335,8 @@ cmake<span class="y-w"> </span>--build<span class="y-w"> </span>build</code></pr
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?7bdd9964"></script>
+<script src="../assets/site.js?a2c6616e"></script>
+<script src="../assets/recall.js?a2c6616e"></script>
+<script src="../assets/nav.js?a2c6616e"></script>
 </body>
 </html>

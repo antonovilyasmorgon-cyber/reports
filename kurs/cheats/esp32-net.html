@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32, Wi-Fi и сеть · Шпаргалки · KURS</title><meta name="description" content="Вход в Wi-Fi, время из интернета, HTTP, своя веб-страница, MQTT, обновление по воздуху, ESP-NOW">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="ESP32, Wi-Fi и сеть · Шпаргалки"><meta property="og:description" content="Вход в Wi-Fi, время из интернета, HTTP, своя веб-страница, MQTT, обновление по воздуху, ESP-NOW"><meta property="og:url" content="https://antiplagiat.com.by/kurs/cheats/esp32-net.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg?a2c6616e" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?a2c6616e">
+<link rel="stylesheet" href="../assets/nav.css?a2c6616e">
+<link rel="stylesheet" href="../assets/web.css?a2c6616e">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+</head>
+<body class="lesson cheats" data-root="../">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html" aria-label="KURS, главная"><i></i>KURS</a>
+<a class="mb" href="../levels.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg><span class="mb-d">Уроки</span><span class="mb-p">Меню</span><svg class="mb-v" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></a>
+<nav aria-label="Разделы сайта"><a href="../road.html">Дорожная карта</a><a href="../projects.html">Проекты</a><a href="../cheats/index.html" aria-current="page">Шпаргалки</a><a href="../repeat.html">Повторение</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search aria-label="Поиск по курсу"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
+</header>
+<div class="lay"><aside class="side" aria-label="Все шпаргалки"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Все шпаргалки</summary><div><a class="mod" href="index.html">Шпаргалки</a><p>Команды</p><ol><li><a href="git.html">Git и GitHub</a></li><li><a href="linux.html">Linux и bash</a></li><li><a href="docker.html">Docker</a></li><li><a href="windows-terminal.html">Терминал Windows</a></li><li><a href="ssh-putty.html">SSH, PuTTY и порт из Python</a></li><li><a href="gdb-flash.html">Прошивка и отладка из терминала</a></li><li><a href="cmake-gcc.html">CMake, Ninja и компилятор ARM</a></li><li><a href="zephyr-west.html">Zephyr и west</a></li><li><a href="python.html">Python для инженера</a></li></ol><p>STM32</p><ol><li><a href="c-syntax.html">Язык C для микроконтроллера</a></li><li><a href="stm32-start.html">STM32: каркас программы</a></li><li><a href="stm32-gpio.html">STM32: светодиод и кнопка</a></li><li><a href="stm32-uart.html">STM32: UART и printf</a></li><li><a href="stm32-timers-pwm.html">STM32: таймеры и ШИМ</a></li><li><a href="stm32-adc-dac.html">STM32: АЦП и ЦАП</a></li><li><a href="stm32-i2c-spi.html">STM32: I2C и SPI</a></li><li><a href="stm32-system.html">STM32: сброс, сон, часы, настройки</a></li><li><a href="stm32-patterns.html">Готовые алгоритмы</a></li><li><a href="registers-bits.html">Регистры STM32</a></li><li><a href="stm32-boards.html">Три платы Nucleo</a></li><li><a href="cubemx.html">CubeMX и CubeIDE</a></li></ol><p>Модули</p><ol><li><a href="modules-sensors.html">Датчики</a></li><li><a href="modules-wifi-ble.html">Wi-Fi и Bluetooth</a></li><li><a href="modules-displays-motors.html">Экраны, лента, реле и моторы</a></li><li><a href="modules-input.html">Клавиатура, пульт, RFID, индикаторы</a></li><li><a href="modules-data.html">Весы, термопара, GPS, радио, карта памяти</a></li></ol><p>ESP32</p><ol><li><a href="esp32-start.html">ESP32, основные блоки</a></li><li><a href="esp32-net.html" aria-current="page">ESP32, Wi-Fi и сеть</a></li></ol><p>RTOS</p><ol><li><a href="freertos.html">FreeRTOS</a></li><li><a href="zephyr.html">Zephyr</a></li></ol><p>Связь</p><ol><li><a href="modbus.html">Modbus RTU</a></li><li><a href="buses.html">Какую шину выбрать</a></li><li><a href="can.html">CAN и CAN FD</a></li></ol><p>Электроника</p><ol><li><a href="formulas.html">Формулы</a></li><li><a href="components-marking.html">Маркировка и корпуса</a></li><li><a href="measuring.html">Мультиметр и осциллограф</a></li><li><a href="soldering.html">Пайка</a></li><li><a href="logic.html">Цифровая логика</a></li><li><a href="circuits.html">Теория цепей</a></li><li><a href="maths.html">Математика</a></li><li><a href="datasheet.html">Даташит и выбор микросхемы</a></li><li><a href="schematics.html">Готовые схемы</a></li></ol><p>Altium и KiCad</p><ol><li><a href="altium.html">Altium Designer</a></li><li><a href="kicad.html">KiCad</a></li></ol><p>Если не работает</p><ol><li><a href="not-working.html">Не работает</a></li></ol><p>Английский для инженера</p><ol><li><a href="../m14/shpargalka-na-pechat.html">Шпаргалка на печать</a></li><li><a href="../m14/gotovye-frazy.html">Готовые фразы</a></li><li><a href="../m14/sokrascheniya.html">Сокращения инженера</a></li><li><a href="../m14/slovar-ot-a-do-ya.html">Словарь от A до Я</a></li><li><a href="../m14/slovar-v-kartinkah.html">Словарь в картинках</a></li><li><a href="../m14/nadpisi-v-programmah-i-na-priborah.html">Надписи в программах, на приборах и упаковках</a></li></ol></div></details></aside>
+<main id="main"><article class="cheat"><header class="lh"><div class="crumb"><a href="index.html">Шпаргалки</a><span>ESP32</span><details class="rd"><summary aria-label="Аа: размер букв и шрифт"><b>Аа</b></summary></details></div><h1>ESP32, Wi-Fi и сеть</h1><p class="lead">Вход в Wi-Fi, время из интернета, HTTP, своя веб-страница, MQTT, обновление по воздуху, ESP-NOW</p>
+<label class="flt"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" data-filter placeholder="Найти на этой странице" aria-label="Найти на этой странице"></label></header>
+<p class="none" hidden>На этой странице такого нет. Попробуйте <button type="button" data-search>поиск по всему курсу</button>.</p>
+<p class="f f-x"><b>Куда вставить:</b> блоки выше <code>app_main</code>, вызовы внутрь <code>app_main</code>. Каркас, <code>settings_start()</code> и <code>led_start()</code> на странице <a href="esp32-start.html">ESP32, основные блоки</a>.</p>
+
+
+<p class="f f-ok"><b>Проверено:</b> собрано в ESP-IDF 6.1.1. Время, запросы, веб-страница, MQTT и обновление работали в эмуляторе QEMU с проводной сетью, серверы стояли на том же компьютере. Радио в эмуляторе нет, поэтому вход в Wi-Fi, имя <code>.local</code>, своя точка доступа и ESP-NOW только собраны. На настоящей плате не проверялось.</p>
+
+
+<section class="sec" id="wi-fi"><h2>Wi-Fi</h2>
+
+
+</section>
+<section class="card" id="voyti-v-domashnyuyu-set"><h3>Войти в домашнюю сеть</h3>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:4" tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"freertos/event_groups.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_event.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_netif.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_wifi.h"</span></code></pre></div>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:42" tabindex="0"><code><span class="y-cp">#define WIFI_SSID  "имя сети"</span>
+<span class="y-cp">#define WIFI_PASS  "пароль"</span>
+<span class="y-cp">#define NET_UP     BIT0</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-n">EventGroupHandle_t</span><span class="y-w"> </span><span class="y-n">net</span><span class="y-p">;</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">on_net</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">arg</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">esp_event_base_t</span><span class="y-w"> </span><span class="y-n">base</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">int32_t</span><span class="y-w"> </span><span class="y-n">id</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">data</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">base</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">IP_EVENT</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">ip_event_got_ip_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">ip</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">data</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-s">"wifi"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"мой адрес "</span><span class="y-w"> </span><span class="y-n">IPSTR</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">IP2STR</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">ip</span><span class="y-o">-&gt;</span><span class="y-n">ip_info</span><span class="y-p">.</span><span class="y-n">ip</span><span class="y-p">));</span>
+<span class="y-w">        </span><span class="y-n">xEventGroupSetBits</span><span class="y-p">(</span><span class="y-n">net</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">NET_UP</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">id</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">WIFI_EVENT_STA_START</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">esp_wifi_connect</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">id</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">WIFI_EVENT_STA_DISCONNECTED</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">wifi_event_sta_disconnected_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">d</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">data</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-n">ESP_LOGW</span><span class="y-p">(</span><span class="y-s">"wifi"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"нет связи, причина %d, пробую снова"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">d</span><span class="y-o">-&gt;</span><span class="y-n">reason</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">xEventGroupClearBits</span><span class="y-p">(</span><span class="y-n">net</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">NET_UP</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">esp_wifi_connect</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">wifi_start</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-w">                   </span><span class="y-c1">// сначала settings_start(): Wi-Fi нужна память NVS</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">net</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">xEventGroupCreate</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_netif_init</span><span class="y-p">());</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_event_loop_create_default</span><span class="y-p">());</span>
+<span class="y-w">    </span><span class="y-n">esp_netif_create_default_wifi_sta</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">wifi_init_config_t</span><span class="y-w"> </span><span class="y-n">init</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">WIFI_INIT_CONFIG_DEFAULT</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_wifi_init</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">init</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_event_handler_register</span><span class="y-p">(</span><span class="y-n">WIFI_EVENT</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">ESP_EVENT_ANY_ID</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">on_net</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_event_handler_register</span><span class="y-p">(</span><span class="y-n">IP_EVENT</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">IP_EVENT_STA_GOT_IP</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">on_net</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">wifi_config_t</span><span class="y-w"> </span><span class="y-n">cfg</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">sta</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">ssid</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">WIFI_SSID</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">password</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">WIFI_PASS</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_wifi_set_mode</span><span class="y-p">(</span><span class="y-n">WIFI_MODE_STA</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_wifi_set_config</span><span class="y-p">(</span><span class="y-n">WIFI_IF_STA</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">cfg</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_wifi_start</span><span class="y-p">());</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">bool</span><span class="y-w"> </span><span class="y-nf">wifi_wait</span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">ms</span><span class="y-p">)</span><span class="y-w">                  </span><span class="y-c1">// true: сеть есть</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">xEventGroupWaitBits</span><span class="y-p">(</span><span class="y-n">net</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">NET_UP</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">pdFALSE</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">pdTRUE</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-n">ms</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">NET_UP</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code><span class="y-n">settings_start</span><span class="y-p">();</span><span class="y-w">                       </span><span class="y-c1">// в app_main, до Wi-Fi</span>
+<span class="y-n">wifi_start</span><span class="y-p">();</span>
+<span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-o">!</span><span class="y-n">wifi_wait</span><span class="y-p">(</span><span class="y-mi">15000</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-n">ESP_LOGW</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"сети пока нет, работаем без неё"</span><span class="y-p">);</span></code></pre></div>
+
+
+<p>Если связь пропала, блок подключается снова сам. Перед запросом в сеть проверьте <code>wifi_wait(0)</code>.</p>
+
+
+<p>Обычный ESP32 видит только сети 2,4 ГГц.</p>
+
+
+<p class="f f-warn"><b>Осторожно:</b> пароль не должен попасть в Git. Перенесите обе строки <code>#define</code> в файл <code>wifi_secret.h</code> и добавьте его имя в <code>.gitignore</code>.</p>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Причина в журнале</th>
+<th>Что проверить</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>201</td>
+<td>Сеть не найдена: ошибка в имени, сеть 5 ГГц, далеко от роутера, забыт пароль в программе</td>
+</tr>
+<tr class="even">
+<td class="nw">15, 204</td>
+<td>Почти всегда неверный пароль</td>
+</tr>
+<tr class="odd">
+<td>202</td>
+<td>Роутер отказал: другой тип защиты, запрет в роутере, реже неверный пароль</td>
+</tr>
+<tr class="even">
+<td>200</td>
+<td>Сигнал пропал: слабый приём или плохое питание</td>
+</tr>
+</tbody>
+</table></div>
+
+
+<p>Что такое адрес, порт и роутер: <a href="../m12/37.html">Сети простыми словами</a>.</p>
+
+
+</section>
+<section class="card" id="vse-vmeste-datchik-stranica-mqtt"><h3>Всё вместе: датчик, страница, MQTT</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> понять порядок запуска. Блоки взяты с этой страницы, со страницы основных блоков и из <a href="modules-sensors.html">Датчиков</a>. Этот пример занимает 960 КБ. Если добавите <code>https</code>, сначала сделайте «Подготовить память» ниже.</p>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:23" tabindex="0"><code><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">float</span><span class="y-w"> </span><span class="y-n">temperature</span><span class="y-p">;</span><span class="y-w">             </span><span class="y-c1">// выше блоков: её читают страница и MQTT</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">app_main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">settings_start</span><span class="y-p">();</span><span class="y-w">                   </span><span class="y-c1">// память настроек нужна Wi-Fi</span>
+<span class="y-w">    </span><span class="y-n">led_start</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">i2c_start</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-kt">bool</span><span class="y-w"> </span><span class="y-n">sensor</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">Bme_Init</span><span class="y-p">();</span><span class="y-w">           </span><span class="y-c1">// блок BME280 со страницы «Датчики»</span>
+<span class="y-w">    </span><span class="y-n">wifi_start</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-o">!</span><span class="y-n">wifi_wait</span><span class="y-p">(</span><span class="y-mi">10000</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-n">ESP_LOGW</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"жду сеть"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">clock_start</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">web_start</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">mqtt_start</span><span class="y-p">(</span><span class="y-s">"mqtt://192.168.1.10"</span><span class="y-p">);</span><span class="y-w">  </span><span class="y-c1">// адрес вашего брокера</span>
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-nb">true</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-kt">float</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">h</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">p</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">sensor</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-n">Bme_Read</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">t</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">h</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">p</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">temperature</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-p">;</span>
+<span class="y-w">            </span><span class="y-n">mqtt_send</span><span class="y-p">(</span><span class="y-s">"home/temp"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-p">);</span>
+<span class="y-w">            </span><span class="y-n">mqtt_send</span><span class="y-p">(</span><span class="y-s">"home/hum"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">h</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-mi">10000</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+
+
+<p>Целый прибор по шагам: <a href="../m15/project-1.html">Климатическая станция, часть 1</a>, <a href="../m15/project-2.html">часть 2</a>, <a href="../m15/project-3.html">часть 3</a>, <a href="../m15/project-4.html">часть 4</a>.</p>
+
+
+</section>
+<section class="card" id="otkryvat-platu-po-imeni-a-ne-po-adresu"><h3>Открывать плату по имени, а не по адресу</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> роутер каждый раз даёт плате новый адрес. Подготовка: <code>idf.py add-dependency "espressif/mdns"</code>, подключите <code>mdns.h</code>.</p>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:5" tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">name_start</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">name</span><span class="y-p">)</span><span class="y-w">       </span><span class="y-c1">// плата откроется по адресу http://имя.local</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">mdns_init</span><span class="y-p">());</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">mdns_hostname_set</span><span class="y-p">(</span><span class="y-n">name</span><span class="y-p">));</span>
+<span class="y-p">}</span></code></pre></div>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code><span class="y-n">name_start</span><span class="y-p">(</span><span class="y-s">"pribor"</span><span class="y-p">);</span><span class="y-w">                   </span><span class="y-o">//</span><span class="y-w"> </span><span class="y-n">после</span><span class="y-w"> </span><span class="y-n">wifi_wait</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-n">http</span><span class="y-o">://</span><span class="y-n">pribor</span><span class="y-p">.</span><span class="y-n">local</span></code></pre></div>
+
+
+</section>
+<section class="card" id="svoya-tochka-dostupa"><h3>Своя точка доступа</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> роутера рядом нет, а с телефона зайти на плату надо.</p>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:15" tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">ap_start</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-w">                     </span><span class="y-c1">// страница откроется по адресу 192.168.4.1</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_netif_init</span><span class="y-p">());</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_event_loop_create_default</span><span class="y-p">());</span>
+<span class="y-w">    </span><span class="y-n">esp_netif_create_default_wifi_ap</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">wifi_init_config_t</span><span class="y-w"> </span><span class="y-n">init</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">WIFI_INIT_CONFIG_DEFAULT</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_wifi_init</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">init</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">wifi_config_t</span><span class="y-w"> </span><span class="y-n">cfg</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">ap</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">ssid</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"Pribor"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">password</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"12345678"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">channel</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">,</span>
+<span class="y-w">                </span><span class="y-p">.</span><span class="y-n">max_connection</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">4</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">authmode</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">WIFI_AUTH_WPA2_PSK</span><span class="y-w"> </span><span class="y-p">},</span>
+<span class="y-w">    </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_wifi_set_mode</span><span class="y-p">(</span><span class="y-n">WIFI_MODE_AP</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_wifi_set_config</span><span class="y-p">(</span><span class="y-n">WIFI_IF_AP</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">cfg</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_wifi_start</span><span class="y-p">());</span>
+<span class="y-p">}</span></code></pre></div>
+
+
+<p>Вызывайте вместо <code>wifi_start()</code>, не вместе. Пароль не короче 8 знаков.</p>
+
+
+</section>
+<section class="sec" id="internet"><h2>Интернет</h2>
+
+
+</section>
+<section class="card" id="tochnoe-vremya"><h3>Точное время</h3>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;time.h&gt;</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_netif_sntp.h"</span></code></pre></div>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:16" tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">clock_start</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-w">                  </span><span class="y-c1">// после подключения к сети</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">esp_sntp_config_t</span><span class="y-w"> </span><span class="y-n">cfg</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">ESP_NETIF_SNTP_DEFAULT_CONFIG</span><span class="y-p">(</span><span class="y-s">"pool.ntp.org"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_netif_sntp_init</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">cfg</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">setenv</span><span class="y-p">(</span><span class="y-s">"TZ"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"CET-1CEST,M3.5.0,M10.5.0/3"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">);</span><span class="y-w">      </span><span class="y-c1">// ваш часовой пояс</span>
+<span class="y-w">    </span><span class="y-n">tzset</span><span class="y-p">();</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">bool</span><span class="y-w"> </span><span class="y-nf">clock_text</span><span class="y-p">(</span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">s</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">size_t</span><span class="y-w"> </span><span class="y-n">size</span><span class="y-p">)</span><span class="y-w">   </span><span class="y-c1">// false: время ещё не получено</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">time_t</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">time</span><span class="y-p">(</span><span class="y-nb">NULL</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-nc">tm</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">localtime_r</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">now</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">t</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">strftime</span><span class="y-p">(</span><span class="y-n">s</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">size</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"%d.%m.%Y %H:%M:%S"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">t</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-p">.</span><span class="y-n">tm_year</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-mi">120</span><span class="y-p">;</span><span class="y-w">             </span><span class="y-c1">// после 2020 года</span>
+<span class="y-p">}</span></code></pre></div>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code><span class="y-kt">char</span><span class="y-w"> </span><span class="y-n">s</span><span class="y-p">[</span><span class="y-mi">32</span><span class="y-p">];</span>
+<span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">clock_text</span><span class="y-p">(</span><span class="y-n">s</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">s</span><span class="y-p">)))</span><span class="y-w"> </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"%s</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">s</span><span class="y-p">);</span><span class="y-w">        </span><span class="y-o">//</span><span class="y-w"> </span><span class="y-n">через</span><span class="y-w"> </span><span class="y-n">пару</span><span class="y-w"> </span><span class="y-n">секунд</span><span class="y-w"> </span><span class="y-n">после</span><span class="y-w"> </span><span class="y-n">clock_start</span></code></pre></div>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Где</th>
+<th>Строка пояса</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Берлин, Варшава, Прага</td>
+<td><code class="cl">CET-1CEST,<wbr>M3.5.0,<wbr>M10.5.0/<wbr>3</code></td>
+</tr>
+<tr class="even">
+<td>Киев</td>
+<td><code class="cl">EET-2EEST,<wbr>M3.5.0/<wbr>3,<wbr>M10.5.0/<wbr>4</code></td>
+</tr>
+<tr class="odd">
+<td>Москва</td>
+<td><code class="cw">MSK-3</code></td>
+</tr>
+<tr class="even">
+<td>Минск</td>
+<td><code class="cw">&lt;+03&gt;-3</code></td>
+</tr>
+<tr class="odd">
+<td>Алматы, Ташкент</td>
+<td><code class="cw">&lt;+05&gt;-5</code></td>
+</tr>
+<tr class="even">
+<td>Тбилиси</td>
+<td><code class="cw">&lt;+04&gt;-4</code></td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section>
+<section class="card" id="skachat-stranicu-ili-otvet-servera"><h3>Скачать страницу или ответ сервера</h3>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;string.h&gt;</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_crt_bundle.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_http_client.h"</span></code></pre></div>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:21" tabindex="0"><code><span class="y-c1">// Скачать текст. Вернёт код ответа, 200 это хорошо, или -1, если связи нет</span>
+<span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">http_get</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">url</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">buf</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">size_t</span><span class="y-w"> </span><span class="y-n">size</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">esp_http_client_config_t</span><span class="y-w"> </span><span class="y-n">cfg</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">url</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">url</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">timeout_ms</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">10000</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">crt_bundle_attach</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">esp_crt_bundle_attach</span><span class="y-p">,</span><span class="y-w">     </span><span class="y-c1">// проверка сайта для https</span>
+<span class="y-w">    </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-n">esp_http_client_handle_t</span><span class="y-w"> </span><span class="y-n">c</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">esp_http_client_init</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">cfg</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">code</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">-1</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">buf</span><span class="y-p">[</span><span class="y-mi">0</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">c</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-n">esp_http_client_open</span><span class="y-p">(</span><span class="y-n">c</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-n">esp_http_client_fetch_headers</span><span class="y-p">(</span><span class="y-n">c</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">n</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">esp_http_client_read_response</span><span class="y-p">(</span><span class="y-n">c</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">buf</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">size</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">n</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">buf</span><span class="y-p">[</span><span class="y-n">n</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">            </span><span class="y-n">code</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">esp_http_client_get_status_code</span><span class="y-p">(</span><span class="y-n">c</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">esp_http_client_cleanup</span><span class="y-p">(</span><span class="y-n">c</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">code</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-n">page</span><span class="y-p">[</span><span class="y-mi">2048</span><span class="y-p">];</span>
+<span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">code</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">http_get</span><span class="y-p">(</span><span class="y-s">"https://example.com/"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">page</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">page</span><span class="y-p">));</span>
+<span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"код %d, байт %u</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">code</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-p">)</span><span class="y-n">strlen</span><span class="y-p">(</span><span class="y-n">page</span><span class="y-p">));</span></code></pre></div>
+
+
+<p>Ответ длиннее массива обрежется. Код 301 или 302: сервер перенёс страницу, чаще всего нужен <code>https</code> вместо <code>http</code>.</p>
+
+
+</section>
+<section class="card" id="dostat-chislo-iz-json"><h3>Достать число из JSON</h3>
+
+
+<p>Подготовка: <code>idf.py add-dependency "espressif/cjson"</code>, подключите <code>cJSON.h</code>. Здесь <code>text</code> это ответ сервера, например массив <code>page</code> из прошлого блока.</p>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:5" tabindex="0"><code><span class="y-n">cJSON</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">root</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">cJSON_Parse</span><span class="y-p">(</span><span class="y-n">text</span><span class="y-p">);</span><span class="y-w">        </span><span class="y-c1">// {"main":{"temp":21.5}}</span>
+<span class="y-n">cJSON</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">temp</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">cJSON_GetObjectItem</span><span class="y-p">(</span><span class="y-n">cJSON_GetObjectItem</span><span class="y-p">(</span><span class="y-n">root</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"main"</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-s">"temp"</span><span class="y-p">);</span>
+<span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">cJSON_IsNumber</span><span class="y-p">(</span><span class="y-n">temp</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"%.1f</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">temp</span><span class="y-o">-&gt;</span><span class="y-n">valuedouble</span><span class="y-p">);</span>
+<span class="y-k">else</span><span class="y-w"> </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"в ответе нет main.temp</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-n">cJSON_Delete</span><span class="y-p">(</span><span class="y-n">root</span><span class="y-p">);</span><span class="y-w">                     </span><span class="y-o">//</span><span class="y-w"> </span><span class="y-n">вернуть</span><span class="y-w"> </span><span class="y-n">память</span></code></pre></div>
+
+
+</section>
+<section class="card" id="otpravit-dannye-na-server"><h3>Отправить данные на сервер</h3>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:15" tabindex="0"><code><span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">http_post</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">url</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">json</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">esp_http_client_config_t</span><span class="y-w"> </span><span class="y-n">cfg</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">url</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">url</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">method</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">HTTP_METHOD_POST</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">timeout_ms</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">10000</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">crt_bundle_attach</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">esp_crt_bundle_attach</span><span class="y-p">,</span>
+<span class="y-w">    </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-n">esp_http_client_handle_t</span><span class="y-w"> </span><span class="y-n">c</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">esp_http_client_init</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">cfg</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">esp_http_client_set_header</span><span class="y-p">(</span><span class="y-n">c</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Content-Type"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"application/json"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">esp_http_client_set_post_field</span><span class="y-p">(</span><span class="y-n">c</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">json</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">strlen</span><span class="y-p">(</span><span class="y-n">json</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">code</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">esp_http_client_perform</span><span class="y-p">(</span><span class="y-n">c</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-w"> </span><span class="y-o">?</span><span class="y-w"> </span><span class="y-n">esp_http_client_get_status_code</span><span class="y-p">(</span><span class="y-n">c</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-mi">-1</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">esp_http_client_cleanup</span><span class="y-p">(</span><span class="y-n">c</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">code</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code><span class="y-kt">char</span><span class="y-w"> </span><span class="y-n">body</span><span class="y-p">[</span><span class="y-mi">64</span><span class="y-p">];</span>
+<span class="y-n">snprintf</span><span class="y-p">(</span><span class="y-n">body</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">body</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-s">"{</span><span class="y-se">\"</span><span class="y-s">temp</span><span class="y-se">\"</span><span class="y-s">:%.1f}"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">temperature</span><span class="y-p">);</span>
+<span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">code</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">http_post</span><span class="y-p">(</span><span class="y-s">"http://192.168.1.10:8000/data"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">body</span><span class="y-p">);</span><span class="y-w">     </span><span class="y-o">//</span><span class="y-w"> </span><span class="y-mi">200</span><span class="y-w"> </span><span class="y-n">или</span><span class="y-w"> </span><span class="y-mi">201</span><span class="y-o">:</span><span class="y-w"> </span><span class="y-n">принято</span></code></pre></div>
+
+
+</section>
+<section class="card" id="veb-stranica-na-plate"><h3>Веб-страница на плате</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> посмотреть датчик и включить реле с телефона. Подключите <code>esp_http_server.h</code>. <code>temperature</code> это ваша переменная.</p>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:30" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">page_get</span><span class="y-p">(</span><span class="y-n">httpd_req_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">r</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-n">s</span><span class="y-p">[</span><span class="y-mi">300</span><span class="y-p">];</span>
+<span class="y-w">    </span><span class="y-n">snprintf</span><span class="y-p">(</span><span class="y-n">s</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">s</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-s">"&lt;meta name=viewport content='width=device-width'&gt;&lt;h1&gt;%.1f °C&lt;/h1&gt;"</span>
+<span class="y-w">             </span><span class="y-s">"&lt;a href='/led?on=1'&gt;Включить&lt;/a&gt; &lt;a href='/led?on=0'&gt;Выключить&lt;/a&gt;"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">temperature</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">httpd_resp_set_type</span><span class="y-p">(</span><span class="y-n">r</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"text/html; charset=utf-8"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">httpd_resp_sendstr</span><span class="y-p">(</span><span class="y-n">r</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">s</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">led_get</span><span class="y-p">(</span><span class="y-n">httpd_req_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">r</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-n">q</span><span class="y-p">[</span><span class="y-mi">32</span><span class="y-p">],</span><span class="y-w"> </span><span class="y-n">v</span><span class="y-p">[</span><span class="y-mi">4</span><span class="y-p">];</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">httpd_req_get_url_query_str</span><span class="y-p">(</span><span class="y-n">r</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">q</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">q</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span>
+<span class="y-w">        </span><span class="y-n">httpd_query_key_value</span><span class="y-p">(</span><span class="y-n">q</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"on"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">v</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">v</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span>
+<span class="y-w">        </span><span class="y-n">gpio_set_level</span><span class="y-p">(</span><span class="y-n">LED_GPIO</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">v</span><span class="y-p">[</span><span class="y-mi">0</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-sc">'1'</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">httpd_resp_set_status</span><span class="y-p">(</span><span class="y-n">r</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"303 See Other"</span><span class="y-p">);</span><span class="y-w">          </span><span class="y-c1">// вернуть на главную</span>
+<span class="y-w">    </span><span class="y-n">httpd_resp_set_hdr</span><span class="y-p">(</span><span class="y-n">r</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Location"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"/"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">httpd_resp_send</span><span class="y-p">(</span><span class="y-n">r</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">web_start</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">httpd_handle_t</span><span class="y-w"> </span><span class="y-n">srv</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">httpd_config_t</span><span class="y-w"> </span><span class="y-n">cfg</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">HTTPD_DEFAULT_CONFIG</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">httpd_uri_t</span><span class="y-w"> </span><span class="y-n">page</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">uri</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"/"</span><span class="y-p">,</span><span class="y-w">    </span><span class="y-p">.</span><span class="y-n">method</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">HTTP_GET</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">handler</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">page_get</span><span class="y-w"> </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">httpd_uri_t</span><span class="y-w"> </span><span class="y-n">led</span><span class="y-w">  </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">uri</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"/led"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">method</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">HTTP_GET</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">handler</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">led_get</span><span class="y-w"> </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">httpd_start</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">srv</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">cfg</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">httpd_register_uri_handler</span><span class="y-p">(</span><span class="y-n">srv</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">page</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">httpd_register_uri_handler</span><span class="y-p">(</span><span class="y-n">srv</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">led</span><span class="y-p">));</span>
+<span class="y-p">}</span></code></pre></div>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code><span class="y-n">web_start</span><span class="y-p">();</span><span class="y-w">                            </span><span class="y-o">//</span><span class="y-w"> </span><span class="y-n">после</span><span class="y-w"> </span><span class="y-n">wifi_wait</span><span class="y-w"> </span><span class="y-n">или</span><span class="y-w"> </span><span class="y-n">ap_start</span></code></pre></div>
+
+
+<p>Откройте в браузере адрес, который плата напечатала в строке «мой адрес». Телефон должен быть в той же сети.</p>
+
+
+<p class="f f-warn"><b>Осторожно:</b> страницу откроет любой человек из вашей сети. Не открывайте плату в интернет через настройки роутера.</p>
+
+
+</section>
+<section class="card" id="mqtt"><h3>MQTT</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> Home Assistant, Node-RED, несколько плат и один сервер. Подготовка: <code>idf.py add-dependency "espressif/mqtt"</code>, подключите <code>mqtt_client.h</code>. Брокер на своём компьютере: <a href="docker.html">Docker</a>.</p>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:28" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-n">esp_mqtt_client_handle_t</span><span class="y-w"> </span><span class="y-n">mqtt</span><span class="y-p">;</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">on_mqtt</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">arg</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">esp_event_base_t</span><span class="y-w"> </span><span class="y-n">base</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">int32_t</span><span class="y-w"> </span><span class="y-n">id</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">data</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">esp_mqtt_event_handle_t</span><span class="y-w"> </span><span class="y-n">e</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">data</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">id</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">MQTT_EVENT_CONNECTED</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">esp_mqtt_client_subscribe</span><span class="y-p">(</span><span class="y-n">mqtt</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"home/led"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">id</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">MQTT_EVENT_DATA</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w">         </span><span class="y-c1">// topic и data без нуля на конце</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">e</span><span class="y-o">-&gt;</span><span class="y-n">topic_len</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">8</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-n">strncmp</span><span class="y-p">(</span><span class="y-n">e</span><span class="y-o">-&gt;</span><span class="y-n">topic</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"home/led"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">8</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span>
+<span class="y-w">            </span><span class="y-n">gpio_set_level</span><span class="y-p">(</span><span class="y-n">LED_GPIO</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">e</span><span class="y-o">-&gt;</span><span class="y-n">data_len</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-n">e</span><span class="y-o">-&gt;</span><span class="y-n">data</span><span class="y-p">[</span><span class="y-mi">0</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-sc">'1'</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"%.*s = %.*s</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">e</span><span class="y-o">-&gt;</span><span class="y-n">topic_len</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">e</span><span class="y-o">-&gt;</span><span class="y-n">topic</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">e</span><span class="y-o">-&gt;</span><span class="y-n">data_len</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">e</span><span class="y-o">-&gt;</span><span class="y-n">data</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">mqtt_start</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">uri</span><span class="y-p">)</span><span class="y-w">        </span><span class="y-c1">// "mqtt://192.168.1.10"</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">esp_mqtt_client_config_t</span><span class="y-w"> </span><span class="y-n">cfg</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">broker</span><span class="y-p">.</span><span class="y-n">address</span><span class="y-p">.</span><span class="y-n">uri</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">uri</span><span class="y-w"> </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-n">mqtt</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">esp_mqtt_client_init</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">cfg</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">esp_mqtt_client_register_event</span><span class="y-p">(</span><span class="y-n">mqtt</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">MQTT_EVENT_ANY</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">on_mqtt</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">esp_mqtt_client_start</span><span class="y-p">(</span><span class="y-n">mqtt</span><span class="y-p">);</span><span class="y-w">        </span><span class="y-c1">// дальше сам переподключается</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">mqtt_send</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">topic</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">float</span><span class="y-w"> </span><span class="y-n">value</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-n">s</span><span class="y-p">[</span><span class="y-mi">16</span><span class="y-p">];</span>
+<span class="y-w">    </span><span class="y-n">snprintf</span><span class="y-p">(</span><span class="y-n">s</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">s</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-s">"%.1f"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">value</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">esp_mqtt_client_enqueue</span><span class="y-p">(</span><span class="y-n">mqtt</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">topic</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">s</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-nb">true</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code><span class="y-n">mqtt_start</span><span class="y-p">(</span><span class="y-s">"mqtt://192.168.1.10"</span><span class="y-p">);</span><span class="y-w">      </span><span class="y-c1">// после wifi_wait</span>
+<span class="y-n">mqtt_send</span><span class="y-p">(</span><span class="y-s">"home/temp"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mf">21.5f</span><span class="y-p">);</span></code></pre></div>
+
+
+<p>С компьютера смотреть и включать светодиод:</p>
+
+
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code>mosquitto_sub -h 192.168.1.10 -t "home/#" -v
+mosquitto_pub -h 192.168.1.10 -t home/led -m 1</code></pre></div>
+
+
+</section>
+<section class="sec" id="obnovlenie-po-vozduhu"><h2>Обновление по воздуху</h2>
+
+
+</section>
+<section class="card" id="podgotovit-pamyat"><h3>Подготовить память</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> плата стоит далеко, провод к ней не дотянуть. Или программа не влезает: с Wi-Fi она занимает от 760 КБ, с <code>https</code>, страницей и MQTT до 1200 КБ, а раздел по умолчанию 1024 КБ.</p>
+
+
+<p>В <code>idf.py menuconfig</code>:</p>
+
+
+<ol type="1">
+<li>Serial flasher config, Flash size: 4 MB.</li>
+<li>Partition Table: Two large size OTA partitions. Под программу будет два места по 1700 КБ.</li>
+<li>Для сервера без <code>https</code> в домашней сети: Component config, ESP HTTPS OTA, Allow HTTP for OTA.</li>
+</ol>
+
+
+<p>После этого один раз запишите программу по проводу.</p>
+
+
+</section>
+<section class="card" id="skachat-novuyu-programmu-i-perezapustitsya"><h3>Скачать новую программу и перезапуститься</h3>
+
+
+<p>Подключите <code>esp_https_ota.h</code>, <code>esp_http_client.h</code>, <code>esp_crt_bundle.h</code>, <code>esp_system.h</code>.</p>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:18" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">ota_task</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">url</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">esp_http_client_config_t</span><span class="y-w"> </span><span class="y-n">http</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">url</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">url</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">timeout_ms</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">10000</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">keep_alive_enable</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">true</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">crt_bundle_attach</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">esp_crt_bundle_attach</span><span class="y-p">,</span>
+<span class="y-w">    </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">esp_https_ota_config_t</span><span class="y-w"> </span><span class="y-n">cfg</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">http_config</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">http</span><span class="y-w"> </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">esp_https_ota</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">cfg</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-n">esp_restart</span><span class="y-p">();</span><span class="y-w">       </span><span class="y-c1">// запустится новая программа</span>
+<span class="y-w">    </span><span class="y-n">ESP_LOGE</span><span class="y-p">(</span><span class="y-s">"ota"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"не вышло, работает прежняя программа"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">vTaskDelete</span><span class="y-p">(</span><span class="y-nb">NULL</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">ota_start</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">url</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">xTaskCreate</span><span class="y-p">(</span><span class="y-n">ota_task</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"ota"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">8192</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-p">)</span><span class="y-n">url</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">5</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-nb">NULL</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code><span class="y-n">ota_start</span><span class="y-p">(</span><span class="y-s">"http://192.168.1.5:8000/pribor.bin"</span><span class="y-p">);</span><span class="y-w">        </span><span class="y-o">//</span><span class="y-w"> </span><span class="y-n">по</span><span class="y-w"> </span><span class="y-n">кнопке</span><span class="y-w"> </span><span class="y-n">или</span><span class="y-w"> </span><span class="y-n">команде</span></code></pre></div>
+
+
+<p>Порядок:</p>
+
+
+<ol type="1">
+<li>Поправьте программу, выполните <code>idf.py build</code>.</li>
+<li>В папке <code>build</code> запустите <code>python -m http.server 8000</code>. Брандмауэр Windows спросит разрешение, разрешите для домашней сети.</li>
+<li>Вызовите <code>ota_start</code> с адресом своего компьютера.</li>
+</ol>
+
+
+<p class="f f-ok"><b>Проверено:</b> прошивка скачалась по http и по https, после перезапуска плата работала с новой версией из второго раздела.</p>
+
+
+<p class="f f-warn"><b>Осторожно:</b> если новая программа не входит в сеть, следующее обновление возможно только по проводу. Чтобы плата сама вернула прежнюю, включите Bootloader config, Application Rollback, Enable app rollback support. Тогда новая программа после удачного входа в сеть должна вызвать <code>esp_ota_mark_app_valid_cancel_rollback()</code> из <code>esp_ota_ops.h</code>.</p>
+
+
+</section>
+<section class="sec" id="bez-routera"><h2>Без роутера</h2>
+
+
+</section>
+<section class="card" id="esp-now-dve-platy-napryamuyu"><h3>ESP-NOW: две платы напрямую</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> датчик на батарее шлёт короткие пакеты, роутер не нужен.</p>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:6" tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;string.h&gt;</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_event.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_mac.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_netif.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_now.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_wifi.h"</span></code></pre></div>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:35" tabindex="0"><code><span class="y-k">typedef</span><span class="y-w"> </span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">number</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-kt">float</span><span class="y-w"> </span><span class="y-n">temperature</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-n">packet_t</span><span class="y-p">;</span><span class="y-w">    </span><span class="y-c1">// до 250 байт</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">ALL</span><span class="y-p">[</span><span class="y-mi">6</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-mh">0xFF</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mh">0xFF</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mh">0xFF</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mh">0xFF</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mh">0xFF</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mh">0xFF</span><span class="y-w"> </span><span class="y-p">};</span><span class="y-w">   </span><span class="y-c1">// всем вокруг</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">on_packet</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">esp_now_recv_info_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">from</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">data</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">packet_t</span><span class="y-w"> </span><span class="y-n">p</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">len</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">p</span><span class="y-p">))</span><span class="y-w"> </span><span class="y-k">return</span><span class="y-p">;</span><span class="y-w">       </span><span class="y-c1">// чужой пакет</span>
+<span class="y-w">    </span><span class="y-n">memcpy</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">p</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">data</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">p</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-n">MACSTR</span><span class="y-w"> </span><span class="y-s">" №%lu: %.1f °C</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">MAC2STR</span><span class="y-p">(</span><span class="y-n">from</span><span class="y-o">-&gt;</span><span class="y-n">src_addr</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-w"> </span><span class="y-kt">long</span><span class="y-p">)</span><span class="y-n">p</span><span class="y-p">.</span><span class="y-n">number</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">p</span><span class="y-p">.</span><span class="y-n">temperature</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">now_start</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span><span class="y-w">                    </span><span class="y-c1">// после settings_start()</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_netif_init</span><span class="y-p">());</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_event_loop_create_default</span><span class="y-p">());</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">wifi_init_config_t</span><span class="y-w"> </span><span class="y-n">init</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">WIFI_INIT_CONFIG_DEFAULT</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_wifi_init</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">init</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_wifi_set_mode</span><span class="y-p">(</span><span class="y-n">WIFI_MODE_STA</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_wifi_start</span><span class="y-p">());</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_wifi_set_channel</span><span class="y-p">(</span><span class="y-mi">1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">WIFI_SECOND_CHAN_NONE</span><span class="y-p">));</span><span class="y-w">    </span><span class="y-c1">// у всех плат одинаковый</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_now_init</span><span class="y-p">());</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_now_register_recv_cb</span><span class="y-p">(</span><span class="y-n">on_packet</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">esp_now_peer_info_t</span><span class="y-w"> </span><span class="y-n">peer</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">channel</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">.</span><span class="y-n">ifidx</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">WIFI_IF_STA</span><span class="y-w"> </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-n">memcpy</span><span class="y-p">(</span><span class="y-n">peer</span><span class="y-p">.</span><span class="y-n">peer_addr</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">ALL</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">6</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">esp_now_add_peer</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">peer</span><span class="y-p">));</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">now_send</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">static</span><span class="y-w"> </span><span class="y-n">packet_t</span><span class="y-w"> </span><span class="y-n">p</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">p</span><span class="y-p">.</span><span class="y-n">number</span><span class="y-o">++</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">p</span><span class="y-p">.</span><span class="y-n">temperature</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mf">21.5f</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">esp_now_send</span><span class="y-p">(</span><span class="y-n">ALL</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-p">)</span><span class="y-o">&amp;</span><span class="y-n">p</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">p</span><span class="y-p">));</span>
+<span class="y-p">}</span></code></pre></div>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:6" tabindex="0"><code><span class="y-n">settings_start</span><span class="y-p">();</span><span class="y-w">                       </span><span class="y-c1">// одна и та же программа на обеих платах</span>
+<span class="y-n">now_start</span><span class="y-p">();</span>
+<span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-nb">true</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">now_send</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-mi">1000</span><span class="y-p">));</span>
+<span class="y-p">}</span></code></pre></div>
+
+
+<p>Пакеты «всем вокруг» идут без подтверждения и без шифрования, часть может потеряться. По номеру видно, сколько пропало.</p>
+
+
+</section>
+<section class="sec" id="ne-rabotaet"><h2>Не работает</h2>
+
+
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Что видно</th>
+<th>Причина</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Плата перезапускается в момент включения Wi-Fi</td>
+<td>Не хватает питания: другой кабель и порт USB, конденсатор 100...470 мкФ между 3V3 и GND</td>
+</tr>
+<tr class="even">
+<td><code class="cl">ESP_<wbr>ERR_<wbr>NVS_<wbr>NOT_<wbr>INITIALIZED</code></td>
+<td>Перед Wi-Fi не вызван <code class="cl">settings_<wbr>start()</code></td>
+</tr>
+<tr class="odd">
+<td><code class="cl">couldn't get hostname</code></td>
+<td>Сети ещё нет или ошибка в адресе</td>
+</tr>
+<tr class="even">
+<td><code class="cw">http_get</code> вернул -1 на адрес <code class="cw">https</code></td>
+<td>Сертификат сервера не из списка известных. Так бывает со своим сервером</td>
+</tr>
+<tr class="odd">
+<td>Страница не открывается с телефона</td>
+<td>Телефон в мобильной или гостевой сети</td>
+</tr>
+<tr class="even">
+<td>MQTT не соединяется с брокером на компьютере</td>
+<td>В <code class="cl">mosquitto<wbr>.conf</code> нет <code class="cl">listener 1883</code> и <code class="cl">allow_<wbr>anonymous true</code>, или мешает брандмауэр</td>
+</tr>
+<tr class="odd">
+<td>АЦП врёт после включения Wi-Fi</td>
+<td>Ножка относится к ADC2. Возьмите GPIO 32...39</td>
+</tr>
+<tr class="even">
+<td><code class="cl">is not HTTPS, plain HTTP needs CONFIG_<wbr>ESP_<wbr>HTTPS_<wbr>OTA_<wbr>ALLOW_<wbr>HTTP</code></td>
+<td>Адрес начинается с <code class="cw">http</code>, а в настройках это не разрешено</td>
+</tr>
+</tbody>
+</table></div>
+
+
+</section></article></main><aside class="toc" aria-label="Содержание"><p>На странице</p><ol><li class="l1"><a href="#wi-fi">Wi-Fi</a></li><li class="l2"><a href="#voyti-v-domashnyuyu-set">Войти в домашнюю сеть</a></li><li class="l2"><a href="#vse-vmeste-datchik-stranica-mqtt">Всё вместе: датчик, страница, MQTT</a></li><li class="l2"><a href="#otkryvat-platu-po-imeni-a-ne-po-adresu">Открывать плату по имени, а не по адресу</a></li><li class="l2"><a href="#svoya-tochka-dostupa">Своя точка доступа</a></li><li class="l1"><a href="#internet">Интернет</a></li><li class="l2"><a href="#tochnoe-vremya">Точное время</a></li><li class="l2"><a href="#skachat-stranicu-ili-otvet-servera">Скачать страницу или ответ сервера</a></li><li class="l2"><a href="#dostat-chislo-iz-json">Достать число из JSON</a></li><li class="l2"><a href="#otpravit-dannye-na-server">Отправить данные на сервер</a></li><li class="l2"><a href="#veb-stranica-na-plate">Веб-страница на плате</a></li><li class="l2"><a href="#mqtt">MQTT</a></li><li class="l1"><a href="#obnovlenie-po-vozduhu">Обновление по воздуху</a></li><li class="l2"><a href="#podgotovit-pamyat">Подготовить память</a></li><li class="l2"><a href="#skachat-novuyu-programmu-i-perezapustitsya">Скачать новую программу и перезапуститься</a></li><li class="l1"><a href="#bez-routera">Без роутера</a></li><li class="l2"><a href="#esp-now-dve-platy-napryamuyu">ESP-NOW: две платы напрямую</a></li><li class="l1"><a href="#ne-rabotaet">Не работает</a></li></ol></aside></div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?a2c6616e"></script>
+<script src="../assets/recall.js?a2c6616e"></script>
+<script src="../assets/nav.js?a2c6616e"></script>
+</body>
+</html>

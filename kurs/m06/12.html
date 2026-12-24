@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.12 STM32CubeProgrammer: читать, записывать и проверять память чипа · KURS</title><meta name="description" content="Вы сохраните прошивку с платы в файл, найдёте отличие двух прошивок, сотрёте чип и вернёте всё назад. Зажжёте светодиод в пустом чипе, без единой строки программы.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="6.12 STM32CubeProgrammer: читать, записывать и проверять память чипа"><meta property="og:description" content="Вы сохраните прошивку с платы в файл, найдёте отличие двух прошивок, сотрёте чип и вернёте всё назад. Зажжёте светодиод в пустом чипе, без единой строки программы."><meta property="og:url" content="https://antiplagiat.com.by/kurs/m06/12.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg?a2c6616e" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?a2c6616e">
+<link rel="stylesheet" href="../assets/nav.css?a2c6616e">
+<link rel="stylesheet" href="../assets/web.css?a2c6616e">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="6.12 STM32CubeProgrammer: читать, записывать и проверять память чипа">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html" aria-label="KURS, главная"><i></i>KURS</a>
+<a class="mb" href="../levels.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg><span class="mb-d">Уроки</span><span class="mb-p">Меню</span><svg class="mb-v" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></a>
+<nav aria-label="Разделы сайта"><a href="../road.html">Дорожная карта</a><a href="../projects.html">Проекты</a><a href="../cheats/index.html">Шпаргалки</a><a href="../repeat.html">Повторение</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search aria-label="Поиск по курсу"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">06 CubeIDE и регистры</a><p>Уровень 1: основы</p><ol><li data-l="m06/1.html"><a href="../m06/1.html"><span>6.1</span>Как устроена STM32CubeIDE 2.x: рабочее пространство, проекты, редактор</a></li><li data-l="m06/2.html"><a href="../m06/2.html"><span>6.2</span>Регистры и биты: как читать reference manual</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m06/3.html"><a href="../m06/3.html"><span>6.3</span>Частота: дерево тактирования и его настройка в CubeMX</a></li><li data-l="m06/4.html"><a href="../m06/4.html"><span>6.4</span>Частота через регистры: 84 и 180 МГц и проверка на ножке MCO</a></li><li data-l="m06/5.html"><a href="../m06/5.html"><span>6.5</span>Сборка: настройки, Debug и Release, Build Analyzer, стек</a></li><li data-l="m06/6.html"><a href="../m06/6.html"><span>6.6</span>Отладчик целиком: от точки останова до Fault Analyzer</a></li><li data-l="m06/10.html"><a href="../m06/10.html"><span>6.10</span>CubeMX целиком: каждая вкладка и каждая функция</a></li><li data-l="m06/12.html"><a href="../m06/12.html" aria-current="page"><span>6.12</span>STM32CubeProgrammer: читать, записывать и проверять память чипа</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m06/7.html"><a href="../m06/7.html"><span>6.7</span>Прерывания и таймер на регистрах: SysTick, EXTI, PWM</a></li><li data-l="m06/8.html"><a href="../m06/8.html"><span>6.8</span>Частота и регистры на G071RB (64 МГц) и H743ZI2 (400 МГц)</a></li><li data-l="m06/9.html"><a href="../m06/9.html"><span>6.9</span>Скрипт компоновщика, код запуска и сборка из командной строки</a></li><li data-l="m06/11.html"><a href="../m06/11.html"><span>6.11</span>CubeIDE целиком: каждая функция и зачем она нужна</a></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><div class="crumb"><a href="index.html">CubeIDE и регистры</a><span>6.12</span><span class="lvt" title="Практика"><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span>уровень 2</span><span>чтение 55 мин</span><span>практика 2 ч</span><span class="nob">можно без платы</span><details class="rd"><summary aria-label="Аа: размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>STM32CubeProgrammer: читать, записывать и проверять память чипа</h1><p class="lead">Модуль 06, CubeIDE и регистры</p><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Урок <a href="../m06/1.html">6.1</a>: адрес и карта памяти. Урок <a href="../m06/2.html">6.2</a>: регистр и бит. Урок <a href="../m06/5.html">6.5</a>: файлы <code>.elf</code>, <code>.hex</code> и <code>.bin</code>.</dd></div><div><dt>Что у вас получится</dt><dd>Вы сохраните прошивку с платы в файл, найдёте отличие двух прошивок, сотрёте чип и вернёте всё назад. Зажжёте светодиод в пустом чипе, без единой строки программы. Сделаете файл, на который прошивку просто перетаскивают.</dd></div><div><dt>Плата</dt><dd>NUCLEO-F446RE. На NUCLEO-G071RB и NUCLEO-H743ZI2 другие только адреса, они в таблице раздела 2</dd></div><div><dt>Практика</dt><dd>Около 2 часов: семь коротких опытов и пять заданий</dd></div></dl><div class="fls"><a class="bt" href="../files/kurs-06.zip" download>Скачать файлы модуля 06</a><small>ZIP, 779 КБ</small><p>К этому уроку: <code>Код\Урок_6.12\flash.bat</code>. <span>Один архив на весь модуль, второй раз скачивать не нужно.</span></p></div></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-zachem-esche-odna-programma">1. Зачем ещё одна программа</a></li><li class="l2"><a href="#gde-vzyat">Где взять</a></li><li class="l1"><a href="#2-chto-gde-lezhit-v-chipe">2. Что где лежит в чипе</a></li><li class="l1"><a href="#3-okno-programmy">3. Окно программы</a></li><li class="l1"><a href="#4-opyt-1-podklyuchitsya">4. Опыт 1. Подключиться</a></li><li class="l2"><a href="#tri-rezhima-podklyucheniya">Три режима подключения</a></li><li class="l1"><a href="#5-opyt-2-prochitat-nachalo-proshivki">5. Опыт 2. Прочитать начало прошивки</a></li><li class="l2"><a href="#te-zhe-bayty-v-drugoy-zapisi">Те же байты в другой записи</a></li><li class="l2"><a href="#teksty-vidno-glazami">Тексты видно глазами</a></li><li class="l1"><a href="#6-opyt-3-sohranit-proshivku-v-fayl">6. Опыт 3. Сохранить прошивку в файл</a></li><li class="l1"><a href="#7-opyt-4-zapisat-proshivku-iz-fayla">7. Опыт 4. Записать прошивку из файла</a></li><li class="l2"><a href="#lovushka-fayla-bin">Ловушка файла .bin</a></li><li class="l1"><a href="#8-opyt-5-nayti-raznicu-mezhdu-dvumya-proshivkami">8. Опыт 5. Найти разницу между двумя прошивками</a></li><li class="l2"><a href="#a-esli-dobavit-odnu-stroku-koda">А если добавить одну строку кода</a></li><li class="l2"><a href="#sravnit-s-tem-chto-v-chipe">Сравнить с тем, что в чипе</a></li><li class="l1"><a href="#9-opyt-6-steret">9. Опыт 6. Стереть</a></li><li class="l1"><a href="#10-opyt-7-zazhech-svetodiod-v-pustom-chipe">10. Опыт 7. Зажечь светодиод в пустом чипе</a></li><li class="l1"><a href="#11-option-bytes-posmotret-no-ne-menyat">11. Option bytes: посмотреть, но не менять</a></li><li class="l1"><a href="#12-to-zhe-samoe-iz-komandnoy-stroki">12. То же самое из командной строки</a></li><li class="l2"><a href="#proshivka-peretaskivaniem">Прошивка перетаскиванием</a></li><li class="l1"><a href="#13-ostalnye-vkladki">13. Остальные вкладки</a></li><li class="l2"><a href="#obnovit-proshivku-samogo-st-link">Обновить прошивку самого ST-LINK</a></li><li class="l1"><a href="#14-proshit-druguyu-platu-programmatorom-s-nucleo">14. Прошить другую плату программатором с NUCLEO</a></li><li class="l1"><a href="#15-esli-st-link-net-zagruzchik-vnutri-chipa">15. Если ST-LINK нет: загрузчик внутри чипа</a></li><li class="l1"><a href="#16-ne-rabotaet">16. Не работает</a></li><li class="l1"><a href="#17-uprazhneniya">17. Упражнения</a></li><li class="l2"><a href="#zadanie-1-legkoe-dlya-kakoy-platy-eta-proshivka">Задание 1, лёгкое. Для какой платы эта прошивка</a></li><li class="l2"><a href="#zadanie-2-srednee-chto-menyaet-proshivku-a-chto-net">Задание 2, среднее. Что меняет прошивку, а что нет</a></li><li class="l2"><a href="#zadanie-3-srednee-steret-i-vernut-ne-otkryvaya-okon">Задание 3, среднее. Стереть и вернуть, не открывая окон</a></li><li class="l2"><a href="#zadanie-4-srednee-ta-li-proshivka-v-plate">Задание 4, среднее. Та ли прошивка в плате</a></li><li class="l2"><a href="#zadanie-5-slozhnoe-knopka-i-svetodiod-bez-programmy">Задание 5, сложное. Кнопка и светодиод без программы</a></li><li class="l1"><a href="#18-proverte-sebya">18. Проверьте себя</a></li><li class="l1"><a href="#19-chto-provereno">19. Что проверено</a></li><li class="l1"><a href="#20-chto-dalshe">20. Что дальше</a></li><li class="l1"><a href="#21-istochniki">21. Источники</a></li></ol></details>
+<aside class="co co-check rep"><details open><summary class="co-t">Вспомните</summary><p>Три вопроса из прошлых уроков. Отвечайте по памяти, не подглядывая. Ошибка тоже поможет запомнить. <a href="../study.html#why">Зачем это нужно</a></p><div class="qz" data-q="rep-6.12" data-v="e139cc" data-t="test"><ol><li class="q" data-id="6.6-a" data-r="2"><p class="q-t">Плата упала в HardFault. Где смотреть, какая строка виновата?</p><div class="q-o wide" role="group" aria-label="Варианты ответа"><button type="button">По строке, где стоит последняя точка останова</button><button type="button">По размеру прошивки</button><button type="button">По адресу PC в окне Fault Analyzer</button><button type="button">По номеру COM-порта</button></div><p class="q-w" hidden><b></b> При аварии процессор сам сохраняет в стек адрес команды, на которой споткнулся. По нему открывают строку кода. <span class="q-if">Перечитайте: <a href="../m06/6.html#8-hardfault-nayti-prichinu-za-dve-minuty">урок 6.6, раздел «HardFault: найти причину за две минуты»</a>.</span></p></li><li class="q" data-id="6.5-b" data-r="3"><p class="q-t">Под отладчиком переменная пишется <code>&lt;optimized out&gt;</code>. Почему?</p><div class="q-o wide" role="group" aria-label="Варианты ответа"><button type="button">Отладчик подключён не к той плате</button><button type="button">Переменная объявлена как static</button><button type="button">Не хватило памяти RAM</button><button type="button">Собрана версия Release</button></div><p class="q-w" hidden><b></b> Оптимизатор держит переменную только в регистре или совсем её убирает. Для отладки выбирают Debug. <span class="q-if">Перечитайте: <a href="../m06/5.html#2-debug-i-release">урок 6.5, раздел «Debug и Release»</a>.</span></p></li><li class="q" data-id="4.5-c" data-r="1"><p class="q-t">Задача не появилась, ошибок сборки нет. Что проверить первым?</p><div class="q-o wide" role="group" aria-label="Варианты ответа"><button type="button">Стоят ли подтяжки на I2C</button><button type="button">Хватило ли кучи FreeRTOS</button><button type="button">Свежая ли версия CubeIDE</button><button type="button">Совпадает ли скорость порта</button></div><p class="q-w" hidden><b></b> Стек каждой задачи берётся из кучи. Кончилась куча – <code>osThreadNew</code> вернёт NULL, и сообщит об этом только ваша проверка. <span class="q-if">Перечитайте: <a href="../m04/5.html#5-kuda-uhodit-kucha">урок 4.5, раздел «Куда уходит куча»</a>.</span></p></li></ol></div></details></aside><details class="bf bf-l"><summary>Коротко: главное в этом уроке</summary><ul><li>CubeProgrammer работает с памятью чипа по адресам: читает, пишет, стирает и сравнивает. Проект и исходный код ей не нужны.</li><li>Файлы <code>.hex</code> и <code>.elf</code> знают свой адрес. Для <code>.bin</code> его вводят руками: <code>0x08000000</code>.</li><li>Прежде чем трогать чужую плату, сохраните её Flash в файл. Без копии прошивку не вернуть.</li><li>Первое слово во Flash указывает на конец RAM, второе на <code>Reset_Handler</code>. <code>FFFFFFFF</code> значит, что чип пуст.</li><li>Option bytes смотрите, но не меняйте без цели: защита RDP уровня 2 запирает чип навсегда.</li></ul><p class="bf-c">Шпаргалка: <a href="../cheats/gdb-flash.html#stm32cubeprogrammer">Прошивка и отладка из терминала: STM32CubeProgrammer</a></p><p class="tgs"><a class="tg" href="../tech/flash.html">Flash</a><a class="tg" href="../tech/otladka.html">Отладка</a></p></details><p>Вам прислали прошивку одним файлом, без проекта. Или в приборе неизвестно какая версия, а стирать её страшно: копии нет. CubeIDE тут не поможет, ей нужен проект. Для такой работы есть отдельная программа, <strong>STM32CubeProgrammer</strong>.</p>
+<aside class="co co-why"><p class="co-t">Если платы нет</p><p><strong>Сейчас.</strong> Поставьте программу и прочитайте разделы 1–⁠3. Плата не нужна для опыта 5, где сравнивают две прошивки, и для заданий 1 и 2. Файлы <code>.bat</code> из раздела 12 и задания 4 можно написать, но запустить их не на чем.</p>
+<p><strong>С платой.</strong> Опыты 1–⁠4, 6 и 7, задания 3 и 5. В них надо подключаться к настоящему чипу: симулятор CubeProgrammer не увидит.</p></aside><h2 id="1-zachem-esche-odna-programma">1. Зачем ещё одна программа<a aria-label="Ссылка на раздел" class="hl" href="#1-zachem-esche-odna-programma">#</a></h2>
+<p>CubeIDE сама прошивает плату. Но ей нужен проект с исходным текстом. <strong>STM32CubeProgrammer</strong> работает с самим чипом и видит его память байт за байтом. Проект ему не нужен.</p>
+<div class="tw"><table><thead><tr><th>Случай</th><th>Что сделает CubeProgrammer</th></tr></thead><tbody><tr><td>Вам прислали готовый файл прошивки</td><td>Запишет <code class="cw">.hex</code>, <code class="cw">.bin</code> или <code class="cw">.elf</code></td></tr><tr><td>Перед опытами хочется сохранить то, что сейчас на плате</td><td>Прочитает память в файл, а потом вернёт обратно</td></tr><tr><td>Непонятно, какая прошивка в приборе</td><td>Сравнит память с файлом</td></tr><tr><td>Плата перестала прошиваться</td><td>Подключится, пока чип держат в сбросе, и сотрёт его. По шагам это разобрано в уроке <a href="../m01/6.html">1.6</a></td></tr><tr><td>Надо прошить двадцать одинаковых плат</td><td>Прошьёт каждую, как только вы её подключите</td></tr><tr><td>Надо включить защиту от чтения</td><td>Покажет и изменит option bytes</td></tr><tr><td>ST-LINK нет</td><td>Подключится через UART или USB к загрузчику внутри чипа</td></tr></tbody></table></div>
+<p><strong>В старых уроках и роликах</strong> вы увидите другую программу: <strong>ST-LINK Utility</strong>. ST её больше не развивает, её место занял CubeProgrammer. Делает он то же самое, только кнопки в других местах:</p>
+<div class="tw"><table><thead><tr><th>Было в ST-LINK Utility</th><th>Где это в CubeProgrammer</th></tr></thead><tbody><tr><td>Target &gt; Connect</td><td>Кнопка <strong>Connect</strong></td></tr><tr><td>Target &gt; Program &amp; Verify</td><td><strong>Erasing &amp; programming</strong>, кнопка <strong>Start Programming</strong></td></tr><tr><td>Target &gt; Erase Chip, Erase Sectors</td><td><strong>Erasing &amp; programming</strong>, вкладка <strong>Erase flash memory</strong></td></tr><tr><td>File &gt; Save file as</td><td>Стрелка у кнопки <strong>Read</strong>, пункт <strong>Save As</strong></td></tr><tr><td>File &gt; Compare two files</td><td>Стрелка у кнопки <strong>Read</strong>, пункт <strong>Compare two files</strong></td></tr><tr><td>Target &gt; Option Bytes</td><td><strong>Option bytes</strong></td></tr><tr><td>ST-LINK &gt; Firmware update</td><td>Кнопка <strong>Firmware upgrade</strong></td></tr><tr><td>ST-LINK &gt; Printf via SWO viewer</td><td><strong>Serial Wire Viewer</strong></td></tr></tbody></table></div>
+<p>Ещё две старые программы ST, <strong>DfuSe</strong> и <strong>Flash Loader Demonstrator</strong>, тоже теперь внутри: это режимы <strong>USB</strong> и <strong>UART</strong>.</p>
+<h3 id="gde-vzyat">Где взять<a aria-label="Ссылка на раздел" class="hl" href="#gde-vzyat">#</a></h3>
+<ol><li>
+Откройте <a href="https://www.st.com/stm32cubeprog" rel="noopener noreferrer" target="_blank">https://www.st.com/stm32cubeprog</a>, нажмите <strong>Get Software</strong> и выберите версию для Windows 64-bit. Программа бесплатная. Нужен тот же аккаунт ST, с которым вы скачивали CubeIDE.
+</li><li>
+Распакуйте архив целиком и запустите <code>SetupSTM32CubeProgrammer</code>. Все настройки оставьте как есть. Если спросят про драйвер ST-LINK, согласитесь.
+</li><li>
+Программа встанет в папку <code>C:\Program Files\STMicroelectronics\STM32Cube\STM32CubeProgrammer</code>. Запомните этот путь, он понадобится в разделе 12.
+</li></ol>
+<p>Урок написан по версии 2.23.0, июнь 2026 года. Язык окна меняют в <strong>Help &gt; Language</strong>, но здесь все названия английские: так их пишут в документации ST и на форумах.</p>
+<aside aria-label="Дополнительно: видео к разделу «1. Зачем ещё одна программа #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу. Если ролик на английском, включите в плеере субтитры, а в их настройках перевод на русский</p><ul><li><a href="https://www.youtube.com/watch?v=PbCNmC1_yqQ" rel="noopener noreferrer" target="_blank" title="YouTube: STM - как залить прошивку">Какими способами прошивают STM32</a><small>весь ролик, 14 минут, на русском, канал Home Made</small><p>USB, JTAG, USART и SWD. Ролик 2017 года, программы в нём старые.</p></li><li><a href="https://www.youtube.com/watch?v=MsFcnA0FvCA" rel="noopener noreferrer" target="_blank" title="YouTube: [Getting started] STM32CubeProgrammer">Первое знакомство со STM32CubeProgrammer</a><small>весь ролик, 6 минут, на английском, канал STMicroelectronics - Learning</small><p>Ролик 2026 года.</p></li></ul></aside><h2 id="2-chto-gde-lezhit-v-chipe">2. Что где лежит в чипе<a aria-label="Ссылка на раздел" class="hl" href="#2-chto-gde-lezhit-v-chipe">#</a></h2>
+<p>CubeProgrammer спрашивает не «какой файл», а «какой адрес». Поэтому сначала карта.</p>
+<figure><img alt="Рис. 1. Память STM32F446RE глазами программатора. Схема автора курса по RM0390, с. 62–65 и 1309–1310." decoding="async" height="752" loading="lazy" src="../img/e01d7ba1e78f16.webp" style="max-width:min(100%,672px)" width="1696"/><figcaption><b>Рис. 1.</b> Память STM32F446RE глазами программатора. Схема автора курса по RM0390, с. 62–⁠65 и 1309–⁠1310.</figcaption></figure>
+<p>На других платах адреса такие:</p>
+<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Flash, начало</td><td><code class="cw">0x08000000</code></td><td><code class="cw">0x08000000</code></td><td><code class="cw">0x08000000</code></td></tr><tr><td>Размер Flash</td><td>512 КБ, <code class="cw">0x80000</code></td><td>128 КБ, <code class="cw">0x20000</code></td><td>2 МБ, <code class="cw">0x200000</code></td></tr><tr><td>Стирается кусками</td><td>8 секторов: 16, 64 и 128 КБ</td><td>64 страницы по 2 КБ</td><td>16 секторов по 128 КБ</td></tr><tr><td>RAM, начало</td><td><code class="cw">0x20000000</code></td><td><code class="cw">0x20000000</code></td><td><code class="cw">0x20000000</code> и <code class="cw">0x24000000</code></td></tr><tr><td>Номер чипа, 12 байт</td><td><code class="cw">0x1FFF7A10</code></td><td><code class="cw">0x1FFF7590</code></td><td><code class="cw">0x1FF1E800</code></td></tr><tr><td>Размер Flash в КБ, 2 байта</td><td><code class="cw">0x1FFF7A22</code></td><td><code class="cw">0x1FFF75E0</code></td><td><code class="cw">0x1FF1E880</code></td></tr><tr><td>Device ID</td><td><code class="cw">0x421</code></td><td><code class="cw">0x460</code></td><td><code class="cw">0x450</code></td></tr></tbody></table></div>
+<p><strong>Три правила, которые нужны во всём уроке:</strong></p>
+<ol><li>
+<strong>Стёртый байт Flash это </strong><code><strong>FF</strong></code><strong>.</strong> Видите подряд <code>FFFFFFFF</code>, значит, там пусто.
+</li><li>
+<strong>Записать можно только в стёртое место.</strong> Поэтому перед записью программатор сам стирает нужные секторы.
+</li><li>
+<strong>Стирается сектор целиком.</strong> Один байт стереть нельзя.
+</li></ol>
+<aside class="co co-note"><p><strong>Номер чипа</strong> у каждой микросхемы в мире свой. По нему прибор узнаёт сам себя. Как читать его из программы, показано в уроке <a href="../m10/5.html">10.5</a>.</p></aside>
+<h2 id="3-okno-programmy">3. Окно программы<a aria-label="Ссылка на раздел" class="hl" href="#3-okno-programmy">#</a></h2>
+<figure><img alt="Рис. 2. Окно STM32CubeProgrammer. Схема автора курса, не снимок." decoding="async" height="1024" loading="lazy" src="../img/fefe5a5f54b5f5.webp" style="max-width:min(100%,672px)" width="1792"/><figcaption><b>Рис. 2.</b> Окно STM32CubeProgrammer. Схема автора курса, не снимок.</figcaption></figure>
+<div class="tw tcs num" style='--h3:"Что там делают: "'><table><thead><tr><th class="thin">Номер</th><th>Что это</th><th>Что там делают</th></tr></thead><tbody><tr><td>1</td><td>Подключение</td><td>Выбирают ST-LINK, UART или USB и нажимают <strong>Connect</strong></td></tr><tr><td>2</td><td>Меню слева</td><td>Главные вкладки. Видны только значки: нажмите три полоски вверху, и появятся подписи</td></tr><tr><td>3</td><td>Середина</td><td>Содержимое памяти или файла. Каждый файл открывается в своей вкладке</td></tr><tr><td>4</td><td>Журнал (Log)</td><td>Что программа делает и чем это кончилось. Сюда смотрят после каждого действия</td></tr><tr><td>5</td><td>Сведения о чипе</td><td>Какой чип найден, сколько в нём Flash</td></tr><tr><td>6</td><td>Нижнее меню</td><td>Разбор аварий, загрузчики внешней памяти, полное стирание, помощь</td></tr></tbody></table></div>
+<p><strong>Осторожно с ластиком в нижнем меню.</strong> Это <strong>Full chip erase</strong>, он стирает всю Flash.</p>
+<p>Как окно выглядит на самом деле: <a href="https://dev.st.com/stm32cube-docs/prog/2.23.0/en/docs/markup/CubeProg_UserManual/Main_window.html" rel="noopener noreferrer" target="_blank">документация ST, раздел Main window</a>.</p>
+<aside aria-label="Дополнительно: видео к разделу «3. Окно программы #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=HsnfuX7obsA" rel="noopener noreferrer" target="_blank" title="YouTube: 🎥 ST-LINK(MiniDebuger), STM32CubeProgrammer и STM32F411CE: Полный гайд!">ST-LINK, CubeProgrammer и плата с F411</a><small>весь ролик, 11 минут, на русском, канал KONTAKT`S</small><p>Ролик 2025 года.</p></li><li><a href="https://www.youtube.com/watch?v=CI1BcIN7qC4" rel="noopener noreferrer" target="_blank" title="YouTube: HowTo: STM32CubeProgrammer">STM32CubeProgrammer: что есть в программе</a><small>весь ролик, 8 минут, на английском, канал Web learning</small><p>Ролик 2020 года, окно могло измениться.</p></li></ul></aside><h2 id="4-opyt-1-podklyuchitsya">4. Опыт 1. Подключиться<a aria-label="Ссылка на раздел" class="hl" href="#4-opyt-1-podklyuchitsya">#</a></h2>
+<figure id="p-7ae73c43"><img alt="Фото 1. NUCLEO-F446RE. В этом уроке нужны: 1 разъём USB, 3 перемычки CN2, 6 чёрная кнопка RESET, 7 светодиод LD2. Фото: A. A. Pop, CC BY 4.0, добавлены подписи." data-kind="jpg" decoding="async" height="1284" loading="lazy" src="../img/7ae73c4337aeee.webp" style="max-width:min(100%,589px)" width="1800"/><figcaption>Фото 1. NUCLEO-F446RE. В этом уроке нужны: 1 разъём USB, 3 перемычки CN2, 6 чёрная кнопка RESET, 7 светодиод LD2. Фото: <a href="https://doi.org/10.3390/s22145127" rel="noopener noreferrer" target="_blank">A. A. Pop</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY 4.0</a>, добавлены подписи.</figcaption></figure>
+<ol><li>
+Подключите плату кабелем USB. Если в CubeIDE идёт отладка, остановите её кнопкой <strong>Terminate</strong>: ST-LINK обслуживает одну программу за раз.
+</li><li>
+Откройте CubeProgrammer. Справа вверху должно стоять <strong>ST-LINK</strong>, а в поле <strong>Serial number</strong> длинный номер вашей платы. Если номера нет, нажмите рядом круглую стрелку.
+</li><li>
+Остальное не меняйте: <strong>Port</strong> SWD, <strong>Frequency</strong> 4000 кГц, <strong>Mode</strong> Normal, <strong>Reset mode</strong> Software reset.
+</li><li>
+Нажмите <strong>Connect</strong>.
+</li></ol>
+<p>Индикатор вверху станет зелёным, рядом появится <strong>Connected</strong>. Справа внизу программа покажет, кого она нашла:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:4" tabindex="0"><code>Device       STM32F446xx
+Device ID    0x421
+Flash size   512 KB
+CPU          Cortex-M4</code></pre></div>
+<p>Это быстрая проверка любой платы. Если чип отвечает и <strong>Device ID</strong> совпал с таблицей из раздела 2, то питание, кабель, ST-LINK и сам чип живы.</p>
+<p><strong>Светодиод перестал мигать? Так и должно быть.</strong> В режиме Normal программатор сбрасывает чип и останавливает его. Чтобы программа пошла дальше, нажмите <strong>Disconnect</strong>, а потом чёрную кнопку RESET на плате.</p>
+<h3 id="tri-rezhima-podklyucheniya">Три режима подключения<a aria-label="Ссылка на раздел" class="hl" href="#tri-rezhima-podklyucheniya">#</a></h3>
+<div class="tw tcs" style='--h2:"Что происходит с чипом: ";--h3:"Когда нужен: "'><table><thead><tr><th>Mode</th><th>Что происходит с чипом</th><th>Когда нужен</th></tr></thead><tbody><tr><td><strong>Normal</strong></td><td>Сброс и остановка</td><td>Обычная работа: читать и писать Flash</td></tr><tr><td><strong>Connect under reset</strong></td><td>ST-LINK держит кнопку сброса и подключается раньше первой команды</td><td>Программа заняла ножки PA13 и PA14 или усыпила чип, поэтому Normal не срабатывает. Вместе с ним выберите <strong>Reset mode</strong>: Hardware reset</td></tr><tr><td><strong>Hot plug</strong></td><td>Ничего. Программа работает дальше</td><td>Подсмотреть переменные и регистры на ходу</td></tr></tbody></table></div>
+<p>Остальные два режима, Power down и hwRstPulse, нужны для особых случаев и других чипов.</p>
+<p><strong>Две программы сразу.</strong> Поле <strong>Shared</strong> разрешает делить один ST-LINK между CubeProgrammer и отладчиком. Включить его надо в обеих программах. Новичку проще не делить, а нажимать <strong>Disconnect</strong>.</p>
+<aside aria-label="Дополнительно: видео к разделу «4. Опыт 1. Подключиться #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=WY1hQzMh6wo" rel="noopener noreferrer" target="_blank" title="YouTube: Programming STM32 MCUs using STM32CubeProgrammer: Part 1">Подключиться, прочитать, записать, проверить</a><small>весь ролик, 8 минут, на английском, канал STMicroelectronics</small><p>Первая часть из трёх.</p></li></ul></aside><h2 id="5-opyt-2-prochitat-nachalo-proshivki">5. Опыт 2. Прочитать начало прошивки<a aria-label="Ссылка на раздел" class="hl" href="#5-opyt-2-prochitat-nachalo-proshivki">#</a></h2>
+<p>Возьмите проект <code>Clock_uart</code> из урока <a href="../m06/5.html">6.5</a>: его числа разобраны ниже. Любой другой тоже подойдёт, но числа будут свои.</p>
+<p><strong>Подготовка.</strong> Сделайте так, чтобы CubeIDE создавала и <code>.bin</code>, и <code>.hex</code>:</p>
+<ol><li>
+Правый клик по проекту, <strong>Properties &gt; C/C++ Build &gt; Settings &gt; MCU/MPU Post build outputs</strong>.
+</li><li>
+Отметьте <strong>Convert to binary file</strong> и <strong>Convert to Intel Hex file</strong>, нажмите <strong>Apply and Close</strong>.
+</li><li>
+Соберите проект и прошейте плату кнопкой <strong>Run</strong>. В папке <code>Debug</code> появятся <code>Clock_uart.elf</code>, <code>Clock_uart.bin</code> и <code>Clock_uart.hex</code>.
+</li></ol>
+<p><strong>Чтение:</strong></p>
+<ol><li>
+В CubeIDE закончите отладку, если она шла. В CubeProgrammer нажмите <strong>Connect</strong>.
+</li><li>
+Слева выберите <strong>Memory &amp; file edition</strong>, вкладку <strong>Device memory</strong>.
+</li><li>
+Введите <strong>Address</strong> <code>0x08000000</code>, <strong>Size</strong> <code>0x400</code>, выберите <strong>Data width</strong> 32-bit и нажмите <strong>Read</strong>.
+</li></ol>
+<p>Первая строка будет такой:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code>0x08000000   20020000   080009B9   08000A09   08000A09</code></pre></div>
+<p>Это таблица векторов, с неё начинается любая прошивка STM32:</p>
+<div class="tw tcs" style='--h2:"Значение: ";--h3:"Что это: "'><table><thead><tr><th>Адрес</th><th>Значение</th><th>Что это</th></tr></thead><tbody><tr><td><code class="cw">0x08000000</code></td><td><code class="cw">20020000</code></td><td>Куда поставить стек. Это самый конец RAM: <code class="cw">0x20000000</code> плюс 128 КБ</td></tr><tr><td><code class="cw">0x08000004</code></td><td><code class="cw">080009B9</code></td><td>Адрес первой функции, <code class="cl">Reset_<wbr>Handler</code>. С неё чип начинает работу</td></tr><tr><td><code class="cw">0x08000008</code></td><td><code class="cw">08000A09</code></td><td>Обработчик NMI</td></tr><tr><td><code class="cw">0x0800000C</code></td><td><code class="cw">08000A09</code></td><td>Обработчик HardFault. Адрес тот же: своих обработчиков в проекте нет, и оба ведут в общую заглушку</td></tr></tbody></table></div>
+<p>Проверьте по файлу <code>Clock_uart.map</code>: найдите в нём <code>Reset_Handler</code>, рядом стоит <code>0x080009b8</code>. В памяти на единицу больше. Последний бит в адресе функции это метка «здесь команды Thumb», других команд ядро Cortex-M не понимает.</p>
+<p><strong>Есть ли в чипе программа, видно по этим двум словам.</strong> Первое должно начинаться с <code>20</code> (на H743 ещё и с <code>24</code>), второе с <code>08</code>. Если там <code>FFFFFFFF</code>, чип пуст.</p>
+<h3 id="te-zhe-bayty-v-drugoy-zapisi">Те же байты в другой записи<a aria-label="Ссылка на раздел" class="hl" href="#te-zhe-bayty-v-drugoy-zapisi">#</a></h3>
+<p>Переключите <strong>Data width</strong> на 8-bit. Память не изменилась, изменился только показ:</p>
+<div class="tw"><table><thead><tr><th>Data width</th><th>Первые 16 байт</th></tr></thead><tbody><tr><td>32-bit</td><td><code class="cl">20020000 080009B9 08000A09 08000A09</code></td></tr><tr><td>16-bit</td><td><code class="cl">0000 2002 09B9 0800 0A09 0800 0A09 0800</code></td></tr><tr><td>8-bit</td><td><code class="cl">00 00 02 20 B9 09 00 08 09 0A 00 08 09 0A 00 08</code></td></tr></tbody></table></div>
+<p>Слово <code>20020000</code> хранится как <code>00 00 02 20</code>: младший байт лежит первым. Такой порядок называется <strong>little-endian</strong>. О нём вспоминают каждый раз, когда число передают по байтам: через UART, Modbus или в файл.</p>
+<h3 id="teksty-vidno-glazami">Тексты видно глазами<a aria-label="Ссылка на раздел" class="hl" href="#teksty-vidno-glazami">#</a></h3>
+<p>Введите <strong>Address</strong> <code>0x08000A40</code>, снова <strong>Read</strong> и посмотрите на правую колонку, где байты показаны буквами. Там читается <code>SYSCLK =</code>. Все строки из программы лежат во Flash как есть. Отсюда правило: <strong>пароль или ключ в прошивке не спрятан</strong>. Любой, у кого есть ST-LINK, прочитает его за минуту, если чип не защищён.</p>
+<h2 id="6-opyt-3-sohranit-proshivku-v-fayl">6. Опыт 3. Сохранить прошивку в файл<a aria-label="Ссылка на раздел" class="hl" href="#6-opyt-3-sohranit-proshivku-v-fayl">#</a></h2>
+<p>Сделайте копию до того, как стирать. Возьмём не только программу, а всю Flash.</p>
+<ol><li>
+<strong>Address</strong> <code>0x08000000</code>, <strong>Size</strong> <code>0x80000</code>. Для G071RB размер <code>0x20000</code>, для H743ZI2 <code>0x200000</code>.
+</li><li>
+Нажмите <strong>Read</strong> и дождитесь в журнале зелёной строки <code>Data read successfully</code>.
+</li><li>
+Нажмите стрелку справа на кнопке <strong>Read</strong>, выберите <strong>Save As</strong>.
+</li><li>
+Тип файла <code>.bin</code>, имя <code>backup_f446.bin</code>, папка <code>D:\STM32</code>.
+</li></ol>
+<p>Проверьте размер файла в свойствах: ровно 524 288 байт. После конца программы в нём одни <code>FF</code>.</p>
+<ul><li>
+<strong>Копию снимают с любой чужой платы, прежде чем её трогать.</strong> Вернуть прошивку без копии будет неоткуда.
+</li><li>
+<strong>Исходный текст из файла не получить.</strong> Внутри команды процессора, а не строки на C.
+</li><li>
+<strong>Читается не каждый чип.</strong> Если включена защита от чтения, CubeProgrammer сообщит об ошибке. Снять защиту можно, но чип при этом сотрёт себя сам. Так и задумано.
+</li></ul>
+<h2 id="7-opyt-4-zapisat-proshivku-iz-fayla">7. Опыт 4. Записать прошивку из файла<a aria-label="Ссылка на раздел" class="hl" href="#7-opyt-4-zapisat-proshivku-iz-fayla">#</a></h2>
+<figure><img alt="Рис. 3. Чем отличаются три файла. Схема автора курса, размеры взяты из проекта Clock_uart." decoding="async" height="528" loading="lazy" src="../img/b747cb17981afb.webp" style="max-width:min(100%,672px)" width="1696"/><figcaption><b>Рис. 3.</b> Чем отличаются три файла. Схема автора курса, размеры взяты из проекта Clock_uart.</figcaption></figure>
+<ol><li>
+Слева выберите <strong>Erasing &amp; programming</strong>.
+</li><li>
+<strong>File path &gt; Browse</strong>: найдите <code>Clock_uart.hex</code> в папке <code>Debug</code> вашего проекта.
+</li><li>
+Отметьте <strong>Verify programming</strong> и <strong>Run after programming</strong>.
+</li><li>
+Нажмите <strong>Start Programming</strong>.
+</li></ol>
+<p>В журнале появятся строки <code>File download complete</code> и <code>Download verified successfully</code>. Нажмите <strong>Disconnect</strong> и посмотрите на плату: LD2 мигает, PuTTY печатает частоты.</p>
+<div class="tw tcs" style='--h2:"Что делает: ";--h3:"Ставить? "'><table><thead><tr><th>Галочка</th><th>Что делает</th><th>Ставить?</th></tr></thead><tbody><tr><td><strong>Verify programming</strong></td><td>Читает записанное назад и сравнивает с файлом</td><td>Всегда</td></tr><tr><td><strong>Run after programming</strong></td><td>Запускает программу сразу после записи</td><td>Да</td></tr><tr><td><strong>Skip flash erase before programming</strong></td><td>Не стирать перед записью</td><td>Нет. Нужна, только если чип уже пуст</td></tr></tbody></table></div>
+<h3 id="lovushka-fayla-bin">Ловушка файла .bin<a aria-label="Ссылка на раздел" class="hl" href="#lovushka-fayla-bin">#</a></h3>
+<p>Повторите то же с файлом <code>Clock_uart.bin</code>. Теперь поле <strong>Start address</strong> важно: в <code>.bin</code> нет адреса, и программатор поверит тому, что вы введёте. Правильно: <code>0x08000000</code>.</p>
+<p>Что будет, если ошибиться и ввести, например, <code>0x08004000</code>:</p>
+<ul><li>
+запись и проверка пройдут без ошибок, журнал зелёный;
+</li><li>
+но чип после сброса берёт первые два слова с адреса <code>0x08000000</code>. Там осталась старая программа, она и работает. Кажется, что прошивка не меняется;
+</li><li>
+если по адресу <code>0x08000000</code> пусто, плата просто молчит.
+</li></ul>
+<p>Поэтому для обычной прошивки берите <code>.elf</code> или <code>.hex</code>: адрес уже внутри. Файл <code>.bin</code> нужен там, где адрес задаёт кто-то другой, например свой загрузчик из урока <a href="../m06/9.html">6.9</a>.</p>
+<aside class="co co-note"><p><strong>Можно и без программы.</strong> Плата NUCLEO видна в Windows как диск с именем <code>NOD_F446RE</code>. Скопируйте на него <code>.bin</code> или <code>.hex</code>, и ST-LINK сам прошьёт чип. Но проверки нет, а об ошибке скажет только файл <code>FAIL.TXT</code> на этом диске.</p></aside>
+<aside aria-label="Дополнительно: видео к разделу «7. Опыт 4. Записать прошивку из файла #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=TBvHGGYKScM" rel="noopener noreferrer" target="_blank" title="YouTube: STM32G0. Урок 10. Загрузка сохраненной прошивки через SWD, ST-Link и System Memory Bootloader">Готовый файл в чип тремя способами</a><small>весь ролик, 16 минут, на русском, канал КОМПЭЛ</small><p>SWD, ST-LINK и загрузчик в системной памяти. Показано на STM32G0.</p></li></ul></aside><aside aria-label="Дополнительно: видео к разделу «Ловушка файла .bin #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=6aC77WnMq20&amp;t=530s" rel="noopener noreferrer" target="_blank" title="YouTube: Demystifying Firmware Files: A Visual Breakdown of HEX, BIN, and ELF!">Файл .bin для STM32F411</a><small>8:50–⁠11:49, 3 минуты, на английском, канал Avinashee Tech</small><p>С 4:12 показан файл .hex для того же чипа.</p></li></ul></aside><h2 id="8-opyt-5-nayti-raznicu-mezhdu-dvumya-proshivkami">8. Опыт 5. Найти разницу между двумя прошивками<a aria-label="Ссылка на раздел" class="hl" href="#8-opyt-5-nayti-raznicu-mezhdu-dvumya-proshivkami">#</a></h2>
+<p>Плата для этого опыта не нужна.</p>
+<ol><li>
+Соберите <code>Clock_uart</code>. Скопируйте <code>Debug\Clock_uart.bin</code> в <code>D:\STM32\old.bin</code>.
+</li><li>
+В <code>main.c</code> поменяйте один знак: вместо <code>"SYSCLK = "</code> напишите <code>"SYSCLK : "</code>. Соберите ещё раз, скопируйте новый файл в <code>D:\STM32\new.bin</code>.
+</li><li>
+В CubeProgrammer нажмите <strong>Ctrl+F</strong> или выберите в меню кнопки <strong>Read</strong> пункт <strong>Compare two files</strong>. Укажите оба файла.
+</li></ol>
+<p>Отличия показаны красным:</p>
+<figure><img alt="Рис. 4. Один изменённый знак в тексте это один изменённый байт. Схема автора курса, данные настоящие." decoding="async" height="480" loading="lazy" src="../img/910f74cc510753.webp" style="max-width:min(100%,672px)" width="1696"/><figcaption><b>Рис. 4.</b> Один изменённый знак в тексте это один изменённый байт. Схема автора курса, данные настоящие.</figcaption></figure>
+<p>То же умеет сама Windows. Откройте командную строку в папке <code>D:\STM32</code> и введите:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code>fc /b old.bin new.bin</code></pre></div>
+<p>Ответ:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code>00000A4B: 3D 3A</code></pre></div>
+<p>Слева место в файле, дальше старый и новый байт. Байт <code>3D</code> это знак <code>=</code>, байт <code>3A</code> это <code>:</code>. Адрес в чипе получится, если прибавить начало Flash: <code>0x08000000</code> + <code>0xA4B</code> = <code>0x08000A4B</code>.</p>
+<h3 id="a-esli-dobavit-odnu-stroku-koda">А если добавить одну строку кода<a aria-label="Ссылка на раздел" class="hl" href="#a-esli-dobavit-odnu-stroku-koda">#</a></h3>
+<p>Верните текст назад и добавьте в <code>main</code> перед циклом <code>uart_puts("Hello!\r\n");</code>. <strong>До сравнения угадайте:</strong> сколько из прежних 2704 байт изменится, десять, сто или больше?</p>
+<p>Соберите и сравните с <code>old.bin</code>. Файл стал длиннее на 20 байт, а из прежних байт отличаются <strong>737</strong>.</p>
+<p>Программа почти та же, но новая команда сдвинула всё, что стояло после неё. У функций сменились адреса, а значит, и все команды вызова. Вывод: сравнение файлов хорошо отвечает на вопрос «та же это прошивка или нет». На вопрос «что изменили в тексте программы» отвечает git.</p>
+<h3 id="sravnit-s-tem-chto-v-chipe">Сравнить с тем, что в чипе<a aria-label="Ссылка на раздел" class="hl" href="#sravnit-s-tem-chto-v-chipe">#</a></h3>
+<p>Подключитесь к плате и нажмите <strong>Ctrl+T</strong>, пункт <strong>Compare memory with file</strong>. Выберите <code>Clock_uart.hex</code>. Если в чипе та же прошивка, красного не будет. Так проверяют прибор, про который говорят «там последняя версия».</p>
+<h2 id="9-opyt-6-steret">9. Опыт 6. Стереть<a aria-label="Ссылка на раздел" class="hl" href="#9-opyt-6-steret">#</a></h2>
+<p>Копия <code>backup_f446.bin</code> из опыта 3 у вас есть? Тогда можно.</p>
+<p><strong>Один сектор:</strong></p>
+<ol><li>
+Слева <strong>Erasing &amp; programming</strong>, справа вкладка <strong>Erase flash memory</strong>. Там список секторов.
+</li><li>
+Отметьте сектор <strong>7</strong>. В нём ничего нет, наша программа занимает только начало сектора 0.
+</li><li>
+Нажмите <strong>Erase selected sectors</strong>, согласитесь. Программа на плате продолжит работать: её сектор не тронут.
+</li></ol>
+<p>Секторы на F446 разного размера:</p>
+<div class="tw"><table><thead><tr><th>Сектор</th><th>Начало</th><th>Размер</th></tr></thead><tbody><tr><td class="nw nw-l">0, 1, 2, 3</td><td><code class="cw">0x08000000</code>, <code class="cw">0x08004000</code>, <code class="cw">0x08008000</code>, <code class="cw">0x0800C000</code></td><td>по 16 КБ</td></tr><tr><td>4</td><td><code class="cw">0x08010000</code></td><td class="nw">64 КБ</td></tr><tr><td class="nw">5, 6, 7</td><td><code class="cw">0x08020000</code>, <code class="cw">0x08040000</code>, <code class="cw">0x08060000</code></td><td>по 128 КБ</td></tr></tbody></table></div>
+<p>Стирать по секторам нужно, когда в конце Flash хранятся настройки, как в уроке <a href="../m10/10.html">10.10</a>: программу меняют, а настройки остаются.</p>
+<p><strong>Весь чип:</strong></p>
+<ol><li>
+Нажмите <strong>Full chip erase</strong> и согласитесь.
+</li><li>
+Вернитесь в <strong>Memory &amp; file edition</strong>, прочитайте <code>0x08000000</code>. Везде <code>FFFFFFFF</code>.
+</li><li>
+Проверьте всю Flash сразу: <strong>Ctrl+L</strong>, это <strong>Blank check</strong>. Если где-то остался не пустой байт, программа назовёт первый такой адрес.
+</li><li>
+Нажмите <strong>Disconnect</strong> и RESET. LD2 не мигает, в PuTTY тишина. Плата не сломана, ей просто нечего выполнять.
+</li></ol>
+<aside aria-label="Дополнительно: видео к разделу «9. Опыт 6. Стереть #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=uxaReHFBVRg" rel="noopener noreferrer" target="_blank" title="YouTube: Programming STM32 MCUs using STM32CubeProgrammer: Part 2">Полное стирание и прошивка партии плат</a><small>весь ролик, 6 минут, на английском, канал STMicroelectronics</small><p>Вторая часть.</p></li></ul></aside><h2 id="10-opyt-7-zazhech-svetodiod-v-pustom-chipe">10. Опыт 7. Зажечь светодиод в пустом чипе<a aria-label="Ссылка на раздел" class="hl" href="#10-opyt-7-zazhech-svetodiod-v-pustom-chipe">#</a></h2>
+<p>В чипе сейчас нет ни одного байта программы. А светодиод всё равно зажжётся: регистр меняет не программа, а запись по нужному адресу. Кто её сделал, ядро или программатор, ножке безразлично.</p>
+<ol><li>
+Нажмите <strong>Connect</strong>, режим <strong>Normal</strong>. Предупреждение <code>The core is locked up</code> в журнале здесь нормально: ядру нечего выполнять.
+</li><li>
+Слева выберите <strong>Registers</strong> (значок REG). Вверху в списке <strong>Peripheral</strong> выберите <strong>RCC</strong>.
+</li><li>
+Найдите <code>AHB1ENR</code> и раскройте его. Поставьте <code>GPIOAEN</code> в 1 и нажмите <strong>Apply</strong>. Порт A получил такты.
+</li><li>
+В списке выберите <strong>GPIOA</strong>. В <code>MODER</code> поставьте поле <code>MODER5</code> в 1 (в двоичном виде <code>01</code>, это выход), нажмите <strong>Apply</strong>.
+</li><li>
+В <code>ODR</code> поставьте <code>ODR5</code> в 1, нажмите <strong>Apply</strong>. Загорелся зелёный LD2.
+</li><li>
+Верните <code>ODR5</code> в 0. Погас.
+</li></ol>
+<p>Нажмите <strong>Read</strong> и сравните числа целиком:</p>
+<div class="tw"><table><thead><tr><th>Регистр</th><th>Адрес</th><th>До</th><th>После</th></tr></thead><tbody><tr><td><code class="cl">RCC<wbr>-&gt;AHB1ENR</code></td><td><code class="cw">0x40023830</code></td><td><code class="cw">00000000</code></td><td><code class="cw">00000001</code></td></tr><tr><td><code class="cl">GPIOA<wbr>-&gt;MODER</code></td><td><code class="cw">0x40020000</code></td><td><code class="cw">A8000000</code></td><td><code class="cw">A8000400</code></td></tr><tr><td><code class="cw">GPIOA-&gt;ODR</code></td><td><code class="cw">0x40020014</code></td><td><code class="cw">00000000</code></td><td><code class="cw">00000020</code></td></tr></tbody></table></div>
+<p>Это те же три шага, что в первой программе из урока <a href="../m06/1.html">6.1</a>. Только раньше их делал код.</p>
+<ul><li>
+<strong>Не трогайте в </strong><code><strong>MODER</strong></code><strong> ничего, кроме поля 5.</strong> Старшие цифры <code>A8</code> держат ножки PA13, PA14 и PA15 за отладчиком. Обнулите их, и связь с чипом пропадёт. Вернуть её поможет <strong>Connect under reset</strong>.
+</li><li>
+<strong>Забыли шаг 3?</strong> Запись в <code>MODER</code> не сработает: без тактов порт читается нулями.
+</li><li>
+Так проверяют новую плату: программы ещё нет, а светодиод, реле или кнопку уже можно попробовать.
+</li></ul>
+<p><strong>Верните прошивку.</strong> <strong>Erasing &amp; programming &gt; Browse</strong>, файл <code>backup_f446.bin</code>, <strong>Start address</strong> <code>0x08000000</code>, <strong>Start Programming</strong>. LD2 снова мигает. Вы только что полностью стёрли и восстановили плату.</p>
+<h2 id="11-option-bytes-posmotret-no-ne-menyat">11. Option bytes: посмотреть, но не менять<a aria-label="Ссылка на раздел" class="hl" href="#11-option-bytes-posmotret-no-ne-menyat">#</a></h2>
+<p><strong>Option bytes</strong> это настройки самого чипа. Они лежат отдельно от программы, и чип читает их сразу после включения, раньше первой команды.</p>
+<p>Откройте слева <strong>Option bytes</strong> и просто посмотрите. На новой F446RE там такие значения:</p>
+<div class="tw"><table><thead><tr><th>Настройка</th><th>Сейчас</th><th>Что значит</th></tr></thead><tbody><tr><td><strong>RDP</strong></td><td><code class="cw">AA</code></td><td>Защиты от чтения нет</td></tr><tr><td><strong>BOR_LEV</strong></td><td><code>3</code></td><td>Сброс по низкому питанию выключен, работает только простой контроль включения</td></tr><tr><td><strong>WDG_SW</strong></td><td>включено</td><td>Сторожевой таймер запускает программа, а не железо</td></tr><tr><td><strong>nRST_STOP</strong>, <strong>nRST_STDBY</strong></td><td>включено</td><td>Чип не сбрасывается, когда засыпает</td></tr><tr><td><strong>nWRP0</strong> … <strong>nWRP7</strong></td><td>включено</td><td>Секторы не защищены от записи. Буква <code>n</code> значит «не»: 1 это «защиты нет»</td></tr></tbody></table></div>
+<p>Кнопка <strong>Apply</strong> внизу записывает изменения в чип. Не нажимайте её без ясной цели.</p>
+<p><strong>Уровни защиты RDP:</strong></p>
+<div class="tw"><table><thead><tr><th>Уровень</th><th>Что можно</th><th>Как вернуться</th></tr></thead><tbody><tr><td>0, значение <code class="cw">AA</code></td><td>Всё</td><td></td></tr><tr><td>1, любое другое</td><td>Программа работает, но прочитать Flash через ST-LINK нельзя</td><td>Вернуть <code class="cw">AA</code>. Вся Flash сотрётся</td></tr><tr><td>2, значение <code class="cw">CC</code></td><td>Программа работает, отладчик отключён навсегда</td><td><strong>Никак.</strong> Чип нельзя перепрошить никогда</td></tr></tbody></table></div>
+<aside class="co co-note"><p><strong>Значение </strong><code><strong>CC</strong></code><strong> не выбирают из любопытства.</strong> Уровень 2 необратим, и ST не снимет его даже по просьбе (<a href="https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf#page=75" rel="noopener noreferrer" target="_blank">RM0390, с. 75</a>).</p></aside>
+<p>Подробно о защите, сбросе по питанию и порядке записи рассказывает урок 10.20 <small class="soon-m">готовится</small>.</p>
+<aside aria-label="Дополнительно: видео к разделу «11. Option bytes: посмотреть, но не менять #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=S-fOobgttXQ&amp;t=370s" rel="noopener noreferrer" target="_blank" title="YouTube: Защита прошивки STM32. Часть 1. Защита от считывания (RDP) и обнаружение отключения (BOR).">Защита от считывания RDP</a><small>6:10–⁠18:13, 12 минут, на русском, канал Vladimir Medintsev</small><p>Только посмотреть: уровень 2 этой защиты снять нельзя.</p></li><li><a href="https://www.youtube.com/watch?v=q0vbKRoLETs" rel="noopener noreferrer" target="_blank" title="YouTube: Programming STM32 MCUs using STM32CubeProgrammer: Part 3">Option bytes и внешняя память</a><small>весь ролик, 6 минут, на английском, канал STMicroelectronics</small><p>Третья часть.</p></li></ul></aside><h2 id="12-to-zhe-samoe-iz-komandnoy-stroki">12. То же самое из командной строки<a aria-label="Ссылка на раздел" class="hl" href="#12-to-zhe-samoe-iz-komandnoy-stroki">#</a></h2>
+<p>У CubeProgrammer есть брат без окна: <code>STM32_Programmer_CLI.exe</code>, он лежит в той же установке, в папке <code>bin</code>. Его зовут из других программ, когда прошивать надо часто и одинаково.</p>
+<p>Откройте командную строку (<strong>Win+R</strong>, <code>cmd</code>) и перейдите в папку:</p>
+<div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code><span class="y-nb">cd</span><span class="y-w"> </span>/d<span class="y-w"> </span><span class="y-s2">"C:\Program Files\STMicroelectronics\STM32Cube\STM32CubeProgrammer\bin"</span></code></pre></div>
+<p>Команды читаются слева направо: сначала подключиться, потом сделать.</p>
+<div class="tw"><table><thead><tr><th>Команда</th><th>Что делает</th></tr></thead><tbody><tr><td><code class="cl">STM32_<wbr>Programmer_<wbr>CLI -l</code></td><td>Показать все найденные ST-LINK и порты</td></tr><tr><td><code class="cl">STM32_<wbr>Programmer_<wbr>CLI -c port=<wbr>SWD</code></td><td>Подключиться и показать чип</td></tr><tr><td><code class="cl">… -c port=<wbr>SWD -r32 0x08000000 0x10</code></td><td>Прочитать 16 байт и показать словами</td></tr><tr><td><code class="cl">… -c port=<wbr>SWD -r 0x08000000 0x80000 D:\<wbr>STM32\<wbr>backup<wbr>.bin</code></td><td>Сохранить всю Flash в файл</td></tr><tr><td><code class="cl">… -c port=<wbr>SWD -w D:\<wbr>STM32\<wbr>fw<wbr>.hex -v -rst</code></td><td>Записать, проверить, запустить</td></tr><tr><td><code class="cl">… -c port=<wbr>SWD -w D:\<wbr>STM32\<wbr>fw<wbr>.bin 0x08000000 -v -rst</code></td><td>То же для <code class="cw">.bin</code>: добавился адрес</td></tr><tr><td><code class="cl">… -c port=<wbr>SWD -e 6 7</code></td><td>Стереть секторы 6 и 7</td></tr><tr><td><code class="cl">… -c port=<wbr>SWD -e all</code></td><td>Стереть всё</td></tr><tr><td><code class="cl">… -c port=<wbr>SWD -blankcheck</code></td><td>Проверить, что чип пуст</td></tr><tr><td><code class="cl">… -c port=<wbr>SWD -ob displ</code></td><td>Показать option bytes</td></tr><tr><td><code class="cl">… -c port=<wbr>SWD mode=<wbr>UR reset=<wbr>HWrst -e all</code></td><td>Стереть плату, которая не отвечает</td></tr><tr><td><code class="cl">… -c port=<wbr>SWD mode=<wbr>HOTPLUG -r32 0x40020000 0x20</code></td><td>Прочитать регистры GPIOA, не останавливая программу</td></tr></tbody></table></div>
+<p>Многоточие заменяет <code>STM32_Programmer_CLI</code>.</p>
+<ul><li>
+<strong>Ключ </strong><code><strong>-v</strong></code><strong> ставят сразу после </strong><code><strong>-w</strong></code><strong>.</strong> В другом месте команды он не сработает.
+</li><li>
+<strong>Регистры читают с </strong><code><strong>mode=HOTPLUG</strong></code><strong>.</strong> Без него программатор сбросит чип, и вы увидите нули вместо живых значений.
+</li><li>
+<strong>Команды «сравнить» нет.</strong> Прочитайте память в файл и сравните через <code>fc /b</code>.
+</li></ul>
+<h3 id="proshivka-peretaskivaniem">Прошивка перетаскиванием<a aria-label="Ссылка на раздел" class="hl" href="#proshivka-peretaskivaniem">#</a></h3>
+<p>Каждый раз набирать длинную команду неудобно. Пусть это делает файл <code>flash.bat</code>: на него перетаскивают прошивку, а он сам решает, нужен ли адрес, и ясно пишет результат.</p>
+<ol><li>
+Создайте на рабочем столе текстовый файл и назовите его <code>flash.bat</code>. Если Windows прячет расширения, включите их в Проводнике: <strong>Вид &gt; Показать &gt; Расширения имён файлов</strong>.
+</li><li>
+Правый клик, <strong>Изменить</strong>, вставьте текст ниже и сохраните.
+</li></ol>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:31" tabindex="0"><code>@echo off
+setlocal
+set "CLI=C:\Program Files\STMicroelectronics\STM32Cube\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe"
+set "LOG=%TEMP%\flash_log.txt"
+set "RESULT=ERROR: the board is NOT flashed"
+
+if not exist "%CLI%" (
+    echo CubeProgrammer is not installed
+    goto end
+)
+if "%~1"=="" (
+    echo Drag a .elf, .hex or .bin file onto flash.bat
+    goto end
+)
+
+set "ADDR="
+if /i "%~x1"==".bin" set "ADDR=0x08000000"
+
+"%CLI%" -c port=SWD mode=UR -w "%~1" %ADDR% -v -rst &gt; "%LOG%" 2&gt;&amp;1
+type "%LOG%"
+
+findstr /c:"Download verified successfully" "%LOG%" &gt;nul
+if not errorlevel 1 set "RESULT=OK: %~nx1"
+findstr /c:"Error:" "%LOG%" &gt;nul
+if not errorlevel 1 set "RESULT=ERROR: the board is NOT flashed"
+
+echo.
+echo === %RESULT% ===
+
+:end
+pause</code></pre></div>
+<ol start="3"><li>
+Перетащите на значок <code>flash.bat</code> файл <code>Clock_uart.hex</code>.
+</li></ol>
+<p>Последняя строка скажет, чем кончилось:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code>=== OK: Clock_uart.hex ===</code></pre></div>
+<p>Готовый файл лежит в папке курса <a class="fl" href="../files/kurs-06.zip" download title="Скачать архив с этими файлами"><code>06_CubeIDE_и_регистры\Код\Урок_6.12</code></a>.</p>
+<p><strong>Как он устроен:</strong></p>
+<div class="tw"><table><thead><tr><th>Строка</th><th>Зачем</th></tr></thead><tbody><tr><td><code class="cw">"%~1"</code></td><td>Файл, который на него перетащили. Кавычки нужны, если в пути есть пробел</td></tr><tr><td><code class="cl">"%~x1"==".bin"</code></td><td>Расширение файла. Только для <code class="cw">.bin</code> подставляется адрес</td></tr><tr><td><code class="cw">mode=UR</code></td><td>Подключение под сбросом. Так прошьётся и плата, у которой программа мешает отладчику</td></tr><tr><td><code class="cl">&gt; "%LOG%" 2&gt;&amp;1</code></td><td>Вывод программатора сохраняется в файл, чтобы его можно было проверить</td></tr><tr><td><code class="cw">findstr</code></td><td>Ищет в журнале слова <code class="cl">Download verified successfully</code> и <code class="cw">Error:</code></td></tr></tbody></table></div>
+<p><strong>Почему он проверяет текст, а не код возврата.</strong> Обычно программа сообщает об ошибке числом: 0 всё хорошо, 1 ошибка. На форуме ST описаны случаи, когда при оборванной записи CubeProgrammer возвращал 0. Строка о проверке надёжнее: она появляется, только если записанное прочитали назад и оно совпало. А вторая проверка ловит случай, когда в журнале есть и она, и ошибка.</p>
+<aside aria-label="Дополнительно: видео к разделу «12. То же самое из командной строки #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=mRDbnhS1aow" rel="noopener noreferrer" target="_blank" title="YouTube: stm32cube programmer">CubeProgrammer из командной строки</a><small>весь ролик, 4 минуты, на английском, канал ElectroMage</small><p>Ролик 2019 года.</p></li></ul></aside><h2 id="13-ostalnye-vkladki">13. Остальные вкладки<a aria-label="Ссылка на раздел" class="hl" href="#13-ostalnye-vkladki">#</a></h2>
+<div class="tw tcs" style='--h2:"Что умеет: ";--h3:"Когда пригодится: "'><table><thead><tr><th>Вкладка</th><th>Что умеет</th><th>Когда пригодится</th></tr></thead><tbody><tr><td><strong>MCU core</strong></td><td>Запустить, остановить, сделать один шаг, показать регистры ядра</td><td>Проверить, жив ли чип, без проекта</td></tr><tr><td><strong>Serial Wire Viewer</strong></td><td>Показывает <code class="cw">printf</code>, который идёт через вывод SWO</td><td>Как в уроке <a href="../m06/6.html">6.6</a>, но без CubeIDE. Только F446RE и H743ZI2</td></tr><tr><td><strong>Registers</strong></td><td>Все регистры с именами, менять и сохранять в файл</td><td>Опыт 7; снимок состояния зависшей платы</td></tr><tr><td><strong>Fault Analyzer</strong></td><td>Объясняет, почему программа попала в HardFault</td><td>Прибор завис, а проекта под рукой нет. Подробно об авариях в уроке <a href="../m06/6.html">6.6</a></td></tr><tr><td><strong>External loaders</strong></td><td>Учит программу писать во внешнюю микросхему памяти</td><td>Плата с большой Flash на Quad-SPI</td></tr><tr><td><strong>Automatic mode</strong> (в <strong>Erasing &amp; programming</strong>)</td><td>Ждёт плату, прошивает, просит следующую</td><td>Партия одинаковых плат</td></tr><tr><td><strong>Calculator</strong></td><td>Перевод чисел между системами счисления, работа с битами</td><td>Плата не нужна</td></tr><tr><td><strong>Fill memory</strong> (Ctrl+M)</td><td>Заполняет память одним значением</td><td>Проверить своё чтение Flash</td></tr><tr><td><strong>Live Update</strong> (галочка у журнала)</td><td>Перечитывает память сама, изменившееся подсвечивает</td><td>Следить за переменной в режиме Hot plug</td></tr></tbody></table></div>
+<h3 id="obnovit-proshivku-samogo-st-link">Обновить прошивку самого ST-LINK<a aria-label="Ссылка на раздел" class="hl" href="#obnovit-proshivku-samogo-st-link">#</a></h3>
+<p>ST-LINK на плате тоже микроконтроллер, и у него своя прошивка. Новые версии CubeIDE и CubeProgrammer иногда отказываются работать со старой.</p>
+<ol><li>
+Нажмите <strong>Disconnect</strong>. Закройте отладку в CubeIDE.
+</li><li>
+Справа нажмите <strong>Firmware upgrade</strong>. Откроется отдельное окно.
+</li><li>
+Если платы в списке нет, нажмите <strong>Refresh device list</strong>.
+</li><li>
+Нажмите <strong>Open in update mode</strong>. Появятся текущая и новая версия.
+</li><li>
+Нажмите <strong>Upgrade</strong> и не трогайте кабель, пока не закончится.
+</li></ol>
+<p>Кнопка <strong>Upgrade</strong> серая? Выдерните и вставьте USB, нажмите <strong>Refresh device list</strong>, снова <strong>Open in update mode</strong>. Ваша программа в чипе при этом не меняется. То же окно есть в CubeIDE: <strong>Help &gt; ST-LINK Upgrade</strong>.</p>
+<p>В октябре 2026 года последние версии такие: <code>V2J49M36</code> для ST-LINK/V2-1 (NUCLEO-F446RE и NUCLEO-G071RB) и <code>V3J18M12</code> для STLINK-V3 (NUCLEO-H743ZI2).</p>
+<aside aria-label="Дополнительно: видео к разделу «13. Остальные вкладки #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=8a0CUodjPYA" rel="noopener noreferrer" target="_blank" title="YouTube: STM32Cube tools in practice - STM32CubeProgrammer - debugging features">Регистры и причина сбоя в CubeProgrammer</a><small>весь ролик, 8 минут, на английском, канал STMicroelectronics</small></li></ul></aside><aside aria-label="Дополнительно: видео к разделу «Обновить прошивку самого ST-LINK #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=a0RWf2hjyH8" rel="noopener noreferrer" target="_blank" title="YouTube: ST-Link Firmware Upgradation | Robu’s Two Minute Tutorials | Robu.in |">Обновить прошивку ST-LINK</a><small>весь ролик, 2 минуты, на английском, канал Robu's Two Minute Tutorials</small></li></ul></aside><h2 id="14-proshit-druguyu-platu-programmatorom-s-nucleo">14. Прошить другую плату программатором с NUCLEO<a aria-label="Ссылка на раздел" class="hl" href="#14-proshit-druguyu-platu-programmatorom-s-nucleo">#</a></h2>
+<p>Отдельный ST-LINK покупать не обязательно. Верхняя часть NUCLEO-F446RE это готовый программатор, и он умеет работать с любой платой на STM32: с самодельной, с купленным модулем, с чужим прибором.</p>
+<figure><img alt="Рис. 5. Какие провода нужны. Схема автора курса по UM1724, с. 17–20." decoding="async" height="672" loading="lazy" src="../img/d7d0fa8e8b41b1.webp" style="max-width:min(100%,672px)" width="1696"/><figcaption><b>Рис. 5.</b> Какие провода нужны. Схема автора курса по UM1724, с. 17–⁠20.</figcaption></figure>
+<ol><li>
+Отключите NUCLEO от USB и снимите <strong>обе</strong> перемычки CN2, на фото 1 они под номером 3. Теперь ST-LINK отсоединён от своего чипа.
+</li><li>
+Держите плату разъёмом USB вверх и найдите слева столбик CN4 из шести контактов. Контакт <strong>1 верхний</strong>, контакт 6 нижний, у надписи <code>CN4</code>.
+</li><li>
+Соедините контакты 1–⁠4 с вашей платой, как на рисунке 5.
+</li><li>
+Подайте питание на вашу плату. <strong>NUCLEO её не питает:</strong> контакт 1 только измеряет напряжение. Оно должно быть от 3 до 3,6 В.
+</li><li>
+Подключите NUCLEO к USB и нажмите в CubeProgrammer <strong>Connect</strong>. Справа появится уже другой чип, ваш.
+</li></ol>
+<ul><li>
+<strong>Поле Target voltage показывает почти 0?</strong> Не подключён контакт 1 или на вашей плате нет питания.
+</li><li>
+<strong>Провод NRST</strong> нужен только для <strong>Connect under reset</strong>. На NUCLEO эта линия соединена и с её собственным чипом. Поэтому ST просит перед тем, как подключить контакт 5, убрать перемычку под пайку SB12 на обороте. Пока без NRST всё работает, не трогайте её.
+</li><li>
+<strong>Закончили? Верните перемычки CN2.</strong> Без них NUCLEO не прошьёт сама себя, и CubeIDE будет писать, что чип не найден.
+</li></ul>
+<p>На NUCLEO-G071RB то же самое, только перемычки снимают с <strong>CN4</strong>, а провода ставят на <strong>CN11</strong> (<a href="https://www.st.com/resource/en/user_manual/um2324-stm32-nucleo64-boards-mb1360-stmicroelectronics.pdf#page=16" rel="noopener noreferrer" target="_blank">UM2324, с. 16</a>). Для NUCLEO-H743ZI2 такого способа в руководстве ST нет.</p>
+<aside aria-label="Дополнительно: видео к разделу «14. Прошить другую плату программатором с NUCLEO #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=S6DGE0gNxtA" rel="noopener noreferrer" target="_blank" title="YouTube: st-link/v2: Программирование через интерфейс SWD">Прошивка через разъём SWD</a><small>весь ролик, 7 минут, на русском, канал Sappise</small><p>Отдельный ST-LINK/V2. Ролик 2015 года, программа в нём старая.</p></li><li><a href="https://www.youtube.com/watch?v=ijvZxSwwXh4" rel="noopener noreferrer" target="_blank" title="YouTube: EXTERNAL ST-LINK debugger(STM32) interFACING with STM32 without DEBUGGER #stlink #stm32  #debugger">ST-LINK одной платы прошивает другую</a><small>весь ролик, 3 минуты, на английском, канал Learnbyfun | Inventora Academy</small></li></ul></aside><h2 id="15-esli-st-link-net-zagruzchik-vnutri-chipa">15. Если ST-LINK нет: загрузчик внутри чипа<a aria-label="Ссылка на раздел" class="hl" href="#15-esli-st-link-net-zagruzchik-vnutri-chipa">#</a></h2>
+<p>В каждый STM32 на заводе записан маленький <strong>загрузчик</strong>. Он лежит в System memory, отдельно от вашей программы, и стереть его нельзя. Он умеет принять прошивку по UART, а на некоторых чипах и по USB. Так шьют платы, на которых нет ни ST-LINK, ни разъёма для него.</p>
+<figure id="p-0087f044"><img alt="Фото 2. Кабель USB-UART: микросхема спрятана в разъёме. Чёрный провод земля, белый вход RX, зелёный выход TX. Красный это 5 В от USB, его к плате с собственным питанием не подключают. Фото: Adafruit, CC BY-SA 3.0." data-kind="jpg" decoding="async" height="728" loading="lazy" src="../img/0087f0444f10ae.webp" style="max-width:min(100%,408px)" width="970"/><figcaption>Фото 2. Кабель USB-UART: микросхема спрятана в разъёме. Чёрный провод земля, белый вход RX, зелёный выход TX. Красный это 5 В от USB, его к плате с собственным питанием не подключают. Фото: <a href="https://learn.adafruit.com/assets/17662" rel="noopener noreferrer" target="_blank">Adafruit</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ru" rel="noopener noreferrer" target="_blank">CC BY-SA 3.0</a>.</figcaption></figure>
+<p>Общий порядок такой:</p>
+<ol><li>
+Заставить чип запустить загрузчик, а не вашу программу.
+</li><li>
+Соединить ножки UART с компьютером через переходник USB-UART на <strong>3,3 В</strong>: RX к TX, TX к RX, земля к земле.
+</li><li>
+В CubeProgrammer вместо <strong>ST-LINK</strong> выбрать <strong>UART</strong>, указать порт COM, 115200, <strong>Parity</strong> Even, и нажать <strong>Connect</strong>. Чётность нужна обязательно: загрузчик говорит только так.
+</li><li>
+Дальше всё как обычно: читать, стирать, писать.
+</li></ol>
+<div class="tw tcs" style='--h2:"F446RE: ";--h3:"G071RB: ";--h4:"H743ZI2: "'><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Как запустить</td><td>BOOT0 соединить с 3,3 В и нажать RESET. На NUCLEO-F446RE это перемычка на контакты 7 и 5 разъёма CN7</td><td>Стереть Flash целиком и выключить питание: пустой чип сам уходит в загрузчик</td><td>То же самое. На NUCLEO-H743ZI2 это перемычка на контакты 5 и 7 разъёма CN11</td></tr><tr><td>UART загрузчика</td><td>USART1: PA9, PA10. USART3: PB10, PB11 или PC10, PC11</td><td>USART1: PA9, PA10. USART2: <strong>PA2, PA3</strong>. USART3: PC10, PC11</td><td>USART1: PA9, PA10. USART2: PA2, PA3. USART3: PB10, PB11</td></tr><tr><td>Хватит ли кабеля USB платы</td><td>Нет: он подключён к USART2, а загрузчик его не слушает. Нужен переходник</td><td><strong>Да:</strong> USB платы идёт как раз на PA2 и PA3</td><td>Нет: он идёт на PD8 и PD9</td></tr></tbody></table></div>
+<p>Попробовать без переходника можно на NUCLEO-G071RB. Сотрите чип, выдерните и вставьте USB, выберите <strong>UART</strong> и порт COM платы. После записи снова выдерните USB: чип проверяет, пуст ли он, только при включении питания, кнопки RESET мало (<a href="https://www.st.com/resource/en/reference_manual/rm0444-stm32g0x1-advanced-armbased-32bit-mcus-stmicroelectronics.pdf#page=69" rel="noopener noreferrer" target="_blank">RM0444, с. 69</a>).</p>
+<p>Прошивка по UART разобрана в уроке 10.18 <small class="soon-m">готовится</small>, а свой загрузчик в уроке <a href="../m06/9.html">6.9</a>.</p>
+<aside aria-label="Дополнительно: видео к разделу «15. Если ST-LINK нет: загрузчик внутри чипа #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=mXgutdNEEo0" rel="noopener noreferrer" target="_blank" title="YouTube: DIY. Программируем STM32 без программатора через UART и DFU (USB)">Прошить STM32 без программатора</a><small>весь ролик, 24 минуты, на русском, канал NR.electronics</small><p>UART и DFU по USB.</p></li><li><a href="https://www.youtube.com/watch?v=FuuPoJVqfGk" rel="noopener noreferrer" target="_blank" title="YouTube: STM32 Использование встроенного загрузчика. Автономный программатор. Обновление прошивки.">Встроенный загрузчик: зачем и как работает</a><small>0:00–⁠8:44, 9 минут, на русском, канал Vladimir Medintsev</small></li></ul></aside><h2 id="16-ne-rabotaet">16. Не работает<a aria-label="Ссылка на раздел" class="hl" href="#16-ne-rabotaet">#</a></h2>
+<div class="tw tcs" style='--h2:"Причина: ";--h3:"Что делать: "'><table><thead><tr><th>Что видно</th><th>Причина</th><th>Что делать</th></tr></thead><tbody><tr><td>В поле <strong>Serial number</strong> нет номера</td><td>Кабель только для зарядки, нет драйвера или плата не подключена</td><td>Другой кабель. Обновить список круглой стрелкой. Драйвер: <code class="cl">stlink_<wbr>winusb_<wbr>install<wbr>.bat</code> из папки <code class="cw">Drivers</code> внутри установки</td></tr><tr><td><code class="cl">Error: No debug probe detected.</code></td><td>То же самое, но из командной строки</td><td>То же самое</td></tr><tr><td>ST-LINK найден, но занят</td><td>Открыта отладка в CubeIDE или второй CubeProgrammer</td><td>Закрыть лишнее. В диспетчере задач завершить <code class="cl">ST-LINK_<wbr>gdbserver<wbr>.exe</code></td></tr><tr><td><code class="cl">Error: Unable to get core ID</code>, <code class="cl">Error: No STM32 target found!</code></td><td>ST-LINK есть, а чип не отвечает: программа заняла ножки SWD, чип спит или к плате подключено лишнее</td><td>Снять все провода. <strong>Connect under reset</strong> и <strong>Hardware reset</strong>, потом <strong>Full chip erase</strong>. По шагам в уроке <a href="../m01/6.html">1.6</a></td></tr><tr><td><code class="cl">No STM32 target found!</code> сразу после работы с другой платой</td><td>Сняты перемычки CN2</td><td>Вернуть обе на место</td></tr><tr><td><code class="cl">Data read failed</code> при чтении Flash</td><td>Включена защита RDP уровня 1</td><td>Прочитать нельзя. Снять защиту значит стереть чип</td></tr><tr><td>Записалось без ошибок, но работает старая программа</td><td>Файл <code class="cw">.bin</code> записан не по тому адресу</td><td><strong>Start address</strong> <code class="cw">0x08000000</code></td></tr><tr><td>После записи плата молчит</td><td>Не отмечено <strong>Run after programming</strong>, или прошивка от другой платы</td><td>Нажать RESET. Сравнить первое слово прошивки с размером RAM вашего чипа</td></tr><tr><td>Все регистры читаются нулями</td><td>Чип сброшен при подключении, такты блока выключены</td><td>Режим <strong>Hot plug</strong>, для командной строки <code class="cl">mode=<wbr>HOTPLUG</code></td></tr><tr><td>Русские буквы в пути к файлу, запись не идёт</td><td>Программа не всегда понимает кириллицу</td><td>Файлы держать в <code class="cw">D:\STM32</code></td></tr></tbody></table></div>
+<aside aria-label="Дополнительно: видео к разделу «16. Не работает #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=NRY4hsFZLJE" rel="noopener noreferrer" target="_blank" title="YouTube: Если, вдруг, программатор ST-Link дает ошибку.">Если ST-LINK выдаёт ошибку</a><small>весь ролик, 4 минуты, на русском, канал Vladimir Medintsev</small></li><li><a href="https://www.youtube.com/watch?v=gBtP0Tyh8J0" rel="noopener noreferrer" target="_blank" title="YouTube: Error in initializing ST-LINK device. Reason: No device found on target">Ошибка No device found on target: помогает BOOT0</a><small>весь ролик, 2 минуты, на английском, канал Mert GONCU</small></li></ul></aside><h2 id="17-uprazhneniya">17. Упражнения<a aria-label="Ссылка на раздел" class="hl" href="#17-uprazhneniya">#</a></h2>
+<p>Задания 1 и 2 делают без платы. Для задания 4 плата нужна только в конце, чтобы проверить готовый файл.</p>
+<h3 id="zadanie-1-legkoe-dlya-kakoy-platy-eta-proshivka">Задание 1, лёгкое. Для какой платы эта прошивка<a aria-label="Ссылка на раздел" class="hl" href="#zadanie-1-legkoe-dlya-kakoy-platy-eta-proshivka">#</a></h3>
+<p>Вам прислали четыре файла <code>.bin</code> без подписей. Вот их первые 16 байт:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:4" tabindex="0"><code>Файл 1:   00 90 00 20   89 07 00 08   D9 07 00 08   D9 07 00 08
+Файл 2:   00 00 02 20   B9 09 00 08   09 0A 00 08   09 0A 00 08
+Файл 3:   FF FF FF FF   FF FF FF FF   FF FF FF FF   FF FF FF FF
+Файл 4:   00 00 08 24   BD 0B 00 08   11 0C 00 08   11 0C 00 08</code></pre></div>
+<p>Три прошивки собраны для NUCLEO-F446RE, NUCLEO-G071RB и NUCLEO-H743ZI2. Какая для какой? По какому адресу лежит <code>Reset_Handler</code> в каждой? Что не так с файлом 3?</p>
+<ul><li>
+<strong>Начните с</strong> таблицы векторов из раздела 5 и карты памяти из раздела 2.
+</li><li>
+<strong>Должно получиться:</strong> три платы, три адреса и одно объяснение.
+</li></ul>
+<p>Подсказка: сначала переставьте байты каждого слова в обратном порядке. Первое слово покажет, где кончается RAM.</p>
+<details class="answer"><summary>Ответ к заданию 1</summary><div><p>Первые четыре байта это адрес конца стека, следующие четыре это адрес <code>Reset_Handler</code> плюс 1.</p>
+<div class="tw tcs num" style='--h3:"Сколько RAM: ";--h4:"Плата: ";--h5:"Reset_Handler: "'><table><thead><tr><th class="thin">Файл</th><th>Первое слово</th><th>Сколько RAM</th><th>Плата</th><th>Reset_Handler</th></tr></thead><tbody><tr><td>1</td><td><code class="cw">0x20009000</code></td><td><code class="cw">0x9000</code> = 36 КБ</td><td>NUCLEO-G071RB</td><td><code class="cw">0x08000788</code></td></tr><tr><td>2</td><td><code class="cw">0x20020000</code></td><td><code class="cw">0x20000</code> = 128 КБ</td><td>NUCLEO-F446RE</td><td><code class="cw">0x080009B8</code></td></tr><tr><td>3</td><td><code class="cw">0xFFFFFFFF</code></td><td></td><td>Файл сняли с пустого чипа</td><td>нет</td></tr><tr><td>4</td><td><code class="cw">0x24080000</code></td><td>от <code class="cw">0x24000000</code>, это <code class="cw">0x80000</code> = 512 КБ</td><td>NUCLEO-H743ZI2</td><td><code class="cw">0x08000BBC</code></td></tr></tbody></table></div>
+<p><strong>Как перевернуть байты.</strong> <code>00 90 00 20</code> читаем с конца: <code>20</code>, <code>00</code>, <code>90</code>, <code>00</code>. Получается <code>0x20009000</code>.</p>
+<p><strong>Почему адрес на единицу меньше.</strong> Второе слово файла 1 это <code>0x08000789</code>. Последняя единица это метка Thumb, сама функция лежит по адресу <code>0x08000788</code>.</p>
+<p><strong>Осторожно с H743.</strong> Стек там можно поставить и в другую RAM, тогда первое слово будет <code>0x20020000</code>, как у F446. По одному слову такие прошивки не различить. Надёжный признак это <strong>Device ID</strong>, который показывает подключённая плата.</p>
+<p><strong>Зачем это на практике.</strong> Прошивка от другой платы записывается без ошибок и просто не работает. Восьми байтов хватает, чтобы заметить это до записи.</p></div></details>
+<h3 id="zadanie-2-srednee-chto-menyaet-proshivku-a-chto-net">Задание 2, среднее. Что меняет прошивку, а что нет<a aria-label="Ссылка на раздел" class="hl" href="#zadanie-2-srednee-chto-menyaet-proshivku-a-chto-net">#</a></h3>
+<p>Соберите <code>Clock_uart</code> и сохраните <code>Clock_uart.bin</code> под именем <code>old.bin</code>. Потом по очереди делайте одну правку, собирайте, сравнивайте с <code>old.bin</code> и возвращайте всё назад:</p>
+<ol><li>
+Ничего не менять, просто <strong>Project &gt; Clean</strong> и собрать заново.
+</li><li>
+Дописать комментарий.
+</li><li>
+Переименовать переменную <code>last</code> в <code>previous</code>.
+</li><li>
+Поменять оба числа <code>500u</code> в цикле мигания на <code>600u</code>.
+</li><li>
+Поменять оба числа <code>500u</code> на <code>250u</code>.
+</li><li>
+Собрать в конфигурации <strong>Release</strong>.
+</li></ol>
+<p>Сколько байт отличается каждый раз? Почему правки 4 и 5 так похожи, а результат такой разный?</p>
+<ul><li>
+<strong>Начните с</strong> опыта 5. Сравнивать удобнее командой <code>fc /b old.bin new.bin</code>, она перечислит все отличия.
+</li><li>
+<strong>Должно получиться:</strong> таблица из шести строк.
+</li></ul>
+<details class="answer"><summary>Ответ к заданию 2</summary><div><div class="tw"><table><thead><tr><th>Правка</th><th>Размер <code class="cw">.bin</code></th><th>Отличается байт</th></tr></thead><tbody><tr><td>Было</td><td>2704</td><td></td></tr><tr><td>1. Собрать заново</td><td>2704</td><td>0</td></tr><tr><td>2. Комментарий</td><td>2704</td><td>0</td></tr><tr><td>3. Имя переменной</td><td>2704</td><td>0</td></tr><tr><td>4. <code class="cw">500u</code> на <code class="cw">600u</code></td><td>2704</td><td><strong>2</strong></td></tr><tr><td>5. <code class="cw">500u</code> на <code class="cw">250u</code></td><td><strong>2700</strong></td><td><strong>693</strong></td></tr><tr><td>6. Release</td><td>1992</td><td>1498</td></tr></tbody></table></div>
+<p><strong>Правки 1–⁠3.</strong> Комментариев и имён в прошивке нет, там только команды процессора. Одинаковые команды дают одинаковый файл. Поэтому два файла <code>.bin</code> можно сравнивать побайтно.</p>
+<p><strong>Правка 4.</strong> Число стоит в программе два раза: в сравнении и в прибавлении. Изменилось два байта:</p>
+<div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code>00000810: FA 16
+00000818: FA 16</code></pre></div>
+<p><strong>Правка 5.</strong> Числа до 255 помещаются в короткую команду на 2 байта, а 500 и 600 в неё не влезают, им нужна команда на 4 байта. Две команды укоротились, программа стала меньше на 4 байта, и всё, что стояло дальше, сдвинулось. Вместе со сдвигом поменялись адреса функций.</p>
+<p><strong>Вывод.</strong> По числу отличий нельзя судить, большая ли была правка.</p></div></details>
+<h3 id="zadanie-3-srednee-steret-i-vernut-ne-otkryvaya-okon">Задание 3, среднее. Стереть и вернуть, не открывая окон<a aria-label="Ссылка на раздел" class="hl" href="#zadanie-3-srednee-steret-i-vernut-ne-otkryvaya-okon">#</a></h3>
+<p>Повторите опыты 3 и 6 одними командами: сохраните всю Flash, сотрите чип, убедитесь, что он пуст, верните прошивку и докажите, что она вернулась до последнего байта.</p>
+<ul><li>
+<strong>Начните с</strong> раздела 12. Окно CubeProgrammer закройте или нажмите в нём <strong>Disconnect</strong>.
+</li><li>
+<strong>Должно получиться:</strong> после стирания LD2 не мигает, после возврата мигает, а <code>fc</code> не находит различий.
+</li></ul>
+<details class="answer"><summary>Ответ к заданию 3</summary><div><div class="code"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:8" tabindex="0"><code><span class="y-nb">cd</span><span class="y-w"> </span>/d<span class="y-w"> </span><span class="y-s2">"C:\Program Files\STMicroelectronics\STM32Cube\STM32CubeProgrammer\bin"</span>
+
+STM32_Programmer_CLI<span class="y-w"> </span>-c<span class="y-w"> </span><span class="y-nv">port</span><span class="y-o">=</span>SWD<span class="y-w"> </span>-r<span class="y-w"> </span>0x08000000<span class="y-w"> </span>0x80000<span class="y-w"> </span>D:<span class="y-se">\S</span>TM32<span class="y-se">\b</span>ackup.bin
+STM32_Programmer_CLI<span class="y-w"> </span>-c<span class="y-w"> </span><span class="y-nv">port</span><span class="y-o">=</span>SWD<span class="y-w"> </span>-e<span class="y-w"> </span>all
+STM32_Programmer_CLI<span class="y-w"> </span>-c<span class="y-w"> </span><span class="y-nv">port</span><span class="y-o">=</span>SWD<span class="y-w"> </span>-blankcheck
+STM32_Programmer_CLI<span class="y-w"> </span>-c<span class="y-w"> </span><span class="y-nv">port</span><span class="y-o">=</span>SWD<span class="y-w"> </span>-w<span class="y-w"> </span>D:<span class="y-se">\S</span>TM32<span class="y-se">\b</span>ackup.bin<span class="y-w"> </span>0x08000000<span class="y-w"> </span>-v<span class="y-w"> </span>-rst
+STM32_Programmer_CLI<span class="y-w"> </span>-c<span class="y-w"> </span><span class="y-nv">port</span><span class="y-o">=</span>SWD<span class="y-w"> </span>-r<span class="y-w"> </span>0x08000000<span class="y-w"> </span>0x80000<span class="y-w"> </span>D:<span class="y-se">\S</span>TM32<span class="y-se">\a</span>fter.bin
+<span class="y-nb">fc</span><span class="y-w"> </span>/b<span class="y-w"> </span>D:<span class="y-se">\S</span>TM32<span class="y-se">\b</span>ackup.bin<span class="y-w"> </span>D:<span class="y-se">\S</span>TM32<span class="y-se">\a</span>fter.bin</code></pre></div>
+<ol><li>
+Первая команда создаёт файл ровно на 524 288 байт. <strong>Проверьте размер, прежде чем идти дальше.</strong> Нет файла или размер другой: остановитесь, стирать рано.
+</li><li>
+После <code>-e all</code> светодиод гаснет или замирает.
+</li><li>
+<code>-blankcheck</code> сообщает, что память пуста.
+</li><li>
+После записи в выводе есть <code>Download verified successfully</code>, LD2 мигает.
+</li><li>
+<code>fc</code> пишет, что различия не найдены.
+</li></ol>
+<p>Последняя команда чтения снова остановит чип. Нажмите RESET, и программа пойдёт.</p>
+<p>Для NUCLEO-G071RB вместо <code>0x80000</code> напишите <code>0x20000</code>, для NUCLEO-H743ZI2 <code>0x200000</code>.</p></div></details>
+<h3 id="zadanie-4-srednee-ta-li-proshivka-v-plate">Задание 4, среднее. Та ли прошивка в плате<a aria-label="Ссылка на раздел" class="hl" href="#zadanie-4-srednee-ta-li-proshivka-v-plate">#</a></h3>
+<p>Напишите файл <code>check.bat</code>. На него перетаскивают <code>.bin</code>, а он отвечает одной строкой: эта прошивка сейчас в плате или другая.</p>
+<ul><li>
+<strong>Начните с</strong> <code>flash.bat</code> из раздела 12: путь к программе, проверка файла и пауза в конце останутся.
+</li><li>
+<strong>Должно получиться:</strong> <code>SAME</code> для файла, который вы только что прошили, и <code>DIFFERENT</code> для любого другого.
+</li></ul>
+<p>Подсказка: читать всю Flash не надо, хватит стольких байт, сколько в файле. Размер перетащенного файла даёт запись <code>%~z1</code>. Команда <code>fc</code> ставит код возврата 1, если файлы разные.</p>
+<details class="answer"><summary>Ответ к заданию 4</summary><div><div class="code"><div class="code-h"><span></span><button class="copy" type="button">Копировать</button></div><pre style="--n:27" tabindex="0"><code>@echo off
+setlocal
+set "CLI=C:\Program Files\STMicroelectronics\STM32Cube\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe"
+set "CHIP=%TEMP%\from_chip.bin"
+
+if /i not "%~x1"==".bin" (
+    echo Drag a .bin file onto check.bat
+    goto end
+)
+if exist "%CHIP%" del "%CHIP%"
+
+"%CLI%" -c port=SWD mode=UR -r 0x08000000 %~z1 "%CHIP%" -rst
+
+echo.
+if not exist "%CHIP%" (
+    echo === ERROR: the board was not read ===
+    goto end
+)
+fc /b "%~1" "%CHIP%" &gt;nul
+if errorlevel 1 (
+    echo === DIFFERENT: the board has another firmware ===
+) else (
+    echo === SAME: this firmware is in the board ===
+)
+
+:end
+pause</code></pre></div>
+<p>Готовый файл лежит в папке курса <a class="fl" href="../files/kurs-06.zip" download title="Скачать архив с этими файлами"><code>06_CubeIDE_и_регистры\Код\Ответы\Урок_6.12\Задание_4</code></a>.</p>
+<ul><li>
+<strong>Старый файл сначала удаляется.</strong> Иначе при ошибке подключения сравнение пошло бы с прошлым чтением и ответ был бы неверным.
+</li><li>
+<strong>Нет файла после чтения, значит, плата не ответила.</strong> Это отдельный ответ, третий.
+</li><li>
+<code><strong>-rst</strong></code><strong> в конце</strong> запускает программу на плате снова: чтение её остановило.
+</li></ul>
+<p><strong>Чего он не заметит.</strong> Если в чипе прошивка длиннее, но начинается так же, ответ всё равно будет <code>SAME</code>. На практике так почти не бывает: в самом начале лежат адреса функций, и у другой прошивки они другие.</p></div></details>
+<h3 id="zadanie-5-slozhnoe-knopka-i-svetodiod-bez-programmy">Задание 5, сложное. Кнопка и светодиод без программы<a aria-label="Ссылка на раздел" class="hl" href="#zadanie-5-slozhnoe-knopka-i-svetodiod-bez-programmy">#</a></h3>
+<p>Чип остановлен, программа не работает. С помощью одной вкладки <strong>Registers</strong>:</p>
+<ol><li>
+узнайте, нажата ли синяя кнопка B1;
+</li><li>
+зажгите и погасите LD2 через регистр <code>BSRR</code>, а не <code>ODR</code>;
+</li><li>
+составьте такую же таблицу адресов и чисел для NUCLEO-G071RB и NUCLEO-H743ZI2.
+</li></ol>
+<ul><li>
+<strong>Начните с</strong> опыта 7. Кнопка B1 на всех трёх платах сидит на PC13, светодиод на F446RE и G071RB на PA5, на H743ZI2 на PB0.
+</li><li>
+<strong>Должно получиться:</strong> бит 13 в <code>GPIOC-&gt;IDR</code> меняется, когда вы держите кнопку и нажимаете <strong>Read</strong>.
+</li></ul>
+<p>Третий пункт решается на бумаге: нужны только адреса из reference manual или из файла CMSIS. Подсказка: у G071 и H743 ножки после сброса стоят не на вход, а в аналоговом режиме, и <code>IDR</code> в нём всегда читается нулём.</p>
+<details class="answer"><summary>Ответ к заданию 5</summary><div><p><strong>NUCLEO-F446RE.</strong> Кнопке нужны такты порта C, это второй бит <code>AHB1ENR</code>. Вход ножке задавать не надо: порт C после сброса и так на вход.</p>
+<div class="tw"><table><thead><tr><th>Шаг</th><th>Регистр</th><th>Адрес</th><th>Записать</th></tr></thead><tbody><tr><td>Такты портов A и C</td><td><code class="cl">RCC<wbr>-&gt;AHB1ENR</code></td><td><code class="cw">0x40023830</code></td><td><code class="cw">00000005</code></td></tr><tr><td>PA5 на выход</td><td><code class="cl">GPIOA<wbr>-&gt;MODER</code></td><td><code class="cw">0x40020000</code></td><td><code class="cw">A8000400</code></td></tr><tr><td>Зажечь</td><td><code class="cw">GPIOA-&gt;BSRR</code></td><td><code class="cw">0x40020018</code></td><td><code class="cw">00000020</code></td></tr><tr><td>Погасить</td><td><code class="cw">GPIOA-&gt;BSRR</code></td><td><code class="cw">0x40020018</code></td><td><code class="cw">00200000</code></td></tr><tr><td>Прочитать кнопку</td><td><code class="cw">GPIOC-&gt;IDR</code></td><td><code class="cw">0x40020810</code></td><td>Бит 13: <code>1</code> отпущена, <code>0</code> нажата</td></tr></tbody></table></div>
+<p><code>BSRR</code> удобнее: младшая половина ставит биты в 1, старшая сбрасывает, а остальные ножки порта не задеты. Сам регистр только для записи и всегда читается нулём, поэтому результат смотрите в <code>ODR</code>.</p>
+<p><strong>Две другие платы:</strong></p>
+<div class="tw tcs" style='--h2:"G071RB: ";--h3:"H743ZI2: "'><table><thead><tr><th>Шаг</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Такты портов</td><td><code class="cw">RCC-&gt;IOPENR</code>, <code class="cw">0x40021034</code> = <code class="cw">00000005</code></td><td><code class="cl">RCC<wbr>-&gt;AHB4ENR</code>, <code class="cw">0x580244E0</code> = <code class="cw">00000006</code></td></tr><tr><td>Светодиод на выход</td><td><code class="cl">GPIOA<wbr>-&gt;MODER</code>, <code class="cw">0x50000000</code>: было <code class="cw">EBFFFFFF</code>, стало <code class="cw">EBFFF7FF</code></td><td><code class="cl">GPIOB<wbr>-&gt;MODER</code>, <code class="cw">0x58020400</code>: было <code class="cw">FFFFFEBF</code>, стало <code class="cw">FFFFFEBD</code></td></tr><tr><td>Зажечь</td><td><code class="cw">GPIOA-&gt;BSRR</code>, <code class="cw">0x50000018</code> = <code class="cw">00000020</code></td><td><code class="cw">GPIOB-&gt;BSRR</code>, <code class="cw">0x58020418</code> = <code class="cw">00000001</code></td></tr><tr><td>Кнопка на вход</td><td><code class="cl">GPIOC<wbr>-&gt;MODER</code>, <code class="cw">0x50000800</code>: было <code class="cw">FFFFFFFF</code>, стало <code class="cw">F3FFFFFF</code></td><td><code class="cl">GPIOC<wbr>-&gt;MODER</code>, <code class="cw">0x58020800</code>: было <code class="cw">FFFFFFFF</code>, стало <code class="cw">F3FFFFFF</code></td></tr><tr><td>Прочитать кнопку</td><td><code class="cw">GPIOC-&gt;IDR</code>, <code class="cw">0x50000810</code>, бит 13: <code>0</code> нажата</td><td><code class="cw">GPIOC-&gt;IDR</code>, <code class="cw">0x58020810</code>, бит 13: <code>1</code> нажата</td></tr></tbody></table></div>
+<p>На NUCLEO-H743ZI2 кнопка подключена наоборот: нажатая даёт единицу.</p>
+<p>Все числа из обеих таблиц записаны в симуляторе в остановленный чип: светодиод загорался, бит кнопки менялся.</p></div></details>
+<h2 id="18-proverte-sebya">18. Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#18-proverte-sebya">#</a></h2>
+<p>Сначала ответьте сами, вслух или на бумаге. Потом откройте ответы.</p>
+<div class="qz" data-q="m06/12-1" data-t="self" data-v="d74e19"><ol><li class="q">
+Записали <code>Clock_uart.bin</code>. Журнал зелёный, проверка прошла, а плата ведёт себя по-старому. Где искать ошибку?
+<details class="qa"><summary>Показать ответ</summary><div>В поле <strong>Start address</strong>. В файле <code>.bin</code> нет адреса, и программатор верит введённому числу. Нужно <code>0x08000000</code>. Прошивка легла в другое место, а чип после сброса запустил старую программу. С <code>.hex</code> и <code>.elf</code> так не ошибиться.</div></details></li><li class="q">
+Вы нажали <strong>Connect</strong>, и светодиод перестал мигать. Плата сломалась?
+<details class="qa"><summary>Показать ответ</summary><div>Нет. В режиме <strong>Normal</strong> программатор сбрасывает чип и останавливает его. Нажмите <strong>Disconnect</strong> и чёрную кнопку RESET, и программа пойдёт с начала.</div></details></li><li class="q">
+LD2 мигает, а команда <code>-c port=SWD -r32 0x40020000 0x20</code> показывает одни нули. Почему?
+<details class="qa"><summary>Показать ответ</summary><div>Без <code>mode=HOTPLUG</code> программатор сбросил чип. Программа не успела включить такты порта A, а порт без тактов читается нулями.</div></details></li><li class="q">
+С чужого прибора не читается Flash: <code>Data read failed</code>. Можно ли снять с него копию прошивки?
+<details class="qa"><summary>Показать ответ</summary><div>Нет. Включена защита от чтения. Её можно снять, но чип при этом сотрёт всю Flash, и прошивка пропадёт. Так и задумано.</div></details></li><li class="q">
+Вы прошивали другую плату через NUCLEO. Теперь сама NUCLEO не прошивается: ST-LINK виден, а чип не найден. Что забыли?
+<details class="qa"><summary>Показать ответ</summary><div>Вернуть обе перемычки CN2. Без них ST-LINK отсоединён от своего чипа.</div></details></li></ol></div>
+<h2 id="19-chto-provereno">19. Что проверено<a aria-label="Ссылка на раздел" class="hl" href="#19-chto-provereno">#</a></h2>
+<ul><li>
+<strong>Числа в опытах 2, 4 и 5</strong> посчитаны на настоящих сборках проекта <code>Clock_uart</code> компилятором GCC 13.2: первые байты, размеры файлов, один отличающийся байт и 737 отличий после новой строки.
+</li><li>
+<strong>Значения регистров из опыта 7</strong> записаны в остановленный чип в симуляторе Renode. Светодиод зажёгся и погас.
+</li><li>
+<strong>Файлы </strong><code><strong>flash.bat</strong></code><strong> и </strong><code><strong>check.bat</strong></code> запущены в среде Windows (Wine) с подставной программой вместо <code>STM32_Programmer_CLI</code>. Проверены удачная запись, плата не подключена, ошибка при верном коде возврата и путь с пробелом.
+</li><li>
+<strong>Названия кнопок</strong> сверены с документацией ST к версии 2.23.0 и с рисунками руководства UM2237.
+</li><li>
+На настоящей плате и в самом CubeProgrammer урок не проходился.
+</li></ul>
+<h2 id="20-chto-dalshe">20. Что дальше<a aria-label="Ссылка на раздел" class="hl" href="#20-chto-dalshe">#</a></h2>
+<p>По маршруту курса дальше урок <a href="../m01/8.html">1.8</a>: один и тот же проект на трёх разных платах.</p>
+<h2 id="21-istochniki">21. Источники<a aria-label="Ссылка на раздел" class="hl" href="#21-istochniki">#</a></h2>
+<ul><li>
+ST, документация STM32CubeProgrammer 2.23.0: <a href="https://dev.st.com/stm32cube-docs/prog/2.23.0/en/docs/markup/CubeProg_UserManual/Main_window.html" rel="noopener noreferrer" target="_blank">главное окно</a>, <a href="https://dev.st.com/stm32cube-docs/prog/2.23.0/en/docs/markup/CubeProg_UserManual/Memory_file_edition.html" rel="noopener noreferrer" target="_blank">память и файлы</a>, <a href="https://dev.st.com/stm32cube-docs/prog/2.23.0/en/docs/markup/CubeProg_UserManual/Memory_programming_and_erasing.html" rel="noopener noreferrer" target="_blank">запись и стирание</a>, <a href="https://dev.st.com/stm32cube-docs/prog/2.23.0/en/docs/markup/CubeProg_UserManual/Comparison_between_two_files.html" rel="noopener noreferrer" target="_blank">сравнение двух файлов</a>, <a href="https://dev.st.com/stm32cube-docs/prog/2.23.0/en/docs/markup/CubeProg_UserManual/Compare_flash_memory_with_file.html" rel="noopener noreferrer" target="_blank">сравнение с памятью</a>, <a href="https://dev.st.com/stm32cube-docs/prog/2.23.0/en/docs/markup/CubeProg_UserManual/Option_bytes.html" rel="noopener noreferrer" target="_blank">option bytes</a>, <a href="https://dev.st.com/stm32cube-docs/prog/2.23.0/en/docs/markup/CubeProg_UserManual/Register_Viewer.html" rel="noopener noreferrer" target="_blank">регистры</a>, <a href="https://dev.st.com/stm32cube-docs/prog/2.23.0/en/docs/markup/STLink_Connection_page.html" rel="noopener noreferrer" target="_blank">режимы ST-LINK</a>, <a href="https://dev.st.com/stm32cube-docs/prog/2.23.0/en/docs/markup/CubeProg_Command_Lines.html" rel="noopener noreferrer" target="_blank">командная строка</a>.
+</li><li>
+ST, UM0892 Rev 24, меню ST-LINK Utility, стр. 9–⁠13.
+</li><li>
+ST, RN0093 Rev 40, версии прошивки ST-LINK: <a href="https://www.st.com/resource/en/release_note/dm00107009-firmware-upgrade-for-st-link-st-link-v2-st-link-v2-1-and-stlink-v3-boards-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">https://www.st.com/resource/en/release_note/dm00107009-firmware-upgrade-for-st-link-st-link-v2-st-link-v2-1-and-stlink-v3-boards-stmicroelectronics.pdf</a>
+</li><li>
+ST, AN2606 Rev 71, загрузчик в чипе: условия запуска, стр. 35–⁠36; F446, стр. 220–⁠225; G071, стр. 259: <a href="https://www.st.com/resource/en/application_note/an2606-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">https://www.st.com/resource/en/application_note/an2606-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf</a>
+</li><li>
+ST, UM1724 Rev 17: программатор NUCLEO для другой платы, стр. 17–⁠20: <a href="https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf</a>
+</li><li>
+ST, RM0390 Rev 9: карта памяти и запуск, стр. 61–⁠63; секторы, стр. 65; option bytes и защита, стр. 72–⁠77: <a href="https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf</a>
+</li><li>
+Форум ST: <a href="https://community.st.com/s/question/0D53W00002Axzb7SAB/how-can-i-use-the-stm32cubeprogrammer-windows-executable-to-read-a-memory-area-without-the-device-resetting" rel="noopener noreferrer" target="_blank">регистры в режиме Hot plug</a>, <a href="https://community.st.com/stm32cubeide-mcus-28/stlinkupgrade-upgrade-button-greyed-out-167931" rel="noopener noreferrer" target="_blank">серая кнопка Upgrade</a>, <a href="https://community.st.com/stm32-mcus-boards-and-hardware-tools-26/the-interface-firmware-failed-to-reset-halt-the-target-mcu-nucleo-f446re-169524" rel="noopener noreferrer" target="_blank">чип не отвечает</a>, <a href="https://community.st.com/stm32-mcus-boards-and-hardware-tools-26/use-nucleo-64-st-link-debugger-for-another-mcu-156840" rel="noopener noreferrer" target="_blank">ST-LINK с NUCLEO для другой платы</a>.
+</li><li>
+Фото: A. A. Pop, <em>Sensors</em> 2022, 22, 5127: <a href="https://doi.org/10.3390/s22145127" rel="noopener noreferrer" target="_blank">https://doi.org/10.3390/s22145127</a> (CC BY 4.0, добавлены подписи); Adafruit: <a href="https://learn.adafruit.com/assets/17662" rel="noopener noreferrer" target="_blank">https://learn.adafruit.com/assets/17662</a> (CC BY-SA 3.0)
+</li></ul><span hidden data-own="6.12-a 6.12-b 6.12-c"></span>
+<footer class="lf"><button type="button" class="done" data-done="m06/12.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m06/11.html"><small>Назад</small>CubeIDE целиком: каждая функция и зачем она нужна</a><a class="rn" href="../m01/8.html"><small>Дальше по дорожной карте</small>1.8 Семейства G0, F4 и H7: как выбрать микросхему и перенести проект</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-zachem-esche-odna-programma">1. Зачем ещё одна программа</a></li><li class="l2"><a href="#gde-vzyat">Где взять</a></li><li class="l1"><a href="#2-chto-gde-lezhit-v-chipe">2. Что где лежит в чипе</a></li><li class="l1"><a href="#3-okno-programmy">3. Окно программы</a></li><li class="l1"><a href="#4-opyt-1-podklyuchitsya">4. Опыт 1. Подключиться</a></li><li class="l2"><a href="#tri-rezhima-podklyucheniya">Три режима подключения</a></li><li class="l1"><a href="#5-opyt-2-prochitat-nachalo-proshivki">5. Опыт 2. Прочитать начало прошивки</a></li><li class="l2"><a href="#te-zhe-bayty-v-drugoy-zapisi">Те же байты в другой записи</a></li><li class="l2"><a href="#teksty-vidno-glazami">Тексты видно глазами</a></li><li class="l1"><a href="#6-opyt-3-sohranit-proshivku-v-fayl">6. Опыт 3. Сохранить прошивку в файл</a></li><li class="l1"><a href="#7-opyt-4-zapisat-proshivku-iz-fayla">7. Опыт 4. Записать прошивку из файла</a></li><li class="l2"><a href="#lovushka-fayla-bin">Ловушка файла .bin</a></li><li class="l1"><a href="#8-opyt-5-nayti-raznicu-mezhdu-dvumya-proshivkami">8. Опыт 5. Найти разницу между двумя прошивками</a></li><li class="l2"><a href="#a-esli-dobavit-odnu-stroku-koda">А если добавить одну строку кода</a></li><li class="l2"><a href="#sravnit-s-tem-chto-v-chipe">Сравнить с тем, что в чипе</a></li><li class="l1"><a href="#9-opyt-6-steret">9. Опыт 6. Стереть</a></li><li class="l1"><a href="#10-opyt-7-zazhech-svetodiod-v-pustom-chipe">10. Опыт 7. Зажечь светодиод в пустом чипе</a></li><li class="l1"><a href="#11-option-bytes-posmotret-no-ne-menyat">11. Option bytes: посмотреть, но не менять</a></li><li class="l1"><a href="#12-to-zhe-samoe-iz-komandnoy-stroki">12. То же самое из командной строки</a></li><li class="l2"><a href="#proshivka-peretaskivaniem">Прошивка перетаскиванием</a></li><li class="l1"><a href="#13-ostalnye-vkladki">13. Остальные вкладки</a></li><li class="l2"><a href="#obnovit-proshivku-samogo-st-link">Обновить прошивку самого ST-LINK</a></li><li class="l1"><a href="#14-proshit-druguyu-platu-programmatorom-s-nucleo">14. Прошить другую плату программатором с NUCLEO</a></li><li class="l1"><a href="#15-esli-st-link-net-zagruzchik-vnutri-chipa">15. Если ST-LINK нет: загрузчик внутри чипа</a></li><li class="l1"><a href="#16-ne-rabotaet">16. Не работает</a></li><li class="l1"><a href="#17-uprazhneniya">17. Упражнения</a></li><li class="l2"><a href="#zadanie-1-legkoe-dlya-kakoy-platy-eta-proshivka">Задание 1, лёгкое. Для какой платы эта прошивка</a></li><li class="l2"><a href="#zadanie-2-srednee-chto-menyaet-proshivku-a-chto-net">Задание 2, среднее. Что меняет прошивку, а что нет</a></li><li class="l2"><a href="#zadanie-3-srednee-steret-i-vernut-ne-otkryvaya-okon">Задание 3, среднее. Стереть и вернуть, не открывая окон</a></li><li class="l2"><a href="#zadanie-4-srednee-ta-li-proshivka-v-plate">Задание 4, среднее. Та ли прошивка в плате</a></li><li class="l2"><a href="#zadanie-5-slozhnoe-knopka-i-svetodiod-bez-programmy">Задание 5, сложное. Кнопка и светодиод без программы</a></li><li class="l1"><a href="#18-proverte-sebya">18. Проверьте себя</a></li><li class="l1"><a href="#19-chto-provereno">19. Что проверено</a></li><li class="l1"><a href="#20-chto-dalshe">20. Что дальше</a></li><li class="l1"><a href="#21-istochniki">21. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?a2c6616e"></script>
+<script src="../assets/recall.js?a2c6616e"></script>
+<script src="../assets/nav.js?a2c6616e"></script>
+</body>
+</html>

@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.10 Git для электроники: платы KiCad и Altium · KURS</title><meta name="description" content="Хранить плату в Git без лишних файлов. Видеть, что в ней поменялось: текстом и картинкой. Соединять правки двух человек и не ломать плату.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="2.10 Git для электроники: платы KiCad и Altium"><meta property="og:description" content="Хранить плату в Git без лишних файлов. Видеть, что в ней поменялось: текстом и картинкой. Соединять правки двух человек и не ломать плату."><meta property="og:url" content="https://antiplagiat.com.by/kurs/m02/10.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg?a2c6616e" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?a2c6616e">
+<link rel="stylesheet" href="../assets/nav.css?a2c6616e">
+<link rel="stylesheet" href="../assets/web.css?a2c6616e">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="2.10 Git для электроники: платы KiCad и Altium">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html" aria-label="KURS, главная"><i></i>KURS</a>
+<a class="mb" href="../levels.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg><span class="mb-d">Уроки</span><span class="mb-p">Меню</span><svg class="mb-v" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></a>
+<nav aria-label="Разделы сайта"><a href="../road.html">Дорожная карта</a><a href="../projects.html">Проекты</a><a href="../cheats/index.html">Шпаргалки</a><a href="../repeat.html">Повторение</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search aria-label="Поиск по курсу"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">02 Git и GitHub</a><p>Уровень 1: основы</p><ol><li data-l="m02/1.html"><a href="../m02/1.html"><span>2.1</span>Git с нуля: установка и первый коммит</a></li><li data-l="m02/2.html"><a href="../m02/2.html"><span>2.2</span>История и отмена изменений</a></li><li data-l="m02/3.html"><a href="../m02/3.html"><span>2.3</span>GitHub: свой репозиторий, push и pull</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m02/4.html"><a href="../m02/4.html"><span>2.4</span>Ветки, слияние и конфликты</a></li><li data-l="m02/5.html"><a href="../m02/5.html"><span>2.5</span>Pull request и ревью</a></li><li data-l="m02/6.html"><a href="../m02/6.html"><span>2.6</span>Issues, метки, доска Projects</a></li></ol><p>Уровень 3: продвинутый</p><ol><li data-l="m02/7.html"><a href="../m02/7.html"><span>2.7</span>GitHub Actions: сборка и проверка на сервере</a></li><li data-l="m02/8.html"><a href="../m02/8.html"><span>2.8</span>Версии, релизы и поиск виновного коммита</a></li><li data-l="m02/9.html"><a href="../m02/9.html"><span>2.9</span>Фишки GitHub и чужие проекты</a></li><li data-l="m02/10.html"><a href="../m02/10.html" aria-current="page"><span>2.10</span>Git для электроники: платы KiCad и Altium</a></li><li data-l="m02/11.html"><a href="../m02/11.html"><span>2.11</span>Git изнутри, хуки и подпись коммитов</a></li><li data-l="m02/12.html"><a href="../m02/12.html"><span>2.12</span>Git на работе: сервер компании, два аккаунта, спасение репозитория</a></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><div class="crumb"><a href="index.html">Git и GitHub</a><span>2.10</span><span class="lvt" title="Продвинутый"><span class="lv" title="Уровень 3: продвинутый"><span class="vh">Уровень 3</span><i class="on"></i><i class="on"></i><i class="on"></i></span>уровень 3</span><span>чтение 85 мин</span><span>практика 3–⁠4 ч</span><details class="rd"><summary aria-label="Аа: размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>Git для электроники: платы KiCad и Altium</h1><dl class="pass"><div><dt>Что нужно знать заранее</dt><dd>Уроки <a href="../m02/1.html">2.1</a>–<a href="../m02/5.html">2.5</a>: коммиты, ветки, pull request. Урок <a href="../m02/8.html">2.8</a>: метки и релизы. Чертить плату не придётся, она готова. Как её делают, рассказывают урок <a href="../m18/2.html">18.2</a> (KiCad) и <a href="../m09/index.html">модуль 9</a> (Altium)</dd></div><div><dt>Чему вы научитесь</dt><dd>Хранить плату в Git без лишних файлов. Видеть, что в ней поменялось: текстом и картинкой. Соединять правки двух человек и не ломать плату. Заказывать её так, чтобы и через год знать, какая версия у вас в руках</dd></div><div><dt>Что будет готово</dt><dd>Папка <code>hardware</code> с двумя версиями платы. Метки <code>board-v1</code> и <code>board-v2</code>. Файлы для завода одной командой. Проверка платы на сервере</dd></div><div><dt>Что понадобится</dt><dd>Проект <code>D:\STM32\blink_f446</code> из урока <a href="../m02/9.html">2.9</a>. KiCad 10, он бесплатный, установка – в уроке <a href="../m18/1.html">18.1</a>. Python 3, установка – в уроке <a href="../m12/5.html">12.5</a>. Altium нужен только для раздела 4. NUCLEO нужна только для задания 6, и её заменит плата на экране из урока <a href="../m01/9.html">1.9</a></dd></div><div><dt>Практика</dt><dd>3–⁠4 часа, удобно за три вечера: разделы 1–⁠3, 5–⁠6 и 9–⁠10</dd></div><div><dt>Как читать</dt><dd>Главное – разделы 1–⁠3, 5, 6, 9 и 10. Раздел 4 – для тех, кто чертит в Altium, 7 – для тех, кто работает над платой вдвоём. Остальные можно отложить</dd></div></dl><div class="fls"><a class="bt" href="../files/kurs-02-practice.zip" download>Скачать файлы модуля 02</a><small>ZIP, 11,7 МБ</small><p>К этому уроку: Папка курса <code>02_GitHub\practice</code>: <code>glava_10</code> – платы и программы, <code>checkpoints\glava_09.bundle</code> – проект на начало урока, <code>glava_10.bundle</code> – на конец, <code>patches\glava_10_1…6</code> – готовые правки. <span>Один архив на весь модуль. Распакуйте его в папку KURS на диске D, тогда команды из уроков сработают без правки.</span></p></div></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#1-zachem-plate-istoriya">1. Зачем плате история</a></li><li class="l1"><a href="#2-tekst-i-dvoichnye-fayly">2. Текст и двоичные файлы</a></li><li class="l1"><a href="#3-proekt-kicad-v-git">3. Проект KiCad в Git</a></li><li class="l2"><a href="#chto-hranit">Что хранить</a></li><li class="l2"><a href="#lovushka-papka-history">Ловушка: папка .history</a></li><li class="l2"><a href="#chto-ne-zamechat-gitignore">Что не замечать: .gitignore</a></li><li class="l2"><a href="#kak-obraschatsya-s-ostalnymi-gitattributes">Как обращаться с остальными: .gitattributes</a></li><li class="l2"><a href="#kartinka-i-opisanie">Картинка и описание</a></li><li class="l2"><a href="#metka-etu-platu-my-zakazali">Метка: эту плату мы заказали</a></li><li class="l2"><a href="#to-zhe-knopkami-pryamo-v-kicad">То же кнопками, прямо в KiCad</a></li><li class="l1"><a href="#4-proekt-altium-v-git">4. Проект Altium в Git</a></li><li class="l2"><a href="#poryadok-raboty">Порядок работы</a></li><li class="l1"><a href="#5-chto-pomenyalos-tekstom">5. Что поменялось: текстом</a></li><li class="l2"><a href="#programma-chitaet-platu-dlya-git">Программа читает плату для Git</a></li><li class="l2"><a href="#novaya-versiya-platy">Новая версия платы</a></li><li class="l2"><a href="#to-zhe-s-platoy-altium">То же с платой Altium</a></li><li class="l2"><a href="#chego-tekst-ne-pokazhet">Чего текст не покажет</a></li><li class="l2"><a href="#kak-programma-chitaet-platu-mozhno-pozzhe">Как программа читает плату (можно позже)</a></li><li class="l1"><a href="#6-chto-pomenyalos-kartinkoy">6. Что поменялось: картинкой</a></li><li class="l2"><a href="#nastoyaschaya-plata">Настоящая плата</a></li><li class="l2"><a href="#otpravlyaem-vtoruyu-versiyu">Отправляем вторую версию</a></li><li class="l2"><a href="#drugie-programmy">Другие программы</a></li><li class="l1"><a href="#7-dvoe-pravyat-odnu-platu">7. Двое правят одну плату</a></li><li class="l2"><a href="#kak-ne-dovodit-do-etogo">Как не доводить до этого</a></li><li class="l1"><a href="#8-bolshie-fayly-git-lfs-mozhno-pozzhe">8. Большие файлы: Git LFS (можно позже)</a></li><li class="l1"><a href="#9-plata-i-proshivka-vmeste">9. Плата и прошивка вместе</a></li><li class="l2"><a href="#odin-repozitoriy-ili-dva">Один репозиторий или два</a></li><li class="l2"><a href="#lovushka-proshivka-nazvalas-platoy">Ловушка: прошивка назвалась платой</a></li><li class="l2"><a href="#kak-proshivka-uznaet-svoyu-platu">Как прошивка узнаёт свою плату</a></li><li class="l1"><a href="#10-zakaz-platy">10. Заказ платы</a></li><li class="l2"><a href="#reliz-platy">Релиз платы</a></li><li class="l2"><a href="#posmotret-staruyu-platu">Посмотреть старую плату</a></li><li class="l2"><a href="#nomer-kommita-na-samoy-plate">Номер коммита на самой плате</a></li><li class="l1"><a href="#11-server-proveryaet-platu-mozhno-pozzhe">11. Сервер проверяет плату (можно позже)</a></li><li class="l1"><a href="#12-pokazat-platu-na-github">12. Показать плату на GitHub</a></li><li class="l1"><a href="#13-git-svn-i-altium-365-na-rabote-mozhno-pozzhe">13. Git, SVN и Altium 365 на работе (можно позже)</a></li><li class="l1"><a href="#14-zadanie">14. Задание</a></li><li class="l1"><a href="#15-chastye-oshibki">15. Частые ошибки</a></li><li class="l1"><a href="#16-proverte-sebya">16. Проверьте себя</a></li><li class="l1"><a href="#17-istochniki">17. Источники</a></li></ol></details>
+<aside class="co co-check rep"><details open><summary class="co-t">Вспомните</summary><p>Три вопроса из прошлых уроков. Отвечайте по памяти, не подглядывая. Ошибка тоже поможет запомнить. <a href="../study.html#why">Зачем это нужно</a></p><div class="qz" data-q="rep-2.10" data-v="283d9b" data-t="test"><ol><li class="q" data-id="12.35-a" data-a="[&quot;1000&quot;]" data-show="1000"><p class="q-t">Прибор прислал число двумя байтами: E8 03, младший байт первым. Сколько это?</p><form class="q-f"><input type="text" aria-label="Ваш ответ" placeholder="Ваш ответ" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button>Проверить</button></form><p class="q-w" hidden><b></b> Старший байт 03, младший E8, вместе 0x03E8. Это 3 · 256 + 232 = 1000. <span class="q-if">Перечитайте: <a href="../m12/35.html#4-kak-chislo-stanovitsya-baytami">урок 12.35, раздел «Как число становится байтами»</a>.</span></p></li><li class="q" data-id="12.17-b"><p class="q-t">Почему предупреждений в проекте должно быть ноль, а не просто мало?</p><details class="qa"><summary>Показать ответ</summary><div><p>Иначе новое затеряется среди старых.</p><p class="q-n">Если всегда висит 37 старых предупреждений, 38-е никто не заметит. А оно может быть настоящей ошибкой. Подробнее: <a href="../m12/17.html#ispravit-a-ne-zatknut">урок 12.17, раздел «Исправить, а не заткнуть»</a>.</p></div></details></li><li class="q" data-id="8.12-c" data-r="3"><p class="q-t">Летом термометр был точен, а в мороз −25 °C показал +231. Где искать ошибку?</p><div class="q-o wide" role="group" aria-label="Варианты ответа"><button type="button">В датчике: он боится холода</button><button type="button">В проводах: теряются биты</button><button type="button">В питании: батарейка замёрзла</button><button type="button">В типе: взяли <code>uint16_t</code></button></div><p class="q-w" hidden><b></b> Знак числа лежит в старшем бите. Тип без знака считает этот бит частью числа. Для температуры нужен <code>int16_t</code>. <span class="q-if">Перечитайте: <a href="../m08/12.html#otkuda-beretsya-minus">урок 8.12, раздел «Откуда берётся минус»</a>.</span></p></li></ol></div></details></aside><details class="bf bf-l"><summary>Коротко: главное в этом уроке</summary><ul><li>Платы KiCad и Altium тоже хранят в Git: видно, что поменялось и какую версию заказали.</li><li>В <code>.gitignore</code> прячут кэш, настройки экрана и папку <code>.history</code>: внутри неё свой репозиторий.</li><li>Git показывает скобки, а не дорожки. Описание текстом и картинка в каждом коммите делают разницу понятной.</li><li>Одну плату в один момент правит один человек: два рисунка Git не сольёт.</li><li>Заказали плату – поставьте метку <code>board-v2</code>, файлы для завода приложите к релизу.</li></ul><p class="bf-c">Шпаргалки: <a href="../cheats/git.html#versii-i-github">Git и GitHub: Версии и GitHub</a>, <a href="../cheats/kicad.html#fayly-proekta">KiCad: Файлы проекта</a>, <a href="../cheats/altium.html#pered-zakazom">Altium Designer: Перед заказом</a></p><p class="tgs"><a class="tg" href="../tech/git.html">Git</a><a class="tg" href="../tech/github.html">GitHub</a><a class="tg" href="../tech/pechatnye-platy.html">Печатные платы</a><a class="tg" href="../tech/kicad.html">KiCad</a><a class="tg" href="../tech/altium.html">Altium</a></p></details><aside class="co co-note"><p><strong>Нет проекта из урока <a href="../m02/9.html">2.9</a>?</strong> Возьмите готовый, с историей:</p>
+<p><code>git clone /d/KURS/02_GitHub/practice/checkpoints/glava_09.bundle /d/STM32/blink_f446</code></p>
+<p>Затем заведите на GitHub пустой репозиторий, поменяйте адрес и отправьте:</p>
+<p><code>git remote set-url origin https://github.com/ваше-имя/blink_f446.git</code></p>
+<p><code>git push -u origin main --tags</code></p></aside><span id="b-s101"></span>
+<h2 id="1-zachem-plate-istoriya">1. Зачем плате история<a aria-label="Ссылка на раздел" class="hl" href="#1-zachem-plate-istoriya">#</a></h2>
+<p>CNCU-01 – открытый проект: плата с STM32F407, которая связывает сеть Ethernet и шину CAN. В репозитории лежат и прошивка, и плата, начерченная в Altium. В декабре 2019 года автор поменял плату, но в сообщении коммита написал только о прошивке. Что стало другим? Спросим Git:</p>
+<div class="code" data-copy='git diff --stat 08686cc ef6494c -- "*.PcbDoc" "*.SchDoc"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:4" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff --stat 08686cc ef6494c -- "*.PcbDoc" "*.SchDoc"</span>
+<span class="go"> pcb_design/ETH_CAN.PcbDoc        | Bin 13577476 -&gt; 13633284 bytes</span>
+<span class="go"> pcb_design/ETH_CAN_Sheet1.SchDoc | Bin 915968 -&gt; 915968 bytes</span>
+<span class="go"> 2 files changed, 0 insertions(+), 0 deletions(-)</span></code></pre></div>
+<p>Файлы изменились. Больше он не знает: плата Altium для него – просто набор байтов.</p>
+<p>В разделе 5 научим его читать платы. Тогда на тот же вопрос он ответит:</p>
+<div class="code" data-copy='git diff -U0 08686cc ef6494c -- "*_Sheet1.SchDoc"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:8" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff -U0 08686cc ef6494c -- "*_Sheet1.SchDoc"</span>
+<span class="go">diff --git a/pcb_design/ETH_CAN_Sheet1.SchDoc b/pcb_design/ETH_CAN_Sheet1.SchDoc</span>
+<span class="go">index 4f2372f..31dc1b0 100644</span>
+<span class="go">--- a/pcb_design/ETH_CAN_Sheet1.SchDoc</span>
+<span class="go">+++ b/pcb_design/ETH_CAN_Sheet1.SchDoc</span>
+<span class="go">@@ -62 +62 @@</span>
+<span class="go">-  D1     AT45DB161E             SOIC8 (SO-8)</span>
+<span class="go">+  D1     AT45DB161E             SOIC8(5.3mm)</span></code></pre></div>
+<p>Микросхему памяти D1 перевели в корпус пошире. У AT45DB161E корпусов два: шириной 3,9 и 5,3 мм. Наверное, купили широкую, а площадки были под узкую. Но это догадка: о причине автор не написал.</p>
+<p>История платы отвечает на три вопроса:</p>
+<ol><li>
+<strong>Какая плата у меня в руках?</strong> В коробке лежат десять плат, а файл с тех пор правили трижды.
+</li><li>
+<strong>Что изменилось в новой версии?</strong> Подойдёт ли старый кабель, какие детали докупить.
+</li><li>
+<strong>Какая прошивка ей подходит?</strong> У новой платы кнопка может стоять на другой ножке.
+</li></ol>
+<p>Вот путь, который плата пройдёт в этом уроке:</p>
+<figure><img alt="Рис. 1. Путь платы от правки до завода." decoding="async" height="309" loading="lazy" src="../img/b0728379604519.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 1.</b> Путь платы от правки до завода.</figcaption></figure>
+<p>ERC и DRC – проверки, которые делает сама программа. <strong>ERC</strong> ищет ошибки в схеме, например вывод, который забыли подключить. <strong>DRC</strong> ищет их на плате: слишком близкие дорожки, оборванную цепь.</p>
+<span id="b-s102"></span>
+<aside aria-label="Дополнительно: видео к разделу «1. Зачем плате история #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу. Если ролик на английском, включите в плеере субтитры, а в их настройках перевод на русский</p><ul><li><a href="https://www.youtube.com/watch?v=YCKeqBlQyJQ&amp;t=21s" rel="noopener noreferrer" target="_blank" title="YouTube: How To Version Control PCB Design with Git | #pcbcupid">Зачем плате контроль версий</a><small>0:21–⁠1:27, 1 минута, на английском, канал Pcb Cupid</small><p>Что это такое и зачем он тому, кто чертит платы.</p></li></ul></aside><h2 id="2-tekst-i-dvoichnye-fayly">2. Текст и двоичные файлы<a aria-label="Ссылка на раздел" class="hl" href="#2-tekst-i-dvoichnye-fayly">#</a></h2>
+<p><strong>Текстовый файл</strong> состоит из строк, его можно прочитать в Блокноте. <strong>Двоичный</strong> состоит из байтов, которые понимает только своя программа. Git отличает их просто: смотрит на первые 8000 байт. Нашёл среди них нулевой байт – файл двоичный.</p>
+<div class="tw"><table><thead><tr><th>Файл</th><th>Что внутри</th><th>Для Git</th></tr></thead><tbody><tr><td><code class="cw">.kicad_pcb</code>, <code class="cw">.kicad_sch</code></td><td>Плата и схема KiCad</td><td>Текст</td></tr><tr><td><code class="cw">.kicad_pro</code></td><td>Правила и настройки проекта KiCad</td><td>Текст</td></tr><tr><td><code class="cw">.PcbDoc</code>, <code class="cw">.SchDoc</code></td><td>Плата и схема Altium</td><td>Двоичный</td></tr><tr><td><code class="cw">.PrjPcb</code></td><td>Список файлов проекта Altium</td><td>Текст</td></tr><tr><td><code class="cw">.png</code>, <code class="cw">.pdf</code>, <code class="cw">.zip</code></td><td>Картинки, документы, архивы</td><td>Двоичный</td></tr></tbody></table></div>
+<p>С двоичными файлами Git умеет меньше:</p>
+<ul><li>
+<strong>Отличия.</strong> <code>git diff</code> пишет только, что файлы разные. Исправим это в разделах 5 и 6.
+</li><li>
+<strong>Слияние.</strong> Две правки одного файла он не соединит. А платы KiCad соединит, и это ещё хуже: об этом раздел 7.
+</li><li>
+<strong>Размер.</strong> Двоичные файлы крупные, и репозиторий растёт быстрее.
+</li></ul>
+<p>Насколько быстрее? Мы записали в пустой репозиторий две версии платы CNCU-01, по 13,6 МБ каждая:</p>
+<div class="tw"><table><thead><tr><th>Когда смотрели</th><th>Папка <code class="cw">.git</code></th></tr></thead><tbody><tr><td>После первого коммита</td><td class="nw">11,6 МБ</td></tr><tr><td>После второго</td><td class="nw">23,1 МБ</td></tr><tr><td>После уборки, <code>git gc</code></td><td class="nw">11,7 МБ</td></tr></tbody></table></div>
+<p>Сначала Git сжимает каждую версию и кладёт её целиком. При уборке он находит похожие версии и от второй оставляет только отличия. Запускать <code>git gc</code> не нужно: время от времени Git убирает сам, а на GitHub сразу отправляет отличия.</p>
+<p>Ещё пример: у платы HackRF One, она появится в разделе 6, почти 60 версий. Целиком это 227 МБ, а в репозитории они занимают 16.</p>
+<p>У GitHub свои пределы:</p>
+<div class="tw"><table><thead><tr><th>Размер</th><th>Что будет</th></tr></thead><tbody><tr><td>Файл больше 50 МБ</td><td>Предупреждение при <code>git push</code></td></tr><tr><td>Файл больше 100 МБ</td><td><code>git push</code> не пройдёт</td></tr><tr><td>Файл больше 25 МБ через сайт</td><td>Не загрузится, нужен <code>git push</code></td></tr><tr><td>Репозиторий больше 1 ГБ</td><td>Работает, но GitHub просит держать его меньше</td></tr></tbody></table></div>
+<p>Обычной плате до них далеко. Наша занимает 70 КБ, HackRF One – 4,6 МБ, CNCU-01 – 13,6 МБ.</p>
+<span id="b-s103"></span>
+<h2 id="3-proekt-kicad-v-git">3. Проект KiCad в Git<a aria-label="Ссылка на раздел" class="hl" href="#3-proekt-kicad-v-git">#</a></h2>
+<p>Возьмём плату <code>button_led</code> из урока <a href="../m18/2.html">18.2</a>: кнопка, светодиод с резистором и разъём на три провода. Если вы её делали, она лежит в <code>D:\STM32\KiCad\button_led</code>. Если нет, распакуйте готовую:</p>
+<p><code>mkdir -p /d/STM32/KiCad</code></p>
+<p><code>unzip -q /d/KURS/02_GitHub/practice/glava_10/button_led.zip -d /d/STM32/KiCad</code></p>
+<p>Закройте KiCad и скопируйте плату в проект, в папку <code>hardware</code>. Так её называют во многих открытых проектах.</p>
+<div class="code" data-copy="git switch -c plata-knopka
+mkdir hardware
+cp -r ../KiCad/button_led hardware/
+git status -s -uall"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:23" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git switch -c plata-knopka</span>
+<span class="go">Switched to a new branch 'plata-knopka'</span>
+<span class="ps">$ </span><span class="cmd">mkdir hardware</span>
+<span class="ps">$ </span><span class="cmd">cp -r ../KiCad/button_led hardware/</span>
+<span class="ps">$ </span><span class="cmd">git status -s -uall</span>
+<span class="go">?? hardware/button_led/.history/</span>
+<span class="go">?? hardware/button_led/button_led.kicad_pcb</span>
+<span class="go">?? hardware/button_led/button_led.kicad_prl</span>
+<span class="go">?? hardware/button_led/button_led.kicad_pro</span>
+<span class="go">?? hardware/button_led/button_led.kicad_sch</span>
+<span class="go">?? hardware/button_led/button_led_gerber.zip</span>
+<span class="go">?? hardware/button_led/gerber/button_led-B_Cu.gbr</span>
+<span class="go">?? hardware/button_led/gerber/button_led-B_Mask.gbr</span>
+<span class="go">?? hardware/button_led/gerber/button_led-B_Paste.gbr</span>
+<span class="go">?? hardware/button_led/gerber/button_led-B_Silkscreen.gbr</span>
+<span class="go">?? hardware/button_led/gerber/button_led-Edge_Cuts.gbr</span>
+<span class="go">?? hardware/button_led/gerber/button_led-F_Cu.gbr</span>
+<span class="go">?? hardware/button_led/gerber/button_led-F_Mask.gbr</span>
+<span class="go">?? hardware/button_led/gerber/button_led-F_Paste.gbr</span>
+<span class="go">?? hardware/button_led/gerber/button_led-F_Silkscreen.gbr</span>
+<span class="go">?? hardware/button_led/gerber/button_led-NPTH.drl</span>
+<span class="go">?? hardware/button_led/gerber/button_led-PTH.drl</span>
+<span class="go">?? hardware/button_led/gerber/button_led-job.gbrjob</span></code></pre></div>
+<p><code>-uall</code> показывает каждый новый файл отдельно. Без него Git написал бы одну строку: <code>hardware/</code>.</p>
+<p>С этого дня правьте плату только в <code>hardware</code>. Старая папка останется как копия.</p>
+<h3 id="chto-hranit">Что хранить<a aria-label="Ссылка на раздел" class="hl" href="#chto-hranit">#</a></h3>
+<p><strong>Угадайте, прежде чем читать дальше:</strong> из этих восемнадцати строк в Git нужны только три. Какие?</p>
+<div class="tw"><table><thead><tr><th>Файл</th><th>Что внутри</th><th class="thin">В Git</th></tr></thead><tbody><tr><td><code class="cl">button_<wbr>led<wbr>.kicad_<wbr>pcb</code></td><td>Плата</td><td>Да</td></tr><tr><td><code class="cl">button_<wbr>led<wbr>.kicad_<wbr>sch</code></td><td>Схема</td><td>Да</td></tr><tr><td><code class="cl">button_<wbr>led<wbr>.kicad_<wbr>pro</code></td><td>Правила платы и настройки проекта</td><td>Да</td></tr><tr><td><code class="cw">.kicad_sym</code>, <code class="cw">.pretty</code>, <code class="cl">sym-lib-table</code>, <code class="cl">fp-lib-table</code></td><td>Свои библиотеки, если они есть. В нашей плате их нет</td><td>Да</td></tr><tr><td><code class="cl">button_<wbr>led<wbr>.kicad_<wbr>prl</code></td><td>Какие слои видны и что открыто. На каждом компьютере своё</td><td>Нет</td></tr><tr><td><code class="cw">.history</code></td><td>Своя история KiCad</td><td>Нет</td></tr><tr><td><code class="cw">gerber</code>, <code class="cl">button_<wbr>led_<wbr>gerber<wbr>.zip</code></td><td>Файлы для завода. Их делают из платы заново</td><td>Нет</td></tr></tbody></table></div>
+<p>Правило простое: храним то, что сделал человек. То, что программа сделает заново, не храним.</p>
+<aside class="co co-note"><p><strong>Одна своя библиотека на несколько плат.</strong> Держите её отдельным репозиторием и подключите подмодулем, как в уроке <a href="../m02/8.html">2.8</a>, раздел 12: <code>git submodule add адрес hardware/biblioteka</code>. Путь к ней задают в окне <strong>Preferences » Manage Symbol Libraries</strong>, для посадочных мест – <strong>Manage Footprint Libraries</strong>. Начните путь с <code>${KIPRJMOD}</code>, это папка открытого проекта: <code>${KIPRJMOD}/../biblioteka/detali.kicad_sym</code>. С путём вида <code>C:/Users/ivan/…</code> проект откроется только у вас, а коллега увидит <code>The symbol library 'detali' was not found</code>.</p></aside>
+<aside aria-label="Дополнительно: видео к разделу «Что хранить #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=VRFw0iBL7Z0" rel="noopener noreferrer" target="_blank" title="YouTube: How to share Hardware Project over Github | Part 31 | How to KiCad | KiCad+Github | Ampnics">Готовим проект KiCad к Git</a><small>весь ролик, 5 минут, на английском, канал Ampnics</small><p>Какие файлы хранить, что писать в .gitignore, первый коммит и push.</p></li></ul></aside><h3 id="lovushka-papka-history">Ловушка: папка .history<a aria-label="Ссылка на раздел" class="hl" href="#lovushka-papka-history">#</a></h3>
+<p>KiCad 10 ведёт собственную историю: при сохранении делает снимок проекта. Снимки лежат в скрытой папке <code>.history</code>, и внутри неё – ещё один репозиторий Git. Попробуем записать всё как есть:</p>
+<div class="code" data-copy="git add hardware"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:5" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git add hardware</span>
+<span class="go">warning: adding embedded git repository: hardware/button_led/.history</span>
+<span class="go">hint: You've added another git repository inside your current repository.</span>
+<span class="go">hint: Clones of the outer repository will not contain the contents of</span>
+<span class="go">hint: the embedded repository and will not know how to obtain it.</span></code></pre></div>
+<p>Git предупреждает: репозиторий внутри репозитория он не копирует. У коллеги на этом месте будет пустая папка. Уберём всё из списка:</p>
+<p><code>git restore --staged hardware</code></p>
+<aside class="co co-note"><p><strong>Своя история KiCad полезна.</strong> Она открывается так: <strong>View » Panels » Local History</strong>, и помогает вернуть то, что вы случайно удалили час назад. Но Git она не заменяет. В ней нет ваших сообщений и веток, и живёт она только на этом компьютере.</p></aside>
+<h3 id="chto-ne-zamechat-gitignore">Что не замечать: .gitignore<a aria-label="Ссылка на раздел" class="hl" href="#chto-ne-zamechat-gitignore">#</a></h3>
+<p>Допишем правила в конец <code>.gitignore</code>:</p>
+<p><code>cat /d/KURS/02_GitHub/practice/glava_10/proekt/gitignore_platy.txt &gt;&gt; .gitignore</code></p>
+<div class="code"><div class="code-h"><span>.gitignore, часть для KiCad</span><button class="copy" type="button">Копировать</button></div><pre style="--n:15" tabindex="0"><code># ---------- Платы: KiCad ----------
+# Своя история KiCad. Внутри неё ещё один репозиторий Git
+.history/
+# Архивы с копиями и файлы-замки: появляются, пока проект открыт
+*-backups/
+~*.lck
+_autosave-*
+# Какие слои видно, какие окна открыты. Только для вашего ПК
+*.kicad_prl
+fp-info-cache
+
+# ---------- Файлы для завода ----------
+# Их делают из платы перед заказом и прикладывают к релизу
+gerber/
+*_gerber.zip</code></pre></div>
+<p>В файле есть и строки для Altium, о них раздел 4.</p>
+<h3 id="kak-obraschatsya-s-ostalnymi-gitattributes">Как обращаться с остальными: .gitattributes<a aria-label="Ссылка на раздел" class="hl" href="#kak-obraschatsya-s-ostalnymi-gitattributes">#</a></h3>
+<p><code>.gitignore</code> говорит, каких файлов не замечать. <code><strong>.gitattributes</strong></code> говорит, как обращаться с теми, что остались. Он тоже лежит в корне проекта:</p>
+<p><code>cp /d/KURS/02_GitHub/practice/glava_10/proekt/gitattributes_1.txt .gitattributes</code></p>
+<div class="code"><div class="code-h"><span>.gitattributes</span><button class="copy" type="button">Копировать</button></div><pre style="--n:11" tabindex="0"><code># KiCad: текст. Но соединять две правки по строкам нельзя, плата сломается
+*.kicad_pcb   text -merge
+*.kicad_sch   text -merge
+*.kicad_pro   text
+
+# Altium: двоичные файлы, не менять ни одного байта
+*.PcbDoc      binary
+*.SchDoc      binary
+*.PcbLib      binary
+*.SchLib      binary
+*.PrjPcb      text</code></pre></div>
+<div class="tw"><table><thead><tr><th class="thin">Слово</th><th>Что оно значит</th></tr></thead><tbody><tr><td><code class="cw">text</code></td><td>Файл текстовый. В репозитории концы строк всегда одинаковые. Без этого после коллеги с Linux вся плата выглядела бы изменённой</td></tr><tr><td><code class="cw">-merge</code></td><td>Не соединять две правки по строкам, спросить человека. Почему – в разделе 7</td></tr><tr><td><code class="cw">binary</code></td><td>Не менять ни одного байта</td></tr></tbody></table></div>
+<p>Проверим, что получилось:</p>
+<div class="code" data-copy="git status -s -uall
+git check-ignore -v hardware/button_led/.history hardware/button_led/gerber hardware/button_led/button_led.kicad_prl"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:10" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git status -s -uall</span>
+<span class="go"> M .gitignore</span>
+<span class="go">?? .gitattributes</span>
+<span class="go">?? hardware/button_led/button_led.kicad_pcb</span>
+<span class="go">?? hardware/button_led/button_led.kicad_pro</span>
+<span class="go">?? hardware/button_led/button_led.kicad_sch</span>
+<span class="ps">$ </span><span class="cmd">git check-ignore -v hardware/button_led/.history hardware/button_led/gerber hardware/button_led/button_led.kicad_prl</span>
+<span class="go">.gitignore:20:.history/        hardware/button_led/.history</span>
+<span class="go">.gitignore:42:gerber/        hardware/button_led/gerber</span>
+<span class="go">.gitignore:26:*.kicad_prl        hardware/button_led/button_led.kicad_prl</span></code></pre></div>
+<p><code>git check-ignore -v</code> объясняет, почему файла нет в списке: в какой строке <code>.gitignore</code> стоит правило. Когда нужный файл вдруг не попадает в коммит, начинайте с неё.</p>
+<div class="code" data-copy='git add .gitignore .gitattributes
+git commit -m "Правила Git для плат KiCad и Altium"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:5" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git add .gitignore .gitattributes</span>
+<span class="ps">$ </span><span class="cmd">git commit -m "Правила Git для плат KiCad и Altium"</span>
+<span class="go">[plata-knopka e5bfd2b] Правила Git для плат KiCad и Altium</span>
+<span class="go"> 2 files changed, 40 insertions(+)</span>
+<span class="go"> create mode 100644 .gitattributes</span></code></pre></div>
+<h3 id="kartinka-i-opisanie">Картинка и описание<a aria-label="Ссылка на раздел" class="hl" href="#kartinka-i-opisanie">#</a></h3>
+<p>Платы KiCad на GitHub видны как длинный текст. Поэтому рядом положим картинку. Откройте плату и нажмите <code>Alt+3</code>, появится объёмный вид. Поверните плату лицом к себе и выберите <strong>File » Export Image…</strong></p>
+<figure><img alt="Рис. 2. Объёмный вид в KiCad. Картинку сохраняет команда Export Image. На снимке уже версия 2, она появится в разделе 5." decoding="async" height="640" loading="lazy" src="../img/2b985ed02fd87b.webp" style="max-width:min(100%,544px)" width="1003"/><figcaption><b>Рис. 2.</b> Объёмный вид в KiCad. Картинку сохраняет команда Export Image. На снимке уже версия 2, она появится в разделе 5.</figcaption></figure>
+<p>Сохраните её рядом с платой под именем <code>button_led.png</code>. Готовая лежит в <a class="fl" href="../files/kurs-02-practice.zip" download title="Скачать архив с этими файлами"><code>practice\glava_10\plata_v1</code></a>.</p>
+<p>Второй файл – описание. Без него через год никто не вспомнит, куда шёл средний провод:</p>
+<div class="code"><div class="code-h"><span>hardware/<wbr/>README.md</span><button class="copy" type="button">Копировать</button></div><pre style="--n:15" tabindex="0"><code># Платы проекта
+
+| Плата | Версия | Метка в Git | Что изменилось |
+|---|---|---|---|
+| button_led: кнопка и светодиод для NUCLEO | v1 | `board-v1` | Первая версия |
+
+&lt;img src="button_led/button_led.png" width="420" alt="Плата button_led сверху"&gt;
+
+Проект открывается в KiCad 10. Плата подключается к NUCLEO-F446RE тремя проводами:
+
+| Вывод разъёма J1 | Куда на NUCLEO |
+|---|---|
+| 1, LED | D5 (PB4) |
+| 2, BTN | D4 (PB5) |
+| 3, GND | GND |</code></pre></div>
+<p>Строка <code>&lt;img …&gt;</code> вставляет картинку, как и привычная <code>![подпись](файл)</code>, но в ней можно задать ширину. <code>width="420"</code> – это 420 точек экрана.</p>
+<p><code>git add hardware</code></p>
+<div class="code" data-copy='git commit -m "Плата button_led v1: кнопка и светодиод"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:8" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -m "Плата button_led v1: кнопка и светодиод"</span>
+<span class="go">[plata-knopka 4400673] Плата button_led v1: кнопка и светодиод</span>
+<span class="go"> 5 files changed, 3988 insertions(+)</span>
+<span class="go"> create mode 100644 hardware/README.md</span>
+<span class="go"> create mode 100644 hardware/button_led/button_led.kicad_pcb</span>
+<span class="go"> create mode 100644 hardware/button_led/button_led.kicad_pro</span>
+<span class="go"> create mode 100644 hardware/button_led/button_led.kicad_sch</span>
+<span class="go"> create mode 100644 hardware/button_led/button_led.png</span></code></pre></div>
+<p>Отправляем ветку, открываем pull request <strong>#22 «Плата с кнопкой и светодиодом, версия 1»</strong> и вливаем через <strong>Squash and merge</strong>, как в уроке <a href="../m02/5.html">2.5</a>.</p>
+<div class="code" data-copy="git push -u origin plata-knopka
+git switch main
+git pull"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:20" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git push -u origin plata-knopka</span>
+<span class="go">… (ещё 10 строк)</span>
+<span class="go">To https://github.com/vash-login/blink_f446.git</span>
+<span class="go"> * [new branch]      plata-knopka -&gt; plata-knopka</span>
+<span class="go">branch 'plata-knopka' set up to track 'origin/plata-knopka'.</span>
+<span class="ps">$ </span><span class="cmd">git switch main</span>
+<span class="go">Switched to branch 'main'</span>
+<span class="go">Your branch is up to date with 'origin/main'.</span>
+<span class="ps">$ </span><span class="cmd">git pull</span>
+<span class="go">remote: Enumerating objects: 13, done.</span>
+<span class="go">… (ещё 12 строк)</span>
+<span class="go"> hardware/button_led/button_led.kicad_sch | 1802 ++++++++++++++++++++++++++++++</span>
+<span class="go"> hardware/button_led/button_led.png       |  Bin 0 -&gt; 223625 bytes</span>
+<span class="go"> 7 files changed, 4028 insertions(+)</span>
+<span class="go"> create mode 100644 .gitattributes</span>
+<span class="go"> create mode 100644 hardware/README.md</span>
+<span class="go"> create mode 100644 hardware/button_led/button_led.kicad_pcb</span>
+<span class="go"> create mode 100644 hardware/button_led/button_led.kicad_pro</span>
+<span class="go"> create mode 100644 hardware/button_led/button_led.kicad_sch</span>
+<span class="go"> create mode 100644 hardware/button_led/button_led.png</span></code></pre></div>
+<h3 id="metka-etu-platu-my-zakazali">Метка: эту плату мы заказали<a aria-label="Ссылка на раздел" class="hl" href="#metka-etu-platu-my-zakazali">#</a></h3>
+<p>Файлы для завода вы уже делали в уроке <a href="../m18/2.html">18.2</a>. Заказали плату – сразу поставьте метку:</p>
+<div class="code" data-copy='git tag -a board-v1 -m "button_led v1: заказано 10 плат"
+git push origin board-v1'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:8" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git tag -a board-v1 -m "button_led v1: заказано 10 плат"</span>
+<span class="ps">$ </span><span class="cmd">git push origin board-v1</span>
+<span class="go">Enumerating objects: 1, done.</span>
+<span class="go">Counting objects: 100% (1/1), done.</span>
+<span class="go">Writing objects: 100% (1/1), 219 bytes | 219.00 KiB/s, done.</span>
+<span class="go">Total 1 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)</span>
+<span class="go">To https://github.com/vash-login/blink_f446.git</span>
+<span class="go"> * [new tag]         board-v1 -&gt; board-v1</span></code></pre></div>
+<p>Метки вида <code>v1.0.0</code> заняты прошивкой, поэтому у плат своё начало: <code>board-</code>. Теперь ту самую плату, которую заказали, можно открыть в любой день.</p>
+<aside aria-label="Дополнительно: видео к разделу «Метка: эту плату мы заказали #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=H2KhT1nZGr4&amp;t=656s" rel="noopener noreferrer" target="_blank" title="YouTube: How To Version Control PCB Design with Github | #pcbcupid">Метка и релиз на проекте платы</a><small>10:56–⁠12:37, 2 минуты, на английском, канал Pcb Cupid</small></li></ul></aside><h3 id="to-zhe-knopkami-pryamo-v-kicad">То же кнопками, прямо в KiCad<a aria-label="Ссылка на раздел" class="hl" href="#to-zhe-knopkami-pryamo-v-kicad">#</a></h3>
+<p>KiCad умеет делать коммиты сам. Откройте проект из папки <code>hardware</code>, а не из старого места. Рядом с именем проекта появится имя ветки, а возле изменённых файлов – красные кружки. Щёлкните по файлу правой кнопкой:</p>
+<figure><img alt="Рис. 3. Меню Version Control в KiCad 10." decoding="async" height="665" loading="lazy" src="../img/7584c3c2633b9b.webp" style="max-width:min(100%,589px)" width="1062"/><figcaption><b>Рис. 3.</b> Меню Version Control в KiCad 10.</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Команда</th><th>То же в терминале</th></tr></thead><tbody><tr><td>Commit Project…</td><td><code>git add</code> и <code>git commit</code> для всех изменённых файлов</td></tr><tr><td>Commit File…</td><td>То же для одного файла</td></tr><tr><td>Push, Pull</td><td><code>git push</code>, <code>git pull</code></td></tr><tr><td>Switch to Branch</td><td><code>git switch</code></td></tr><tr><td>Amend Last Commit…</td><td><code class="cl">git commit --amend</code></td></tr></tbody></table></div>
+<figure><img alt="Рис. 4. Слева коммит из KiCad. Справа то же дерево после него: кружки сменились зелёными галочками." decoding="async" height="537" loading="lazy" src="../img/680d17c3c8548f.webp" style="max-width:min(100%,725px)" width="1300"/><figcaption><b>Рис. 4.</b> Слева коммит из KiCad. Справа то же дерево после него: кружки сменились зелёными галочками.</figcaption></figure>
+<p>Показать, что изменилось, KiCad не умеет. Для этого нужны разделы 5 и 6.</p>
+<aside class="co co-warn"><p><strong>Перед </strong><code><strong>git switch</strong></code><strong> и </strong><code><strong>git pull</strong></code><strong> закройте схему и плату.</strong> Git заменит файл на диске, а в открытом окне останется старая версия. Сохраните её – и она ляжет поверх новой.</p></aside>
+<aside class="co co-note"><p><strong>Здесь удобно прерваться.</strong> Плата в репозитории, версия с меткой.</p></aside>
+<span id="b-s104"></span>
+<aside aria-label="Дополнительно: видео к разделу «То же кнопками, прямо в KiCad #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=YCKeqBlQyJQ&amp;t=258s" rel="noopener noreferrer" target="_blank" title="YouTube: How To Version Control PCB Design with Git | #pcbcupid">KiCad и Git кнопками</a><small>4:18–⁠12:19, 8 минут, на английском, канал Pcb Cupid</small><p>На проекте со светодиодом. В ролике KiCad 7 и отдельная программа с кнопками. В уроке те же команды есть в меню самого KiCad.</p></li></ul></aside><h2 id="4-proekt-altium-v-git">4. Проект Altium в Git<a aria-label="Ссылка на раздел" class="hl" href="#4-proekt-altium-v-git">#</a></h2>
+<p>Раздел для тех, кто чертит в Altium. У вас KiCad? Переходите к разделу 5.</p>
+<div class="tw"><table><thead><tr><th>Файл</th><th>Что внутри</th><th class="thin">В Git</th></tr></thead><tbody><tr><td><code class="cw">.PrjPcb</code></td><td>Проект: список файлов, правила проверки, варианты сборки</td><td>Да</td></tr><tr><td><code class="cw">.SchDoc</code>, <code class="cw">.PcbDoc</code></td><td>Схема и плата</td><td>Да</td></tr><tr><td><code class="cw">.SchLib</code>, <code class="cw">.PcbLib</code></td><td>Свои библиотеки</td><td>Да</td></tr><tr><td><code class="cw">.OutJob</code></td><td>Какие файлы делать для завода</td><td>Да</td></tr><tr><td><code class="cw">History</code></td><td>Копии при каждом сохранении</td><td>Нет</td></tr><tr><td><code class="cl">Project Outputs for …</code>, <code class="cl">Project Logs for …</code></td><td>Готовые файлы и журналы</td><td>Нет</td></tr><tr><td><code class="cw">__Previews</code></td><td>Картинки для списка файлов</td><td>Нет</td></tr></tbody></table></div>
+<p>Лишнее уже перечислено в нашем <code>.gitignore</code>:</p>
+<div class="code"><div class="code-h"><span>.gitignore, часть для Altium</span><button class="copy" type="button">Копировать</button></div><pre style="--n:10" tabindex="0"><code># ---------- Платы: Altium ----------
+# Копии при каждом сохранении и картинки для предпросмотра
+History/
+__Previews/
+*Preview
+*.PcbDoc.htm
+# Журналы и готовые файлы, Altium сделает их заново
+Project Logs*/
+Project Outputs*/
+Status Report.txt</code></pre></div>
+<h3 id="poryadok-raboty">Порядок работы<a aria-label="Ссылка на раздел" class="hl" href="#poryadok-raboty">#</a></h3>
+<p><strong>1. Репозиторий создаёте в терминале.</strong> Altium этого не умеет. В папку проекта кладёте <code>.gitignore</code> и <code>.gitattributes</code>, затем всё как в уроке <a href="../m02/3.html">2.3</a>: <code>git init</code>, коммит, <code>git push</code>.</p>
+<p><strong>2. Открываете проект в Altium.</strong> Он сам увидит папку <code>.git</code>. Состояние файлов показывает панель <strong>View » Panels » Storage Manager</strong>:</p>
+<div class="tw"><table><thead><tr><th>Состояние</th><th>Что значит</th><th>Что делать</th></tr></thead><tbody><tr><td>No modification</td><td>Файл как в последнем коммите</td><td>Ничего</td></tr><tr><td>Modified</td><td>Изменён</td><td>Commit</td></tr><tr><td>Scheduled for addition</td><td>Новый, ещё не записан</td><td>Commit</td></tr><tr><td>Ahead of Server</td><td>Записан у вас, на GitHub его нет</td><td>Push</td></tr><tr><td>Out of date</td><td>На GitHub версия новее</td><td>Update</td></tr><tr><td>Conflict</td><td>Изменён и у вас, и на GitHub</td><td>Сначала сравнить, см. ниже</td></tr></tbody></table></div>
+<p><strong>3. Коммит</strong> – правой кнопкой по проекту: <strong>Commit Whole Project</strong>. В окне выбираете файлы, пишете сообщение и нажимаете <strong>Commit</strong> или <strong>Commit and Push</strong>. В список попадут только файлы проекта из его папки. Библиотеку с диска <code>C:</code> он не возьмёт, скопируйте её в проект.</p>
+<p><strong>4. Сравнение.</strong> На панели <strong>Projects</strong> щёлкните по схеме или плате правой кнопкой: <strong>History &amp; Version Control » Compare with Head</strong>. Altium откроет две версии рядом: последний коммит и ваш файл. Панель <strong>Differences</strong> перечислит отличия, щелчок по строке покажет место.</p>
+<p>Снимки этих окон есть в документации Altium: <a href="https://www.altium.com/ru/documentation/altium-designer/using-external-version-control" rel="noopener noreferrer" target="_blank">контроль версий</a>, <a href="https://www.altium.com/ru/documentation/altium-designer/using-external-version-control/storage-manager-panel" rel="noopener noreferrer" target="_blank">панель Storage Manager</a>.</p>
+<aside class="co co-warn"><p><strong>Команда Resolve Conflict не соединяет правки.</strong> Она записывает ваш файл, а правка коллеги пропадёт из новой версии. Сначала сравните обе и перенесите чужую правку руками.</p></aside>
+<p>Ещё два ограничения:</p>
+<ul><li>
+Вместо пароля GitHub попросит токен. Как его сделать, рассказано в уроке <a href="../m02/3.html">2.3</a>, раздел 14.
+</li><li>
+Адрес репозитория должен начинаться с <code>https://</code>. Адреса SSH Altium не понимает.
+</li></ul>
+<span id="b-s105"></span>
+<aside aria-label="Дополнительно: видео к разделу «4. Проект Altium в Git #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=FsV_OWtB2EA" rel="noopener noreferrer" target="_blank" title="YouTube: Altium - File Versioning - Step by Step using Git (GitHub)">Altium и Git шаг за шагом</a><small>весь ролик, 45 минут, на английском, канал Robert Feranec</small><p>История проекта на GitHub, работа одному и с другими инженерами. Ролик 2020 года, окна Altium с тех пор могли измениться.</p></li></ul></aside><h2 id="5-chto-pomenyalos-tekstom">5. Что поменялось: текстом<a aria-label="Ссылка на раздел" class="hl" href="#5-chto-pomenyalos-tekstom">#</a></h2>
+<h3 id="programma-chitaet-platu-dlya-git">Программа читает плату для Git<a aria-label="Ссылка на раздел" class="hl" href="#programma-chitaet-platu-dlya-git">#</a></h3>
+<p>Плата – это список: какие детали стоят и где, что с чем соединено. Список можно напечатать, а строки Git сравнивать умеет. Не хватает переводчика, программы, которая превращает плату в строки.</p>
+<p>Такой переводчик в Git подключают через настройку <strong>textconv</strong>, «превратить в текст». Мы написали свой, <code>plata_text.py</code>. Он понимает и Altium, и KiCad.</p>
+<figure><img alt="Рис. 5. Git сравнивает не сами платы, а их описания." decoding="async" height="483" loading="lazy" src="../img/39c9a06394cdc1.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 5.</b> Git сравнивает не сами платы, а их описания.</figcaption></figure>
+<p>Плата при этом не меняется. В репозитории лежит она сама, а текст появляется только на экране.</p>
+<p><strong>1. Новая ветка и программы:</strong></p>
+<p><code>git switch -c sravnenie-plat</code></p>
+<p><code>mkdir -p tools</code></p>
+<p><code>cp /d/KURS/02_GitHub/practice/glava_10/tools/*plat* tools/</code></p>
+<p>Звёздочки значат «любые буквы»: скопируются три файла, в имени которых есть <code>plat</code>.</p>
+<p><strong>2. Каким файлам нужен переводчик.</strong> В <code>.gitattributes</code> к четырём строкам добавляется <code>diff=plata</code>. Слово <code>plata</code> мы придумали сами:</p>
+<p><code>cp /d/KURS/02_GitHub/practice/glava_10/proekt/gitattributes_2.txt .gitattributes</code></p>
+<div class="code"><div class="code-h"><span>.gitattributes, что изменилось</span><button class="copy" type="button">Копировать</button></div><pre style="--n:4" tabindex="0"><code>*.kicad_pcb   text -merge diff=plata
+*.kicad_sch   text -merge diff=plata
+*.PcbDoc      binary diff=plata
+*.SchDoc      binary diff=plata</code></pre></div>
+<p><strong>3. Какая программа за этим словом стоит:</strong></p>
+<p><code>git config diff.plata.textconv "python tools/plata_text.py"</code></p>
+<p>Эту команду повторяют на каждом компьютере. Файл <code>.gitattributes</code> хранится в репозитории, а настройка – нет. Иначе чужой проект мог бы запустить на вашем компьютере что угодно.</p>
+<p><strong>4. Страницу сравнения не храним.</strong> Её делает программа из раздела 6:</p>
+<p><code>echo "sravnenie.html" &gt;&gt; .gitignore</code></p>
+<p><strong>5. Запишите:</strong></p>
+<p><code>git add .</code></p>
+<div class="code" data-copy='git commit -m "tools: показать правки платы текстом и картинкой"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:6" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -m "tools: показать правки платы текстом и картинкой"</span>
+<span class="go">[sravnenie-plat b037d42] tools: показать правки платы текстом и картинкой</span>
+<span class="go"> 5 files changed, 470 insertions(+), 4 deletions(-)</span>
+<span class="go"> create mode 100644 tools/plata_text.py</span>
+<span class="go"> create mode 100644 tools/sravni_platu.html</span>
+<span class="go"> create mode 100644 tools/sravni_platu.py</span></code></pre></div>
+<p>Отправьте ветку. Это pull request <strong>#23 «Показывать правки платы текстом и картинкой»</strong>. Готовая правка: <code>glava_10_2_sravnenie_plat.patch</code>.</p>
+<h3 id="novaya-versiya-platy">Новая версия платы<a aria-label="Ссылка на раздел" class="hl" href="#novaya-versiya-platy">#</a></h3>
+<p>У первой платы нашлись недостатки. У кнопки нет своего резистора, она надеется на подтяжку внутри микроконтроллера. Нет конденсатора от дребезга. Плату нечем прикрутить. Исправленную версию возьмите готовой:</p>
+<p><code>git switch main &amp;&amp; git pull &amp;&amp; git switch -c plata-v2</code></p>
+<p><code>cp /d/KURS/02_GitHub/practice/glava_10/plata_v2/*.kicad_* hardware/button_led/</code></p>
+<p>Сначала посмотрим без переводчика:</p>
+<div class="code" data-copy='git diff --no-textconv --stat
+git diff --no-textconv -U1 -- "*.kicad_pcb"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:36" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff --no-textconv --stat</span>
+<span class="go"> hardware/button_led/button_led.kicad_pcb | 1726 +++++++++++++++++++++---------</span>
+<span class="go"> hardware/button_led/button_led.kicad_sch | 1571 +++++++++++++++++++++++----</span>
+<span class="go"> 2 files changed, 2588 insertions(+), 709 deletions(-)</span>
+<span class="ps">$ </span><span class="cmd">git diff --no-textconv -U1 -- "*.kicad_pcb"</span>
+<span class="go">diff --git a/hardware/button_led/button_led.kicad_pcb b/hardware/button_led/button_led.kicad_pcb</span>
+<span class="go">index 35b512e..12e6a8f 100644</span>
+<span class="go">--- a/hardware/button_led/button_led.kicad_pcb</span>
+<span class="go">+++ b/hardware/button_led/button_led.kicad_pcb</span>
+<span class="go">@@ -9,2 +9,7 @@</span>
+<span class="go">         (paper "A4")</span>
+<span class="go">+        (title_block</span>
+<span class="go">+                (title "Кнопка и светодиод, версия 2")</span>
+<span class="go">+                (date "2026-12-23")</span>
+<span class="go">+                (rev "2.0")</span>
+<span class="go">+        )</span>
+<span class="go">         (layers</span>
+<span class="go">@@ -36,41 +41,2 @@</span>
+<span class="go">         (setup</span>
+<span class="go">-                (stackup</span>
+<span class="go">-                        (layer "F.SilkS"</span>
+<span class="go">-                                (type "Top Silk Screen")</span>
+<span class="go">-                        )</span>
+<span class="go">-                        (layer "F.Paste"</span>
+<span class="go">-                                (type "Top Solder Paste")</span>
+<span class="go">-                        )</span>
+<span class="go">-                        (layer "F.Mask"</span>
+<span class="go">-                                (type "Top Solder Mask")</span>
+<span class="go">-                                (thickness 0.01)</span>
+<span class="go">-                        )</span>
+<span class="go">-                        (layer "F.Cu"</span>
+<span class="go">-                                (type "copper")</span>
+<span class="go">-                                (thickness 0.035)</span>
+<span class="go">-                        )</span>
+<span class="go">-                        (layer "dielectric 1"</span>
+<span class="go">… (ещё 2004 строки)</span></code></pre></div>
+<p>Файл текстовый, а понять ничего нельзя. Больше трёх тысяч строк, и среди них настройки, до которых никто не дотрагивался. А теперь с переводчиком:</p>
+<div class="code" data-copy='git diff -U0 -- "*.kicad_pcb"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:45" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff -U0 -- "*.kicad_pcb"</span>
+<span class="go">diff --git a/hardware/button_led/button_led.kicad_pcb b/hardware/button_led/button_led.kicad_pcb</span>
+<span class="go">index 35b512e..12e6a8f 100644</span>
+<span class="go">--- a/hardware/button_led/button_led.kicad_pcb</span>
+<span class="go">+++ b/hardware/button_led/button_led.kicad_pcb</span>
+<span class="go">@@ -3,5 +3,9 @@</span>
+<span class="go">-Детали: место в мм, поворот, сторона, корпус: 4</span>
+<span class="go">-  D1    x 127.50 y 85.00  180° верх LED_D5.0mm</span>
+<span class="go">-  J1    x 103.00 y 88.50    0° верх PinHeader_1x03_P2.54mm_Vertical</span>
+<span class="go">-  R1    x 108.00 y 85.00    0° верх R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</span>
+<span class="go">-  SW1   x 114.00 y 92.50    0° верх SW_PUSH_6mm_H5mm</span>
+<span class="go">+Детали: место в мм, поворот, сторона, корпус: 8</span>
+<span class="go">+  C1    x 110.00 y 98.50    0° верх C_Disc_D5.0mm_W2.5mm_P5.00mm</span>
+<span class="go">+  D1    x 129.00 y 85.00  180° верх LED_D5.0mm</span>
+<span class="go">+  H1    x 104.00 y 84.00    0° верх MountingHole_3.2mm_M3</span>
+<span class="go">+  H2    x 134.00 y 101.00   0° верх MountingHole_3.2mm_M3</span>
+<span class="go">+  J1    x 103.00 y 90.00    0° верх PinHeader_1x04_P2.54mm_Vertical</span>
+<span class="go">+  R1    x 109.00 y 85.00    0° верх R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</span>
+<span class="go">+  R2    x 108.00 y 92.54    0° верх R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</span>
+<span class="go">+  SW1   x 122.00 y 93.50    0° верх SW_PUSH_6mm_H5mm</span>
+<span class="go">@@ -9,3 +13,4 @@</span>
+<span class="go">-Цепи: длина прямых дорожек, переходные отверстия: 4</span>
+<span class="go">-  /BTN           18.1 мм, 0 шт.</span>
+<span class="go">-  /LED           6.4 мм, 0 шт.</span>
+<span class="go">+Цепи: длина прямых дорожек, переходные отверстия: 5</span>
+<span class="go">+  +3V3           5.0 мм, 0 шт.</span>
+<span class="go">+  /BTN           34.8 мм, 0 шт.</span>
+<span class="go">+  /LED           8.1 мм, 0 шт.</span>
+<span class="go">@@ -13 +18 @@</span>
+<span class="go">-  Net-(D1-A)     6.8 мм, 0 шт.</span>
+<span class="go">+  Net-(D1-A)     7.3 мм, 0 шт.</span>
+<span class="go">@@ -15 +20,3 @@</span>
+<span class="go">-Выводы: к какой цепи подключены: 9</span>
+<span class="go">+Выводы: к какой цепи подключены: 14</span>
+<span class="go">+  C1.1     /BTN</span>
+<span class="go">+  C1.2     GND</span>
+<span class="go">@@ -19,2 +26,3 @@</span>
+<span class="go">-  J1.2     /BTN</span>
+<span class="go">-  J1.3     GND</span>
+<span class="go">+  J1.2     +3V3</span>
+<span class="go">+  J1.3     /BTN</span>
+<span class="go">+  J1.4     GND</span>
+<span class="go">@@ -22,0 +31,2 @@</span>
+<span class="go">+  R2.1     +3V3</span>
+<span class="go">+  R2.2     /BTN</span></code></pre></div>
+<p><code>-U0</code> убирает соседние строки, которые не менялись. Что здесь видно:</p>
+<ul><li>
+<strong>Детали.</strong> Появились C1, R2 и два отверстия H1 и H2. Остальные подвинулись. Например, D1 стоял на 127,50 мм, а теперь на 129,00.
+</li><li>
+<strong>Цепи.</strong> Добавилась <code>+3V3</code>. Дорожки цепи <code>/BTN</code> стали длиннее: было 18,1 мм, стало 34,8.
+</li><li>
+<strong>Выводы.</strong> Здесь самое важное: у разъёма J1 поменялся порядок.
+</li></ul>
+<p>И схема:</p>
+<div class="code" data-copy='git diff -U0 -- "*.kicad_sch"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:19" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff -U0 -- "*.kicad_sch"</span>
+<span class="go">diff --git a/hardware/button_led/button_led.kicad_sch b/hardware/button_led/button_led.kicad_sch</span>
+<span class="go">index b1ebd68..fe35bf3 100644</span>
+<span class="go">--- a/hardware/button_led/button_led.kicad_sch</span>
+<span class="go">+++ b/hardware/button_led/button_led.kicad_sch</span>
+<span class="go">@@ -2 +2 @@</span>
+<span class="go">-Проводов: 12</span>
+<span class="go">+Проводов: 20</span>
+<span class="go">@@ -4 +4,2 @@</span>
+<span class="go">-Детали: номинал, корпус: 4</span>
+<span class="go">+Детали: номинал, корпус: 8</span>
+<span class="go">+  C1     100nF                  C_Disc_D5.0mm_W2.5mm_P5.00mm</span>
+<span class="go">@@ -6 +7,3 @@</span>
+<span class="go">-  J1     Conn_01x03             PinHeader_1x03_P2.54mm_Vertical</span>
+<span class="go">+  H1     M3                     MountingHole_3.2mm_M3</span>
+<span class="go">+  H2     M3                     MountingHole_3.2mm_M3</span>
+<span class="go">+  J1     Conn_01x04             PinHeader_1x04_P2.54mm_Vertical</span>
+<span class="go">@@ -7,0 +11 @@</span>
+<span class="go">+  R2     10k                    R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal</span></code></pre></div>
+<p>Посмотрите ещё раз на разъём. Был <code>J1.2 /BTN</code>, стал <code>J1.2 +3V3</code>. Если надеть на новую плату старый кабель на три провода, выйдет так:</p>
+<figure><img alt="Рис. 6. Старый кабель на новой плате." decoding="async" height="516" loading="lazy" src="../img/05bbad3acc160c.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 6.</b> Старый кабель на новой плате.</figcaption></figure>
+<p>У платы не будет общего провода, а кнопка будет «нажата» всегда. Здесь ничего не сгорит, но на другой плате такая перестановка может стоить микросхемы. Две строки в <code>git diff</code> предупредили об этом до того, как взяли в руки кабель. Поэтому в <code>hardware/README.md</code> появится таблица для обеих версий.</p>
+<h3 id="to-zhe-s-platoy-altium">То же с платой Altium<a aria-label="Ссылка на раздел" class="hl" href="#to-zhe-s-platoy-altium">#</a></h3>
+<p>Вернёмся к CNCU-01 из раздела 1. Скачаем проект:</p>
+<p><code>mkdir -p /d/STM32/chuzhoe &amp;&amp; cd /d/STM32/chuzhoe</code></p>
+<p><code>git clone https://github.com/MikhailBerezhanov/cncu-01.git &amp;&amp; cd cncu-01</code></p>
+<div class="code" data-copy='git log --format="%h %ad %s" --date=short -- "*.PcbDoc" "*.SchDoc"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:4" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --format="%h %ad %s" --date=short -- "*.PcbDoc" "*.SchDoc"</span>
+<span class="go">38aca4e 2022-04-21 readme updated, folders renamed</span>
+<span class="go">ef6494c 2019-12-19 external Flash driver added, SD driver added, buzzer driver added</span>
+<span class="go">08686cc 2019-08-18 PCB design and SRC code files added</span></code></pre></div>
+<p>В чужом проекте <code>.gitattributes</code> лучше не трогать. Для своих правил есть файл <code>.git/info/attributes</code>, он никуда не отправляется:</p>
+<div class="code" data-copy='echo "*.PcbDoc diff=plata" &gt;&gt; .git/info/attributes
+echo "*.SchDoc diff=plata" &gt;&gt; .git/info/attributes
+git config diff.plata.textconv "python D:/STM32/blink_f446/tools/plata_text.py"
+git diff -U0 08686cc ef6494c -- "*ETH_CAN.PcbDoc"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:38" tabindex="0"><code><span class="ps">$ </span><span class="cmd">echo "*.PcbDoc diff=plata" &gt;&gt; .git/info/attributes</span>
+<span class="ps">$ </span><span class="cmd">echo "*.SchDoc diff=plata" &gt;&gt; .git/info/attributes</span>
+<span class="ps">$ </span><span class="cmd">git config diff.plata.textconv "python D:/STM32/blink_f446/tools/plata_text.py"</span>
+<span class="ps">$ </span><span class="cmd">git diff -U0 08686cc ef6494c -- "*ETH_CAN.PcbDoc"</span>
+<span class="go">diff --git a/pcb_design/ETH_CAN.PcbDoc b/pcb_design/ETH_CAN.PcbDoc</span>
+<span class="go">index 6655fe2..8bd390f 100644</span>
+<span class="go">--- a/pcb_design/ETH_CAN.PcbDoc</span>
+<span class="go">+++ b/pcb_design/ETH_CAN.PcbDoc</span>
+<span class="go">@@ -8 +8 @@</span>
+<span class="go">-  C2    x 32.30  y 37.20    0° низ  C_SMD0603</span>
+<span class="go">+  C2    x 31.00  y 34.70    0° низ  C_SMD0603</span>
+<span class="go">@@ -30 +30 @@</span>
+<span class="go">-  C24   x 27.60  y 33.20  270° низ  C_SMD0603</span>
+<span class="go">+  C24   x 27.20  y 33.10  270° низ  C_SMD0603</span>
+<span class="go">@@ -33 +33 @@</span>
+<span class="go">-  C27   x 27.60  y 36.50   90° низ  C_SMD0603</span>
+<span class="go">+  C27   x 26.90  y 36.50   90° низ  C_SMD0603</span>
+<span class="go">@@ -61 +61 @@</span>
+<span class="go">-  D1    x 32.50  y 41.90  270° низ  SOIC8 (SO-8)</span>
+<span class="go">+  D1    x 30.56  y 44.60  270° низ  SOIC8(5.3mm)</span>
+<span class="go">@@ -178 +178 @@</span>
+<span class="go">-  3V3            638.6 мм, 19 шт.</span>
+<span class="go">+  3V3            642.4 мм, 19 шт.</span>
+<span class="go">@@ -189 +189 @@</span>
+<span class="go">-  GND            100.3 мм, 33 шт.</span>
+<span class="go">+  GND            104.1 мм, 33 шт.</span>
+<span class="go">@@ -196 +196 @@</span>
+<span class="go">-  MISO           98.3 мм, 2 шт.</span>
+<span class="go">+  MISO           100.8 мм, 2 шт.</span>
+<span class="go">@@ -217 +217 @@</span>
+<span class="go">-  NetD1_4        14.4 мм, 1 шт.</span>
+<span class="go">+  NetD1_4        15.3 мм, 1 шт.</span>
+<span class="go">@@ -225 +225 @@</span>
+<span class="go">-  NetD8_16       36.1 мм, 2 шт.</span>
+<span class="go">+  NetD8_16       36.6 мм, 2 шт.</span>
+<span class="go">@@ -273 +273 @@</span>
+<span class="go">-  SCK            95.4 мм, 2 шт.</span>
+<span class="go">+  SCK            95.8 мм, 2 шт.</span></code></pre></div>
+<p>Теперь картина полная. У D1 корпус стал шире, поэтому микросхему сдвинули на 2 мм вбок и на 2,7 мм вверх. Конденсаторы C2, C24 и C27 уступили место, шесть цепей удлинились. Вот и вся декабрьская правка.</p>
+<p>Проект автор описал в <a href="https://habr.com/ru/post/464043/" rel="noopener noreferrer" target="_blank">статье на Хабре</a>.</p>
+<h3 id="chego-tekst-ne-pokazhet">Чего текст не покажет<a aria-label="Ссылка на раздел" class="hl" href="#chego-tekst-ne-pokazhet">#</a></h3>
+<ul><li>
+<strong>Рисунок.</strong> Полигоны, дуги, надписи и контур платы в описание не попадают. Для них есть раздел 6.
+</li><li>
+<strong>GitHub.</strong> Он чужих программ не запускает, на сайте всё будет как без переводчика. Поможет раздел 11.
+</li><li>
+<strong>Старые коммиты.</strong> Если перейти туда, где папки <code>tools</code> ещё нет, <code>git diff</code> пожалуется, что нет программы. Тогда допишите <code>--no-textconv</code>.
+</li></ul>
+<aside class="co co-warn"><p><strong>Готовите правку в файл – отключите переводчик:</strong> <code>git diff --no-textconv &gt; pravka.patch</code>. Иначе в файл попадёт описание, и применить его будет нельзя.</p></aside>
+<h3 id="kak-programma-chitaet-platu-mozhno-pozzhe">Как программа читает плату (можно позже)<a aria-label="Ссылка на раздел" class="hl" href="#kak-programma-chitaet-platu-mozhno-pozzhe">#</a></h3>
+<p>Файл KiCad состоит из скобок: <code>(segment (start 103 90) (end 108 85) (net "/LED"))</code>. Одна скобка – одна вещь. Превратить их в список помогает функция в пятнадцать строк:</p>
+<div class="code"><div class="code-h"><span>tools/<wbr/>plata_<wbr/>text.py</span><button class="copy" type="button">Копировать</button></div><pre style="--n:12" tabindex="0"><code><span class="y-k">def</span><span class="y-w"> </span><span class="y-nf">brackets</span><span class="y-p">(</span><span class="y-n">text</span><span class="y-p">):</span>
+<span class="y-w">    </span><span class="y-sd">"""(a (b 1)) превращается в список ['a', ['b', '1']]."""</span>
+    <span class="y-n">stack</span> <span class="y-o">=</span> <span class="y-p">[[]]</span>
+    <span class="y-k">for</span> <span class="y-n">token</span> <span class="y-ow">in</span> <span class="y-n">re</span><span class="y-o">.</span><span class="y-n">findall</span><span class="y-p">(</span><span class="y-sa">r</span><span class="y-s1">'\(|\)|"(?:[^"</span><span class="y-se">\\</span><span class="y-s1">]|</span><span class="y-se">\\</span><span class="y-s1">.)*"|[^\s()"]+'</span><span class="y-p">,</span> <span class="y-n">text</span><span class="y-p">):</span>
+        <span class="y-k">if</span> <span class="y-n">token</span> <span class="y-o">==</span> <span class="y-s1">'('</span><span class="y-p">:</span>
+            <span class="y-n">stack</span><span class="y-o">.</span><span class="y-n">append</span><span class="y-p">([])</span>
+        <span class="y-k">elif</span> <span class="y-n">token</span> <span class="y-o">==</span> <span class="y-s1">')'</span><span class="y-p">:</span>
+            <span class="y-n">done</span> <span class="y-o">=</span> <span class="y-n">stack</span><span class="y-o">.</span><span class="y-n">pop</span><span class="y-p">()</span>
+            <span class="y-n">stack</span><span class="y-p">[</span><span class="y-o">-</span><span class="y-mi">1</span><span class="y-p">]</span><span class="y-o">.</span><span class="y-n">append</span><span class="y-p">(</span><span class="y-n">done</span><span class="y-p">)</span>
+        <span class="y-k">else</span><span class="y-p">:</span>
+            <span class="y-n">stack</span><span class="y-p">[</span><span class="y-o">-</span><span class="y-mi">1</span><span class="y-p">]</span><span class="y-o">.</span><span class="y-n">append</span><span class="y-p">(</span><span class="y-n">token</span><span class="y-o">.</span><span class="y-n">strip</span><span class="y-p">(</span><span class="y-s1">'"'</span><span class="y-p">))</span>
+    <span class="y-k">return</span> <span class="y-n">stack</span><span class="y-p">[</span><span class="y-mi">0</span><span class="y-p">][</span><span class="y-mi">0</span><span class="y-p">]</span></code></pre></div>
+<p>Файл Altium устроен как маленький диск: внутри папки <code>Components6</code>, <code>Nets6</code>, <code>Tracks6</code>, <code>Pads6</code>. Тем же способом хранили документы старые Word и Excel. Программа находит в них нужное и печатает. Официального описания этого формата нет, поэтому если Altium его поменяет, программу придётся поправить.</p>
+<span id="b-s106"></span>
+<h2 id="6-chto-pomenyalos-kartinkoy">6. Что поменялось: картинкой<a aria-label="Ссылка на раздел" class="hl" href="#6-chto-pomenyalos-kartinkoy">#</a></h2>
+<p>Дорожку легче увидеть, чем прочитать о ней. Программа <code>sravni_platu.py</code> просит KiCad нарисовать каждый слой обеих версий и кладёт рисунки друг на друга. Вы всё ещё в ветке <code>plata-v2</code>, новая плата лежит на диске и пока не записана:</p>
+<p><code>cd /d/STM32/blink_f446</code></p>
+<p><code>python tools/sravni_platu.py board-v1 . hardware/button_led</code></p>
+<p><code>start sravnenie.html</code></p>
+<div class="tw"><table><thead><tr><th>Часть команды</th><th>Что она значит</th></tr></thead><tbody><tr><td><code class="cw">board-v1</code></td><td>Какая версия была. Метка, ветка или хеш коммита</td></tr><tr><td><code>.</code></td><td>Какая стала. Точка – то, что сейчас на диске</td></tr><tr><td><code class="cl">hardware/<wbr>button_<wbr>led</code></td><td>В какой папке плата</td></tr></tbody></table></div>
+<figure><img alt="Рис. 7. Медь сверху. Красное было, зелёное стало, чёрное не изменилось." decoding="async" height="1185" loading="lazy" src="../img/2a885de6a3cd80.webp" style="max-width:min(100%,589px)" width="1725"/><figcaption><b>Рис. 7.</b> Медь сверху. Красное было, зелёное стало, чёрное не изменилось.</figcaption></figure>
+<p>Кнопка переехала вправо, под ней прошла новая дорожка. Зелёные круги – крепёжные отверстия. Кнопки над рисунком переключают слои. Серая кнопка значит, что слой не менялся.</p>
+<figure><img alt="Рис. 8. Надписи на плате. У разъёма видно, что подписи выводов сдвинулись." decoding="async" height="1140" loading="lazy" src="../img/ee67d7f957ea58.webp" style="max-width:min(100%,589px)" width="1725"/><figcaption><b>Рис. 8.</b> Надписи на плате. У разъёма видно, что подписи выводов сдвинулись.</figcaption></figure>
+<p>Чего не показал текст, показала картинка: номер на плате сменился с v1 на v2.</p>
+<h3 id="nastoyaschaya-plata">Настоящая плата<a aria-label="Ссылка на раздел" class="hl" href="#nastoyaschaya-plata">#</a></h3>
+<p>Проверим на плате побольше. <a href="https://github.com/greatscottgadgets/hackrf" rel="noopener noreferrer" target="_blank">HackRF One</a> – открытый радиоприёмник и передатчик, его чертят в KiCad. Весь проект большой, поэтому скачаем его налегке, как в уроке <a href="../m02/9.html">2.9</a>, раздел 8:</p>
+<p><code>cd /d/STM32/chuzhoe</code></p>
+<p><code>git clone --filter=blob:none https://github.com/greatscottgadgets/hackrf.git &amp;&amp; cd hackrf</code></p>
+<p>Возьмём коммит от 7 декабря 2023 года:</p>
+<div class="code" data-copy="git show --stat e0d64a4"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:12" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git show --stat e0d64a4</span>
+<span class="go">e0d64a4 Michael Ossmann, 2023-12-07</span>
+<span class="go">    HackRF One: update version detection pin straps</span>
+<span class="go"></span>
+<span class="go">    Hardware version detection now requires sensing of an analog voltage.</span>
+<span class="go"></span>
+<span class="go"></span>
+<span class="go"> hardware/hackrf-one/hackrf-one.kicad_pcb | 1051 +++++++++++++++++-------------</span>
+<span class="go"> hardware/hackrf-one/hackrf-one.kicad_pro |    2 +-</span>
+<span class="go"> hardware/hackrf-one/hackrf-one.kicad_sch |   16 +-</span>
+<span class="go"> hardware/hackrf-one/mcu.kicad_sch        |  354 ++++++----</span>
+<span class="go"> 4 files changed, 848 insertions(+), 575 deletions(-)</span></code></pre></div>
+<p>Git насчитал 1423 изменённые строки. А на плате?</p>
+<div class="code" data-copy="python ../../blink_f446/tools/sravni_platu.py e0d64a4~1 e0d64a4 hardware/hackrf-one"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:18" tabindex="0"><code><span class="ps">$ </span><span class="cmd">python ../../blink_f446/tools/sravni_platu.py e0d64a4~1 e0d64a4 hardware/hackrf-one</span>
+<span class="go">… (ещё 2 строки)</span>
+<span class="go">+  R38   x 165.70 y 147.70 180° верх GSG-0402</span>
+<span class="go">+  R39   x 165.70 y 148.70   0° верх GSG-0402</span>
+<span class="go">… (ещё 23 строки)</span>
+<span class="go">-  VCC            185.2 мм, 43 шт.</span>
+<span class="go">+  VCC            188.6 мм, 43 шт.</span>
+<span class="go">… (ещё 2 строки)</span>
+<span class="go">+  R38.1    VCC</span>
+<span class="go">+  R38.2    /mcu/usb/power/ADC0_3</span>
+<span class="go">+  R39.1    /mcu/usb/power/ADC0_3</span>
+<span class="go">+  R39.2    GND</span>
+<span class="go">-  U23.139  VCC</span>
+<span class="go">+  U23.139  /mcu/usb/power/ADC0_3</span>
+<span class="go">… (ещё 4 строки)</span>
+<span class="go">+  R38    15.4k                  GSG-0402</span>
+<span class="go">+  R39    330k                   GSG-0402</span>
+<span class="go">Картинка: sravnenie.html</span></code></pre></div>
+<p><code>e0d64a4~1</code> – коммит прямо перед <code>e0d64a4</code>. Итак, добавили два резистора, R38 и R39. Вывод 139 микросхемы U23 раньше сидел на питании, а теперь подключён между ними. На рисунке виден размер правки: одно цветное пятно на всю плату.</p>
+<figure id="p-f34dacfe"><img alt="Рис. 9. HackRF One: четыре слоя меди, изменилось место справа внизу. © Great Scott Gadgets, лицензия CERN-OHL-P v2." decoding="async" height="1080" loading="lazy" src="../img/f34dacfef65721.webp" style="max-width:min(100%,544px)" width="1725"/><figcaption><b>Рис. 9.</b> HackRF One: четыре слоя меди, изменилось место справа внизу. © Great Scott Gadgets, лицензия CERN-OHL-P v2.</figcaption></figure>
+<figure id="p-98f97ee4"><img alt="Рис. 10. То же место крупно. Слева медь, справа схема. © Great Scott Gadgets, CERN-OHL-P v2." decoding="async" height="664" loading="lazy" src="../img/98f97ee459e110.webp" style="max-width:min(100%,680px)" width="1728"/><figcaption><b>Рис. 10.</b> То же место крупно. Слева медь, справа схема. © Great Scott Gadgets, CERN-OHL-P v2.</figcaption></figure>
+<p>Зачем эти резисторы, разберёмся в разделе 9: по ним прошивка узнаёт, на какой плате работает.</p>
+<h3 id="otpravlyaem-vtoruyu-versiyu">Отправляем вторую версию<a aria-label="Ссылка на раздел" class="hl" href="#otpravlyaem-vtoruyu-versiyu">#</a></h3>
+<p>Вернитесь в проект и обновите описание и картинку:</p>
+<p><code>cd /d/STM32/blink_f446</code></p>
+<p><code>cp /d/KURS/02_GitHub/practice/glava_10/proekt/hardware_README_2.md hardware/README.md</code></p>
+<p><code>cp /d/KURS/02_GitHub/practice/glava_10/plata_v2/button_led.png hardware/button_led/</code></p>
+<p><code>git add hardware</code></p>
+<div class="code" data-copy='git commit -m "Плата button_led v2: подтяжка кнопки, питание на разъёме, крепёж"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -m "Плата button_led v2: подтяжка кнопки, питание на разъёме, крепёж"</span>
+<span class="go">[plata-v2 7b5f5a0] Плата button_led v2: подтяжка кнопки, питание на разъёме, крепёж</span>
+<span class="go"> 4 files changed, 2614 insertions(+), 716 deletions(-)</span></code></pre></div>
+<p>Это pull request <strong>#24 «Плата с кнопкой и светодиодом, версия 2»</strong>. Плату GitHub не нарисует, зато картинки сравнивать умеет:</p>
+<figure><img alt="Рис. 11. Картинка в pull request: было и стало. Рисунок сделан по образцу GitHub." decoding="async" height="884" loading="lazy" src="../img/72566c5c47ba63.webp" style="max-width:min(100%,634px)" width="1680"/><figcaption><b>Рис. 11.</b> Картинка в pull request: было и стало. Рисунок сделан по образцу GitHub.</figcaption></figure>
+<p>Внизу три режима. <strong>2-up</strong> ставит картинки рядом. <strong>Swipe</strong> двигает между ними шторку. <strong>Onion Skin</strong> накладывает одну на другую, и ползунком вы проявляете новую.</p>
+<p>После слияния видно всю историю платы:</p>
+<div class="code" data-copy="git log --oneline -- hardware/button_led"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --oneline -- hardware/button_led</span>
+<span class="go">185209c (HEAD -&gt; main, origin/main, origin/HEAD) Плата с кнопкой и светодиодом, версия 2 (#24)</span>
+<span class="go">bae5f58 (tag: board-v1) Плата с кнопкой и светодиодом, версия 1 (#22)</span></code></pre></div>
+<h3 id="drugie-programmy">Другие программы<a aria-label="Ссылка на раздел" class="hl" href="#drugie-programmy">#</a></h3>
+<div class="tw"><table><thead><tr><th>Программа</th><th>Что делает</th></tr></thead><tbody><tr><td><a href="https://github.com/leoheck/kiri" rel="noopener noreferrer" target="_blank">KiRI</a>, <a href="https://github.com/Gasman2014/KiCad-Diff" rel="noopener noreferrer" target="_blank">KiCad-Diff</a></td><td>Показывают историю платы KiCad в браузере</td></tr><tr><td><a href="https://github.com/INTI-CMNB/KiBot" rel="noopener noreferrer" target="_blank">KiBot</a></td><td>Делает на сервере файлы для завода и сравнение в PDF</td></tr><tr><td><a href="https://cadlab.io" rel="noopener noreferrer" target="_blank">CADLAB.io</a>, <a href="https://www.allspice.io" rel="noopener noreferrer" target="_blank">AllSpice</a></td><td>Сайты, где плату смотрят и обсуждают прямо в pull request. Есть платные тарифы</td></tr><tr><td>Altium, <strong>Project » Show Physical Differences</strong></td><td>Сравнивает две любые платы Altium</td></tr></tbody></table></div>
+<aside class="co co-note"><p><strong>Здесь удобно прерваться.</strong> Две версии платы записаны, и вы умеете их сравнивать.</p></aside>
+<span id="b-s107"></span>
+<aside aria-label="Дополнительно: видео к разделу «Другие программы #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=HI2vyPNepks&amp;t=70s" rel="noopener noreferrer" target="_blank" title="YouTube: How to use CADLAB.Io with KiCad 7 | #pcbcupid">CADLAB: правки платы на экране</a><small>1:10–⁠4:09, 3 минуты, на английском, канал Pcb Cupid</small><p>Ветки и отличия двух версий.</p></li></ul></aside><h2 id="7-dvoe-pravyat-odnu-platu">7. Двое правят одну плату<a aria-label="Ссылка на раздел" class="hl" href="#7-dvoe-pravyat-odnu-platu">#</a></h2>
+<p>Иван и Анна в один вечер добавили на питание разъёма по конденсатору. У Ивана 100 нФ, у Анны 10 мкФ. KiCad обоим дал имя C2, это следующий свободный номер. Потом ветки соединили.</p>
+<figure><img alt="Рис. 12. Две правки и два способа их соединить." decoding="async" height="673" loading="lazy" src="../img/612c8f26374524.webp" style="max-width:min(100%,725px)" width="1628"/><figcaption><b>Рис. 12.</b> Две правки и два способа их соединить.</figcaption></figure>
+<p><strong>Угадайте:</strong> мы убрали защиту <code>-merge</code> и соединили ветки. Остановится ли Git?</p>
+<div class="code" data-copy="git merge --no-edit opyt-anna"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:5" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git merge --no-edit opyt-anna</span>
+<span class="go">Auto-merging hardware/button_led/button_led.kicad_sch</span>
+<span class="go">Merge made by the 'ort' strategy.</span>
+<span class="go"> hardware/button_led/button_led.kicad_sch | 235 +++++++++++++++++++++++++++++++</span>
+<span class="go"> 1 file changed, 235 insertions(+)</span></code></pre></div>
+<p>Нет, соединил молча. На схеме теперь два конденсатора с именем C2. Проверка ERC замечаний не нашла. Зато посмотрите на список деталей. Его сделает <code>kicad-cli</code>, это KiCad без окон, для команд.</p>
+<p>В Windows терминал не знает, где лежит KiCad. Дайте команде короткое имя, оно проживёт до закрытия окна:</p>
+<p><code>alias kicad-cli='"/c/Program Files/KiCad/10.0/bin/kicad-cli.exe"'</code></p>
+<div class="code" data-copy="kicad-cli sch export bom -o detali.csv hardware/button_led/button_led.kicad_sch
+grep C2 detali.csv"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:5" tabindex="0"><code><span class="ps">$ </span><span class="cmd">kicad-cli sch export bom -o detali.csv hardware/button_led/button_led.kicad_sch</span>
+<span class="go">Warning: schematic has annotation errors, please use the schematic editor to fix them</span>
+<span class="go">Wrote bill of materials to 'detali.csv'.</span>
+<span class="ps">$ </span><span class="cmd">grep C2 detali.csv</span>
+<span class="go">"C2","100nF,10uF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","1",""</span></code></pre></div>
+<p>Две детали попали в одну строку, количество – одна штука. Купят один конденсатор, а какой – непонятно.</p>
+<aside class="co co-why"><p><strong>Почему с кодом такого не бывает.</strong> Программа состоит из строк, и две правки в разных местах обычно не мешают друг другу. На плате всё связано: имена деталей, цепи, дорожки. Git этих связей не видит, он видит строки.</p></aside>
+<p>С защитой Git останавливается. Повторите это у себя. Чертить не нужно, обе правки готовы:</p>
+<p><code>git switch main &amp;&amp; git pull</code></p>
+<div class="code" data-copy="git switch -c opyt-ivan"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git switch -c opyt-ivan</span>
+<span class="go">Switched to a new branch 'opyt-ivan'</span></code></pre></div>
+<p><code>cp /d/KURS/02_GitHub/practice/glava_10/konflikt/ivan/*.kicad_sch hardware/button_led/</code></p>
+<div class="code" data-copy='git commit -am "Конденсатор 100 нФ на питании разъёма"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -am "Конденсатор 100 нФ на питании разъёма"</span>
+<span class="go">[opyt-ivan ecf33d5] Конденсатор 100 нФ на питании разъёма</span>
+<span class="go"> 1 file changed, 253 insertions(+), 18 deletions(-)</span></code></pre></div>
+<p>То же от имени Анны, в своей ветке от <code>main</code>:</p>
+<p><code>git switch main &amp;&amp; git switch -c opyt-anna</code></p>
+<p><code>cp /d/KURS/02_GitHub/practice/glava_10/konflikt/anna/*.kicad_sch hardware/button_led/</code></p>
+<div class="code" data-copy='git commit -am "Конденсатор 10 мкФ на питании разъёма"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -am "Конденсатор 10 мкФ на питании разъёма"</span>
+<span class="go">[opyt-anna 6d8d1aa] Конденсатор 10 мкФ на питании разъёма</span>
+<span class="go"> 1 file changed, 253 insertions(+), 18 deletions(-)</span></code></pre></div>
+<p>И слияние:</p>
+<div class="code" data-copy="git switch opyt-ivan
+git merge opyt-anna
+git status -s"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:9" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git switch opyt-ivan</span>
+<span class="go">Switched to branch 'opyt-ivan'</span>
+<span class="ps">$ </span><span class="cmd">git merge opyt-anna</span>
+<span class="go">warning: Cannot merge binary files: hardware/button_led/button_led.kicad_sch (HEAD vs. opyt-anna)</span>
+<span class="go">Auto-merging hardware/button_led/button_led.kicad_sch</span>
+<span class="go">CONFLICT (content): Merge conflict in hardware/button_led/button_led.kicad_sch</span>
+<span class="go">Automatic merge failed; fix conflicts and then commit the result.</span>
+<span class="ps">$ </span><span class="cmd">git status -s</span>
+<span class="go">UU hardware/button_led/button_led.kicad_sch</span></code></pre></div>
+<p>Меток <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> в файле нет. Там осталась схема Ивана, целая, её можно открыть в KiCad. Правку Анны надо перенести руками.</p>
+<p><strong>1. Что изменила Анна?</strong></p>
+<div class="code" data-copy="git diff -U0 main opyt-anna -- hardware/"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:10" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff -U0 main opyt-anna -- hardware/</span>
+<span class="go">diff --git a/hardware/button_led/button_led.kicad_sch b/hardware/button_led/button_led.kicad_sch</span>
+<span class="go">index fe35bf3..8e52613 100644</span>
+<span class="go">--- a/hardware/button_led/button_led.kicad_sch</span>
+<span class="go">+++ b/hardware/button_led/button_led.kicad_sch</span>
+<span class="go">@@ -4 +4 @@</span>
+<span class="go">-Детали: номинал, корпус: 8</span>
+<span class="go">+Детали: номинал, корпус: 9</span>
+<span class="go">@@ -5,0 +6 @@</span>
+<span class="go">+  C2     10uF                   C_Disc_D5.0mm_W2.5mm_P5.00mm</span></code></pre></div>
+<p><strong>2. Откройте её схему рядом.</strong> <code>git worktree</code> из урока <a href="../m02/8.html">2.8</a> кладёт ветку в отдельную папку:</p>
+<div class="code" data-copy="git worktree add ../anna opyt-anna"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git worktree add ../anna opyt-anna</span>
+<span class="go">Preparing worktree (checking out 'opyt-anna')</span>
+<span class="go">HEAD is now at 6d8d1aa Конденсатор 10 мкФ на питании разъёма</span></code></pre></div>
+<p>Откройте свою схему из <code>D:\STM32\blink_f446</code>. Запустите KiCad второй раз и откройте схему Анны из <code>D:\STM32\anna</code>.</p>
+<p><strong>3. Скопируйте.</strong> В окне Анны выделите рамкой C2 вместе со значками питания, нажмите <code>Ctrl+C</code>. В своём окне – <code>Ctrl+V</code>. KiCad увидит, что имя C2 занято, и назовёт конденсатор C3.</p>
+<figure><img alt="Рис. 13. Слева схема Анны, конденсатор выделен. Справа схема Ивана, куда его вставили: он стал C3." decoding="async" height="466" loading="lazy" src="../img/1bc07ecb2f98e5.webp" style="max-width:min(100%,725px)" width="1600"/><figcaption><b>Рис. 13.</b> Слева схема Анны, конденсатор выделен. Справа схема Ивана, куда его вставили: он стал C3.</figcaption></figure>
+<p><strong>4. Сохраните, проверьте, запишите:</strong></p>
+<div class="code" data-copy='git diff -U0 HEAD -- hardware/
+git add hardware/
+git commit -m "Слияние: C2 100 нФ и C3 10 мкФ"
+git worktree remove ../anna'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:14" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff -U0 HEAD -- hardware/</span>
+<span class="go">diff --git a/hardware/button_led/button_led.kicad_sch b/hardware/button_led/button_led.kicad_sch</span>
+<span class="go">index 8d62f89..33e5d22 100644</span>
+<span class="go">--- a/hardware/button_led/button_led.kicad_sch</span>
+<span class="go">+++ b/hardware/button_led/button_led.kicad_sch</span>
+<span class="go">@@ -4 +4 @@</span>
+<span class="go">-Детали: номинал, корпус: 9</span>
+<span class="go">+Детали: номинал, корпус: 10</span>
+<span class="go">@@ -6,0 +7 @@</span>
+<span class="go">+  C3     10uF                   C_Disc_D5.0mm_W2.5mm_P5.00mm</span>
+<span class="ps">$ </span><span class="cmd">git add hardware/</span>
+<span class="ps">$ </span><span class="cmd">git commit -m "Слияние: C2 100 нФ и C3 10 мкФ"</span>
+<span class="go">[opyt-ivan b20384f] Слияние: C2 100 нФ и C3 10 мкФ</span>
+<span class="ps">$ </span><span class="cmd">git worktree remove ../anna</span></code></pre></div>
+<p>Готовая схема, если понадобится, лежит в <code>konflikt\itog</code>. После тренировки вернитесь и удалите обе ветки:</p>
+<p><code>git switch main &amp;&amp; git branch -D opyt-ivan opyt-anna</code></p>
+<p><strong>А если разошлись и платы?</strong> Оставьте ту, где работы больше: <code>git restore --ours файл</code> – свою, <code>git restore --theirs файл</code> – чужую. Откройте её, нажмите <code>F8</code>, и KiCad обновит плату по новой схеме. Недостающее дочертите.</p>
+<aside class="co co-warn"><p><strong>Ветки с платой соединяйте у себя, а не кнопкой на сайте.</strong> Слушается ли GitHub правила <code>-merge</code>, в его документации не сказано. Перед слиянием pull request выполните в своей ветке <code>git fetch</code> и <code>git merge origin/main</code>. Если за это время плату правил кто-то ещё, Git остановится у вас на глазах.</p></aside>
+<h3 id="kak-ne-dovodit-do-etogo">Как не доводить до этого<a aria-label="Ссылка на раздел" class="hl" href="#kak-ne-dovodit-do-etogo">#</a></h3>
+<ul><li>
+<strong>Одну плату в один момент правит один человек.</strong> Берёте её – назначьте на себя задачу: «Правлю button_led до пятницы».
+</li><li>
+<strong>Схему делят по листам.</strong> Каждый лист KiCad и Altium лежит в своём файле. Один рисует питание, другой – датчики, и правки не встретятся.
+</li><li>
+<strong>Начинайте с </strong><code><strong>git pull</strong></code> и не держите ветку с платой неделями.
+</li><li>
+<strong>Есть замки.</strong> Git умеет отметить файл как занятый. О них урок <a href="../m02/12.html">2.12</a>, раздел 11.
+</li></ul>
+<span id="b-s108"></span>
+<h2 id="8-bolshie-fayly-git-lfs-mozhno-pozzhe">8. Большие файлы: Git LFS (можно позже)<a aria-label="Ссылка на раздел" class="hl" href="#8-bolshie-fayly-git-lfs-mozhno-pozzhe">#</a></h2>
+<p>Плате хватает обычного Git. Но рядом с ней бывает модель корпуса на 150 МБ, видео испытаний, образ карты памяти на 300 МБ. На GitHub такое не пройдёт: предел 100 МБ на файл.</p>
+<p><strong>Git LFS</strong> (Large File Storage, «хранилище больших файлов») – добавка к Git. Сам файл уходит в отдельное хранилище, а в репозитории остаётся записка с его номером.</p>
+<figure><img alt="Рис. 14. Где лежат большие файлы." decoding="async" height="678" loading="lazy" src="../img/2f1090953b16ba.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 14.</b> Где лежат большие файлы.</figcaption></figure>
+<p>В Git для Windows она уже есть. Включают её один раз на компьютер, затем в каждом проекте говорят, для каких файлов она нужна:</p>
+<div class="code" data-copy='git lfs install
+git lfs track "*.PcbDoc"
+cat .gitattributes'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:7" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git lfs install</span>
+<span class="go">Updated Git hooks.</span>
+<span class="go">Git LFS initialized.</span>
+<span class="ps">$ </span><span class="cmd">git lfs track "*.PcbDoc"</span>
+<span class="go">Tracking "*.PcbDoc"</span>
+<span class="ps">$ </span><span class="cmd">cat .gitattributes</span>
+<span class="go">*.PcbDoc filter=lfs diff=lfs merge=lfs -text</span></code></pre></div>
+<p>Правило записано в <code>.gitattributes</code>, поэтому этот файл отправляют вместе с остальными. Дальше обычные команды:</p>
+<div class="code" data-copy='git add .gitattributes plata.PcbDoc
+git commit -m "Плата через Git LFS"
+git show HEAD:plata.PcbDoc
+ls -l plata.PcbDoc'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:12" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git add .gitattributes plata.PcbDoc</span>
+<span class="ps">$ </span><span class="cmd">git commit -m "Плата через Git LFS"</span>
+<span class="go">[main (root-commit) c87e949] Плата через Git LFS</span>
+<span class="go"> 2 files changed, 4 insertions(+)</span>
+<span class="go"> create mode 100644 .gitattributes</span>
+<span class="go"> create mode 100644 plata.PcbDoc</span>
+<span class="ps">$ </span><span class="cmd">git show HEAD:plata.PcbDoc</span>
+<span class="go">version https://git-lfs.github.com/spec/v1</span>
+<span class="go">oid sha256:8daef9e7abfa18e2a83286ce120d026b70405481078387f9f26d0fd949da2805</span>
+<span class="go">size 13577476</span>
+<span class="ps">$ </span><span class="cmd">ls -l plata.PcbDoc</span>
+<span class="go">-rw-r--r-- 1 student 197121 13577476 фев 14 16:00 plata.PcbDoc</span></code></pre></div>
+<p>В репозитории – записка из трёх строк, на диске – плата целиком. <code>git lfs ls-files</code> покажет, какие файлы хранятся так.</p>
+<p>Чем за это платят:</p>
+<ul><li>
+<strong>Место кончается быстрее.</strong> В LFS каждая версия лежит целиком. Две версии CNCU-01 заняли там 26,8 МБ, а в обычном Git – 11,7.
+</li><li>
+<strong>Есть предел.</strong> На бесплатном тарифе 10 ГБ хранения и 10 ГБ скачивания в месяц.
+</li><li>
+<strong>LFS нужен всем.</strong> У кого он не включён, вместо платы увидит эти три строки, и программа такой файл не откроет.
+</li><li>
+<strong>На сервере</strong> в шаг <code>actions/checkout</code> дописывают <code>lfs: true</code>.
+</li><li>
+<strong>Altium</strong> поддерживает такие репозитории не полностью и сам предупреждает, что данные могут потеряться.
+</li></ul>
+<p>Файлы, которые уже в истории, командой <code>git lfs track</code> не перенести. Для этого есть <code>git lfs migrate</code>, но она переписывает историю. Поэтому решайте до первого коммита.</p>
+<span id="b-s109"></span>
+<aside aria-label="Дополнительно: видео к разделу «8. Большие файлы: Git LFS (можно позже) #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=jXsvFfksvd0&amp;t=54s" rel="noopener noreferrer" target="_blank" title="YouTube: Git Tutorial #37: How to Use Git LFS for Large File Storage | Learn Git">Git LFS: зачем он и как включить</a><small>0:54–⁠5:36, 5 минут, на английском, канал GitKraken</small><p>Какую задачу решает и настройка в терминале.</p></li></ul></aside><h2 id="9-plata-i-proshivka-vmeste">9. Плата и прошивка вместе<a aria-label="Ссылка на раздел" class="hl" href="#9-plata-i-proshivka-vmeste">#</a></h2>
+<h3 id="odin-repozitoriy-ili-dva">Один репозиторий или два<a aria-label="Ссылка на раздел" class="hl" href="#odin-repozitoriy-ili-dva">#</a></h3>
+<div class="tw tcs" style='--h2:"Один: ";--h3:"Два: "'><table><thead><tr><th class="thin"></th><th>Один</th><th>Два</th></tr></thead><tbody><tr><td>Хорошо</td><td>Кнопку перенесли на другую ножку: плата и код меняются одним pull request</td><td>У каждого свои задачи, права и версии</td></tr><tr><td>Плохо</td><td>Метки и проверки надо разделять</td><td>Легко забыть, какая прошивка к какой плате</td></tr><tr><td>Когда</td><td>Одна плата, одна прошивка, один-два человека</td><td>Плат несколько, или их делают разные люди</td></tr><tr><td>Пример</td><td><a href="https://github.com/greatscottgadgets/hackrf" rel="noopener noreferrer" target="_blank">HackRF</a>: папки <code class="cw">hardware</code> и <code class="cw">firmware</code></td><td><a href="https://github.com/LibreSolar/bms-c1" rel="noopener noreferrer" target="_blank">Libre Solar BMS C1</a>: только плата, прошивка отдельно</td></tr></tbody></table></div>
+<p>У нас один репозиторий. И сразу появилась ошибка.</p>
+<h3 id="lovushka-proshivka-nazvalas-platoy">Ловушка: прошивка назвалась платой<a aria-label="Ссылка на раздел" class="hl" href="#lovushka-proshivka-nazvalas-platoy">#</a></h3>
+<p>В уроке <a href="../m02/8.html">2.8</a> прошивка научилась печатать свою версию. Её узнаёт <code>git describe</code>: ищет ближайшую метку в истории. <strong>Угадайте, что он ответит сейчас.</strong> По порядку в истории идут <code>v1.0.0</code>, затем <code>board-v1</code> и ещё два коммита.</p>
+<div class="code" data-copy="git describe --tags"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git describe --tags</span>
+<span class="go">board-v1-2-g185209c</span></code></pre></div>
+<p>Прошивка назвалась платой. Ближайшая метка – <code>board-v1</code>, её и взяли. <code>2</code> – два коммита после неё, <code>g185209c</code> – хеш.</p>
+<figure><img alt="Рис. 15. Какую метку находит git describe." decoding="async" height="528" loading="lazy" src="../img/4c69722d05d6da.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 15.</b> Какую метку находит git describe.</figcaption></figure>
+<p>Исправление короткое: искать только метки, которые начинаются с <code>v</code>. Нужная строка – в <code>cmake/version.cmake</code>:</p>
+<p><code>git switch main &amp;&amp; git pull &amp;&amp; git switch -c versiya-bez-plat</code></p>
+<div class="code" data-copy='git diff
+git describe --tags --match "v*"
+git describe --tags --match "board-*"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:18" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git diff</span>
+<span class="go">diff --git a/cmake/version.cmake b/cmake/version.cmake</span>
+<span class="go">index 0b6a126..9b1684a 100644</span>
+<span class="go">--- a/cmake/version.cmake</span>
+<span class="go">+++ b/cmake/version.cmake</span>
+<span class="go">@@ -2,7 +2,7 @@</span>
+<span class="go"> find_package(Git QUIET)</span>
+<span class="go"> if(GIT_FOUND)</span>
+<span class="go">     execute_process(</span>
+<span class="go">-        COMMAND ${GIT_EXECUTABLE} describe --tags --always --dirty</span>
+<span class="go">+        COMMAND ${GIT_EXECUTABLE} describe --tags --match "v*" --always --dirty</span>
+<span class="go">         WORKING_DIRECTORY ${SOURCE_DIR}</span>
+<span class="go">         OUTPUT_VARIABLE FW_VERSION</span>
+<span class="go">         OUTPUT_STRIP_TRAILING_WHITESPACE</span>
+<span class="ps">$ </span><span class="cmd">git describe --tags --match "v*"</span>
+<span class="go">v1.0.0-5-g185209c</span>
+<span class="ps">$ </span><span class="cmd">git describe --tags --match "board-*"</span>
+<span class="go">board-v1-2-g185209c</span></code></pre></div>
+<p>Звёздочка значит «дальше что угодно». Вторая команда так же узнаёт версию платы. Это pull request <strong>#25 «Версия прошивки не смотрит на метки плат»</strong>, готовая правка – <code>glava_10_4_versiya.patch</code>.</p>
+<p>Сценарий <code>firmware.yml</code> из урока <a href="../m02/8.html">2.8</a> от этого не пострадал: он ждёт меток <code>v*</code> и на <code>board-v1</code> не запустился.</p>
+<h3 id="kak-proshivka-uznaet-svoyu-platu">Как прошивка узнаёт свою плату<a aria-label="Ссылка на раздел" class="hl" href="#kak-proshivka-uznaet-svoyu-platu">#</a></h3>
+<p>Платы v1 и v2 различаются, а прошивка одна. Хорошо бы ей самой понять, где она работает. В HackRF это сделали двумя резисторами, теми самыми R38 и R39 из раздела 6.</p>
+<figure><img alt="Рис. 16. Делитель на плате HackRF One r10 и таблица версий в прошивке." decoding="async" height="495" loading="lazy" src="../img/159b4f85c69f10.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 16.</b> Делитель на плате HackRF One r10 и таблица версий в прошивке.</figcaption></figure>
+<p>Два резистора делят 3,3 В: 3,3 · 330 / (15,4 + 330) = 3,15 В. АЦП, он измеряет напряжение (урок <a href="../m03/6.html">3.6</a>), видит число 978. Вся шкала поделена на 32 ступени по 32 единицы, 978 попадает в ступень 30. Прошивка смотрит в таблицу:</p>
+<div class="code"><div class="code-h"><span>HackRF, firmware/<wbr/>common/<wbr/>platform_<wbr/>detect.c (GPL-2.0 или новее, © Great Scott Gadgets)</span><button class="copy" type="button">Копировать</button></div><pre style="--n:8" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">hackrf_revision_from_adc</span><span class="y-p">[</span><span class="y-mi">32</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">BOARD_REV_UNRECOGNIZED</span><span class="y-p">,</span>
+<span class="y-w">    </span><span class="y-cm">/* … ещё 29 таких же строк … */</span>
+<span class="y-w">    </span><span class="y-n">BOARD_REV_HACKRF1_R10</span><span class="y-p">,</span>
+<span class="y-w">    </span><span class="y-n">BOARD_REV_HACKRF1_R8</span>
+<span class="y-p">};</span>
+<span class="y-cm">/* … */</span>
+<span class="y-n">revision</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">hackrf_revision_from_adc</span><span class="y-p">[</span><span class="y-n">adc0_3</span><span class="y-w"> </span><span class="y-o">&gt;&gt;</span><span class="y-w"> </span><span class="y-mi">5</span><span class="y-p">];</span></code></pre></div>
+<p><code>&gt;&gt; 5</code> – сдвиг на пять бит, то же, что деление на 32. Следующей версии платы поставят другой резистор и впишут её в таблицу. Одна ножка различает до 32 версий.</p>
+<p>Почему ступени такие широкие? У резистора с допуском 1 % сопротивление чуть гуляет, и напряжение вместе с ним. Внутри ступени это не мешает.</p>
+<p><strong>Попроще: две перемычки.</strong> Две ножки, на каждой перемычка на GND есть или нет. Получается четыре версии. Для NUCLEO-F446RE:</p>
+<div class="code"><div class="code-h"><span>App/<wbr/>board_<wbr/>version.c</span><button class="copy" type="button">Копировать</button></div><pre style="--n:32" tabindex="0"><code><span class="y-cm">/* Перемычка соединяет ножку с GND. Без неё ножку держит внутренняя подтяжка.</span>
+<span class="y-cm">     PC0 (A5)   PC1 (A4)   версия</span>
+<span class="y-cm">     нет        нет        1       на первой плате перемычек ещё не было</span>
+<span class="y-cm">     на GND     нет        2</span>
+<span class="y-cm">     нет        на GND     3</span>
+<span class="y-cm">     на GND     на GND     4                                                  */</span>
+<span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-nf">Board_Version</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-n">GPIO_InitTypeDef</span><span class="y-w"> </span><span class="y-n">pins</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-mi">0</span><span class="y-p">};</span>
+<span class="y-w">  </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">version</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span>
+
+<span class="y-w">  </span><span class="y-n">__HAL_RCC_GPIOC_CLK_ENABLE</span><span class="y-p">();</span>
+<span class="y-w">  </span><span class="y-n">pins</span><span class="y-p">.</span><span class="y-n">Pin</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_0</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_1</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">pins</span><span class="y-p">.</span><span class="y-n">Mode</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">GPIO_MODE_INPUT</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">pins</span><span class="y-p">.</span><span class="y-n">Pull</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">GPIO_PULLUP</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">HAL_GPIO_Init</span><span class="y-p">(</span><span class="y-n">GPIOC</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">pins</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-n">HAL_Delay</span><span class="y-p">(</span><span class="y-mi">2</span><span class="y-p">);</span><span class="y-w">                 </span><span class="y-cm">/* подтяжка поднимает ножку не сразу */</span>
+
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">HAL_GPIO_ReadPin</span><span class="y-p">(</span><span class="y-n">GPIOC</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_RESET</span><span class="y-p">)</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">version</span><span class="y-w"> </span><span class="y-o">+=</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-p">}</span>
+<span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">HAL_GPIO_ReadPin</span><span class="y-p">(</span><span class="y-n">GPIOC</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_1</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_RESET</span><span class="y-p">)</span>
+<span class="y-w">  </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">version</span><span class="y-w"> </span><span class="y-o">+=</span><span class="y-w"> </span><span class="y-mi">2</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-p">}</span>
+
+<span class="y-w">  </span><span class="y-n">pins</span><span class="y-p">.</span><span class="y-n">Mode</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">GPIO_MODE_ANALOG</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-cm">/* отключили: ток через перемычку не идёт */</span>
+<span class="y-w">  </span><span class="y-n">pins</span><span class="y-p">.</span><span class="y-n">Pull</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">GPIO_NOPULL</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">HAL_GPIO_Init</span><span class="y-p">(</span><span class="y-n">GPIOC</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">pins</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">version</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Версия без перемычек – первая. Когда её заказывали, о перемычках ещё не думали. Попробуете это в задании 6.</p>
+<aside class="co co-task"><p><strong>Переверните свою NUCLEO.</strong> На ней наклейка с номером вроде <code>MB1136 C-04</code>. MB1136 – имя платы, C-04 – её версия. В руководстве <a href="https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM1724</a> написано, чем версии отличаются: например, у C-01 микроконтроллер работал без внешней тактовой частоты, а с C-02 её подаёт ST-LINK.</p></aside>
+<span id="b-s1010"></span>
+<h2 id="10-zakaz-platy">10. Заказ платы<a aria-label="Ссылка на раздел" class="hl" href="#10-zakaz-platy">#</a></h2>
+<p>Беда бывает такая. Поставили метку, заметили лишнюю дорожку, поправили, сделали файлы для завода. Коммит забыли. Теперь на заводе плата, которой нет в истории, и сравнить её не с чем.</p>
+<p>Отсюда правило: <strong>файлы для завода делают из метки, а не из того, что лежит на диске</strong>. Доверим это программе.</p>
+<p><code>git switch main &amp;&amp; git pull &amp;&amp; git switch -c fayly-zavoda</code></p>
+<p><code>git apply /d/KURS/02_GitHub/practice/patches/glava_10_5_zakaz.patch</code></p>
+<p>Правка добавляет <code>tools/zakaz.py</code>, раздел в <code>hardware/README.md</code> и папку <code>zakaz</code> в <code>.gitignore</code>. Запишите её и влейте: это pull request <strong>#26 «Файлы для завода одной командой»</strong>.</p>
+<p><strong>Перед заказом проверьте:</strong></p>
+<ul><li class="ckl"><label class="ck"><input data-ck="2.10:68fd17" type="checkbox"/> <span>всё нужное влито в <code>main</code>, <code>git status</code> пуст;</span></label></li><li class="ckl"><label class="ck"><input data-ck="2.10:9e37ad" type="checkbox"/> <span>номер версии на плате новый: у нас это надпись <code>Button+LED v2</code>;</span></label></li><li class="ckl"><label class="ck"><input data-ck="2.10:b2ceae" type="checkbox"/> <span>в таблице <code>hardware/README.md</code> есть строка о новой версии;</span></label></li><li class="ckl"><label class="ck"><input data-ck="2.10:cf965a" type="checkbox"/> <span>картинка сравнения с прошлой версией просмотрена до конца;</span></label></li><li class="ckl"><label class="ck"><input data-ck="2.10:a1305d" type="checkbox"/> <span><code>python tools/zakaz.py HEAD hardware/button_led</code> прошла без замечаний.</span></label></li></ul>
+<p><code>HEAD</code> – последний коммит. Пробный запуск до метки нужен вот зачем: если найдётся ошибка, метку не придётся удалять.</p>
+<p>Всё чисто – ставим метку и делаем файлы:</p>
+<div class="code" data-copy='git tag -a board-v2 -m "button_led v2: заказано 10 плат"
+git push -q origin board-v2
+python tools/zakaz.py board-v2 hardware/button_led'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:13" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git tag -a board-v2 -m "button_led v2: заказано 10 плат"</span>
+<span class="ps">$ </span><span class="cmd">git push -q origin board-v2</span>
+<span class="ps">$ </span><span class="cmd">python tools/zakaz.py board-v2 hardware/button_led</span>
+<span class="go">Проверяю hardware/button_led, версия board-v2</span>
+<span class="go">  ERC: Found 0 violations</span>
+<span class="go">  DRC: Found 0 violations</span>
+<span class="go">  DRC: Found 0 unconnected items</span>
+<span class="go">  DRC: Found 0 schematic parity issues</span>
+<span class="go">Готово, папка zakaz/board-v2:</span>
+<span class="go">        1 КБ  button_led-board-v2-bom.csv</span>
+<span class="go">       18 КБ  button_led-board-v2-gerber.zip</span>
+<span class="go">       56 КБ  button_led-board-v2-schema.pdf</span>
+<span class="go">      243 КБ  button_led-board-v2-top.png</span></code></pre></div>
+<p>Программа взяла чистую копию метки во временную папку и проверила её. ERC – схема, DRC – плата. <code>unconnected</code> – неразведённые цепи, <code>schematic parity</code> – отличия платы от схемы. Везде нули. При любом замечании она останавливается, и файлов не будет.</p>
+<div class="tw"><table><thead><tr><th>Файл</th><th>Зачем</th></tr></thead><tbody><tr><td><code class="cl">…-gerber<wbr>.zip</code></td><td>Слои платы и отверстия. Его загружают на сайт завода</td></tr><tr><td><code class="cw">…-bom.csv</code></td><td>Список деталей для покупки</td></tr><tr><td><code class="cl">…-schema<wbr>.pdf</code></td><td>Схема, чтобы смотреть без KiCad</td></tr><tr><td><code class="cw">…-top.png</code></td><td>Как плата должна выглядеть</td></tr></tbody></table></div>
+<div class="code" data-copy="cat zakaz/board-v2/button_led-board-v2-bom.csv"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:8" tabindex="0"><code><span class="ps">$ </span><span class="cmd">cat zakaz/board-v2/button_led-board-v2-bom.csv</span>
+<span class="go">"Refs","Value","Footprint","Qty"</span>
+<span class="go">"C1","100nF","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","1"</span>
+<span class="go">"D1","LED","LED_THT:LED_D5.0mm","1"</span>
+<span class="go">"J1","Conn_01x04","Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical","1"</span>
+<span class="go">"R1","470","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","1"</span>
+<span class="go">"R2","10k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","1"</span>
+<span class="go">"SW1","SW_Push","Button_Switch_THT:SW_PUSH_6mm_H5mm","1"</span></code></pre></div>
+<p>Номер версии стоит в имени каждого файла. Через год в папке «Загрузки» вы не спутаете их с другими.</p>
+<h3 id="reliz-platy">Релиз платы<a aria-label="Ссылка на раздел" class="hl" href="#reliz-platy">#</a></h3>
+<p>Файлы с диска пропадут, поэтому приложим их к релизу, как прошивку в уроке <a href="../m02/8.html">2.8</a>. Командой:</p>
+<div class="code" data-copy="gh release create board-v2 zakaz/board-v2/* --latest=false \"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code><span class="ps">$ </span><span class="cmd">gh release create board-v2 zakaz/board-v2/* --latest=false \</span>
+<span class="go">    --title "Плата v2" --notes "Файлы для завода. Что изменилось: hardware/README.md"</span>
+<span class="go">https://github.com/vash-login/blink_f446/releases/tag/board-v2</span></code></pre></div>
+<p>Или на сайте: <strong>Releases &gt; Draft a new release</strong>, выберите метку <code>board-v2</code>, перетащите четыре файла и снимите галочку <strong>Set as the latest release</strong>. Последним релизом пусть остаётся прошивка, <code>--latest=false</code> делает то же.</p>
+<figure><img alt="Рис. 17. Релиз платы. Рисунок сделан по образцу GitHub." decoding="async" height="693" loading="lazy" src="../img/b7092a436699b0.webp" style="max-width:min(100%,634px)" width="1620"/><figcaption><b>Рис. 17.</b> Релиз платы. Рисунок сделан по образцу GitHub.</figcaption></figure>
+<p>Кто заказал и когда, помнит метка:</p>
+<div class="code" data-copy="git show --no-patch board-v2"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:12" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git show --no-patch board-v2</span>
+<span class="go">tag board-v2</span>
+<span class="go">Tagger: Ivan Petrov &lt;12345678+vash-login@users.noreply.github.com&gt;</span>
+<span class="go">Date:   Wed Feb 10 19:31:00 2027 +0100</span>
+<span class="go"></span>
+<span class="go">button_led v2: заказано 10 плат</span>
+<span class="go"></span>
+<span class="go">commit 79f19518745917741b50185e7a7d141de22c0beb</span>
+<span class="go">Author: Ivan Petrov &lt;12345678+vash-login@users.noreply.github.com&gt;</span>
+<span class="go">Date:   Wed Feb 10 19:05:00 2027 +0100</span>
+<span class="go"></span>
+<span class="go">    Файлы для завода одной командой (#26)</span></code></pre></div>
+<aside class="co co-warn"><p><strong>Метку заказанной платы не двигают.</strong> Нашли ошибку через час после заказа? Исправляйте и готовьте <code>board-v3</code>. <code>board-v2</code> должна показывать то, что приедет с завода, даже если там ошибка.</p></aside>
+<h3 id="posmotret-staruyu-platu">Посмотреть старую плату<a aria-label="Ссылка на раздел" class="hl" href="#posmotret-staruyu-platu">#</a></h3>
+<p>Приехала плата, и что-то не так. Нужна та версия, которую заказали, а в <code>main</code> уже другая:</p>
+<p><code>git worktree add ../plata_v2 board-v2</code></p>
+<p>Рядом появится папка <code>D:\STM32\plata_v2</code>. Откройте плату оттуда, рабочая папка при этом не изменится. Закончили – <code>git worktree remove ../plata_v2</code>.</p>
+<h3 id="nomer-kommita-na-samoy-plate">Номер коммита на самой плате<a aria-label="Ссылка на раздел" class="hl" href="#nomer-kommita-na-samoy-plate">#</a></h3>
+<p>KiCad умеет вписать номер коммита в надпись. В редакторе плат добавьте на слой <code>F.Silkscreen</code> текст:</p>
+<p><code>@{vcsnearestlabel("board-*")} ${VCSSHORTHASH}@{vcsdirtysuffix("+")}</code></p>
+<figure><img alt="Рис. 18. Одна и та же надпись. Сверху всё записано, снизу есть правки без коммита, и появился плюс." decoding="async" height="660" loading="lazy" src="../img/8f2f3e67664474.webp" style="max-width:min(100%,408px)" width="1000"/><figcaption><b>Рис. 18.</b> Одна и та же надпись. Сверху всё записано, снизу есть правки без коммита, и появился плюс.</figcaption></figure>
+<p><code>vcsnearestlabel</code> – ближайшая метка, <code>VCSSHORTHASH</code> – первые восемь знаков хеша, плюс значит «есть незаписанные правки». Теперь плата сама скажет, из какого коммита она сделана. В Altium то же даёт надпись <code>=VersionControl_RevNumberShort</code>.</p>
+<span id="b-s1011"></span>
+<aside aria-label="Дополнительно: видео к разделу «10. Заказ платы #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=NZCyk3rmmGQ" rel="noopener noreferrer" target="_blank" title='YouTube: "Automating Fabrication Outputs With KiCad And Git" - Jesse Vincent (KiCon 2019)'>Доклад: файлы для завода одной командой</a><small>весь ролик, 25 минут, на английском, канал Contextual Electronics</small><p>Git для проектов KiCad, картинка отличий и сборка файлов для завода. Доклад 2019 года, программы у автора свои.</p></li></ul></aside><h2 id="11-server-proveryaet-platu-mozhno-pozzhe">11. Сервер проверяет плату (можно позже)<a aria-label="Ссылка на раздел" class="hl" href="#11-server-proveryaet-platu-mozhno-pozzhe">#</a></h2>
+<p>Программа <code>zakaz.py</code> проверяет плату, если её запустить. Сервер не забудет. Положите <code>hardware.yml</code> в <code>.github/workflows</code>:</p>
+<p><code>git switch main &amp;&amp; git pull &amp;&amp; git switch -c proverka-plat</code></p>
+<p><code>cp /d/KURS/02_GitHub/practice/glava_10/github/hardware.yml .github/workflows/</code></p>
+<div class="code"><div class="code-h"><span>.github/<wbr/>workflows/<wbr/>hardware.yml, начало</span><button class="copy" type="button">Копировать</button></div><pre style="--n:7" tabindex="0"><code><span class="y-nt">on</span><span class="y-p">:</span>
+<span class="y-w">  </span><span class="y-nt">push</span><span class="y-p">:</span>
+<span class="y-w">    </span><span class="y-nt">branches</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-p y-p-Indicator">[</span><span class="y-nv">main</span><span class="y-p y-p-Indicator">]</span>
+<span class="y-w">    </span><span class="y-nt">tags</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-p y-p-Indicator">[</span><span class="y-s">'board-*'</span><span class="y-p y-p-Indicator">]</span><span class="y-w">     </span><span class="y-c1"># новая версия платы: выйдет релиз</span>
+<span class="y-w">    </span><span class="y-nt">paths</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-p y-p-Indicator">[</span><span class="y-s">'hardware/**'</span><span class="y-p y-p-Indicator">,</span><span class="y-w"> </span><span class="y-s">'tools/**'</span><span class="y-p y-p-Indicator">,</span><span class="y-w"> </span><span class="y-s">'.github/workflows/hardware.yml'</span><span class="y-p y-p-Indicator">]</span>
+<span class="y-w">  </span><span class="y-nt">pull_request</span><span class="y-p">:</span><span class="y-w">           </span><span class="y-c1"># правки одной прошивки пропускаем</span>
+<span class="y-w">    </span><span class="y-nt">paths</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-p y-p-Indicator">[</span><span class="y-s">'hardware/**'</span><span class="y-p y-p-Indicator">,</span><span class="y-w"> </span><span class="y-s">'tools/**'</span><span class="y-p y-p-Indicator">,</span><span class="y-w"> </span><span class="y-s">'.github/workflows/hardware.yml'</span><span class="y-p y-p-Indicator">]</span></code></pre></div>
+<p><code>paths</code> – для каких файлов запускаться. Поправили только код – плату не проверяем. На метки это условие не действует, они запускают сценарий всегда.</p>
+<div class="code"><div class="code-h"><span>.github/<wbr/>workflows/<wbr/>hardware.yml, главное</span><button class="copy" type="button">Копировать</button></div><pre style="--n:21" tabindex="0"><code><span class="y-w">      </span><span class="y-p y-p-Indicator">-</span><span class="y-w"> </span><span class="y-nt">name</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">Поставить KiCad 10</span>
+<span class="y-w">        </span><span class="y-nt">run</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-p y-p-Indicator">|</span>
+<span class="y-w">          </span><span class="y-no">sudo add-apt-repository --yes ppa:kicad/kicad-10.0-releases</span>
+<span class="y-w">          </span><span class="y-no">sudo apt-get install -y --no-install-recommends \</span>
+<span class="y-w">            </span><span class="y-no">kicad kicad-symbols kicad-footprints</span>
+<span class="y-w">          </span><span class="y-no">mkdir -p ~/.config/kicad/10.0</span>
+<span class="y-w">          </span><span class="y-no">cp /usr/share/kicad/template/*-lib-table ~/.config/kicad/10.0/</span>
+
+<span class="y-w">      </span><span class="y-p y-p-Indicator">-</span><span class="y-w"> </span><span class="y-nt">name</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">Нарисовать, что изменилось</span>
+<span class="y-w">        </span><span class="y-nt">if</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">github.event_name == 'pull_request'</span>
+<span class="y-w">        </span><span class="y-nt">run</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-p y-p-Indicator">|</span>
+<span class="y-w">          </span><span class="y-no">{</span>
+<span class="y-w">            </span><span class="y-no">echo '```diff'</span>
+<span class="y-w">            </span><span class="y-no">python3 tools/sravni_platu.py HEAD^1 HEAD "$PLATA"</span>
+<span class="y-w">            </span><span class="y-no">echo '```'</span>
+<span class="y-w">          </span><span class="y-no">} | tee -a "$GITHUB_STEP_SUMMARY"</span>
+<span class="y-w">          </span><span class="y-no">mkdir -p zakaz</span>
+<span class="y-w">          </span><span class="y-no">mv sravnenie.html zakaz/</span>
+
+<span class="y-w">      </span><span class="y-p y-p-Indicator">-</span><span class="y-w"> </span><span class="y-nt">name</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">Проверить плату и сделать файлы для завода</span>
+<span class="y-w">        </span><span class="y-nt">run</span><span class="y-p">:</span><span class="y-w"> </span><span class="y-l y-l-Scalar y-l-Scalar-Plain">python3 tools/zakaz.py HEAD "$PLATA"</span></code></pre></div>
+<div class="tw"><table><thead><tr><th>Строка</th><th>Зачем она</th></tr></thead><tbody><tr><td><code class="cl">add-apt-repository …</code></td><td>В Ubuntu 24.04 KiCad старый, свежий берём у авторов KiCad</td></tr><tr><td><code class="cl">cp …-lib-table</code></td><td>Списки библиотек. Обычно их создаёт сам KiCad при первом запуске окна</td></tr><tr><td><code class="cw">HEAD^1</code></td><td>В pull request это <code class="cw">main</code>, а <code class="cw">HEAD</code> – результат слияния</td></tr><tr><td><code class="cl">GITHUB_<wbr>STEP_<wbr>SUMMARY</code></td><td>Что напечатали сюда, появится на странице запуска (урок <a href="../m02/7.html">2.7</a>)</td></tr><tr><td><code>mv … zakaz/</code></td><td>Положить рисунок к готовым файлам. Последний шаг отдаёт всю папку как artifact</td></tr></tbody></table></div>
+<p>Это pull request <strong>#27 «Сервер проверяет платы»</strong>. Теперь у каждой правки платы есть такая страница:</p>
+<figure><img alt="Рис. 19. Страница запуска: что изменилось и архив с картинкой. Рисунок сделан по образцу GitHub." decoding="async" height="989" loading="lazy" src="../img/edeee387c4ccc6.webp" style="max-width:min(100%,589px)" width="1500"/><figcaption><b>Рис. 19.</b> Страница запуска: что изменилось и архив с картинкой. Рисунок сделан по образцу GitHub.</figcaption></figure>
+<p>В архиве <code>plata</code> лежат файлы для завода и <code>sravnenie.html</code>. Скачайте и откройте в браузере, KiCad для этого не нужен.</p>
+<p>А вот что будет, если случайно удалить кусочек дорожки. Мы стёрли у цепи <code>/LED</code> один миллиметр:</p>
+<figure><img alt="Рис. 20. Проверка не прошла: резистор R1 остался без соединения. Рисунок сделан по образцу GitHub." decoding="async" height="1118" loading="lazy" src="../img/4b1579cbb71a06.webp" style="max-width:min(100%,680px)" width="1680"/><figcaption><b>Рис. 20.</b> Проверка не прошла: резистор R1 остался без соединения. Рисунок сделан по образцу GitHub.</figcaption></figure>
+<p><code>Missing connection between items</code> – «нет соединения». Ниже место в миллиметрах. Красный крест видно до слияния, и плата с ошибкой не попадёт в <code>main</code>.</p>
+<p>Со следующей меткой <code>board-v3</code> релиз выйдет сам: job <code>release</code> делает то же, что вы делали командой <code>gh</code>.</p>
+<aside class="co co-note"><p><strong>Картинка с сервера беднее.</strong> Объёмных моделей деталей там нет, они занимают слишком много места. На <code>…-top.png</code> будет плата без деталей.</p></aside>
+<span id="b-s1012"></span>
+<aside aria-label="Дополнительно: видео к разделу «11. Сервер проверяет плату (можно позже) #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=rwpXYq5IGy8" rel="noopener noreferrer" target="_blank" title="YouTube: Using github actions with kicad for continuous integration of schematics and pcb designs">GitHub Actions для плат KiCad</a><small>весь ролик, 13 минут, на английском, канал Nic N</small><p>Сервер проверяет ERC и DRC и готовит файлы для завода. Ролик 2020 года, KiCad в нём старый, а программы другие.</p></li></ul></aside><h2 id="12-pokazat-platu-na-github">12. Показать плату на GitHub<a aria-label="Ссылка на раздел" class="hl" href="#12-pokazat-platu-na-github">#</a></h2>
+<p>Зашёл человек в вашу папку <code>hardware</code>. KiCad у него нет. Что он увидит?</p>
+<figure><img alt="Рис. 21. Страница папки hardware на GitHub: таблица версий, картинка, подключение. Рисунок сделан по образцу GitHub." decoding="async" height="1374" loading="lazy" src="../img/f8dcdf7aae7497.webp" style="max-width:min(100%,544px)" width="1440"/><figcaption><b>Рис. 21.</b> Страница папки hardware на GitHub: таблица версий, картинка, подключение. Рисунок сделан по образцу GitHub.</figcaption></figure>
+<p>GitHub сам показывает README из той папки, которую открыли. Поэтому таблица версий и лежит в <code>hardware/README.md</code>.</p>
+<div class="tw"><table><thead><tr><th>Чем показать</th><th>Что нужно знать</th></tr></thead><tbody><tr><td>Картинка PNG</td><td>Видна сразу и сравнивается в pull request</td></tr><tr><td>Схема PDF</td><td>Файл из репозитория откроется прямо на странице. Файл из релиза скачается</td></tr><tr><td>Корпус STL</td><td>Объёмную модель до 10 МБ можно крутить мышкой</td></tr><tr><td>Список деталей CSV</td><td>Показывается таблицей, если файл меньше 512 КБ</td></tr><tr><td><a href="https://kicanvas.org" rel="noopener noreferrer" target="_blank">KiCanvas</a></td><td>Сайт, который рисует плату и схему KiCad по ссылке с GitHub. Проект ещё ранний, бывают ошибки</td></tr><tr><td><a href="https://github.com/openscopeproject/InteractiveHtmlBom" rel="noopener noreferrer" target="_blank">Interactive HTML BOM</a></td><td>Страница для сборки: щёлкнули по детали в списке – она подсветилась на плате</td></tr><tr><td><a href="https://www.altium.com/viewer" rel="noopener noreferrer" target="_blank">Altium Viewer</a></td><td>Показывает платы Altium, а в пробном режиме и KiCad. Файл при этом уходит на их сервер</td></tr></tbody></table></div>
+<figure id="p-e9fb1501"><img alt="Рис. 22. HackRF One в KiCanvas. © Great Scott Gadgets, CERN-OHL-P v2." decoding="async" height="440" loading="lazy" src="../img/e9fb1501e0302d.webp" style="max-width:min(100%,680px)" width="1205"/><figcaption><b>Рис. 22.</b> HackRF One в KiCanvas. © Great Scott Gadgets, CERN-OHL-P v2.</figcaption></figure>
+<p>В KiCanvas вставьте адрес файла с GitHub, например <code>https://github.com/greatscottgadgets/hackrf/blob/main/hardware/hackrf-one/hackrf-one.kicad_pcb</code>. Работает только с открытыми проектами.</p>
+<aside class="co co-warn"><p><strong>Рабочую плату на чужие сайты не загружайте,</strong> пока не спросили на работе. Плата – такая же собственность фирмы, как и код.</p></aside>
+<p><strong>Лицензия у платы своя.</strong> MIT и GPL написаны для программ. Для плат есть CERN-OHL, три варианта: P – делайте что хотите, W и S – делитесь изменениями. У HackRF One это CERN-OHL-P, а прошивка под GPL. О лицензиях был урок <a href="../m02/9.html">2.9</a>, раздел 3.</p>
+<span id="b-s1013"></span>
+<aside aria-label="Дополнительно: видео к разделу «12. Показать плату на GitHub #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=ri8O4wKbPzw" rel="noopener noreferrer" target="_blank" title="YouTube: How to use interactive HTML BOM in KiCad | Part 34 | How to KiCad | Ampnics">Interactive HTML BOM</a><small>весь ролик, 2 минуты, на английском, канал Ampnics</small><p>Как поставить и как пользоваться при сборке.</p></li></ul></aside><h2 id="13-git-svn-i-altium-365-na-rabote-mozhno-pozzhe">13. Git, SVN и Altium 365 на работе (можно позже)<a aria-label="Ссылка на раздел" class="hl" href="#13-git-svn-i-altium-365-na-rabote-mozhno-pozzhe">#</a></h2>
+<p>Код почти везде хранят в Git. С платами бывает по-разному:</p>
+<div class="tw tcs" style='--h2:"Как это выглядит: ";--h3:"О чём спросить в первый день: "'><table><thead><tr><th>Где хранят</th><th>Как это выглядит</th><th>О чём спросить в первый день</th></tr></thead><tbody><tr><td>Git</td><td>Всё, как в этом уроке</td><td>Кто сейчас правит плату? Как называют метки?</td></tr><tr><td>SVN</td><td>Один общий сервер. Нажали Commit – правка сразу у всех. Файл можно запереть</td><td>Берут ли замок перед правкой?</td></tr><tr><td>Altium 365 или Enterprise Server</td><td>Вместо Commit – <strong>Save to Server</strong>. История и сравнение внутри Altium</td><td>Кому открыт проект? Когда делают Release?</td></tr><tr><td>Папка на общем диске</td><td><code class="cl">Плата_<wbr>v2_<wbr>final_<wbr>новая<wbr>.Pcb<wbr>Doc</code></td><td>Какая из них заказана?</td></tr></tbody></table></div>
+<p><strong>SVN</strong> (Subversion) старше Git. Его любят за замки: пока плата у вас, другой её не изменит. Altium знает SVN так же, как Git: те же панель и команды, плюс <strong>Lock</strong> и <strong>Unlock</strong>.</p>
+<div class="tw"><table><thead><tr><th>Git</th><th>SVN</th><th>Что делает</th></tr></thead><tbody><tr><td><code>git clone</code></td><td><code class="cl">svn checkout</code></td><td>Скачать проект</td></tr><tr><td><code>git pull</code></td><td><code>svn update</code></td><td>Забрать чужие правки</td></tr><tr><td><code>git commit</code> и <code>git push</code></td><td><code>svn commit</code></td><td>Записать и отправить. В SVN это одно действие</td></tr><tr><td><code class="cl">git restore файл</code></td><td><code class="cl">svn revert файл</code></td><td>Вернуть файл как был</td></tr><tr><td><code>git log</code>, <code>git diff</code></td><td><code>svn log</code>, <code>svn diff</code></td><td>История и отличия</td></tr><tr><td><code class="cl">git lfs lock</code></td><td><code>svn lock</code></td><td>Запереть файл</td></tr></tbody></table></div>
+<p><strong>Altium 365</strong> внутри тоже хранит проекты в Git, но прячет это. Коммит и отправка – одна кнопка. Зато есть просмотр платы в браузере, комментарии на самой плате и библиотека деталей. Код прошивки туда не кладут, поэтому в документах записывают пару: версия платы и метка прошивки.</p>
+<p>Досталась папка с копиями? Начните с себя: положите её в Git на своём компьютере и записывайте каждую новую версию. Подробно о Git на работе – урок <a href="../m02/12.html">2.12</a>.</p>
+<span id="b-s1014"></span>
+<aside aria-label="Дополнительно: видео к разделу «13. Git, SVN и Altium 365 на работе (можно позже) #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=YRieW3mhh1s" rel="noopener noreferrer" target="_blank" title="YouTube: Что такое СИСТЕМА КОНТРОЛЯ ВЕРСИЙ? SVN или GIT?">SVN или Git</a><small>весь ролик, 7 минут, на русском, канал Boring Front End</small><p>Общий сервер или своя копия у каждого.</p></li><li><a href="https://www.youtube.com/watch?v=ZqkZM0TBCqg&amp;t=29s" rel="noopener noreferrer" target="_blank" title="YouTube: Managing Project History | Altium Designer 21 What's New">История проекта в Altium 365</a><small>0:29–⁠2:49, 2 минуты, на английском, канал Altium Academy</small><p>Лента изменений и возврат к прежней версии.</p></li></ul></aside><h2 id="14-zadanie">14. Задание<a aria-label="Ссылка на раздел" class="hl" href="#14-zadanie">#</a></h2>
+<p><strong>1. Своя плата.</strong> Положите в Git любой свой проект KiCad или Altium. Можно плату из <a href="../m09/index.html">модуля 9</a> или 18. Порядок: <code>.gitignore</code>, <code>.gitattributes</code>, <code>git status -s -uall</code>, и только потом коммит.</p>
+<details class="answer"><summary>Ответ 1</summary><div><p>Список должен быть коротким. Для KiCad в нём три файла на плату и свои библиотеки, если они есть. Для Altium – <code>.PrjPcb</code>, схемы, плата, библиотеки. Видите <code>gerber</code>, <code>.kicad_prl</code>, <code>History</code> или <code>Project Outputs</code>? Правила не сработали. Чаще всего <code>.gitignore</code> лежит не в корне репозитория. Проверка: <code>git check-ignore -v</code> и имя лишнего файла.</p></div></details>
+<p><strong>2. Завод прислал не то.</strong> Анна хранит плату в Git и по инструкции из README заказала десять штук. Приехали платы с надписью v1, хотя в репозитории уже две недели лежит версия 2. Разберитесь, что случилось, и наведите порядок:</p>
+<p><code>cd /d/STM32</code></p>
+<p><code>git clone /d/KURS/02_GitHub/practice/glava_10/plata_anny.bundle plata_anny &amp;&amp; cd plata_anny</code></p>
+<p>Подсказка: сравните историю двух файлов, платы и архива для завода.</p>
+<details class="answer"><summary>Ответ 2</summary><div><div class="code" data-copy="git log --oneline
+git log --oneline -- button_led.kicad_pcb
+git log --oneline -- button_led_gerber.zip"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:9" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git log --oneline</span>
+<span class="go">14ca92e (HEAD -&gt; main, origin/main, origin/HEAD) Как заказать плату</span>
+<span class="go">b230d34 Версия 2: подтяжка, конденсатор, отверстия</span>
+<span class="go">9d3c711 Плата с кнопкой</span>
+<span class="ps">$ </span><span class="cmd">git log --oneline -- button_led.kicad_pcb</span>
+<span class="go">b230d34 Версия 2: подтяжка, конденсатор, отверстия</span>
+<span class="go">9d3c711 Плата с кнопкой</span>
+<span class="ps">$ </span><span class="cmd">git log --oneline -- button_led_gerber.zip</span>
+<span class="go">9d3c711 Плата с кнопкой</span></code></pre></div>
+<p>Плату меняли дважды, а архив для завода – ни разу. Он сделан из первой версии. Анна поправила плату, но файлы для завода заново не сделала, и Git хранил старый архив.</p>
+<p>Лишнее убираем из репозитория, с диска ничего не пропадёт:</p>
+<p><code>git rm -r -q --cached .history gerber button_led_gerber.zip button_led.kicad_prl</code></p>
+<p>Затем в корень проекта кладём <code>.gitignore</code> с четырьмя строками: <code>.history/</code>, <code>*.kicad_prl</code>, <code>gerber/</code>, <code>*_gerber.zip</code>.</p>
+<div class="code" data-copy='git add .gitignore
+git ls-files
+git commit -m "Убраны файлы для завода и настройки окон"'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:11" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git add .gitignore</span>
+<span class="ps">$ </span><span class="cmd">git ls-files</span>
+<span class="go">.gitignore</span>
+<span class="go">README.md</span>
+<span class="go">button_led.kicad_pcb</span>
+<span class="go">button_led.kicad_pro</span>
+<span class="go">button_led.kicad_sch</span>
+<span class="ps">$ </span><span class="cmd">git commit -m "Убраны файлы для завода и настройки окон"</span>
+<span class="go">[main c3af99d] Убраны файлы для завода и настройки окон</span>
+<span class="go"> 16 files changed, 4 insertions(+), 2004 deletions(-)</span>
+<span class="go">… (ещё 16 строк)</span></code></pre></div>
+<p>И в README меняем инструкцию: файлы для завода берут из релиза с меткой платы. Одного <code>.gitignore</code> было бы мало: на файлы, которые уже записаны, он не действует.</p></div></details>
+<p><strong>3. Прочитайте чужую правку.</strong> В HackRF за день до резисторов был коммит <code>aefb900</code>. Что сделали с платой и зачем? Посмотрите текстом и картинкой, как в разделе 6.</p>
+<details class="answer"><summary>Ответ 3</summary><div><div class="code" data-copy="git show --stat aefb900
+python ../../blink_f446/tools/sravni_platu.py aefb900~1 aefb900 hardware/hackrf-one"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:32" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git show --stat aefb900</span>
+<span class="go">aefb900 Michael Ossmann, 2023-12-06</span>
+<span class="go">    HackRF One: add resistance to amplifier supplies</span>
+<span class="go"></span>
+<span class="go">    This may improve reliability since switching to a MOSFET with lower on</span>
+<span class="go">resistance.</span>
+<span class="go"></span>
+<span class="go"></span>
+<span class="go"> hardware/hackrf-one/frontend.kicad_sch   |  480 +++--</span>
+<span class="go"> hardware/hackrf-one/hackrf-one.kicad_pcb | 3220 +++++++++++++-----------------</span>
+<span class="go"> hardware/hackrf-one/hackrf-one.kicad_sch |    6 +</span>
+<span class="go"> 3 files changed, 1639 insertions(+), 2067 deletions(-)</span>
+<span class="ps">$ </span><span class="cmd">python ../../blink_f446/tools/sravni_platu.py aefb900~1 aefb900 hardware/hackrf-one</span>
+<span class="go">… (ещё 6 строк)</span>
+<span class="go">+  R42   x 71.10  y 152.00 270° верх GSG-0402</span>
+<span class="go">+  R43   x 78.40  y 163.70 270° верх GSG-0402</span>
+<span class="go">… (ещё 8 строк)</span>
+<span class="go">+  Net-(R42-Pad1) 1.3 мм, 0 шт.</span>
+<span class="go">+  Net-(R43-Pad2) 1.2 мм, 0 шт.</span>
+<span class="go">… (ещё 2 строки)</span>
+<span class="go">-  Q1.3     Net-(C163-Pad2)</span>
+<span class="go">+  Q1.3     Net-(R42-Pad1)</span>
+<span class="go">-  Q2.3     Net-(C160-Pad1)</span>
+<span class="go">+  Q2.3     Net-(R43-Pad2)</span>
+<span class="go">+  R42.1    Net-(R42-Pad1)</span>
+<span class="go">+  R42.2    Net-(C163-Pad2)</span>
+<span class="go">+  R43.1    Net-(C160-Pad1)</span>
+<span class="go">+  R43.2    Net-(R43-Pad2)</span>
+<span class="go">… (ещё 4 строки)</span>
+<span class="go">+  R42    18                     GSG-0402</span>
+<span class="go">+  R43    18                     GSG-0402</span>
+<span class="go">Картинка: sravnenie.html</span></code></pre></div>
+<p>Больше трёх с половиной тысяч строк, а правка простая. В питание двух усилителей, после транзисторов Q1 и Q2, поставили по резистору 18 Ом: R42 и R43. В сообщении автор объясняет: до этого транзисторы сменили на другие, с меньшим сопротивлением, и резисторы могут повысить надёжность. Скорее всего, они ограничивают скачок тока при включении, но это уже наша догадка.</p></div></details>
+<p><strong>4. Разберите конфликт.</strong> Повторите раздел 7. Затем посмотрите, что было бы без защиты: вернитесь на шаг назад и отключите её.</p>
+<details class="answer"><summary>Ответ 4</summary><div><p>Перед удалением веток, в ветке <code>opyt-ivan</code>:</p>
+<p><code>git reset --hard HEAD~1</code></p>
+<p><code>echo "*.kicad_sch merge" &gt; .git/info/attributes</code></p>
+<p><code>git merge --no-edit opyt-anna</code></p>
+<p>Git соединит схемы молча, как в начале раздела 7. Откройте схему в KiCad: на ней два C2. Окно ERC скажет одной жёлтой строкой, что не все детали пронумерованы.</p>
+<p>Закончили – удалите <code>.git/info/attributes</code> и обе ветки. Этот файл сильнее, чем <code>.gitattributes</code>: забудете о нём, и защита не вернётся.</p></div></details>
+<p><strong>5. Сломайте плату.</strong> Откройте <code>hardware/button_led</code> в KiCad, удалите дорожку от разъёма J1 к резистору R1 и сохраните. Запустите <code>python tools/zakaz.py HEAD hardware/button_led</code>. Программа довольна. Почему? Как заставить её увидеть ошибку?</p>
+<details class="answer"><summary>Ответ 5</summary><div><p>Программа берёт коммит, а не диск. В коммите дорожка на месте. Запишите правку в отдельной ветке:</p>
+<p><code>git switch -c opyt-dorozhka</code></p>
+<div class="code" data-copy='git commit -am "Опыт: удалить дорожку"
+python tools/zakaz.py HEAD hardware/button_led'><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:16" tabindex="0"><code><span class="ps">$ </span><span class="cmd">git commit -am "Опыт: удалить дорожку"</span>
+<span class="go">[opyt-dorozhka 6f09c3f] Опыт: удалить дорожку</span>
+<span class="go"> 1 file changed, 16 deletions(-)</span>
+<span class="ps">$ </span><span class="cmd">python tools/zakaz.py HEAD hardware/button_led</span>
+<span class="go">Проверяю hardware/button_led, версия board-v2-2-g6f09c3f</span>
+<span class="go">  ERC: Found 0 violations</span>
+<span class="go">  DRC: Found 0 violations</span>
+<span class="go">  DRC: Found 1 unconnected items</span>
+<span class="go">  DRC: Found 0 schematic parity issues</span>
+<span class="go">…</span>
+<span class="go">[unconnected_items]: Missing connection between items</span>
+<span class="go">    Local override; error</span>
+<span class="go">    @(103.0000 mm, 90.0000 mm): PTH pad 1 [/LED] of J1</span>
+<span class="go">    @(109.0000 mm, 85.0000 mm): PTH pad 1 [/LED] of R1</span>
+<span class="go">…</span>
+<span class="go">Файлы для завода не сделаны: сначала исправьте замечания.</span></code></pre></div>
+<p><code>unconnected</code> – «не соединено»: у цепи <code>/LED</code> нет дорожки между J1 и R1. Файлов для завода программа не сделала. Вернуть всё назад: <code>git switch main</code>, <code>git branch -D opyt-dorozhka</code>.</p></div></details>
+<p><strong>6. Прошивка узнаёт плату.</strong> Подключите код из раздела 9 и посмотрите, что изменится от перемычки.</p>
+<details class="answer"><summary>Ответ 6</summary><div><p>Скопируйте два файла из <a class="fl" href="../files/kurs-02-practice.zip" download title="Скачать архив с этими файлами"><code>practice\glava_10\versiya_platy</code></a> в папку <code>App</code>. В <code>CMakeLists.txt</code> под строкой <code>App/app.c</code> добавьте <code>App/board_version.c</code>. В <code>App/app.c</code> вверху добавьте <code>#include "board_version.h"</code>, а в функции <code>App_Start</code> после строки с <code>BOARD_NAME</code>:</p>
+<div class="code"><div class="code-h"><span>App/<wbr/>app.c</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code><span class="y-w">  </span><span class="y-n">snprintf</span><span class="y-p">(</span><span class="y-n">text</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">text</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-s">"Plata v%lu</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">,</span>
+<span class="y-w">           </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-w"> </span><span class="y-kt">long</span><span class="y-p">)</span><span class="y-n">Board_Version</span><span class="y-p">());</span>
+<span class="y-w">  </span><span class="y-n">UART_Print</span><span class="y-p">(</span><span class="y-n">text</span><span class="y-p">);</span></code></pre></div>
+<p>Соберите и прошейте. Затем соедините проводом гнёзда A5 и GND и нажмите чёрную кнопку RESET:</p>
+<div class="code out"><div class="code-h"><span>Терминал, без провода</span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code>Board: NUCLEO-F446RE
+Plata v1</code></pre></div>
+<div class="code out"><div class="code-h"><span>Терминал, A5 соединён с GND</span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code>Board: NUCLEO-F446RE
+Plata v2</code></pre></div>
+<p><strong>Нет платы?</strong> Перетащите <code>build\Debug\blink_f446.elf</code> на <code>F446RE.bat</code> из папки <a href="../board.html"><code>Плата_на_экране</code></a>. В чёрном окне наберите <code>a5 gnd</code>, затем <code>reset</code>. В окне порта будет то же самое.</p>
+<p>Код написан для NUCLEO-F446RE. На G071RB гнёзда A5 и A4 – это ножки PB12 и PB11, на H743ZI2 – PF10 и PC2. Поменяйте в коде порт, ножки и включение тактов.</p></div></details>
+<p><strong>7. Следующая версия HackRF.</strong> Какой резистор поставить вместо R38, чтобы попасть в ступень 29? Нижний, R39, остаётся 330 кОм.</p>
+<details class="answer"><summary>Ответ 7</summary><div><p>Ступень 29 – числа от 29 · 32 = 928 до 959. Целимся в середину, 943,5. Доля напряжения: 943,5 / 1024 = 0,9214. Верхний резистор: 330 · (1 / 0,9214 – 1) ≈ 28,2 кОм. Ближайший номинал с допуском 1 % – 28,0 кОм.</p>
+<p>Проверка: 1024 · 330 / (330 + 28) = 943,9. Если оба резистора ошибутся на 1 % в разные стороны, выйдет от 942 до 945. Это та же ступень.</p></div></details>
+<p><strong>Как понять, что получилось:</strong></p>
+<ul><li class="ckl"><label class="ck"><input data-ck="2.10:46f7bb" type="checkbox"/> <span><code>git ls-files hardware</code> показывает только нужное: плату, схему, проект, картинку и README;</span></label></li><li class="ckl"><label class="ck"><input data-ck="2.10:88e2ef" type="checkbox"/> <span><code>git diff board-v1 board-v2 -- hardware/</code> печатает детали и цепи, а не скобки;</span></label></li><li class="ckl"><label class="ck"><input data-ck="2.10:0d3086" type="checkbox"/> <span><code>sravnenie.html</code> открывается, и на слое F.Cu видно красное и зелёное;</span></label></li><li class="ckl"><label class="ck"><input data-ck="2.10:306b54" type="checkbox"/> <span><code>git describe --tags --match "v*"</code> начинается с <code>v1.0.0</code>;</span></label></li><li class="ckl"><label class="ck"><input data-ck="2.10:3e398f" type="checkbox"/> <span>в папке <code>zakaz/board-v2</code> лежат четыре файла;</span></label></li><li class="ckl"><label class="ck"><input data-ck="2.10:7944a0" type="checkbox"/> <span>вы можете объяснить Анне, почему ей прислали старые платы.</span></label></li></ul>
+<span id="b-s1015"></span>
+<h2 id="15-chastye-oshibki">15. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#15-chastye-oshibki">#</a></h2>
+<div class="tw tcs" style='--h2:"Почему: ";--h3:"Что делать: "'><table><thead><tr><th>Что вы видите</th><th>Почему</th><th>Что делать</th></tr></thead><tbody><tr><td><code class="cl">adding embedded git repository</code></td><td>В список попала папка <code class="cw">.history</code></td><td><code class="cl">git restore --staged hardware</code>, добавить <code class="cw">.history/</code> в <code class="cw">.gitignore</code></td></tr><tr><td><code>git diff</code> показывает скобки, а не детали</td><td>На этом компьютере не задан переводчик</td><td><code class="cl">git config diff<wbr>.plata<wbr>.textconv "python tools/<wbr>plata_<wbr>text<wbr>.py"</code></td></tr><tr><td><code class="cl">can't open file … plata_<wbr>text<wbr>.py</code></td><td>Вы на старом коммите, папки <code class="cw">tools</code> там нет</td><td><code class="cl">git diff --no-textconv</code></td></tr><tr><td><code class="cl">Не нашёл kicad-cli</code></td><td>KiCad не установлен или это версия 8 и ниже</td><td>Поставить KiCad 10, урок <a href="../m18/1.html">18.1</a></td></tr><tr><td><code class="cl">kicad-cli: command not found</code></td><td>Терминал не знает, где лежит KiCad</td><td>Команда <code class="cw">alias</code> из раздела 7</td></tr><tr><td><code class="cl">python: command not found</code></td><td>Python поставлен без галочки PATH</td><td>Урок <a href="../m12/5.html">12.5</a>. Или Python из самого KiCad: <code class="cl">"/<wbr>c/<wbr>Program Files/<wbr>KiCad/<wbr>10.0/<wbr>bin/<wbr>python<wbr>.exe"</code></td></tr><tr><td>В изменениях только <code class="cw">.kicad_pro</code>, хотя плату не трогали</td><td>KiCad дописал настройки при открытии</td><td>Посмотреть <code>git diff</code>. Ничего важного – <code class="cl">git restore файл</code></td></tr><tr><td>Вся плата изменилась после того, как её открыл коллега</td><td>У него KiCad новее, он переписал файл в новом формате</td><td>Договориться об одной версии и записать её в README</td></tr><tr><td>После слияния плата не открывается</td><td>Git соединил её по строкам</td><td><code class="cl">git merge --abort</code> или <code class="cl">git reset --hard HEAD~1</code>, добавить <code class="cw">-merge</code> в <code class="cl">.gitattributes</code></td></tr><tr><td><code class="cl">this exceeds Git<wbr>Hub's file size limit of 100.00 MB</code></td><td>В коммите слишком большой файл</td><td>Убрать его из коммита (урок <a href="../m02/2.html">2.2</a>) или LFS</td></tr><tr><td>Вместо платы файл из трёх строк</td><td>Файл хранится в LFS, а LFS не включён</td><td><code class="cl">git lfs install</code>, <code class="cl">git lfs pull</code></td></tr><tr><td>Прошивка назвалась <code class="cw">board-v2</code></td><td><code class="cl">git describe</code> нашёл метку платы</td><td>Добавить <code class="cl">--match "v*"</code>, раздел 9</td></tr><tr><td>Файл есть в <code class="cw">.gitignore</code>, а Git всё равно следит за ним</td><td>Его записали раньше, чем появилось правило</td><td><code class="cl">git rm --cached файл</code>, затем коммит</td></tr></tbody></table></div>
+<span id="b-s1016"></span>
+<h2 id="16-proverte-sebya">16. Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#16-proverte-sebya">#</a></h2>
+<div class="qz" data-q="m02/10-1" data-t="self" data-v="df517a"><ol><li class="q">
+Почему <code>git diff</code> не показывает, что изменилось в <code>.PcbDoc</code>?
+<details class="qa"><summary>Показать ответ</summary><div>Файл двоичный, строк в нём нет.</div></details></li><li class="q">
+Зачем в <code>.gitignore</code> папка <code>gerber</code>, если эти файлы нужны заводу?
+<details class="qa"><summary>Показать ответ</summary><div>Их всегда можно сделать заново из метки, а готовые лежат в релизе.</div></details></li><li class="q">
+Коллега скачал проект, а <code>git diff</code> у него показывает скобки. Чего не хватает?
+<details class="qa"><summary>Показать ответ</summary><div>Настройки <code>diff.plata.textconv</code>: она не хранится в репозитории.</div></details></li><li class="q">
+Git без вопросов соединил две правки одной схемы. Почему это плохо?
+<details class="qa"><summary>Показать ответ</summary><div>Он соединяет строки и не видит связей: могут появиться две детали с одним именем.</div></details></li><li class="q">
+Файл Altium весит 14 МБ. Нужен ли LFS?
+<details class="qa"><summary>Показать ответ</summary><div>Нет, предел GitHub – 100 МБ.</div></details></li><li class="q">
+Чем метка <code>board-v2</code> лучше записи «заказано в феврале» в тетради?
+<details class="qa"><summary>Показать ответ</summary><div>По ней можно открыть ту самую плату и сравнить её с новой.</div></details></li><li class="q">
+Плату заказали, через день нашли ошибку. Что сделать с меткой?
+<details class="qa"><summary>Показать ответ</summary><div>Ничего, она показывает, что приедет. Исправление получит <code>board-v3</code>.</div></details></li><li class="q">
+Зачем файлы для завода делают из метки, а не с диска?
+<details class="qa"><summary>Показать ответ</summary><div>На диске могут быть правки, которых нет в истории.</div></details></li><li class="q">
+Два человека хотят править одну схему. Как им договориться?
+<details class="qa"><summary>Показать ответ</summary><div>По очереди или на разных листах.</div></details></li><li class="q">
+На плате нет перемычек. Почему наш код считает её первой версией, а не ошибкой?
+<details class="qa"><summary>Показать ответ</summary><div>Первые платы сделали до того, как придумали перемычки.</div></details></li></ol></div>
+<p><strong>Что дальше.</strong> Плата и прошивка живут в одном проекте, и у каждой своя версия. Следующий урок – 2.11: что у Git внутри, как вернуть потерянное, как проверять коммиты и подписывать их.</p>
+<span id="b-s1017"></span>
+<h2 id="17-istochniki">17. Источники<a aria-label="Ссылка на раздел" class="hl" href="#17-istochniki">#</a></h2>
+<ul><li>
+Справка Git, на английском: <a href="https://git-scm.com/docs/gitattributes" rel="noopener noreferrer" target="_blank">gitattributes</a>, <a href="https://git-scm.com/docs/git-check-ignore" rel="noopener noreferrer" target="_blank">git check-ignore</a>, <a href="https://git-scm.com/docs/git-worktree" rel="noopener noreferrer" target="_blank">git worktree</a>, <a href="https://git-scm.com/docs/git-describe" rel="noopener noreferrer" target="_blank">git describe</a>, <a href="https://git-scm.com/docs/git-gc" rel="noopener noreferrer" target="_blank">git gc</a>.
+</li><li>
+KiCad 10, на английском: <a href="https://docs.kicad.org/10.0/en/kicad/kicad.html" rel="noopener noreferrer" target="_blank">менеджер проектов и Git</a>, <a href="https://docs.kicad.org/10.0/en/cli/cli.html" rel="noopener noreferrer" target="_blank">команды kicad-cli</a>.
+</li><li>
+Altium: <a href="https://www.altium.com/ru/documentation/altium-designer/using-external-version-control/git" rel="noopener noreferrer" target="_blank">Git</a>, <a href="https://www.altium.com/ru/documentation/altium-designer/using-external-version-control" rel="noopener noreferrer" target="_blank">внешний контроль версий</a>, <a href="https://www.altium.com/ru/documentation/altium-designer/saving-projects-documents" rel="noopener noreferrer" target="_blank">сохранение и история</a>. О метках для плат, на английском: <a href="https://resources.altium.com/p/git-tagging-and-git-hardware-development-altium-designer" rel="noopener noreferrer" target="_blank">Git Tagging and Git for Hardware Development</a>.
+</li><li>
+Документация GitHub: <a href="https://docs.github.com/ru/repositories/working-with-files/managing-large-files/about-large-files-on-github" rel="noopener noreferrer" target="_blank">большие файлы</a>, <a href="https://docs.github.com/ru/repositories/working-with-files/managing-large-files/about-git-large-file-storage" rel="noopener noreferrer" target="_blank">Git LFS</a>, <a href="https://docs.github.com/ru/repositories/working-with-files/using-files/working-with-non-code-files" rel="noopener noreferrer" target="_blank">просмотр картинок, STL, PDF и CSV</a>. Сайт <a href="https://git-lfs.com" rel="noopener noreferrer" target="_blank">git-lfs.com</a>.
+</li><li>
+Готовые <code>.gitignore</code>: <a href="https://github.com/github/gitignore/blob/main/KiCad.gitignore" rel="noopener noreferrer" target="_blank">KiCad</a>, <a href="https://github.com/github/gitignore/blob/main/community/AltiumDesigner.gitignore" rel="noopener noreferrer" target="_blank">Altium</a>.
+</li><li>
+Платы в уроке: <a href="https://github.com/MikhailBerezhanov/cncu-01" rel="noopener noreferrer" target="_blank">cncu-01</a> (GPL-3.0, © Mikhail Berezhanov), <a href="https://github.com/greatscottgadgets/hackrf" rel="noopener noreferrer" target="_blank">HackRF</a> (плата CERN-OHL-P v2, прошивка GPL-2.0, © Great Scott Gadgets). Чем отличаются версии HackRF: <a href="https://hackrf.readthedocs.io/en/latest/list_of_hardware_revisions.html" rel="noopener noreferrer" target="_blank">список</a>.
+</li><li>
+Память AT45DB161E, корпуса на последних страницах: <a href="https://www.renesas.com/en/document/dst/at45db161e-datasheet" rel="noopener noreferrer" target="_blank">даташит</a>.
+</li></ul>
+<p><em>Что проверено. Все команды Git выполнены, вывод взят оттуда, даты проекта условные. GitHub заменён копией на диске: аккаунт к проекту не подключён. Поэтому страницы GitHub нарисованы, а сценарий </em><code><em>hardware.yml</em></code><em> выполнен программой act в Ubuntu 24.04. Окна KiCad настоящие, версия 10.0 в Linux, программы урока запускались там же, на Windows – нет. Altium не запускался, его команды описаны по документации за ноябрь 2026 года, а файлы Altium прочитаны нашей программой. Плату </em><code><em>button_led</em></code><em> не заказывали. Код </em><code><em>board_version.c</em></code><em> собран без предупреждений и проверен в Renode и на плате на экране, на настоящей NUCLEO – нет.</em></p><span hidden data-own="2.10-a 2.10-b 2.10-c"></span>
+<footer class="lf"><button type="button" class="done" data-done="m02/10.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m02/9.html"><small>Назад</small>Фишки GitHub и чужие проекты</a><a class="next" href="../m02/11.html"><small>Дальше</small>Git изнутри, хуки и подпись коммитов</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#1-zachem-plate-istoriya">1. Зачем плате история</a></li><li class="l1"><a href="#2-tekst-i-dvoichnye-fayly">2. Текст и двоичные файлы</a></li><li class="l1"><a href="#3-proekt-kicad-v-git">3. Проект KiCad в Git</a></li><li class="l2"><a href="#chto-hranit">Что хранить</a></li><li class="l2"><a href="#lovushka-papka-history">Ловушка: папка .history</a></li><li class="l2"><a href="#chto-ne-zamechat-gitignore">Что не замечать: .gitignore</a></li><li class="l2"><a href="#kak-obraschatsya-s-ostalnymi-gitattributes">Как обращаться с остальными: .gitattributes</a></li><li class="l2"><a href="#kartinka-i-opisanie">Картинка и описание</a></li><li class="l2"><a href="#metka-etu-platu-my-zakazali">Метка: эту плату мы заказали</a></li><li class="l2"><a href="#to-zhe-knopkami-pryamo-v-kicad">То же кнопками, прямо в KiCad</a></li><li class="l1"><a href="#4-proekt-altium-v-git">4. Проект Altium в Git</a></li><li class="l2"><a href="#poryadok-raboty">Порядок работы</a></li><li class="l1"><a href="#5-chto-pomenyalos-tekstom">5. Что поменялось: текстом</a></li><li class="l2"><a href="#programma-chitaet-platu-dlya-git">Программа читает плату для Git</a></li><li class="l2"><a href="#novaya-versiya-platy">Новая версия платы</a></li><li class="l2"><a href="#to-zhe-s-platoy-altium">То же с платой Altium</a></li><li class="l2"><a href="#chego-tekst-ne-pokazhet">Чего текст не покажет</a></li><li class="l2"><a href="#kak-programma-chitaet-platu-mozhno-pozzhe">Как программа читает плату (можно позже)</a></li><li class="l1"><a href="#6-chto-pomenyalos-kartinkoy">6. Что поменялось: картинкой</a></li><li class="l2"><a href="#nastoyaschaya-plata">Настоящая плата</a></li><li class="l2"><a href="#otpravlyaem-vtoruyu-versiyu">Отправляем вторую версию</a></li><li class="l2"><a href="#drugie-programmy">Другие программы</a></li><li class="l1"><a href="#7-dvoe-pravyat-odnu-platu">7. Двое правят одну плату</a></li><li class="l2"><a href="#kak-ne-dovodit-do-etogo">Как не доводить до этого</a></li><li class="l1"><a href="#8-bolshie-fayly-git-lfs-mozhno-pozzhe">8. Большие файлы: Git LFS (можно позже)</a></li><li class="l1"><a href="#9-plata-i-proshivka-vmeste">9. Плата и прошивка вместе</a></li><li class="l2"><a href="#odin-repozitoriy-ili-dva">Один репозиторий или два</a></li><li class="l2"><a href="#lovushka-proshivka-nazvalas-platoy">Ловушка: прошивка назвалась платой</a></li><li class="l2"><a href="#kak-proshivka-uznaet-svoyu-platu">Как прошивка узнаёт свою плату</a></li><li class="l1"><a href="#10-zakaz-platy">10. Заказ платы</a></li><li class="l2"><a href="#reliz-platy">Релиз платы</a></li><li class="l2"><a href="#posmotret-staruyu-platu">Посмотреть старую плату</a></li><li class="l2"><a href="#nomer-kommita-na-samoy-plate">Номер коммита на самой плате</a></li><li class="l1"><a href="#11-server-proveryaet-platu-mozhno-pozzhe">11. Сервер проверяет плату (можно позже)</a></li><li class="l1"><a href="#12-pokazat-platu-na-github">12. Показать плату на GitHub</a></li><li class="l1"><a href="#13-git-svn-i-altium-365-na-rabote-mozhno-pozzhe">13. Git, SVN и Altium 365 на работе (можно позже)</a></li><li class="l1"><a href="#14-zadanie">14. Задание</a></li><li class="l1"><a href="#15-chastye-oshibki">15. Частые ошибки</a></li><li class="l1"><a href="#16-proverte-sebya">16. Проверьте себя</a></li><li class="l1"><a href="#17-istochniki">17. Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?a2c6616e"></script>
+<script src="../assets/recall.js?a2c6616e"></script>
+<script src="../assets/nav.js?a2c6616e"></script>
+</body>
+</html>

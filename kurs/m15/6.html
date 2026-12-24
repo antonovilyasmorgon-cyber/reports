@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15.6 I2C и SPI: датчик BME280 · KURS</title><meta name="description" content="Плата каждые две секунды печатает температуру, влажность и давление. Драйвер свой, он работает по I2C и по SPI">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="15.6 I2C и SPI: датчик BME280"><meta property="og:description" content="Плата каждые две секунды печатает температуру, влажность и давление. Драйвер свой, он работает по I2C и по SPI"><meta property="og:url" content="https://antiplagiat.com.by/kurs/m15/6.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg?a2c6616e" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?a2c6616e">
+<link rel="stylesheet" href="../assets/nav.css?a2c6616e">
+<link rel="stylesheet" href="../assets/web.css?a2c6616e">
+<link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+</head>
+<body class="lesson" data-root="../" data-title="15.6 I2C и SPI: датчик BME280">
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<a class="logo" href="../index.html" aria-label="KURS, главная"><i></i>KURS</a>
+<a class="mb" href="../levels.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg><span class="mb-d">Уроки</span><span class="mb-p">Меню</span><svg class="mb-v" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></a>
+<nav aria-label="Разделы сайта"><a href="../road.html">Дорожная карта</a><a href="../projects.html">Проекты</a><a href="../cheats/index.html">Шпаргалки</a><a href="../repeat.html">Повторение</a><a data-home href="../../index.html">Проверка текста</a></nav>
+<button type="button" class="find" data-search aria-label="Поиск по курсу"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
+<button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
+</header>
+<div class="lay">
+<aside class="side" aria-label="Уроки модуля" style="--n:5"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Уроки модуля</summary><div>
+<a class="mod" href="index.html">15 ESP32</a><p>Уровень 1: основы</p><ol><li data-l="m15/1.html"><a href="../m15/1.html"><span>15.1</span>Что такое ESP32: чип, модуль, плата, запуск</a></li><li data-l="m15/2.html"><a href="../m15/2.html"><span>15.2</span>Установка ESP-IDF и первая программа</a></li><li data-l="m15/3.html"><a href="../m15/3.html"><span>15.3</span>Выводы, кнопка, прерывания и таймер</a></li><li data-l="m15/4.html"><a href="../m15/4.html"><span>15.4</span>UART и свои команды</a></li><li data-l="m15/5.html"><a href="../m15/5.html"><span>15.5</span>Измеряем напряжение и управляем яркостью: АЦП и ШИМ</a></li></ol><p>Уровень 2: практика</p><ol><li data-l="m15/6.html"><a href="../m15/6.html" aria-current="page"><span>15.6</span>I2C и SPI: датчик BME280</a></li><li data-l="m15/7.html"><a href="../m15/7.html"><span>15.7</span>FreeRTOS на двух ядрах</a></li><li data-l="m15/8.html"><a href="../m15/8.html"><span>15.8</span>Память: настройки и файлы во flash</a></li><li class="soon"><div><span>15.9</span>Wi-Fi</div></li><li class="soon"><div><span>15.10</span>HTTP: страница на плате и запросы наружу</div></li><li class="soon"><div><span>15.11</span>MQTT</div></li><li class="soon"><div><span>15.12</span>Bluetooth LE</div></li></ol><p>Уровень 3: продвинутый</p><ol><li class="soon"><div><span>15.13</span>Обновление по воздуху (OTA)</div></li><li class="soon"><div><span>15.14</span>Глубокий сон и питание от батареи</div></li><li class="soon"><div><span>15.15</span>Безопасность: TLS, подпись, шифрование flash</div></li><li class="soon"><div><span>15.16</span>Поиск ошибок: Guru Meditation, дамп, JTAG</div></li><li class="soon"><div><span>15.17</span>ESP32 вместе с STM32</div></li><li class="soon"><div><span>15.18</span>Другие чипы: S3, C3, C6 и перенос программы</div></li></ol><p>Большой проект: климатическая станция</p><ol><li data-l="m15/project-1.html"><a href="../m15/project-1.html"><span>1–⁠4</span>Климатическая станция, этапы 1–⁠4: основа, датчик, реле, задачи</a></li><li data-l="m15/project-2.html"><a href="../m15/project-2.html"><span>5–⁠6</span>Климатическая станция, этапы 5–⁠6: настройки, команды, Wi-Fi</a></li><li data-l="m15/project-3.html"><a href="../m15/project-3.html"><span>7–⁠8</span>Климатическая станция, этапы 7–⁠8: страница в телефоне и MQTT</a></li><li data-l="m15/project-4.html"><a href="../m15/project-4.html"><span>9–⁠11</span>Климатическая станция, этапы 9–⁠11: обновление, STM32 и надёжность</a></li></ol></div></details></aside>
+<main id="main"><article>
+<header class="lh"><div class="crumb"><a href="index.html">ESP32</a><span>15.6</span><span class="lvt" title="Практика"><span class="lv" title="Уровень 2: практика"><span class="vh">Уровень 2</span><i class="on"></i><i class="on"></i><i></i></span>уровень 2</span><span>чтение 80 мин</span><span>практика 5 ч</span><span class="nob">можно без платы</span><details class="rd"><summary aria-label="Аа: размер букв и шрифт"><b>Аа</b></summary></details></div>
+<h1>I2C и SPI: датчик BME280</h1><dl class="pass"><div><dt>Что знать до урока</dt><dd>Уроки <a href="../m15/2.html">15.2</a>–<a href="../m15/4.html">15.4</a> и урок <a href="../m03/7.html">3.7</a>, где I2C разобран с самого начала. Из языка C: структуры и указатели</dd></div><div><dt>Что понадобится</dt><dd>Плата ESP32, модуль BME280, провода. Для третьей части модуль должен иметь выводы CSB и SDO</dd></div><div><dt>Что получится</dt><dd>Плата каждые две секунды печатает температуру, влажность и давление. Драйвер свой, он работает по I2C и по SPI</dd></div><div><dt>Практика</dt><dd>Около 5 часов: шесть примеров и пять заданий. Удобно за три вечера, урок разбит на три части</dd></div><div><dt>Как проверено</dt><dd>Все программы, и примеры, и решения, собраны в ESP-IDF 6.1.1 и запущены в эмуляторе QEMU. За BME280 там отвечала программа из «Код/без_платы», за термометр TMP105 – сам эмулятор, через настоящий драйвер I2C. На плате с датчиком урок не проверялся</dd></div></dl><div class="fls"><a class="bt" href="../files/kurs-15.6.zip" download>Скачать файлы урока</a><small>ZIP, 74 КБ</small><p>15.6_scan, 15.6_id, 15.6_temp, 15.6_bme280, 15.6_ready, 15.6_bme280_spi и сломанная программа 15.6_broken. Датчик без платы: «Код/без_платы». Ответы на задания: папка «Решения». <span>Распаковывайте архивы в одну общую папку, например KURS на диске D: внутри те же пути, что в уроках.</span></p></div></header>
+<details class="toc-m"><summary>Содержание урока</summary><ol><li class="l1"><a href="#problema-tri-chisla-a-provod-odin">Проблема: три числа, а провод один</a></li><li class="l1"><a href="#reshenie-obschie-provoda-i-voprosy-po-adresu">Решение: общие провода и вопросы по адресу</a></li><li class="l1"><a href="#zapustite-gotovuyu-programmu">Запустите готовую программу</a></li><li class="l1"><a href="#chast-1-kto-est-na-shine">Часть 1. Кто есть на шине</a></li><li class="l2"><a href="#primer-1-pereklichka">Пример 1. Перекличка</a></li><li class="l2"><a href="#kak-ustroena-shina">Как устроена шина</a></li><li class="l2"><a href="#razbor-shina">Разбор: шина</a></li><li class="l2"><a href="#primer-2-nomer-chipa">Пример 2. Номер чипа</a></li><li class="l1"><a href="#chast-2-svoy-drayver">Часть 2. Свой драйвер</a></li><li class="l2"><a href="#primer-3-temperatura-po-shagam">Пример 3. Температура по шагам</a></li><li class="l2"><a href="#primer-4-drayver-otdelnoy-papkoy">Пример 4. Драйвер отдельной папкой</a></li><li class="l2"><a href="#primer-5-gotovaya-biblioteka">Пример 5. Готовая библиотека</a></li><li class="l1"><a href="#chast-3-tot-zhe-datchik-po-spi">Часть 3. Тот же датчик по SPI</a></li><li class="l2"><a href="#chem-spi-otlichaetsya">Чем SPI отличается</a></li><li class="l2"><a href="#podklyuchenie">Подключение</a></li><li class="l2"><a href="#primer-6-novyy-obmen-prezhniy-raschet">Пример 6. Новый обмен, прежний расчёт</a></li><li class="l2"><a href="#chto-vybrat">Что выбрать</a></li><li class="l1"><a href="#uprazhneniya">Упражнения</a></li><li class="l1"><a href="#chastye-oshibki">Частые ошибки</a></li><li class="l1"><a href="#proverte-sebya">Проверьте себя</a></li><li class="l1"><a href="#chto-zapomnit">Что запомнить</a></li><li class="l1"><a href="#spravochnik-funkcii-i-kody-oshibok">Справочник: функции и коды ошибок</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></details>
+<aside class="co co-check rep"><details open><summary class="co-t">Вспомните</summary><p>Два вопроса из прошлых уроков. Отвечайте по памяти, не подглядывая. Ошибка тоже поможет запомнить. <a href="../study.html#why">Зачем это нужно</a></p><div class="qz" data-q="rep-15.6" data-v="fbb02a" data-t="test"><ol><li class="q" data-id="15.Э1-a" data-r="2"><p class="q-t">У прибора были переменные <code>paused</code> и <code>setup</code>, их заменили автоматом с тремя состояниями. Что это даёт?</p><div class="q-o wide" role="group" aria-label="Варианты ответа"><button type="button">Программа занимает меньше памяти</button><button type="button">Кнопка перестаёт дребезжать</button><button type="button">Невозможных сочетаний не бывает</button><button type="button">Состояние переживает перезагрузку</button></div><p class="q-w" hidden><b></b> Две переменные дают четыре сочетания, и «пауза и настройка сразу» ничего не значит. У автомата состояние всегда одно. <span class="q-if">Перечитайте: <a href="../m15/project-1.html#main-c-sostoyaniya">проект «Климатическая станция», раздел «main.c: состояния»</a>.</span></p></li><li class="q" data-id="15.5-b" data-a="[&quot;0&quot;, &quot;ноль&quot;]" data-show="0"><p class="q-t">Сколько получится в целых числах: <code>1550 / 3100 * 100</code>?</p><form class="q-f"><input type="text" aria-label="Ваш ответ" placeholder="Ваш ответ" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button>Проверить</button></form><p class="q-w" hidden><b></b> 1550 / 3100 даёт ноль, дробная часть отбрасывается сразу. Сначала умножают: 1550 * 100 / 3100 = 50. <span class="q-if">Перечитайте: <a href="../m15/5.html#razbor-duty-from-mv">урок 15.5, раздел «Разбор: duty_from_mv»</a>.</span></p></li></ol></div></details></aside><details class="bf bf-l"><summary>Коротко: главное в этом уроке</summary><ul><li>I2C – два провода на всех, у каждого устройства свой адрес. SPI быстрее, но каждому нужен свой провод CS.</li><li>В ESP-IDF сначала создают шину, потом добавляют на неё устройства. Адрес пишут без сдвига: <code>0x76</code>.</li><li><code>i2c_master_transmit_receive</code> посылает номер ячейки и сразу читает ответ.</li><li>В SPI нет подтверждения: <code>ESP_OK</code> ещё не значит, что датчик на месте. Сверяйте номер чипа, а длину пишите в битах.</li><li>Драйвер живёт отдельной папкой в <code>components</code>, и его можно взять в другой проект.</li></ul><p class="bf-c">Шпаргалки: <a href="../cheats/esp32-start.html#datchiki-i-svyaz">ESP32, основные блоки: Датчики и связь</a>, <a href="../cheats/buses.html">Какую шину выбрать</a>, <a href="../cheats/modules-sensors.html">Датчики</a></p><p class="tgs"><a class="tg" href="../tech/esp32.html">ESP32</a><a class="tg" href="../tech/i2c.html">I2C</a><a class="tg" href="../tech/spi.html">SPI</a><a class="tg" href="../tech/datchiki.html">Датчики</a></p></details><h2 id="problema-tri-chisla-a-provod-odin"><span id="b-s1"></span>Проблема: три числа, а провод один<a aria-label="Ссылка на раздел" class="hl" href="#problema-tri-chisla-a-provod-odin">#</a></h2>
+<p>В уроке <a href="../m15/5.html">15.5</a> ручка отдавала напряжение, и хватало одного входа АЦП. Датчик BME280 измеряет сразу температуру, влажность и давление, и напряжения на его выводах нет. Он отвечает числами, если его правильно спросить.</p>
+<p>А рядом захочется поставить часы, дисплей, второй датчик. Если каждому давать свои выводы, плата быстро закончится.</p>
+<h2 id="reshenie-obschie-provoda-i-voprosy-po-adresu"><span id="b-s2"></span>Решение: общие провода и вопросы по адресу<a aria-label="Ссылка на раздел" class="hl" href="#reshenie-obschie-provoda-i-voprosy-po-adresu">#</a></h2>
+<p><strong>I2C</strong> – это два провода на всех. У каждого устройства свой адрес. Плата называет адрес, номер ячейки, и только этот датчик отвечает.</p>
+<p><strong>SPI</strong> – четыре провода и больше скорости. Адресов нет: каждого зовут отдельным проводом.</p>
+<p>BME280 умеет и то и другое. В этом уроке вы напишете для него драйвер, сначала для I2C, потом для SPI. Вот что получится:</p>
+<div class="code out"><div class="code-h"><span>Монитор: каждые две секунды</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code>I (2285) main: 24.49 °C, 45.0 %, 1006.5 гПа
+I (4305) main: 24.49 °C, 45.0 %, 1006.5 гПа
+I (6325) main: 24.50 °C, 45.0 %, 1006.5 гПа</code></pre></div>
+<p>Урок разбит на три части, каждая примерно на 30 минут чтения и час-полтора работы:</p>
+<ol><li>
+Кто есть на шине: поиск устройств и первый вопрос датчику.
+</li><li>
+Свой драйвер: от сырых байтов до градусов. Здесь же готовая библиотека из интернета.
+</li><li>
+Тот же датчик по SPI.
+</li></ol>
+<h2 id="zapustite-gotovuyu-programmu"><span id="b-s3"></span>Запустите готовую программу<a aria-label="Ссылка на раздел" class="hl" href="#zapustite-gotovuyu-programmu">#</a></h2>
+<p>Сначала посмотрите, к чему идём. Подключите датчик и запустите проект <code>15.6_bme280</code>.</p>
+<figure id="p-daa20f5b"><img alt="BME280 и ESP32-DevKitC: четыре провода" data-kind="jpg" decoding="async" height="1341" loading="lazy" src="../img/daa20f5b0ad090.webp" style="max-width:min(100%,544px)" width="1700"/><figcaption><b>Рис. 15.6.1.</b> BME280 и ESP32-DevKitC: четыре провода<br/>Источник: <a href="https://github.com/letscontrolit/ESPEasy/blob/mega/docs/source/Plugin/P028_BME280_1.jpg" rel="noopener noreferrer" target="_blank">фото: Espressif Systems, github.com/espressif/esp-dev-kits (плата, CC BY-SA 4.0), проект ESP Easy (BME280)</a>, GPL-3.0, обрезано, провода и подписи добавлены</figcaption></figure>
+<p class="tcap"><b>Таблица 15.6.1.</b> Провода для I2C</p>
+<div class="tw"><table><thead><tr><th>BME280</th><th class="thin">ESP32</th><th>Зачем</th></tr></thead><tbody><tr><td>VIN (или VCC)</td><td>3V3</td><td>питание, только 3,3 В</td></tr><tr><td>GND</td><td>GND</td><td>общая земля</td></tr><tr><td>SCL</td><td>GPIO22</td><td>такты</td></tr><tr><td>SDA</td><td>GPIO21</td><td>данные</td></tr></tbody></table></div>
+<p>Модули бывают разные, и порядок выводов у каждого свой. Смотрите на надписи, а не на место.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Если платы нет</p><p><strong>Запустить.</strong> Скопируйте папку <code>components</code> из «Код/без_платы» в проект, рядом с папкой <code>main</code>. Если <code>components</code> там уже есть, папки сольются, так и нужно. Выполните <code>idf.py reconfigure</code>, затем <code>idf.py qemu monitor</code>. Одна и та же папка подходит ко всем программам урока, и для I2C, и для SPI.</p>
+<p><strong>Нажать и ввести.</strong> <code>3</code> – приложить палец к датчику, <code>4</code> – убрать. <code>0</code> – вынуть провод данных, <code>1</code> – вставить. <code>2</code> – моргнуть питанием датчика. <code>7</code> и <code>6</code> – адрес 0x77 и 0x76. <code>8</code> – поставить вместо него BMP280, <code>9</code> – вернуть BME280.</p>
+<p><strong>Увидеть.</strong> Тот же журнал, что в уроке: все они сняты в эмуляторе.</p>
+<p><strong>Только на плате.</strong> Настоящий воздух, контакты и длинные провода.</p></aside>
+<div class="code out"><div class="code-h"><span>Введите в терминале</span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code>cd D:\ESP32\15.6_bme280
+idf.py -p COM5 flash monitor</code></pre></div>
+<p>Приложите палец к датчику: температура и влажность поползут вверх. Дальше разберём, как это сделано, и начнём с самого простого.</p>
+<h2 id="chast-1-kto-est-na-shine"><span id="b-s4"></span>Часть 1. Кто есть на шине<a aria-label="Ссылка на раздел" class="hl" href="#chast-1-kto-est-na-shine">#</a></h2>
+<h3 id="primer-1-pereklichka"><span id="b-s5"></span>Пример 1. Перекличка<a aria-label="Ссылка на раздел" class="hl" href="#primer-1-pereklichka">#</a></h3>
+<p>Программа называет по очереди все адреса и печатает те, на которые кто-то ответил. С неё начинают знакомство с любым новым модулем.</p>
+<div class="code"><div class="code-h"><span>15.6_<wbr/>scan/<wbr/>main/<wbr/>main.c</span><button class="copy" type="button">Копировать</button></div><pre style="--n:38" tabindex="0"><code><span class="y-c1">// Кто есть на шине I2C. Провода: SDA – GPIO21, SCL – GPIO22</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"driver/i2c_master.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_log.h"</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">TAG</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"scan"</span><span class="y-p">;</span>
+
+<span class="y-cp">#define PIN_SDA     21</span>
+<span class="y-cp">#define PIN_SCL     22</span>
+<span class="y-cp">#define TIMEOUT_MS  50</span>
+<span class="y-cp">#define ADDR_FIRST  0x08        </span><span class="y-c1">// адреса ниже и выше заняты служебными</span>
+<span class="y-cp">#define ADDR_LAST   0x77</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">app_main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">i2c_master_bus_config_t</span><span class="y-w"> </span><span class="y-n">bus_cfg</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">i2c_port</span><span class="y-w">          </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">I2C_NUM_0</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">sda_io_num</span><span class="y-w">        </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">PIN_SDA</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">scl_io_num</span><span class="y-w">        </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">PIN_SCL</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">clk_source</span><span class="y-w">        </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">I2C_CLK_SRC_DEFAULT</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">glitch_ignore_cnt</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">7</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">flags</span><span class="y-p">.</span><span class="y-n">enable_internal_pullup</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">true</span><span class="y-p">,</span>
+<span class="y-w">    </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-n">i2c_master_bus_handle_t</span><span class="y-w"> </span><span class="y-n">bus</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">i2c_new_master_bus</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">bus_cfg</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">bus</span><span class="y-p">));</span>
+
+<span class="y-w">    </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">found</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">ADDR_FIRST</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-w"> </span><span class="y-o">&lt;=</span><span class="y-w"> </span><span class="y-n">ADDR_LAST</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-o">++</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">i2c_master_probe</span><span class="y-p">(</span><span class="y-n">bus</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">TIMEOUT_MS</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Ответил адрес 0x%02X"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-p">);</span>
+<span class="y-w">            </span><span class="y-n">found</span><span class="y-o">++</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">ESP_ERR_NOT_FOUND</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">ESP_LOGE</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Шина не работает: %s"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">esp_err_to_name</span><span class="y-p">(</span><span class="y-n">err</span><span class="y-p">));</span>
+<span class="y-w">            </span><span class="y-k">return</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Проверено адресов: %d, ответили: %d"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">ADDR_LAST</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">ADDR_FIRST</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">found</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Новый файл сборки отличается от прежних одной строкой: в <code>PRIV_REQUIRES</code> стоит <code>esp_driver_i2c</code>.</p>
+<div class="code"><div class="code-h"><span>15.6_<wbr/>scan/<wbr/>main/<wbr/>CMakeLists.txt</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code>idf_component_register(SRCS "main.c"
+                       INCLUDE_DIRS "."
+                       PRIV_REQUIRES esp_driver_i2c)</code></pre></div>
+<p>Соберите и запустите. На плате ответит один адрес, у датчика. В эмуляторе их два:</p>
+<div class="code out"><div class="code-h"><span>Монитор (снято в эмуляторе)</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code>I (2445) scan: Ответил адрес 0x48
+I (2445) scan: Ответил адрес 0x76
+I (2445) scan: Проверено адресов: 112, ответили: 2</code></pre></div>
+<p><code>0x76</code> – это BME280. На <code>0x48</code> отвечает термометр TMP105, он встроен в сам эмулятор. Он пригодится в заданиях.</p>
+<h3 id="kak-ustroena-shina"><span id="b-s6"></span>Как устроена шина<a aria-label="Ссылка на раздел" class="hl" href="#kak-ustroena-shina">#</a></h3>
+<figure><img alt="Два провода на всех. Вверх их тянут резисторы, вниз прижимают устройства" decoding="async" height="779" loading="lazy" src="../img/1891a5de3afd71.webp" style="max-width:min(100%,702px)" width="1786"/><figcaption><b>Рис. 15.6.2.</b> Два провода на всех. Вверх их тянут резисторы, вниз прижимают устройства</figcaption></figure>
+<p><strong>SCL</strong> – такты. По ним все понимают, когда смотреть на второй провод. Такты выдаёт плата.</p>
+<p><strong>SDA</strong> – данные, в обе стороны по очереди.</p>
+<p><strong>Резисторы</strong> тянут оба провода к 3,3 В. Сами устройства напряжение на шину не подают, они умеют только прижать провод к земле. Поэтому два устройства, заговорившие разом, ничего не сожгут. На модуле резисторы обычно уже стоят.</p>
+<p><strong>Адрес</strong> – число от 0x08 до 0x77, всего 112 штук. Остальные заняты под служебные нужды. Адрес записан в самой микросхеме. У BME280 их два на выбор: 0x76, если его вывод SDO соединён с землёй, и 0x77, если с питанием.</p>
+<p><strong>Подтверждение.</strong> После каждого байта тот, кто слушал, на один такт прижимает SDA к земле: «принял». Никто не прижал – значит, никого нет. На этом и держится перекличка.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Подробнее об I2C</p><p>Форма сигналов, расчёт резисторов и запись с настоящей шины есть в уроке <a href="../m03/7.html">3.7</a>. Там всё показано на STM32, но провода и сигналы те же самые.</p></aside>
+<h3 id="razbor-shina"><span id="b-s7"></span>Разбор: шина<a aria-label="Ссылка на раздел" class="hl" href="#razbor-shina">#</a></h3>
+<p>В ESP-IDF сначала создают шину, потом с её помощью разговаривают. Настройки собраны в структуру.</p>
+<p class="tcap"><b>Таблица 15.6.2.</b> Настройка шины I2C</p>
+<div class="tw"><table><thead><tr><th>Поле</th><th>Смысл</th></tr></thead><tbody><tr><td><code class="cl">.i2c_<wbr>port = I2C_<wbr>NUM_<wbr>0</code></td><td>каких из двух блоков I2C в чипе взять</td></tr><tr><td><code class="cw">.sda_io_num</code>, <code class="cw">.scl_io_num</code></td><td>выводы. Подойдут почти любые. Нельзя 34–39, они умеют только читать, и 6–11, на них память чипа</td></tr><tr><td><code class="cw">.clk_source</code></td><td>откуда брать часы. Обычный выбор – <code class="cl">I2C_<wbr>CLK_<wbr>SRC_<wbr>DEFAULT</code></td></tr><tr><td><code class="cl">.glitch_<wbr>ignore_<wbr>cnt = 7</code></td><td>не замечать иголки короче семи тактов блока. Число 7 советует документация</td></tr><tr><td><code class="cl">.flags<wbr>.enable_<wbr>internal_<wbr>pullup</code></td><td>включить слабые резисторы внутри чипа, около 45 кОм</td></tr></tbody></table></div>
+<ul><li>
+<code>i2c_new_master_bus</code> занимает блок и выводы и возвращает <strong>ручку</strong> шины, переменную <code>bus</code>. Дальше её передают во все функции. <strong>Master</strong> – это главный, тот, кто задаёт вопросы. Датчик – подчинённый.
+</li><li>
+<code>i2c_master_probe</code> называет адрес и ждёт подтверждения. <code>ESP_OK</code> – ответили, <code>ESP_ERR_NOT_FOUND</code> – тишина. Третий ответ, <code>ESP_ERR_TIMEOUT</code>, означает, что сами провода не работают: линия прижата к земле или её никто не тянет вверх. Дальше искать бесполезно, поэтому программа выходит.
+</li></ul>
+<aside class="co co-warn"><p class="co-t">Осторожно. Внутренние резисторы – это запас, а не решение</p><p>45 кОм тянут провод вверх медленно. На столе, с проводами в 10 см и скоростью 100 кГц, этого хватает. Дальше или быстрее нужны настоящие резисторы, от 2 до 5 кОм. На модуле BME280 они есть, а у голой микросхемы их надо поставить самому.</p></aside>
+<h3 id="primer-2-nomer-chipa"><span id="b-s8"></span>Пример 2. Номер чипа<a aria-label="Ссылка на раздел" class="hl" href="#primer-2-nomer-chipa">#</a></h3>
+<p>Адрес 0x76 бывает и у BME280, и у BMP280, который влажность не меряет. Отличить их просто: у каждой микросхемы Bosch в ячейке 0xD0 записан номер модели.</p>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Что вы увидите?</p><p>Программа спросит ячейку 0xD0. У BME280 там 0x60, у BMP280 – 0x58. Какой номер у вашего модуля? На фиолетовых платах часто написано сразу «BME/BMP280». Запишите ответ, потом запускайте.</p></aside>
+<div class="code"><div class="code-h"><span>15.6_<wbr/>id/<wbr/>main/<wbr/>main.c: что добавилось</span><button class="copy" type="button">Копировать</button></div><pre style="--n:25" tabindex="0"><code><span class="y-cp">#define ADDR_BME280 0x76</span>
+<span class="y-cp">#define REG_ID      0xD0</span>
+
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">i2c_device_config_t</span><span class="y-w"> </span><span class="y-n">dev_cfg</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">dev_addr_length</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">I2C_ADDR_BIT_LEN_7</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">device_address</span><span class="y-w">  </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">ADDR_BME280</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">scl_speed_hz</span><span class="y-w">    </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">100000</span><span class="y-p">,</span>
+<span class="y-w">    </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-n">i2c_master_dev_handle_t</span><span class="y-w"> </span><span class="y-n">dev</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">i2c_master_bus_add_device</span><span class="y-p">(</span><span class="y-n">bus</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">dev_cfg</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">dev</span><span class="y-p">));</span>
+
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">reg</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">REG_ID</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">id</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">i2c_master_transmit_receive</span><span class="y-p">(</span><span class="y-n">dev</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">reg</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">id</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">TIMEOUT_MS</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">ESP_LOGE</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Датчик не ответил: %s"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">esp_err_to_name</span><span class="y-p">(</span><span class="y-n">err</span><span class="y-p">));</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">name</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"что-то другое"</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">id</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mh">0x60</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">name</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"BME280"</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">id</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mh">0x58</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">name</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"BMP280, влажность он не меряет"</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Номер чипа 0x%02X, это %s"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">id</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">name</span><span class="y-p">);</span></code></pre></div>
+<div class="code out"><div class="code-h"><span>Монитор</span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code>I (2676) id: Номер чипа 0x60, это BME280</code></pre></div>
+<p>Появилось второе понятие: <strong>устройство</strong>. Шина – это провода, устройство – адрес и скорость на этих проводах. На одну шину добавляют сколько угодно устройств.</p>
+<ul><li>
+<code>.dev_addr_length</code> – длина адреса, 7 бит у всех обычных датчиков.
+</li><li>
+<code>.device_address = 0x76</code> – адрес как в документации, без сдвига.
+</li><li>
+<code>.scl_speed_hz = 100000</code> – 100 кГц. BME280 выдержит и больше, а у самого ESP32 предел 400 кГц.
+</li><li>
+<code>i2c_master_bus_add_device</code> возвращает ручку устройства <code>dev</code>.
+</li><li>
+<code>i2c_master_transmit_receive</code> – главная функция урока: послать номер ячейки и сразу прочитать, что в ней лежит. Параметры идут парами: что послать и сколько байт, куда положить ответ и сколько байт. Последний – сколько миллисекунд ждать.
+</li></ul>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Адрес сдвигать не надо</p><p>В STM32 с библиотекой HAL пишут <code>0x76 &lt;&lt; 1</code>. В ESP-IDF адрес берут как есть. Перенесёте сдвиг сюда – программа будет звать 0xEC, а такого адреса на шине нет.</p></aside>
+<p>Вот что при этом происходит на проводах:</p>
+<figure><img alt="Один вопрос и один ответ. Подтверждение «да» всякий раз даёт тот, кто слушал" decoding="async" height="551" loading="lazy" src="../img/594cd10c7f21e0.webp" style="max-width:min(100%,748px)" width="1786"/><figcaption><b>Рис. 15.6.3.</b> Один вопрос и один ответ. Подтверждение «да» всякий раз даёт тот, кто слушал</figcaption></figure>
+<p>Сначала плата пишет номер ячейки. Потом, не отпуская шину, говорит «снова старт» и меняет направление. После последнего байта она не подтверждает приём, и датчик понимает, что больше не нужно.</p>
+<aside class="co co-note"><p class="co-t">К сведению. Здесь удобно прерваться</p><p>Вы умеете найти устройство на шине и прочитать из него байт. Этого хватит, чтобы познакомиться с любым датчиком I2C. Дальше из сырых байтов сделаем градусы.</p></aside>
+<h2 id="chast-2-svoy-drayver"><span id="b-s9"></span>Часть 2. Свой драйвер<a aria-label="Ссылка на раздел" class="hl" href="#chast-2-svoy-drayver">#</a></h2>
+<h3 id="primer-3-temperatura-po-shagam"><span id="b-s10"></span>Пример 3. Температура по шагам<a aria-label="Ссылка на раздел" class="hl" href="#primer-3-temperatura-po-shagam">#</a></h3>
+<p>Чтобы BME280 что-то измерил, ему дают команду, ждут и забирают результат. Команда – это запись в ячейку 0xF4.</p>
+<div class="code"><div class="code-h"><span>15.6_<wbr/>temp/<wbr/>main/<wbr/>main.c: ячейки и обмен</span><button class="copy" type="button">Копировать</button></div><pre style="--n:17" tabindex="0"><code><span class="y-cp">#define REG_CAL_T       0x88    </span><span class="y-c1">// поправки температуры: шесть байт</span>
+<span class="y-cp">#define REG_CTRL_MEAS   0xF4    </span><span class="y-c1">// что измерять и когда</span>
+<span class="y-cp">#define REG_TEMP        0xFA    </span><span class="y-c1">// измеренная температура: три байта</span>
+<span class="y-cp">#define TEMP_X1_FORCED  0x21    </span><span class="y-c1">// 001 000 01: температура один раз, без давления, и уснуть</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-n">i2c_master_dev_handle_t</span><span class="y-w"> </span><span class="y-n">s_dev</span><span class="y-p">;</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">read_regs</span><span class="y-p">(</span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">reg</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">buf</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">size_t</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">i2c_master_transmit_receive</span><span class="y-p">(</span><span class="y-n">s_dev</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">reg</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">buf</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">TIMEOUT_MS</span><span class="y-p">));</span>
+<span class="y-p">}</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">write_reg</span><span class="y-p">(</span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">reg</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">value</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">msg</span><span class="y-p">[]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-n">reg</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">value</span><span class="y-w"> </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">i2c_master_transmit</span><span class="y-p">(</span><span class="y-n">s_dev</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">msg</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">msg</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-n">TIMEOUT_MS</span><span class="y-p">));</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Две маленькие функции прячут подробности обмена. <code>read_regs</code> вы уже знаете. <code>write_reg</code> посылает два байта подряд: номер ячейки и что в неё положить.</p>
+<p>Число <code>0x21</code> в двоичном виде – <code>001 000 01</code>. Первые три бита: температуру измерить один раз. Следующие три: давление не трогать. Последние два: сделать это сейчас и уснуть. Такой режим называется <strong>forced</strong>, «по команде». Датчик не тратит ток между измерениями и не греет сам себя.</p>
+<div class="code"><div class="code-h"><span>15.6_<wbr/>temp/<wbr/>main/<wbr/>main.c: измерение</span><button class="copy" type="button">Копировать</button></div><pre style="--n:26" tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">app_main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">cal</span><span class="y-p">[</span><span class="y-mi">6</span><span class="y-p">],</span><span class="y-w"> </span><span class="y-n">raw</span><span class="y-p">[</span><span class="y-mi">3</span><span class="y-p">];</span>
+
+<span class="y-w">    </span><span class="y-n">i2c_start</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">read_regs</span><span class="y-p">(</span><span class="y-n">REG_CAL_T</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">cal</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">cal</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-kt">uint16_t</span><span class="y-w"> </span><span class="y-n">t1</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">cal</span><span class="y-p">[</span><span class="y-mi">0</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">cal</span><span class="y-p">[</span><span class="y-mi">1</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-mi">8</span><span class="y-p">;</span><span class="y-w">             </span><span class="y-c1">// младший байт приходит первым</span>
+<span class="y-w">    </span><span class="y-kt">int16_t</span><span class="y-w">  </span><span class="y-n">t2</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">cal</span><span class="y-p">[</span><span class="y-mi">2</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">cal</span><span class="y-p">[</span><span class="y-mi">3</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-mi">8</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">int16_t</span><span class="y-w">  </span><span class="y-n">t3</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">cal</span><span class="y-p">[</span><span class="y-mi">4</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">cal</span><span class="y-p">[</span><span class="y-mi">5</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-mi">8</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Поправки: T1 = %u, T2 = %d, T3 = %d"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">t1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">t2</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">t3</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-nb">true</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">write_reg</span><span class="y-p">(</span><span class="y-n">REG_CTRL_MEAS</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">TEMP_X1_FORCED</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-mi">20</span><span class="y-p">));</span><span class="y-w">              </span><span class="y-c1">// измерение длится до 4 мс</span>
+<span class="y-w">        </span><span class="y-n">read_regs</span><span class="y-p">(</span><span class="y-n">REG_TEMP</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">raw</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">raw</span><span class="y-p">));</span>
+<span class="y-w">        </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">adc</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">raw</span><span class="y-p">[</span><span class="y-mi">0</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-mi">12</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">raw</span><span class="y-p">[</span><span class="y-mi">1</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-mi">4</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">raw</span><span class="y-p">[</span><span class="y-mi">2</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">&gt;&gt;</span><span class="y-w"> </span><span class="y-mi">4</span><span class="y-p">;</span><span class="y-w">     </span><span class="y-c1">// здесь старший первым</span>
+
+<span class="y-w">        </span><span class="y-kt">float</span><span class="y-w"> </span><span class="y-n">a</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">adc</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mf">16384.0f</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">t1</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mf">1024.0f</span><span class="y-p">;</span><span class="y-w">    </span><span class="y-c1">// формула из документации Bosch</span>
+<span class="y-w">        </span><span class="y-kt">float</span><span class="y-w"> </span><span class="y-n">b</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">adc</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mf">131072.0f</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">t1</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mf">8192.0f</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-kt">float</span><span class="y-w"> </span><span class="y-n">celsius</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">a</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">t2</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">b</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">b</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-n">t3</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mf">5120.0f</span><span class="y-p">;</span>
+
+<span class="y-w">        </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Байты %02X %02X %02X, число %d, температура %.2f °C"</span><span class="y-p">,</span>
+<span class="y-w">                 </span><span class="y-n">raw</span><span class="y-p">[</span><span class="y-mi">0</span><span class="y-p">],</span><span class="y-w"> </span><span class="y-n">raw</span><span class="y-p">[</span><span class="y-mi">1</span><span class="y-p">],</span><span class="y-w"> </span><span class="y-n">raw</span><span class="y-p">[</span><span class="y-mi">2</span><span class="y-p">],</span><span class="y-w"> </span><span class="y-n">adc</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">celsius</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-mi">2000</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Что вы увидите?</p><p>Датчик отдаёт температуру тремя байтами, а число в них не 24 и не 2449. Как вы думаете, какого оно размера: сотни, тысячи или сотни тысяч?</p></aside>
+<div class="code out"><div class="code-h"><span>Монитор</span><button class="copy" type="button">Копировать</button></div><pre style="--n:4" tabindex="0"><code>I (2242) temp: Поправки: T1 = 27504, T2 = 26435, T3 = -1000
+I (2262) temp: Байты 7E 77 00, число 518000, температура 24.49 °C
+I (4282) temp: Байты 7E 7B 00, число 518064, температура 24.51 °C
+I (6302) temp: Байты 7E 7A 00, число 518048, температура 24.51 °C</code></pre></div>
+<h4 id="tri-bayta-odno-chislo">Три байта, одно число<a aria-label="Ссылка на раздел" class="hl" href="#tri-bayta-odno-chislo">#</a></h4>
+<figure><img alt="Число длиной 20 бит лежит в трёх ячейках. Сдвиги ставят куски на свои места" decoding="async" height="741" loading="lazy" src="../img/39c185b2e397d4.webp" style="max-width:min(100%,702px)" width="1786"/><figcaption><b>Рис. 15.6.4.</b> Число длиной 20 бит лежит в трёх ячейках. Сдвиги ставят куски на свои места</figcaption></figure>
+<p><code>raw[0] &lt;&lt; 12 | raw[1] &lt;&lt; 4 | raw[2] &gt;&gt; 4</code> складывает их обратно. У поправок порядок другой: младший байт лежит первым, поэтому там <code>cal[0] | cal[1] &lt;&lt; 8</code>. Кто из них где, написано в документации, угадать нельзя.</p>
+<h4 id="zachem-popravki">Зачем поправки<a aria-label="Ссылка на раздел" class="hl" href="#zachem-popravki">#</a></h4>
+<p>518 000 – ещё не температура. Одинаковых датчиков не бывает: при одних и тех же градусах каждый выдаёт своё число. На заводе каждый экземпляр проверяют и записывают в его память поправки T1, T2 и T3. Программа читает их один раз при запуске.</p>
+<p>Повторите расчёт на калькуляторе, чтобы увидеть, что чудес нет:</p>
+<div class="code"><div class="code-h"><span>Формула Bosch с числами из журнала</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code>a = 518000 / 16384  - 27504 / 1024 = 31,616 - 26,859 = 4,757
+b = 518000 / 131072 - 27504 / 8192 = 3,952 - 3,357 = 0,595
+(4,757 * 26435 + 0,595 * 0,595 * (-1000)) / 5120 = 24,49 °C</code></pre></div>
+<p>Почему формула именно такая, знают в Bosch: её подобрали под этот кристалл. Нам нужно переписать её без ошибок.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Типы переменных здесь важны</p><p>T1 без знака, <code>uint16_t</code>, а T2 и T3 со знаком, <code>int16_t</code>. Запишете T3 в <code>uint16_t</code>, и вместо −1000 получится 64 536. Температура уйдёт на несколько градусов, а программа соберётся без единого замечания.</p></aside>
+<h3 id="primer-4-drayver-otdelnoy-papkoy"><span id="b-s11"></span>Пример 4. Драйвер отдельной папкой<a aria-label="Ссылка на раздел" class="hl" href="#primer-4-drayver-otdelnoy-papkoy">#</a></h3>
+<p>Осталось добавить влажность и давление и сложить всё так, чтобы драйвер можно было взять в другой проект. Для этого в ESP-IDF есть <strong>компоненты</strong>: папка с кодом и своим <code>CMakeLists.txt</code>. Всё, что лежит в <code>components</code> рядом с <code>main</code>, сборка находит сама.</p>
+<div class="code"><div class="code-h"><span>Проект 15.6_<wbr/>bme280</span><button class="copy" type="button">Копировать</button></div><pre style="--n:10" tabindex="0"><code>15.6_bme280/
+  main/
+    main.c                     что делать с показаниями
+  components/
+    bme280/
+      CMakeLists.txt
+      include/bme280.h         что драйвер умеет
+      include/bme280_calc.h
+      bme280.c                 разговор с датчиком
+      bme280_calc.c            формулы Bosch</code></pre></div>
+<p>Начнём с заголовка. По нему видно, как драйвером пользоваться, и заглядывать внутрь не придётся.</p>
+<div class="code"><div class="code-h"><span>components/<wbr/>bme280/<wbr/>include/<wbr/>bme280.h</span><button class="copy" type="button">Копировать</button></div><pre style="--n:27" tabindex="0"><code><span class="y-c1">// Датчик BME280 на шине I2C: температура, влажность, давление</span>
+<span class="y-cp">#pragma once</span>
+
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;stdint.h&gt;</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"driver/i2c_master.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_err.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"bme280_calc.h"</span>
+
+<span class="y-k">typedef</span><span class="y-w"> </span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">int32_t</span><span class="y-w">  </span><span class="y-n">temp_c100</span><span class="y-p">;</span><span class="y-w">             </span><span class="y-c1">// сотые градуса: 2413 – это 24,13 °C</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">hum_c100</span><span class="y-p">;</span><span class="y-w">              </span><span class="y-c1">// сотые процента</span>
+<span class="y-w">    </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">press_pa</span><span class="y-p">;</span><span class="y-w">              </span><span class="y-c1">// паскали</span>
+<span class="y-p">}</span><span class="y-w"> </span><span class="y-n">bme280_data_t</span><span class="y-p">;</span>
+
+<span class="y-k">typedef</span><span class="y-w"> </span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">i2c_master_dev_handle_t</span><span class="y-w"> </span><span class="y-n">dev</span><span class="y-p">;</span><span class="y-w">    </span><span class="y-c1">// устройство на шине</span>
+<span class="y-w">    </span><span class="y-n">bme280_cal_t</span><span class="y-w">            </span><span class="y-n">cal</span><span class="y-p">;</span><span class="y-w">    </span><span class="y-c1">// заводские поправки этого экземпляра</span>
+<span class="y-p">}</span><span class="y-w"> </span><span class="y-n">bme280_t</span><span class="y-p">;</span>
+
+<span class="y-c1">// Найти датчик по адресу и прочитать поправки</span>
+<span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">bme280_init</span><span class="y-p">(</span><span class="y-n">bme280_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">sensor</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">i2c_master_bus_handle_t</span><span class="y-w"> </span><span class="y-n">bus</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-p">);</span>
+
+<span class="y-c1">// Измерить один раз. Ждёт около 20 мс</span>
+<span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">bme280_read</span><span class="y-p">(</span><span class="y-n">bme280_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">sensor</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">bme280_data_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">out</span><span class="y-p">);</span>
+
+<span class="y-c1">// Забыть датчик и освободить место на шине</span>
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">bme280_deinit</span><span class="y-p">(</span><span class="y-n">bme280_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">sensor</span><span class="y-p">);</span></code></pre></div>
+<p>Всё, что относится к одному датчику, лежит в структуре <code>bme280_t</code>. Нужны два датчика – заведите две структуры.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему сотые доли в целых числах</p><p>2449 вместо 24,49. Так датчик и считает, целые числа одинаковы в любой программе, их удобно сравнивать и отправлять по сети. В дробь переводим в последний момент, когда печатаем.</p></aside>
+<div class="code"><div class="code-h"><span>components/<wbr/>bme280/<wbr/>CMakeLists.txt</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code>idf_component_register(SRCS "bme280.c" "bme280_calc.c"
+                       INCLUDE_DIRS "include"
+                       REQUIRES esp_driver_i2c)</code></pre></div>
+<p><code>REQUIRES</code>, а не <code>PRIV_REQUIRES</code>: в заголовке драйвера есть <code>i2c_master_bus_handle_t</code>, и его увидит каждый, кто подключит <code>bme280.h</code>. Значит, <code>esp_driver_i2c</code> нужен и ему.</p>
+<p>Теперь сам разговор.</p>
+<div class="code"><div class="code-h"><span>components/<wbr/>bme280/<wbr/>bme280.c: знакомство</span><button class="copy" type="button">Копировать</button></div><pre style="--n:30" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">setup</span><span class="y-p">(</span><span class="y-n">bme280_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">s</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">id</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">cal1</span><span class="y-p">[</span><span class="y-n">BME280_CAL1_LEN</span><span class="y-p">],</span><span class="y-w"> </span><span class="y-n">cal2</span><span class="y-p">[</span><span class="y-n">BME280_CAL2_LEN</span><span class="y-p">];</span>
+
+<span class="y-w">    </span><span class="y-n">ESP_RETURN_ON_ERROR</span><span class="y-p">(</span><span class="y-n">read_regs</span><span class="y-p">(</span><span class="y-n">s</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">REG_ID</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">id</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"не прочитать номер чипа"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">ESP_RETURN_ON_FALSE</span><span class="y-p">(</span><span class="y-n">id</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ID_BME280</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">ESP_ERR_NOT_SUPPORTED</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">TAG</span><span class="y-p">,</span>
+<span class="y-w">                        </span><span class="y-s">"номер чипа 0x%02X, а у BME280 он 0x60"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">id</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">ESP_RETURN_ON_ERROR</span><span class="y-p">(</span><span class="y-n">read_regs</span><span class="y-p">(</span><span class="y-n">s</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">REG_CAL1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">cal1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">cal1</span><span class="y-p">)),</span><span class="y-w"> </span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"нет поправок"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">ESP_RETURN_ON_ERROR</span><span class="y-p">(</span><span class="y-n">read_regs</span><span class="y-p">(</span><span class="y-n">s</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">REG_CAL2</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">cal2</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">cal2</span><span class="y-p">)),</span><span class="y-w"> </span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"нет поправок"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">bme280_parse_cal</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">s</span><span class="y-o">-&gt;</span><span class="y-n">cal</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">cal1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">cal2</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">;</span>
+<span class="y-p">}</span>
+
+<span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">bme280_init</span><span class="y-p">(</span><span class="y-n">bme280_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">sensor</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">i2c_master_bus_handle_t</span><span class="y-w"> </span><span class="y-n">bus</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">i2c_device_config_t</span><span class="y-w"> </span><span class="y-n">cfg</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">dev_addr_length</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">I2C_ADDR_BIT_LEN_7</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">device_address</span><span class="y-w">  </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">scl_speed_hz</span><span class="y-w">    </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">I2C_HZ</span><span class="y-p">,</span>
+<span class="y-w">    </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-n">ESP_RETURN_ON_ERROR</span><span class="y-p">(</span><span class="y-n">i2c_master_probe</span><span class="y-p">(</span><span class="y-n">bus</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">TIMEOUT_MS</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-n">TAG</span><span class="y-p">,</span>
+<span class="y-w">                        </span><span class="y-s">"адрес 0x%02X молчит"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">ESP_RETURN_ON_ERROR</span><span class="y-p">(</span><span class="y-n">i2c_master_bus_add_device</span><span class="y-p">(</span><span class="y-n">bus</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">cfg</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">sensor</span><span class="y-o">-&gt;</span><span class="y-n">dev</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-n">TAG</span><span class="y-p">,</span>
+<span class="y-w">                        </span><span class="y-s">"шина не приняла устройство"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">setup</span><span class="y-p">(</span><span class="y-n">sensor</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">bme280_deinit</span><span class="y-p">(</span><span class="y-n">sensor</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<ul><li>
+<code>bme280_init</code> проверяет, что на адрес кто-то отвечает, и добавляет устройство на шину.
+</li><li>
+<code>setup</code> спрашивает номер чипа. Чужой не подходит: лучше сразу сказать «номер чипа 0x58», чем потом показывать выдуманную влажность.
+</li><li>
+Поправки лежат двумя кусками, 26 и 7 байт. <code>bme280_parse_cal</code> раскладывает их по полям.
+</li><li>
+Если что-то сорвалось, <code>bme280_deinit</code> убирает устройство с шины. Без этого каждая неудачная попытка занимала бы немного памяти.
+</li></ul>
+<p><code>ESP_RETURN_ON_ERROR</code> и <code>ESP_RETURN_ON_FALSE</code> из <code>esp_check.h</code> – это «если что-то не так, напиши в журнал и выйди с кодом ошибки», одной строкой вместо четырёх. Поэтому функции драйвера читаются сверху вниз, без лестницы из <code>if</code>.</p>
+<div class="code"><div class="code-h"><span>components/<wbr/>bme280/<wbr/>bme280.c: измерение</span><button class="copy" type="button">Копировать</button></div><pre style="--n:12" tabindex="0"><code><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">bme280_read</span><span class="y-p">(</span><span class="y-n">bme280_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">sensor</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">bme280_data_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">out</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">raw</span><span class="y-p">[</span><span class="y-n">BME280_RAW_LEN</span><span class="y-p">];</span>
+
+<span class="y-w">    </span><span class="y-n">ESP_RETURN_ON_ERROR</span><span class="y-p">(</span><span class="y-n">write_reg</span><span class="y-p">(</span><span class="y-n">sensor</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">REG_CTRL_HUM</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">HUM_X1</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"нет ответа"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">ESP_RETURN_ON_ERROR</span><span class="y-p">(</span><span class="y-n">write_reg</span><span class="y-p">(</span><span class="y-n">sensor</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">REG_CTRL_MEAS</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">MEAS_X1_FORCED</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"нет ответа"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-n">MEASURE_MS</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">ESP_RETURN_ON_ERROR</span><span class="y-p">(</span><span class="y-n">read_regs</span><span class="y-p">(</span><span class="y-n">sensor</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">REG_DATA</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">raw</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">raw</span><span class="y-p">)),</span><span class="y-w"> </span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"нет ответа"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-kt">bool</span><span class="y-w"> </span><span class="y-n">ok</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">bme280_calc</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">sensor</span><span class="y-o">-&gt;</span><span class="y-n">cal</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">raw</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">out</span><span class="y-o">-&gt;</span><span class="y-n">temp_c100</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">out</span><span class="y-o">-&gt;</span><span class="y-n">hum_c100</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">out</span><span class="y-o">-&gt;</span><span class="y-n">press_pa</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">ESP_RETURN_ON_FALSE</span><span class="y-p">(</span><span class="y-n">ok</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">ESP_ERR_INVALID_RESPONSE</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"датчик ничего не измерил"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<figure><img alt="Две записи, пауза и чтение восьми байт подряд" decoding="async" height="627" loading="lazy" src="../img/c0354cac23bd24.webp" style="max-width:min(100%,725px)" width="1786"/><figcaption><b>Рис. 15.6.5.</b> Две записи, пауза и чтение восьми байт подряд</figcaption></figure>
+<ul><li>
+<strong>Сначала 0xF2, потом 0xF4.</strong> Настройка влажности начинает действовать только после записи в 0xF4. Наоборот – и в первый раз влажности не будет.
+</li><li>
+<strong>Пауза 20 мс.</strong> Измерение длится до 9,3 мс. Тик FreeRTOS у нас 10 мс, и <code>pdMS_TO_TICKS(9)</code> превратилось бы в ноль.
+</li><li>
+<strong>Восемь байт за раз.</strong> Датчик следит, чтобы они были от одного измерения. Прочитаете по отдельности – давление может оказаться новым, а температура старой.
+</li><li>
+<strong>Проверка на пустышку.</strong> Пока измерения не было, в ячейках лежит <code>0x80000</code>. <code>bme280_calc</code> это узнаёт и возвращает <code>false</code>.
+</li></ul>
+<p>Формулы для трёх величин лежат в <code>bme280_calc.c</code>. Они целочисленные и длиннее, чем в примере 3, а температура выходит та же. Каждая их строка разобрана в большом проекте, этап 2 (часть 1, раздел «bme280_calc: из чисел датчика в градусы»).</p>
+<p>Осталась программа, которая этим пользуется:</p>
+<div class="code"><div class="code-h"><span>15.6_<wbr/>bme280/<wbr/>main/<wbr/>main.c</span><button class="copy" type="button">Копировать</button></div><pre style="--n:29" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">print</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">bme280_data_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">d</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"%.2f °C, %.1f %%, %.1f гПа"</span><span class="y-p">,</span>
+<span class="y-w">             </span><span class="y-n">d</span><span class="y-o">-&gt;</span><span class="y-n">temp_c100</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mf">100.0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">d</span><span class="y-o">-&gt;</span><span class="y-n">hum_c100</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mf">100.0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">d</span><span class="y-o">-&gt;</span><span class="y-n">press_pa</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mf">100.0</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">app_main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">i2c_master_bus_handle_t</span><span class="y-w"> </span><span class="y-n">bus</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">bus_start</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-n">bme280_t</span><span class="y-w"> </span><span class="y-n">sensor</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">bool</span><span class="y-w"> </span><span class="y-n">ready</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">false</span><span class="y-p">;</span>
+
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-nb">true</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-o">!</span><span class="y-n">ready</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">ready</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">bme280_init</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">sensor</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">bus</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">ADDR_BME280</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">ready</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">bme280_data_t</span><span class="y-w"> </span><span class="y-n">data</span><span class="y-p">;</span>
+<span class="y-w">            </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">bme280_read</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">sensor</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">data</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">                </span><span class="y-n">print</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">data</span><span class="y-p">);</span>
+<span class="y-w">            </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">                </span><span class="y-n">bme280_deinit</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">sensor</span><span class="y-p">);</span><span class="y-w">         </span><span class="y-c1">// начнём с начала: найдём и настроим</span>
+<span class="y-w">                </span><span class="y-n">i2c_master_bus_reset</span><span class="y-p">(</span><span class="y-n">bus</span><span class="y-p">);</span><span class="y-w">      </span><span class="y-c1">// если датчик завис посреди байта</span>
+<span class="y-w">                </span><span class="y-n">ready</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-nb">false</span><span class="y-p">;</span>
+<span class="y-w">            </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-mi">2000</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p><code>bus_start</code> – та же настройка шины, что в примере 1, только в отдельной функции. Новая строка в ней одна, <code>esp_log_level_set("i2c.common", ESP_LOG_ERROR)</code>: при каждом сбросе шины драйвер предупреждает, что выводы заняты, а занял их он сам.</p>
+<p><code>ready</code> помнит, найден ли датчик. Не найден – каждые две секунды ищем. Пропал во время работы – забываем его, встряхиваем шину и начинаем сначала. Поэтому датчик можно вынимать и вставлять на ходу.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Зачем i2c_master_bus_reset</p><p>Провод выдернули посреди байта. Датчик ждёт такта и держит SDA прижатой к земле, а плата думает, что всё закончилось. Шина мертва. <code>i2c_master_bus_reset</code> подаёт до девяти тактов, датчик договаривает свой байт и отпускает провод.</p></aside>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Что вы увидите?</p><p>Программа работает. Вы вынимаете провод SDA, ждёте пять секунд и вставляете обратно. Сколько раз придётся нажать EN? А если на миг пропадёт питание только у датчика?</p></aside>
+<div class="code out"><div class="code-h"><span>Монитор: вынули провод, вставили, моргнули питанием, приложили палец и убрали</span><button class="copy" type="button">Копировать</button></div><pre style="--n:17" tabindex="0"><code>I (2285) main: 24.49 °C, 45.0 %, 1006.5 гПа
+I (4305) main: 24.49 °C, 45.0 %, 1006.5 гПа
+I (6325) main: 24.50 °C, 45.0 %, 1006.5 гПа
+I (6775) sim_bme280: провод SDA вынули
+E (8325) bme280: bme280_read(69): нет ответа
+E (10325) bme280: bme280_init(54): адрес 0x76 молчит
+I (11275) sim_bme280: провод SDA вставили
+I (12345) main: 24.51 °C, 45.0 %, 1006.5 гПа
+I (14365) main: 24.51 °C, 44.9 %, 1006.5 гПа
+I (15265) sim_bme280: питание датчика пропало и вернулось
+I (16385) main: 24.51 °C, 45.0 %, 1006.5 гПа
+I (17785) sim_bme280: палец на датчике
+I (18405) main: 26.25 °C, 50.1 %, 1006.5 гПа
+I (20425) main: 27.57 °C, 53.9 %, 1006.5 гПа
+I (22445) main: 28.58 °C, 56.8 %, 1006.5 гПа
+I (23295) sim_bme280: палец убрали
+I (24465) main: 27.54 °C, 53.9 %, 1006.5 гПа</code></pre></div>
+<p>EN нажимать не пришлось ни разу. Моргание питания прошло вообще незаметно: команду «измерить» драйвер даёт каждый раз заново, а поправки уже у нас.</p>
+<h3 id="primer-5-gotovaya-biblioteka"><span id="b-s12"></span>Пример 5. Готовая библиотека<a aria-label="Ссылка на раздел" class="hl" href="#primer-5-gotovaya-biblioteka">#</a></h3>
+<p>Для большинства датчиков драйвер уже кто-то написал. Библиотеки для ESP-IDF собраны на сайте <a href="https://components.espressif.com" rel="noopener noreferrer" target="_blank">components.espressif.com</a>, по-английски он называется ESP Component Registry. Найдём там BME280.</p>
+<ol><li>
+Откройте сайт и введите в поиск <code>bme280</code>.
+</li><li>
+Посмотрите на страницу: когда обновляли, сколько скачали, какая лицензия, есть ли пример.
+</li><li>
+Подходит <code>esp-idf-lib/bmp280</code>: обновлён в ноябре 2026 года, умеет и BMP280, и BME280, лицензия MIT.
+</li><li>
+В папке проекта выполните команду:
+</li></ol>
+<div class="code out"><div class="code-h"><span>Введите в терминале</span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code>idf.py add-dependency "esp-idf-lib/bmp280^1.0.9"</code></pre></div>
+<p>Она записала библиотеку в файл <code>main/idf_component.yml</code>. При следующей сборке ESP-IDF скачает её в папку <code>managed_components</code> вместе с тем, что нужно ей самой. Значок <code>^</code> значит «эта версия или новее, но не 2.0». Какие версии скачались на самом деле, записано в файле <code>dependencies.lock</code>.</p>
+<div class="code"><div class="code-h"><span>15.6_<wbr/>ready/<wbr/>main/<wbr/>main.c</span><button class="copy" type="button">Копировать</button></div><pre style="--n:36" tabindex="0"><code><span class="y-c1">// Та же погода, но драйвер готовый: компонент esp-idf-lib/bmp280</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"freertos/FreeRTOS.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"freertos/task.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"esp_log.h"</span>
+<span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">"bmp280.h"</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">TAG</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-s">"main"</span><span class="y-p">;</span>
+
+<span class="y-cp">#define PIN_SDA     21</span>
+<span class="y-cp">#define PIN_SCL     22</span>
+<span class="y-cp">#define I2C_HZ      100000</span>
+
+<span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">app_main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">bmp280_t</span><span class="y-w">        </span><span class="y-n">dev</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-w"> </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-n">bmp280_params_t</span><span class="y-w"> </span><span class="y-n">params</span><span class="y-p">;</span>
+
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">i2cdev_init</span><span class="y-p">());</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">bmp280_init_default_params</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">params</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">bmp280_init_desc</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">dev</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">BMP280_I2C_ADDRESS_0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">I2C_NUM_0</span><span class="y-p">,</span>
+<span class="y-w">                                     </span><span class="y-n">PIN_SDA</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">PIN_SCL</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-c1">// Библиотека ставит 1 МГц, для ESP32 это много</span>
+<span class="y-w">    </span><span class="y-n">dev</span><span class="y-p">.</span><span class="y-n">i2c_dev</span><span class="y-p">.</span><span class="y-n">cfg</span><span class="y-p">.</span><span class="y-n">master</span><span class="y-p">.</span><span class="y-n">clk_speed</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">I2C_HZ</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">bmp280_init</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">dev</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">params</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Найден %s"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">dev</span><span class="y-p">.</span><span class="y-n">id</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">BME280_CHIP_ID</span><span class="y-w"> </span><span class="y-o">?</span><span class="y-w"> </span><span class="y-s">"BME280"</span><span class="y-w"> </span><span class="y-o">:</span><span class="y-w"> </span><span class="y-s">"BMP280"</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-nb">true</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-kt">float</span><span class="y-w"> </span><span class="y-n">temp</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">press</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">hum</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">bmp280_read_float</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">dev</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">temp</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">press</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">hum</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"%.2f °C, %.1f %%, %.1f гПа"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">temp</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">hum</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">press</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">100</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">ESP_LOGW</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Датчик не ответил"</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-mi">2000</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<div class="code out"><div class="code-h"><span>Монитор: первый запуск</span><button class="copy" type="button">Копировать</button></div><pre style="--n:8" tabindex="0"><code>I (2820) i2cdev: [Port 0] First initialization. Configuring bus with SDA=21, SCL=22 (Pullups SCL:0 SDA:0)
+I (2820) i2cdev: [Port 0] Successfully installed I2C master bus (Handle: 0x3ffb5a54).
+I (2830) i2cdev: [0x76 at 0] Device added successfully (Device Handle: 0x3ffb7474, Speed: 100000 Hz).
+I (2830) main: Найден BME280
+I (2830) main: 26.46 °C, 70.4 %, 820.4 гПа
+I (4840) main: 24.49 °C, 44.9 %, 1006.5 гПа
+I (6840) main: 24.49 °C, 45.0 %, 1006.5 гПа
+I (8840) main: 24.50 °C, 45.1 %, 1006.5 гПа</code></pre></div>
+<p>Программа вдвое короче, шину библиотека создала сама. Но посмотрите на первое показание: 820 гПа и 70 % влажности. Такого давления на улице не бывает.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Откуда взялось это число</p><p>Библиотека включила датчик и сразу прочитала ячейки, а измерение ещё не закончилось. В них лежала та самая пустышка <code>0x80000</code>. Наш драйвер её узнаёт, а этот честно пересчитал в градусы. В примере автора перед первым чтением стоит пауза в полсекунды. Документацию готовой библиотеки всё равно надо читать.</p></aside>
+<p>Вторая подробность – скорость. Библиотека ставит 1 МГц, а документация ESP32 разрешает не больше 400 кГц. Поэтому между двумя функциями настройки мы записываем своё число.</p>
+<p>У библиотек бывают и свои пункты в меню. Выполните <code>idf.py menuconfig</code>, откройте <strong>Component config</strong>, затем <strong>I2C Device Library</strong>: там можно, например, включить внутренние резисторы. Настройка меняется без правки чужого кода.</p>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Не правьте файлы в managed_components</p><p>Эту папку скачивает ESP-IDF. Смените версию или удалите папку, и она скачается заново, уже без ваших правок. В git её обычно не кладут. Нужна правка – скопируйте компонент в свою папку <code>components</code>, а строку из <code>idf_component.yml</code> уберите.</p></aside>
+<p class="tcap"><b>Таблица 15.6.3.</b> Свой драйвер или готовый</p>
+<div class="tw"><table><thead><tr><th></th><th>Свой</th><th>Готовый</th></tr></thead><tbody><tr><td>Время</td><td>вечер</td><td>десять минут</td></tr><tr><td>Что внутри</td><td>знаете каждую строку</td><td>придётся читать чужой код</td></tr><tr><td>Ошибки</td><td>делает то, что вы написали</td><td>чужие решения: скорость, повторы, первое показание</td></tr><tr><td>Когда брать</td><td>датчик редкий, нужна надёжность, хотите разобраться</td><td>датчик распространённый, библиотека живая</td></tr></tbody></table></div>
+<aside class="co co-note"><p class="co-t">К сведению. Здесь удобно прерваться</p><p>Датчик работает, драйвер лежит отдельной папкой, и вы видели, чем он отличается от готового. Для третьей части нужен модуль с шестью выводами: среди них должны быть CSB (или CS) и SDO. Если у вашего их четыре, пройдите её в эмуляторе.</p></aside>
+<h2 id="chast-3-tot-zhe-datchik-po-spi"><span id="b-s13"></span>Часть 3. Тот же датчик по SPI<a aria-label="Ссылка на раздел" class="hl" href="#chast-3-tot-zhe-datchik-po-spi">#</a></h2>
+<h3 id="chem-spi-otlichaetsya"><span id="b-s14"></span>Чем SPI отличается<a aria-label="Ссылка на раздел" class="hl" href="#chem-spi-otlichaetsya">#</a></h3>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Что вы увидите?</p><p>Провод от датчика к плате вынут. По I2C плата сразу узнавала об этом: никто не прижал SDA. По SPI подтверждения нет. Что вернёт функция чтения: ошибку или <code>ESP_OK</code>? Что окажется в прочитанных байтах?</p></aside>
+<figure><img alt="Чтение номера чипа. Пока одна сторона говорит, вторая тоже что-то передаёт" decoding="async" height="874" loading="lazy" src="../img/d79a238e1903e6.webp" style="max-width:min(100%,725px)" width="1786"/><figcaption><b>Рис. 15.6.6.</b> Чтение номера чипа. Пока одна сторона говорит, вторая тоже что-то передаёт</figcaption></figure>
+<ul><li>
+<strong>CS</strong> – кого зовут. Плата прижимает этот провод к земле, и датчик понимает, что говорят с ним. У каждого устройства свой CS.
+</li><li>
+<strong>SCK</strong> – такты, их выдаёт плата.
+</li><li>
+<strong>MOSI</strong> – от платы к датчику, <strong>MISO</strong> – от датчика к плате. Два провода, поэтому говорить можно одновременно.
+</li></ul>
+<p>Одновременно – не просто «можно», а всегда. На каждом такте бит идёт и туда, и обратно. Чтобы прочитать байт, плате приходится что-то посылать, и она шлёт нули.</p>
+<p><strong>Читать или писать</strong>, у BME280 решает старший бит номера ячейки: единица – читать, ноль – писать. Номер 0xD0 – это <code>1101 0000</code>, единица там уже стоит. А ячейка 0xF4 при записи превращается в 0x74.</p>
+<p><strong>Режим.</strong> У SPI их четыре, от 0 до 3: какой уровень у тактов в покое и по какому краю смотреть на данные. BME280 работает в режимах 0 и 3. Все четыре показаны в уроке <a href="../m03/8.html">3.8</a>.</p>
+<h3 id="podklyuchenie"><span id="b-s15"></span>Подключение<a aria-label="Ссылка на раздел" class="hl" href="#podklyuchenie">#</a></h3>
+<figure id="p-57e53e53"><img alt="BME280 и ESP32-DevKitC по SPI: шесть проводов" data-kind="jpg" decoding="async" height="1368" loading="lazy" src="../img/57e53e53f394be.webp" style="max-width:min(100%,702px)" width="1700"/><figcaption><b>Рис. 15.6.7.</b> BME280 и ESP32-DevKitC по SPI: шесть проводов<br/>Источник: <a href="https://learn.adafruit.com/assets/26680" rel="noopener noreferrer" target="_blank">фото: Espressif Systems, github.com/espressif/esp-dev-kits (плата), lady ada, Adafruit (BME280)</a>, CC BY-SA 4.0 и CC BY-SA 3.0, обрезано, провода и подписи добавлены</figcaption></figure>
+<p class="tcap"><b>Таблица 15.6.4.</b> Провода для SPI</p>
+<div class="tw"><table><thead><tr><th>BME280</th><th class="thin">ESP32</th><th>Имя в SPI</th><th>Зачем</th></tr></thead><tbody><tr><td>VIN</td><td>3V3</td><td></td><td>питание</td></tr><tr><td>GND</td><td>GND</td><td></td><td>земля</td></tr><tr><td>SCK (или SCL)</td><td>GPIO18</td><td>SCK</td><td>такты</td></tr><tr><td>SDI (или SDA)</td><td>GPIO23</td><td>MOSI</td><td>от платы к датчику</td></tr><tr><td>SDO</td><td>GPIO19</td><td>MISO</td><td>от датчика к плате</td></tr><tr><td>CS (или CSB)</td><td>GPIO5</td><td>CS</td><td>кого зовут</td></tr></tbody></table></div>
+<p>Провода SCL и SDA с прежних мест снимите. Датчик выбирает язык сам: прижали CSB к земле хотя бы раз – он переходит на SPI и остаётся там, пока не выключат питание.</p>
+<aside class="co co-why"><p class="co-t">Зачем это нужно. Почему именно эти выводы</p><p>SPI, как и I2C, можно вывести почти на любые ножки. Но у третьего блока SPI есть свои, соединённые напрямую: 18, 19, 23 и 5. На них он работает до 80 МГц, на остальных до 40. Для датчика разницы нет, для дисплея бывает важно. У второго блока такие выводы – 14, 12, 13 и 15, но 12 трогать не стоит, он решает, с каким напряжением запустится чип (урок <a href="../m15/1.html">15.1</a>).</p></aside>
+<h3 id="primer-6-novyy-obmen-prezhniy-raschet"><span id="b-s16"></span>Пример 6. Новый обмен, прежний расчёт<a aria-label="Ссылка на раздел" class="hl" href="#primer-6-novyy-obmen-prezhniy-raschet">#</a></h3>
+<p>Проект <code>15.6_bme280_spi</code> устроен так же. Файл <code>bme280_calc.c</code> тот же до последнего байта. В <code>bme280.c</code> поменялись две функции обмена и подключение.</p>
+<div class="code"><div class="code-h"><span>15.6_<wbr/>bme280_<wbr/>spi/<wbr/>components/<wbr/>bme280/<wbr/>bme280.c: обмен</span><button class="copy" type="button">Копировать</button></div><pre style="--n:23" tabindex="0"><code><span class="y-cp">#define SPI_HZ          (1 * 1000 * 1000)   </span><span class="y-c1">// датчик выдержит и 10 МГц</span>
+<span class="y-cp">#define SPI_READ        0x80                </span><span class="y-c1">// старший бит номера ячейки: 1 – читаем</span>
+<span class="y-cp">#define SPI_WRITE_MASK  0x7F                </span><span class="y-c1">// и 0 – пишем</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">read_regs</span><span class="y-p">(</span><span class="y-n">bme280_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">s</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">reg</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">buf</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">size_t</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">spi_transaction_t</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">addr</span><span class="y-w">      </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">reg</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">SPI_READ</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">length</span><span class="y-w">    </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">len</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-mi">8</span><span class="y-p">,</span><span class="y-w">       </span><span class="y-c1">// длина в битах</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">rx_buffer</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">buf</span><span class="y-p">,</span>
+<span class="y-w">    </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">spi_device_polling_transmit</span><span class="y-p">(</span><span class="y-n">s</span><span class="y-o">-&gt;</span><span class="y-n">dev</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">t</span><span class="y-p">);</span>
+<span class="y-p">}</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">write_reg</span><span class="y-p">(</span><span class="y-n">bme280_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">s</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">reg</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">value</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">spi_transaction_t</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">addr</span><span class="y-w">      </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">reg</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-w"> </span><span class="y-n">SPI_WRITE_MASK</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">length</span><span class="y-w">    </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">8</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">tx_buffer</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">value</span><span class="y-p">,</span>
+<span class="y-w">    </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">spi_device_polling_transmit</span><span class="y-p">(</span><span class="y-n">s</span><span class="y-o">-&gt;</span><span class="y-n">dev</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">t</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Один обмен описывает структура <code>spi_transaction_t</code>:</p>
+<ul><li>
+<code>.addr</code> – номер ячейки. Драйвер пошлёт его первым.
+</li><li>
+<code>.length</code> – сколько передать данных, <strong>в битах</strong>. Восемь байт – это 64.
+</li><li>
+<code>.rx_buffer</code> – куда складывать принятое. Мы только читаем, и <code>.tx_buffer</code> пустой: драйвер сам пошлёт нули.
+</li><li>
+<code>spi_device_polling_transmit</code> проводит обмен и ждёт его конца. «Polling» – ждать, не засыпая: обмен длится микросекунды, засыпать дольше. Для больших кусков, например картинки на дисплей, есть <code>spi_device_transmit</code>: пока идёт передача, работают другие задачи.
+</li></ul>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Длина в битах</p><p>Написали <code>.length = 8</code>, чтобы прочитать восемь байт, и прочитали один. Остальные семь останутся мусором из памяти. Это самая частая ошибка с SPI в ESP-IDF.</p></aside>
+<div class="code"><div class="code-h"><span>15.6_<wbr/>bme280_<wbr/>spi/<wbr/>components/<wbr/>bme280/<wbr/>bme280.c: подключение</span><button class="copy" type="button">Копировать</button></div><pre style="--n:28" tabindex="0"><code><span class="y-c1">// По SPI датчик не подтверждает приём. Узнать, что он на месте, можно только по номеру</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">check_id</span><span class="y-p">(</span><span class="y-n">bme280_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">s</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">id</span><span class="y-p">;</span>
+
+<span class="y-w">    </span><span class="y-n">ESP_RETURN_ON_ERROR</span><span class="y-p">(</span><span class="y-n">read_regs</span><span class="y-p">(</span><span class="y-n">s</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">REG_ID</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">id</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"шина не работает"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">ESP_RETURN_ON_FALSE</span><span class="y-p">(</span><span class="y-n">id</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ID_BME280</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">ESP_ERR_NOT_FOUND</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">TAG</span><span class="y-p">,</span>
+<span class="y-w">                        </span><span class="y-s">"номер чипа 0x%02X, а у BME280 он 0x60"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">id</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">;</span>
+<span class="y-p">}</span>
+
+<span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">bme280_init</span><span class="y-p">(</span><span class="y-n">bme280_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">sensor</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">spi_host_device_t</span><span class="y-w"> </span><span class="y-n">host</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">gpio_num_t</span><span class="y-w"> </span><span class="y-n">cs</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">spi_device_interface_config_t</span><span class="y-w"> </span><span class="y-n">cfg</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">address_bits</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">8</span><span class="y-p">,</span><span class="y-w">        </span><span class="y-c1">// каждый обмен начинается с номера ячейки</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">mode</span><span class="y-w">           </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">clock_speed_hz</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">SPI_HZ</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">spics_io_num</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">cs</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">queue_size</span><span class="y-w">     </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">,</span>
+<span class="y-w">    </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-n">ESP_RETURN_ON_ERROR</span><span class="y-p">(</span><span class="y-n">spi_bus_add_device</span><span class="y-p">(</span><span class="y-n">host</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">cfg</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">sensor</span><span class="y-o">-&gt;</span><span class="y-n">dev</span><span class="y-p">),</span><span class="y-w"> </span><span class="y-n">TAG</span><span class="y-p">,</span>
+<span class="y-w">                        </span><span class="y-s">"шина не приняла устройство"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">setup</span><span class="y-p">(</span><span class="y-n">sensor</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">bme280_deinit</span><span class="y-p">(</span><span class="y-n">sensor</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<p class="tcap"><b>Таблица 15.6.5.</b> Настройка устройства SPI</p>
+<div class="tw"><table><thead><tr><th>Поле</th><th>Смысл</th></tr></thead><tbody><tr><td><code class="cl">.address_<wbr>bits = 8</code></td><td>каждый обмен начинается с номера ячейки, 8 бит. Поэтому и появилось поле <code class="cw">.addr</code></td></tr><tr><td><code>.mode = 0</code></td><td>такты в покое внизу</td></tr><tr><td><code class="cl">.clock_<wbr>speed_<wbr>hz</code></td><td>1 МГц. Датчик выдержит 10, но на проводах спешить незачем</td></tr><tr><td><code class="cl">.spics_<wbr>io_<wbr>num = cs</code></td><td>вывод CS. Опускает и поднимает его сам драйвер</td></tr><tr><td><code class="cl">.queue_<wbr>size = 1</code></td><td>сколько обменов можно поставить в очередь. Мы очередью не пользуемся, но ноль нельзя</td></tr></tbody></table></div>
+<p>В <code>main.c</code> вместо шины I2C появилась шина SPI:</p>
+<div class="code"><div class="code-h"><span>15.6_<wbr/>bme280_<wbr/>spi/<wbr/>main/<wbr/>main.c: шина</span><button class="copy" type="button">Копировать</button></div><pre style="--n:16" tabindex="0"><code><span class="y-cp">#define PIN_SCK     18</span>
+<span class="y-cp">#define PIN_MOSI    23</span>
+<span class="y-cp">#define PIN_MISO    19</span>
+<span class="y-cp">#define PIN_CS      5</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">bus_start</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">spi_bus_config_t</span><span class="y-w"> </span><span class="y-n">cfg</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">sclk_io_num</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">PIN_SCK</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">mosi_io_num</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">PIN_MOSI</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">miso_io_num</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">PIN_MISO</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">quadwp_io_num</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">-1</span><span class="y-p">,</span><span class="y-w">                    </span><span class="y-c1">// этих двух проводов у нас нет</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">quadhd_io_num</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">-1</span><span class="y-p">,</span>
+<span class="y-w">    </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">spi_bus_initialize</span><span class="y-p">(</span><span class="y-n">SPI3_HOST</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">cfg</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">SPI_DMA_DISABLED</span><span class="y-p">));</span>
+<span class="y-p">}</span></code></pre></div>
+<ul><li>
+<code>.quadwp_io_num</code> и <code>.quadhd_io_num</code> – ещё два провода данных, они бывают у быстрой памяти. У нас их нет, поэтому <code>-1</code>. Забудете эти строки – там окажется ноль, и драйвер займёт GPIO0, кнопку BOOT.
+</li><li>
+<code>SPI3_HOST</code> – третий блок SPI. Нулевой и первый заняты: через них чип читает программу из своей flash. Нам остаются второй и третий.
+</li><li>
+<code>SPI_DMA_DISABLED</code> – обходимся без DMA. Тогда за один обмен можно передать не больше 64 байт, нам столько и не нужно. Для дисплея ставят <code>SPI_DMA_CH_AUTO</code>.
+</li></ul>
+<div class="code out"><div class="code-h"><span>Монитор: по SPI. Провод MISO вынули и вставили, потом приложили палец</span><button class="copy" type="button">Копировать</button></div><pre style="--n:12" tabindex="0"><code>I (4215) main: 24.51 °C, 45.0 %, 1006.6 гПа
+I (6235) main: 24.50 °C, 45.0 %, 1006.6 гПа
+I (8255) main: 24.50 °C, 45.0 %, 1006.5 гПа
+I (8705) sim_bme280: провод MISO вынули
+E (10255) bme280: check_id(50): номер чипа 0xFF, а у BME280 он 0x60
+E (10255) bme280: bme280_read(88): датчик пропал
+E (12265) bme280: check_id(50): номер чипа 0xFF, а у BME280 он 0x60
+E (12265) bme280: setup(59): датчик не найден
+I (13215) sim_bme280: провод MISO вставили
+I (14285) main: 24.50 °C, 45.0 %, 1006.6 гПа
+I (15435) sim_bme280: палец на датчике
+I (16305) main: 26.26 °C, 50.1 %, 1006.5 гПа</code></pre></div>
+<p>Вот ответ на вопрос в начале части. Обмен закончился без ошибки, а в байтах одни единицы: провод висит в воздухе. На плате бывают и нули, и мусор. Поэтому <code>check_id</code> стоит не только при знакомстве, но и перед каждым измерением. Номер чипа здесь заменяет подтверждение.</p>
+<h3 id="chto-vybrat"><span id="b-s17"></span>Что выбрать<a aria-label="Ссылка на раздел" class="hl" href="#chto-vybrat">#</a></h3>
+<p>Прочитать восемь байт измерения. По I2C на 100 кГц это 11 байт по девять тактов, примерно 1 мс. По SPI на 1 МГц – 9 байт по восемь тактов, 0,07 мс. На 10 МГц в десять раз быстрее.</p>
+<p class="tcap"><b>Таблица 15.6.6.</b> I2C или SPI</p>
+<div class="tw"><table><thead><tr><th></th><th>I2C</th><th>SPI</th></tr></thead><tbody><tr><td>Сигнальных проводов</td><td>2 на всех</td><td>3 на всех и ещё по одному CS каждому</td></tr><tr><td>Скорость</td><td>до 400 кГц</td><td>до десятков мегагерц</td></tr><tr><td>Есть ли там кто-то</td><td>видно сразу</td><td>только по ответу</td></tr><tr><td>Одинаковые датчики рядом</td><td>мешают адреса</td><td>мешает только число выводов</td></tr><tr><td>Что подключают</td><td>датчики, часы, маленькие дисплеи</td><td>цветные дисплеи, карта памяти, микросхемы flash</td></tr></tbody></table></div>
+<p>Для датчика, который меряет раз в две секунды, берите I2C. Проводов меньше, а миллисекунда ничего не решает.</p>
+<h2 id="uprazhneniya"><span id="b-s18"></span>Упражнения<a aria-label="Ссылка на раздел" class="hl" href="#uprazhneniya">#</a></h2>
+<p>Сначала попробуйте сами, потом сверьтесь с ответом. Готовые проекты лежат в папке «Решения» рядом с уроком. Как и примеры, их копируют в <code>D:\ESP32</code> и собирают командой <code>idf.py -p COM5 flash monitor</code>. Нет платы – добавьте в проект папку <code>components</code> из «Код/без_платы», все пять заданий выполняются в эмуляторе.</p>
+<aside class="co co-task"><p class="co-t">Задание 1. Кто это может быть</p><p>В проекте <code>15.6_scan</code> пусть после строки «Ответил адрес» печатается подсказка, что за микросхема там бывает. Таблица и почти вся функция готовы, скопируйте их выше <code>app_main</code>. Не хватает нескольких строк внутри цикла и вызова функции.</p>
+<div class="code"><div class="code-h"><span>Заготовка: допишите тело цикла</span><button class="copy" type="button">Копировать</button></div><pre style="--n:21" tabindex="0"><code><span class="y-k">typedef</span><span class="y-w"> </span><span class="y-k">struct</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">uint8_t</span><span class="y-w">     </span><span class="y-n">first</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">last</span><span class="y-p">;</span><span class="y-w">    </span><span class="y-c1">// какие адреса бывают у этой микросхемы</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">name</span><span class="y-p">;</span>
+<span class="y-p">}</span><span class="y-w"> </span><span class="y-n">device_t</span><span class="y-p">;</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">device_t</span><span class="y-w"> </span><span class="y-n">DEVICES</span><span class="y-p">[]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-mh">0x23</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mh">0x23</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"датчик света BH1750"</span><span class="y-w"> </span><span class="y-p">},</span>
+<span class="y-w">    </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-mh">0x3C</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mh">0x3D</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"дисплей OLED на SSD1306"</span><span class="y-w"> </span><span class="y-p">},</span>
+<span class="y-w">    </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-mh">0x48</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mh">0x4B</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"термометр TMP105 или LM75, АЦП ADS1115"</span><span class="y-w"> </span><span class="y-p">},</span>
+<span class="y-w">    </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-mh">0x68</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mh">0x69</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"часы DS3231 или гироскоп MPU6050"</span><span class="y-w"> </span><span class="y-p">},</span>
+<span class="y-w">    </span><span class="y-p">{</span><span class="y-w"> </span><span class="y-mh">0x76</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mh">0x77</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"BME280 или BMP280"</span><span class="y-w"> </span><span class="y-p">},</span>
+<span class="y-p">};</span>
+
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">print_names</span><span class="y-p">(</span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">count</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">DEVICES</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">DEVICES</span><span class="y-p">[</span><span class="y-mi">0</span><span class="y-p">]);</span>
+
+<span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">count</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-o">++</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-cm">/* здесь: если addr попал между first и last, напечатать имя */</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p><strong>Подсказка.</strong> <code>count</code> – сколько строк в таблице: длина всей таблицы, делённая на длину одной строки. Допишете новую строку, и число изменится само.</p></aside>
+<details class="answer"><summary>Ответ 1. Кто это может быть</summary><div><p>Проект <code>15.6_task1_names</code>. В цикле одно условие и одна строка журнала:</p>
+<div class="code"><div class="code-h"><span>Решения/<wbr/>15.6_<wbr/>task1_<wbr/>names/<wbr/>main/<wbr/>main.c: функция</span><button class="copy" type="button">Копировать</button></div><pre style="--n:11" tabindex="0"><code><span class="y-c1">// Печатает всё, что может стоять на этом адресе</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">print_names</span><span class="y-p">(</span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">count</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">DEVICES</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">DEVICES</span><span class="y-p">[</span><span class="y-mi">0</span><span class="y-p">]);</span>
+
+<span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">count</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-o">++</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">addr</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-n">DEVICES</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">].</span><span class="y-n">first</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-w"> </span><span class="y-o">&lt;=</span><span class="y-w"> </span><span class="y-n">DEVICES</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">].</span><span class="y-n">last</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"    может быть: %s"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">DEVICES</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">].</span><span class="y-n">name</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<p>А в <code>app_main</code> её надо вызвать сразу после находки:</p>
+<div class="code"><div class="code-h"><span>Решения/<wbr/>15.6_<wbr/>task1_<wbr/>names/<wbr/>main/<wbr/>main.c: вызов</span><button class="copy" type="button">Копировать</button></div><pre style="--n:4" tabindex="0"><code><span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Ответил адрес 0x%02X"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-p">);</span>
+<span class="y-w">            </span><span class="y-n">print_names</span><span class="y-p">(</span><span class="y-n">addr</span><span class="y-p">);</span>
+<span class="y-w">            </span><span class="y-n">found</span><span class="y-o">++</span><span class="y-p">;</span></code></pre></div>
+<div class="code out"><div class="code-h"><span>Монитор (в эмуляторе)</span><button class="copy" type="button">Копировать</button></div><pre style="--n:5" tabindex="0"><code>I (2348) scan: Ответил адрес 0x48
+I (2348) scan:     может быть: термометр TMP105 или LM75, АЦП ADS1115
+I (2348) scan: Ответил адрес 0x76
+I (2348) scan:     может быть: BME280 или BMP280
+I (2348) scan: Проверено адресов: 112, ответили: 2</code></pre></div>
+<ul><li>
+Условие с <code>first</code> и <code>last</code>, потому что у многих микросхем адрес можно выбрать из нескольких.
+</li><li>
+Цикл не прерываем: на одном адресе бывают разные микросхемы, и лучше показать все варианты.
+</li><li>
+В готовом проекте таблица длиннее, туда удобно дописывать свои модули.
+</li></ul></div></details>
+<aside class="co co-task"><p class="co-t">Задание 2. Датчик сам находит свой адрес</p><p>В проекте <code>15.6_bme280</code> адрес 0x76 записан в программе. Сделайте так, чтобы программа сама проверяла оба, 0x76 и 0x77, и писала, где нашла датчик. Если его переставят на другой адрес прямо во время работы, она должна найти его снова.</p>
+<p><strong>Подсказка.</strong> Начните с функции <code>static bool find(bme280_t *sensor, i2c_master_bus_handle_t bus)</code>. Внутри цикл из двух адресов. Прежде чем звать <code>bme280_init</code>, проверьте адрес функцией <code>i2c_master_probe</code>: так в журнале не будет лишних ошибок.</p></aside>
+<details class="answer"><summary>Ответ 2. Датчик сам находит свой адрес</summary><div><p>Проект <code>15.6_task2_find</code>. Драйвер не меняется, вся правка в <code>main.c</code>:</p>
+<div class="code"><div class="code-h"><span>Решения/<wbr/>15.6_<wbr/>task2_<wbr/>find/<wbr/>main/<wbr/>main.c: поиск</span><button class="copy" type="button">Копировать</button></div><pre style="--n:16" tabindex="0"><code><span class="y-cp">#define ADDR_FIRST  0x76        </span><span class="y-c1">// вывод SDO на GND</span>
+<span class="y-cp">#define ADDR_LAST   0x77        </span><span class="y-c1">// вывод SDO на 3,3 В</span>
+
+<span class="y-c1">// true, если датчик ответил по одному из двух адресов</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">bool</span><span class="y-w"> </span><span class="y-nf">find</span><span class="y-p">(</span><span class="y-n">bme280_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">sensor</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">i2c_master_bus_handle_t</span><span class="y-w"> </span><span class="y-n">bus</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">ADDR_FIRST</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-w"> </span><span class="y-o">&lt;=</span><span class="y-w"> </span><span class="y-n">ADDR_LAST</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-o">++</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">i2c_master_probe</span><span class="y-p">(</span><span class="y-n">bus</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">TIMEOUT_MS</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_OK</span>
+<span class="y-w">            </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-n">bme280_init</span><span class="y-p">(</span><span class="y-n">sensor</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">bus</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Датчик найден по адресу 0x%02X"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-p">);</span>
+<span class="y-w">            </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-nb">true</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">ESP_LOGW</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"Датчика нет ни на одном из двух адресов"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-nb">false</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<p>В <code>app_main</code> вместо <code>bme280_init</code> теперь <code>ready = find(&amp;sensor, bus);</code>. Остальное прежнее, ведь после сбоя программа и так возвращается к поиску.</p>
+<div class="code out"><div class="code-h"><span>Монитор: адрес поменяли клавишей 7, потом вынули и вставили провод</span><button class="copy" type="button">Копировать</button></div><pre style="--n:14" tabindex="0"><code>I (3620) main: Датчик найден по адресу 0x76
+I (3640) main: 24.51 °C, 45.0 %, 1006.6 гПа
+I (5660) main: 24.51 °C, 45.0 %, 1006.6 гПа
+I (7680) main: 24.50 °C, 45.0 %, 1006.6 гПа
+I (8640) sim_bme280: теперь адрес датчика 0x77
+E (9680) bme280: bme280_read(69): нет ответа
+I (11680) main: Датчик найден по адресу 0x77
+I (11700) main: 24.50 °C, 45.1 %, 1006.6 гПа
+I (13620) sim_bme280: провод SDA вынули
+E (13700) bme280: bme280_read(69): нет ответа
+W (15700) main: Датчика нет ни на одном из двух адресов
+I (16650) sim_bme280: провод SDA вставили
+I (17700) main: Датчик найден по адресу 0x77
+I (17720) main: 24.49 °C, 45.0 %, 1006.5 гПа</code></pre></div>
+<ul><li>
+<code>&amp;&amp;</code> проверяет слева направо и останавливается на первом «нет». Поэтому <code>bme280_init</code> не вызывается, если на адрес никто не ответил.
+</li><li>
+<code>addr</code> объявлен как <code>int</code>. С <code>uint8_t</code> тоже работало бы, но у счётчика, который доходит до края своего типа, цикл может стать вечным. Привычка брать <code>int</code> от этого спасает.
+</li></ul></div></details>
+<aside class="co co-task"><p class="co-t">Задание 3. Второй термометр на тех же проводах</p><p>Добавьте на шину термометр TMP105 и печатайте обе температуры и их разницу. Начните с <code>15.6_bme280</code>.</p>
+<p>Про TMP105 нужно знать вот что: адрес 0x48, температура в ячейке 0, два байта, старший первым. Это число со знаком, в одном градусе 256 единиц. Точно так же отвечает LM75, у которого тот же адрес. Нет ни того ни другого – выполните задание в эмуляторе, там TMP105 уже есть.</p>
+<p><strong>Подсказка.</strong> Второе устройство добавляют на ту же шину второй <code>i2c_master_bus_add_device</code>. Из двух байтов число собирают так: <code>int16_t code = raw[0] &lt;&lt; 8 | raw[1];</code>.</p></aside>
+<details class="answer"><summary>Ответ 3. Второй термометр на тех же проводах</summary><div><p>Проект <code>15.6_task3_two</code>. Одна функция читает TMP105:</p>
+<div class="code"><div class="code-h"><span>Решения/<wbr/>15.6_<wbr/>task3_<wbr/>two/<wbr/>main/<wbr/>main.c: чтение TMP105</span><button class="copy" type="button">Копировать</button></div><pre style="--n:16" tabindex="0"><code><span class="y-cp">#define ADDR_TMP105     0x48</span>
+<span class="y-cp">#define TMP105_TEMP     0x00        </span><span class="y-c1">// ячейка с температурой: два байта, старший первым</span>
+
+<span class="y-c1">// Температура в сотых градуса</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">tmp105_read</span><span class="y-p">(</span><span class="y-n">i2c_master_dev_handle_t</span><span class="y-w"> </span><span class="y-n">dev</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">temp_c100</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">reg</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">TMP105_TEMP</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">raw</span><span class="y-p">[</span><span class="y-mi">2</span><span class="y-p">];</span>
+
+<span class="y-w">    </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">i2c_master_transmit_receive</span><span class="y-p">(</span><span class="y-n">dev</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">reg</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">raw</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">sizeof</span><span class="y-p">(</span><span class="y-n">raw</span><span class="y-p">),</span>
+<span class="y-w">                                                </span><span class="y-n">TIMEOUT_MS</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-n">ESP_RETURN_ON_ERROR</span><span class="y-p">(</span><span class="y-n">err</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"TMP105 молчит"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-kt">int16_t</span><span class="y-w"> </span><span class="y-n">code</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">raw</span><span class="y-p">[</span><span class="y-mi">0</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">&lt;&lt;</span><span class="y-w"> </span><span class="y-mi">8</span><span class="y-w"> </span><span class="y-o">|</span><span class="y-w"> </span><span class="y-n">raw</span><span class="y-p">[</span><span class="y-mi">1</span><span class="y-p">];</span><span class="y-w">        </span><span class="y-c1">// в градусе 256 единиц</span>
+<span class="y-w">    </span><span class="y-o">*</span><span class="y-n">temp_c100</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">code</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-mi">100</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">256</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Вторая половина – добавить устройство на ту же шину и печатать оба числа:</p>
+<div class="code"><div class="code-h"><span>Решения/<wbr/>15.6_<wbr/>task3_<wbr/>two/<wbr/>main/<wbr/>main.c: app_<wbr/>main</span><button class="copy" type="button">Копировать</button></div><pre style="--n:26" tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">app_main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-n">i2c_master_bus_handle_t</span><span class="y-w"> </span><span class="y-n">bus</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">bus_start</span><span class="y-p">();</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">i2c_device_config_t</span><span class="y-w"> </span><span class="y-n">tmp_cfg</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">dev_addr_length</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">I2C_ADDR_BIT_LEN_7</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">device_address</span><span class="y-w">  </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">ADDR_TMP105</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">scl_speed_hz</span><span class="y-w">    </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">100000</span><span class="y-p">,</span>
+<span class="y-w">    </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-n">i2c_master_dev_handle_t</span><span class="y-w"> </span><span class="y-n">tmp</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">bme280_t</span><span class="y-w"> </span><span class="y-n">bme</span><span class="y-p">;</span>
+
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">i2c_master_bus_add_device</span><span class="y-p">(</span><span class="y-n">bus</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">tmp_cfg</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">tmp</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-n">ESP_ERROR_CHECK</span><span class="y-p">(</span><span class="y-n">bme280_init</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">bme</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">bus</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">ADDR_BME280</span><span class="y-p">));</span>
+
+<span class="y-w">    </span><span class="y-k">while</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-nb">true</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">bme280_data_t</span><span class="y-w"> </span><span class="y-n">data</span><span class="y-p">;</span>
+<span class="y-w">        </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">second</span><span class="y-p">;</span>
+
+<span class="y-w">        </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">bme280_read</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">bme</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">data</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-n">tmp105_read</span><span class="y-p">(</span><span class="y-n">tmp</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">second</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">            </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"BME280: %.2f °C, TMP105: %.2f °C, разница %.2f"</span><span class="y-p">,</span>
+<span class="y-w">                     </span><span class="y-n">data</span><span class="y-p">.</span><span class="y-n">temp_c100</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mf">100.0</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">second</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mf">100.0</span><span class="y-p">,</span>
+<span class="y-w">                     </span><span class="y-p">(</span><span class="y-n">data</span><span class="y-p">.</span><span class="y-n">temp_c100</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">second</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mf">100.0</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-p">}</span>
+<span class="y-w">        </span><span class="y-n">vTaskDelay</span><span class="y-p">(</span><span class="y-n">pdMS_TO_TICKS</span><span class="y-p">(</span><span class="y-mi">2000</span><span class="y-p">));</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-p">}</span></code></pre></div>
+<div class="code out"><div class="code-h"><span>Монитор: в конце к BME280 приложили палец</span><button class="copy" type="button">Копировать</button></div><pre style="--n:6" tabindex="0"><code>I (2756) main: BME280: 24.50 °C, TMP105: 25.00 °C, разница -0.50
+I (4776) main: BME280: 24.49 °C, TMP105: 25.00 °C, разница -0.51
+I (6796) main: BME280: 24.50 °C, TMP105: 25.00 °C, разница -0.50
+I (7246) sim_bme280: палец на датчике
+I (8816) main: BME280: 26.26 °C, TMP105: 25.00 °C, разница 1.26
+I (10836) main: BME280: 27.59 °C, TMP105: 25.00 °C, разница 2.59</code></pre></div>
+<ul><li>
+Порядок байтов у TMP105 обратный, чем у поправок BME280: старший первым. У каждой микросхемы свои правила.
+</li><li>
+<code>code * 100 / 256</code>: сначала умножаем, потом делим, как в уроке <a href="../m15/5.html">15.5</a>. Сделаете наоборот – потеряете дробную часть.
+</li><li>
+<code>int16_t</code> нужен для мороза. При −7,5 °C датчик пришлёт <code>F8 80</code>, это −1920, и после деления получится −750, то есть −7,50 °C. С <code>uint16_t</code> вышло бы +248 градусов.
+</li></ul>
+<p>В эмуляторе у TMP105 всегда 25 °C, но температуру можно поменять на ходу. Запустите <code>idf.py qemu</code> без слова <code>monitor</code>, нажмите <code>Ctrl+A</code>, затем <code>C</code>, и введите команду самому эмулятору:</p>
+<div class="code out"><div class="code-h"><span>Приглашение (qemu)</span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code>qom-set /machine/unattached/device[26] temperature -7500</code></pre></div>
+<p>Температура здесь в тысячных градуса. Ещё раз <code>Ctrl+A</code> и <code>C</code> – и вы снова видите журнал.</p></div></details>
+<aside class="co co-task"><p class="co-t">Задание 4. Консоль для любого датчика</p><p>Сделайте прибор, которым удобно знакомиться с новыми модулями: команды <code>scan</code>, <code>get &lt;адрес&gt; &lt;ячейка&gt; [сколько]</code> и <code>set &lt;адрес&gt; &lt;ячейка&gt; &lt;значение&gt;</code>. Начните с <code>15.4_console</code>. Проверьте на BME280: прочитайте номер чипа, запустите измерение и заберите восемь байт.</p>
+<p><strong>Подсказка.</strong> Числа вида <code>0x76</code> и <code>118</code> одинаково хорошо разбирает <code>strtol(text, &amp;end, 0)</code>. Устройство можно добавить на шину, поговорить и сразу убрать: тогда команда работает с любым адресом.</p></aside>
+<details class="answer"><summary>Ответ 4. Консоль для любого датчика</summary><div><p>Проект <code>15.6_task4_console</code>. Числа из текста проверяет одна функция:</p>
+<div class="code"><div class="code-h"><span>Решения/<wbr/>15.6_<wbr/>task4_<wbr/>console/<wbr/>main/<wbr/>main.c: разбор числа</span><button class="copy" type="button">Копировать</button></div><pre style="--n:13" tabindex="0"><code><span class="y-c1">// Число от 0 до max, десятичное или 0x… Если это не число, печатает подсказку</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">bool</span><span class="y-w"> </span><span class="y-nf">parse</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">text</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">max</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">out</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">end</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">long</span><span class="y-w"> </span><span class="y-n">value</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">strtol</span><span class="y-p">(</span><span class="y-n">text</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">end</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">);</span><span class="y-w">         </span><span class="y-c1">// 0: само разберёт 0x76 и 118</span>
+
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-o">*</span><span class="y-n">text</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-sc">'\0'</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">end</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-sc">'\0'</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-n">value</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-n">value</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-n">max</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"'%s' – не число от 0 до 0x%X</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">text</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">max</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-nb">false</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-o">*</span><span class="y-n">out</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">value</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-nb">true</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<p>Ещё одна делает весь обмен. Обе команды, <code>get</code> и <code>set</code>, зовут её:</p>
+<div class="code"><div class="code-h"><span>Решения/<wbr/>15.6_<wbr/>task4_<wbr/>console/<wbr/>main/<wbr/>main.c: обмен и команда get</span><button class="copy" type="button">Копировать</button></div><pre style="--n:50" tabindex="0"><code><span class="y-c1">// Добавляет устройство на шину, пишет, читает и сразу убирает его</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-nf">exchange</span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">tx</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">size_t</span><span class="y-w"> </span><span class="y-n">tx_len</span><span class="y-p">,</span>
+<span class="y-w">                          </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">rx</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">size_t</span><span class="y-w"> </span><span class="y-n">rx_len</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">i2c_device_config_t</span><span class="y-w"> </span><span class="y-n">cfg</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">dev_addr_length</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">I2C_ADDR_BIT_LEN_7</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">device_address</span><span class="y-w">  </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-p">,</span>
+<span class="y-w">        </span><span class="y-p">.</span><span class="y-n">scl_speed_hz</span><span class="y-w">    </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">100000</span><span class="y-p">,</span>
+<span class="y-w">    </span><span class="y-p">};</span>
+<span class="y-w">    </span><span class="y-n">i2c_master_dev_handle_t</span><span class="y-w"> </span><span class="y-n">dev</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">i2c_master_bus_add_device</span><span class="y-p">(</span><span class="y-n">s_bus</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">cfg</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">dev</span><span class="y-p">);</span>
+
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">rx_len</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">i2c_master_transmit_receive</span><span class="y-p">(</span><span class="y-n">dev</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">tx</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">tx_len</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">rx</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">rx_len</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">TIMEOUT_MS</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span><span class="y-w"> </span><span class="y-k">else</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">i2c_master_transmit</span><span class="y-p">(</span><span class="y-n">dev</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">tx</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">tx_len</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">TIMEOUT_MS</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">i2c_master_bus_rm_device</span><span class="y-p">(</span><span class="y-n">dev</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-p">;</span>
+<span class="y-p">}</span>
+
+<span class="y-c1">// get &lt;адрес&gt; &lt;ячейка&gt; [сколько]</span>
+<span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">cmd_get</span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">argc</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">**</span><span class="y-n">argv</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">addr</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">reg</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">count</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">buf</span><span class="y-p">[</span><span class="y-n">MAX_BYTES</span><span class="y-p">];</span>
+
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">argc</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-mi">3</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-n">argc</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-mi">4</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"Нужно: get &lt;адрес&gt; &lt;ячейка&gt; [сколько байт]</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-o">!</span><span class="y-n">parse</span><span class="y-p">(</span><span class="y-n">argv</span><span class="y-p">[</span><span class="y-mi">1</span><span class="y-p">],</span><span class="y-w"> </span><span class="y-mh">0x77</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">addr</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-o">!</span><span class="y-n">parse</span><span class="y-p">(</span><span class="y-n">argv</span><span class="y-p">[</span><span class="y-mi">2</span><span class="y-p">],</span><span class="y-w"> </span><span class="y-mh">0xFF</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">reg</span><span class="y-p">)</span>
+<span class="y-w">        </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">argc</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">4</span><span class="y-w"> </span><span class="y-o">&amp;&amp;</span><span class="y-w"> </span><span class="y-o">!</span><span class="y-n">parse</span><span class="y-p">(</span><span class="y-n">argv</span><span class="y-p">[</span><span class="y-mi">3</span><span class="y-p">],</span><span class="y-w"> </span><span class="y-n">MAX_BYTES</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">count</span><span class="y-p">)))</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">uint8_t</span><span class="y-w"> </span><span class="y-n">first</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">reg</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-n">esp_err_t</span><span class="y-w"> </span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">exchange</span><span class="y-p">(</span><span class="y-n">addr</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-o">&amp;</span><span class="y-n">first</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">buf</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">count</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">err</span><span class="y-w"> </span><span class="y-o">!=</span><span class="y-w"> </span><span class="y-n">ESP_OK</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"не вышло: %s</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">esp_err_to_name</span><span class="y-p">(</span><span class="y-n">err</span><span class="y-p">));</span>
+<span class="y-w">        </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">1</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-k">for</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-w"> </span><span class="y-o">&lt;</span><span class="y-w"> </span><span class="y-n">count</span><span class="y-p">;</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-o">++</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">        </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"%02X "</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">buf</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">]);</span>
+<span class="y-w">    </span><span class="y-p">}</span>
+<span class="y-w">    </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">);</span>
+<span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+<p><code>scan</code> и <code>set</code> короче, они есть в готовом проекте. А так выглядит знакомство с датчиком:</p>
+<div class="code out"><div class="code-h"><span>Монитор</span><button class="copy" type="button">Копировать</button></div><pre style="--n:23" tabindex="0"><code>i2c&gt; scan
+0x48 0x76
+ответили: 2
+i2c&gt; get 0x76 0xD0
+60
+i2c&gt; get 0x48 0 2
+19 00
+i2c&gt; get 0x48 3 2
+50 00
+i2c&gt; set 0x76 0xF4 0x25
+записано
+i2c&gt; get 0x76 0xF7 8
+65 3A 00 7E 7B 00 80 00
+i2c&gt; get 0x50 0
+не вышло: ESP_ERR_INVALID_RESPONSE
+i2c&gt; get 0x76 D0
+'D0' – не число от 0 до 0xFF
+i2c&gt; set 0x76 0xF2 1
+записано
+i2c&gt; set 0x76 0xF4 0x25
+записано
+i2c&gt; get 0x76 0xF7 8
+65 3A 00 7E 78 00 6E 2B</code></pre></div>
+<p>Прочитайте этот разговор, в нём весь урок.</p>
+<ul><li>
+<code>60</code> – номер чипа BME280.
+</li><li>
+<code>19 00</code> – температура TMP105: 0x19 это 25, а вторая половина пустая. 25,00 °C.
+</li><li>
+После <code>set 0x76 0xF4 0x25</code> датчик измерил температуру и давление, а вместо влажности лежит <code>80 00</code>, пустышка. Мы забыли её включить.
+</li><li>
+Записали единицу в 0xF2, повторили измерение, и появилась влажность: <code>6E 2B</code>.
+</li><li>
+<code>D0</code> без <code>0x</code> программа не приняла, и это хорошо. Иначе она молча прочитала бы ячейку 0.
+</li></ul>
+<p>В самой ESP-IDF есть пример с похожими командами: <code>examples/peripherals/i2c/i2c_tools</code>.</p></div></details>
+<aside class="co co-task"><p class="co-t">Задание 5. Почините программу</p><p>В проекте <code>15.6_broken</code> три ошибки. Собирается он без единого замечания, но погоды не показывает. Найдите все три, глядя в журнал. Правильный вывод такой же, как у <code>15.6_bme280</code>: первая строка с показаниями появляется сразу, а после запятой не нули.</p>
+<p><strong>Подсказка.</strong> Идите по одной: исправили, собрали, посмотрели, что изменилось. Первая ошибка в адресе, вторая прячется в числе миллисекунд, третья в делении.</p></aside>
+<details class="answer"><summary>Ответ 5. Почините программу</summary><div><p>Готовый проект: <code>15.6_task5_fixed</code>.</p>
+<p><strong>Ошибка первая: адрес.</strong> В журнале только это:</p>
+<div class="code out"><div class="code-h"><span>Монитор: как было</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code>E (2618) bme280: bme280_init(54): адрес 0xEC молчит
+E (4618) bme280: bme280_init(54): адрес 0xEC молчит
+E (6618) bme280: bme280_init(54): адрес 0xEC молчит</code></pre></div>
+<p>0xEC – это 0x76, сдвинутый на один бит. В <code>main.c</code> стоит <code>#define ADDR_BME280 (0x76 &lt;&lt; 1)</code>, привычка от HAL. В ESP-IDF адрес пишут без сдвига: <code>0x76</code>.</p>
+<p><strong>Ошибка вторая: пауза.</strong> Адрес исправлен, и вот что видно теперь:</p>
+<div class="code out"><div class="code-h"><span>Монитор: после первой правки</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code>E (2535) bme280: bme280_read(74): датчик ничего не измерил
+I (4535) main: 24.00 °C, 45.0 %, 1006.0 гПа
+I (6535) main: 24.00 °C, 45.0 %, 1006.0 гПа</code></pre></div>
+<p>Первое измерение каждый раз пустое. В драйвере стоит <code>#define MEASURE_MS 9</code>, на вид с запасом: измерение длится 8 мс. Но тик FreeRTOS – 10 мс, а <code>pdMS_TO_TICKS(9)</code> отбрасывает дробь и даёт 0. Паузы нет совсем, программа читает ячейки раньше, чем датчик успел измерить. Дальше показания есть, но это результат прошлого измерения, двухсекундной давности. Нужно не меньше двух тиков: <code>20</code>.</p>
+<p><strong>Ошибка третья: деление.</strong> <code>24.00</code>, <code>45.0</code>, <code>1006.0</code> – после запятой всегда нули. В <code>print</code> написано <code>d-&gt;temp_c100 / 100</code>. Оба числа целые, и деление целое: 2449 / 100 = 24. Только потом результат превратили в <code>float</code>. Достаточно одной точки:</p>
+<div class="code"><div class="code-h"><span>Решения/<wbr/>15.6_<wbr/>task5_<wbr/>fixed/<wbr/>main/<wbr/>main.c: что изменилось</span><button class="copy" type="button">Копировать</button></div><pre style="--n:8" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">print</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">bme280_data_t</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">d</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">    </span><span class="y-kt">float</span><span class="y-w"> </span><span class="y-n">temp</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">d</span><span class="y-o">-&gt;</span><span class="y-n">temp_c100</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mf">100.0f</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">float</span><span class="y-w"> </span><span class="y-n">hum</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">d</span><span class="y-o">-&gt;</span><span class="y-n">hum_c100</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mf">100.0f</span><span class="y-p">;</span>
+<span class="y-w">    </span><span class="y-kt">float</span><span class="y-w"> </span><span class="y-n">press</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">d</span><span class="y-o">-&gt;</span><span class="y-n">press_pa</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mf">100.0f</span><span class="y-p">;</span>
+
+<span class="y-w">    </span><span class="y-n">ESP_LOGI</span><span class="y-p">(</span><span class="y-n">TAG</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-s">"%.2f °C, %.1f %%, %.1f гПа"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">temp</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">hum</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">press</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+<div class="code out"><div class="code-h"><span>Монитор: всё исправлено</span><button class="copy" type="button">Копировать</button></div><pre style="--n:4" tabindex="0"><code>I (2483) main: 24.51 °C, 45.0 %, 1006.6 гПа
+I (4503) main: 24.49 °C, 45.0 %, 1006.5 гПа
+I (6523) main: 24.50 °C, 45.0 %, 1006.5 гПа
+I (8543) main: 24.51 °C, 45.0 %, 1006.6 гПа</code></pre></div>
+<p>Компилятор не заметил ни одной из трёх: по правилам языка всё написано верно. Такие ошибки находят по журналу. Сначала смотрят, что именно не так, и только потом читают код.</p></div></details>
+<h2 id="chastye-oshibki"><span id="b-s19"></span>Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#chastye-oshibki">#</a></h2>
+<p class="tcap"><b>Таблица 15.6.7.</b> Признак и причина</p>
+<div class="tw"><table><thead><tr><th>Что видите</th><th>В чём дело</th></tr></thead><tbody><tr><td>Никто не ответил ни на один адрес</td><td>перепутаны SDA и SCL, нет питания или земли. Померьте 3,3 В прямо на модуле</td></tr><tr><td><code class="cl">ESP_<wbr>ERR_<wbr>TIMEOUT</code> при поиске</td><td>провод прижат к земле или нет резисторов</td></tr><tr><td><code class="cl">ESP_<wbr>ERR_<wbr>INVALID_<wbr>RESPONSE</code></td><td>адрес верный, но датчик не ответил: пропал контакт</td></tr><tr><td>Адрес 0xEC в журнале</td><td>адрес сдвинули по привычке от STM32</td></tr><tr><td><code class="cl">номер чипа 0x58</code></td><td>это BMP280, влажность он не меряет</td></tr><tr><td><code class="cl">номер чипа 0x00</code> или <code class="cw">0xFF</code> по SPI</td><td>нет контакта на MISO, перепутаны MISO и MOSI или не тот вывод CS</td></tr><tr><td>Датчик перестал отвечать по I2C после опытов с SPI</td><td>он остался в режиме SPI. Снимите питание с модуля</td></tr><tr><td>Температура на 1–3 °C выше настоящей</td><td>модуль греется от платы. Отнесите его на проводах подальше</td></tr><tr><td><code class="cl">undefined reference</code> к функциям драйвера</td><td>забыли <code class="cw">bme280</code> в <code class="cl">PRIV_<wbr>REQUIRES</code> файла <code class="cl">main/<wbr>CMake<wbr>Lists<wbr>.txt</code></td></tr></tbody></table></div>
+<h2 id="proverte-sebya"><span id="b-s20"></span>Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#proverte-sebya">#</a></h2>
+<aside class="co co-check"><p class="co-t">Проверьте себя. Вопросы</p><ol><li>
+На шине I2C висят два модуля BME280. Оба отвечают на 0x76. Что сделать?
+</li><li>
+Перекличка сразу остановилась с <code>ESP_ERR_TIMEOUT</code>. Искать датчик или провода?
+</li><li>
+Вам нужно прочитать по SPI шесть байт. Что записать в <code>.length</code>?
+</li><li>
+Функция чтения по SPI вернула <code>ESP_OK</code>. Значит ли это, что датчик подключён?
+</li><li>
+Объясните, почему поправки читают из каждого датчика, а не записывают один раз в программу.
+</li></ol></aside>
+<details class="answer"><summary>Ответы</summary><div><ol><li>
+У одного из модулей соединить SDO с 3,3 В: его адрес станет 0x77. Если вывода SDO нет, можно взять второй блок I2C на других ножках.
+</li><li>
+Провода. Тишина на каждом адресе дала бы <code>ESP_ERR_NOT_FOUND</code>, а здесь не работает сама шина: линия прижата к земле или её никто не тянет вверх.
+</li><li>
+48. Длину считают в битах.
+</li><li>
+Нет. Подтверждения в SPI нет, и обмен с пустотой тоже заканчивается успешно. Проверяют содержимое, у BME280 – номер чипа.
+</li><li>
+Поправки у каждого экземпляра свои, их записали на заводе после проверки именно этого датчика. С чужими температура уйдёт на несколько градусов.
+</li></ol></div></details>
+<h2 id="chto-zapomnit"><span id="b-s21"></span>Что запомнить<a aria-label="Ссылка на раздел" class="hl" href="#chto-zapomnit">#</a></h2>
+<ul><li>
+Шина – это провода, устройство – адрес и скорость на них. Сначала создают шину, потом добавляют устройства.
+</li><li>
+Адрес в ESP-IDF пишут без сдвига: 0x76, а не 0xEC.
+</li><li>
+<code>i2c_master_transmit_receive</code> посылает номер ячейки и сразу читает ответ.
+</li><li>
+В SPI нет подтверждения. Датчик узнают по номеру чипа, а длину обмена пишут в битах.
+</li><li>
+Драйвер живёт отдельной папкой в <code>components</code>, и его можно взять в другой проект.
+</li></ul>
+<aside class="co co-note"><p class="co-t">К сведению. Остановка</p><p>Работает: датчик по I2C и по SPI, свой драйвер отдельным компонентом. Сохраните проект в git: <code>git add .</code>, затем <code>git commit -m "Драйвер BME280"</code>. Папка <code>components/bme280</code> из <code>15.6_bme280</code> понадобится в уроках <a href="../m15/7.html">15.7</a>, 15.9 <small class="soon-m">готовится</small> и дальше.</p>
+<p>В следующий раз начните с урока <a href="../m15/7.html">15.7</a>: там измерять будет одна задача, а печатать другая, и они окажутся на разных ядрах.</p></aside>
+<h2 id="spravochnik-funkcii-i-kody-oshibok"><span id="b-s22"></span>Справочник: функции и коды ошибок<a aria-label="Ссылка на раздел" class="hl" href="#spravochnik-funkcii-i-kody-oshibok">#</a></h2>
+<p>При первом чтении пропустите. Сюда возвращаются, когда пишут свой драйвер.</p>
+<p class="tcap"><b>Таблица 15.6.8.</b> I2C, <code>driver/i2c_master.h</code></p>
+<div class="tw"><table><thead><tr><th>Функция</th><th>Что делает</th></tr></thead><tbody><tr><td><code class="cl">i2c_<wbr>new_<wbr>master_<wbr>bus</code></td><td>создать шину</td></tr><tr><td><code class="cl">i2c_<wbr>master_<wbr>probe</code></td><td>проверить, отвечает ли адрес</td></tr><tr><td><code class="cl">i2c_<wbr>master_<wbr>bus_<wbr>add_<wbr>device</code></td><td>добавить устройство</td></tr><tr><td><code class="cl">i2c_<wbr>master_<wbr>transmit</code></td><td>записать байты</td></tr><tr><td><code class="cl">i2c_<wbr>master_<wbr>receive</code></td><td>прочитать байты</td></tr><tr><td><code class="cl">i2c_<wbr>master_<wbr>transmit_<wbr>receive</code></td><td>записать и сразу прочитать</td></tr><tr><td><code class="cl">i2c_<wbr>master_<wbr>bus_<wbr>reset</code></td><td>освободить зависшую шину</td></tr><tr><td><code class="cl">i2c_<wbr>master_<wbr>bus_<wbr>rm_<wbr>device</code></td><td>убрать устройство</td></tr><tr><td><code class="cl">i2c_<wbr>del_<wbr>master_<wbr>bus</code></td><td>убрать шину, когда все устройства сняты</td></tr></tbody></table></div>
+<p class="tcap"><b>Таблица 15.6.9.</b> SPI, <code>driver/spi_master.h</code></p>
+<div class="tw"><table><thead><tr><th>Функция</th><th>Что делает</th></tr></thead><tbody><tr><td><code class="cl">spi_<wbr>bus_<wbr>initialize</code></td><td>создать шину</td></tr><tr><td><code class="cl">spi_<wbr>bus_<wbr>add_<wbr>device</code></td><td>добавить устройство со своим CS</td></tr><tr><td><code class="cl">spi_<wbr>device_<wbr>polling_<wbr>transmit</code></td><td>короткий обмен, задача ждёт не засыпая</td></tr><tr><td><code class="cl">spi_<wbr>device_<wbr>transmit</code></td><td>длинный обмен, другие задачи работают</td></tr><tr><td><code class="cl">spi_<wbr>device_<wbr>get_<wbr>actual_<wbr>freq</code></td><td>какая скорость вышла на самом деле</td></tr><tr><td><code class="cl">spi_<wbr>bus_<wbr>remove_<wbr>device</code></td><td>убрать устройство</td></tr></tbody></table></div>
+<p class="tcap"><b>Таблица 15.6.10.</b> Коды ошибок I2C</p>
+<div class="tw"><table><thead><tr><th>Код</th><th>Когда приходит</th></tr></thead><tbody><tr><td><code class="cl">ESP_<wbr>ERR_<wbr>NOT_<wbr>FOUND</code></td><td><code class="cl">i2c_<wbr>master_<wbr>probe</code>: на адрес никто не ответил</td></tr><tr><td><code class="cl">ESP_<wbr>ERR_<wbr>INVALID_<wbr>RESPONSE</code></td><td>при записи или чтении устройство не подтвердило приём</td></tr><tr><td><code class="cl">ESP_<wbr>ERR_<wbr>TIMEOUT</code></td><td>шина занята или не работает</td></tr><tr><td><code class="cl">ESP_<wbr>ERR_<wbr>INVALID_<wbr>ARG</code></td><td>неверные настройки: нет такого вывода, нулевая скорость, пустой буфер</td></tr></tbody></table></div>
+<p>В старых примерах из интернета встретится <code>#include "driver/i2c.h"</code> и функция <code>i2c_driver_install</code>. Это прежний драйвер. В ESP-IDF 6 он ещё собирается, но с большим предупреждением, а в версии 7 его уберут. Для новых программ берите <code>driver/i2c_master.h</code>.</p>
+<aside aria-label="Дополнительно: видео по теме урока" class="yt"><p class="yt-h">Дополнительно: видео по теме урока. Если ролик на английском, включите в плеере субтитры, а в их настройках перевод на русский</p><ul><li><a href="https://www.youtube.com/watch?v=amz5Foka0_I&amp;t=628s" rel="noopener noreferrer" target="_blank" title="YouTube: Программирование МК ESP32. Урок 6. I2C. Подключаем внешний EEPROM">I2C на ESP32: запись и чтение</a><small>10:28–⁠32:04, 22 минуты, на русском, канал narod stream</small><p>На микросхеме памяти. В ролике ESP-IDF 2022 года и среда Espressif IDE. Названия функций могли измениться, сверяйте с уроком.</p></li><li><a href="https://www.youtube.com/watch?v=9yHoBs9YuC8&amp;t=33s" rel="noopener noreferrer" target="_blank" title="YouTube: Программирование МК ESP32. Урок 8. SPI. Драйвер индикатора MAX7219">Как устроен SPI в ESP32</a><small>0:33–⁠5:59, 5 минут, на русском, канал narod stream</small><p>В ролике ESP-IDF 2022 года и среда Espressif IDE. Названия функций могли измениться, сверяйте с уроком.</p></li><li><a href="https://www.youtube.com/watch?v=U2M2ds6dwVg&amp;t=864s" rel="noopener noreferrer" target="_blank" title="YouTube: Программирование МК ESP32. Урок 9. SPI. FLASH память W25Q. Получение информации из микросхемы">SPI: настройка шины и чтение номера чипа</a><small>14:24–⁠28:05, 14 минут, на русском, канал narod stream</small><p>На памяти W25Q. В ролике ESP-IDF 2022 года и среда Espressif IDE. Названия функций могли измениться, сверяйте с уроком.</p></li></ul><details><summary>Ещё 3 ролика</summary><ul><li><a href="https://www.youtube.com/watch?v=_LV7umOOHIw&amp;t=100s" rel="noopener noreferrer" target="_blank" title="YouTube: КУБИКИ КОДА НА ESP32">Готовые компоненты: где искать и как поставить</a><small>1:40–⁠6:50, 5 минут, на русском, канал Kirill Ivanychev</small></li><li><a href="https://www.youtube.com/watch?v=FDscfXLesjQ&amp;t=252s" rel="noopener noreferrer" target="_blank" title="YouTube: ESP32 - I2C with ESP-IDF Tutorial">I2C на ESP-IDF: справочник и программа</a><small>4:12–⁠15:33, 11 минут, на английском, канал Shawn Hymel</small><p>На примере датчика температуры TMP102.</p></li><li><a href="https://www.youtube.com/watch?v=FDscfXLesjQ&amp;t=1147s" rel="noopener noreferrer" target="_blank" title="YouTube: ESP32 - I2C with ESP-IDF Tutorial">Датчик без датчика: эмулятор</a><small>19:07–⁠24:37, 6 минут, на английском, канал Shawn Hymel</small><p>QEMU отвечает вместо микросхемы.</p></li></ul></details></aside><h2 id="istochniki"><span id="b-s23"></span>Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
+<ul><li>
+<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/i2c.html" rel="noopener noreferrer" target="_blank">ESP-IDF: I2C</a> и <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/spi_master.html" rel="noopener noreferrer" target="_blank">SPI Master</a>
+</li><li>
+<a href="https://components.espressif.com" rel="noopener noreferrer" target="_blank">ESP Component Registry</a> и библиотека <a href="https://components.espressif.com/components/esp-idf-lib/bmp280" rel="noopener noreferrer" target="_blank">esp-idf-lib/bmp280</a>
+</li><li>
+Bosch Sensortec, BST-BME280-DS002: ячейки – раздел 5, формулы – 4.2.3 и 8.1, SPI – 6.3
+</li><li>
+Уроки <a href="../m03/7.html">3.7</a> и <a href="../m03/8.html">3.8</a> <a href="../m03/index.html">модуля 03</a>: I2C и SPI с самого начала, на STM32. <a href="../m08/4.html">Урок 4 модуля 08</a>: как драйвер BME280 пишут по документации
+</li></ul><span hidden data-own="15.6-a 15.6-b 15.6-c"></span>
+<footer class="lf"><button type="button" class="done" data-done="m15/6.html">Отметить пройденным</button>
+<p></p></footer>
+<nav class="nb" aria-label="Соседние уроки"><a class="prev" href="../m15/5.html"><small>Назад</small>Измеряем напряжение и управляем яркостью: АЦП и ШИМ</a><a class="next" href="../m15/7.html"><small>Дальше</small>FreeRTOS на двух ядрах</a></nav>
+</article></main>
+<aside class="toc" aria-label="Содержание урока"><p>В этом уроке</p><ol><li class="l1"><a href="#problema-tri-chisla-a-provod-odin">Проблема: три числа, а провод один</a></li><li class="l1"><a href="#reshenie-obschie-provoda-i-voprosy-po-adresu">Решение: общие провода и вопросы по адресу</a></li><li class="l1"><a href="#zapustite-gotovuyu-programmu">Запустите готовую программу</a></li><li class="l1"><a href="#chast-1-kto-est-na-shine">Часть 1. Кто есть на шине</a></li><li class="l2"><a href="#primer-1-pereklichka">Пример 1. Перекличка</a></li><li class="l2"><a href="#kak-ustroena-shina">Как устроена шина</a></li><li class="l2"><a href="#razbor-shina">Разбор: шина</a></li><li class="l2"><a href="#primer-2-nomer-chipa">Пример 2. Номер чипа</a></li><li class="l1"><a href="#chast-2-svoy-drayver">Часть 2. Свой драйвер</a></li><li class="l2"><a href="#primer-3-temperatura-po-shagam">Пример 3. Температура по шагам</a></li><li class="l2"><a href="#primer-4-drayver-otdelnoy-papkoy">Пример 4. Драйвер отдельной папкой</a></li><li class="l2"><a href="#primer-5-gotovaya-biblioteka">Пример 5. Готовая библиотека</a></li><li class="l1"><a href="#chast-3-tot-zhe-datchik-po-spi">Часть 3. Тот же датчик по SPI</a></li><li class="l2"><a href="#chem-spi-otlichaetsya">Чем SPI отличается</a></li><li class="l2"><a href="#podklyuchenie">Подключение</a></li><li class="l2"><a href="#primer-6-novyy-obmen-prezhniy-raschet">Пример 6. Новый обмен, прежний расчёт</a></li><li class="l2"><a href="#chto-vybrat">Что выбрать</a></li><li class="l1"><a href="#uprazhneniya">Упражнения</a></li><li class="l1"><a href="#chastye-oshibki">Частые ошибки</a></li><li class="l1"><a href="#proverte-sebya">Проверьте себя</a></li><li class="l1"><a href="#chto-zapomnit">Что запомнить</a></li><li class="l1"><a href="#spravochnik-funkcii-i-kody-oshibok">Справочник: функции и коды ошибок</a></li><li class="l1"><a href="#istochniki">Источники</a></li></ol></aside>
+</div>
+<dialog class="sd" aria-label="Поиск">
+<div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Например: дребезг кнопки, git reset, HAL_UART" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
+<div class="sd-r" aria-live="polite"></div>
+</dialog>
+<script src="../assets/site.js?a2c6616e"></script>
+<script src="../assets/recall.js?a2c6616e"></script>
+<script src="../assets/nav.js?a2c6616e"></script>
+</body>
+</html>
