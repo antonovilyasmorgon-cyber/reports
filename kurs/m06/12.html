@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff">
 <title>6.12 STM32CubeProgrammer: читать, записывать и проверять память чипа · KURS</title><meta name="description" content="Вы сохраните прошивку с платы в файл, найдёте отличие двух прошивок, сотрёте чип и вернёте всё назад. Зажжёте светодиод в пустом чипе, без единой строки программы.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="6.12 STM32CubeProgrammer: читать, записывать и проверять память чипа"><meta property="og:description" content="Вы сохраните прошивку с платы в файл, найдёте отличие двух прошивок, сотрёте чип и вернёте всё назад. Зажжёте светодиод в пустом чипе, без единой строки программы."><meta property="og:url" content="https://antiplagiat.com.by/kurs/m06/12.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg?ca9dec33" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?ca9dec33">
-<link rel="stylesheet" href="../assets/nav.css?ca9dec33">
-<link rel="stylesheet" href="../assets/web.css?ca9dec33">
+<link rel="icon" href="../assets/icon.svg?785f2948" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?785f2948">
+<link rel="stylesheet" href="../assets/nav.css?785f2948">
+<link rel="stylesheet" href="../assets/web.css?785f2948">
 <link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()</script>
 </head>
 <body class="lesson" data-root="../" data-title="6.12 STM32CubeProgrammer: читать, записывать и проверять память чипа">
 <a class="skip" href="#main">К содержанию</a>
@@ -49,7 +50,7 @@
 <p>CubeProgrammer спрашивает не «какой файл», а «какой адрес». Поэтому сначала карта.</p>
 <figure><img alt="Рис. 1. Память STM32F446RE глазами программатора. Схема автора курса по RM0390, с. 62–65 и 1309–1310." decoding="async" height="752" loading="lazy" src="../img/e01d7ba1e78f16.webp" style="max-width:min(100%,672px)" width="1696"/><figcaption><b>Рис. 1.</b> Память STM32F446RE глазами программатора. Схема автора курса по RM0390, с. 62–⁠65 и 1309–⁠1310.</figcaption></figure>
 <p>На других платах адреса такие:</p>
-<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Flash, начало</td><td><code class="cw">0x08000000</code></td><td><code class="cw">0x08000000</code></td><td><code class="cw">0x08000000</code></td></tr><tr><td>Размер Flash</td><td>512 КБ, <code class="cw">0x80000</code></td><td>128 КБ, <code class="cw">0x20000</code></td><td>2 МБ, <code class="cw">0x200000</code></td></tr><tr><td>Стирается кусками</td><td>8 секторов: 16, 64 и 128 КБ</td><td>64 страницы по 2 КБ</td><td>16 секторов по 128 КБ</td></tr><tr><td>RAM, начало</td><td><code class="cw">0x20000000</code></td><td><code class="cw">0x20000000</code></td><td><code class="cw">0x20000000</code> и <code class="cw">0x24000000</code></td></tr><tr><td>Номер чипа, 12 байт</td><td><code class="cw">0x1FFF7A10</code></td><td><code class="cw">0x1FFF7590</code></td><td><code class="cw">0x1FF1E800</code></td></tr><tr><td>Размер Flash в КБ, 2 байта</td><td><code class="cw">0x1FFF7A22</code></td><td><code class="cw">0x1FFF75E0</code></td><td><code class="cw">0x1FF1E880</code></td></tr><tr><td>Device ID</td><td><code class="cw">0x421</code></td><td><code class="cw">0x460</code></td><td><code class="cw">0x450</code></td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><td></td><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Flash, начало</td><td><code class="cw">0x08000000</code></td><td><code class="cw">0x08000000</code></td><td><code class="cw">0x08000000</code></td></tr><tr><td>Размер Flash</td><td>512 КБ, <code class="cw">0x80000</code></td><td>128 КБ, <code class="cw">0x20000</code></td><td>2 МБ, <code class="cw">0x200000</code></td></tr><tr><td>Стирается кусками</td><td>8 секторов: 16, 64 и 128 КБ</td><td>64 страницы по 2 КБ</td><td>16 секторов по 128 КБ</td></tr><tr><td>RAM, начало</td><td><code class="cw">0x20000000</code></td><td><code class="cw">0x20000000</code></td><td><code class="cw">0x20000000</code> и <code class="cw">0x24000000</code></td></tr><tr><td>Номер чипа, 12 байт</td><td><code class="cw">0x1FFF7A10</code></td><td><code class="cw">0x1FFF7590</code></td><td><code class="cw">0x1FF1E800</code></td></tr><tr><td>Размер Flash в КБ, 2 байта</td><td><code class="cw">0x1FFF7A22</code></td><td><code class="cw">0x1FFF75E0</code></td><td><code class="cw">0x1FF1E880</code></td></tr><tr><td>Device ID</td><td><code class="cw">0x421</code></td><td><code class="cw">0x460</code></td><td><code class="cw">0x450</code></td></tr></tbody></table></div>
 <p><strong>Три правила, которые нужны во всём уроке:</strong></p>
 <ol><li>
 <strong>Стёртый байт Flash это </strong><code><strong>FF</strong></code><strong>.</strong> Видите подряд <code>FFFFFFFF</code>, значит, там пусто.
@@ -353,7 +354,7 @@ pause</code></pre></div>
 </li><li>
 Дальше всё как обычно: читать, стирать, писать.
 </li></ol>
-<div class="tw tcs" style='--h2:"F446RE: ";--h3:"G071RB: ";--h4:"H743ZI2: "'><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Как запустить</td><td>BOOT0 соединить с 3,3 В и нажать RESET. На NUCLEO-F446RE это перемычка на контакты 7 и 5 разъёма CN7</td><td>Стереть Flash целиком и выключить питание: пустой чип сам уходит в загрузчик</td><td>То же самое. На NUCLEO-H743ZI2 это перемычка на контакты 5 и 7 разъёма CN11</td></tr><tr><td>UART загрузчика</td><td>USART1: PA9, PA10. USART3: PB10, PB11 или PC10, PC11</td><td>USART1: PA9, PA10. USART2: <strong>PA2, PA3</strong>. USART3: PC10, PC11</td><td>USART1: PA9, PA10. USART2: PA2, PA3. USART3: PB10, PB11</td></tr><tr><td>Хватит ли кабеля USB платы</td><td>Нет: он подключён к USART2, а загрузчик его не слушает. Нужен переходник</td><td><strong>Да:</strong> USB платы идёт как раз на PA2 и PA3</td><td>Нет: он идёт на PD8 и PD9</td></tr></tbody></table></div>
+<div class="tw tcs" style='--h2:"F446RE: ";--h3:"G071RB: ";--h4:"H743ZI2: "'><table><thead><tr><td></td><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Как запустить</td><td>BOOT0 соединить с 3,3 В и нажать RESET. На NUCLEO-F446RE это перемычка на контакты 7 и 5 разъёма CN7</td><td>Стереть Flash целиком и выключить питание: пустой чип сам уходит в загрузчик</td><td>То же самое. На NUCLEO-H743ZI2 это перемычка на контакты 5 и 7 разъёма CN11</td></tr><tr><td>UART загрузчика</td><td>USART1: PA9, PA10. USART3: PB10, PB11 или PC10, PC11</td><td>USART1: PA9, PA10. USART2: <strong>PA2, PA3</strong>. USART3: PC10, PC11</td><td>USART1: PA9, PA10. USART2: PA2, PA3. USART3: PB10, PB11</td></tr><tr><td>Хватит ли кабеля USB платы</td><td>Нет: он подключён к USART2, а загрузчик его не слушает. Нужен переходник</td><td><strong>Да:</strong> USB платы идёт как раз на PA2 и PA3</td><td>Нет: он идёт на PD8 и PD9</td></tr></tbody></table></div>
 <p>Попробовать без переходника можно на NUCLEO-G071RB. Сотрите чип, выдерните и вставьте USB, выберите <strong>UART</strong> и порт COM платы. После записи снова выдерните USB: чип проверяет, пуст ли он, только при включении питания, кнопки RESET мало (<a href="https://www.st.com/resource/en/reference_manual/rm0444-stm32g0x1-advanced-armbased-32bit-mcus-stmicroelectronics.pdf#page=69" rel="noopener noreferrer" target="_blank">RM0444, с. 69</a>).</p>
 <p>Прошивка по UART разобрана в уроке 10.18 <small class="soon-m">готовится</small>, а свой загрузчик в уроке <a href="../m06/9.html">6.9</a>.</p>
 <aside aria-label="Дополнительно: видео к разделу «15. Если ST-LINK нет: загрузчик внутри чипа #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=mXgutdNEEo0" rel="noopener noreferrer" target="_blank" title="YouTube: DIY. Программируем STM32 без программатора через UART и DFU (USB)">Прошить STM32 без программатора</a><small>весь ролик, 24 минуты, на русском, канал NR.electronics</small><p>UART и DFU по USB.</p></li><li><a href="https://www.youtube.com/watch?v=FuuPoJVqfGk" rel="noopener noreferrer" target="_blank" title="YouTube: STM32 Использование встроенного загрузчика. Автономный программатор. Обновление прошивки.">Встроенный загрузчик: зачем и как работает</a><small>0:00–⁠8:44, 9 минут, на русском, канал Vladimir Medintsev</small></li></ul></aside><h2 id="16-ne-rabotaet">16. Не работает<a aria-label="Ссылка на раздел" class="hl" href="#16-ne-rabotaet">#</a></h2>
@@ -416,18 +417,18 @@ pause</code></pre></div>
 </li></ul>
 <details class="answer"><summary>Ответ к заданию 3</summary><div><div class="code term"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:8" tabindex="0"><code><span class="tl"><span class="y-nb">cd</span><span class="y-w"> </span>/d<span class="y-w"> </span><span class="y-s2">"C:\Program Files\<wbr/>STMicroelectronics\<wbr/>STM32Cube\<wbr/>STM32CubeProgrammer\<wbr/>bin"</span>
 </span><span class="tl">
-</span><span class="tl">STM32_Programmer_CLI<span class="y-w"> </span><span class="cw">-c</span><span class="y-w"> </span><span class="y-nv">port</span><span class="y-o">=</span>SWD<span class="y-w"> </span><span class="cw">-r</span><span class="y-w"> </span>0x08000000<span class="y-w"> </span>0x80000<span class="y-w"> </span>D:<span class="y-se">\S</span>TM32<span class="y-se">\b</span>ackup.bin
+</span><span class="tl">STM32_Programmer_CLI<span class="y-w"> </span><span class="cw">-c</span><span class="y-w"> </span><span class="y-nv">port</span><span class="y-o">=</span>SWD<span class="y-w"> </span><span class="cw">-r</span><span class="y-w"> </span>0x08000000<span class="y-w"> </span>0x80000<span class="y-w"> </span>D:\STM32\backup.bin
 </span><span class="tl">STM32_Programmer_CLI<span class="y-w"> </span><span class="cw">-c</span><span class="y-w"> </span><span class="y-nv">port</span><span class="y-o">=</span>SWD<span class="y-w"> </span><span class="cw">-e</span><span class="y-w"> </span>all
 </span><span class="tl">STM32_Programmer_CLI<span class="y-w"> </span><span class="cw">-c</span><span class="y-w"> </span><span class="y-nv">port</span><span class="y-o">=</span>SWD<span class="y-w"> </span><span class="cw">-blankcheck</span>
-</span><span class="tl">STM32_Programmer_CLI<span class="y-w"> </span><span class="cw">-c</span><span class="y-w"> </span><span class="y-nv">port</span><span class="y-o">=</span>SWD<span class="y-w"> </span><span class="cw">-w</span><span class="y-w"> </span>D:<span class="y-se">\S</span>TM32<span class="y-se">\b</span>ackup.bin<span class="y-w"> </span>0x08000000<span class="y-w"> </span><span class="cw">-v</span><span class="y-w"> </span><span class="cw">-rst</span>
-</span><span class="tl">STM32_Programmer_CLI<span class="y-w"> </span><span class="cw">-c</span><span class="y-w"> </span><span class="y-nv">port</span><span class="y-o">=</span>SWD<span class="y-w"> </span><span class="cw">-r</span><span class="y-w"> </span>0x08000000<span class="y-w"> </span>0x80000<span class="y-w"> </span>D:<span class="y-se">\S</span>TM32<span class="y-se">\a</span>fter.bin
-</span><span class="tl"><span class="y-nb">fc</span><span class="y-w"> </span>/b<span class="y-w"> </span>D:<span class="y-se">\S</span>TM32<span class="y-se">\b</span>ackup.bin<span class="y-w"> </span>D:<span class="y-se">\S</span>TM32<span class="y-se">\a</span>fter.bin</span></code></pre></div>
+</span><span class="tl">STM32_Programmer_CLI<span class="y-w"> </span><span class="cw">-c</span><span class="y-w"> </span><span class="y-nv">port</span><span class="y-o">=</span>SWD<span class="y-w"> </span><span class="cw">-w</span><span class="y-w"> </span>D:\STM32\backup.bin<span class="y-w"> </span>0x08000000<span class="y-w"> </span><span class="cw">-v</span><span class="y-w"> </span><span class="cw">-rst</span>
+</span><span class="tl">STM32_Programmer_CLI<span class="y-w"> </span><span class="cw">-c</span><span class="y-w"> </span><span class="y-nv">port</span><span class="y-o">=</span>SWD<span class="y-w"> </span><span class="cw">-r</span><span class="y-w"> </span>0x08000000<span class="y-w"> </span>0x80000<span class="y-w"> </span>D:\STM32\after.bin
+</span><span class="tl"><span class="y-nb">fc</span><span class="y-w"> </span>/b<span class="y-w"> </span>D:\STM32\backup.bin<span class="y-w"> </span>D:\STM32\after.bin</span></code></pre></div>
 <ol><li>
 Первая команда создаёт файл ровно на 524 288 байт. <strong>Проверьте размер, прежде чем идти дальше.</strong> Нет файла или размер другой: остановитесь, стирать рано.
 </li><li>
 После <code class="cw">-e all</code> светодиод гаснет или замирает.
 </li><li>
-<code>-blankcheck</code> сообщает, что память пуста.
+<code><span class="cw">-blankcheck</span></code> сообщает, что память пуста.
 </li><li>
 После записи в выводе есть <code>Download verified successfully</code>, LD2 мигает.
 </li><li>
@@ -556,8 +557,8 @@ ST, RM0390 Rev 9: карта памяти и запуск, стр. 61–⁠63;
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Что найти?" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?ca9dec33"></script>
-<script src="../assets/recall.js?ca9dec33"></script>
-<script src="../assets/nav.js?ca9dec33"></script>
+<script src="../assets/site.js?785f2948"></script>
+<script src="../assets/recall.js?785f2948"></script>
+<script src="../assets/nav.js?785f2948"></script>
 </body>
 </html>

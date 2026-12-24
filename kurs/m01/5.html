@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff">
 <title>1.5 Язык C, часть 2: массивы, указатели, структуры, биты, volatile · KURS</title><meta name="description" content="Вы сами прочитаете функции HAL и разложите программу по файлам. На плате светодиод показывает узоры из массива, а кнопка их переключает">
 <meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="1.5 Язык C, часть 2: массивы, указатели, структуры, биты, volatile"><meta property="og:description" content="Вы сами прочитаете функции HAL и разложите программу по файлам. На плате светодиод показывает узоры из массива, а кнопка их переключает"><meta property="og:url" content="https://antiplagiat.com.by/kurs/m01/5.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg?ca9dec33" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?ca9dec33">
-<link rel="stylesheet" href="../assets/nav.css?ca9dec33">
-<link rel="stylesheet" href="../assets/web.css?ca9dec33">
+<link rel="icon" href="../assets/icon.svg?785f2948" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?785f2948">
+<link rel="stylesheet" href="../assets/nav.css?785f2948">
+<link rel="stylesheet" href="../assets/web.css?785f2948">
 <link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/live/live.css?ca9dec33"><script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+<link rel="stylesheet" href="../assets/live/live.css?785f2948"><script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()</script>
 </head>
 <body class="lesson" data-root="../" data-title="1.5 Язык C, часть 2: массивы, указатели, структуры, биты, volatile">
 <a class="skip" href="#main">К содержанию</a>
@@ -201,7 +202,7 @@ heartbeat: горит 50 мс, не горит 950 мс</code></pre></div>
 <p class="tcap"><b>Таблица 1.5.2.</b> Действия с битом n</p>
 <div class="tw"><table><thead><tr><th>Запись</th><th>Что делает</th></tr></thead><tbody><tr><td><code class="c-l">x |= (1U &lt;&lt; n);</code></td><td>Ставит 1. Знак <code>|</code> читается «или»: единица, если она есть хотя бы в одном из двух чисел</td></tr><tr><td><code class="c-l">x &amp;= ~(1U &lt;&lt; n);</code></td><td>Ставит 0. <code>~</code> переворачивает маску, а <code class="cw">&amp;</code> читается «и»: единица, если она есть в обоих числах</td></tr><tr><td><code class="c-l">x ^= (1U &lt;&lt; n);</code></td><td>Переворачивает бит. <code>^</code> даёт единицу там, где биты разные</td></tr><tr><td><code class="c-l">if (x &amp; (1U &lt;&lt; n))</code></td><td>Проверяет бит. От числа остаётся он один, и если он 1, ответ «да»</td></tr></tbody></table></div>
 <p>Одиночные <code>&amp;</code> и <code>|</code> считают каждый бит отдельно, двойные <code>&amp;&amp;</code> и <code>||</code> из урока <a href="../m01/3.html">1.3</a> отвечают на вопрос целиком. А <code>&amp;</code> перед именем, когда слева ничего нет, берёт адрес.</p>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Потерянные скобки</p><p><code>if (x &amp; 0x20 != 0)</code> выглядит верно. Но сравнение в C выполняется раньше, чем <code>&amp;</code>. Выйдет <code class="cw">x &amp; (0x20 != 0)</code>, то есть <code class="cw">x &amp; 1</code>. Пишите <code>if ((x &amp; 0x20) != 0)</code>. Компилятор с ключом <code>-Wall</code> подскажет: <code>suggest parentheses around comparison in operand of '&amp;'</code>.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Потерянные скобки</p><p><code>if (x &amp; 0x20 != 0)</code> выглядит верно. Но сравнение в C выполняется раньше, чем <code>&amp;</code>. Выйдет <code class="cw">x &amp; (0x20 != 0)</code>, то есть <code class="cw">x &amp; 1</code>. Пишите <code>if ((x &amp; 0x20) != 0)</code>. Компилятор с ключом <code><span class="cw">-Wall</span></code> подскажет: <code>suggest parentheses around comparison in operand of '&amp;'</code>.</p></aside>
 <p>Соберём всё в программу. В конце она работает с настоящим регистром. В <code>MODER</code> на каждую ножку отведено два бита: 00 – вход, 01 – выход. У PA5 это биты 11 и 10. Сначала оба стирают маской <code class="cw">3U &lt;&lt; 10</code>, ведь 3 в двоичной записи <code>11</code>. Потом ставят новое значение. Без стирания старые единицы остались бы на месте, и режим вышел бы другим.</p>
 <div class="code"><div class="code-h"><span>05_<wbr/>bits.c</span><button class="copy" type="button">Копировать</button></div><pre style="--n:33" tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;stdio.h&gt;</span>
 <span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;stdint.h&gt;</span>
@@ -322,7 +323,7 @@ MODER = 0xA8000400</code></pre></div>
 <span class="y-w">  </span><span class="y-p">{</span>
 <span class="y-w">  </span><span class="y-p">}</span>
 <span class="y-p">}</span></code></pre></div>
-<p>Соберём функцию для STM32 с ключом <code>-O2</code>. Он просит компилятор ускорить программу, это называется оптимизацией. Машинный код показала <code>arm-none-eabi-objdump</code>, как в уроке <a href="../m01/2.html">1.2</a>:</p>
+<p>Соберём функцию для STM32 с ключом <code><span class="cw">-O2</span></code>. Он просит компилятор ускорить программу, это называется оптимизацией. Машинный код показала <code>arm-none-eabi-objdump</code>, как в уроке <a href="../m01/2.html">1.2</a>:</p>
 <div class="code"><div class="code-h"><span>Как написано выше, без volatile</span><button class="copy" type="button">Копировать</button></div><pre style="--n:5" tabindex="0"><code>0:  4b02   ldr    r3, [pc, #8]    взять адрес tick_flag
 2:  781b   ldrb   r3, [r3, #0]    прочитать флаг
 4:  b903   cbnz   r3, 8           не ноль: уйти на 8
@@ -335,7 +336,7 @@ MODER = 0xA8000400</code></pre></div>
 8:  4770   bx     lr              вернуться из функции</code></pre></div>
 <p>Смотрите на строку 6. Без <code>volatile</code> флаг прочитан один раз, дальше процессор вечно прыгает на месте. Компилятор рассуждал так: в цикле <code>tick_flag</code> никто не меняет, зачем читать её снова? О прерывании он не знает. Слово <code>volatile</code> предупреждает его: ячейка меняется без тебя, при каждом обращении читай её заново.</p>
 <p class="tcap"><b>Таблица 1.5.4.</b> Та же функция в прошивке, симулятор F446RE</p>
-<div class="tw tcs" style='--h2:"Debug, без оптимизации -O0: ";--h3:"Release, оптимизация -Os: "'><table><thead><tr><th></th><th>Debug, без оптимизации <code class="cw">-O0</code></th><th>Release, оптимизация <code class="cw">-Os</code></th></tr></thead><tbody><tr><td><code class="c-l">uint8_<wbr>t tick_<wbr>flag;</code></td><td>Дождалась через 2 с</td><td>Зависла, хотя в памяти уже 1</td></tr><tr><td><code class="c-l">volatile uint8_<wbr>t tick_<wbr>flag;</code></td><td>Дождалась через 2 с</td><td>Дождалась через 2 с</td></tr></tbody></table></div>
+<div class="tw tcs" style='--h2:"Debug, без оптимизации -O0: ";--h3:"Release, оптимизация -Os: "'><table><thead><tr><td></td><th>Debug, без оптимизации <code class="cw">-O0</code></th><th>Release, оптимизация <code class="cw">-Os</code></th></tr></thead><tbody><tr><td><code class="c-l">uint8_<wbr>t tick_<wbr>flag;</code></td><td>Дождалась через 2 с</td><td>Зависла, хотя в памяти уже 1</td></tr><tr><td><code class="c-l">volatile uint8_<wbr>t tick_<wbr>flag;</code></td><td>Дождалась через 2 с</td><td>Дождалась через 2 с</td></tr></tbody></table></div>
 <p>Debug и Release: так называются две готовые настройки сборки в CubeIDE. Сначала включена Debug, и ошибка в ней не видна. Она вылезет, когда вы переключитесь на Release.</p>
 <aside class="co co-tip"><p class="co-t">Совет. Посмотрите на это сами</p><p>В папке <a class="fl" href="../files/kurs-1.5.zip" download title="Скачать архив с этими файлами"><code>Прошивки</code></a> лежат <code>F446RE_flag_plain.bin</code> и <code class="c-l">F446RE_<wbr>flag_<wbr>volatile<wbr>.bin</code>, обе собраны как Release. Перетащите их на диск платы по очереди. С первой LD2 не загорится никогда, со второй начнёт мигать через две секунды. Исходник лежит в папке <code>Опыт_volatile</code>.</p></aside>
 <p>Где нужен <code>volatile</code>:</p>
@@ -384,7 +385,7 @@ MODER = 0xA8000400</code></pre></div>
 </li><li>
 Если нужен узкий результат, скажите это приведением: <code>(uint16_t)(now - start)</code>.
 </li><li>
-Не сравнивайте знаковое с беззнаковым. Ключ <code>-Wextra</code> об этом предупредит.
+Не сравнивайте знаковое с беззнаковым. Ключ <code><span class="cw">-Wextra</span></code> об этом предупредит.
 </li><li>
 В масках и сдвигах пишите <code>1U</code>.
 </li></ol></aside>
@@ -411,15 +412,15 @@ MODER = 0xA8000400</code></pre></div>
 Места нет
 gcc -O2
 Место есть</code></pre></div>
-<p>Одна программа, один компилятор, разные ответы. С <code>-O0</code> процессор честно прибавил единицу, и число перескочило в минус. С <code>-O2</code> компилятор рассудил: <code>int</code> не переполняется, значит, <code class="cw">x + 1</code> всегда больше <code>x</code>, и проверять нечего. На STM32 от <code>has_room</code> остались две команды: <code class="cw">movs r0, #1</code> и <code class="cw">bx lr</code>, то есть «ответ 1» и «вернуться». В симуляторе F446RE сборка с <code>-O0</code> печатает «Места нет», с <code>-Os</code> «Место есть». Правильная проверка не доводит до переполнения: <code>return x &lt; INT_MAX;</code>.</p>
+<p>Одна программа, один компилятор, разные ответы. С <code><span class="cw">-O0</span></code> процессор честно прибавил единицу, и число перескочило в минус. С <code><span class="cw">-O2</span></code> компилятор рассудил: <code>int</code> не переполняется, значит, <code class="cw">x + 1</code> всегда больше <code>x</code>, и проверять нечего. На STM32 от <code>has_room</code> остались две команды: <code class="cw">movs r0, #1</code> и <code class="cw">bx lr</code>, то есть «ответ 1» и «вернуться». В симуляторе F446RE сборка с <code><span class="cw">-O0</span></code> печатает «Места нет», с <code><span class="cw">-Os</span></code> «Место есть». Правильная проверка не доводит до переполнения: <code>return x &lt; INT_MAX;</code>.</p>
 <p class="tcap"><b>Таблица 1.5.6.</b> Пять ошибок без гарантий</p>
 <div class="tw tcs" style='--h2:"Пример: ";--h3:"Что бывает на деле: "'><table><thead><tr><th>Ошибка</th><th>Пример</th><th>Что бывает на деле</th></tr></thead><tbody><tr><td>Выход за край массива</td><td><code class="cw">periods[3]</code> из трёх</td><td>Чужое число или испорченный сосед</td></tr><tr><td>Переполнение <code class="cw">int</code></td><td><code class="cw">INT_MAX + 1</code></td><td>Компилятор выбрасывает проверку</td></tr><tr><td>Нет начального значения</td><td><code class="c-l">int sum; sum += 5;</code></td><td>Мусор, каждый раз другой</td></tr><tr><td>Сдвиг на 32 и дальше</td><td><code class="cw">1U &lt;&lt; n</code>, где <code>n</code> = 32</td><td>Компьютер: 1, с <code class="cw">-O2</code> уже 0. Плата в симуляторе: 0</td></tr><tr><td>Обращение по <code class="cw">NULL</code></td><td><code class="cw">*p</code>, где <code>p</code> = <code class="cw">NULL</code></td><td>Компьютер останавливает программу, F446RE читает Flash</td></tr></tbody></table></div>
 <p>У третьей строки есть исключение. Переменные вне функций и переменные со словом <code>static</code> при старте равны нулю, это стандарт обещает. Мусор бывает в обычных переменных внутри функций.</p>
 <h3 id="kak-poymat-takie-oshibki">Как поймать такие ошибки<a aria-label="Ссылка на раздел" class="hl" href="#kak-poymat-takie-oshibki">#</a></h3>
 <p>На компьютере их ловит сам компилятор, если попросить. На сайте нажмите шестерёнку, потом <code>Extra Compiler Flags</code>, впишите <code><span class="cw">-Wall</span> <span class="cw">-Wextra</span> <span class="cw">-g</span> <span class="cw">-fsanitize</span>=address,undefined</code> и нажмите <code>Ok</code>, <code>Done</code>, <code>Run</code>.</p>
 <figure><img alt="Ключи на OnlineGDB. 1 – шестерёнка. 2 – кнопка. 3 – сами ключи. 4 – найденная ошибка: файл, строка, причина. Середина окна вырезана" decoding="async" height="943" loading="lazy" src="../img/af20c5e0c70147.webp" style="max-width:min(100%,589px)" width="1800"/><figcaption><b>Рис. 1.5.7.</b> Ключи на OnlineGDB. 1 – шестерёнка. 2 – кнопка. 3 – сами ключи. 4 – найденная ошибка: файл, строка, причина. Середина окна вырезана<br/>Источник: <a href="https://www.onlinegdb.com/online_c_compiler" rel="noopener noreferrer" target="_blank">снимок экрана автора курса, onlinegdb.com, 23.12.2026</a></figcaption></figure>
-<p><code>-Wall</code> и <code>-Wextra</code> включают предупреждения при сборке, <code>-g</code> добавляет номера строк. Компилятор заметит и переменную без начального значения, если дописать <code>-O2</code>. <code>-fsanitize</code> вставляет в программу проверки: она сама заметит выход за массив, переполнение <code>int</code>, лишний сдвиг и <code>NULL</code>. Для прошивки готового набора таких проверок нет: в <code>arm-none-eabi-gcc</code> не хватает библиотек. Поэтому расчёты проверяют на компьютере, а железо на плате.</p>
-<p>В CubeIDE ключ <code>-Wextra</code> включают в свойствах проекта: <code>Properties &gt; C/C++ Build &gt; Settings &gt; Tool Settings &gt; MCU/MPU GCC Compiler &gt; Warnings</code>. В CubeIDE до версии 1.16 эта строка называлась <code class="cw">MCU GCC Compiler</code>.</p>
+<p><code><span class="cw">-Wall</span></code> и <code><span class="cw">-Wextra</span></code> включают предупреждения при сборке, <code><span class="cw">-g</span></code> добавляет номера строк. Компилятор заметит и переменную без начального значения, если дописать <code><span class="cw">-O2</span></code>. <code><span class="cw">-fsanitize</span></code> вставляет в программу проверки: она сама заметит выход за массив, переполнение <code>int</code>, лишний сдвиг и <code>NULL</code>. Для прошивки готового набора таких проверок нет: в <code>arm-none-eabi-gcc</code> не хватает библиотек. Поэтому расчёты проверяют на компьютере, а железо на плате.</p>
+<p>В CubeIDE ключ <code><span class="cw">-Wextra</span></code> включают в свойствах проекта: <code>Properties &gt; C/C++ Build &gt; Settings &gt; Tool Settings &gt; MCU/MPU GCC Compiler &gt; Warnings</code>. В CubeIDE до версии 1.16 эта строка называлась <code class="cw">MCU GCC Compiler</code>.</p>
 <aside class="co co-note"><p class="co-t">К сведению. Здесь удобно прерваться</p><p>В третий вечер напишем кольцевой буфер, соберём прибор с узорами и решим задания.</p></aside>
 <h2 id="shag-9-kolcevoy-bufer"><span id="b-s16"></span>Шаг 9. Кольцевой буфер<a aria-label="Ссылка на раздел" class="hl" href="#shag-9-kolcevoy-bufer">#</a></h2>
 <p>Байты из COM-порта приходят, когда захотят. Программа забирает их, когда освободится. Между ними нужна очередь: кто раньше пришёл, тот раньше вышел. Её делают из массива и двух номеров. За последней ячейкой снова идёт первая, отсюда и название.</p>
@@ -792,7 +793,7 @@ gcc -O2
 <h2 id="chto-menyaetsya-na-g071rb-i-h743zi2"><span id="b-s20"></span>Что меняется на G071RB и H743ZI2<a aria-label="Ссылка на раздел" class="hl" href="#chto-menyaetsya-na-g071rb-i-h743zi2">#</a></h2>
 <p>Модули <code>led</code> и <code>button</code> одинаковы для трёх плат: всё, что зависит от платы, приходит в них параметрами. Имена, уровень нажатой кнопки и правки в CubeMX те же, что в уроке <a href="../m01/4.html">1.4</a>. Адреса массивов у вас могут немного отличаться: места в памяти раздаёт компоновщик.</p>
 <p class="tcap"><b>Таблица 1.5.7.</b> Адреса, которые печатает прошивка</p>
-<div class="tw"><table><thead><tr><th></th><th>NUCLEO-F446RE</th><th>NUCLEO-G071RB</th><th>NUCLEO-H743ZI2</th></tr></thead><tbody><tr><td><code class="cw">LED port</code></td><td><code class="cw">0x40020000</code></td><td><code class="cw">0x50000000</code></td><td><code class="cw">0x58020400</code></td></tr><tr><td><code class="cw">patterns</code></td><td><code class="cw">0x080035C4</code></td><td><code class="cw">0x08003BCC</code></td><td><code class="cw">0x080065D0</code></td></tr><tr><td><code class="cw">press_count</code></td><td><code class="cw">0x2000020C</code></td><td><code class="cw">0x20000258</code></td><td><code class="cw">0x2000025C</code></td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><td></td><th>NUCLEO-F446RE</th><th>NUCLEO-G071RB</th><th>NUCLEO-H743ZI2</th></tr></thead><tbody><tr><td><code class="cw">LED port</code></td><td><code class="cw">0x40020000</code></td><td><code class="cw">0x50000000</code></td><td><code class="cw">0x58020400</code></td></tr><tr><td><code class="cw">patterns</code></td><td><code class="cw">0x080035C4</code></td><td><code class="cw">0x08003BCC</code></td><td><code class="cw">0x080065D0</code></td></tr><tr><td><code class="cw">press_count</code></td><td><code class="cw">0x2000020C</code></td><td><code class="cw">0x20000258</code></td><td><code class="cw">0x2000025C</code></td></tr></tbody></table></div>
 <p>У G071RB есть ещё регистр BRR, только для сброса. Через него <code>HAL_GPIO_WritePin</code> ставит ножку в ноль. Опыт из шага 6 в симуляторе кончается одинаково на всех трёх платах.</p>
 <h2 id="chastye-oshibki"><span id="b-s21"></span>Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#chastye-oshibki">#</a></h2>
 <p class="tcap"><b>Таблица 1.5.8.</b> Что видно и что делать</p>
@@ -847,7 +848,7 @@ gcc -O2
 <span class="y-w">    </span><span class="y-p">}</span>
 <span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
 <span class="y-p">}</span></code></pre></div>
-<p>Образец – таблицы шагов 7 и 8. С чего начать: пройдите глазами по каждой строке и спросите, есть ли начальное значение, где кончается массив, какого типа разность. Потом включите ключи из шага 8 и добавьте к ним <code>-O2</code>. Три ошибки они покажут, четвёртую ищите в списке пяти ловушек.</p></aside>
+<p>Образец – таблицы шагов 7 и 8. С чего начать: пройдите глазами по каждой строке и спросите, есть ли начальное значение, где кончается массив, какого типа разность. Потом включите ключи из шага 8 и добавьте к ним <code><span class="cw">-O2</span></code>. Три ошибки они покажут, четвёртую ищите в списке пяти ловушек.</p></aside>
 <aside class="co co-task"><p class="co-t">Задание 3. Новый узор и самый частый</p><p>Добавьте узор <code>strobe</code>: горит 20 мс, не горит 480. Потом напишите функцию <code>Most_Used(const uint32_t *counts, uint32_t n)</code>, она возвращает номер самого большого счётчика. Долгое нажатие должно печатать и название самого частого узора:</p>
 <div class="code out"><div class="code-h"><span>PuTTY</span><button class="copy" type="button">Копировать</button></div><pre style="--n:6" tabindex="0"><code>counters:
   slow: 1
@@ -1129,36 +1130,21 @@ PA15 вход:  0x28000000</code></pre></div>
 <span class="y-w">    </span><span class="y-p">}</span></code></pre></div>
 <p><code>Print_History</code> достаёт каждый номер и сразу кладёт обратно в конец. Поэтому после печати история цела.</p></div></details>
 <h2 id="proverte-sebya"><span id="b-s24"></span>Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#proverte-sebya">#</a></h2>
-<ol><li>
+<div class="qz" data-q="m01/5-1" data-t="self" data-v="cedd70"><ol><li class="q" data-h="b23d21">
 Есть массив <code class="cw">uint8_t buf[10];</code>. Какой номер у последней ячейки?
-</li><li>
+<details class="qa"><summary>Показать ответ</summary><div>9. Счёт идёт с нуля.</div></details></li><li class="q" data-h="a81bf2">
 Чем <code>p</code> отличается от <code>*p</code>?
-</li><li>
+<details class="qa"><summary>Показать ответ</summary><div>В <code>p</code> лежит адрес, а <code>*p</code> достаёт то, что лежит по этому адресу.</div></details></li><li class="q" data-h="03df2d">
 <code class="cw">uint32_t *p</code> показывает на адрес <code>0x20000100</code>. Какой адрес у <code class="cw">p + 1</code>?
-</li><li>
+<details class="qa"><summary>Показать ответ</summary><div><code>0x20000104</code>: число <code>uint32_t</code> занимает 4 байта.</div></details></li><li class="q" data-h="db62d0">
 Когда пишут точку, а когда стрелку?
-</li><li>
+<details class="qa"><summary>Показать ответ</summary><div>Точку, когда перед вами сама структура. Стрелку, когда есть только её адрес.</div></details></li><li class="q" data-h="ba0f3b">
 Как сбросить бит 3 в переменной <code>x</code> и не тронуть остальные?
-</li><li>
+<details class="qa"><summary>Показать ответ</summary><div><code class="cw">x &amp;= ~(1U &lt;&lt; 3);</code></div></details></li><li class="q" data-h="aab2fa">
 Флаг ставит прерывание, <code>main</code> его ждёт. В Debug работает, в Release зависает. Что забыли?
-</li><li>
+<details class="qa"><summary>Показать ответ</summary><div><code>volatile</code> перед переменной флага.</div></details></li><li class="q" data-h="7908c1">
 Зачем в <code>led.h</code> строка <code class="cw">#ifndef LED_H</code>?
-</li></ol>
-<details class="answer"><summary>Ответы</summary><div><ol><li>
-9. Счёт идёт с нуля.
-</li><li>
-В <code>p</code> лежит адрес, а <code>*p</code> достаёт то, что лежит по этому адресу.
-</li><li>
-<code>0x20000104</code>: число <code>uint32_t</code> занимает 4 байта.
-</li><li>
-Точку, когда перед вами сама структура. Стрелку, когда есть только её адрес.
-</li><li>
-<code class="cw">x &amp;= ~(1U &lt;&lt; 3);</code>
-</li><li>
-<code>volatile</code> перед переменной флага.
-</li><li>
-Чтобы второе включение того же файла компилятор пропустил.
-</li></ol></div></details>
+<details class="qa"><summary>Показать ответ</summary><div>Чтобы второе включение того же файла компилятор пропустил.</div></details></li></ol></div>
 <h2 id="chto-dalshe"><span id="b-s25"></span>Что дальше<a aria-label="Ссылка на раздел" class="hl" href="#chto-dalshe">#</a></h2>
 <p>Сохраните <code>L05_Patterns</code> в Git, как в уроке <a href="../m02/1.html">2.1</a>. Дальше урок <a href="../m01/10.html">1.10</a>, последняя часть языка C: где живёт каждая переменная, как считать с дробями, как получить число из текста. За ним урок <a href="../m01/6.html">1.6</a> про отладку, указатели и адреса там понадобятся сразу. А модули <code>led</code> и <code>button</code> перейдут в кодовый замок из урока <a href="../m01/7.html">1.7</a> без единой правки.</p>
 <h2 id="istochniki"><span id="b-s26"></span>Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
@@ -1177,7 +1163,7 @@ Eclipse CDT, <a href="https://help.eclipse.org/latest/topic/org.eclipse.cdt.doc.
 </li><li>
 ST, <a href="https://www.st.com/resource/en/user_manual/um1718-stm32cubemx-for-stm32-configuration-and-initialization-c-code-generation-stmicroelectronics.pdf" rel="noopener noreferrer" target="_blank">UM1718</a>, редакция 51, раздел 4.11.2: что CubeMX переписывает при генерации.
 </li><li>
-GCC 13, <a href="https://gcc.gnu.org/onlinedocs/gcc-13.3.0/gcc/Instrumentation-Options.html" rel="noopener noreferrer" target="_blank">ключи для проверок во время работы</a>: <code>-fsanitize</code>.
+GCC 13, <a href="https://gcc.gnu.org/onlinedocs/gcc-13.3.0/gcc/Instrumentation-Options.html" rel="noopener noreferrer" target="_blank">ключи для проверок во время работы</a>: <code><span class="cw">-fsanitize</span></code>.
 </li><li>
 Tilen MAJERLE, <a href="https://github.com/MaJerle/lwrb" rel="noopener noreferrer" target="_blank">lwrb</a>, версия 3.4.0, лицензия MIT: кольцевой буфер для встраиваемых систем.
 </li></ol><span hidden data-own="1.5-a 1.5-b 1.5-c"></span>
@@ -1191,8 +1177,8 @@ Tilen MAJERLE, <a href="https://github.com/MaJerle/lwrb" rel="noopener noreferre
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Что найти?" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?ca9dec33"></script>
-<script src="../assets/recall.js?ca9dec33"></script>
-<script src="../assets/nav.js?ca9dec33"></script><script defer src="../assets/live/core.js?ca9dec33"></script><script defer src="../assets/live/reg.js?ca9dec33"></script>
+<script src="../assets/site.js?785f2948"></script>
+<script src="../assets/recall.js?785f2948"></script>
+<script src="../assets/nav.js?785f2948"></script><script defer src="../assets/live/core.js?785f2948"></script><script defer src="../assets/live/reg.js?785f2948"></script>
 </body>
 </html>

@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff">
 <title>3.4 Таймеры · KURS</title><meta name="description" content="Точные интервалы без HAL_Delay и секундомер с шагом 1 мкс">
 <meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="3.4 Таймеры"><meta property="og:description" content="Точные интервалы без HAL_Delay и секундомер с шагом 1 мкс"><meta property="og:url" content="https://antiplagiat.com.by/kurs/m03/4.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg?ca9dec33" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?ca9dec33">
-<link rel="stylesheet" href="../assets/nav.css?ca9dec33">
-<link rel="stylesheet" href="../assets/web.css?ca9dec33">
+<link rel="icon" href="../assets/icon.svg?785f2948" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?785f2948">
+<link rel="stylesheet" href="../assets/nav.css?785f2948">
+<link rel="stylesheet" href="../assets/web.css?785f2948">
 <link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/live/live.css?ca9dec33"><script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+<link rel="stylesheet" href="../assets/live/live.css?785f2948"><script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()</script>
 </head>
 <body class="lesson" data-root="../" data-title="3.4 Таймеры">
 <a class="skip" href="#main">К содержанию</a>
@@ -32,7 +33,7 @@
 <p>В уроке <a href="../m03/1.html">3.1</a> светодиод мигал через <code>HAL_Delay</code>. У такого способа три слабых места. Пока идёт пауза, программа стоит и ничего другого не делает. Шаг паузы – целая миллисекунда. И каждая пауза чуть длиннее, чем просили, поэтому мигание понемногу отстаёт от часов.</p>
 <p><strong>Таймер</strong> убирает все три. Это отдельный счётчик внутри микроконтроллера. Он сам считает импульсы тактовой частоты и не просит помощи у процессора. Досчитал до заданного числа – подал сигнал и начал сначала. Программа в это время занята чем угодно.</p>
 <p>На таймерах держится почти всё, что происходит в приборе по времени: мигание, секундомеры, яркость ламп и скорость моторов (урок <a href="../m03/5.html">3.5</a>), измерения через равные промежутки (урок <a href="../m03/6.html">3.6</a>), подсчёт оборотов.</p>
-<div class="tw tcs" style='--h2:"HAL_Delay: ";--h3:"HAL_GetTick: ";--h4:"Таймер: "'><table><thead><tr><th></th><th><code class="cw">HAL_Delay</code></th><th><code class="cw">HAL_GetTick</code></th><th>Таймер</th></tr></thead><tbody><tr><td>Шаг</td><td class="nw">1 мс</td><td class="nw">1 мс</td><td>до одного такта: 12 нс на F446RE</td></tr><tr><td>Программа</td><td>стоит и ждёт</td><td>работает, но сама проверяет, не пора ли</td><td>работает, таймер позовёт её прерыванием</td></tr><tr><td>Опоздание</td><td>до 1 мс на каждой паузе</td><td>на время одного круга <code class="cw">while</code></td><td>меньше микросекунды, если не мешает другое прерывание</td></tr><tr><td>Когда брать</td><td>пауза при запуске, быстрая проверка</td><td>кнопка, мигание, неспешные дела</td><td>точный период, короткие интервалы, измерение времени</td></tr></tbody></table></div>
+<div class="tw tcs" style='--h2:"HAL_Delay: ";--h3:"HAL_GetTick: ";--h4:"Таймер: "'><table><thead><tr><td></td><th><code class="cw">HAL_Delay</code></th><th><code class="cw">HAL_GetTick</code></th><th>Таймер</th></tr></thead><tbody><tr><td>Шаг</td><td class="nw">1 мс</td><td class="nw">1 мс</td><td>до одного такта: 12 нс на F446RE</td></tr><tr><td>Программа</td><td>стоит и ждёт</td><td>работает, но сама проверяет, не пора ли</td><td>работает, таймер позовёт её прерыванием</td></tr><tr><td>Опоздание</td><td>до 1 мс на каждой паузе</td><td>на время одного круга <code class="cw">while</code></td><td>меньше микросекунды, если не мешает другое прерывание</td></tr><tr><td>Когда брать</td><td>пауза при запуске, быстрая проверка</td><td>кнопка, мигание, неспешные дела</td><td>точный период, короткие интервалы, измерение времени</td></tr></tbody></table></div>
 <h2 id="kak-ustroen-taymer"><span id="b-h2"></span>Как устроен таймер<a aria-label="Ссылка на раздел" class="hl" href="#kak-ustroen-taymer">#</a></h2>
 <h3 id="schetchik-delitel-i-predel">Счётчик, делитель и предел<a aria-label="Ссылка на раздел" class="hl" href="#schetchik-delitel-i-predel">#</a></h3>
 <p>Внутри таймера три главных регистра:</p>
@@ -919,7 +920,7 @@ TIM6, частота 84 МГц, PSC = 839, ARR = 999. Какой период?
 <h3 id="registry">Регистры<a aria-label="Ссылка на раздел" class="hl" href="#registry">#</a></h3>
 <div class="tw"><table><thead><tr><th>Регистр</th><th>Что в нём</th></tr></thead><tbody><tr><td><code class="cw">CR1</code></td><td>CEN – пуск, OPM – один импульс, ARPE – черновик ARR, DIR и CMS – куда считать, URS – от чего поднимать UIF, UDIS – запретить события. На G0 и H7 ещё UIFREMAP</td></tr><tr><td><code class="cw">CR2</code></td><td>MMS – что отдавать на TRGO</td></tr><tr><td><code class="cw">SMCR</code></td><td>SMS – ведомый режим, TS – какой вход слушать, ECE и ETP – вход ETR</td></tr><tr><td><code class="cw">DIER</code></td><td>UIE – прерывание, UDE – DMA, CC1IE … CC4IE – прерывания каналов</td></tr><tr><td><code class="cw">SR</code></td><td>UIF – событие, CC1IF … CC4IF – каналы. Снимают записью нуля</td></tr><tr><td><code class="cw">EGR</code></td><td>UG – вызвать событие сейчас</td></tr><tr><td><code class="cw">CNT</code>, <code class="cw">PSC</code>, <code class="cw">ARR</code></td><td>Счётчик, делитель, предел</td></tr><tr><td><code class="cw">RCR</code></td><td>Сколько периодов пропустить до события</td></tr><tr><td><code class="cw">CCMRx</code>, <code class="cw">CCER</code>, <code class="cw">CCRx</code></td><td>Каналы: режим, включение, число для сравнения. Урок <a href="../m03/5.html">3.5</a></td></tr><tr><td><code class="cw">BDTR</code></td><td>Мёртвое время и аварийный вход, урок <a href="../m10/11.html">10.11</a></td></tr></tbody></table></div>
 <h3 id="drugie-chasy-mikrokontrollera">Другие часы микроконтроллера<a aria-label="Ссылка на раздел" class="hl" href="#drugie-chasy-mikrokontrollera">#</a></h3>
-<div class="tw"><table><thead><tr><th>Блок</th><th>Для чего</th><th>Урок</th></tr></thead><tbody><tr><td>SysTick</td><td>Тик 1 мс для <code class="cw">HAL_Delay</code> и <code class="cw">HAL_GetTick</code>. Стоит внутри ядра, 24 бита</td><td>3.1</td></tr><tr><td>DWT CYCCNT</td><td>Такты ядра, 32 бита. Измеряет код до одного такта. На G071 его нет</td><td>ниже, Klipper</td></tr><tr><td>LPTIM</td><td>Считает, пока микроконтроллер спит</td><td>10.8</td></tr><tr><td>RTC</td><td>Часы и календарь, могут идти от батарейки</td><td>10.3</td></tr><tr><td>IWDG, WWDG</td><td>Перезапускают зависшую программу</td><td>10.2</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Блок</th><th>Для чего</th><th>Урок</th></tr></thead><tbody><tr><td>SysTick</td><td>Тик 1 мс для <code class="cw">HAL_Delay</code> и <code class="cw">HAL_GetTick</code>. Стоит внутри ядра, 24 бита</td><td>3.1</td></tr><tr><td>DWT CYCCNT</td><td>Такты ядра, 32 бита. Измеряет код до одного такта. На G071 его нет</td><td>выше, раздел о Klipper</td></tr><tr><td>LPTIM</td><td>Считает, пока микроконтроллер спит</td><td>10.8</td></tr><tr><td>RTC</td><td>Часы и календарь, могут идти от батарейки</td><td>10.3</td></tr><tr><td>IWDG, WWDG</td><td>Перезапускают зависшую программу</td><td>10.2</td></tr></tbody></table></div>
 <p>FreeRTOS забирает SysTick себе. Тогда тик HAL отдают обычному таймеру, чаще всего TIM6: <strong>System Core → SYS → Timebase Source</strong>.</p>
 <h2 id="istochniki-i-chto-posmotret-dalshe"><span id="b-h44"></span>Источники и что посмотреть дальше<a aria-label="Ссылка на раздел" class="hl" href="#istochniki-i-chto-posmotret-dalshe">#</a></h2>
 <ul><li>
@@ -948,8 +949,8 @@ TIM6, частота 84 МГц, PSC = 839, ARR = 999. Какой период?
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Что найти?" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?ca9dec33"></script>
-<script src="../assets/recall.js?ca9dec33"></script>
-<script src="../assets/nav.js?ca9dec33"></script><script defer src="../assets/live/core.js?ca9dec33"></script><script defer src="../assets/live/pwm.js?ca9dec33"></script>
+<script src="../assets/site.js?785f2948"></script>
+<script src="../assets/recall.js?785f2948"></script>
+<script src="../assets/nav.js?785f2948"></script><script defer src="../assets/live/core.js?785f2948"></script><script defer src="../assets/live/pwm.js?785f2948"></script>
 </body>
 </html>

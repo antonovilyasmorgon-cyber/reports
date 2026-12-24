@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff">
 <title>6.1 Как устроена STM32CubeIDE 2.x: рабочее пространство, проекты, редактор · KURS</title><meta name="description" content="Чистое рабочее пространство, понимание каждого окна и мигающий светодиод, который управляется напрямую через регистры, без библиотек.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="6.1 Как устроена STM32CubeIDE 2.x: рабочее пространство, проекты, редактор"><meta property="og:description" content="Чистое рабочее пространство, понимание каждого окна и мигающий светодиод, который управляется напрямую через регистры, без библиотек."><meta property="og:url" content="https://antiplagiat.com.by/kurs/m06/1.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg?ca9dec33" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?ca9dec33">
-<link rel="stylesheet" href="../assets/nav.css?ca9dec33">
-<link rel="stylesheet" href="../assets/web.css?ca9dec33">
+<link rel="icon" href="../assets/icon.svg?785f2948" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?785f2948">
+<link rel="stylesheet" href="../assets/nav.css?785f2948">
+<link rel="stylesheet" href="../assets/web.css?785f2948">
 <link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()</script>
 </head>
 <body class="lesson" data-root="../" data-title="6.1 Как устроена STM32CubeIDE 2.x: рабочее пространство, проекты, редактор">
 <a class="skip" href="#main">К содержанию</a>
@@ -166,7 +167,7 @@
 <p>Код собран компилятором <code>arm-none-eabi-gcc</code> 13.2 без ошибок и предупреждений. В симуляторе Renode (модель STM32F4) после запуска <code>GPIOA_MODER</code> равен <code>0xA8000400</code>: режим выхода для PA5 установлен, а ножки отладчика не задеты. Выход PA5 переключается из 1 в 0. На настоящей плате пример не проверялся.</p>
 <aside aria-label="Дополнительно: видео к разделу «6. Практика: светодиод без библиотек #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=U4siy6D0vf8&amp;t=7s" rel="noopener noreferrer" target="_blank" title="YouTube: STM32CubeIDE - STM32Empty projects">Пустой проект STM32</a><small>0:07–⁠3:54, 4 минуты, на английском, канал STMicroelectronics</small><p>Как создать проект без HAL, что в нём лежит, сборка и запуск.</p></li><li><a href="https://www.youtube.com/watch?v=xo0x86i2F84&amp;t=569s" rel="noopener noreferrer" target="_blank" title="YouTube: STM32 Programming for Beginners | Bare-Metal Registers, GPIO, ADC, Clock, Timers &amp; UART">Светодиод через регистры: теория и практика</a><small>9:29–⁠40:54, 31 минута, на английском, канал Inside Embedded | Polezero</small><p>Как по документам найти нужные биты и зажечь светодиод.</p></li></ul></aside><h2 id="7-chto-menyaetsya-na-g0-i-h7">7. Что меняется на G0 и H7<a aria-label="Ссылка на раздел" class="hl" href="#7-chto-menyaetsya-na-g0-i-h7">#</a></h2>
 <p>Код тот же, меняются только адреса и номера ножек.</p>
-<div class="tw tcs" style='--h2:"NUCLEO-F446RE: ";--h3:"NUCLEO-G071RB: ";--h4:"NUCLEO-H743ZI2: "'><table><thead><tr><th></th><th>NUCLEO-F446RE</th><th>NUCLEO-G071RB</th><th>NUCLEO-H743ZI2</th></tr></thead><tbody><tr><td>Чип в селекторе</td><td>STM32F446RETx</td><td>STM32G071RBTx</td><td>STM32H743ZITx</td></tr><tr><td>Ядро</td><td>Cortex-M4</td><td>Cortex-M0+</td><td>Cortex-M7</td></tr><tr><td>Светодиод</td><td>LD2, PA5</td><td>LD4, PA5</td><td>LD1, PB0</td></tr><tr><td>Включение порта</td><td><code class="cw">RCC_AHB1ENR</code>, бит 0</td><td><code class="cw">RCC_IOPENR</code>, бит 0</td><td><code class="cw">RCC_AHB4ENR</code>, бит 1</td></tr><tr><td>Адрес этого регистра</td><td><code class="cw">0x40023830</code></td><td><code class="cw">0x40021034</code></td><td><code class="cw">0x580244E0</code></td></tr><tr><td>Начало порта светодиода</td><td>A: <code class="cw">0x40020000</code></td><td>A: <code class="cw">0x50000000</code></td><td>B: <code class="cw">0x58020400</code></td></tr><tr><td>Частота после сброса</td><td class="nw">16 МГц</td><td class="nw">16 МГц</td><td class="nw">64 МГц</td></tr><tr><td>Трассировка SWV (<code class="cw">printf</code> через отладчик, без UART)</td><td>Есть</td><td>Нет, ядро M0+ его не поддерживает</td><td>Есть</td></tr></tbody></table></div>
+<div class="tw tcs" style='--h2:"NUCLEO-F446RE: ";--h3:"NUCLEO-G071RB: ";--h4:"NUCLEO-H743ZI2: "'><table><thead><tr><td></td><th>NUCLEO-F446RE</th><th>NUCLEO-G071RB</th><th>NUCLEO-H743ZI2</th></tr></thead><tbody><tr><td>Чип в селекторе</td><td>STM32F446RETx</td><td>STM32G071RBTx</td><td>STM32H743ZITx</td></tr><tr><td>Ядро</td><td>Cortex-M4</td><td>Cortex-M0+</td><td>Cortex-M7</td></tr><tr><td>Светодиод</td><td>LD2, PA5</td><td>LD4, PA5</td><td>LD1, PB0</td></tr><tr><td>Включение порта</td><td><code class="cw">RCC_AHB1ENR</code>, бит 0</td><td><code class="cw">RCC_IOPENR</code>, бит 0</td><td><code class="cw">RCC_AHB4ENR</code>, бит 1</td></tr><tr><td>Адрес этого регистра</td><td><code class="cw">0x40023830</code></td><td><code class="cw">0x40021034</code></td><td><code class="cw">0x580244E0</code></td></tr><tr><td>Начало порта светодиода</td><td>A: <code class="cw">0x40020000</code></td><td>A: <code class="cw">0x50000000</code></td><td>B: <code class="cw">0x58020400</code></td></tr><tr><td>Частота после сброса</td><td class="nw">16 МГц</td><td class="nw">16 МГц</td><td class="nw">64 МГц</td></tr><tr><td>Трассировка SWV (<code class="cw">printf</code> через отладчик, без UART)</td><td>Есть</td><td>Нет, ядро M0+ его не поддерживает</td><td>Есть</td></tr></tbody></table></div>
 <p>Смещения <code>MODER</code> (<code>0x00</code>) и <code>BSRR</code> (<code>0x18</code>) внутри порта одинаковы на всех трёх чипах. Поэтому шаги те же: в шаге 2 выберите свой чип, в шаге 4 вставьте свой код.</p>
 <p><code><strong>main.c</strong></code><strong> для NUCLEO-G071RB:</strong></p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:29" tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;stdint.h&gt;</span>
@@ -354,8 +355,8 @@ ST, RM0390, <em>STM32F446xx reference manual</em>, Rev 9: <a href="https://www.s
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Что найти?" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?ca9dec33"></script>
-<script src="../assets/recall.js?ca9dec33"></script>
-<script src="../assets/nav.js?ca9dec33"></script>
+<script src="../assets/site.js?785f2948"></script>
+<script src="../assets/recall.js?785f2948"></script>
+<script src="../assets/nav.js?785f2948"></script>
 </body>
 </html>

@@ -30,13 +30,14 @@
   }
   /* сборка: [[сетка, имя, положение (9 чисел поворота и 3 сдвига) | 0, цвет]] -> одна сетка; у грани два имени: arm.hole и arm */
   const PCOL = { base: '#b9c3cc', arm: '#c9acd9', holder: '#a6d1c9', pin: '#87929b', phone: '#4a5560' };
+  const deep = c => '#' + hex(c).map(v => Math.round(v * 165).toString(16).padStart(2, '0')).join(''); // срез темнее своей детали
   const place = (m, a, k, t, out) => { for (let i = 0; i < a.length; i += 3) { const x = a[i], y = a[i + 1], z = a[i + 2]; for (let r = 0; r < 3; r++) out[k + i + r] = m ? m[r * 3] * x + m[r * 3 + 1] * y + m[r * 3 + 2] * z + (t ? m[9 + r] * 100 : 0) : a[i + r]; } };
   function join(parts) {
     const J = { v: [], vn: [], f: [], e: [], pt: [], parts: [] };
     for (const [nm, n, m, col] of parts) {
       const q = window.MESH && MESH[nm]; if (!q) { console.error('нет сетки', nm); continue; } const b = J.v.length / 3, P = { n, q, m: m || null, v: J.v.length, e: J.e.length }; J.parts.push(P); const al = x => (x.all || (x.n ? [x.n] : [])).map(k => n + '.' + k).concat(n);
       J.v.length += q.v.length; J.vn.length += q.vn.length; place(m, q.v, P.v, 1, J.v); place(m, q.vn, P.v, 0, J.vn);
-      q.f.forEach(f => J.f.push({ ...f, t: f.t.map(i => i + b), n: al(f)[0], all: al(f), col: col || PCOL[n.replace(/\d+$/, '')] })); q.e.forEach(e => { const p = new Array(e.p.length); place(m, e.p, 0, 1, p); J.e.push({ ...e, p, n: al(e)[0], all: al(e) }); });
+      q.f.forEach(f => J.f.push({ ...f, t: f.t.map(i => i + b), n: al(f)[0], all: al(f), col: f.n === 'cut' ? deep(col || PCOL[n.replace(/\d+$/, '')] || '#c3cad0') : col || PCOL[n.replace(/\d+$/, '')] })); q.e.forEach(e => { const p = new Array(e.p.length); place(m, e.p, 0, 1, p); J.e.push({ ...e, p, n: al(e)[0], all: al(e) }); });
     }
     return J;
   }
@@ -61,7 +62,7 @@
       const gl = this.gl = this.cv.getContext('webgl', { antialias: true, alpha: true, preserveDrawingBuffer: !!opt.keep });
       this.ok = !!gl;
       this.yaw = -45; this.pitch = 35.264; this.zoom = 1; this.pan = [0, 0]; this.c = [0, 0, 0]; this.rad = 50;
-      this.mesh = null; this.lines = []; this.pts = []; this.dims = []; this.planes = []; this.marks = []; this.texts = []; this.ink = []; this.hl = {}; this.hover = null; this.filter = null;
+      this.mesh = null; this.lines = []; this.pts = []; this.dims = []; this.planes = []; this.marks = []; this.texts = []; this.ink = []; this.mks = []; this.my = null; this.tg = {}; this.pen = null; this.hl = {}; this.hover = null; this.filter = null;
       if (!gl) { box.classList.add('no3d'); return; }
       this.pf = program(gl, VS, FS); this.pl = program(gl, LV, LF);
       this.u = (p, n) => (p['$' + n] = p['$' + n] || gl.getUniformLocation(p, n));
@@ -77,7 +78,7 @@
     }
     /* scene: {mesh, lines:[{p:[…],n,c,d}], pts:[{p,n}], dims:[…], planes:[…]} */
     set(sc, keep) {
-      this.mesh = sc.mesh || null; this.lines = sc.lines || []; this.pts = (sc.pts || []).concat(this.mesh && this.mesh.pt || []); this.dims = sc.dims || []; this.planes = sc.planes || []; this.ink = sc.ink || []; this.marks = sc.marks || [];
+      this.mesh = sc.mesh || null; this.lines = sc.lines || []; this.pts = (sc.pts || []).concat(this.mesh && this.mesh.pt || []); this.dims = sc.dims || []; this.planes = sc.planes || []; this.ink = sc.ink || []; this.marks = sc.marks || []; this.mks = sc.mks || []; this.my = null; this.tg = sc.tg || {}; this.ring = null; this.offm = this.offm || new Set();
       this.rub = null; this.hs = null; this.hl = {}; this.hover = null; this.alpha = sc.alpha || 1; this.flat = !!sc.flat; this.grab = sc.grab || null; this.texts = sc.texts || []; this.tm = null; this.tri = sc.tri ? { p: sc.tri, d: [0, 0, 0] } : null; cancelAnimationFrame(this.ag); cancelAnimationFrame(this.ab);
       if (this.gl) this.upload();
       if (!keep) this.fit(sc.box); else this.draw();
@@ -135,6 +136,17 @@
       this.N = new Float32Array([R[0][0], R[1][0], R[2][0], R[0][1], R[1][1], R[2][1], R[0][2], R[1][2], R[2][2]]);
     }
     proj(p) { const q = [p[0] - this.c[0], p[1] - this.c[1], p[2] - this.c[2]]; return [this.w / 2 + dot(this.R[0], q) * this.s + this.pan[0], this.h / 2 - dot(this.R[1], q) * this.s - this.pan[1], dot(this.R[2], q)]; }
+    unproj(x, y) { const a = (x - this.w / 2 - this.pan[0]) / this.s, b = (this.h / 2 - y - this.pan[1]) / this.s; return [0, 1, 2].map(k => +(this.c[k] + this.R[0][k] * a + this.R[1][k] * b).toFixed(3)); }
+    /* конец линии от руки: что она обвела и куда пришла */
+    inked(L) {
+      const near = Math.max(30, this.w * .05), on = [], to = []; let far = 0; for (const [n, p] of Object.entries(this.tg)) {
+        const q = this.proj(p); let a = 0, r = 0; for (let i = 0; i < L.length; i++) { const u = [L[i][0] - q[0], L[i][1] - q[1]]; r += Math.hypot(...u) / L.length; if (i) { const w = [L[i - 1][0] - q[0], L[i - 1][1] - q[1]]; a += Math.atan2(w[0] * u[1] - w[1] * u[0], w[0] * u[0] + w[1] * u[1]); } }
+        if (Math.abs(a) > 4.4 && r > 7 && r < Math.min(this.w, this.h) * .42) on.push(n); if ([L[0], L[L.length - 1]].some(e => Math.hypot(e[0] - q[0], e[1] - q[1]) < near) && Math.abs(a) < 2.5) to.push(n);
+      }
+      for (const e of L) far = Math.max(far, Math.hypot(e[0] - L[0][0], e[1] - L[0][1])); return { on, to, far };
+    }
+    /* повернуть модель к пометке, как команда Orient */
+    orient(n) { const m = this.mks.concat(this.my || []).find(q => q.n === n); if (!m) return; if (m.box) { const old = this.bb; this.fit(m.box); if (old) this.refit(old, 450); } else if (m.z) { this.tz = [m.z, m.pn]; } this.view(m.v, true); if (m.z) { const k = window.__fast || matchMedia('(prefers-reduced-motion:reduce)').matches; const set = () => { this.zoom = m.z; this.pan = m.pn.slice(); this.draw(); }; if (k) { cancelAnimationFrame(this.an); this.yaw = m.v[0]; this.pitch = m.v[1]; set(); } else setTimeout(set, 470); } }
     upload() {
       const gl = this.gl, mk = (k, a, T) => { this.buf[k] = this.buf[k] || gl.createBuffer(); const t = T || gl.ARRAY_BUFFER; gl.bindBuffer(t, this.buf[k]); gl.bufferData(t, a, gl.STATIC_DRAW); };
       const m = this.mesh; this.fr = [];
@@ -186,6 +198,11 @@
       this.ink.forEach(e => { let d = ''; for (let k = 0; k < e.p.length; k += 2) { const q = P([e.p[k] / 100, e.p[k + 1] / 100, 0]); d += (k ? 'L' : 'M') + f(q[0]) + ' ' + f(q[1]); } h += `<path class="ink ${e.c || ''}" d="${d}Z"/>`; });
       this.texts.forEach(e => { const q = P(e.at), z = Math.max(e.c ? 3 : 5, (e.s || 3.5) * this.s); h += `<text class="tx3 ${e.c || ''} ${this.hl[e.n] || ''}" x="${f(q[0])}" y="${f(q[1])}"${e.rot ? ` transform="rotate(${e.rot} ${f(q[0])} ${f(q[1])})"` : ''} font-size="${f(z)}" text-anchor="${e.al || 'middle'}">${e.t}</text>`; });
       if (this.rub) { const [a, b] = this.rub; h += `<path class="rub" d="M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}"/><circle class="rub" cx="${f(b[0])}" cy="${f(b[1])}" r="6"/>`; }
+      this.mks.concat(this.my || []).forEach(m => { // пометки от руки: видны только в том положении модели, в котором их рисовали
+        const dy = ((this.yaw - m.v[0] + 540) % 360) - 180; if (this.offm.has(m.n) || !m.live && Math.hypot(dy, this.pitch - m.v[1]) > .8) return;
+        h += `<g class="mkp ${m.c || ''}">` + m.s.map(a => { let d = ''; for (let k = 0; k < a.length; k += 3) { const q = P(a.slice(k, k + 3)); d += (k ? 'L' : 'M') + f(q[0]) + ' ' + f(q[1]); } return `<path d="${d}"/>`; }).join('') + (m.t || []).map(t => { const q = P(t.p), z = Math.max(12, Math.min(17, this.w / 34)), w = Math.min(wid(t.t, z) + 14, this.w - 8), x = Math.max(3, Math.min(this.w - w - 3, q[0])), y = Math.max(z + 6, Math.min(this.h - 8, q[1])); return `<rect x="${f(x)}" y="${f(y - z - 2)}" width="${f(w)}" height="${f(z + 11)}" rx="4"/><text x="${f(x + 7)}" y="${f(y + 1)}" style="font-size:${f(z)}px">${t.t.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>`; }).join('') + '</g>';
+      });
+      if (this.ring && this.tg[this.ring]) { const q = P(this.tg[this.ring]); h += `<circle class="ringh" cx="${f(q[0])}" cy="${f(q[1])}" r="34"/>`; }
       if (this.tri) { // стрелки трёх осей у выбранной детали
         const c = this.tri.p.map((v, k) => v + this.tri.d[k]), O = P(c); 'xyz'.split('').forEach((a, i) => { const q = this.triEnd(i, c), dx = q[0] - O[0], dy = q[1] - O[1], L = Math.hypot(dx, dy); if (L < 8) return; const u = [dx / L, dy / L]; h += `<g class="tri t${a}"><path d="M${f(O[0])} ${f(O[1])}L${f(q[0])} ${f(q[1])}"/><path class="hd" d="M${f(q[0] + u[0] * 9)} ${f(q[1] + u[1] * 9)}L${f(q[0] - u[1] * 6)} ${f(q[1] + u[0] * 6)}L${f(q[0] + u[1] * 6)} ${f(q[1] - u[0] * 6)}Z"/></g>`; }); h += `<circle class="tri0" cx="${f(O[0])}" cy="${f(O[1])}" r="5"/>`;
       }
@@ -244,17 +261,17 @@
       const xy = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
       const tol = e => e.pointerType === 'touch' ? 17 : 8;
       cv.addEventListener('contextmenu', e => e.preventDefault());
-      cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pt.set(e.pointerId, xy(e)); mv = 0; cancelAnimationFrame(this.an); st = { y: this.yaw, p: this.pitch, z: this.zoom, n: this.pan.slice(), a: xy(e), b: e.button, s: e.shiftKey || e.ctrlKey }; if (pt.size === 2) { const [a, b] = [...pt.values()]; st.d = Math.hypot(a[0] - b[0], a[1] - b[1]); st.m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; } cancelAnimationFrame(this.ag); st.h = pt.size === 1 && st.b === 0 ? this.handle(st.a, tol(e)) : null; if (st.h) { /* тянем ручку */ } else if (this.grab && pt.size === 1 && st.b === 0) { const h = this.pick(st.a[0], st.a[1], tol(e), 'face'); if (this.onTri(st.a[0], st.a[1]) || h && h.names.some(x => (this.grab.m || [this.grab.n]).includes(x))) st.g = this.startGrab(st.a); } else if (st) st.g = null; clearTimeout(lp); if (e.pointerType === 'touch') lp = setTimeout(() => { if (mv < 6 && pt.size === 1) { mv = 99; this.fire('context', st.a, 17); } }, 550); });
+      cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pt.set(e.pointerId, xy(e)); mv = 0; cancelAnimationFrame(this.an); st = { y: this.yaw, p: this.pitch, z: this.zoom, n: this.pan.slice(), a: xy(e), b: e.button, s: e.shiftKey || e.ctrlKey }; if (pt.size === 2) { const [a, b] = [...pt.values()]; st.d = Math.hypot(a[0] - b[0], a[1] - b[1]); st.m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; } cancelAnimationFrame(this.ag); if (this.pen && pt.size === 1 && st.b === 0) { clearTimeout(lp); st.k = [st.a]; if (!this.my || !this.my.live) this.my = { n: 'my', live: 1, v: [this.yaw, this.pitch], z: this.zoom, pn: this.pan.slice(), s: [], t: [] }; this.my.s.push(this.unproj(...st.a)); return; } if (st.k) return; st.h = pt.size === 1 && st.b === 0 ? this.handle(st.a, tol(e)) : null; if (st.h) { /* тянем ручку */ } else if (this.grab && pt.size === 1 && st.b === 0) { const h = this.pick(st.a[0], st.a[1], tol(e), 'face'); if (this.onTri(st.a[0], st.a[1]) || h && h.names.some(x => (this.grab.m || [this.grab.n]).includes(x))) st.g = this.startGrab(st.a); } else if (st) st.g = null; clearTimeout(lp); if (e.pointerType === 'touch') lp = setTimeout(() => { if (mv < 6 && pt.size === 1) { mv = 99; this.fire('context', st.a, 17); } }, 550); });
       cv.addEventListener('pointermove', e => {
         const q = xy(e);
         if (!pt.has(e.pointerId)) { if (e.pointerType !== 'mouse' || this.opt.nohover) return; const h = this.pick(q[0], q[1], 8, this.filter); const k = h ? h.t + h.i : '', o = this.hover ? this.hover.t + this.hover.i : ''; if (k !== o) { this.hover = h; cv.style.cursor = h ? 'pointer' : ''; this.draw(); } return; }
-        pt.set(e.pointerId, q); const dx = q[0] - st.a[0], dy = q[1] - st.a[1]; mv = Math.max(mv, Math.hypot(dx, dy));
+        pt.set(e.pointerId, q); if (st.k) { const z = st.k[st.k.length - 1]; if (Math.hypot(q[0] - z[0], q[1] - z[1]) > 2.5) { st.k.push(q); this.my.s[this.my.s.length - 1].push(...this.unproj(...q)); this.draw(); } return; } const dx = q[0] - st.a[0], dy = q[1] - st.a[1]; mv = Math.max(mv, Math.hypot(dx, dy));
         if (pt.size === 2) { const [a, b] = [...pt.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; this.zoom = clamp(st.z * d / st.d, .3, 8); this.pan = [st.n[0] + m[0] - st.m[0], st.n[1] - m[1] + st.m[1]]; mv = 99; this.draw(); if (this.onmove && Math.abs(d / st.d - 1) > .12) this.onmove({ kind: 'zoom', by: this.zoom, dir: d > st.d ? 'in' : 'out' }); return; }
         if (mv < 5) return; clearTimeout(lp); this.hover = null; if (st.h) { this.rub = [st.h.q, q]; const h = this.pick(q[0], q[1], tol(e) * 1.5, this.dropk); this.hover = h && h.names[0] !== st.h.n ? h : null; cv.style.cursor = 'grabbing'; this.draw(); return; } if (st.g) { st.g(q); cv.style.cursor = 'grabbing'; return; }
         if (st.b === 2 || st.s || this.opt.fixed) this.pan = [st.n[0] + dx, st.n[1] - dy]; else { this.yaw = st.y + dx * .5; this.pitch = clamp(st.p + dy * .5, -90, 90); }
         this.draw(); if (this.onmove) this.onmove({ kind: st.b === 2 || st.s || this.opt.fixed ? 'pan' : 'rotate', by: Math.hypot(this.yaw - st.y, this.pitch - st.p) });
       });
-      const up = e => { clearTimeout(lp); if (!pt.has(e.pointerId)) return; if (st.h) { pt.delete(e.pointerId); cv.style.cursor = ''; if (mv >= 5) this.drop(st.h.n, xy(e), tol(e)); else { this.hs = this.hs === st.h.n ? null : st.h.n; this.draw(); } return; } if (this.hs && mv < 5 && st.b === 0) { const n = this.hs; pt.delete(e.pointerId); this.drop(n, st.a, tol(e)); return; } if (st.g && mv >= 5) { const by = st.g(null); pt.delete(e.pointerId); cv.style.cursor = ''; if (this.onmove) this.onmove({ kind: 'grab', n: this.grab.n, by, end: true }); return; } const n = pt.size; pt.delete(e.pointerId); if (n > 1) return; if (mv < 5) { const now = e.timeStamp; if (st.b === 2) this.fire('context', st.a, tol(e)); else { this.fire('pick', st.a, tol(e)); if (now - last < 380) this.fire('double', st.a, tol(e)); last = now; } } else if (mv < 99 && this.onmove) this.onmove({ kind: st.b === 2 || st.s ? 'pan' : 'rotate', by: Math.hypot(this.yaw - st.y, this.pitch - st.p), end: true }); };
+      const up = e => { clearTimeout(lp); if (!pt.has(e.pointerId)) return; if (st.k) { pt.delete(e.pointerId); const L = st.k; st.k = null; if (L.length < 4) { this.my.s.pop(); this.draw(); return; } if (this.onpick) this.onpick({ kind: 'ink', ...this.inked(L), names: [] }); return; } if (st.h) { pt.delete(e.pointerId); cv.style.cursor = ''; if (mv >= 5) this.drop(st.h.n, xy(e), tol(e)); else { this.hs = this.hs === st.h.n ? null : st.h.n; this.draw(); } return; } if (this.hs && mv < 5 && st.b === 0) { const n = this.hs; pt.delete(e.pointerId); this.drop(n, st.a, tol(e)); return; } if (st.g && mv >= 5) { const by = st.g(null); pt.delete(e.pointerId); cv.style.cursor = ''; if (this.onmove) this.onmove({ kind: 'grab', n: this.grab.n, by, end: true }); return; } const n = pt.size; pt.delete(e.pointerId); if (n > 1) return; if (mv < 5) { const now = e.timeStamp; if (st.b === 2) this.fire('context', st.a, tol(e)); else { this.fire('pick', st.a, tol(e)); if (now - last < 380) this.fire('double', st.a, tol(e)); last = now; } } else if (mv < 99 && this.onmove) this.onmove({ kind: st.b === 2 || st.s ? 'pan' : 'rotate', by: Math.hypot(this.yaw - st.y, this.pitch - st.p), end: true }); };
       cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', e => { clearTimeout(lp); pt.delete(e.pointerId); }); cv.addEventListener('pointerleave', () => { if (this.hover) { this.hover = null; this.draw(); } });
       cv.addEventListener('wheel', e => { if (!this.opt.wheel) return; e.preventDefault(); const k = Math.exp(-e.deltaY * .0012); this.zoom = clamp(this.zoom * k, .3, 8); this.draw(); if (this.onmove) this.onmove({ kind: 'zoom', by: this.zoom, dir: e.deltaY < 0 ? 'in' : 'out' }); }, { passive: false });
       cv.addEventListener('keydown', e => { const k = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, -15], ArrowDown: [0, 15] }[e.key]; if (k && !this.opt.fixed) { e.preventDefault(); this.yaw += k[0]; this.pitch = clamp(this.pitch + k[1], -90, 90); this.draw(); if (this.onmove) this.onmove({ kind: 'rotate', by: 15, end: true }); } });

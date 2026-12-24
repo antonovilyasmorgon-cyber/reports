@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff">
 <title>1.6 Первая отладка: находим ошибки по шагам · KURS</title><meta name="description" content="Вы найдёте шесть ошибок в чужой программе и научите плату саму сообщать об аварии: светодиодом и строкой в PuTTY">
 <meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="1.6 Первая отладка: находим ошибки по шагам"><meta property="og:description" content="Вы найдёте шесть ошибок в чужой программе и научите плату саму сообщать об аварии: светодиодом и строкой в PuTTY"><meta property="og:url" content="https://antiplagiat.com.by/kurs/m01/6.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg?ca9dec33" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?ca9dec33">
-<link rel="stylesheet" href="../assets/nav.css?ca9dec33">
-<link rel="stylesheet" href="../assets/web.css?ca9dec33">
+<link rel="icon" href="../assets/icon.svg?785f2948" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?785f2948">
+<link rel="stylesheet" href="../assets/nav.css?785f2948">
+<link rel="stylesheet" href="../assets/web.css?785f2948">
 <link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()</script>
 </head>
 <body class="lesson" data-root="../" data-title="1.6 Первая отладка: находим ошибки по шагам">
 <a class="skip" href="#main">К содержанию</a>
@@ -123,8 +124,8 @@ LD2 коротко вспыхивает раз в пять секунд: при
 
 Build Finished. 0 errors, 1 warnings.</code></pre></div>
 <p>Компилятор просит скобки, но дело в слове assignment, присваивание. В условии стоит <code>=</code> вместо <code>==</code>. Строка кладёт в <code>fresh</code> число 10. Десять не ноль, значит, условие верно всегда, и прибор печатал бы строку после каждого измерения. Исправьте на <code>==</code> и соберите снова: <code>0 errors, 0 warnings</code>.</p>
-<aside class="co co-tip"><p class="co-t">Совет. Ноль предупреждений</p><p>Предупреждение за секунду находит то, на что с отладчиком уйдёт полчаса. Держите их на нуле: среди двадцати старых новое не заметить. Ключ <code>-Wextra</code> из урока <a href="../m01/5.html">1.5</a> добавляет ещё проверок, он пригодится в задании 5.</p></aside>
-<p>Остальные пять ошибок компилятор не видит. Мы собрали программу с <code>-Wall</code> и <code>-Wextra</code> для трёх плат и не получили ни одного сообщения.</p>
+<aside class="co co-tip"><p class="co-t">Совет. Ноль предупреждений</p><p>Предупреждение за секунду находит то, на что с отладчиком уйдёт полчаса. Держите их на нуле: среди двадцати старых новое не заметить. Ключ <code><span class="cw">-Wextra</span></code> из урока <a href="../m01/5.html">1.5</a> добавляет ещё проверок, он пригодится в задании 5.</p></aside>
+<p>Остальные пять ошибок компилятор не видит. Мы собрали программу с <code><span class="cw">-Wall</span></code> и <code><span class="cw">-Wextra</span></code> для трёх плат и не получили ни одного сообщения.</p>
 <h2 id="shag-4-pervyy-zapusk-i-okno-otladchika"><span id="b-s5"></span>Шаг 4. Первый запуск и окно отладчика<a aria-label="Ссылка на раздел" class="hl" href="#shag-4-pervyy-zapusk-i-okno-otladchika">#</a></h2>
 <p>Загрузите программу кнопкой <code>Run</code> и откройте PuTTY на скорости 115200.</p>
 <figure><img alt="Первый запуск. Прошивка работает в симуляторе" decoding="async" height="418" loading="lazy" src="../img/41f878f28d7b77.webp" style="max-width:min(100%,521px)" width="1203"/><figcaption><b>Рис. 1.6.3.</b> Первый запуск. Прошивка работает в симуляторе<br/>Источник: снимок автора курса</figcaption></figure>
@@ -149,11 +150,11 @@ CubeIDE соберёт программу, загрузит её и предл�
 <figure><img alt="Три шага на одной и той же строке" decoding="async" height="547" loading="lazy" src="../img/adad6ffadb09cb.webp" style="max-width:min(100%,680px)" width="1800"/><figcaption><b>Рис. 1.6.6.</b> Три шага на одной и той же строке</figcaption></figure>
 <aside class="co co-tip"><p class="co-t">Совет. Разминка на прошлом уроке</p><p>Закончите отладку (Ctrl+F2) и запустите её для <code>L05_Patterns</code>. Нажмите F8, понажимайте B1, потом <code>Suspend</code>. В <code>Expressions</code> добавьте <code>led</code> и раскройте: вот она, структура по полям. Добавьте <code>press_count</code> и посмотрите, сколько раз включали каждый узор. Значение можно и поменять: щёлкните число, впишите своё и нажмите Enter.</p></aside>
 <aside aria-label="Дополнительно: видео к разделу «Шаг 4. Первый запуск и окно отладчика #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=6xhzoDGi4qA&amp;t=1211s" rel="noopener noreferrer" target="_blank" title="YouTube: STM32CubeIDE. Установка, настройка и отладка. Часть 1">Окно Live Expressions</a><small>20:11–⁠21:46, 2 минуты, на русском, канал NR.electronics</small><p>Как смотреть на переменную, пока программа работает. Ролик 2020 года, окна немного изменились.</p></li><li><a href="https://www.youtube.com/watch?v=wgoxaknslw8&amp;t=164s" rel="noopener noreferrer" target="_blank" title="YouTube: How to Debug STM32 in STM32CubeIDE (Beginner Guide)">Отладчик CubeIDE от запуска до регистров</a><small>2:44–⁠11:58, 9 минут, на английском, канал ControllersTech</small><p>Запуск, точки остановки, значения переменных и окно регистров. Ролик 2026 года.</p></li></ul></aside><h2 id="sluchay-1-zharko-a-pribor-pishet-ok"><span id="b-s6"></span>Случай 1. Жарко, а прибор пишет OK<a aria-label="Ссылка на раздел" class="hl" href="#sluchay-1-zharko-a-pribor-pishet-ok">#</a></h2>
-<h4 id="chto-vidim">Что видим<a aria-label="Ссылка на раздел" class="hl" href="#chto-vidim">#</a></h4>
+<h4 aria-level="3" id="chto-vidim">Что видим<a aria-label="Ссылка на раздел" class="hl" href="#chto-vidim">#</a></h4>
 <p><code>avg 31.30  limit 30.00  OK</code>. По списку из шага 2 здесь должно быть <code>HOT</code>.</p>
-<h4 id="chto-predpolagaem">Что предполагаем<a aria-label="Ссылка на раздел" class="hl" href="#chto-predpolagaem">#</a></h4>
+<h4 aria-level="3" id="chto-predpolagaem">Что предполагаем<a aria-label="Ссылка на раздел" class="hl" href="#chto-predpolagaem">#</a></h4>
 <p>Либо сравниваются не те числа, что на экране, либо числа верные, но выбрана не та ветка. Остановимся перед печатью и проверим обе догадки.</p>
-<h4 id="kuda-smotrim">Куда смотрим<a aria-label="Ссылка на раздел" class="hl" href="#kuda-smotrim">#</a></h4>
+<h4 aria-level="3" id="kuda-smotrim">Куда смотрим<a aria-label="Ссылка на раздел" class="hl" href="#kuda-smotrim">#</a></h4>
 <ol><li>
 Запустите отладку <code>L06_Debug</code>. В <code>main.c</code> поставьте точку останова на строку 104, где вызвана <code>Meter_Text</code>, и нажмите F8. Через секунду программа встанет на ней.
 </li><li>
@@ -165,9 +166,9 @@ F5. Вы внутри <code>Status_Text</code>: <code>avg</code> = 3130, <code>l
 </li><li>
 F6. Подсветка перепрыгнула сразу на <code class="cw">text = "OK";</code>. Этот момент нарисован на рис. 1.6.4, кружок там для примера.
 </li></ol>
-<h4 id="chto-nashli">Что нашли<a aria-label="Ссылка на раздел" class="hl" href="#chto-nashli">#</a></h4>
+<h4 aria-level="3" id="chto-nashli">Что нашли<a aria-label="Ссылка на раздел" class="hl" href="#chto-nashli">#</a></h4>
 <p>Условия проверяются сверху вниз, выполняется первое верное. 3130 больше 1500, поэтому <code>OK</code>, а до сравнения с порогом очередь не дошла. При пороге 30,00 эта функция не напишет <code>HOT</code> никогда.</p>
-<h4 id="kak-ispravili">Как исправили<a aria-label="Ссылка на раздел" class="hl" href="#kak-ispravili">#</a></h4>
+<h4 aria-level="3" id="kak-ispravili">Как исправили<a aria-label="Ссылка на раздел" class="hl" href="#kak-ispravili">#</a></h4>
 <p>Самый высокий порог проверяется первым:</p>
 <div class="code"><div class="code-h"><span>meter.c, функция Status_<wbr/>Text</span><button class="copy" type="button">Копировать</button></div><pre style="--n:18" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-k">const</span><span class="y-w"> </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-nf">Status_Text</span><span class="y-p">(</span><span class="y-kt">int16_t</span><span class="y-w"> </span><span class="y-n">avg</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">int16_t</span><span class="y-w"> </span><span class="y-n">limit</span><span class="y-p">)</span>
 <span class="y-p">{</span>
@@ -188,14 +189,14 @@ F6. Подсветка перепрыгнула сразу на <code class="cw"
 <span class="y-w">  </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">text</span><span class="y-p">;</span>
 <span class="y-p">}</span></code></pre></div>
 <p>Снимите точку останова, нажмите <code>Terminate and Relaunch</code>, потом F8. Первая строка теперь кончается на <code>HOT</code>. Строки 40 и 50 тоже, хотя в теплице 21 градус: виноват ползущий порог, до него дойдём.</p>
-<h4 id="kak-ne-dopustit-vpred">Как не допустить впредь<a aria-label="Ссылка на раздел" class="hl" href="#kak-ne-dopustit-vpred">#</a></h4>
+<h4 aria-level="3" id="kak-ne-dopustit-vpred">Как не допустить впредь<a aria-label="Ссылка на раздел" class="hl" href="#kak-ne-dopustit-vpred">#</a></h4>
 <p>Проверьте каждую ветку хотя бы раз. Здесь хватило бы трёх чисел: 3130, 2150 и 1200. И пишите по одному действию на строке. В <code>Meter_Text</code> каждое значение сначала получает имя, потом печатается. Если вложить все вызовы прямо в <code>snprintf</code>, в <code>Variables</code> не будет ни <code>now</code>, ни <code>avg</code>.</p>
 <h2 id="sluchay-2-na-pyatoy-sekunde-tishina"><span id="b-s7"></span>Случай 2. На пятой секунде тишина<a aria-label="Ссылка на раздел" class="hl" href="#sluchay-2-na-pyatoy-sekunde-tishina">#</a></h2>
-<h4 id="chto-vidim-2">Что видим<a aria-label="Ссылка на раздел" class="hl" href="#chto-vidim-2">#</a></h4>
+<h4 aria-level="3" id="chto-vidim-2">Что видим<a aria-label="Ссылка на раздел" class="hl" href="#chto-vidim-2">#</a></h4>
 <p>После строки 50 плата молчит, LD2 горит и не гаснет. После RESET всё повторяется: снова ровно пять секунд.</p>
-<h4 id="chto-predpolagaem-2">Что предполагаем<a aria-label="Ссылка на раздел" class="hl" href="#chto-predpolagaem-2">#</a></h4>
+<h4 aria-level="3" id="chto-predpolagaem-2">Что предполагаем<a aria-label="Ссылка на раздел" class="hl" href="#chto-predpolagaem-2">#</a></h4>
 <p>Программа где-то застряла. Подсказка есть: раз в пять секунд должен вспыхивать светодиод.</p>
-<h4 id="kuda-smotrim-2">Куда смотрим<a aria-label="Ссылка на раздел" class="hl" href="#kuda-smotrim-2">#</a></h4>
+<h4 aria-level="3" id="kuda-smotrim-2">Куда смотрим<a aria-label="Ссылка на раздел" class="hl" href="#kuda-smotrim-2">#</a></h4>
 <p>Точку останова ставить некуда, места мы не знаем. Поступим наоборот: пусть программа зависнет, а потом посмотрим, где она.</p>
 <ol><li>
 Запустите отладку и нажмите F8. Дождитесь, когда LD2 загорится.
@@ -207,7 +208,7 @@ F6. Подсветка перепрыгнула сразу на <code class="cw"
 <figure><img alt="Стек вызовов зависшей программы и круг, из которого она не может выйти" decoding="async" height="743" loading="lazy" src="../img/69e5ce18062687.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption><b>Рис. 1.6.7.</b> Стек вызовов зависшей программы и круг, из которого она не может выйти</figcaption></figure>
 <p>Читайте снизу вверх. <code>main</code> вызвала <code>HAL_Delay(100)</code>. Её прервал SysTick, прерывание отладчик отмечает строкой <code>&lt;signal handler called&gt;</code>. Функция <code>SysTick_Handler</code>, её называют обработчиком прерывания, вызвала <code>HAL_Delay(50)</code>, и там процессор сейчас. Щёлкните строку стека, и редактор покажет это место, а <code>Variables</code> – переменные этой функции. У верхней <code>HAL_Delay</code> <code>tickstart</code> = 5000, <code>wait</code> = 51.</p>
 <p>Добавьте в <code>Expressions</code> имя <code>uwTick</code>, это счётчик миллисекунд HAL. В нём 5000. Нажмите F8, подождите и снова <code>Suspend</code>. Опять 5000: часы стоят.</p>
-<h4 id="chto-nashli-2">Что нашли<a aria-label="Ссылка на раздел" class="hl" href="#chto-nashli-2">#</a></h4>
+<h4 aria-level="3" id="chto-nashli-2">Что нашли<a aria-label="Ссылка на раздел" class="hl" href="#chto-nashli-2">#</a></h4>
 <p><code>HAL_Delay(50)</code> ждёт, пока <code>uwTick</code> дорастёт до 5051. Единицу к нему прибавляет тот же <code>SysTick_Handler</code>. Сработать снова он не может, пока не закончился. А закончиться не может, пока не дождётся <code>HAL_Delay</code>.</p>
 <div class="code"><div class="code-h"><span>stm32f4xx_<wbr/>it.c</span><button class="copy" type="button">Копировать</button></div><pre style="--n:9" tabindex="0"><code><span class="y-w">  </span><span class="y-cm">/* USER CODE BEGIN SysTick_IRQn 1 */</span>
 <span class="y-w">  </span><span class="y-cm">/* Раз в пять секунд короткая вспышка: прибор жив */</span>
@@ -218,7 +219,7 @@ F6. Подсветка перепрыгнула сразу на <code class="cw"
 <span class="y-w">    </span><span class="y-n">HAL_GPIO_WritePin</span><span class="y-p">(</span><span class="y-n">LD2_GPIO_Port</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LD2_Pin</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_RESET</span><span class="y-p">);</span>
 <span class="y-w">  </span><span class="y-p">}</span>
 <span class="y-w">  </span><span class="y-cm">/* USER CODE END SysTick_IRQn 1 */</span></code></pre></div>
-<h4 id="kak-ispravili-2">Как исправили<a aria-label="Ссылка на раздел" class="hl" href="#kak-ispravili-2">#</a></h4>
+<h4 aria-level="3" id="kak-ispravili-2">Как исправили<a aria-label="Ссылка на раздел" class="hl" href="#kak-ispravili-2">#</a></h4>
 <p>Обработчик и так вызывается каждую миллисекунду, ждать ему незачем. Пусть на нулевой миллисекунде зажигает светодиод, на пятидесятой гасит:</p>
 <div class="code"><div class="code-h"><span>stm32f4xx_<wbr/>it.c</span><button class="copy" type="button">Копировать</button></div><pre style="--n:13" tabindex="0"><code><span class="y-w">  </span><span class="y-cm">/* USER CODE BEGIN SysTick_IRQn 1 */</span>
 <span class="y-w">  </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">ms</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">HAL_GetTick</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">%</span><span class="y-w"> </span><span class="y-mi">5000U</span><span class="y-p">;</span><span class="y-w">   </span><span class="y-cm">/* сколько прошло внутри пяти секунд */</span>
@@ -233,15 +234,15 @@ F6. Подсветка перепрыгнула сразу на <code class="cw"
 <span class="y-w">    </span><span class="y-n">HAL_GPIO_WritePin</span><span class="y-p">(</span><span class="y-n">LD2_GPIO_Port</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">LD2_Pin</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">GPIO_PIN_RESET</span><span class="y-p">);</span>
 <span class="y-w">  </span><span class="y-p">}</span>
 <span class="y-w">  </span><span class="y-cm">/* USER CODE END SysTick_IRQn 1 */</span></code></pre></div>
-<h4 id="kak-ne-dopustit-vpred-2">Как не допустить впредь<a aria-label="Ссылка на раздел" class="hl" href="#kak-ne-dopustit-vpred-2">#</a></h4>
+<h4 aria-level="3" id="kak-ne-dopustit-vpred-2">Как не допустить впредь<a aria-label="Ссылка на раздел" class="hl" href="#kak-ne-dopustit-vpred-2">#</a></h4>
 <p>В обработчике прерывания не ждут: ни <code>HAL_Delay</code>, ни цикла ожидания, ни печати. Зашёл, отметил, вышел. Подробнее об этом в уроке <a href="../m03/2.html">3.2</a>. Ожидание флага, который никто не поставил, выглядит так же: <code>Suspend</code> и строка с <code>while</code> наверху стека.</p>
 <p>Загрузите исправленную программу. LD2 вспыхивает как надо, строки идут дальше, но после строки 100 прибор опять замолкает. Это уже другая ошибка, случай 4. Сначала займёмся порогом.</p>
 <h2 id="sluchay-3-porog-menyaetsya-sam"><span id="b-s8"></span>Случай 3. Порог меняется сам<a aria-label="Ссылка на раздел" class="hl" href="#sluchay-3-porog-menyaetsya-sam">#</a></h2>
-<h4 id="chto-vidim-3">Что видим<a aria-label="Ссылка на раздел" class="hl" href="#chto-vidim-3">#</a></h4>
+<h4 aria-level="3" id="chto-vidim-3">Что видим<a aria-label="Ссылка на раздел" class="hl" href="#chto-vidim-3">#</a></h4>
 <p>30.00, 29.98, 23.07, 21.55, 21.52. Порог похож на температуру.</p>
-<h4 id="chto-predpolagaem-3">Что предполагаем<a aria-label="Ссылка на раздел" class="hl" href="#chto-predpolagaem-3">#</a></h4>
+<h4 aria-level="3" id="chto-predpolagaem-3">Что предполагаем<a aria-label="Ссылка на раздел" class="hl" href="#chto-predpolagaem-3">#</a></h4>
 <p>Порог записывает одна строка в <code>Meter_Init</code>, и выполняется она один раз. Значит, в ячейку пишет кто-то, у кого слова <code>limit</code> в строке нет. Глазами такое не найти.</p>
-<h4 id="kuda-smotrim-3">Куда смотрим<a aria-label="Ссылка на раздел" class="hl" href="#kuda-smotrim-3">#</a></h4>
+<h4 aria-level="3" id="kuda-smotrim-3">Куда смотрим<a aria-label="Ссылка на раздел" class="hl" href="#kuda-smotrim-3">#</a></h4>
 <p>Блок отладки умеет сторожить ячейку: он остановит процессор, как только в неё запишут. Это называется точкой наблюдения, по-английски watchpoint. У F446RE таких сторожей четыре.</p>
 <ol><li>
 Поставьте точку останова на строку 96, первую в цикле. Запустите отладку и нажмите F8.
@@ -257,10 +258,10 @@ New value = 2998
 Meter_Add (m=0x2000020c &lt;meter&gt;, t=2998) at meter.c:24
 24      m-&gt;head++;</code></pre></div>
 <p>Процессор останавливается уже после записи, поэтому подсвечена следующая строка. Виновата предыдущая, 23: <code>m-&gt;last[m-&gt;head] = t;</code>. В <code>Variables</code> <code>t</code> = 2998, а в структуре <code>head</code> = 10.</p>
-<h4 id="chto-nashli-3">Что нашли<a aria-label="Ссылка на раздел" class="hl" href="#chto-nashli-3">#</a></h4>
+<h4 aria-level="3" id="chto-nashli-3">Что нашли<a aria-label="Ссылка на раздел" class="hl" href="#chto-nashli-3">#</a></h4>
 <figure><img alt="Одиннадцатое измерение легло мимо массива" decoding="async" height="613" loading="lazy" src="../img/f845ad30e8d711.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 1.6.8.</b> Одиннадцатое измерение легло мимо массива</figcaption></figure>
 <p>В массиве десять ячеек, с номерами от 0 до 9. Ячейки <code>last[10]</code> нет, на её месте в памяти лежит следующее поле структуры, <code>limit</code>. Туда и попало одиннадцатое измерение, 29,98. Пропустила его проверка в строке 25: <code>if (m-&gt;head &gt; METER_SIZE)</code>. Десять не больше десяти.</p>
-<h4 id="kak-ispravili-3">Как исправили<a aria-label="Ссылка на раздел" class="hl" href="#kak-ispravili-3">#</a></h4>
+<h4 aria-level="3" id="kak-ispravili-3">Как исправили<a aria-label="Ссылка на раздел" class="hl" href="#kak-ispravili-3">#</a></h4>
 <div class="code"><div class="code-h"><span>meter.c, функция Meter_<wbr/>Add</span><button class="copy" type="button">Копировать</button></div><pre style="--n:10" tabindex="0"><code><span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">Meter_Add</span><span class="y-p">(</span><span class="y-n">Meter</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">m</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-kt">int16_t</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-p">)</span>
 <span class="y-p">{</span>
 <span class="y-w">  </span><span class="y-n">m</span><span class="y-o">-&gt;</span><span class="y-n">last</span><span class="y-p">[</span><span class="y-n">m</span><span class="y-o">-&gt;</span><span class="y-n">head</span><span class="y-p">]</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-p">;</span>
@@ -272,15 +273,15 @@ Meter_Add (m=0x2000020c &lt;meter&gt;, t=2998) at meter.c:24
 <span class="y-w">  </span><span class="y-n">m</span><span class="y-o">-&gt;</span><span class="y-n">number</span><span class="y-o">++</span><span class="y-p">;</span>
 <span class="y-p">}</span></code></pre></div>
 <p>Уберите точку наблюдения: <code>Run &gt; Remove All Breakpoints</code>.</p>
-<h4 id="kak-ne-dopustit-vpred-3">Как не допустить впредь<a aria-label="Ссылка на раздел" class="hl" href="#kak-ne-dopustit-vpred-3">#</a></h4>
+<h4 aria-level="3" id="kak-ne-dopustit-vpred-3">Как не допустить впредь<a aria-label="Ссылка на раздел" class="hl" href="#kak-ne-dopustit-vpred-3">#</a></h4>
 <p>Номер ячейки меньше размера – можно брать. Дорос до размера – пора в начало. Поэтому рядом с размером массива пишут <code>&lt;</code> или <code>&gt;=</code>, а знаки <code>&lt;=</code> и <code>&gt;</code> там почти всегда ошибка.</p>
 <aside class="co co-note"><p class="co-t">К сведению. Здесь удобно прерваться</p><p>Три ошибки из пяти найдены. Во второй вечер: авария HARD FAULT, одна неверная строка из семи, сообщение об аварии и задания.</p></aside>
 <h2 id="sluchay-4-hard-fault"><span id="b-s9"></span>Случай 4. HARD FAULT<a aria-label="Ссылка на раздел" class="hl" href="#sluchay-4-hard-fault">#</a></h2>
-<h4 id="chto-vidim-4">Что видим<a aria-label="Ссылка на раздел" class="hl" href="#chto-vidim-4">#</a></h4>
+<h4 aria-level="3" id="chto-vidim-4">Что видим<a aria-label="Ссылка на раздел" class="hl" href="#chto-vidim-4">#</a></h4>
 <p>Порог починили, и стало хуже. Прибор здоровается и молчит: ни одной строки, LD2 не вспыхивает. Запустите отладку и нажмите F8. Через секунду программа остановится сама, наверху стека <code>HardFault_Handler</code>.</p>
-<h4 id="chto-predpolagaem-4">Что предполагаем<a aria-label="Ссылка на раздел" class="hl" href="#chto-predpolagaem-4">#</a></h4>
+<h4 aria-level="3" id="chto-predpolagaem-4">Что предполагаем<a aria-label="Ссылка на раздел" class="hl" href="#chto-predpolagaem-4">#</a></h4>
 <p>HARD FAULT встречался в уроке <a href="../m01/2.html">1.2</a>: процессор не смог выполнить команду. Чаще всего она обращалась по адресу, где ничего нет. Адрес берётся из указателя или из номера ячейки, там и надо искать.</p>
-<h4 id="kuda-smotrim-4">Куда смотрим<a aria-label="Ссылка на раздел" class="hl" href="#kuda-smotrim-4">#</a></h4>
+<h4 aria-level="3" id="kuda-smotrim-4">Куда смотрим<a aria-label="Ссылка на раздел" class="hl" href="#kuda-smotrim-4">#</a></h4>
 <p>Сначала в окно Debug:</p>
 <div class="code out"><div class="code-h"><span>Стек вызовов</span><button class="copy" type="button">Копировать</button></div><pre style="--n:5" tabindex="0"><code>HardFault_Handler() at stm32f4xx_it.c:37
 &lt;signal handler called&gt;()
@@ -306,10 +307,10 @@ $2 = 0x2002020a</code></pre></div>
 <figure><img alt="Адрес сбоя и восемь чисел, которые процессор сохранил в стеке" decoding="async" height="750" loading="lazy" src="../img/2adfdc05cb3abb.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 1.6.9.</b> Адрес сбоя и восемь чисел, которые процессор сохранил в стеке</figcaption></figure>
 <p class="tcap"><b>Таблица 1.6.5.</b> Самые частые значения CFSR</p>
 <div class="tw tcs" style='--h2:"Имя: ";--h3:"Что случилось: "'><table><thead><tr><th>CFSR</th><th>Имя</th><th>Что случилось</th></tr></thead><tbody><tr><td><code class="cw">0x00008200</code></td><td>PRECISERR, BFARVALID</td><td>Обращение по адресу, где ничего нет. Адрес лежит в BFAR</td></tr><tr><td><code class="cw">0x00000400</code></td><td>IMPRECISERR</td><td>То же при записи. Адреса нет, виновата строка чуть выше</td></tr><tr><td><code class="cw">0x00010000</code></td><td>UNDEFINSTR</td><td>Процессор попал туда, где лежит не программа</td></tr><tr><td><code class="cw">0x00020000</code></td><td>INVSTATE</td><td>Вызвали функцию по испорченному указателю</td></tr><tr><td><code class="cw">0x02000000</code></td><td>DIVBYZERO</td><td>Целое делят на ноль. При отладке CubeIDE это проверяет</td></tr></tbody></table></div>
-<h4 id="chto-nashli-4">Что нашли<a aria-label="Ссылка на раздел" class="hl" href="#chto-nashli-4">#</a></h4>
+<h4 aria-level="3" id="chto-nashli-4">Что нашли<a aria-label="Ссылка на раздел" class="hl" href="#chto-nashli-4">#</a></h4>
 <p><code>Meter_Last</code> брала ячейку перед <code>head</code>: <code>uint16_t i = m-&gt;head - 1U;</code>. После десяти измерений <code>head</code> вернулся в ноль. Минус единицы у беззнакового числа нет, вместо неё вышло 65535. До такой ячейки от начала массива 131 070 байтов, а это уже за концом RAM.</p>
 <p>До починки порога авария тоже случалась, только позже. Круг тогда был из одиннадцати ячеек, и <code>head</code> = 0 впервые совпал с печатью на 110-м измерении, после строки 100. Одна ошибка прятала другую, это бывает часто.</p>
-<h4 id="kak-ispravili-4">Как исправили<a aria-label="Ссылка на раздел" class="hl" href="#kak-ispravili-4">#</a></h4>
+<h4 aria-level="3" id="kak-ispravili-4">Как исправили<a aria-label="Ссылка на раздел" class="hl" href="#kak-ispravili-4">#</a></h4>
 <div class="code"><div class="code-h"><span>meter.c, функция Meter_<wbr/>Last</span><button class="copy" type="button">Копировать</button></div><pre style="--n:14" tabindex="0"><code><span class="y-kt">int16_t</span><span class="y-w"> </span><span class="y-nf">Meter_Last</span><span class="y-p">(</span><span class="y-k">const</span><span class="y-w"> </span><span class="y-n">Meter</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">m</span><span class="y-p">)</span>
 <span class="y-p">{</span>
 <span class="y-w">  </span><span class="y-kt">uint16_t</span><span class="y-w"> </span><span class="y-n">i</span><span class="y-p">;</span>
@@ -324,19 +325,19 @@ $2 = 0x2002020a</code></pre></div>
 <span class="y-w">  </span><span class="y-p">}</span>
 <span class="y-w">  </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">m</span><span class="y-o">-&gt;</span><span class="y-n">last</span><span class="y-p">[</span><span class="y-n">i</span><span class="y-p">];</span>
 <span class="y-p">}</span></code></pre></div>
-<h4 id="kak-ne-dopustit-vpred-4">Как не допустить впредь<a aria-label="Ссылка на раздел" class="hl" href="#kak-ne-dopustit-vpred-4">#</a></h4>
+<h4 aria-level="3" id="kak-ne-dopustit-vpred-4">Как не допустить впредь<a aria-label="Ссылка на раздел" class="hl" href="#kak-ne-dopustit-vpred-4">#</a></h4>
 <p>Прежде чем вычитать из беззнакового числа, проверьте, не меньше ли оно вычитаемого.</p>
 <aside class="co co-note"><p class="co-t">К сведению. Если стек встретился с переменными</p><p>В уроке <a href="../m01/2.html">1.2</a> мы обещали вернуться к этой поломке. Стек растёт вниз и молча затирает переменные, потом выходит за начало RAM, и приходит HARD FAULT. Мы проверили это функцией, которая вызывает саму себя: после 910 вызовов указатель стека <code>sp</code> дошёл до <code>0x1FFFFF60</code>. Поэтому при странном сбое наберите <code class="cw">print $sp</code>. Меньше <code>0x20000000</code> – стек кончился. Причин обычно две: функция вызывает сама себя или внутри функции заведён огромный массив.</p></aside>
 <h2 id="sluchay-5-odna-nevernaya-stroka-iz-semi"><span id="b-s10"></span>Случай 5. Одна неверная строка из семи<a aria-label="Ссылка на раздел" class="hl" href="#sluchay-5-odna-nevernaya-stroka-iz-semi">#</a></h2>
-<h4 id="chto-vidim-5">Что видим<a aria-label="Ссылка на раздел" class="hl" href="#chto-vidim-5">#</a></h4>
+<h4 aria-level="3" id="chto-vidim-5">Что видим<a aria-label="Ссылка на раздел" class="hl" href="#chto-vidim-5">#</a></h4>
 <p>Прибор работает ровно, порог на месте. Но посмотрите на строку 70:</p>
 <div class="code out"><div class="code-h"><span>PuTTY</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code> 60: now 21.49  avg 21.58  limit 30.00  OK
  70: now 21.71  avg 27.94  limit 30.00  OK
  80: now 21.66  avg 21.61  limit 30.00  OK</code></pre></div>
 <p>За секунду теплица нагрелась на шесть градусов и тут же остыла.</p>
-<h4 id="chto-predpolagaem-5">Что предполагаем<a aria-label="Ссылка на раздел" class="hl" href="#chto-predpolagaem-5">#</a></h4>
+<h4 aria-level="3" id="chto-predpolagaem-5">Что предполагаем<a aria-label="Ссылка на раздел" class="hl" href="#chto-predpolagaem-5">#</a></h4>
 <p>Среди измерений с 61-го по 70-е одно неправильное. Прикинем, какое. Среднее выросло на 6,36, значит, в сумме десяти чисел лишние 63,6. Одно из них около 85.</p>
-<h4 id="kuda-smotrim-5">Куда смотрим<a aria-label="Ссылка на раздел" class="hl" href="#kuda-smotrim-5">#</a></h4>
+<h4 aria-level="3" id="kuda-smotrim-5">Куда смотрим<a aria-label="Ссылка на раздел" class="hl" href="#kuda-smotrim-5">#</a></h4>
 <p>Простая точка в цикле остановит программу на каждом измерении, и F8 придётся нажать шестьдесят раз. Дадим точке условие.</p>
 <ol><li>
 Запустите отладку и поставьте точку останова на строку 98, <code>Meter_Add(&amp;meter, t);</code>.
@@ -347,9 +348,9 @@ F8. Через шесть секунд программа встанет: <code>
 </li></ol>
 <p>Условие пишется на C. Не знаете, какого числа ждать, – впишите <code>meter.number &gt;= 60</code> и дальше идите по F8: 2166, 2168, 8500. Процессор при этом всё равно останавливается на каждом проходе, GDB проверяет условие и пускает его дальше. Поэтому программа с такой точкой идёт медленнее.</p>
 <p>Догадку можно проверить, не трогая код. Впишите в <code>Variables</code> вместо 8500 число 2167 и нажмите F8. Строка 70 придёт с обычным средним, <code class="cw">avg 21.60</code>. Значит, дело в этом числе.</p>
-<h4 id="chto-nashli-5">Что нашли<a aria-label="Ссылка на раздел" class="hl" href="#chto-nashli-5">#</a></h4>
+<h4 aria-level="3" id="chto-nashli-5">Что нашли<a aria-label="Ссылка на раздел" class="hl" href="#chto-nashli-5">#</a></h4>
 <p>85 градусов в теплице не бывает. Датчик ошибся, программа поверила. Таблица у нас придуманная, а число взято из жизни: в датчике DS18B20 после включения лежит ровно +85 °C, и программа, которая поторопилась, прочитает его вместо измерения.</p>
-<h4 id="kak-ispravili-5">Как исправили<a aria-label="Ссылка на раздел" class="hl" href="#kak-ispravili-5">#</a></h4>
+<h4 aria-level="3" id="kak-ispravili-5">Как исправили<a aria-label="Ссылка на раздел" class="hl" href="#kak-ispravili-5">#</a></h4>
 <p>Невозможное число не доходит до прибора:</p>
 <div class="code"><div class="code-h"><span>main.c</span><button class="copy" type="button">Копировать</button></div><pre style="--n:13" tabindex="0"><code><span class="y-cm">/* USER CODE BEGIN PD */</span>
 <span class="y-cp">#define LIMIT         3000          </span><span class="y-cm">/* порог тревоги: 30,00 градуса */</span>
@@ -364,7 +365,7 @@ F8. Через шесть секунд программа встанет: <code>
 <span class="y-w">      </span><span class="y-n">Meter_Add</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">meter</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-p">);</span>
 <span class="y-w">      </span><span class="y-n">fresh</span><span class="y-o">++</span><span class="y-p">;</span>
 <span class="y-w">    </span><span class="y-p">}</span></code></pre></div>
-<h4 id="kak-ne-dopustit-vpred-5">Как не допустить впредь<a aria-label="Ссылка на раздел" class="hl" href="#kak-ne-dopustit-vpred-5">#</a></h4>
+<h4 aria-level="3" id="kak-ne-dopustit-vpred-5">Как не допустить впредь<a aria-label="Ссылка на раздел" class="hl" href="#kak-ne-dopustit-vpred-5">#</a></h4>
 <p>У всего, что приходит снаружи, проверяйте границы: у датчика, у кнопки, у текста из порта. Плохое число отбрасывают на входе, пока оно не смешалось с хорошими.</p>
 <p>Загрузите программу и сверьтесь со списком из шага 2. Теперь всё сходится:</p>
 <div class="code out"><div class="code-h"><span>PuTTY</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code> 70: now 21.53  avg 21.59  limit 30.00  OK
@@ -500,7 +501,7 @@ F8. Через шесть секунд программа встанет: <code>
 <h2 id="chto-menyaetsya-na-g071rb-i-h743zi2"><span id="b-s16"></span>Что меняется на G071RB и H743ZI2<a aria-label="Ссылка на раздел" class="hl" href="#chto-menyaetsya-na-g071rb-i-h743zi2">#</a></h2>
 <p>Приёмы и окна те же, папку <code>Core</code> берите из <a class="fl" href="../files/kurs-1.6.zip" download title="Скачать архив с этими файлами"><code>Код_с_ошибками</code></a> для своей платы. Номера строк совпадут везде, кроме файла прерываний у G071RB: там <code>HAL_Delay(50)</code> стоит в строке 82, а не 137.</p>
 <p class="tcap"><b>Таблица 1.6.9.</b> Отладка на трёх платах</p>
-<div class="tw"><table><thead><tr><th></th><th>F446RE, Cortex-M4</th><th>G071RB, Cortex-M0+</th><th>H743ZI2, Cortex-M7</th></tr></thead><tbody><tr><td>Точек останова</td><td>6</td><td>4</td><td>8</td></tr><tr><td>Точек наблюдения</td><td>4</td><td>2</td><td>4</td></tr><tr><td>CFSR, BFAR, Fault Analyzer</td><td>Есть</td><td>Нет</td><td>Есть</td></tr><tr><td><code class="cw">uint32_t</code> по неровному адресу</td><td>Читается</td><td>HARD FAULT</td><td>Читается</td></tr><tr><td>Файл прерываний</td><td><code class="c-l">stm32f4xx_<wbr>it<wbr>.c</code></td><td><code class="c-l">stm32g0xx_<wbr>it<wbr>.c</code></td><td><code class="c-l">stm32h7xx_<wbr>it<wbr>.c</code></td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><td></td><th>F446RE, Cortex-M4</th><th>G071RB, Cortex-M0+</th><th>H743ZI2, Cortex-M7</th></tr></thead><tbody><tr><td>Точек останова</td><td>6</td><td>4</td><td>8</td></tr><tr><td>Точек наблюдения</td><td>4</td><td>2</td><td>4</td></tr><tr><td>CFSR, BFAR, Fault Analyzer</td><td>Есть</td><td>Нет</td><td>Есть</td></tr><tr><td><code class="cw">uint32_t</code> по неровному адресу</td><td>Читается</td><td>HARD FAULT</td><td>Читается</td></tr><tr><td>Файл прерываний</td><td><code class="c-l">stm32f4xx_<wbr>it<wbr>.c</code></td><td><code class="c-l">stm32g0xx_<wbr>it<wbr>.c</code></td><td><code class="c-l">stm32h7xx_<wbr>it<wbr>.c</code></td></tr></tbody></table></div>
 <p>У G071RB ядро проще. Любой сбой приходит в <code>HardFault_Handler</code>, регистра с причиной нет, и <code>Panic</code> печатает только <code class="cw">HARD FAULT</code>. Зато стек и восемь сохранённых чисел на месте, поэтому строку вы найдёте тем же способом. Ещё одна частая причина сбоя на этом ядре – чтение числа <code>uint32_t</code> с адреса, который не делится на 4. Мы проверили в QEMU: Cortex-M0 падает, Cortex-M4 читает. Подробнее об этом в уроке <a href="../m01/8.html">1.8</a>.</p>
 <p>На H743ZI2 случай 4 зависит от того, где лежат переменные. Наберите <code class="cw">print &amp;meter</code>. Адрес начинается с <code>0x2000</code> – будет HARD FAULT, как на F446RE. С <code>0x2400</code> – переменные лежат в большой памяти на 512 КБ, <code>last[65535]</code> попадает внутрь неё, и прибор печатает то, что там нашлось. На «<a href="../board.html">Плате на экране</a>» вышло <code class="cw">now 0.00</code>. Аварии нет, а ошибка есть, так даже хуже. Светодиод на этой плате называется <code>LD1</code>, порт – <code>huart3</code>.</p>
 <h2 id="chastye-oshibki"><span id="b-s17"></span>Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#chastye-oshibki">#</a></h2>
@@ -527,7 +528,7 @@ F8. Через шесть секунд программа встанет: <code>
 <aside class="co co-task"><p class="co-t">Задание 5. Самое горячее</p><p>Прибор ищет самое горячее из десяти измерений и падает раньше первой строки:</p>
 <div class="code out"><div class="code-h"><span>PuTTY</span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code>HARD FAULT
 CFSR 00008200  BFAR 1FFFFFFE</code></pre></div>
-<p>Образец – случай 4. Дождитесь остановки, щёлкните строку под <code>&lt;signal handler called&gt;</code> и прочитайте <code>i</code> в <code>Variables</code>. Потом поймайте первый лишний шаг: поставьте точку останова на строку 67 с условием <code class="cw">i &gt; 9</code> и запустите отладку заново. Когда найдёте ошибку, соберите проект с ключом <code>-Wextra</code>, как в уроке <a href="../m01/5.html">1.5</a>. Что скажет компилятор?</p></aside>
+<p>Образец – случай 4. Дождитесь остановки, щёлкните строку под <code>&lt;signal handler called&gt;</code> и прочитайте <code>i</code> в <code>Variables</code>. Потом поймайте первый лишний шаг: поставьте точку останова на строку 67 с условием <code class="cw">i &gt; 9</code> и запустите отладку заново. Когда найдёте ошибку, соберите проект с ключом <code><span class="cw">-Wextra</span></code>, как в уроке <a href="../m01/5.html">1.5</a>. Что скажет компилятор?</p></aside>
 <h2 id="otvety-k-zadaniyam"><span id="b-s19"></span>Ответы к заданиям<a aria-label="Ссылка на раздел" class="hl" href="#otvety-k-zadaniyam">#</a></h2>
 <p>Исправленные файлы лежат в <a class="fl" href="../files/kurs-1.6.zip" download title="Скачать архив с этими файлами"><code>Код\Урок_06\Ответы</code></a>. Адреса и числа ниже получены в эмуляторе, адреса у вас могут быть другими.</p>
 <details class="answer"><summary>Ответ 1. Самое холодное</summary><div><p>На строке 31 <code>t</code> = 3141, а <code>m-&gt;coldest</code> = 0. Условие <code class="cw">3141 &lt; 0</code> неверно, и так будет с каждым измерением: все они больше нуля. Ноль записала функция <code>Meter_Init</code>, строка 18.</p>
@@ -598,7 +599,7 @@ GREENH01  20: now 23.88  avg 26.83  limit 30.00  OK</code></pre></div></div></de
 <span class="y-w">  </span><span class="y-p">}</span>
 <span class="y-w">  </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">max</span><span class="y-p">;</span>
 <span class="y-p">}</span></code></pre></div>
-<p>Компилятор с ключом <code>-Wextra</code> говорит о такой ошибке сам: <code>comparison of unsigned expression in '&gt;= 0' is always true</code>.</p>
+<p>Компилятор с ключом <code><span class="cw">-Wextra</span></code> говорит о такой ошибке сам: <code>comparison of unsigned expression in '&gt;= 0' is always true</code>.</p>
 <div class="code out"><div class="code-h"><span>PuTTY</span><button class="copy" type="button">Копировать</button></div><pre style="--n:2" tabindex="0"><code> 10: now 31.16  avg 31.30  max 31.42  limit 30.00  HOT
  20: now 23.88  avg 26.83  max 29.98  limit 30.00  OK</code></pre></div></div></details>
 <h2 id="proverte-sebya"><span id="b-s20"></span>Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#proverte-sebya">#</a></h2>
@@ -654,8 +655,8 @@ Analog Devices, <a href="https://www.analog.com/media/en/knowledge-bundles/ds18b
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Что найти?" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?ca9dec33"></script>
-<script src="../assets/recall.js?ca9dec33"></script>
-<script src="../assets/nav.js?ca9dec33"></script>
+<script src="../assets/site.js?785f2948"></script>
+<script src="../assets/recall.js?785f2948"></script>
+<script src="../assets/nav.js?785f2948"></script>
 </body>
 </html>

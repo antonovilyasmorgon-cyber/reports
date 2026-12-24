@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff">
 <title>11.7 Логический анализатор: UART, I2C, SPI по байтам · KURS</title><meta name="description" content="Записать обмен платы с датчиком, прочитать его по байтам и по записи понять, кто виноват">
 <meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="11.7 Логический анализатор: UART, I2C, SPI по байтам"><meta property="og:description" content="Записать обмен платы с датчиком, прочитать его по байтам и по записи понять, кто виноват"><meta property="og:url" content="https://antiplagiat.com.by/kurs/m11/7.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg?ca9dec33" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?ca9dec33">
-<link rel="stylesheet" href="../assets/nav.css?ca9dec33">
-<link rel="stylesheet" href="../assets/web.css?ca9dec33">
+<link rel="icon" href="../assets/icon.svg?785f2948" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?785f2948">
+<link rel="stylesheet" href="../assets/nav.css?785f2948">
+<link rel="stylesheet" href="../assets/web.css?785f2948">
 <link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()</script>
 </head>
 <body class="lesson" data-root="../" data-title="11.7 Логический анализатор: UART, I2C, SPI по байтам">
 <a class="skip" href="#main">К содержанию</a>
@@ -157,7 +158,7 @@ MISO: FF, потом 60. Первый байт мусор: датчик ещё �
 </li></ol>
 <figure id="p-6c710c16"><img alt="Кнопка Run" decoding="async" height="280" loading="lazy" src="../img/6c710c16752502.webp" style="max-width:min(100%,272px)" width="398"/><figcaption><b>Рис. 11.7.16.</b> Кнопка Run<br/>Источник: <a href="https://learn.sparkfun.com/tutorials/using-the-usb-logic-analyzer-with-sigrok-pulseview" rel="noopener noreferrer" target="_blank">SparkFun, Using the USB Logic Analyzer</a>, CC BY-SA 4.0</figcaption></figure>
 <p class="tcap"><b>Таблица 11.7.7.</b> Что должно быть</p>
-<div class="tw tcs" style='--h2:"Датчик на 0x76: ";--h3:"Датчик на 0x77: ";--h4:"Без датчика: "'><table><thead><tr><th></th><th>Датчик на 0x76</th><th>Датчик на 0x77</th><th>Без датчика</th></tr></thead><tbody><tr><td>I2C</td><td>76, D0, 76, 60</td><td>Первый раз 76 и N, дальше 77, D0, 77, 60</td><td>76 и N, 77 и N по очереди</td></tr><tr><td>UART</td><td><code class="c-l">n=<wbr>5 i2c=<wbr>96 spi=<wbr>0</code></td><td><code class="c-l">n=<wbr>5 i2c=<wbr>96 spi=<wbr>0</code></td><td><code class="c-l">n=<wbr>5 i2c=<wbr>-1 spi=<wbr>0</code></td></tr><tr><td>SPI, MOSI</td><td>D0 00</td><td>D0 00</td><td>D0 00</td></tr><tr><td>Держать B1</td><td>50 и N</td><td>50 и N</td><td>50 и N</td></tr></tbody></table></div>
+<div class="tw tcs" style='--h2:"Датчик на 0x76: ";--h3:"Датчик на 0x77: ";--h4:"Без датчика: "'><table><thead><tr><td></td><th>Датчик на 0x76</th><th>Датчик на 0x77</th><th>Без датчика</th></tr></thead><tbody><tr><td>I2C</td><td>76, D0, 76, 60</td><td>Первый раз 76 и N, дальше 77, D0, 77, 60</td><td>76 и N, 77 и N по очереди</td></tr><tr><td>UART</td><td><code class="c-l">n=<wbr>5 i2c=<wbr>96 spi=<wbr>0</code></td><td><code class="c-l">n=<wbr>5 i2c=<wbr>96 spi=<wbr>0</code></td><td><code class="c-l">n=<wbr>5 i2c=<wbr>-1 spi=<wbr>0</code></td></tr><tr><td>SPI, MOSI</td><td>D0 00</td><td>D0 00</td><td>D0 00</td></tr><tr><td>Держать B1</td><td>50 и N</td><td>50 и N</td><td>50 и N</td></tr></tbody></table></div>
 <ul><li>
 <strong>Адрес</strong> зависит от модуля. У недорогих плат это обычно 0x76, у SparkFun и Adafruit 0x77. Программа пробует оба, поэтому N на обоих адресах означает неисправность: нет питания, перепутаны провода, плохая пайка.
 </li><li>
@@ -270,8 +271,8 @@ ST: <a href="https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-bo
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Что найти?" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?ca9dec33"></script>
-<script src="../assets/recall.js?ca9dec33"></script>
-<script src="../assets/nav.js?ca9dec33"></script>
+<script src="../assets/site.js?785f2948"></script>
+<script src="../assets/recall.js?785f2948"></script>
+<script src="../assets/nav.js?785f2948"></script>
 </body>
 </html>

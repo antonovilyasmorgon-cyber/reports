@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff">
 <title>1.10 Язык C, часть 3: где живут переменные, дроби, таблицы и числа из текста · KURS</title><meta name="description" content="Плата слушает вас через PuTTY: наберёте период p 250 или частоту f 1.5, и светодиод замигает по-новому. Опечатку программа заметит и подскажет, как надо">
 <meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="1.10 Язык C, часть 3: где живут переменные, дроби, таблицы и числа из текста"><meta property="og:description" content="Плата слушает вас через PuTTY: наберёте период p 250 или частоту f 1.5, и светодиод замигает по-новому. Опечатку программа заметит и подскажет, как надо"><meta property="og:url" content="https://antiplagiat.com.by/kurs/m01/10.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg?ca9dec33" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?ca9dec33">
-<link rel="stylesheet" href="../assets/nav.css?ca9dec33">
-<link rel="stylesheet" href="../assets/web.css?ca9dec33">
+<link rel="icon" href="../assets/icon.svg?785f2948" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?785f2948">
+<link rel="stylesheet" href="../assets/nav.css?785f2948">
+<link rel="stylesheet" href="../assets/web.css?785f2948">
 <link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()</script>
 </head>
 <body class="lesson" data-root="../" data-title="1.10 Язык C, часть 3: где живут переменные, дроби, таблицы и числа из текста">
 <a class="skip" href="#main">К содержанию</a>
@@ -69,7 +70,7 @@ local = 1, kept = 3, total = 101</code></pre></div>
 <code>total</code> стоит вне функций. Её видят все функции ниже, и <code>main</code> успела записать туда 100. Такая переменная называется глобальной.
 </li></ul>
 <p class="tcap"><b>Таблица 1.10.1.</b> Три места для переменной</p>
-<div class="tw tcs" style='--h2:"Внутри функции: ";--h3:"Внутри, со словом static: ";--h4:"Вне функций: "'><table><thead><tr><th></th><th>Внутри функции</th><th>Внутри, со словом <code class="cw">static</code></th><th>Вне функций</th></tr></thead><tbody><tr><td>Кто её видит</td><td>Код в тех же скобках <code class="cw">{ }</code></td><td>Код в тех же скобках <code class="cw">{ }</code></td><td>Весь файл ниже этой строки</td></tr><tr><td>Сколько живёт</td><td>Пока работает код в скобках</td><td>Всё время</td><td>Всё время</td></tr><tr><td>Что в ней сначала</td><td>Мусор, пока не запишете</td><td>0</td><td>0</td></tr><tr><td>Где лежит на STM32</td><td>На стеке или в регистре процессора</td><td>В RAM</td><td>В RAM</td></tr></tbody></table></div>
+<div class="tw tcs" style='--h2:"Внутри функции: ";--h3:"Внутри, со словом static: ";--h4:"Вне функций: "'><table><thead><tr><td></td><th>Внутри функции</th><th>Внутри, со словом <code class="cw">static</code></th><th>Вне функций</th></tr></thead><tbody><tr><td>Кто её видит</td><td>Код в тех же скобках <code class="cw">{ }</code></td><td>Код в тех же скобках <code class="cw">{ }</code></td><td>Весь файл ниже этой строки</td></tr><tr><td>Сколько живёт</td><td>Пока работает код в скобках</td><td>Всё время</td><td>Всё время</td></tr><tr><td>Что в ней сначала</td><td>Мусор, пока не запишете</td><td>0</td><td>0</td></tr><tr><td>Где лежит на STM32</td><td>На стеке или в регистре процессора</td><td>В RAM</td><td>В RAM</td></tr></tbody></table></div>
 <p>На рис. 1.10.1 показано, где это в чипе. Адреса напечатала прошивка с шага 8, вы увидите их и у себя.</p>
 <figure><img alt="Где лежат переменные из программы шага 8" decoding="async" height="1193" loading="lazy" src="../img/fa05d194f45140.webp" style="max-width:min(100%,680px)" width="1800"/><figcaption><b>Рис. 1.10.1.</b> Где лежат переменные из программы шага 8</figcaption></figure>
 <p>Код запуска из урока <a href="../m01/2.html">1.2</a> готовит RAM до того, как начнётся <code>main</code>: копирует начальные значения из Flash и обнуляет остальное. Поэтому у <code>period_ms</code> сразу 1000, а у <code>errors</code> ноль. Стек никто не готовит. В новой локальной переменной лежит то, что осталось от прошлой функции.</p>
@@ -81,7 +82,7 @@ local = 1, kept = 3, total = 101</code></pre></div>
 <span class="y-w">    </span><span class="y-n">t</span><span class="y-o">++</span><span class="y-p">;</span>
 <span class="y-p">}</span>
 <span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"%d</span><span class="y-se">\n</span><span class="y-s">"</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-p">);</span><span class="y-w">                   </span><span class="y-o">//</span><span class="y-w"> </span><span class="y-n">напечатает</span><span class="y-w"> </span><span class="y-mi">20</span></code></pre></div>
-<p>Внутри скобок вторая <code>t</code> закрыла собой первую. Для языка это законно, и обычная сборка промолчит. Ключ <code>-Wshadow</code> предупредит: <code>declaration of 't' shadows a previous local</code>.</p></aside>
+<p>Внутри скобок вторая <code>t</code> закрыла собой первую. Для языка это законно, и обычная сборка промолчит. Ключ <code><span class="cw">-Wshadow</span></code> предупредит: <code>declaration of 't' shadows a previous local</code>.</p></aside>
 <aside class="co co-err"><p class="co-t">Частая ошибка. Адрес ячейки, которой уже нет</p><div class="code"><div class="code-h"><span>Фрагмент</span><button class="copy" type="button">Копировать</button></div><pre style="--n:6" tabindex="0"><code><span class="y-kt">char</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-nf">make_text</span><span class="y-p">(</span><span class="y-kt">int</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-p">)</span>
 <span class="y-p">{</span>
 <span class="y-w">    </span><span class="y-kt">char</span><span class="y-w"> </span><span class="y-n">text</span><span class="y-p">[</span><span class="y-mi">16</span><span class="y-p">];</span><span class="y-w">                   </span><span class="y-c1">// живёт, пока работает make_text</span>
@@ -193,7 +194,7 @@ m = 8, i = 9</code></pre></div>
 <p>Макросы есть и в вашем проекте. Откройте <code>stm32f4xx_hal_def.h</code>, там стоит проверка «все ли нужные биты равны 1». Скобки на месте:</p>
 <div class="code"><div class="code-h"><span>stm32f4xx_<wbr/>hal_<wbr/>def.h, файл ST</span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code><span class="y-cp">#define HAL_IS_BIT_SET(REG, BIT)         (((REG) &amp; (BIT)) == (BIT))</span></code></pre></div>
 <p class="tcap"><b>Таблица 1.10.5.</b> Что выбрать</p>
-<div class="tw tcs" style='--h2:"#define T_MAX 30: ";--h3:"const int t_max = 30;: "'><table><thead><tr><th></th><th><code class="c-l">#define T_<wbr>MAX 30</code></th><th><code class="c-l">const int t_<wbr>max = 30;</code></th></tr></thead><tbody><tr><td>Что это</td><td>Замена текста, ячейки нет</td><td>Ячейка, менять её нельзя</td></tr><tr><td>Тип</td><td>Какой у числа справа</td><td>Какой написали, компилятор его проверяет</td></tr><tr><td>Можно взять адрес</td><td>Нет</td><td>Да</td></tr><tr><td>Длина массива <code class="cw">int a[…];</code></td><td>Годится</td><td>Вне функции не годится: <code class="c-l">variably modified 'a' at file scope</code></td></tr><tr><td>Где лежит на STM32</td><td>Внутри команд программы</td><td>Во Flash, если объявлена вне функций или со <code class="cw">static</code></td></tr><tr><td>Когда берут</td><td>Настройки, размеры, номера ножек, как <code class="cw">LD2_Pin</code> в <code class="cw">main.h</code></td><td>Таблицы и тексты</td></tr></tbody></table></div>
+<div class="tw tcs" style='--h2:"#define T_MAX 30: ";--h3:"const int t_max = 30;: "'><table><thead><tr><td></td><th><code class="c-l">#define T_<wbr>MAX 30</code></th><th><code class="c-l">const int t_<wbr>max = 30;</code></th></tr></thead><tbody><tr><td>Что это</td><td>Замена текста, ячейки нет</td><td>Ячейка, менять её нельзя</td></tr><tr><td>Тип</td><td>Какой у числа справа</td><td>Какой написали, компилятор его проверяет</td></tr><tr><td>Можно взять адрес</td><td>Нет</td><td>Да</td></tr><tr><td>Длина массива <code class="cw">int a[…];</code></td><td>Годится</td><td>Вне функции не годится: <code class="c-l">variably modified 'a' at file scope</code></td></tr><tr><td>Где лежит на STM32</td><td>Внутри команд программы</td><td>Во Flash, если объявлена вне функций или со <code class="cw">static</code></td></tr><tr><td>Когда берут</td><td>Настройки, размеры, номера ножек, как <code class="cw">LD2_Pin</code> в <code class="cw">main.h</code></td><td>Таблицы и тексты</td></tr></tbody></table></div>
 <aside class="co co-err"><p class="co-t">Частая ошибка. Таблица внутри функции</p><p><code>const uint32_t table[8] = { … };</code> внутри функции – это локальный массив. Функция при каждом вызове строит его на стеке заново. Мы сравнили две одинаковые функции без оптимизации: такая заняла на стеке 56 байтов, а со словами <code class="cw">static const</code> – 16. Таблица со <code class="cw">static const</code> лежит во Flash, и её никто не копирует. Большие таблицы внутри функций объявляйте только так.</p></aside>
 <aside aria-label="Дополнительно: видео к разделу «Шаг 3. Имя для числа: const и #define #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=GGqgoNg2lBs" rel="noopener noreferrer" target="_blank" title="YouTube: #32. Ключевое слово const с указателями и переменными | Язык C для начинающих">Слово const у переменной и указателя</a><small>весь ролик, 11 минут, на русском, канал selfedu</small><p>Что именно запрещает const. Показано на компьютере, без платы. Язык тот же самый.</p></li></ul></aside><h2 id="shag-4-da-net-i-poryadok-deystviy"><span id="b-s6"></span>Шаг 4. Да, нет и порядок действий<a aria-label="Ссылка на раздел" class="hl" href="#shag-4-da-net-i-poryadok-deystviy">#</a></h2>
 <h3 id="tip-bool">Тип bool<a aria-label="Ссылка на раздел" class="hl" href="#tip-bool">#</a></h3>
@@ -247,7 +248,7 @@ m = 8, i = 9</code></pre></div>
 <code>&amp;&amp;</code> и <code>||</code> останавливаются, как только ответ ясен. Вторую функцию программа даже не позвала. Этим пользуются: в <code>if (p != NULL &amp;&amp; *p &gt; 0)</code> пустой указатель до звёздочки не дойдёт.
 </li></ul>
 <h3 id="znaki-operaciy-i-ochered">Знаки операций и очередь<a aria-label="Ссылка на раздел" class="hl" href="#znaki-operaciy-i-ochered">#</a></h3>
-<p>Знак <code>-</code> в <code>-x</code> работает с одним значением, в <code class="cw">a - b</code> с двумя. Операции с одним значением называются унарными, с двумя бинарными. С тремя работает только одна: <code class="cw">условие ? a : b</code>. Она отдаёт <code>a</code>, если условие верно, и <code>b</code>, если нет.</p>
+<p>Знак <code>-</code> в <code><span class="cw">-x</span></code> работает с одним значением, в <code class="cw">a - b</code> с двумя. Операции с одним значением называются унарными, с двумя бинарными. С тремя работает только одна: <code class="cw">условие ? a : b</code>. Она отдаёт <code>a</code>, если условие верно, и <code>b</code>, если нет.</p>
 <p class="tcap"><b>Таблица 1.10.6.</b> Кто выполняется раньше: чем выше, тем раньше</p>
 <div class="tw"><table><thead><tr><th class="thin">№</th><th>Операции</th><th>Сколько значений</th></tr></thead><tbody><tr><td>1</td><td><code class="cw">a[i]</code>, <code class="cw">f(x)</code>, <code class="cw">s.x</code>, <code class="cw">p-&gt;x</code>, <code class="cw">x++</code>, <code class="cw">x--</code></td><td>одно</td></tr><tr><td>2</td><td><code class="cw">-x</code>, <code class="cw">!x</code>, <code class="cw">~x</code>, <code class="cw">++x</code>, <code class="cw">--x</code>, <code class="cw">*p</code>, <code class="cw">&amp;x</code>, <code class="cw">(тип)x</code>, <code class="cw">sizeof</code></td><td>одно</td></tr><tr><td>3</td><td><code>*</code>, <code>/</code>, <code>%</code></td><td>два</td></tr><tr><td>4</td><td><code>+</code>, <code>-</code></td><td>два</td></tr><tr><td>5</td><td><code class="cw">&lt;&lt;</code>, <code class="cw">&gt;&gt;</code></td><td>два</td></tr><tr><td>6</td><td><code class="cw">&lt;</code>, <code class="cw">&lt;=</code>, <code class="cw">&gt;</code>, <code class="cw">&gt;=</code>, за ними <code class="cw">==</code>, <code class="cw">!=</code></td><td>два</td></tr><tr><td>7</td><td><code class="cw">&amp;</code>, потом <code>^</code>, потом <code>|</code></td><td>два</td></tr><tr><td>8</td><td><code class="cw">&amp;&amp;</code>, потом <code class="cw">||</code></td><td>два</td></tr><tr><td>9</td><td><code class="c-l">условие ? a : b</code></td><td>три</td></tr><tr><td>10</td><td><code>=</code>, <code class="cw">+=</code>, <code class="cw">-=</code>, <code class="cw">|=</code> и похожие</td><td>два</td></tr></tbody></table></div>
 <p>Учить таблицу не нужно. Запомните одну строку, про умножение и сложение, а в остальных случаях ставьте скобки. Чаще всего без них ошибаются дважды: <code class="cw">x &amp; 1 == 0</code> – это <code class="cw">x &amp; (1 == 0)</code>, а <code class="cw">1U &lt;&lt; n + 1</code> – это <code class="cw">1U &lt;&lt; (n + 1)</code>.</p>
@@ -380,9 +381,9 @@ a = 3.00, b = 3.50</code></pre></div>
 </li></ul>
 <p>Для показаний прибора берите <code>lroundf</code>. Среднее из шага 4 с ней получится верным: <code>lroundf((float)sum / n)</code> отдаст –5. Для вопроса «сколько коробок понадобится» подходит <code>ceilf</code>, для «сколько целых раз поместится» – <code>floorf</code>.</p>
 <aside class="co co-err"><p class="co-t">Частая ошибка. Прибавить половину и отбросить хвост</p><p>В чужом коде встречается <code class="cw">(int)(x + 0.5f)</code>. Для положительных чисел это работает. Для –2,7 выйдет –2,2, хвост отбросится, и получится –2 вместо –3. Мороз за окном – частая причина такой ошибки.</p></aside>
-<p>Буква <code>f</code> в конце имени значит, что функция работает с <code>float</code>. У <code>fabs</code>, <code>round</code> и <code>lround</code> аргумент <code>double</code>. Все они описаны в <code>math.h</code>. Если собираете на своём компьютере командой <code>gcc</code>, допишите в конец <code>-lm</code>: математика лежит в отдельной библиотеке. На сайте и в CubeIDE это уже сделано.</p>
+<p>Буква <code>f</code> в конце имени значит, что функция работает с <code>float</code>. У <code>fabs</code>, <code>round</code> и <code>lround</code> аргумент <code>double</code>. Все они описаны в <code>math.h</code>. Если собираете на своём компьютере командой <code>gcc</code>, допишите в конец <code><span class="cw">-lm</span></code>: математика лежит в отдельной библиотеке. На сайте и в CubeIDE это уже сделано.</p>
 <h3 id="drobi-na-plate">Дроби на плате<a aria-label="Ссылка на раздел" class="hl" href="#drobi-na-plate">#</a></h3>
-<p>У F446RE и H743ZI2 есть FPU, блок для дробных чисел. Умножить два <code>float</code> там – одна команда. FPU в F446RE умеет только <code>float</code>. Забудете букву <code>f</code> в <code class="cw">x * 0.1</code>, и вместо одной команды выйдут три вызова библиотеки: превратить в <code>double</code>, умножить, превратить обратно. Такие места покажет ключ <code>-Wdouble-promotion</code>, впишите его в <code>Extra Compiler Flags</code>, как на шаге 8 урока <a href="../m01/5.html">1.5</a>. У G071RB блока нет, и каждое действие с дробью – вызов функции.</p>
+<p>У F446RE и H743ZI2 есть FPU, блок для дробных чисел. Умножить два <code>float</code> там – одна команда. FPU в F446RE умеет только <code>float</code>. Забудете букву <code>f</code> в <code class="cw">x * 0.1</code>, и вместо одной команды выйдут три вызова библиотеки: превратить в <code>double</code>, умножить, превратить обратно. Такие места покажет ключ <code><span class="cw">-Wdouble-promotion</span></code>, впишите его в <code>Extra Compiler Flags</code>, как на шаге 8 урока <a href="../m01/5.html">1.5</a>. У G071RB блока нет, и каждое действие с дробью – вызов функции.</p>
 <p>Дорого стоит и печать. CubeIDE собирает проекты с маленькой библиотекой newlib-nano, и дроби в ней выключены: вместо <code>%.2f</code> напечатается пустота. Включают их галочкой <code>Use float with printf from newlib-nano</code> в <code>Project &gt; Properties &gt; C/C++ Build &gt; Settings &gt; Tool Settings &gt; MCU/MPU Settings</code>, в CubeIDE до версии 1.16 строка называлась <code class="cw">MCU Settings</code>. Вот сколько она стоит:</p>
 <p class="tcap"><b>Таблица 1.10.8.</b> Сколько Flash добавит одна функция, КБ. Наши измерения, сборка Debug</p>
 <div class="tw"><table><thead><tr><th>Что вызвали</th><th class="thin">F446RE</th><th class="thin">G071RB</th></tr></thead><tbody><tr><td><code class="cw">lroundf</code></td><td>0,1</td><td>0,2</td></tr><tr><td><code class="cw">snprintf</code> с меткой <code class="cw">%ld</code></td><td>3,8</td><td>3,7</td></tr><tr><td><code class="cw">snprintf</code> с меткой <code class="cw">%.2f</code></td><td>20,5</td><td>26,9</td></tr></tbody></table></div>
@@ -903,7 +904,7 @@ LED port   0x40020000</code></pre></div>
 <h2 id="chto-menyaetsya-na-g071rb-i-h743zi2"><span id="b-s24"></span>Что меняется на G071RB и H743ZI2<a aria-label="Ссылка на раздел" class="hl" href="#chto-menyaetsya-na-g071rb-i-h743zi2">#</a></h2>
 <p>Модули <code>led</code>, <code>parse</code> и <code>big</code> одинаковы для трёх плат. В <code>term.c</code> имя порта: у H743ZI2 вместо <code>huart2</code> пишите <code>huart3</code>, и в строке <code>extern</code> тоже. Правки в CubeMX те же, что в уроке <a href="../m01/4.html">1.4</a>.</p>
 <p class="tcap"><b>Таблица 1.10.12.</b> Что печатает команда w</p>
-<div class="tw"><table><thead><tr><th></th><th>NUCLEO-F446RE</th><th>NUCLEO-G071RB</th><th>NUCLEO-H743ZI2</th></tr></thead><tbody><tr><td><code class="cw">help</code></td><td><code class="cw">0x08008170</code></td><td><code class="cw">0x0800A620</code></td><td><code class="cw">0x0800A950</code></td></tr><tr><td><code class="cw">period_ms</code></td><td><code class="cw">0x200001C8</code></td><td><code class="cw">0x200001C8</code></td><td><code class="cw">0x200001C8</code></td></tr><tr><td><code class="cw">errors</code></td><td><code class="cw">0x200003A0</code></td><td><code class="cw">0x200003EC</code></td><td><code class="cw">0x200003F0</code></td></tr><tr><td><code class="cw">local</code></td><td><code class="cw">0x2001FFCC</code></td><td><code class="cw">0x20008FCC</code></td><td><code class="cw">0x2001FFCC</code></td></tr><tr><td><code class="cw">LED port</code></td><td><code class="cw">0x40020000</code></td><td><code class="cw">0x50000000</code></td><td><code class="cw">0x58020400</code></td></tr><tr><td>Размер прошивки</td><td class="nw">33 КБ</td><td class="nw">42 КБ</td><td class="nw">43 КБ</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><td></td><th>NUCLEO-F446RE</th><th>NUCLEO-G071RB</th><th>NUCLEO-H743ZI2</th></tr></thead><tbody><tr><td><code class="cw">help</code></td><td><code class="cw">0x08008170</code></td><td><code class="cw">0x0800A620</code></td><td><code class="cw">0x0800A950</code></td></tr><tr><td><code class="cw">period_ms</code></td><td><code class="cw">0x200001C8</code></td><td><code class="cw">0x200001C8</code></td><td><code class="cw">0x200001C8</code></td></tr><tr><td><code class="cw">errors</code></td><td><code class="cw">0x200003A0</code></td><td><code class="cw">0x200003EC</code></td><td><code class="cw">0x200003F0</code></td></tr><tr><td><code class="cw">local</code></td><td><code class="cw">0x2001FFCC</code></td><td><code class="cw">0x20008FCC</code></td><td><code class="cw">0x2001FFCC</code></td></tr><tr><td><code class="cw">LED port</code></td><td><code class="cw">0x40020000</code></td><td><code class="cw">0x50000000</code></td><td><code class="cw">0x58020400</code></td></tr><tr><td>Размер прошивки</td><td class="nw">33 КБ</td><td class="nw">42 КБ</td><td class="nw">43 КБ</td></tr></tbody></table></div>
 <p>Ваши адреса могут немного отличаться, их раздаёт компоновщик. У H743ZI2 оперативной памяти несколько кусков, и переменные могут оказаться по адресам с <code>0x24000000</code>. О кусках – урок <a href="../m01/8.html">1.8</a>.</p>
 <p>Прошивка G071RB больше на 9 КБ. Семь из них – действия с дробями: FPU у неё нет, и всё пришло из библиотеки.</p>
 <h2 id="chastye-oshibki"><span id="b-s25"></span>Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#chastye-oshibki">#</a></h2>
@@ -1037,7 +1038,7 @@ p 20...10000 ms, f 0.1...50 Hz, s = show, w = where</code></pre></div>
 <span class="y-w">    </span><span class="y-n">print_tenths</span><span class="y-p">(</span><span class="y-mf">0.04f</span><span class="y-p">);</span>
 <span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
 <span class="y-p">}</span></code></pre></div>
-<p>Умножаем на 10, а не на 100. После точки остаётся одна цифра, и ноль слева не нужен: <code>%ld</code> вместо <code>%02ld</code>. Число –5,25 ушло в –5,3, потому что <code>lroundf</code> половинку уводит от нуля. Если на вашем компьютере не хватает <code>-lm</code>, сборка скажет <code>undefined reference to 'lroundf'</code>.</p></div></details>
+<p>Умножаем на 10, а не на 100. После точки остаётся одна цифра, и ноль слева не нужен: <code>%ld</code> вместо <code>%02ld</code>. Число –5,25 ушло в –5,3, потому что <code>lroundf</code> половинку уводит от нуля. Если на вашем компьютере не хватает <code><span class="cw">-lm</span></code>, сборка скажет <code>undefined reference to 'lroundf'</code>.</p></div></details>
 <details class="answer"><summary>Ответ 3. Найдите четыре ошибки</summary><div><div class="code"><div class="code-h"><span>Исправленная программа</span><button class="copy" type="button">Копировать</button></div><pre style="--n:31" tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;stdio.h&gt;</span>
 <span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;stdint.h&gt;</span>
 <span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;stdbool.h&gt;</span>
@@ -1203,42 +1204,25 @@ abc    ошибка
 <span class="y-w">      </span><span class="y-k">break</span><span class="y-p">;</span></code></pre></div>
 <div class="code"><div class="code-h"><span>main.c, функция Show</span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code><span class="y-w">  </span><span class="y-kt">int32_t</span><span class="y-w"> </span><span class="y-n">hz100</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-mi">100000</span><span class="y-w"> </span><span class="y-o">+</span><span class="y-w"> </span><span class="y-n">period_ms</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">2</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-n">period_ms</span><span class="y-p">;</span><span class="y-w">    </span><span class="y-cm">/* сотые доли герца */</span></code></pre></div>
 <p class="tcap"><b>Таблица 1.10.15.</b> Размер прошивки, число text в байтах</p>
-<div class="tw"><table><thead><tr><th></th><th class="thin">F446RE</th><th class="thin">G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Со <code class="cw">strtof</code></td><td>33472</td><td>43020</td><td>43852</td></tr><tr><td>Без неё</td><td>15568</td><td>17912</td><td>27968</td></tr></tbody></table></div></div></details>
+<div class="tw"><table><thead><tr><td></td><th class="thin">F446RE</th><th class="thin">G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Со <code class="cw">strtof</code></td><td>33472</td><td>43020</td><td>43852</td></tr><tr><td>Без неё</td><td>15568</td><td>17912</td><td>27968</td></tr></tbody></table></div></div></details>
 <h2 id="proverte-sebya"><span id="b-s28"></span>Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#proverte-sebya">#</a></h2>
-<ol><li>
+<div class="qz" data-q="m01/10-1" data-t="self" data-v="a11e29"><ol><li class="q" data-h="1426d2">
 В функции стоит <code>static int n = 0;</code>, ниже <code>n++</code>. Чему равна <code>n</code> после пятого вызова? А без слова <code>static</code>?
-</li><li>
+<details class="qa"><summary>Показать ответ</summary><div>5. Без <code>static</code> она после каждого вызова равна 1.</div></details></li><li class="q" data-h="157126">
 Чем <code class="cw">extern int x;</code> отличается от <code class="cw">int x = 1;</code>?
-</li><li>
+<details class="qa"><summary>Показать ответ</summary><div>Вторая строка создаёт ячейку. Первая обещает, что ячейка есть в другом файле.</div></details></li><li class="q" data-h="7a2ca1">
 Есть <code>#define DOUBLE(x) x + x</code>. Чему равно <code class="cw">DOUBLE(3) * 2</code>?
-</li><li>
+<details class="qa"><summary>Показать ответ</summary><div>9: выйдет <code class="cw">3 + 3 * 2</code>. С правильными скобками было бы 12.</div></details></li><li class="q" data-h="41bfbb">
 Где на STM32 лежит таблица <code>static const uint8_t font[10][8]</code>, а где та же таблица без <code>const</code>?
-</li><li>
+<details class="qa"><summary>Показать ответ</summary><div>С <code>const</code> – во Flash. Без него – в RAM, а начальные значения всё равно хранятся во Flash, место занято дважды.</div></details></li><li class="q" data-h="accfea">
 Чему равны <code>(int)-1.9f</code> и <code>lroundf(-1.9f)</code>?
-</li><li>
+<details class="qa"><summary>Показать ответ</summary><div>–1 и –2.</div></details></li><li class="q" data-h="7a894e">
 Почему не стоит писать <code class="cw">if (x == 0.1f)</code>?
-</li><li>
+<details class="qa"><summary>Показать ответ</summary><div>Дроби хранятся неточно, и посчитанное число может отличаться в последней цифре. Сравнивайте с запасом.</div></details></li><li class="q" data-h="221263">
 <code class="cw">int a[3][5];</code> Сколько в массиве ячеек? Какая по счёту от нуля <code>a[2][1]</code>?
-</li><li>
+<details class="qa"><summary>Показать ответ</summary><div>15 ячеек. <code>a[2][1]</code> – ячейка 2 · 5 + 1 = 11.</div></details></li><li class="q" data-h="94ac12">
 Как по <code>end</code> понять, что в тексте не было ни одной цифры?
-</li></ol>
-<details class="answer"><summary>Ответы</summary><div><ol><li>
-5. Без <code>static</code> она после каждого вызова равна 1.
-</li><li>
-Вторая строка создаёт ячейку. Первая обещает, что ячейка есть в другом файле.
-</li><li>
-9: выйдет <code class="cw">3 + 3 * 2</code>. С правильными скобками было бы 12.
-</li><li>
-С <code>const</code> – во Flash. Без него – в RAM, а начальные значения всё равно хранятся во Flash, место занято дважды.
-</li><li>
-–1 и –2.
-</li><li>
-Дроби хранятся неточно, и посчитанное число может отличаться в последней цифре. Сравнивайте с запасом.
-</li><li>
-15 ячеек. <code>a[2][1]</code> – ячейка 2 · 5 + 1 = 11.
-</li><li>
-<code>end</code> равен началу текста: функция не сдвинулась с места.
-</li></ol></div></details>
+<details class="qa"><summary>Показать ответ</summary><div><code>end</code> равен началу текста: функция не сдвинулась с места.</div></details></li></ol></div>
 <aside aria-label="Дополнительно: видео по теме урока" class="yt"><p class="yt-h">Дополнительно: видео по теме урока</p><ul><li><a href="https://www.youtube.com/watch?v=h6HPEIwGlcI&amp;t=9s" rel="noopener noreferrer" target="_blank" title="YouTube: Указатели, структуры и разбивка кода на файлы">Указатели и структуры в языке C</a><small>0:09–⁠16:53, 17 минут, на русском, канал Михаил Копычев</small><p>С примерами. Среда другая, язык тот же.</p></li></ul></aside><h2 id="chto-dalshe"><span id="b-s29"></span>Что дальше<a aria-label="Ссылка на раздел" class="hl" href="#chto-dalshe">#</a></h2>
 <p>Сохраните <code>L10_Period</code> в Git, как в уроке <a href="../m02/1.html">2.1</a>. На этом язык C для первых проектов пройден. Следующий урок <a href="../m01/6.html">1.6</a> про отладчик: он остановит программу и покажет те же переменные и адреса без единой строки печати. Модуль <code>parse</code> не выбрасывайте. Команды с числами будут в уроке <a href="../m03/3.html">3.3</a> и почти в каждом приборе после него.</p>
 <h2 id="istochniki"><span id="b-s30"></span>Источники<a aria-label="Ссылка на раздел" class="hl" href="#istochniki">#</a></h2>
@@ -1255,7 +1239,7 @@ Zephyr, <a href="https://github.com/zephyrproject-rtos/zephyr/blob/main/include/
 </li><li>
 Daniel Hepper, <a href="https://github.com/dhepper/font8x8" rel="noopener noreferrer" target="_blank">font8x8</a>: цифры 1–⁠9 из этого шрифта, Public Domain.
 </li><li>
-GCC 13, <a href="https://gcc.gnu.org/onlinedocs/gcc-13.3.0/gcc/Warning-Options.html" rel="noopener noreferrer" target="_blank">предупреждения</a>: <code>-Wshadow</code>, <code>-Wdouble-promotion</code>.
+GCC 13, <a href="https://gcc.gnu.org/onlinedocs/gcc-13.3.0/gcc/Warning-Options.html" rel="noopener noreferrer" target="_blank">предупреждения</a>: <code><span class="cw">-Wshadow</span></code>, <code><span class="cw">-Wdouble-promotion</span></code>.
 </li><li>
 PuTTY, <a href="https://the.earth.li/~sgtatham/putty/0.83/htmldoc/Chapter4.html" rel="noopener noreferrer" target="_blank">руководство</a>, раздел 4.4.1: что отправляет Backspace.
 </li><li>
@@ -1271,8 +1255,8 @@ PuTTY, <a href="https://the.earth.li/~sgtatham/putty/0.83/htmldoc/Chapter4.html"
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Что найти?" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?ca9dec33"></script>
-<script src="../assets/recall.js?ca9dec33"></script>
-<script src="../assets/nav.js?ca9dec33"></script>
+<script src="../assets/site.js?785f2948"></script>
+<script src="../assets/recall.js?785f2948"></script>
+<script src="../assets/nav.js?785f2948"></script>
 </body>
 </html>

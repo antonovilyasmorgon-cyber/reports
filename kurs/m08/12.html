@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff">
 <title>8.12 LM75B: датчик температуры с порогами · KURS</title><meta name="description" content="Своя библиотека для датчика и плата, которая спит, пока датчик не скажет «жарко»">
 <meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="8.12 LM75B: датчик температуры с порогами"><meta property="og:description" content="Своя библиотека для датчика и плата, которая спит, пока датчик не скажет «жарко»"><meta property="og:url" content="https://antiplagiat.com.by/kurs/m08/12.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg?ca9dec33" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?ca9dec33">
-<link rel="stylesheet" href="../assets/nav.css?ca9dec33">
-<link rel="stylesheet" href="../assets/web.css?ca9dec33">
+<link rel="icon" href="../assets/icon.svg?785f2948" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?785f2948">
+<link rel="stylesheet" href="../assets/nav.css?785f2948">
+<link rel="stylesheet" href="../assets/web.css?785f2948">
 <link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()</script>
 </head>
 <body class="lesson" data-root="../" data-title="8.12 LM75B: датчик температуры с порогами">
 <a class="skip" href="#main">К содержанию</a>
@@ -142,7 +143,7 @@
 <p>OS устроен как SDA, это открытый сток. Датчик умеет только соединить ножку с GND. Единицу делает резистор, который тянет её к питанию. На модуле он обычно есть. Мы на всякий случай включим ещё и резистор внутри STM32, у F446 это около 40 кОм [4, с. 122].</p>
 <p>После включения питания активный уровень у OS низкий: 0 значит «порог сработал». Когда вернуть 1, зависит от режима.</p>
 <p class="tcap"><b>Таблица 8.12.3.</b> Два режима выхода OS</p>
-<div class="tw tcs" style='--h2:"Сравнение (comparator): ";--h3:"Прерывание (interrupt): "'><table><thead><tr><th></th><th>Сравнение (comparator)</th><th>Прерывание (interrupt)</th></tr></thead><tbody><tr><td>Когда OS = 0</td><td>всё время, пока жарко</td><td>с момента срабатывания, пока плата не прочитает датчик</td></tr><tr><td>Что возвращает 1</td><td>температура упала ниже THYST</td><td>чтение любого регистра</td></tr><tr><td>О чём сообщает</td><td>«сейчас жарко»</td><td>«что-то изменилось»</td></tr><tr><td>Где удобно</td><td>вентилятор, реле, светодиод</td><td>разбудить плату</td></tr></tbody></table></div>
+<div class="tw tcs" style='--h2:"Сравнение (comparator): ";--h3:"Прерывание (interrupt): "'><table><thead><tr><td></td><th>Сравнение (comparator)</th><th>Прерывание (interrupt)</th></tr></thead><tbody><tr><td>Когда OS = 0</td><td>всё время, пока жарко</td><td>с момента срабатывания, пока плата не прочитает датчик</td></tr><tr><td>Что возвращает 1</td><td>температура упала ниже THYST</td><td>чтение любого регистра</td></tr><tr><td>О чём сообщает</td><td>«сейчас жарко»</td><td>«что-то изменилось»</td></tr><tr><td>Где удобно</td><td>вентилятор, реле, светодиод</td><td>разбудить плату</td></tr></tbody></table></div>
 <p>Ниже одна и та же температура в двух режимах. Это запись из симулятора, программы те же, что в разделе 9:</p>
 <figure><img alt="Выход OS в двух режимах" decoding="async" height="1020" loading="lazy" src="../img/22cc87bb136f4e.webp" style="max-width:min(100%,702px)" width="1760"/><figcaption><b>Рис. 8.12.6.</b> Выход OS в двух режимах<br/>Источник: запись автора курса из симулятора Renode</figcaption></figure>
 <p>В режиме прерывания сигналы идут по очереди. Стало жарко: сигнал. Плата прочитала датчик, OS вернулся в 1. Теперь датчик ждёт, когда станет прохладно, и даст второй сигнал. После него снова ждёт жару. Два раза подряд «жарко» он не скажет.</p>
@@ -385,13 +386,13 @@ woke up: T = 33.000 C, hot</code></pre></div>
 <aside aria-label="Дополнительно: видео к разделу «9. Практика #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=3WGjHHaYwPs" rel="noopener noreferrer" target="_blank" title="YouTube: Датчик температуры LM75A  LM75 sensor  STM32">LM75 и STM32 с готовой библиотекой</a><small>весь ролик, 32 минуты, на русском, канал Arduino Kit</small><p>Подойдёт для LM75A и LM75B.</p></li></ul></aside><aside aria-label="Дополнительно: видео к разделу «Программа 2: плата спит, датчик на посту #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу. Если ролик на английском, включите в плеере субтитры, а в их настройках перевод на русский</p><ul><li><a href="https://www.youtube.com/watch?v=UtQhc4XV8k4" rel="noopener noreferrer" target="_blank" title="YouTube: STM32 Stop Mode Tutorial | Save Power Efficiently">Режим Stop: сон и пробуждение</a><small>весь ролик, 19 минут, на английском, канал ControllersTech</small><p>Будят часы или внешний сигнал.</p></li></ul></aside><h2 id="10-drugie-platy-g071rb-i-h743zi2"><span id="b-s21"></span>10. Другие платы: G071RB и H743ZI2<a aria-label="Ссылка на раздел" class="hl" href="#10-drugie-platy-g071rb-i-h743zi2">#</a></h2>
 <p>Файлы <code>lm75b.*</code> и <code>guard.*</code> не меняются, меняется только CubeMX.</p>
 <p class="tcap"><b>Таблица 8.12.6.</b> Что другое</p>
-<div class="tw tcs" style='--h2:"NUCLEO-G071RB: ";--h3:"NUCLEO-H743ZI2: "'><table><thead><tr><th></th><th>NUCLEO-G071RB</th><th>NUCLEO-H743ZI2</th></tr></thead><tbody><tr><td>Ножка D2</td><td>PA10, GPIO_EXTI10</td><td>PG14, GPIO_EXTI14</td></tr><tr><td>Галочка в NVIC</td><td>EXTI line 4 to 15 interrupts</td><td>EXTI line[15:10] interrupts</td></tr><tr><td>UART</td><td><code class="cw">&amp;huart2</code></td><td><code class="cw">&amp;huart3</code></td></tr><tr><td>Светодиод в <code class="cw">guard.c</code></td><td>метка LD2 на PA5</td><td>метка LD2 на PE1</td></tr></tbody></table></div>
+<div class="tw tcs" style='--h2:"NUCLEO-G071RB: ";--h3:"NUCLEO-H743ZI2: "'><table><thead><tr><td></td><th>NUCLEO-G071RB</th><th>NUCLEO-H743ZI2</th></tr></thead><tbody><tr><td>Ножка D2</td><td>PA10, GPIO_EXTI10</td><td>PG14, GPIO_EXTI14</td></tr><tr><td>Галочка в NVIC</td><td>EXTI line 4 to 15 interrupts</td><td>EXTI line[15:10] interrupts</td></tr><tr><td>UART</td><td><code class="cw">&amp;huart2</code></td><td><code class="cw">&amp;huart3</code></td></tr><tr><td>Светодиод в <code class="cw">guard.c</code></td><td>метка LD2 на PA5</td><td>метка LD2 на PE1</td></tr></tbody></table></div>
 <p>Проверьте метку светодиода. На G071RB CubeMX называет его LED_GREEN. Нажмите на ножку PA5 и поменяйте User Label на LD2, иначе <code>guard.c</code> не соберётся.</p>
 <p>Без платы запускайте <code>G071RB_1.bin</code> на <code>G071RB_SENSORS.bat</code> и <code>H743ZI2_1.bin</code> на <code>H743ZI2_SENSORS.bat</code>. Программа 2 лежит в файлах с <code>_2</code>.</p>
 <h2 id="11-odno-imya-raznye-mikroshemy"><span id="b-s22"></span>11. Одно имя, разные микросхемы<a aria-label="Ссылка на раздел" class="hl" href="#11-odno-imya-raznye-mikroshemy">#</a></h2>
 <p>Датчики LM75 выпускают многие. Регистры у них одинаковые, а вот числа внутри нет.</p>
 <p class="tcap"><b>Таблица 8.12.7.</b> Четыре датчика с одинаковыми регистрами</p>
-<div class="tw"><table><thead><tr><th></th><th>LM75B, NXP [1]</th><th>LM75B, TI [3]</th><th>STLM75, ST [6]</th><th>PCT2075, NXP [2]</th></tr></thead><tbody><tr><td>Бит в температуре</td><td>11</td><td>9</td><td>9</td><td>11</td></tr><tr><td>Шаг</td><td>0,125 °C</td><td>0,5 °C</td><td>0,5 °C</td><td>0,125 °C</td></tr><tr><td>Погрешность, −25…100 °C</td><td>±2 °C</td><td>±2 °C</td><td>±2 °C</td><td>±1 °C</td></tr><tr><td>Питание</td><td>2,8…5,5 В</td><td>3…5,5 В</td><td>2,7…5,5 В</td><td>2,7…5,5 В</td></tr><tr><td>Новое число раз в</td><td class="nw">100 мс</td><td>до 300 мс</td><td>до 150 мс</td><td class="nw">100 мс</td></tr><tr><td>Ток</td><td class="nw">100 мкА</td><td class="nw">250 мкА</td><td class="nw">125 мкА</td><td class="nw">125 мкА</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><td></td><th>LM75B, NXP [1]</th><th>LM75B, TI [3]</th><th>STLM75, ST [6]</th><th>PCT2075, NXP [2]</th></tr></thead><tbody><tr><td>Бит в температуре</td><td>11</td><td>9</td><td>9</td><td>11</td></tr><tr><td>Шаг</td><td>0,125 °C</td><td>0,5 °C</td><td>0,5 °C</td><td>0,125 °C</td></tr><tr><td>Погрешность, −25…100 °C</td><td>±2 °C</td><td>±2 °C</td><td>±2 °C</td><td>±1 °C</td></tr><tr><td>Питание</td><td>2,8…5,5 В</td><td>3…5,5 В</td><td>2,7…5,5 В</td><td>2,7…5,5 В</td></tr><tr><td>Новое число раз в</td><td class="nw">100 мс</td><td>до 300 мс</td><td>до 150 мс</td><td class="nw">100 мс</td></tr><tr><td>Ток</td><td class="nw">100 мкА</td><td class="nw">250 мкА</td><td class="nw">125 мкА</td><td class="nw">125 мкА</td></tr></tbody></table></div>
 <p>У первых двух имя совпадает до буквы. Но у TI шаг в четыре раза грубее, а младшие 7 бит не определены [3, с. 16]: там может оказаться что угодно. Для такого датчика вызывайте <code>lm75b_limit_to_mc</code>, она берёт только 9 бит.</p>
 <p>И ещё одно отличие. У TI чтение прерывает измерение, и оно начинается заново [3, с. 5]. Если читать непрерывно, температура не обновится никогда. Оставляйте между чтениями хотя бы 300 мс.</p>
 <aside class="co co-tip"><p class="co-t">Совет. Как узнать, чей датчик</p><p>Посмотрите на надпись. Микросхема NXP в таком корпусе подписана LM75BD [1, с. 3], микросхема TI просто LM75 [3, с. 24]. Надписи не видно? Читайте температуру раз в секунду и следите за последними цифрами. Если попадаются только .000 и .500, это 9 бит.</p></aside>
@@ -840,8 +841,8 @@ Adafruit. <a href="https://learn.adafruit.com/adafruit-pct2075-temperature-senso
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Что найти?" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?ca9dec33"></script>
-<script src="../assets/recall.js?ca9dec33"></script>
-<script src="../assets/nav.js?ca9dec33"></script>
+<script src="../assets/site.js?785f2948"></script>
+<script src="../assets/recall.js?785f2948"></script>
+<script src="../assets/nav.js?785f2948"></script>
 </body>
 </html>

@@ -10,8 +10,10 @@
 
   // тема: цвета перетекают плавно, выбор общий с основным сайтом (ключ theme)
   var html = d.documentElement, timer, want;
+  // полоса браузера на телефоне того же цвета, что шапка
+  function bar() { var m = $('meta[name=theme-color]'); if (m) m.content = getComputedStyle(html).getPropertyValue('--bg').trim(); }
   $('[data-theme-toggle]').addEventListener('click', function () {
-    var now = want || html.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'), paint = function () { html.dataset.theme = want; };
+    var now = want || html.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'), paint = function () { html.dataset.theme = want; bar(); };
     want = now === 'dark' ? 'light' : 'dark';
     // длинный урок на телефоне не успевает перекрашивать тысячи надписей по кадрам, поэтому браузер плавно сменяет один снимок экрана другим
     if (d.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.startViewTransition(paint).ready.catch(function () { });
@@ -24,7 +26,7 @@
   // страница, открытая кнопкой «Назад», берёт тему, выбранную позже
   addEventListener('pageshow', function (e) {
     var t; try { t = localStorage.getItem('theme'); } catch (x) { }
-    if (e.persisted && t) html.dataset.theme = want = t;
+    if (e.persisted && t) { html.dataset.theme = want = t; bar(); }
   });
 
   // вид текста: размер букв и шрифт. До показа страницы их ставит строка в <head>
@@ -428,7 +430,7 @@
     au.src = a.getAttribute('href'); au.defaultPlaybackRate = au.playbackRate = slow ? .75 : 1;
     var p = au.play(); if (p) p.catch(function () { });
   }
-  function line() { var a = queue.shift(); if (!a) return hush(); a.scrollIntoView({ block: 'nearest' }); say(a, line); }
+  function line() { var a = queue.shift(); if (!a) return hush(); a.scrollIntoView({ block: 'nearest' }); say(a, line); if (queue[0] && Audio.ahead) Audio.ahead(queue[0].getAttribute('href')); }        // следующее слово грузится заранее, packs.js
   // длинная запись из урока: плеер открывается под абзацем, в нём есть пауза и перемотка
   if ($('.rec')) d.addEventListener('click', function (e) {
     var a = e.target.closest('.rec'), p, box; if (!a || e.ctrlKey || e.metaKey) return;

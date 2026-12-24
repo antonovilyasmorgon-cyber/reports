@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff">
 <title>11.12 Рабочее место инженера: статика, генератор сигналов, тепловизор, LCR · KURS</title><meta name="description" content="Не убивать микросхемы статикой, подать на схему точный сигнал, снять характеристику фильтра и решить, какой прибор вам нужен, а какой нет">
 <meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="11.12 Рабочее место инженера: статика, генератор сигналов, тепловизор, LCR"><meta property="og:description" content="Не убивать микросхемы статикой, подать на схему точный сигнал, снять характеристику фильтра и решить, какой прибор вам нужен, а какой нет"><meta property="og:url" content="https://antiplagiat.com.by/kurs/m11/12.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg?ca9dec33" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?ca9dec33">
-<link rel="stylesheet" href="../assets/nav.css?ca9dec33">
-<link rel="stylesheet" href="../assets/web.css?ca9dec33">
+<link rel="icon" href="../assets/icon.svg?785f2948" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?785f2948">
+<link rel="stylesheet" href="../assets/nav.css?785f2948">
+<link rel="stylesheet" href="../assets/web.css?785f2948">
 <link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/live/live.css?ca9dec33"><script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+<link rel="stylesheet" href="../assets/live/live.css?785f2948"><script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()</script>
 </head>
 <body class="lesson" data-root="../" data-title="11.12 Рабочее место инженера: статика, генератор сигналов, тепловизор, LCR">
 <a class="skip" href="#main">К содержанию</a>
@@ -136,7 +137,7 @@
 <h3 id="3-4-plata-nucleo-kak-generator">3.4. Плата NUCLEO как генератор<a aria-label="Ссылка на раздел" class="hl" href="#3-4-plata-nucleo-kak-generator">#</a></h3>
 <p>Программа из папки <a class="fl" href="../files/kurs-11.12.zip" download title="Скачать архив с этими файлами"><code>Урок_12_generator</code></a> превращает плату в генератор попроще. Сигнал выходит на A2.</p>
 <p class="tcap"><b>Таблица 11.12.5.</b> Чем плата отличается от прибора</p>
-<div class="tw"><table><thead><tr><th></th><th>Плата</th><th>Прибор</th></tr></thead><tbody><tr><td>Частота</td><td>1 Гц … 10 кГц</td><td>До десятков МГц</td></tr><tr><td>Размах</td><td>0,1 … 2,8 В</td><td>Обычно до 20 В</td></tr><tr><td>Смещение</td><td>Всегда 1,65 В</td><td>Любое, и ниже нуля</td></tr><tr><td>Нагрузка</td><td>Не меньше 5 кΩ</td><td>От 50 Ω</td></tr><tr><td>Для ножки 3,3 В</td><td>Безопасна всегда</td><td>Надо проверить</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><td></td><th>Плата</th><th>Прибор</th></tr></thead><tbody><tr><td>Частота</td><td>1 Гц … 10 кГц</td><td>До десятков МГц</td></tr><tr><td>Размах</td><td>0,1 … 2,8 В</td><td>Обычно до 20 В</td></tr><tr><td>Смещение</td><td>Всегда 1,65 В</td><td>Любое, и ниже нуля</td></tr><tr><td>Нагрузка</td><td>Не меньше 5 кΩ</td><td>От 50 Ω</td></tr><tr><td>Для ножки 3,3 В</td><td>Безопасна всегда</td><td>Надо проверить</td></tr></tbody></table></div>
 <p>Соберём первый опыт: фильтр из резистора и конденсатора. Он пропускает медленный сигнал и гасит быстрый.</p>
 <figure><img alt="A2 даёт сигнал, A1 измеряет его до фильтра, A0 после" decoding="async" height="814" loading="lazy" src="../img/b4ff33d54107c2.webp" style="max-width:min(100%,748px)" width="1800"/><figcaption><b>Рис. 11.12.8.</b> A2 даёт сигнал, A1 измеряет его до фильтра, A0 после</figcaption></figure>
 <p class="tcap"><b>Таблица 11.12.6.</b> Подключение фильтра</p>
@@ -340,8 +341,8 @@ output off, 0 V</code></pre></div>
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Что найти?" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?ca9dec33"></script>
-<script src="../assets/recall.js?ca9dec33"></script>
-<script src="../assets/nav.js?ca9dec33"></script><script defer src="../assets/live/core.js?ca9dec33"></script><script defer src="../assets/live/rc.js?ca9dec33"></script>
+<script src="../assets/site.js?785f2948"></script>
+<script src="../assets/recall.js?785f2948"></script>
+<script src="../assets/nav.js?785f2948"></script><script defer src="../assets/live/core.js?785f2948"></script><script defer src="../assets/live/rc.js?785f2948"></script>
 </body>
 </html>

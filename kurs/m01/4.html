@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff">
 <title>1.4 Первый проект: CubeMX и CubeIDE · KURS</title><meta name="description" content="Свой проект с нуля: светодиод мигает, синяя кнопка меняет скорость, плата пишет об этом в PuTTY">
 <meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="1.4 Первый проект: CubeMX и CubeIDE"><meta property="og:description" content="Свой проект с нуля: светодиод мигает, синяя кнопка меняет скорость, плата пишет об этом в PuTTY"><meta property="og:url" content="https://antiplagiat.com.by/kurs/m01/4.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg?ca9dec33" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?ca9dec33">
-<link rel="stylesheet" href="../assets/nav.css?ca9dec33">
-<link rel="stylesheet" href="../assets/web.css?ca9dec33">
+<link rel="icon" href="../assets/icon.svg?785f2948" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?785f2948">
+<link rel="stylesheet" href="../assets/nav.css?785f2948">
+<link rel="stylesheet" href="../assets/web.css?785f2948">
 <link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()</script>
 </head>
 <body class="lesson" data-root="../" data-title="1.4 Первый проект: CubeMX и CubeIDE">
 <a class="skip" href="#main">К содержанию</a>
@@ -292,7 +293,7 @@ Build Finished. 0 errors, 0 warnings.</code></pre></div>
 <p>Второй: <code>waited_ms</code> копит прожитое время. Светодиод и кнопка теперь живут каждый по своему расписанию, хотя программа одна.</p>
 <figure><img alt="Вывод программы шага 7. Четыре нажатия, прошивка в симуляторе" decoding="async" height="279" loading="lazy" src="../img/4548eb50071996.webp" style="max-width:min(100%,566px)" width="830"/><figcaption><b>Рис. 1.4.10.</b> Вывод программы шага 7. Четыре нажатия, прошивка в симуляторе<br/>Источник: снимок автора курса</figcaption></figure>
 <p class="tcap"><b>Таблица 1.4.3.</b> Те же 20 коротких нажатий в симуляторе</p>
-<div class="tw tcs" style='--h2:"Шаг 6: HAL_Delay(500): ";--h3:"Шаг 7: HAL_Delay(10): "'><table><thead><tr><th></th><th>Шаг 6: <code class="c-l">HAL_<wbr>Delay(500)</code></th><th>Шаг 7: <code class="c-l">HAL_<wbr>Delay(10)</code></th></tr></thead><tbody><tr><td>Замечено нажатий</td><td>4 из 20</td><td>20 из 20</td></tr><tr><td>Светодиод переключается через</td><td class="nw">501 мс</td><td>550 мс вместо 500</td></tr></tbody></table></div>
+<div class="tw tcs" style='--h2:"Шаг 6: HAL_Delay(500): ";--h3:"Шаг 7: HAL_Delay(10): "'><table><thead><tr><td></td><th>Шаг 6: <code class="c-l">HAL_<wbr>Delay(500)</code></th><th>Шаг 7: <code class="c-l">HAL_<wbr>Delay(10)</code></th></tr></thead><tbody><tr><td>Замечено нажатий</td><td>4 из 20</td><td>20 из 20</td></tr><tr><td>Светодиод переключается через</td><td class="nw">501 мс</td><td>550 мс вместо 500</td></tr></tbody></table></div>
 <p>Кнопка работает, а светодиод стал медленнее. Ответ в коде <code>HAL_Delay</code>: строка <code>wait += uwTickFreq</code> добавляет одну миллисекунду, чтобы пауза точно вышла не короче заказанной. Один раз это незаметно. Но 50 кругов по 11 мс дают 550. Для мигания не страшно, для часов уже плохо. В уроке <a href="../m01/7.html">1.7</a> вы сделаете точное время через <code>HAL_GetTick</code>, и <code>HAL_Delay</code> из программы уйдёт совсем.</p>
 <aside class="co co-note"><p class="co-t">К сведению. Здесь удобно прерваться</p><p>В третий вечер вернёмся в CubeMX, посмотрим, что она делает с вашим кодом, и решим задания.</p></aside>
 <aside aria-label="Дополнительно: видео к разделу «Шаг 7. Кнопка, которая не теряет нажатий #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=rQDa_vxYM2Q&amp;t=48s" rel="noopener noreferrer" target="_blank" title="YouTube: STM32 Tutorial #4 - Second Blink LED (done RIGHT)">Чем плоха HAL_Delay</a><small>0:48–⁠2:16, 1 минута, на английском, канал STM32World</small><p>Почему программа ничего не замечает, пока ждёт.</p></li></ul></aside><h2 id="shag-8-vozvraschaemsya-v-cubemx"><span id="b-s15"></span>Шаг 8. Возвращаемся в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#shag-8-vozvraschaemsya-v-cubemx">#</a></h2>
@@ -315,7 +316,7 @@ Build Finished. 0 errors, 0 warnings.</code></pre></div>
 <h2 id="chto-menyaetsya-na-g071rb-i-h743zi2"><span id="b-s17"></span>Что меняется на G071RB и H743ZI2<a aria-label="Ссылка на раздел" class="hl" href="#chto-menyaetsya-na-g071rb-i-h743zi2">#</a></h2>
 <p>Шаги те же. Отличаются имена и то, что CubeMX настраивает по умолчанию. Мы взяли это из файлов настроек плат, которые выложила ST.</p>
 <p class="tcap"><b>Таблица 1.4.4.</b> Три платы в этом уроке</p>
-<div class="tw"><table><thead><tr><th></th><th>NUCLEO-F446RE</th><th>NUCLEO-G071RB</th><th>NUCLEO-H743ZI2</th></tr></thead><tbody><tr><td>Имя светодиода в коде</td><td><code class="cw">LD2</code></td><td><code class="cw">LED_GREEN</code></td><td><code class="cw">LD1</code></td></tr><tr><td>Порт к компьютеру</td><td><code class="cw">huart2</code></td><td><code class="cw">huart2</code></td><td><code class="cw">huart3</code></td></tr><tr><td>Кнопка нажата</td><td><code class="c-l">GPIO_<wbr>PIN_<wbr>RESET</code></td><td><code class="c-l">GPIO_<wbr>PIN_<wbr>RESET</code></td><td><code class="c-l">GPIO_<wbr>PIN_<wbr>SET</code></td></tr><tr><td>Частота сразу после Yes</td><td class="nw">84 МГц</td><td class="nw">16 МГц</td><td class="nw">64 МГц</td></tr><tr><td>Пакет в CubeMX</td><td>STM32CubeF4</td><td>STM32CubeG0</td><td>STM32CubeH7</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><td></td><th>NUCLEO-F446RE</th><th>NUCLEO-G071RB</th><th>NUCLEO-H743ZI2</th></tr></thead><tbody><tr><td>Имя светодиода в коде</td><td><code class="cw">LD2</code></td><td><code class="cw">LED_GREEN</code></td><td><code class="cw">LD1</code></td></tr><tr><td>Порт к компьютеру</td><td><code class="cw">huart2</code></td><td><code class="cw">huart2</code></td><td><code class="cw">huart3</code></td></tr><tr><td>Кнопка нажата</td><td><code class="c-l">GPIO_<wbr>PIN_<wbr>RESET</code></td><td><code class="c-l">GPIO_<wbr>PIN_<wbr>RESET</code></td><td><code class="c-l">GPIO_<wbr>PIN_<wbr>SET</code></td></tr><tr><td>Частота сразу после Yes</td><td class="nw">84 МГц</td><td class="nw">16 МГц</td><td class="nw">64 МГц</td></tr><tr><td>Пакет в CubeMX</td><td>STM32CubeF4</td><td>STM32CubeG0</td><td>STM32CubeH7</td></tr></tbody></table></div>
 <p>На G071RB две правки в CubeMX. Ножка PC13 настроена не как кнопка, а как вывод пробуждения. Щёлкните её, выберите <code>GPIO_Input</code>, потом правой кнопкой <code class="cw">Enter User Label</code> и впишите <code>B1</code>. Вторая правка – частота: на вкладке <code>Clock Configuration</code> в поле <code class="cw">HCLK (MHz)</code> впишите 64 и нажмите Enter, CubeMX сама подберёт умножитель.</p>
 <p>На H743ZI2 вместе со светодиодом включатся сеть Ethernet и USB. Нам они не нужны: в <code>Connectivity</code> поставьте <code>Disable</code> для <code>ETH</code> и <code>USB_OTG_FS</code>. Частоту 64 МГц можно пока оставить. В готовом проекте из папки урока стоит 400 МГц, как во всём курсе, на мигание это не влияет. Кнопка на этой плате подаёт на ножку питание, поэтому нажата – единица.</p>
 <h2 id="chastye-oshibki"><span id="b-s18"></span>Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#chastye-oshibki">#</a></h2>
@@ -465,8 +466,8 @@ m-foskett, <a href="https://github.com/m-foskett/nucleo-f446re-imu" rel="noopene
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Что найти?" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?ca9dec33"></script>
-<script src="../assets/recall.js?ca9dec33"></script>
-<script src="../assets/nav.js?ca9dec33"></script>
+<script src="../assets/site.js?785f2948"></script>
+<script src="../assets/recall.js?785f2948"></script>
+<script src="../assets/nav.js?785f2948"></script>
 </body>
 </html>

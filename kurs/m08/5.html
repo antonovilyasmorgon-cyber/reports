@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff">
 <title>8.5 Временные диаграммы: I2C и SPI на бумаге и на деле · KURS</title><meta name="description" content="Тот же драйвер BME280, который работает и по I2C, и по SPI. Вы сможете прочитать сигнал с логического анализатора">
 <meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="8.5 Временные диаграммы: I2C и SPI на бумаге и на деле"><meta property="og:description" content="Тот же драйвер BME280, который работает и по I2C, и по SPI. Вы сможете прочитать сигнал с логического анализатора"><meta property="og:url" content="https://antiplagiat.com.by/kurs/m08/5.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg?ca9dec33" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?ca9dec33">
-<link rel="stylesheet" href="../assets/nav.css?ca9dec33">
-<link rel="stylesheet" href="../assets/web.css?ca9dec33">
+<link rel="icon" href="../assets/icon.svg?785f2948" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?785f2948">
+<link rel="stylesheet" href="../assets/nav.css?785f2948">
+<link rel="stylesheet" href="../assets/web.css?785f2948">
 <link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()</script>
 </head>
 <body class="lesson" data-root="../" data-title="8.5 Временные диаграммы: I2C и SPI на бумаге и на деле">
 <a class="skip" href="#main">К содержанию</a>
@@ -115,7 +116,7 @@
 <p>Остальные чёрточки похожи. Программа подряд прочитала все регистры акселерометра, от 0x01 до 0x39.</p>
 <h3 id="chem-spi-otlichaetsya-ot-i2c">Чем SPI отличается от I2C<a aria-label="Ссылка на раздел" class="hl" href="#chem-spi-otlichaetsya-ot-i2c">#</a></h3>
 <p class="tcap"><b>Таблица 8.5.5.</b> Сравнение для BME280</p>
-<div class="tw"><table><thead><tr><th></th><th>I2C</th><th>SPI</th></tr></thead><tbody><tr><td>Проводов без питания</td><td>2</td><td>4</td></tr><tr><td>Как выбирают чип</td><td>адресом</td><td>отдельным проводом CS</td></tr><tr><td>Наибольшая скорость</td><td class="nw">3,4 МГц</td><td>10 МГц, с. 37</td></tr><tr><td>Прочитать 8 байт результата</td><td>11 байт по 9 тактов: 1 мс при 100 кГц</td><td>9 байт по 8 тактов: 14 мкс при 5,25 МГц</td></tr><tr><td>Подтяжки</td><td>нужны</td><td>не нужны</td></tr><tr><td>Подтверждение приёма</td><td>есть, ACK</td><td>нет</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><td></td><th>I2C</th><th>SPI</th></tr></thead><tbody><tr><td>Проводов без питания</td><td>2</td><td>4</td></tr><tr><td>Как выбирают чип</td><td>адресом</td><td>отдельным проводом CS</td></tr><tr><td>Наибольшая скорость</td><td class="nw">3,4 МГц</td><td>10 МГц, с. 37</td></tr><tr><td>Прочитать 8 байт результата</td><td>11 байт по 9 тактов: 1 мс при 100 кГц</td><td>9 байт по 8 тактов: 14 мкс при 5,25 МГц</td></tr><tr><td>Подтяжки</td><td>нужны</td><td>не нужны</td></tr><tr><td>Подтверждение приёма</td><td>есть, ACK</td><td>нет</td></tr></tbody></table></div>
 <p>Последняя строка самая важная. В I2C отсутствие датчика видно сразу: нет ACK, HAL вернёт ошибку. В SPI микроконтроллер прочитает нули или 0xFF и решит, что всё хорошо. Проверять придётся самим.</p>
 <aside aria-label="Дополнительно: видео к разделу «3. SPI: настоящая запись #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=0nVNwozXsIc&amp;t=119s" rel="noopener noreferrer" target="_blank" title="YouTube: Understanding SPI">SPI: CS, SCLK, MOSI и MISO</a><small>1:59–⁠5:57, 4 минуты, на английском, канал Rohde &amp; Schwarz</small><p>С рисунками сигналов.</p></li></ul></aside><h2 id="4-rezhimy-spi"><span id="b-s8"></span>4. Режимы SPI<a aria-label="Ссылка на раздел" class="hl" href="#4-rezhimy-spi">#</a></h2>
 <p>Есть четыре способа договориться, когда читать бит. Их задают две настройки:</p>
@@ -309,7 +310,7 @@ T = 23.45 C   H = 41.21 %   P = 1003.25 hPa</code></pre></div>
 <aside aria-label="Дополнительно: видео к разделу «Посмотреть свой сигнал #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=lEUMJb0xpVU" rel="noopener noreferrer" target="_blank" title="YouTube: How to Use Sigrok PulseView Software | Logic Analyzer Tutorial">Программа PulseView</a><small>весь ролик, 9 минут, на английском, канал Fastbit Embedded Brain Academy</small><p>Бесплатная программа для анализатора.</p></li></ul></aside><h2 id="8-drugie-platy-g071rb-i-h743zi2"><span id="b-s20"></span>8. Другие платы: G071RB и H743ZI2<a aria-label="Ссылка на раздел" class="hl" href="#8-drugie-platy-g071rb-i-h743zi2">#</a></h2>
 <p>Файлы одинаковы, отличаются ножки и делитель:</p>
 <p class="tcap"><b>Таблица 8.5.9.</b> SPI1 на трёх платах</p>
-<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>D13, SCK</td><td>PA5</td><td>PA5</td><td>PA5</td></tr><tr><td>D12, MISO</td><td>PA6</td><td>PA6</td><td>PA6</td></tr><tr><td>D11, MOSI</td><td>PA7</td><td>PA7</td><td>PB5</td></tr><tr><td>D10, CSB</td><td>PB6</td><td>PB0</td><td>PD14</td></tr><tr><td>Частота на входе SPI1</td><td class="nw">84 МГц</td><td class="nw">64 МГц</td><td>смотрите Clock Configuration</td></tr><tr><td>Делитель</td><td>16 (5,25 МГц)</td><td>8 (8 МГц) или 16 (4 МГц)</td><td>такой, чтобы вышло не больше 10 МГц</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><td></td><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>D13, SCK</td><td>PA5</td><td>PA5</td><td>PA5</td></tr><tr><td>D12, MISO</td><td>PA6</td><td>PA6</td><td>PA6</td></tr><tr><td>D11, MOSI</td><td>PA7</td><td>PA7</td><td>PB5</td></tr><tr><td>D10, CSB</td><td>PB6</td><td>PB0</td><td>PD14</td></tr><tr><td>Частота на входе SPI1</td><td class="nw">84 МГц</td><td class="nw">64 МГц</td><td>смотрите Clock Configuration</td></tr><tr><td>Делитель</td><td>16 (5,25 МГц)</td><td>8 (8 МГц) или 16 (4 МГц)</td><td>такой, чтобы вышло не больше 10 МГц</td></tr></tbody></table></div>
 <p><strong>H743ZI2.</strong> CubeMX может предложить для MOSI ножку PA7, а провод идёт к PB5. Выберите PB5 вручную. Ещё включите <strong>Master Keep IO State: Enable</strong>. У H7 SPI выключается после каждого обмена и отпускает ножки, а эта настройка их удерживает.</p>
 <p>Без платы запускайте <code>G071RB.bin</code> на <code>G071RB.bat</code> и <code>H743ZI2.bin</code> на <code>H743ZI2.bat</code>. Датчик подключают на странице так же, как в разделе 7.</p>
 <h2 id="9-chastye-oshibki"><span id="b-s21"></span>9. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#9-chastye-oshibki">#</a></h2>
@@ -412,8 +413,8 @@ sigrok. <a href="https://sigrok.org/wiki/PulseView" rel="noopener noreferrer" ta
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Что найти?" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?ca9dec33"></script>
-<script src="../assets/recall.js?ca9dec33"></script>
-<script src="../assets/nav.js?ca9dec33"></script>
+<script src="../assets/site.js?785f2948"></script>
+<script src="../assets/recall.js?785f2948"></script>
+<script src="../assets/nav.js?785f2948"></script>
 </body>
 </html>

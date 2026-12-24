@@ -7,7 +7,8 @@
     features: [['f.extrude'], ['f.revolve', 'f.sweep', 'f.loft'], ['f.cut'], ['f.hole', 'f.cutrev', 'f.cutsweep'], [['f.fillet', 'f.chamfer'], ['f.lpat', 'f.cpat'], 'f.mirror'], ['f.rib', 'f.draft', 'f.shell'], [['f.ref', 'f.plane', 'f.axis', 'f.csys', 'f.point', 'f.com']]],
     sketch: [['s.sketch', 's.dim'], [['s.line', 's.cline', 's.midline'], ['s.rect', 's.crect'], 's.slot', ['s.circle', 's.percircle'], ['s.arc3', 's.arcc', 's.arct'], 's.polygon', 's.spline', 's.ellipse', ['s.fillet', 's.chamfer'], 's.point', 's.text'], ['s.trim', 's.convert', 's.offset'], ['s.mirror', ['s.lpat', 's.cpat']], [['s.rel', 's.addrel']]],
     sheet: [['h.base', 'h.edge', 'h.miter', 'h.hem', 'h.sbend'], ['h.corner', 'h.break'], ['h.unfold', 'h.fold', 'h.flat'], ['h.conv']],
-    evaluate: [['e.measure', 'e.mass', 'e.section'], ['e.interf', 'e.check']],
+    evaluate: [['e.measure', 'e.mass', 'e.section'], ['e.interf', 'e.check'], ['e.review']],
+    markup: [['k.draw', 'k.erase', 'k.color'], ['k.note']],
     assembly: [['a.insert', 'a.mate'], ['f.lpat', 'a.move', 'a.rotate'], ['a.explode', 'a.bom'], [['f.ref', 'f.plane', 'f.axis', 'f.point', 'f.com']]],
     drawing: [['d.model', 'd.proj', 'd.aux', 'd.sec', 'd.det'], ['d.std3', 'd.broken', 'd.break', 'd.crop']],
     annot: [['n.dim', 'n.items', 'n.note', 'n.balloon'], ['n.surf', 'n.weld', 'n.gtol', 'n.datum', 'n.hole'], ['n.cmark', 'n.cline', 'n.bom']]
@@ -58,6 +59,7 @@
     /* ---- чертёж: виды */
     modelview: { t: 'Model View', ic: 'modelview', ok: 1, g: [{ t: 'Part/Assembly to Insert', w: ' ', f: [{ k: 'txt', v: 'Open documents:' }, { id: 'doc', k: 'opt', o: ['V-Block'] }] }, { t: 'Orientation', w: 'or cs', f: [{ id: 'ori', k: 'opt', o: ['Front', 'Back', 'Left', 'Right', 'Top', 'Bottom', 'Isometric'] }] }, { t: 'Display Style', f: [{ id: 'style', k: 'opt', v: 'Hidden Lines Removed', o: ['Hidden Lines Visible', 'Hidden Lines Removed', 'Shaded With Edges'] }] }, { t: 'Scale', f: [{ id: 'scale', k: 'opt', v: 'Use sheet scale', o: ['Use sheet scale', 'Use custom scale'] }, { id: 'sc', k: 'sel', l: 'Scale', w: 'cs', o: ['1:1', '1:2', '2:1', '5:1'] }] }] },
     projview: { t: 'Projected View', ic: 'projview', ok: 1, g: [{ t: 'Message', f: [{ k: 'txt', v: 'Move the pointer to one side of the view and click to place the new view.' }] }, { t: 'Display Style', f: [{ id: 'style', k: 'opt', v: 'Hidden Lines Removed', o: ['Hidden Lines Visible', 'Hidden Lines Removed', 'Shaded With Edges'] }] }, { t: 'Scale', f: [{ id: 'scale', k: 'opt', v: 'Use sheet scale', o: ['Use sheet scale', 'Use custom scale'] }, { id: 'sc', k: 'sel', l: 'Scale', w: 'cs', o: ['1:1', '1:2', '2:1', '5:1'] }] }] },
+    section3: { t: 'Section View', ic: 'section', ok: 1, g: [{ t: 'Section Option', f: [{ id: 'kind', k: 'opt', v: 'Planar', o: ['Planar', 'Zonal'] }] }, { t: 'Section 1', f: [{ id: 'pl', k: 'opt', v: 'Front Plane', o: ['Front Plane', 'Right Plane', 'Top Plane'] }, { id: 'off', k: 'num', l: 'Offset Distance', v: '0.00', u: 'mm' }] }] },
     secassist: { t: 'Section View Assist', ic: 'secview', ok: 1, tabs: ['Section', 'Half Section'], g: [{ t: 'Cutting Line', f: [{ id: 'line', k: 'opt', o: ['Vertical', 'Horizontal', 'Auxiliary', 'Aligned'] }, { id: 'auto', k: 'chk', l: 'Auto-start section view', v: 1 }] }] },
     secview: { t: 'Section View A-A', ic: 'secview', ok: 1, g: [{ t: 'Section Line', f: [{ id: 'flip', k: 'btn', ic: 'refresh', l: 'Flip Direction' }, { id: 'label', k: 'str', l: 'Label', v: 'A' }] }, { t: 'Section View', f: [{ id: 'partial', k: 'chk', l: 'Partial section' }] }, { t: 'Display Style', f: [{ id: 'style', k: 'opt', v: 'Hidden Lines Removed', o: ['Hidden Lines Visible', 'Hidden Lines Removed', 'Shaded With Edges'] }] }, { t: 'Scale', f: [{ id: 'scale', k: 'opt', v: 'Use sheet scale', o: ['Use sheet scale', 'Use custom scale'] }, { id: 'sc', k: 'sel', l: 'Scale', w: 'cs', o: ['1:1', '1:2', '2:1', '5:1'] }] }] },
     detail: { t: 'Detail View', ic: 'detailview', ok: 1, g: [{ t: 'Message', w: ' ', f: [{ k: 'txt', v: 'Sketch a circle to continue view creation.' }] }, { t: 'Detail Circle', w: 'cs sh', f: [{ id: 'label', k: 'str', l: 'Label', v: 'B' }] }, { t: 'Scale', f: [{ id: 'scale', k: 'opt', v: 'Use sheet scale', o: ['Use sheet scale', 'Use custom scale'] }, { id: 'sc', k: 'sel', l: 'Scale', w: 'cs', o: ['1:1', '1:2', '2:1', '5:1'] }] }] },
@@ -73,6 +75,7 @@
     datumf: { t: 'Datum Feature', ic: 'datum', ok: 1, g: [{ t: 'Label Settings', f: [{ id: 'label', k: 'str', l: 'Label', v: 'A' }] }, { t: 'Leader', c: 0, id: 'ld' }] },
     gtol: { t: 'Geometric Tolerance', ic: 'gtol', ok: 1, g: [{ t: 'Symbol', f: [{ id: 'sym', k: 'opt', o: ['Flatness', 'Parallelism', 'Perpendicularity', 'Position', 'Concentricity', 'Runout'] }] }, { t: 'Range', f: [{ id: 'tol', k: 'str', l: 'Tolerance', v: '' }] }, { t: 'Datum', f: [{ id: 'dat', k: 'str', l: 'Primary', v: '' }] }] },
     balloon: { t: 'Balloon', ic: 'balloon', ok: 1, g: [{ t: 'Settings', f: [{ id: 'st', k: 'sel', l: 'Style', o: ['Circular', 'Triangle', 'Hexagon', 'Box', 'Underline'] }, { id: 'tx', k: 'sel', l: 'Balloon text', o: ['Item Number', 'Quantity', 'Text'] }] }] },
+    revsym: { t: 'Revision Symbol', ic: 'revsym', ok: 1, g: [{ t: 'Message', f: [{ k: 'txt', v: 'Click in the graphics area to place the symbol.' }] }, { t: 'Border', f: [{ id: 'st', k: 'sel', l: 'Style', v: 'Triangle', o: ['Circular', 'Triangle', 'Hexagon', 'Box'] }] }, { t: 'Leader', c: 0, id: 'ld' }] },
     bomt: { t: 'Bill of Materials', ic: 'bom', ok: 1, g: [{ t: 'BOM Type', f: [{ id: 'type', k: 'opt', v: 'Parts only', o: ['Top-level only', 'Parts only', 'Indented'] }] }, { t: 'Item Numbers', f: [{ id: 'start', k: 'num', l: 'Start at', v: '1', u: '' }] }] },
     /* ---- ребро жёсткости */
     rib: { t: 'Rib', ic: 'rib', ok: 1, g: [{ t: 'Parameters', f: [{ id: 'side', k: 'opt', o: ['First Side', 'Both Sides', 'Second Side'], v: 'Both Sides' }, { id: 'th', k: 'num', l: 'Rib Thickness', v: '8.00', u: 'mm' }, { id: 'exdir', k: 'sel', l: 'Extrusion direction', o: ['Parallel to Sketch', 'Normal to Sketch'] }, { id: 'flip', k: 'chk', l: 'Flip material side' }] }] },
@@ -94,6 +97,7 @@
         <div class="sw-cm" data-ui="z.cm"><div class="sw-bt"></div><div class="sw-fly" hidden></div><div class="sw-tabs" data-ui="z.tabs"></div></div>
         <div class="sw-body"><div class="sw-left"><div class="sw-pt"></div><div class="sw-pane"></div></div>
           <div class="sw-gfx" data-ui="z.gfx"><div class="v3box"></div><div class="sw-hud" data-ui="z.hud"></div><div class="sw-cc" data-ui="z.corner"></div><div class="sw-tri" data-ui="z.triad" aria-hidden="true"></div><div class="sw-dlg" hidden></div><div class="sw-ctx" hidden></div><div class="sw-key"></div></div>
+          <div class="sw-tp" lang="en"></div>
           <div class="sw-task" data-ui="z.task">${['home', 'folder', 'contains', 'appear', 'pprop'].map(i => `<span>${icon(i)}</span>`).join('')}</div></div>
         <div class="sw-status" data-ui="z.status"><span class="sw-st"></span><span class="sw-md"></span><span class="sw-un">MMGS</span></div></div>`);
       box.append(this.el);
@@ -103,7 +107,7 @@
       q('.sw-qa').innerHTML = ['q.new', 'q.open', 'q.save', 'q.print', 'q.undo', 'q.redo', 'q.rebuild', 'q.options'].map(i => this.ib(i)).join('');
       q('.sw-win').innerHTML = ['q.min', 'q.max', 'q.close'].map(i => this.ib(i)).join('');
       this.v = new Viewer(q('.v3box'), { wheel: true });
-      this.v.onpick = e => { if (this.closeMenus() && e.kind === 'pick') return; if (e.kind === 'drag') { this.act({ kind: 'drag', from: 'pt:' + e.from, t: e.t, names: e.names, tos: (e.names || []).map(n => e.t + ':' + n), x: e.x, y: e.y }); return; } const k = { pick: 'click', double: 'dbl', context: 'rc' }[e.kind]; this.act({ kind: k, t: e.t, names: e.names, hit: e.hit, x: e.x, y: e.y, tol: e.tol, zone: this.zone(e.x, e.y) }); };
+      this.v.onpick = e => { if (e.kind === 'ink') { this.act({ ...e, t: 'ink' }); return; } if (this.closeMenus() && e.kind === 'pick') return; if (e.kind === 'drag') { this.act({ kind: 'drag', from: 'pt:' + e.from, t: e.t, names: e.names, tos: (e.names || []).map(n => e.t + ':' + n), x: e.x, y: e.y }); return; } const k = { pick: 'click', double: 'dbl', context: 'rc' }[e.kind]; this.act({ kind: k, t: e.t, names: e.names, hit: e.hit, x: e.x, y: e.y, tol: e.tol, zone: this.zone(e.x, e.y) }); };
       this.v.onmove = e => this.act({ ...e, kind: 'move', mk: e.kind });
       this.v.box.addEventListener('t-theme', () => this.v.colors());
       this.el.addEventListener('click', e => this.click(e)); this.el.addEventListener('dblclick', e => this.click(e, 'dbl'));
@@ -121,13 +125,21 @@
     /* изменить состояние окна: только то, что передано */
     set(p) {
       const s = this.s, was = { ...s }; Object.assign(s, p); const ch = k => k in p || !this.ready;
+      if (s.doc === 'pdm') { if (!this.vx) this.vx = new T.Vault(this.box, ev => this.act(ev)); this.el.hidden = true; this.vx.el.hidden = false; this.vx.set(p); this.ready = false; return; } // хранилище PDM
+      if (this.vx && !this.vx.el.hidden) { this.vx.el.hidden = true; this.el.hidden = false; this.v.size && this.v.size(); }
       this.el.dataset.doc = s.doc; this.el.classList.toggle('nolabels', !+s.labels);
-      if (ch('doc') || ch('tab') || ch('only') || ch('insk') || ch('labels')) { this.tabs(); this.buttons(); }
+      if (ch('doc') || ch('tab') || ch('only') || ch('insk') || ch('labels') || ch('marks')) { this.tabs(); this.buttons(); }
       if ('left' in p && p.left === 'pm' && was.left !== 'pm' && this.ready && innerWidth <= 820) setTimeout(() => this.q('.sw-left').scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60);
-      if (ch('left') || ch('tree') || ch('pm') || ch('title') || ch('rb') || ch('sel')) this.left(ch('pm'));
+      if (ch('left') || ch('tree') || ch('pm') || ch('title') || ch('rb') || ch('sel') || ch('marks') || ch('hide')) this.left(ch('pm'));
       if (ch('status') || ch('mode')) { this.q('.sw-st').textContent = s.status || ''; this.q('.sw-md').textContent = s.mode || (s.doc === 'asm' ? 'Editing Assembly' : 'Editing Part'); }
       if ('mode' in p || !this.ready) this.q('.sw-md').textContent = s.mode || '';
       if (ch('gfx')) this.gfx(was.gfx, 'view' in p); if (ch('view') && s.view) this.v.view(s.view, this.ready && this.v.ok);
+      if ('pen' in p) { this.v.pen = p.pen || null; this.el.classList.toggle('pen', !!p.pen); }
+      if (p.mkt && this.v.my) { const L = (this.v.my.s[0] || []), q = []; for (let i = 0; i < L.length; i += 3) q.push(this.v.proj(L.slice(i, i + 3))); if (q.length) { const X = q.map(a => a[0]), Y = q.map(a => a[1]); this.v.my.t = [{ p: this.v.unproj(Math.min(...X) - 30, Math.min(...Y) - 16), t: p.mkt }]; this.v.draw(); } }
+      if (p.mkn && this.v.my) { this.v.my.n = p.mkn; this.v.my.live = 0; }
+      if ('hide' in p) { this.v.offm = new Set((p.hide || '').split(',').filter(Boolean)); this.v.draw(); }
+      if (p.orient) this.v.orient(p.orient);
+      if (ch('tp')) this.pane(s.tp);
       if (ch('cc')) { this.q('.sw-cc').innerHTML = s.cc === 'sketch' ? this.ib('s.exit') + this.ib('pm.cancel') : s.cc ? this.ib('pm.ok') + this.ib('pm.cancel') : ''; }
       if (ch('hud')) this.q('.sw-hud').innerHTML = +s.hud ? ['v.fit', 'v.area', 'v.prev', 'v.section', 'v.orient', 'v.style', 'v.hide', 'v.appear'].map(i => this.ib(i)).join('') : '';
       if (ch('dlg')) this.dialog(s.dlg); if (ch('ctx')) this.ctx(s.ctx); if (ch('fly') || ch('tab')) this.fly(s.fly || null);
@@ -135,7 +147,7 @@
       if (ch('tri') || ch('doc')) this.triad(); this.el.classList.toggle('noleft', s.left === 'none'); this.el.classList.toggle('mini', !!+s.mini);
       this.ready = true;
     }
-    tabs() { const L = TABS[this.s.doc] || TABS.part; this.q('.sw-tabs').innerHTML = L.map(t => `<button type="button" data-ui="tab.${t}" aria-current="${t === this.s.tab}">${T.ui('tab.' + t) ? T.ui('tab.' + t).en : t}</button>`).join(''); }
+    tabs() { const L = (TABS[this.s.doc] || TABS.part).concat(this.s.marks || this.s.tab === 'markup' ? ['markup'] : []); this.q('.sw-tabs').innerHTML = L.map(t => `<button type="button" data-ui="tab.${t}" aria-current="${t === this.s.tab}">${T.ui('tab.' + t) ? T.ui('tab.' + t).en : t}</button>`).join(''); }
     buttons() {
       const only = this.s.only ? this.s.only.split(',') : null, ok = i => !only || only.includes(i);
       this.q('.sw-bt').innerHTML = (SETS[this.s.tab] || []).map(g => {
@@ -154,7 +166,7 @@
     treeHtml() {
       const s = this.s, node = (id, t, l, ic, x) => `<button type="button" class="tn l${l} ${s.sel === id ? 'sel' : ''} ${x || ''}" data-ui="${esc(id)}" data-name="${esc(t)}">${icon(ic)}<span>${esc(t)}</span></button>`;
       let h = node('g.part', s.title + (s.doc !== 'drw' ? `  (${s.cfg || 'Default'})` : ''), 0, s.doc === 'asm' ? 'fileasm' : s.doc === 'drw' ? 'filedrw' : 'filepart');
-      if (s.doc === 'part' || s.doc === 'sheetpart' || s.doc === 'asm') (STD.part).forEach(([i, t]) => { if (i === 'g.mat' && s.mat) t = s.mat; if (s.doc === 'asm' && i === 'g.mat') return; h += node(i, t, 1, (T.ui(i) || {}).ic && T.ui(i).ic !== '-' ? T.ui(i).ic : { 'g.sens': 'eye', 'g.mat': 'appear', 'g.hist': 'history' }[i] || 'fileany'); });
+      if (s.doc === 'part' || s.doc === 'sheetpart' || s.doc === 'asm') (STD.part).forEach(([i, t]) => { if (i === 'g.mat' && s.mat) t = s.mat; if (s.doc === 'asm' && i === 'g.mat') return; h += node(i, t, 1, (T.ui(i) || {}).ic && T.ui(i).ic !== '-' ? T.ui(i).ic : { 'g.sens': 'eye', 'g.mat': 'appear', 'g.hist': 'history' }[i] || 'fileany'); if (i === 'g.ann' && s.marks) { h += node('tn:Markups', 'Markups', 1, 'markups'); const off = (s.hide || '').split(','); s.marks.split(';').filter(x => x && x !== '0').forEach(x => { h += node('tn:' + x, x, 2, 'mkdraw', off.includes(x) ? 'sup' : ''); }); } });
       (s.tree || '').split(';').filter(Boolean).forEach(x => { if (x === '---') { h += `<div class="rb" data-ui="z.rollback"></div>`; return; } const [a, ...b] = x.replace(/<(\d+)>/g, '\u2039$1\u203a').split('>').map(z => z.replace(/\u2039/g, '<').replace(/\u203a/g, '>')), sup = a.endsWith('~'), err = a.endsWith('!'), wrn = a.endsWith('?'), nm = a.replace(/[~!?]$/, ''); h += node('tn:' + nm.replace(/^\([-f+]\) /, ''), nm, 1, fico(nm.replace(/^\([-f+]\) /, '')), (sup ? 'sup' : '') + (err ? ' err' : wrn ? ' wrn' : '')); b.forEach(c0 => { const c = c0.replace(/[!?]$/, ''); h += node('tn:' + c.replace(/^\([-f+]\) /, ''), c, 2, fico(c.replace(/^\([-f+]\) /, '')), c0.endsWith('!') ? 'err' : c0.endsWith('?') ? 'wrn' : ''); }); });
       if (s.doc !== 'drw' && !/---/.test(s.tree || '')) h += `<div class="rb" data-ui="z.rollback" title="rollback bar"></div>`;
       return `<div class="tr">${h}</div>`;
@@ -180,6 +192,13 @@
       };
       return `<div class="pm"><div class="pm-h">${icon(D.ic)}<b>${V.t || D.t}</b></div><div class="pm-b">${D.ok ? this.ib('pm.ok') + this.ib('pm.cancel') : this.ib('pm.cancel')}${this.ib('pm.help')}</div>${D.tabs ? `<div class="pmt">${D.tabs.map((t, i) => `<button type="button" data-pm="tab" data-v="${t}" aria-current="${i === (n === 'holepos' ? 1 : D.cur || 0)}">${t}</button>`).join('')}</div>` : ''}${D.g.filter(g => !g.w || g.w.split(' ').includes(V.mode || '')).map(g => `<fieldset ${g.f ? '' : 'class="cl"'}><legend>${g.c !== undefined ? `<label>${g.c ? `<input type="checkbox" data-pm="${g.id}">` : ''}${g.t}</label>${icon('down')}` : `${g.t}`}</legend>${(g.f || []).map(f).join('')}</fieldset>`).join('')}</div>`;
     }
+    /* панель справа: Part Reviewer. rev|i=3|n=5|f=Cut-Extrude1|c=текст автора|sk=1|only=0|ed=1 */
+    pane(d) {
+      let b = this.q('.sw-tp'); this.el.classList.toggle('withtp', !!d); if (!b) return; if (!d) { b.innerHTML = ''; return; }
+      const q = Object.fromEntries(d.split('|').slice(1).map(x => { const i = x.indexOf('='); return [x.slice(0, i), x.slice(i + 1)]; })), ed = !!+q.ed, chk = (id, l, v) => `<label class="fc"><input type="checkbox" data-pm="${id}" ${+v ? 'checked' : ''}><span>${l}</span></label>`;
+      b.innerHTML = `<div class="tp-h">Part Reviewer</div><div class="tp-b">${['w.first', 'w.back', 'w.next', 'w.last'].map(i => this.ib(i)).join('')}<span>${q.i} / ${q.n}</span></div>${ed ? `<label class="tp-l">Feature name<input data-pm="wname" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(q.f)}"></label><label class="tp-l">Comment<textarea data-pm="wcom" lang="en" rows="3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">${esc(q.c || '')}</textarea></label><button type="button" class="tb" data-ui="w.save">Save and Close</button>` : `<div class="tp-f">${icon(fico(q.f))}<b>${esc(q.f)}</b></div><div class="tp-c" data-ui="w.com">${esc(q.c || '') || '<i>No comments</i>'}</div>${q.sk === undefined ? '' : chk('wsk', 'Show Sketch Details', q.sk)}${q.only === undefined ? '' : chk('wonly', 'Show only features with comments', q.only)}${this.ib('w.edit', 1)}`}`;
+      const t = T.$('textarea', b); if (t) t.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this.field(t, 1); } });
+    }
     /* значение поля поменяли: сообщить */
     field(f, enter) { const id = f.dataset.pm; const v = f.type === 'checkbox' ? (f.checked ? '1' : '0') : f.value; if (f.tagName === 'INPUT' && f.type !== 'checkbox' && !enter && f.dataset.last === v) return; f.dataset.last = v; this.act({ kind: 'pm', id, v, el: f }); }
     pmVal(id) { const f = T.$(`[data-pm="${id}"]`, this.el); return f ? (f.type === 'checkbox' ? (f.checked ? '1' : '0') : f.value) : null; }
@@ -196,8 +215,9 @@
       }
       if (k === 'wrong') b.innerHTML = `<div class="md mp wrg"><div class="md-h">What's Wrong</div><table><thead><tr><th>Type</th><th>Feature</th><th>Description</th></tr></thead><tbody>${d.split('|').slice(1).map(r => { const [t, n, ...x] = r.split('='); return `<tr><td>${icon(t === 'Error' ? 'serr' : 'swarn')}${t}</td><td>${icon(fico(n))}${esc(n)}</td><td>${esc(x.join('='))}</td></tr>`; }).join('')}</tbody></table><div class="md-b"><button type="button" class="tb" data-ui="nd.close">Close</button></div></div>`;
       if (k === 'msg') { const [, t, x] = d.split('|'); b.innerHTML = `<div class="md mp wrg"><div class="md-h">${esc(t)}</div><div class="mgt">${icon('swarn')}<p>${esc(x)}</p></div><div class="md-b"><button type="button" class="tb" data-ui="nd.ok">OK</button></div></div>`; }
+      if (k === 'ask') { const [, t, x] = d.split('|'); b.innerHTML = `<div class="md mp wrg"><div class="md-h">${esc(t)}</div><div class="mgt">${icon('help')}<p>${esc(x)}</p></div><div class="md-b"><button type="button" class="tb" data-ui="nd.yes">Yes</button><button type="button" class="tb" data-ui="nd.no">No</button></div></div>`; }
       if (k === 'driven') { const q = d.split('sel=')[1]; b.innerHTML = `<div class="md mp mt wrg"><div class="md-h">Make Dimension Driven?</div>${['Make this dimension driven', 'Leave this dimension driving'].map(n => `<button type="button" class="mt2" data-ui="sz:${n}" data-name="${n}" aria-pressed="${q === n}">${n}</button>`).join('')}<div class="md-b"><button type="button" class="tb" data-ui="nd.ok">OK</button><button type="button" class="tb" data-ui="nd.cancel">Cancel</button></div></div>`; }
-      if (k === 'notetext') { const q = d.slice(d.indexOf('|t=') + 3); b.innerHTML = `<div class="md nte"><div class="md-h">Note</div><label class="nu st"><input data-pm="ntext" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Note text" value="${d.includes('|t=') ? esc(q) : ''}"></label></div>`; const i = T.$('input', b); if (matchMedia('(hover:hover)').matches) i.focus(); }
+      if (k === 'notetext' || k === 'celltext') { const q = d.slice(d.indexOf('|t=') + 3); b.innerHTML = `<div class="md nte"><div class="md-h">${k === 'celltext' ? 'DESCRIPTION' : 'Note'}</div><label class="nu st"><input data-pm="ntext" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${k === 'celltext' ? 'Description' : 'Note text'}" value="${d.includes('|t=') ? esc(q) : ''}"></label></div>`; const i = T.$('input', b); if (matchMedia('(hover:hover)').matches) i.focus(); }
       if (k === 'measure') b.innerHTML = `<div class="md mp"><div class="md-h">Measure</div><dl>${d.split('|').slice(1).map(x => x.split('=')).map(x => `<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl><div class="md-b"><button type="button" class="tb" data-ui="nd.close">Close</button></div></div>`;
       if (k === 'save') { const q = Object.fromEntries(d.split('|').slice(1).map(x => x.split('='))); b.innerHTML = `<div class="md mp"><div class="md-h">Save As</div><dl><dt>File name</dt><dd>${esc(q.n)}</dd><dt>Save as type</dt><dd>${esc(q.t)}</dd></dl><div class="md-b"><button type="button" class="tb" data-ui="nd.ok">Save</button><button type="button" class="tb" data-ui="nd.cancel">Cancel</button></div></div>`; }
       if (k === 'new') b.innerHTML = `<div class="md nd"><div class="md-h">New SOLIDWORKS Document</div><div class="nd-g">${[['nd.part', 'filepart', 'Part'], ['nd.asm', 'fileasm', 'Assembly'], ['nd.drw', 'filedrw', 'Drawing']].map(x => `<button type="button" data-ui="${x[0]}">${icon(x[1])}<span>${x[2]}</span></button>`).join('')}</div><div class="md-b"><button type="button" class="tb" data-ui="nd.ok">OK</button><button type="button" class="tb" data-ui="nd.cancel">Cancel</button></div></div>`;
@@ -236,7 +256,9 @@
     triad() { this.q('.sw-tri').hidden = this.s.doc === 'drw'; this.q('.sw-tri').innerHTML = `<svg viewBox="0 0 60 60"><path class="x" d="M20 38l22 11"/><path class="y" d="M20 38V10"/><path class="z" d="M20 38L4 47"/><text x="45" y="54">X</text><text x="15" y="9">Y</text><text x="0" y="58">Z</text></svg>`; }
     /* показать, куда нажать */
     find(t) {
+      if (t.startsWith('pdm:')) return this.vx ? this.vx.guide(t.slice(4)) : {};
       if (t.startsWith('drag:')) { const [a, b] = t.slice(5).split('>'); return /^pt:/.test(a) ? { v: [a.slice(3), b.replace(/^\w+:/, '')] } : { el: this.find(a).el }; }
+      if (/^(ink|tip):/.test(t)) return { ring: t.slice(4) };
       if (/^(face|edge|pt|line|plane|vert|grab|dim|area):/.test(t)) return { v: t.replace(/^\w+:/, '') };
       if (t.startsWith('pm:')) { const [q, v] = t.slice(3).split('='); return { el: T.$$(`[data-pm="${q}"]`, this.el).find(x => !x.dataset.v || x.dataset.v === v) || null }; }
       const id = t.replace(/^(dbl|rc):/, ''); if (/^(face|edge|pt|line|plane|dim|area):/.test(id)) return { v: id.replace(/^\w+:/, '') };
@@ -244,8 +266,8 @@
       return { el: e };
     }
     hint(t, on) {
-      T.$$('.hnt', this.el).forEach(x => x.classList.remove('hnt')); if (!on) { this.v.clear(); return; }
-      const f = this.find(t); if (f.v) { this.v.mark(f.v, 'hov'); } else if (f.el) { (f.el.closest('.pfl,.fc') || f.el).classList.add('hnt'); f.el.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }
+      T.$$('.hnt', this.box).forEach(x => x.classList.remove('hnt')); if (this.v.ring) { this.v.ring = null; this.v.draw(); } if (!on) { this.v.clear(); return; }
+      const f = this.find(t); if (f.ring) { this.v.ring = f.ring; this.v.draw(); } else if (f.v) { this.v.mark(f.v, 'hov'); } else if (f.el) { (f.el.closest('.pfl,.fc') || f.el).classList.add('hnt'); f.el.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }
       return f;
     }
   }

@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff">
 <title>5.1–5.4 Этапы 5.1–5.4: от светодиода до команд с компьютера · KURS</title><meta name="description" content="Прибор на NUCLEO-F446RE: измеряет температуру, влажность и давление, управляется командами из PuTTY">
 <meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="5.1–5.4 Этапы 5.1–5.4: от светодиода до команд с компьютера"><meta property="og:description" content="Прибор на NUCLEO-F446RE: измеряет температуру, влажность и давление, управляется командами из PuTTY"><meta property="og:url" content="https://antiplagiat.com.by/kurs/m05/climate-1.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg?ca9dec33" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?ca9dec33">
-<link rel="stylesheet" href="../assets/nav.css?ca9dec33">
-<link rel="stylesheet" href="../assets/web.css?ca9dec33">
+<link rel="icon" href="../assets/icon.svg?785f2948" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?785f2948">
+<link rel="stylesheet" href="../assets/nav.css?785f2948">
+<link rel="stylesheet" href="../assets/web.css?785f2948">
 <link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()</script>
 </head>
 <body class="lesson" data-root="../" data-title="5.1–5.4 Этапы 5.1–5.4: от светодиода до команд с компьютера">
 <a class="skip" href="#main">К содержанию</a>
@@ -628,7 +629,7 @@ H=41.20 %  P=1003.24 hPa
 H=41.20 %  P=1003.24 hPa</code></pre></div>
 <aside class="co co-task"><p class="co-t">Допишите сами: температура со знаком</p><p>Файл <code>Core &gt; Src &gt; app.c</code>, функция <code>print_data</code>. Нужны две команды:</p>
 <ul><li>
-<code class="cw">uint32_t t</code> – число без минуса. Если <code>d-&gt;temp_c100</code> меньше нуля, берём <code>-d-&gt;temp_c100</code>, иначе само <code>d-&gt;temp_c100</code>. Удобно через <code class="cw">? :</code>, а перед скобкой поставьте <code>(uint32_t)</code>.
+<code class="cw">uint32_t t</code> – число без минуса. Если <code>d-&gt;temp_c100</code> меньше нуля, берём <code><span class="cw">-d-</span>&gt;temp_c100</code>, иначе само <code>d-&gt;temp_c100</code>. Удобно через <code class="cw">? :</code>, а перед скобкой поставьте <code>(uint32_t)</code>.
 </li><li>
 <code>Term_Printf</code>. Сначала <code>T=</code>, потом метка <code>%s</code> для знака: на её место подставьте <code>"-"</code> или пустую строку <code>""</code>. Дальше целая часть и две цифры, как у влажности, а в конце <code> C</code> и два пробела.
 </li></ul>
@@ -835,7 +836,7 @@ Usage: led &lt;on&gt; &lt;off&gt;, 0..10000 ms</code></pre></div>
 <p>Прибор уже полезен. Но <code>App_Loop</code> растёт: датчик, кнопка, команды, светодиод. Каждое новое дело надо вручную резать на маленькие шаги, чтобы оно не задерживало остальных. Когда добавятся реле, запись во flash и Modbus, удержать это в голове станет трудно.</p>
 <p>Здесь и приходит FreeRTOS: каждое дело станет отдельной задачей со своим простым циклом. Это пятый этап.</p>
 <div class="tw"><table><thead><tr><th>Этап</th><th>Flash, готовая прошивка</th><th>Flash, сборка CubeIDE</th><th>Своих файлов в App</th></tr></thead><tbody><tr><td>1. Светодиод и кнопка</td><td>4,5 Кбайт</td><td>9 Кбайт</td><td>7</td></tr><tr><td>2. Терминал</td><td>9,3 Кбайт</td><td>14 Кбайт</td><td>9</td></tr><tr><td>3. Датчик</td><td>13,3 Кбайт</td><td>22 Кбайт</td><td>11</td></tr><tr><td>4. Команды</td><td>17,1 Кбайт</td><td>27 Кбайт</td><td>15</td></tr></tbody></table></div>
-<p>Почему столбцы разные? CubeIDE собирает в режиме Debug: код крупнее и медленнее, зато его удобно проходить по шагам. Готовые прошивки собраны с ключом <code>-Os</code>, то есть «сделай как можно меньше». Работают обе одинаково. Оперативной памяти все этапы занимают около 3 Кбайт из 128.</p>
+<p>Почему столбцы разные? CubeIDE собирает в режиме Debug: код крупнее и медленнее, зато его удобно проходить по шагам. Готовые прошивки собраны с ключом <code><span class="cw">-Os</span></code>, то есть «сделай как можно меньше». Работают обе одинаково. Оперативной памяти все этапы занимают около 3 Кбайт из 128.</p>
 <h3 id="proverte-sebya">Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#proverte-sebya">#</a></h3>
 <div class="qz" data-q="m05/climate-1-1" data-t="self" data-v="cbdf9d 1cf472"><ol><li class="q" data-h="4bcd5c">
 Почему <code>now - start &gt;= period</code> лучше, чем <code>now &gt;= start + period</code>?
@@ -1024,8 +1025,8 @@ Usage: led &lt;on&gt; &lt;off&gt;, 0..10000 ms</code></pre></div>
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Что найти?" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?ca9dec33"></script>
-<script src="../assets/recall.js?ca9dec33"></script>
-<script src="../assets/nav.js?ca9dec33"></script>
+<script src="../assets/site.js?785f2948"></script>
+<script src="../assets/recall.js?785f2948"></script>
+<script src="../assets/nav.js?785f2948"></script>
 </body>
 </html>

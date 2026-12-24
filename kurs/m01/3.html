@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff">
 <title>1.3 Язык C, часть 1 · KURS</title><meta name="description" content="Вы напишете термостат: программу, которая следит за температурой и сама включает обогреватель">
 <meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="1.3 Язык C, часть 1"><meta property="og:description" content="Вы напишете термостат: программу, которая следит за температурой и сама включает обогреватель"><meta property="og:url" content="https://antiplagiat.com.by/kurs/m01/3.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg?ca9dec33" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?ca9dec33">
-<link rel="stylesheet" href="../assets/nav.css?ca9dec33">
-<link rel="stylesheet" href="../assets/web.css?ca9dec33">
+<link rel="icon" href="../assets/icon.svg?785f2948" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?785f2948">
+<link rel="stylesheet" href="../assets/nav.css?785f2948">
+<link rel="stylesheet" href="../assets/web.css?785f2948">
 <link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()</script>
 </head>
 <body class="lesson" data-root="../" data-title="1.3 Язык C, часть 1">
 <a class="skip" href="#main">К содержанию</a>
@@ -46,7 +47,7 @@
 <p class="tcap"><b>Таблица 1.3.1.</b> Программа по строкам</p>
 <div class="tw"><table><thead><tr><th>Строка</th><th>Что значит</th></tr></thead><tbody><tr><td><code class="c-l">#include &lt;stdio<wbr>.h&gt;</code></td><td>Подключить готовый набор функций ввода и вывода. Без этой строки компилятор не знает слова <code class="cw">printf</code></td></tr><tr><td><code class="c-l">int main<wbr>(void)</code></td><td>Начало функции <code class="cw">main</code>. С неё стартует любая программа на C, и на плате тоже</td></tr><tr><td><code>{</code> и <code>}</code></td><td>Границы: всё, что между скобками, принадлежит <code class="cw">main</code></td></tr><tr><td><code class="c-l">printf<wbr>("…\n");</code></td><td>Напечатать текст в кавычках. <code class="cw">\n</code> – перейти на новую строку</td></tr><tr><td><code class="cw">return 0;</code></td><td>Закончить и сообщить: ошибок нет</td></tr></tbody></table></div>
 <p>Каждая команда заканчивается точкой с запятой. Это как точка в предложении: без неё компилятор не поймёт, где кончилась одна мысль и началась другая. Отступы слева компилятору безразличны, они нужны людям. Ставьте четыре пробела внутри каждой пары скобок.</p>
-<aside class="co co-tip"><p class="co-t">Совет. Сразу включите предупреждения</p><p>Компилятор умеет подсказывать, где код подозрительный, но на сайте эти подсказки выключены. Нажмите шестерёнку справа вверху, потом <code>Extra Compiler Flags</code>, впишите <code>-Wall</code> и нажмите <code>Ok</code> и <code>Done</code>. Открыли страницу заново – проверьте, что ключ на месте. В CubeIDE он включён с самого начала.</p></aside>
+<aside class="co co-tip"><p class="co-t">Совет. Сразу включите предупреждения</p><p>Компилятор умеет подсказывать, где код подозрительный, но на сайте эти подсказки выключены. Нажмите шестерёнку справа вверху, потом <code>Extra Compiler Flags</code>, впишите <code><span class="cw">-Wall</span></code> и нажмите <code>Ok</code> и <code>Done</code>. Открыли страницу заново – проверьте, что ключ на месте. В CubeIDE он включён с самого начала.</p></aside>
 <aside class="co co-note"><p class="co-t">К сведению. Если сайт не открывается</p><p>Иногда он пишет <code>connecting to server</code> и ждёт. Обычно мешает блокировщик рекламы или VPN. Запасной вариант: <a href="https://www.programiz.com/c-programming/online-compiler/" rel="noopener noreferrer" target="_blank">programiz.com/c-programming/online-compiler</a>, кнопка запуска там тоже называется <code>Run</code>.</p></aside>
 <h3 id="chto-proishodit-kogda-vy-nazhimaete-run">Что происходит, когда вы нажимаете Run<a aria-label="Ссылка на раздел" class="hl" href="#chto-proishodit-kogda-vy-nazhimaete-run">#</a></h3>
 <p>Процессор не понимает слов <code>int</code> и <code>printf</code>, он выполняет числа-команды. Перевод делает программа-компилятор. Она читает ваш файл, проверяет его и выдаёт готовые команды. Нашлась ошибка – перевода не будет, вместо него придёт сообщение. На сайте команды попадают на его сервер и выполняются там. В CubeIDE компилятор другой, <code>arm-none-eabi-gcc</code>, он выдаёт команды для Cortex-M, и они уходят на плату. Язык при этом один и тот же.</p>
@@ -185,7 +186,7 @@ int:     4 байта</code></pre></div>
 <p class="tcap"><b>Таблица 1.3.5.</b> Как задать вопрос</p>
 <div class="tw"><table><thead><tr><th class="thin">Знак</th><th>Вопрос</th><th>Пример</th></tr></thead><tbody><tr><td><code class="cw">==</code></td><td>Равно?</td><td><code class="c-l">if (button == 1)</code> – нажата ли кнопка</td></tr><tr><td><code class="cw">!=</code></td><td>Не равно?</td><td><code class="c-l">if (error != 0)</code> – была ли ошибка</td></tr><tr><td><code class="cw">&lt;</code> <code class="cw">&gt;</code></td><td>Меньше? Больше?</td><td><code class="c-l">if (temperature &gt; 25)</code></td></tr><tr><td><code class="cw">&lt;=</code> <code class="cw">&gt;=</code></td><td>Не больше? Не меньше?</td><td><code class="c-l">if (count &gt;= 10)</code></td></tr><tr><td><code class="cw">&amp;&amp;</code></td><td>И то, и другое?</td><td><code class="c-l">if (t &lt; 18 &amp;&amp; window_<wbr>open == 0)</code></td></tr><tr><td><code class="cw">||</code></td><td>Хотя бы одно?</td><td><code class="c-l">if (t &gt; 80 || button == 1)</code></td></tr><tr><td><code>!</code></td><td>Наоборот</td><td><code class="cw">if (!ready)</code> – если не готово</td></tr></tbody></table></div>
 <p>Ответ на такой вопрос это тоже число: 1 для «да», 0 для «нет». Поэтому <code class="cw">if (ready)</code> и <code class="cw">if (ready != 0)</code> значат одно и то же. Любое число, кроме нуля, считается ответом «да».</p>
-<aside class="co co-err"><p class="co-t">Частая ошибка. Один знак равенства вместо двух</p><p><code class="cw">if (button = 1)</code> – это не вопрос, а команда: положить в <code>button</code> единицу. Результат 1, то есть «да», и блок выполнится всегда. Программа соберётся, а работать будет неправильно. С ключом <code>-Wall</code> компилятор намекнёт предупреждением <code>suggest parentheses around assignment used as truth value</code>. Увидели эти слова – ищите потерянный <code>=</code>. Без ключа он промолчит.</p></aside>
+<aside class="co co-err"><p class="co-t">Частая ошибка. Один знак равенства вместо двух</p><p><code class="cw">if (button = 1)</code> – это не вопрос, а команда: положить в <code>button</code> единицу. Результат 1, то есть «да», и блок выполнится всегда. Программа соберётся, а работать будет неправильно. С ключом <code><span class="cw">-Wall</span></code> компилятор намекнёт предупреждением <code>suggest parentheses around assignment used as truth value</code>. Увидели эти слова – ищите потерянный <code>=</code>. Без ключа он промолчит.</p></aside>
 <h3 id="sprosim-u-cheloveka">Спросим у человека<a aria-label="Ссылка на раздел" class="hl" href="#sprosim-u-cheloveka">#</a></h3>
 <div class="code"><div class="code-h"><span>06_<wbr/>input.c</span><button class="copy" type="button">Копировать</button></div><pre style="--n:16" tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;stdio.h&gt;</span>
 
@@ -431,7 +432,7 @@ t = -525</code></pre></div>
 <h3 id="chem-plata-otlichaetsya-ot-sayta">Чем плата отличается от сайта<a aria-label="Ссылка на раздел" class="hl" href="#chem-plata-otlichaetsya-ot-sayta">#</a></h3>
 <p>Язык один, но числа и скорость не везде одинаковы. Эту таблицу мы получили, собрав одну и ту же программу для компьютера и для трёх микросхем.</p>
 <p class="tcap"><b>Таблица 1.3.6.</b> Один код в разных местах</p>
-<div class="tw"><table><thead><tr><th></th><th>Сайт, 64 бита</th><th>G071RB</th><th>F446RE</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Размер <code class="cw">int</code></td><td>4 байта</td><td>4 байта</td><td>4 байта</td><td>4 байта</td></tr><tr><td>Размер <code class="cw">long</code></td><td class="nw">8 байт</td><td>4 байта</td><td>4 байта</td><td>4 байта</td></tr><tr><td>Простой <code class="cw">char</code></td><td>от –128</td><td>от 0</td><td>от 0</td><td>от 0</td></tr><tr><td>Деление целых</td><td>Одна команда</td><td>Функция из многих команд</td><td>Одна команда</td><td>Одна команда</td></tr><tr><td>Умножение <code class="cw">float</code></td><td>Одна команда</td><td>Функция из многих команд</td><td>Одна команда</td><td>Одна команда</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><td></td><th>Сайт, 64 бита</th><th>G071RB</th><th>F446RE</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Размер <code class="cw">int</code></td><td>4 байта</td><td>4 байта</td><td>4 байта</td><td>4 байта</td></tr><tr><td>Размер <code class="cw">long</code></td><td class="nw">8 байт</td><td>4 байта</td><td>4 байта</td><td>4 байта</td></tr><tr><td>Простой <code class="cw">char</code></td><td>от –128</td><td>от 0</td><td>от 0</td><td>от 0</td></tr><tr><td>Деление целых</td><td>Одна команда</td><td>Функция из многих команд</td><td>Одна команда</td><td>Одна команда</td></tr><tr><td>Умножение <code class="cw">float</code></td><td>Одна команда</td><td>Функция из многих команд</td><td>Одна команда</td><td>Одна команда</td></tr></tbody></table></div>
 <p>Из неё следуют три правила. Не используйте <code>long</code> и простой <code>char</code> для чисел, берите типы с размером в имени: <code>uint8_t</code>, <code>int32_t</code>. На G071RB не делите и не считайте дробными там, где важна скорость, у его ядра нет для этого готовых команд. И проверяйте логику на компьютере: функции вроде <code>heater_next</code> работают одинаково везде, потому что не трогают железо. Этот приём пригодится в уроке <a href="../m01/7.html">1.7</a>.</p>
 <h2 id="kogda-kompilyator-rugaetsya"><span id="b-s23"></span>Когда компилятор ругается<a aria-label="Ссылка на раздел" class="hl" href="#kogda-kompilyator-rugaetsya">#</a></h2>
 <p>Ошибки в первых программах неизбежны. Компилятор показывает, где он споткнулся:</p>
@@ -463,7 +464,7 @@ t = -525</code></pre></div>
 <aside class="co co-task"><p class="co-t">Задание 4. Ограничитель</p><p>Напишите функцию <code>int clamp(int value, int low, int high)</code>. Она возвращает <code>value</code>, но не меньше <code>low</code> и не больше <code>high</code>. Проверьте её на числах –7, 42 и 250 с границами 0 и 100: должно выйти 0, 42 и 100.</p>
 <p>Образец – <code>heater_next</code> в <code>10_thermostat.c</code>: два вопроса и ответ на случай, если ни один не подошёл.</p>
 <p>С чего начать: напишите словами, что вернуть, когда <code>value</code> меньше <code>low</code>. Это первый <code>if</code>. Такая функция пригодится в каждом регуляторе: мощность не бывает больше ста процентов.</p></aside>
-<aside class="co co-task"><p class="co-t">Задание 5. Найдите три ошибки</p><p>Программа должна напечатать «Нажатий: 0». Сначала найдите ошибки глазами, потом проверьте на сайте с ключом <code>-Wall</code>.</p>
+<aside class="co co-task"><p class="co-t">Задание 5. Найдите три ошибки</p><p>Программа должна напечатать «Нажатий: 0». Сначала найдите ошибки глазами, потом проверьте на сайте с ключом <code><span class="cw">-Wall</span></code>.</p>
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:15" tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;stdio.h&gt;</span>
 
 <span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
@@ -578,7 +579,7 @@ t = -525</code></pre></div>
 <span class="y-w">    </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
 <span class="y-p">}</span></code></pre></div>
 <div class="code out"><div class="code-h"><span>Что напечатала программа</span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code>Нажатий: 0</code></pre></div>
-<p>Первую и третью ошибку находит компилятор: <code>expected ',' or ';'</code> и <code>'pressed' undeclared</code>. Вторую он ошибкой не считает. Исправите только две – программа соберётся и напечатает 3: условие <code class="cw">button = 1</code> каждый раз кладёт единицу и отвечает «да». Поймать её помогает предупреждение <code>suggest parentheses…</code>, ради него и включали <code>-Wall</code>.</p></div></details>
+<p>Первую и третью ошибку находит компилятор: <code>expected ',' or ';'</code> и <code>'pressed' undeclared</code>. Вторую он ошибкой не считает. Исправите только две – программа соберётся и напечатает 3: условие <code class="cw">button = 1</code> каждый раз кладёт единицу и отвечает «да». Поймать её помогает предупреждение <code>suggest parentheses…</code>, ради него и включали <code><span class="cw">-Wall</span></code>.</p></div></details>
 <details class="answer"><summary>Ответ 6. Угадай число</summary><div><div class="code"><div class="code-h"><span>6_<wbr/>guess.c</span><button class="copy" type="button">Копировать</button></div><pre style="--n:24" tabindex="0"><code><span class="y-cp">#include</span><span class="y-w"> </span><span class="y-cpf">&lt;stdio.h&gt;</span>
 
 <span class="y-kt">int</span><span class="y-w"> </span><span class="y-nf">main</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
@@ -606,32 +607,19 @@ t = -525</code></pre></div>
 <p>Называйте каждый раз середину оставшегося отрезка: 50, потом 25 или 75, и так далее. Тогда хватит семи попыток. Каждый ответ отбрасывает половину чисел, а семь делений пополам превращают сто вариантов в один. Точно так же работает АЦП внутри STM32: он угадывает напряжение за 12 вопросов «больше или меньше», об этом урок <a href="../m03/6.html">3.6</a>.</p>
 <p>Если ввести букву, программа будет печатать без остановки. <code>scanf</code> не нашёл числа, оставил букву на месте и каждый раз натыкается на неё снова. Нажмите <code>Stop</code>. Как разбирать ввод надёжно, показано в уроке <a href="../m01/10.html">1.10</a>.</p></div></details>
 <h2 id="proverte-sebya"><span id="b-s27"></span>Проверьте себя<a aria-label="Ссылка на раздел" class="hl" href="#proverte-sebya">#</a></h2>
-<ol><li>
+<div class="qz" data-q="m01/3-1" data-t="self" data-v="6ca4d0"><ol><li class="q" data-h="53d5d5">
 Чему равно <code class="cw">17 / 5</code>? А <code class="cw">17 % 5</code>?
-</li><li>
+<details class="qa"><summary>Показать ответ</summary><div>3 и 2.</div></details></li><li class="q" data-h="5e814e">
 В <code>uint8_t</code> лежит 250. Прибавили 10. Что получилось?
-</li><li>
+<details class="qa"><summary>Показать ответ</summary><div>4. До 255 прибавили 5, шестая единица дала 0, осталось ещё 4.</div></details></li><li class="q" data-h="e18da6">
 Чем <code>=</code> отличается от <code>==</code>?
-</li><li>
+<details class="qa"><summary>Показать ответ</summary><div><code>=</code> кладёт число в переменную, <code>==</code> спрашивает, равны ли два числа.</div></details></li><li class="q" data-h="40c38d">
 Сколько раз выполнится цикл <code>for (int i = 0; i &lt; 8; i++)</code>? Каким будет <code>i</code> на последнем круге?
-</li><li>
+<details class="qa"><summary>Показать ответ</summary><div>Восемь раз, на последнем круге 7.</div></details></li><li class="q" data-h="d16062">
 Почему в программе для платы есть <code class="cw">while (1)</code>, а в программе для компьютера обычно нет?
-</li><li>
+<details class="qa"><summary>Показать ответ</summary><div>Прибор работает, пока есть питание. Если <code>main</code> закончится, ему нечего будет выполнять.</div></details></li><li class="q" data-h="15a529">
 Функция изменила свой параметр. Изменится ли переменная в <code>main</code>, которую ей передали?
-</li></ol>
-<details class="answer"><summary>Ответы</summary><div><ol><li>
-3 и 2.
-</li><li>
-4. До 255 прибавили 5, шестая единица дала 0, осталось ещё 4.
-</li><li>
-<code>=</code> кладёт число в переменную, <code>==</code> спрашивает, равны ли два числа.
-</li><li>
-Восемь раз, на последнем круге 7.
-</li><li>
-Прибор работает, пока есть питание. Если <code>main</code> закончится, ему нечего будет выполнять.
-</li><li>
-Нет. Функция получает копию.
-</li></ol></div></details>
+<details class="qa"><summary>Показать ответ</summary><div>Нет. Функция получает копию.</div></details></li></ol></div>
 <h2 id="chto-dalshe"><span id="b-s28"></span>Что дальше<a aria-label="Ссылка на раздел" class="hl" href="#chto-dalshe">#</a></h2>
 <p>В уроке <a href="../m01/4.html">1.4</a> вы создадите первый проект для платы. CubeMX сделает заготовку, вы допишете несколько строк на C, и загорится уже ваш светодиод. Все слова из этого урока там встретятся: <code class="cw">while (1)</code>, <code>if</code>, вызовы функций и имена из <code>#define</code>.</p>
 <p>Язык на этом не кончился. Массивы, указатели, структуры и работа с отдельными битами ждут в уроке <a href="../m01/5.html">1.5</a>, когда у вас будет плата с работающей программой. В уроке <a href="../m01/10.html">1.10</a> добавятся дробные числа, таблицы, порядок действий и чтение чисел из строки.</p>
@@ -659,8 +647,8 @@ Tempero Systems, <a href="https://temperosystems.com.au/wp-content/uploads/2025/
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Что найти?" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?ca9dec33"></script>
-<script src="../assets/recall.js?ca9dec33"></script>
-<script src="../assets/nav.js?ca9dec33"></script>
+<script src="../assets/site.js?785f2948"></script>
+<script src="../assets/recall.js?785f2948"></script>
+<script src="../assets/nav.js?785f2948"></script>
 </body>
 </html>

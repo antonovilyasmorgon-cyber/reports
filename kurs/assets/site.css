@@ -232,7 +232,7 @@ article .crumb,article .pass,article table,article figcaption,article .code-h,ar
 .fls .cpp{min-height:44px;padding:8px 16px;border:1px solid var(--edge);border-radius:8px;background:var(--card);color:var(--ink);font-size:1rem}.fls .cpp:hover{border-color:var(--mask)}
 .fls p{flex-basis:100%;margin:0;font-size:1.03125rem;line-height:1.5}.fls p span{display:block;margin-top:5px;color:var(--mut)}
 .fls code{background:var(--card)}
-.fl:after{display:inline-block;width:.95em;height:.95em;margin-left:5px;vertical-align:-.12em}
+.fl:after{content:"\2060";padding:0 .475em;margin-left:5px;-webkit-mask-size:auto .95em;mask-size:auto .95em}
 /* строка текста не длиннее 75 знаков, а таблицы, код и рисунки занимают всю ширину */
 article>p,article>ul,article>ol,article>h2,article>h3,article>h4,.co>*,.qx>*,.answer>div>*,.sec>p,.sec>ul,.sec>ol,.card>p,.card>ul,.card>ol{max-width:var(--text)}
 article h2{font-size:1.9375rem;margin:64px 0 14px}
@@ -269,15 +269,15 @@ background:linear-gradient(90deg,var(--card) 40%,transparent) 0 0/44px 100% no-r
 linear-gradient(90deg,#0004,transparent) 0 0/14px 100% no-repeat scroll,linear-gradient(270deg,#0004,transparent) 100% 0/14px 100% no-repeat scroll,var(--card)}
 .swh{display:flex;align-items:center;gap:7px;margin:0 0 7px!important;font:500 .96875rem/1.35 var(--f);color:var(--mut)}.swh svg{width:18px;height:18px}
 table{border-collapse:collapse;width:100%;font-size:1.03125rem;line-height:1.47}
-th,td{text-align:left;vertical-align:top;padding:10px 14px}thead th,tbody:first-child>tr:first-child>td{min-width:84px}table .thin{min-width:0!important}td.nw,.cw{white-space:nowrap}.c-l{overflow-wrap:break-word}@media (max-width:640px){td.nw-l{white-space:normal}}
-th{background:var(--mask2);font-weight:650}
+th,td{text-align:left;vertical-align:top;padding:10px 14px}thead :is(th,td),tbody:first-child>tr:first-child>td{min-width:84px}table .thin{min-width:0!important}td.nw,.cw{white-space:nowrap}.c-l{overflow-wrap:break-word}@media (max-width:640px){td.nw-l{white-space:normal}}
+th,thead td{background:var(--mask2);font-weight:650}
 td{border-top:1px solid var(--line)}td img{height:auto}
 tbody tr:first-child td{border-top:0}
 td p:last-child,td ul{margin:0}
 .tw.fix td:first-child,.tw.fix th:first-child{position:sticky;left:0;z-index:1;box-shadow:1px 0 0 var(--line),7px 0 9px -8px #0008}
 .tw.fix td:first-child{background:var(--card)}
 /* таблица, которой не хватило чуть-чуть ширины (site.js, wide) */
-.tight table{font-size:.9375rem;line-height:1.42}.tight th,.tight td{padding:8px 6px}.tight th{hyphens:auto}.tight thead th,.tight tbody:first-child>tr:first-child>td{min-width:58px}
+.tight table{font-size:.9375rem;line-height:1.42}.tight th,.tight td{padding:8px 6px}.tight th{hyphens:auto}.tight thead :is(th,td),.tight tbody:first-child>tr:first-child>td{min-width:58px}
 /* отметки на телефоне и копия в файле (keep.js, страница «Повторение») */
 .kp-b{display:flex;flex-wrap:wrap;gap:10px}.kp [hidden]{display:none}.kp-s:empty{display:none}.kp-c svg{display:block;width:100%;max-width:100%;height:auto;border-radius:10px}.kp-i{margin:20px 0;padding:16px 20px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card)}.kp-i>p:first-child{margin-top:0}.kp-i>p:last-child{margin-bottom:0}.kp-r{color:var(--mut)}.kp-r button{padding:0;border:0;background:none;color:var(--lnk);text-decoration:underline;text-underline-offset:3px;font-size:inherit}
 /* список покупок: в первом столбце название и слова для поиска, им нужно место */
@@ -319,7 +319,7 @@ td p:last-child,td ul{margin:0}
 .q-f input{flex:1 1 200px;min-width:0;max-width:24rem;height:46px;padding:0 14px;border:1.5px solid var(--edge);border-radius:9px;background:var(--bg);color:var(--ink)}
 .q-f input:focus{border-color:var(--mask);outline:0;box-shadow:0 0 0 1px var(--mask)}
 .is-ok .q-f input{border-color:var(--ok);background:var(--ok2)}.is-no .q-f input{border-color:var(--red);background:var(--red2)}
-.qa{margin:10px 0 4px;font-size:1.0625rem;line-height:1.5}
+.qa{margin:10px 0 4px;font-size:1.0625rem;line-height:1.5}article li>.qa{margin-bottom:10px}article li>.qa[open]{margin-bottom:20px}.qa>div>figure:first-child{margin-top:4px}
 .qa summary{display:inline-flex;align-items:center;min-height:44px;padding:7px 18px;border:1.5px solid var(--edge);border-radius:9px;background:var(--card);color:var(--lnk);font-weight:600;cursor:pointer;list-style:none}
 .qa summary::-webkit-details-marker{display:none}.qa summary:hover{border-color:var(--mask);background:var(--mask2)}
 .qa>div{margin-top:12px;padding:12px 18px;border-left:4px solid var(--ok);border-radius:0 8px 8px 0;background:var(--ok2);color:var(--ink)}
@@ -478,10 +478,11 @@ article{padding-top:20px;font-size:1.125rem}.pass div{grid-template-columns:1fr;
 article h2{font-size:1.625rem;margin-top:48px}article h2.part{font-size:1.875rem}article h3{font-size:1.3125rem;margin-top:34px}article h4{font-size:1.15625rem}
 .co{padding:15px 16px}.pass{padding:4px 15px}
 .qz>ol{padding:0 14px}.q{padding:15px 0 17px}.q:before{top:16px;line-height:1.734375rem}.q-t,.q-p,.qz[data-t=self]>ol>.q{padding-left:27px}.qz[data-t=self] .q-p{padding-left:0}.ipa{white-space:normal}.q-o:not(.wide) button{flex:1 1 auto;text-align:center}.qz-s button{margin-left:0}.qr{padding:15px 16px}.qr li{font-size:1.1875rem}.qa>div{padding:11px 14px}
-table{font-size:1rem}th,td{padding:9px 8px}thead th,tbody:first-child>tr:first-child>td{min-width:72px}td{hyphens:auto}
+table{font-size:1rem}th,td{padding:9px 8px}thead :is(th,td),tbody:first-child>tr:first-child>td{min-width:72px}td{hyphens:auto}
 pre{padding:13px 14px}pre code{font-size:.875rem}}
 /* таблицы с длинным текстом на телефоне: строка становится карточкой (tables.py ставит классы и имена столбцов) */
 @media screen and (max-width:640px){
+.side-r>details>summary{flex-wrap:wrap;gap:0 16px}.side-r>details>summary .m{padding-left:1.425rem}
 .tw.tcs,.tw.voc{overflow:visible;background:var(--card)}
 :is(.tcs,.voc)>table>thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 :is(.tcs,.voc)>table,:is(.tcs,.voc) tbody{display:block}
@@ -532,6 +533,8 @@ pre{padding:13px 14px}pre code{font-size:.875rem}}
 .dbl:not(.tri) th:nth-child(n+3),.tri th:nth-child(n+4){display:none}
 }
 @media print{.top,.side,.toc,.toc-m,.nb,.lf,.copy,.hl,.rd,.say-b,.qz-s,.swh,.flt,.yt,.dlb,.fls,.say-h,.q-p,.qz-a,.jump,.find{display:none!important}.say:after,.rec:before,.fl:after{display:none!important}.say,.rec,.fl{color:inherit!important;text-decoration:none!important;border:0!important}h2,h3,h4{break-after:avoid}tr,figure,li.q{break-inside:avoid}.lay{display:block}article{max-width:none}pre{white-space:pre-wrap}body{background:#fff}}
+/* переходы цвета на бумаге не нужны, а просмотрщик pdf.js (Firefox) рисует их ярко-розовыми */
+@media print{.tw,.mth,.code pre{background-image:none!important}}
 @media(max-width:400px){.top{padding:0 10px;gap:5px}.top nav a{padding:6px 5px;font-size:14.5px}}
 @media(max-width:374px){.top nav a{padding:6px 4px;font-size:14px}.top{gap:3px}}
 
@@ -543,6 +546,7 @@ pre{padding:13px 14px}pre code{font-size:.875rem}}
 .rep .qz-s button{border-color:var(--vio)}
 .aft .chk{display:block;width:fit-content;margin-top:8px;padding:8px 0;font-weight:600}
 .rpt article{margin:0;padding:0}.rpt h2{margin-top:52px}.rpt>h2{font-size:1.625rem}
+.two-col>.rpt>article{padding:32px 0 80px}@media(max-width:900px){.two-col>.rpt>article{padding-top:20px}}
 .rpt-n{margin:30px 0 0;font-size:1.25rem;font-weight:600;max-width:var(--text)}
 .rpt-q .qz{margin:14px 0 0}.rpt-b{margin:20px 0 0}.rpt-b .bt{cursor:pointer;font-family:var(--f)}
 .rpt-l{margin:44px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -584,3 +588,29 @@ pre code{display:block;width:max-content;min-width:100%;padding:14px 16px;line-h
 /* ноутбук 1280 px (Full HD с масштабом 150 %): столбцы по краям чуть уже, и строка кода в 70 знаков помещается */
 @media (min-width:1181px) and (max-width:1365px){.lay:has(>main>.cheat){grid-template-columns:232px minmax(0,1fr) 196px;gap:28px}}
 @media print{pre{content-visibility:visible}pre code{width:auto}}
+/* Шпаргалка на бумаге A4: два столбца, мелкий шрифт. Таблица, блок кода и карточка по возможности не рвутся */
+@page cheat{size:A4;margin:10mm 9mm}
+@media print{
+body.cheats{page:cheat;font-size:8.6pt;line-height:1.35;color:#000}
+.cheats .lay,.cheats main{margin:0!important;padding:0!important;max-width:none!important}
+.cheats .crumb,.cheats .none,.cheats .code-h,.cheats footer{display:none!important}
+.cheat{columns:2;column-gap:7mm;font-size:8.6pt;line-height:1.35}
+.cheat .lh{column-span:all;margin:0 0 2mm;padding:0;border:0}
+.cheat h1{font-size:16pt;line-height:1.15;margin:0}
+.cheat .lead{font-size:9pt;line-height:1.3;margin:1mm 0 0;max-width:none}
+.cheat h2{font-size:12pt;line-height:1.2;margin:4.5mm 0 1.5mm}
+.cheat h3{font-size:9.6pt;line-height:1.2;margin:0 0 1mm}
+.cheat p,.cheat ul,.cheat ol{margin:0 0 1.6mm;max-width:none}
+.cheat li{margin:0 0 .6mm}
+.cheat .f{font-size:inherit;break-inside:avoid}
+.cheat .card{margin:0;padding:2mm 0 0;border-top:.2mm solid #ccc}
+.cheat .sec+.card{border-top:0;padding-top:0}
+.cheat .tw{margin:0 0 2mm;overflow:visible;break-inside:avoid;border-radius:0}
+.cheat .tw table{width:100%;min-width:0!important;font-size:8pt;line-height:1.3}
+.cheat .tw th,.cheat .tw td{min-width:0!important;padding:.8mm 1.4mm;font-size:8pt;line-height:1.3}
+.cheat .code{margin:0 0 2mm!important;border-radius:0;break-inside:avoid}
+.cheat .code pre code{padding:1.2mm 1.6mm;font-size:6.9pt;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}
+.cheat p code,.cheat li code,.cheat td code{font-size:.92em;padding:0 .6mm}
+.cheat p>img{margin:1mm 0;max-height:85mm;width:auto;break-inside:avoid}
+.cheat a{color:#000;text-decoration:none}
+}

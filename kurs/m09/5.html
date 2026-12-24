@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff">
 <title>9.5 Правила и трассировка: ширина, зазоры, земля, пары · KURS</title><meta name="description" content="Разведённая плата STM32_Mini без нарушений правил">
 <meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="9.5 Правила и трассировка: ширина, зазоры, земля, пары"><meta property="og:description" content="Разведённая плата STM32_Mini без нарушений правил"><meta property="og:url" content="https://antiplagiat.com.by/kurs/m09/5.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg?ca9dec33" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?ca9dec33">
-<link rel="stylesheet" href="../assets/nav.css?ca9dec33">
-<link rel="stylesheet" href="../assets/web.css?ca9dec33">
+<link rel="icon" href="../assets/icon.svg?785f2948" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?785f2948">
+<link rel="stylesheet" href="../assets/nav.css?785f2948">
+<link rel="stylesheet" href="../assets/web.css?785f2948">
 <link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()</script>
 </head>
 <body class="lesson" data-root="../" data-title="9.5 Правила и трассировка: ширина, зазоры, земля, пары">
 <a class="skip" href="#main">К содержанию</a>
@@ -287,19 +288,19 @@ Net = GND, слой Top Layer, режим <strong>Pour Over All Same Net Objects
 <aside class="co co-task"><p class="co-t">Задание</p><p>Сначала расчёты, потом ваша плата.</p>
 <ol><li>
 Мотор берёт 2 А. Какая ширина дорожки нужна на верхнем слое?
-<details class="qa"><summary>Показать решение</summary><div>Не меньше 0,78 мм, на практике 1-1,5 мм.</div></details></li><li>
+<details class="qa"><summary>Показать решение</summary><div><p>Не меньше 0,78 мм, на практике 1-1,5 мм.</p></div></details></li><li>
 Сколько отверстий поставить, чтобы перевести этот ток на другую сторону?
-<details class="qa"><summary>Показать решение</summary><div>Два минимум, лучше три-четыре.</div></details></li><li>
+<details class="qa"><summary>Показать решение</summary><div><p>Два минимум, лучше три-четыре.</p></div></details></li><li>
 Дорожка 3,3 В длиной 100 мм и шириной 0,3 мм, ток 0,3 А. Сколько вольт потеряется?
-<details class="qa"><summary>Показать решение</summary><div>333 квадрата × 0,0005 = 0,167 Ом, потеря 0,05 В.</div></details></li><li>
+<details class="qa"><summary>Показать решение</summary><div><p>333 квадрата × 0,0005 = 0,167 Ом, потеря 0,05 В.</p></div></details></li><li>
 Найдите на рис. 9.5.2 место, где питание переходит на нижнюю сторону. Что там с землёй на рис. 9.5.6?
-<details class="qa"><summary>Показать решение</summary><div>Например, вход питания идёт снизу под преобразователем. На нижней стороне в этом месте земля прорезана широкой щелью.</div></details></li><li>
+<details class="qa"><summary>Показать решение</summary><div><p>Например, вход питания идёт снизу под преобразователем. На нижней стороне в этом месте земля прорезана широкой щелью.</p></div></details></li><li>
 <strong>Повторите.</strong> Разведите STM32_Mini по девяти шагам. Начните с расстановки из урока <a href="../m09/4.html">9.4</a>. Закончите, когда Un-Routed Net и Clearance равны нулю.
-<details class="qa"><summary>Показать решение</summary><div>Сверяйте с таблицей шага 9 и рисунками каждой группы. Не сходится одна цепь, найдите её в панели PCB.<br/><strong>6 и 7.</strong> Вот оба решения. Мы провели их и проверили: ноль нарушений в каждом.<figure><img alt="Слева задание 6, справа задание 7" decoding="async" height="943" loading="lazy" src="../img/8edb5eb61f7d57.webp" style="max-width:min(100%,743px)" width="1800"/><figcaption><b>Рис. 9.5.21.</b> Слева задание 6, справа задание 7</figcaption></figure><br/><strong>Задание 6.</strong> Поменяйте на схеме контакты 2 и 3 разъёма J2: SWCLK на второй, SWDIO на третий. Потом Update PCB. SWCLK выходит из МК выше, SWDIO ниже, и теперь на разъёме тот же порядок. Скрещивать нечего, нижняя сторона остаётся без единой дорожки. Не забудьте поменять подписи DIO и CLK, а потом и провода к программатору.<br/><strong>Задание 7.</strong> Место есть справа над МК, между SWCLK и веткой 3,3 В к J2. D3 в точке (44,9; 25,6), R6 в точке (48,4; 25,6). Катод идёт к ножке 41, это PB5. R6 = 470 Ом берёт 3,3 В прямо из ветки: (3,3 - 2,0) / 470 = 2,8 мА. Подпись R2 пришлось поднять, она мешала. Светодиод горит, когда на PB5 ноль.</div></details></li><li>
+<details class="qa"><summary>Показать решение</summary><div><p>Сверяйте с таблицей шага 9 и рисунками каждой группы. Не сходится одна цепь, найдите её в панели PCB.</p><p><strong>6 и 7.</strong> Вот оба решения. Мы провели их и проверили: ноль нарушений в каждом.</p><figure><img alt="Слева задание 6, справа задание 7" decoding="async" height="943" loading="lazy" src="../img/8edb5eb61f7d57.webp" style="max-width:min(100%,743px)" width="1800"/><figcaption><b>Рис. 9.5.21.</b> Слева задание 6, справа задание 7</figcaption></figure></div></details></li><li>
 <strong>Измените разъём.</strong> Проведите SWDIO и SWCLK целиком по верхней стороне, без единого отверстия. Детали двигать нельзя, схему менять можно. Что вы в ней измените?
-</li><li>
+<details class="qa"><summary>Показать решение</summary><div><p>Поменяйте на схеме контакты 2 и 3 разъёма J2: SWCLK на второй, SWDIO на третий. Потом Update PCB. SWCLK выходит из МК выше, SWDIO ниже, и теперь на разъёме тот же порядок. Скрещивать нечего, нижняя сторона остаётся без единой дорожки. Не забудьте поменять подписи DIO и CLK, а потом и провода к программатору.</p></div></details></li><li>
 <strong>Добавьте светодиод</strong> на PB5 с током 3 мА. Идите тем же путём, что и в настоящей работе: схема, Update PCB, место, дорожки, DRC. Куда он поместится?
-</li><li>
+<details class="qa"><summary>Показать решение</summary><div><p>Место есть справа над МК, между SWCLK и веткой 3,3 В к J2. D3 в точке (44,9; 25,6), R6 в точке (48,4; 25,6). Катод идёт к ножке 41, это PB5. R6 = 470 Ом берёт 3,3 В прямо из ветки: (3,3 - 2,0) / 470 = 2,8 мА. Подпись R2 пришлось поднять, она мешала. Светодиод горит, когда на PB5 ноль.</p></div></details></li><li>
 <strong>Найдите ошибки, которых не видит DRC.</strong> На рис. 9.5.20 плата друга. Проверка показала ноль нарушений, мы её запускали. И всё равно в четырёх местах нарушены правила урока. Подсказка: сначала посмотрите на синие дорожки, потом проследите путь тока к C4, C8 и C9. Для каждой ошибки запишите, чем она грозит и как её исправить. Верхнюю сторону друг ещё не залил землёй, это не ошибка.
 </li></ol>
 <figure><img alt="Задание 8. DRC чист, но на плате четыре ошибки. Красное это верхняя сторона, тёмно-синее это земля снизу, голубое это дорожки снизу" decoding="async" height="1219" loading="lazy" src="../img/0c93654ba34ced.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 9.5.20.</b> Задание 8. DRC чист, но на плате четыре ошибки. Красное это верхняя сторона, тёмно-синее это земля снизу, голубое это дорожки снизу</figcaption></figure></aside>
@@ -334,8 +335,8 @@ Altium: <a href="https://www.altium.com/ru/documentation/altium-designer/pcb" re
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Что найти?" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?ca9dec33"></script>
-<script src="../assets/recall.js?ca9dec33"></script>
-<script src="../assets/nav.js?ca9dec33"></script>
+<script src="../assets/site.js?785f2948"></script>
+<script src="../assets/recall.js?785f2948"></script>
+<script src="../assets/nav.js?785f2948"></script>
 </body>
 </html>

@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff">
 <title>STM32: таймеры и ШИМ · Шпаргалки · KURS</title><meta name="description" content="Прерывание по времени, микросекунды, яркость, сервопривод, частота, энкодер">
 <meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="STM32: таймеры и ШИМ · Шпаргалки"><meta property="og:description" content="Прерывание по времени, микросекунды, яркость, сервопривод, частота, энкодер"><meta property="og:url" content="https://antiplagiat.com.by/kurs/cheats/stm32-timers-pwm.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg?ca9dec33" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?ca9dec33">
-<link rel="stylesheet" href="../assets/nav.css?ca9dec33">
-<link rel="stylesheet" href="../assets/web.css?ca9dec33">
+<link rel="icon" href="../assets/icon.svg?785f2948" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?785f2948">
+<link rel="stylesheet" href="../assets/nav.css?785f2948">
+<link rel="stylesheet" href="../assets/web.css?785f2948">
 <link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()</script>
 </head>
 <body class="lesson cheats" data-root="../">
 <a class="skip" href="#main">К содержанию</a>
@@ -21,11 +22,11 @@
 <button type="button" class="find" data-search aria-label="Поиск по курсу"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Поиск по курсу</span><kbd>/</kbd></button>
 <button type="button" class="ib" data-theme-toggle aria-label="Светлая или тёмная тема" title="Светлая или тёмная тема"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor" stroke="none"/></svg></button>
 </header>
-<div class="lay"><aside class="side" aria-label="Все шпаргалки"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Все шпаргалки</summary><div><a class="mod" href="index.html">Шпаргалки</a><p>Команды</p><ol><li><a href="git.html">Git и GitHub</a></li><li><a href="linux.html">Linux и bash</a></li><li><a href="docker.html">Docker</a></li><li><a href="windows-terminal.html">Терминал Windows</a></li><li><a href="ssh-putty.html">SSH, PuTTY и порт из Python</a></li><li><a href="gdb-flash.html">Прошивка и отладка из терминала</a></li><li><a href="cmake-gcc.html">CMake, Ninja и компилятор ARM</a></li><li><a href="zephyr-west.html">Zephyr и west</a></li><li><a href="python.html">Python для инженера</a></li></ol><p>STM32</p><ol><li><a href="c-syntax.html">Язык C для микроконтроллера</a></li><li><a href="stm32-start.html">STM32: каркас программы</a></li><li><a href="stm32-gpio.html">STM32: светодиод и кнопка</a></li><li><a href="stm32-uart.html">STM32: UART и printf</a></li><li><a href="stm32-timers-pwm.html" aria-current="page">STM32: таймеры и ШИМ</a></li><li><a href="stm32-adc-dac.html">STM32: АЦП и ЦАП</a></li><li><a href="stm32-i2c-spi.html">STM32: I2C и SPI</a></li><li><a href="stm32-system.html">STM32: сброс, сон, часы, настройки</a></li><li><a href="stm32-patterns.html">Готовые алгоритмы</a></li><li><a href="registers-bits.html">Регистры STM32</a></li><li><a href="stm32-boards.html">Три платы Nucleo</a></li><li><a href="cubemx.html">CubeMX и CubeIDE</a></li><li><a href="stm32-usb.html">STM32: USB как COM-порт</a></li></ol><p>Модули</p><ol><li><a href="modules-sensors.html">Датчики</a></li><li><a href="modules-wifi-ble.html">Wi-⁠Fi и Bluetooth</a></li><li><a href="modules-displays-motors.html">Экраны, лента, реле и моторы</a></li><li><a href="modules-input.html">Клавиатура, пульт, RFID, индикаторы</a></li><li><a href="modules-data.html">Весы, термопара, GPS, радио, карта памяти</a></li></ol><p>ESP32</p><ol><li><a href="esp32-start.html">ESP32, основные блоки</a></li><li><a href="esp32-net.html">ESP32, Wi-⁠Fi и сеть</a></li></ol><p>RTOS</p><ol><li><a href="freertos.html">FreeRTOS</a></li><li><a href="zephyr.html">Zephyr</a></li></ol><p>Связь</p><ol><li><a href="modbus.html">Modbus RTU</a></li><li><a href="buses.html">Какую шину выбрать</a></li><li><a href="can.html">CAN и CAN FD</a></li><li><a href="network.html">Сеть</a></li></ol><p>Электроника</p><ol><li><a href="formulas.html">Формулы</a></li><li><a href="components-marking.html">Маркировка и корпуса</a></li><li><a href="measuring.html">Мультиметр и осциллограф</a></li><li><a href="soldering.html">Пайка</a></li><li><a href="logic.html">Цифровая логика</a></li><li><a href="circuits.html">Теория цепей</a></li><li><a href="maths.html">Математика</a></li><li><a href="datasheet.html">Даташит и выбор микросхемы</a></li><li><a href="schematics.html">Готовые схемы</a></li><li><a href="connectors.html">Разъёмы и провода</a></li></ol><p>Altium и KiCad</p><ol><li><a href="altium.html">Altium Designer</a></li><li><a href="kicad.html">KiCad</a></li></ol><p>Если не работает</p><ol><li><a href="not-working.html">Не работает</a></li></ol><p>Английский для инженера</p><ol><li><a href="../m14/shpargalka-na-pechat.html">Шпаргалка на печать</a></li><li><a href="../m14/gotovye-frazy.html">Готовые фразы</a></li><li><a href="../m14/sokrascheniya.html">Сокращения инженера</a></li><li><a href="../m14/slovar-ot-a-do-ya.html">Словарь от A до Я</a></li><li><a href="../m14/slovar-v-kartinkah.html">Словарь в картинках</a></li><li><a href="../m14/nadpisi-v-programmah-i-na-priborah.html">Надписи в программах, на приборах и упаковках</a></li></ol></div></details></aside>
+<div class="lay"><aside class="side" aria-label="Все шпаргалки"><details open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Все шпаргалки</summary><div><a class="mod" href="index.html">Шпаргалки</a><p>Начните отсюда</p><ol><li><a href="quick.html">Самое частое на одной странице</a></li></ol><p>Команды</p><ol><li><a href="git.html">Git и GitHub</a></li><li><a href="linux.html">Linux и bash</a></li><li><a href="docker.html">Docker</a></li><li><a href="windows-terminal.html">Терминал Windows</a></li><li><a href="ssh-putty.html">SSH, PuTTY и порт из Python</a></li><li><a href="gdb-flash.html">Прошивка и отладка из терминала</a></li><li><a href="cmake-gcc.html">CMake, Ninja и компилятор ARM</a></li><li><a href="zephyr-west.html">Zephyr и west</a></li><li><a href="python.html">Python для инженера</a></li></ol><p>STM32</p><ol><li><a href="c-syntax.html">Язык C для микроконтроллера</a></li><li><a href="stm32-start.html">STM32: каркас программы</a></li><li><a href="stm32-gpio.html">STM32: светодиод и кнопка</a></li><li><a href="stm32-uart.html">STM32: UART и printf</a></li><li><a href="stm32-timers-pwm.html" aria-current="page">STM32: таймеры и ШИМ</a></li><li><a href="stm32-adc-dac.html">STM32: АЦП и ЦАП</a></li><li><a href="stm32-i2c-spi.html">STM32: I2C и SPI</a></li><li><a href="stm32-system.html">STM32: сброс, сон, часы, настройки</a></li><li><a href="stm32-patterns.html">Готовые алгоритмы</a></li><li><a href="registers-bits.html">Регистры STM32</a></li><li><a href="stm32-boards.html">Три платы Nucleo</a></li><li><a href="cubemx.html">CubeMX и CubeIDE</a></li><li><a href="stm32-usb.html">STM32: USB</a></li></ol><p>Модули</p><ol><li><a href="modules-sensors.html">Датчики</a></li><li><a href="modules-wifi-ble.html">Wi-⁠Fi и Bluetooth</a></li><li><a href="modules-displays-motors.html">Экраны, лента, реле и моторы</a></li><li><a href="modules-input.html">Клавиатура, пульт, RFID, индикаторы</a></li><li><a href="modules-data.html">Весы, термопара, GPS, радио, карта памяти</a></li><li><a href="modules-more.html">Воздух, точный АЦП, серво и звук</a></li></ol><p>ESP32</p><ol><li><a href="esp32-start.html">ESP32, основные блоки</a></li><li><a href="esp32-net.html">ESP32, Wi-⁠Fi и сеть</a></li></ol><p>RTOS</p><ol><li><a href="freertos.html">FreeRTOS</a></li><li><a href="zephyr.html">Zephyr</a></li></ol><p>Связь</p><ol><li><a href="modbus.html">Modbus RTU</a></li><li><a href="buses.html">Какую шину выбрать</a></li><li><a href="can.html">CAN и CAN FD</a></li><li><a href="network.html">Сеть</a></li></ol><p>Электроника</p><ol><li><a href="formulas.html">Формулы</a></li><li><a href="components-marking.html">Маркировка и корпуса</a></li><li><a href="measuring.html">Мультиметр и осциллограф</a></li><li><a href="soldering.html">Пайка</a></li><li><a href="logic.html">Цифровая логика</a></li><li><a href="circuits.html">Теория цепей</a></li><li><a href="maths.html">Математика</a></li><li><a href="datasheet.html">Даташит и выбор микросхемы</a></li><li><a href="schematics.html">Готовые схемы</a></li><li><a href="connectors.html">Разъёмы и провода</a></li><li><a href="polarity.html">Какой стороной ставить детали</a></li><li><a href="filters.html">Делители и фильтры</a></li><li><a href="calculators.html">Калькуляторы онлайн</a></li></ol><p>Altium и KiCad</p><ol><li><a href="altium.html">Altium Designer</a></li><li><a href="kicad.html">KiCad</a></li></ol><p>SOLIDWORKS</p><ol><li><a href="solidworks.html">SOLIDWORKS</a></li><li><a href="pdm.html">SOLIDWORKS PDM</a></li></ol><p>Если не работает</p><ol><li><a href="not-working.html">Не работает</a></li></ol><p>Английский для инженера</p><ol><li><a href="../m14/shpargalka-na-pechat.html">Шпаргалка на печать</a></li><li><a href="../m14/gotovye-frazy.html">Готовые фразы</a></li><li><a href="../m14/sokrascheniya.html">Сокращения инженера</a></li><li><a href="../m14/slovar-ot-a-do-ya.html">Словарь от A до Я</a></li><li><a href="../m14/slovar-v-kartinkah.html">Словарь в картинках</a></li><li><a href="../m14/nadpisi-v-programmah-i-na-priborah.html">Надписи в программах, на приборах и упаковках</a></li></ol></div></details></aside>
 <main id="main"><article class="cheat"><header class="lh"><div class="crumb"><a href="index.html">Шпаргалки</a><span>STM32</span><details class="rd"><summary aria-label="Аа: размер букв и шрифт"><b>Аа</b></summary></details></div><h1>STM32: таймеры и ШИМ</h1><p class="lead">Прерывание по времени, микросекунды, яркость, сервопривод, частота, энкодер</p>
 <label class="flt"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" data-filter placeholder="Найти на этой странице" aria-label="Найти на этой странице"></label></header>
 <p class="none" hidden>На этой странице такого нет. Попробуйте <button type="button" data-search>поиск по всему курсу</button>.</p>
-<details class="toc-m"><summary>Содержание</summary><ol><li class="l1"><a href="#dva-chisla-dlya-lyubogo-taymera">Два числа для любого таймера</a></li><li class="l2"><a href="#zapusk">Запуск</a></li><li class="l1"><a href="#vremya">Время</a></li><li class="l2"><a href="#delat-chto-to-rovno-1000-raz-v-sekundu">Делать что-то ровно 1000 раз в секунду</a></li><li class="l2"><a href="#zaderzhka-v-mikrosekundah">Задержка в микросекундах</a></li><li class="l1"><a href="#shim">ШИМ</a></li><li class="l2"><a href="#yarkost-skorost-moschnost">Яркость, скорость, мощность</a></li><li class="l2"><a href="#servoprivod-sg90">Сервопривод SG90</a></li><li class="l1"><a href="#izmerit-signal">Измерить сигнал</a></li><li class="l2"><a href="#chastota-i-period">Частота и период</a></li><li class="l2"><a href="#enkoder-ky-040">Энкодер KY-040</a></li><li class="l1"><a href="#skolko-taktov-zanimaet-kod">Сколько тактов занимает код</a></li></ol></details>
+<details class="toc-m"><summary>Содержание</summary><ol><li class="l1"><a href="#dva-chisla-dlya-lyubogo-taymera">Два числа для любого таймера</a></li><li class="l2"><a href="#zapusk">Запуск</a></li><li class="l1"><a href="#vremya">Время</a></li><li class="l2"><a href="#delat-chto-to-rovno-1000-raz-v-sekundu">Делать что-то ровно 1000 раз в секунду</a></li><li class="l2"><a href="#zaderzhka-v-mikrosekundah">Задержка в микросекундах</a></li><li class="l1"><a href="#shim">ШИМ</a></li><li class="l2"><a href="#yarkost-skorost-moschnost">Яркость, скорость, мощность</a></li><li class="l2"><a href="#servoprivod-sg90">Сервопривод SG90</a></li><li class="l1"><a href="#izmerit-signal">Измерить сигнал</a></li><li class="l2"><a href="#chastota-i-period">Частота и период</a></li><li class="l2"><a href="#poschitat-impulsy-rashod-vody-schetchik-koleso">Посчитать импульсы: расход воды, счётчик, колесо</a></li><li class="l2"><a href="#enkoder-ky-040">Энкодер KY-040</a></li><li class="l1"><a href="#skolko-taktov-zanimaet-kod">Сколько тактов занимает код</a></li></ol></details>
 <section class="sec" id="dva-chisla-dlya-lyubogo-taymera"><h2>Два числа для любого таймера</h2>
 
 
@@ -59,18 +60,21 @@
 <p>В CubeMX это строка APB1 Timer clocks на вкладке Clock Configuration.</p>
 
 
+<p>В ячейках PSC и ARR через запятую:</p>
+
+
 <div class="tw"><table>
 <thead>
 <tr class="header">
 <th>Нужно</th>
-<th>F446RE: PSC, ARR</th>
-<th>G071RB: PSC, ARR</th>
-<th>H743ZI2: PSC, ARR</th>
+<th>F446</th>
+<th>G071</th>
+<th>H743</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Счёт в микросекундах</td>
+<td>Счёт, шаг 1 мкс</td>
 <td class="nw nw-l">83, 65535</td>
 <td class="nw nw-l">63, 65535</td>
 <td class="nw nw-l">199, 65535</td>
@@ -222,6 +226,9 @@
 <div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code><span class="y-n">Pwm_SetPercent</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">htim3</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-n">TIM_CHANNEL_1</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-mi">25</span><span class="y-p">);</span></code></pre></div>
 
 
+<p>Нужно ровное напряжение, а не импульсы: <a href="filters.html">Делители и фильтры</a>, карточка «Из ШИМ сделать напряжение».</p>
+
+
 </section>
 <section class="card" id="servoprivod-sg90"><h3>Сервопривод SG90</h3>
 
@@ -268,7 +275,7 @@
 <p class="f f-ok"><b>Проверено:</b> в симуляторе на трёх платах с моделью захвата. Сигналы от 2 Гц до 27 кГц прочитаны верно, без сигнала через секунду стало 0. На плате не запускали.</p>
 
 
-<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:22" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">period_us</span><span class="y-p">;</span><span class="y-w">  </span><span class="y-cm">/* между двумя фронтами */</span>
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:23" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">period_us</span><span class="y-p">;</span><span class="y-w">  </span><span class="y-cm">/* между двумя фронтами */</span>
 <span class="y-k">static</span><span class="y-w"> </span><span class="y-k">volatile</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">edge_ms</span><span class="y-p">;</span><span class="y-w">    </span><span class="y-cm">/* когда был последний */</span>
 
 <span class="y-kt">void</span><span class="y-w"> </span><span class="y-nf">HAL_TIM_IC_CaptureCallback</span><span class="y-p">(</span><span class="y-n">TIM_HandleTypeDef</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-n">htim</span><span class="y-p">)</span>
@@ -285,7 +292,8 @@
 <span class="y-cm">/* Частота в герцах. 0: фронтов нет уже секунду */</span>
 <span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-nf">Freq_Hz</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
 <span class="y-p">{</span>
-<span class="y-w">  </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">edge_ms</span><span class="y-p">;</span><span class="y-w">  </span><span class="y-cm">/* раньше, чем часы: фронт может прийти сейчас */</span>
+<span class="y-w">  </span><span class="y-cm">/* раньше, чем часы: фронт может прийти сейчас */</span>
+<span class="y-w">  </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">edge_ms</span><span class="y-p">;</span>
 <span class="y-w">  </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">p</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">period_us</span><span class="y-p">;</span>
 <span class="y-w">  </span><span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">HAL_GetTick</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-w"> </span><span class="y-o">&gt;</span><span class="y-w"> </span><span class="y-mi">1000U</span><span class="y-w"> </span><span class="y-o">||</span><span class="y-w"> </span><span class="y-n">p</span><span class="y-w"> </span><span class="y-o">==</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">0</span><span class="y-p">;</span>
 <span class="y-w">  </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-mi">1000000U</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-n">p</span><span class="y-p">;</span>
@@ -302,6 +310,53 @@
 
 
 <p>Подробно: <a href="../m10/6.html">Захват таймера</a>.</p>
+
+
+</section>
+<section class="card" id="poschitat-impulsy-rashod-vody-schetchik-koleso"><h3>Посчитать импульсы: расход воды, счётчик, колесо</h3>
+
+
+<p class="f f-when"><b>Когда нужно:</b> импульсов много или программа занята. Считает сам таймер, прерываний нет, поэтому ни один импульс не теряется.</p>
+
+
+<p class="f f-x"><b>Настройка в CubeMX:</b> TIM2, Slave Mode: External Clock Mode 1, Trigger Source: TI1FP1, Counter Period 4294967295, Trigger Filter 4. Вход PA0 (A0), No pull-up and no pull-down. На H743ZI2 PA0 нет на гнёздах Arduino, смотрите UM2407.</p>
+
+
+<p class="f f-x"><b>Подключение:</b> датчик воды YF-S201. Красный к 5V, чёрный к GND, жёлтый через 1 кОм к A0. PA0 терпит 5 В, но только пока внутренняя подтяжка выключена.</p>
+
+
+<p class="f f-ok"><b>Проверено:</b> в симуляторе на трёх платах с моделью счёта, 150 импульсов в секунду дали 20 литров в минуту. На плате не запускали.</p>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:9" tabindex="0"><code><span class="y-cm">/* Сколько импульсов пришло с прошлого вызова */</span>
+<span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-nf">Pulses_New</span><span class="y-p">(</span><span class="y-kt">void</span><span class="y-p">)</span>
+<span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">last</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">__HAL_TIM_GET_COUNTER</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">htim2</span><span class="y-p">);</span>
+<span class="y-w">  </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">n</span><span class="y-w">   </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">last</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">last</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">now</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-k">return</span><span class="y-w"> </span><span class="y-n">n</span><span class="y-p">;</span>
+<span class="y-p">}</span></code></pre></div>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:1" tabindex="0"><code><span class="y-n">HAL_TIM_Base_Start</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">htim2</span><span class="y-p">);</span></code></pre></div>
+
+
+<div class="code"><div class="code-h"><span>C</span><button class="copy" type="button">Копировать</button></div><pre style="--n:9" tabindex="0"><code><span class="y-k">static</span><span class="y-w"> </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-p">;</span><span class="y-w">  </span><span class="y-cm">/* в while (1) */</span>
+<span class="y-k">if</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-n">HAL_GetTick</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">t</span><span class="y-w"> </span><span class="y-o">&gt;=</span><span class="y-w"> </span><span class="y-mi">1000U</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-p">{</span>
+<span class="y-w">  </span><span class="y-n">t</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">HAL_GetTick</span><span class="y-p">();</span>
+<span class="y-w">  </span><span class="y-cm">/* YF-S201: 450 импульсов это один литр */</span>
+<span class="y-w">  </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">ml_min</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">Pulses_New</span><span class="y-p">()</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-mi">400U</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">3U</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">ml_all</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">__HAL_TIM_GET_COUNTER</span><span class="y-p">(</span><span class="y-o">&amp;</span><span class="y-n">htim2</span><span class="y-p">)</span><span class="y-w"> </span><span class="y-o">*</span><span class="y-w"> </span><span class="y-mi">20U</span><span class="y-w"> </span><span class="y-o">/</span><span class="y-w"> </span><span class="y-mi">9U</span><span class="y-p">;</span>
+<span class="y-w">  </span><span class="y-n">printf</span><span class="y-p">(</span><span class="y-s">"%lu мл/мин, всего %lu мл</span><span class="y-se">\r\n</span><span class="y-s">"</span><span class="y-p">,</span>
+<span class="y-w">         </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-w"> </span><span class="y-kt">long</span><span class="y-p">)</span><span class="y-n">ml_min</span><span class="y-p">,</span><span class="y-w"> </span><span class="y-p">(</span><span class="y-kt">unsigned</span><span class="y-w"> </span><span class="y-kt">long</span><span class="y-p">)</span><span class="y-n">ml_all</span><span class="y-p">);</span>
+<span class="y-p">}</span></code></pre></div>
+
+
+<p>Число импульсов за секунду это и есть частота в герцах. Так можно измерить сигнал до 2 МГц.</p>
+
+
+<p class="f f-warn"><b>Осторожно:</b> кнопка и геркон дребезжат, и таймер посчитает каждый скачок. Для них поставьте на вход резистор 10 кОм и конденсатор 100 нФ, как у кнопки на странице <a href="schematics.html">Готовые схемы</a>.</p>
 
 
 </section>
@@ -365,16 +420,19 @@
 <span class="y-kt">uint32_t</span><span class="y-w"> </span><span class="y-n">cycles</span><span class="y-w"> </span><span class="y-o">=</span><span class="y-w"> </span><span class="y-n">DWT</span><span class="y-o">-&gt;</span><span class="y-n">CYCCNT</span><span class="y-w"> </span><span class="y-o">-</span><span class="y-w"> </span><span class="y-n">c0</span><span class="y-p">;</span></code></pre></div>
 
 
-<p>Разделите такты на частоту в МГц и получите микросекунды. Подробно: <a href="../m08/8.html">Измеряем код</a>.</p>
+<p>Разделите такты на частоту в МГц и получите микросекунды.</p>
 
 
-</section></article></main><aside class="toc" aria-label="Содержание"><p>На странице</p><ol><li class="l1"><a href="#dva-chisla-dlya-lyubogo-taymera">Два числа для любого таймера</a></li><li class="l2"><a href="#zapusk">Запуск</a></li><li class="l1"><a href="#vremya">Время</a></li><li class="l2"><a href="#delat-chto-to-rovno-1000-raz-v-sekundu">Делать что-то ровно 1000 раз в секунду</a></li><li class="l2"><a href="#zaderzhka-v-mikrosekundah">Задержка в микросекундах</a></li><li class="l1"><a href="#shim">ШИМ</a></li><li class="l2"><a href="#yarkost-skorost-moschnost">Яркость, скорость, мощность</a></li><li class="l2"><a href="#servoprivod-sg90">Сервопривод SG90</a></li><li class="l1"><a href="#izmerit-signal">Измерить сигнал</a></li><li class="l2"><a href="#chastota-i-period">Частота и период</a></li><li class="l2"><a href="#enkoder-ky-040">Энкодер KY-040</a></li><li class="l1"><a href="#skolko-taktov-zanimaet-kod">Сколько тактов занимает код</a></li></ol></aside></div>
+<p>Подробно: <a href="../m08/8.html">Измеряем код</a>.</p>
+
+
+</section></article></main><aside class="toc" aria-label="Содержание"><p>На странице</p><ol><li class="l1"><a href="#dva-chisla-dlya-lyubogo-taymera">Два числа для любого таймера</a></li><li class="l2"><a href="#zapusk">Запуск</a></li><li class="l1"><a href="#vremya">Время</a></li><li class="l2"><a href="#delat-chto-to-rovno-1000-raz-v-sekundu">Делать что-то ровно 1000 раз в секунду</a></li><li class="l2"><a href="#zaderzhka-v-mikrosekundah">Задержка в микросекундах</a></li><li class="l1"><a href="#shim">ШИМ</a></li><li class="l2"><a href="#yarkost-skorost-moschnost">Яркость, скорость, мощность</a></li><li class="l2"><a href="#servoprivod-sg90">Сервопривод SG90</a></li><li class="l1"><a href="#izmerit-signal">Измерить сигнал</a></li><li class="l2"><a href="#chastota-i-period">Частота и период</a></li><li class="l2"><a href="#poschitat-impulsy-rashod-vody-schetchik-koleso">Посчитать импульсы: расход воды, счётчик, колесо</a></li><li class="l2"><a href="#enkoder-ky-040">Энкодер KY-040</a></li><li class="l1"><a href="#skolko-taktov-zanimaet-kod">Сколько тактов занимает код</a></li></ol></aside></div>
 <dialog class="sd" aria-label="Поиск">
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Что найти?" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?ca9dec33"></script>
-<script src="../assets/recall.js?ca9dec33"></script>
-<script src="../assets/nav.js?ca9dec33"></script>
+<script src="../assets/site.js?785f2948"></script>
+<script src="../assets/recall.js?785f2948"></script>
+<script src="../assets/nav.js?785f2948"></script>
 </body>
 </html>

@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff">
 <title>2.1 Git с нуля: установка и первый коммит · KURS</title><meta name="description" content="Установить Git в Windows, превратить папку STM32-проекта в репозиторий, в том числе своего, сохранять версии прошивки и видеть построчно, чем они отличаются">
 <meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="2.1 Git с нуля: установка и первый коммит"><meta property="og:description" content="Установить Git в Windows, превратить папку STM32-проекта в репозиторий, в том числе своего, сохранять версии прошивки и видеть построчно, чем они отличаются"><meta property="og:url" content="https://antiplagiat.com.by/kurs/m02/1.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg?ca9dec33" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?ca9dec33">
-<link rel="stylesheet" href="../assets/nav.css?ca9dec33">
-<link rel="stylesheet" href="../assets/web.css?ca9dec33">
+<link rel="icon" href="../assets/icon.svg?785f2948" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?785f2948">
+<link rel="stylesheet" href="../assets/nav.css?785f2948">
+<link rel="stylesheet" href="../assets/web.css?785f2948">
 <link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()</script>
 </head>
 <body class="lesson" data-root="../" data-title="2.1 Git с нуля: установка и первый коммит">
 <a class="skip" href="#main">К содержанию</a>
@@ -54,7 +55,7 @@ blink_final_НЕ_ТРОГАТЬ</code></pre></div>
 <span id="b-s12"></span>
 <aside aria-label="Дополнительно: видео к разделу «1. Зачем нужен Git #»" class="yt"><p class="yt-h">Дополнительно: видео к этому разделу</p><ul><li><a href="https://www.youtube.com/watch?v=W4hoc24K93E" rel="noopener noreferrer" target="_blank" title="YouTube: 1.1 Git – Введение – Что такое Git?">Что такое Git за пять минут</a><small>весь ролик, 5 минут, на русском, канал JavaScript.ru</small><p>Как работает Git, что такое репозиторий и общая схема работы.</p></li></ul></aside><h2 id="2-git-i-github-v-chem-raznica">2. Git и GitHub: в чём разница<a aria-label="Ссылка на раздел" class="hl" href="#2-git-i-github-v-chem-raznica">#</a></h2>
 <p>Их постоянно путают, хотя это разные вещи.</p>
-<div class="tw tcs" style='--h2:"Git: ";--h3:"GitHub: "'><table><thead><tr><th></th><th>Git</th><th>GitHub</th></tr></thead><tbody><tr><td>Что это</td><td>Программа на вашем компьютере</td><td>Сайт в интернете</td></tr><tr><td>Что делает</td><td>Сохраняет версии файлов и показывает разницу между ними</td><td>Хранит копию репозитория, показывает её другим, помогает работать вместе</td></tr><tr><td>Нужен ли интернет</td><td>Нет</td><td>Да</td></tr><tr><td>Можно ли без второго</td><td>Да, Git работает и сам по себе</td><td>Нет, внутри GitHub лежат репозитории Git</td></tr><tr><td>Чем заменить</td><td>Другие системы контроля версий: SVN, Mercurial</td><td>Другие сайты: GitLab, Codeberg, Bitbucket</td></tr></tbody></table></div>
+<div class="tw tcs" style='--h2:"Git: ";--h3:"GitHub: "'><table><thead><tr><td></td><th>Git</th><th>GitHub</th></tr></thead><tbody><tr><td>Что это</td><td>Программа на вашем компьютере</td><td>Сайт в интернете</td></tr><tr><td>Что делает</td><td>Сохраняет версии файлов и показывает разницу между ними</td><td>Хранит копию репозитория, показывает её другим, помогает работать вместе</td></tr><tr><td>Нужен ли интернет</td><td>Нет</td><td>Да</td></tr><tr><td>Можно ли без второго</td><td>Да, Git работает и сам по себе</td><td>Нет, внутри GitHub лежат репозитории Git</td></tr><tr><td>Чем заменить</td><td>Другие системы контроля версий: SVN, Mercurial</td><td>Другие сайты: GitLab, Codeberg, Bitbucket</td></tr></tbody></table></div>
 <p>Удобное сравнение: Git похож на сохранения в компьютерной игре, а GitHub на облако, куда эти сохранения можно отправить.</p>
 <figure><img alt="Рис. 1. Git работает у вас на компьютере, GitHub хранит копию. Команды push, pull и clone разобраны в уроке 2.3." decoding="async" height="840" loading="lazy" src="../img/70274d1f4d60f7.webp" style="max-width:min(100%,702px)" width="1800"/><figcaption><b>Рис. 1.</b> Git работает у вас на компьютере, GitHub хранит копию. Команды <code>push</code>, <code>pull</code> и <code>clone</code> разобраны в уроке 2.3.</figcaption></figure>
 <p>Git написал в 2005 году Линус Торвальдс, автор Linux, когда разработчикам ядра понадобился свой быстрый инструмент. Поэтому Git хорошо справляется и с одним человеком, и с тысячами авторов.</p>
@@ -148,7 +149,7 @@ git config --global gui.encoding utf-8'><div class="code-h"><span>Термина
 </span><span class="tl"><span class="ps">$ </span><span class="cmd">git config <span class="cw">--global</span> core.quotepath false</span>
 </span><span class="tl"><span class="ps">$ </span><span class="cmd">git config <span class="cw">--global</span> gui.encoding <span class="cw">utf-8</span></span></span></code></pre></div>
 <div class="tw"><table><thead><tr><th>Настройка</th><th>Зачем</th></tr></thead><tbody><tr><td><code class="cw">user.name</code>, <code class="cw">user.email</code></td><td>Git записывает их в каждый коммит как подпись автора</td></tr><tr><td><code class="c-l">init<wbr>.default<wbr>Branch main</code></td><td>Новые репозитории начнутся с ветки <code class="cw">main</code></td></tr><tr><td><code class="c-l">core<wbr>.editor notepad</code></td><td>Если Git попросит ввести текст, откроется Блокнот</td></tr><tr><td><code class="c-l">core<wbr>.quotepath false</code></td><td>Русские имена файлов будут видны нормально</td></tr><tr><td><code class="c-l">gui<wbr>.encoding utf-8</code></td><td>Русские комментарии будут читаться в окне программы gitk</td></tr></tbody></table></div>
-<p>Слово <code>--global</code> означает «для всех проектов на этом компьютере». Проверить себя можно так:</p>
+<p>Слово <code><span class="cw">--global</span></code> означает «для всех проектов на этом компьютере». Проверить себя можно так:</p>
 <div class="code term" data-copy="git config --global --list"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:7" tabindex="0"><code><span class="tl"><span class="ps">$ </span><span class="cmd">git config <span class="cw">--global</span> <span class="cw">--list</span></span>
 </span><span class="tl"><span class="go">user.name=Ivan Petrov</span>
 </span><span class="tl"><span class="go">user.email=ivan@example.com</span>
@@ -329,7 +330,7 @@ git status"><div class="code-h"><span>Терминал</span><button class="copy
 </span><span class="tl"><span class="go">… (ещё 56 строк)</span>
 </span><span class="tl"><span class="go"> create mode 100644 <span class="cw">cmake/gcc-arm-none-eabi.cmake</span></span>
 </span><span class="tl"><span class="go"> create mode 100644 cmake/stm32cubemx/CMakeLists.txt</span></span></code></pre></div>
-<p>После <code>-m</code> в кавычках стоит сообщение (<em>message</em>). В ответе видно имя ветки, начало хеша <code>f6a4295</code> и статистика: сохранено 64 файла. Строк больше 73 тысяч, но почти все они из библиотек ST, своего кода здесь немного.</p>
+<p>После <code><span class="cw">-m</span></code> в кавычках стоит сообщение (<em>message</em>). В ответе видно имя ветки, начало хеша <code>f6a4295</code> и статистика: сохранено 64 файла. Строк больше 73 тысяч, но почти все они из библиотек ST, своего кода здесь немного.</p>
 <div class="code term" data-copy="git status"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code><span class="tl"><span class="ps">$ </span><span class="cmd">git status</span>
 </span><span class="tl"><span class="go">On branch main</span>
 </span><span class="tl"><span class="go">nothing to commit, working tree clean</span></span></code></pre></div>
@@ -377,7 +378,7 @@ git commit -m "Ускорено мигание LD2: 100 мс вместо 500"'>
 <div class="code term" data-copy="git log --oneline"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code><span class="tl"><span class="ps">$ </span><span class="cmd">git log <span class="cw">--oneline</span></span>
 </span><span class="tl"><span class="go">b98cf12 Ускорено мигание LD2: 100 мс вместо 500</span>
 </span><span class="tl"><span class="go">f6a4295 Первая рабочая версия: мигает LD2</span></span></code></pre></div>
-<p>Команда <code class="cw">git log</code> без <code>--oneline</code> покажет ещё автора и дату. А <code class="cw">git show</code> расскажет о последнем коммите. С ключом <code>--stat</code> – коротко, без текста правок:</p>
+<p>Команда <code class="cw">git log</code> без <code><span class="cw">--oneline</span></code> покажет ещё автора и дату. А <code class="cw">git show</code> расскажет о последнем коммите. С ключом <code><span class="cw">--stat</span></code> – коротко, без текста правок:</p>
 <div class="code term" data-copy="git show --stat"><div class="code-h"><span>Терминал</span><button class="copy" type="button">Копировать</button></div><pre style="--n:9" tabindex="0"><code><span class="tl"><span class="ps">$ </span><span class="cmd">git show <span class="cw">--stat</span></span>
 </span><span class="tl"><span class="go">commit b98cf129d0f2356de1e4f4cf38306ea2f201bd5c</span>
 </span><span class="tl"><span class="go">Author: Ivan Petrov &lt;ivan@example.com&gt;</span>
@@ -409,7 +410,7 @@ git commit -m "Ускорено мигание LD2: 100 мс вместо 500"'>
  Debug/blink_f446.list |   4 ++--
  5 files changed, 3 insertions(+), 3 deletions(-)</code></pre></div>
 <p>Измерено на учебном проекте. Чем больше прошивка, тем сильнее разница.</p>
-<div class="tw"><table><thead><tr><th></th><th>С папкой <code class="cw">Debug</code></th><th>Без неё</th></tr></thead><tbody><tr><td>Файлов в коммите из-за одного числа</td><td>5</td><td>1</td></tr><tr><td>Размер истории после 20 коммитов</td><td class="nw">26,6 МБ</td><td class="nw">1,2 МБ</td></tr><tr><td>После сжатия командой <code class="cw">git gc</code></td><td class="nw">4,4 МБ</td><td class="nw">0,5 МБ</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><td></td><th>С папкой <code class="cw">Debug</code></th><th>Без неё</th></tr></thead><tbody><tr><td>Файлов в коммите из-за одного числа</td><td>5</td><td>1</td></tr><tr><td>Размер истории после 20 коммитов</td><td class="nw">26,6 МБ</td><td class="nw">1,2 МБ</td></tr><tr><td>После сжатия командой <code class="cw">git gc</code></td><td class="nw">4,4 МБ</td><td class="nw">0,5 МБ</td></tr></tbody></table></div>
 <p>Дело не только в размере. Полезная правка теряется среди мусора, а посмотреть разницу внутри <code>.elf</code> нельзя: это не текст.</p>
 <aside class="co co-warn"><p><strong>Осторожно с готовыми шаблонами.</strong> У GitHub есть <a href="https://github.com/github/gitignore/blob/main/Global/STM32CubeIDE.gitignore" rel="noopener noreferrer" target="_blank">официальный шаблон для STM32CubeIDE</a>. Он хороший, но в нём есть строка <code>*.a</code>. Она скрывает все готовые библиотеки, в том числе математическую библиотеку ARM для обработки сигналов:</p>
 <p><code>.gitignore:38:*.a   Drivers/CMSIS/Lib/GCC/libarm_cortexM4lf_math.a</code></p>
@@ -426,7 +427,7 @@ git commit -m "Ускорено мигание LD2: 100 мс вместо 500"'>
 </li><li>
 в начале можно назвать место: <code>UART:</code>, <code>CubeMX:</code>, <code>Кнопка:</code>;
 </li><li>
-если нужно объяснить причину, наберите <code class="cw">git commit</code> без <code>-m</code>. Откроется Блокнот: первая строка – заголовок, потом пустая строка, потом подробности.
+если нужно объяснить причину, наберите <code class="cw">git commit</code> без <code><span class="cw">-m</span></code>. Откроется Блокнот: первая строка – заголовок, потом пустая строка, потом подробности.
 </li></ul>
 <p>Для себя пишите по-русски. В открытых проектах принят английский и глагол в начале. Вот настоящие сообщения из <a href="https://github.com/MaJerle/stm32-usart-uart-dma-rx-tx" rel="noopener noreferrer" target="_blank">репозитория с примерами UART и DMA для STM32</a>:</p>
 <div class="tw tcs" style='--h2:"Сообщение: ";--h3:"Перевод: "'><table><thead><tr><th>Хеш</th><th>Сообщение</th><th>Перевод</th></tr></thead><tbody><tr><td><code class="cw">59a07ba</code></td><td>Update README.md</td><td>Обновлён README.md</td></tr><tr><td><code class="cw">16951f3</code></td><td>add STM32C5xx drivers</td><td>добавлены драйверы STM32C5xx</td></tr><tr><td><code class="cw">2472d29</code></td><td>fix the syscalls/sysmem</td><td>исправлены syscalls и sysmem</td></tr><tr><td><code class="cw">5619b89</code></td><td>Remove entering/exiting debug messages</td><td>Удалены отладочные сообщения о входе и выходе</td></tr><tr><td><code class="cw">1234afc</code></td><td>Commit re-generated .ioc</td><td>Сохранён заново созданный .ioc</td></tr><tr><td><code class="cw">040df05</code></td><td>First working project with U5 - HAL DMA TX and RX</td><td>Первый рабочий проект для U5: передача и приём по DMA</td></tr></tbody></table></div>
@@ -526,7 +527,7 @@ git log --oneline'><div class="code-h"><span>Терминал</span><button clas
 <h2 id="13-chastye-oshibki">13. Частые ошибки<a aria-label="Ссылка на раздел" class="hl" href="#13-chastye-oshibki">#</a></h2>
 <div class="tw tcs" style='--h2:"Почему: ";--h3:"Что делать: "'><table><thead><tr><th>Что вы видите</th><th>Почему</th><th>Что делать</th></tr></thead><tbody><tr><td><code class="c-l">bash: git: command not found</code></td><td>Git не установлен, или окно открыто до установки</td><td>Закройте и снова откройте Git Bash</td></tr><tr><td><code class="c-l">fatal: not a git repository</code></td><td>Вы не в папке проекта</td><td><code class="cw">pwd</code>, затем <code class="cw">cd</code> в нужную папку</td></tr><tr><td><code class="c-l">Author identity unknown</code></td><td>Не заданы имя и почта</td><td>Раздел 7</td></tr><tr><td><code class="c-l">error: pathspec 'версия' did not match any file(s)</code></td><td>Сообщение из нескольких слов написано без кавычек</td><td><code class="c-l">git commit <span class="cw">-m</span> "Первая версия"</code></td></tr><tr><td><code class="c-l">warning: … LF will be replaced by CRLF</code></td><td>Git предупреждает о преобразовании окончаний строк</td><td>Ничего, это не ошибка</td></tr><tr><td><code class="c-l">nothing to commit, working tree clean</code></td><td>Изменений нет, или файл не сохранён в редакторе</td><td>Сохраните файл, проверьте <code class="cw">git status</code></td></tr><tr><td><code class="c-l">no changes added to commit</code></td><td>Забыт <code class="cw">git add</code></td><td>Добавьте файлы и повторите коммит</td></tr><tr><td><code class="c-l">Unable to create '…/<wbr>.git/<wbr>index<wbr>.lock': File exists</code></td><td>Другая программа сейчас работает с этим репозиторием, или прошлая команда оборвалась</td><td>Закройте CubeIDE и другие окна Git. Если не помогло, удалите файл <code class="c-l">.git/<wbr>index<wbr>.lock</code></td></tr><tr><td>Открылось окно, где не работают клавиши, внизу <code>~</code></td><td>Это Vim</td><td>Наберите <code class="cw">:q!</code> и нажмите Enter</td></tr><tr><td>Правила не действуют, а файл называется <code class="c-l">.gitignore<wbr>.txt</code></td><td>Блокнот добавил расширение</td><td><code class="c-l">mv .gitignore<wbr>.txt .gitignore</code></td></tr></tbody></table></div>
 <h3 id="papka-debug-uzhe-popala-v-istoriyu">Папка Debug уже попала в историю<a aria-label="Ссылка на раздел" class="hl" href="#papka-debug-uzhe-popala-v-istoriyu">#</a></h3>
-<p><code>.gitignore</code> действует только на новые файлы. Если <code>Debug</code> уже сохранена, уберите её из учёта. Ключ <code>--cached</code> значит «только из Git, на диске оставить»:</p>
+<p><code>.gitignore</code> действует только на новые файлы. Если <code>Debug</code> уже сохранена, уберите её из учёта. Ключ <code><span class="cw">--cached</span></code> значит «только из Git, на диске оставить»:</p>
 <div class="code term" data-copy='git rm -r --cached Debug
 git add .gitignore
 git commit -m "Debug больше не хранится в Git"
@@ -586,8 +587,8 @@ ls Debug'><div class="code-h"><span>Терминал</span><button class="copy" 
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Что найти?" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?ca9dec33"></script>
-<script src="../assets/recall.js?ca9dec33"></script>
-<script src="../assets/nav.js?ca9dec33"></script>
+<script src="../assets/site.js?785f2948"></script>
+<script src="../assets/recall.js?785f2948"></script>
+<script src="../assets/nav.js?785f2948"></script>
 </body>
 </html>

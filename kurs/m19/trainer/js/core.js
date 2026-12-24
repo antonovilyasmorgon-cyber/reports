@@ -11,7 +11,7 @@
   T.shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]]; } return a; };
   T.wait = ms => new Promise(r => setTimeout(r, ms));
   T.plural = (n, a, b, c) => { const m = n % 100, k = n % 10; return n + ' ' + (m > 10 && m < 20 ? c : k === 1 ? a : k > 1 && k < 5 ? b : c); };
-  T.norm = s => String(s).toLowerCase().replace(/[‘’`]/g, "'").replace(/ё/g, 'е').replace(/×/g, 'x').replace(/х(?=\d)|(?<=\d)\s*х/g, 'x').replace(/⌀|ø/g, 'ø').replace(/,(?=\d)/g, '.').replace(/\s+/g, ' ').replace(/[.!?;:]+$/, '').trim();
+  T.norm = s => String(s).toLowerCase().replace(/[‘’`]/g, "'").replace(/ё/g, 'е').replace(/×/g, 'x').replace(/(\d)\s*х/g, '$1x').replace(/х(?=\d)/g, 'x').replace(/⌀|ø/g, 'ø').replace(/,(?=\d)/g, '.').replace(/\s+/g, ' ').replace(/[.!?;:]+$/, '').trim();
   /* память: всё под ключом kurs:t19, чтобы не пересекаться с сайтом */
   const K = 'kurs:t19:';
   T.get = (k, d) => { try { const v = localStorage.getItem(K + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };

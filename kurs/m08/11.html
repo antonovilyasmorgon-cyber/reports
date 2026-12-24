@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff">
 <title>8.11 Прибор целиком на регистрах, без HAL · KURS</title><meta name="description" content="Термометр на BME280, в котором нет ни одного вызова HAL">
 <meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="8.11 Прибор целиком на регистрах, без HAL"><meta property="og:description" content="Термометр на BME280, в котором нет ни одного вызова HAL"><meta property="og:url" content="https://antiplagiat.com.by/kurs/m08/11.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg?ca9dec33" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?ca9dec33">
-<link rel="stylesheet" href="../assets/nav.css?ca9dec33">
-<link rel="stylesheet" href="../assets/web.css?ca9dec33">
+<link rel="icon" href="../assets/icon.svg?785f2948" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?785f2948">
+<link rel="stylesheet" href="../assets/nav.css?785f2948">
+<link rel="stylesheet" href="../assets/web.css?785f2948">
 <link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()</script>
 </head>
 <body class="lesson" data-root="../" data-title="8.11 Прибор целиком на регистрах, без HAL">
 <a class="skip" href="#main">К содержанию</a>
@@ -243,7 +244,7 @@ BME280: error</code></pre></div>
 <div class="tw"><table><thead><tr><th class="thin">Поле</th><th>Значение</th><th>Что получается</th></tr></thead><tbody><tr><td>PRESC</td><td>0xF</td><td>делим 64 МГц на 16: 4 МГц, шаг 0,25 мкс</td></tr><tr><td>SCLDEL</td><td>0x4</td><td>5 шагов, 1,25 мкс: данные готовы до фронта SCL</td></tr><tr><td>SDADEL</td><td>0x2</td><td>2 шага, 0,5 мкс: задержка смены SDA</td></tr><tr><td>SCLH</td><td>0x0F</td><td>16 шагов, 4 мкс SCL в единице</td></tr><tr><td>SCLL</td><td>0x13</td><td>20 шагов, 5 мкс SCL в нуле</td></tr></tbody></table></div>
 <p>Вместе 9 мкс и ещё немного на фронты, около 100 кГц. Считать это вручную не нужно: CubeMX показывает готовое число в настройках I2C, поле <strong>Timing</strong>.</p>
 <p class="tcap"><b>Таблица 8.11.5.</b> Остальные отличия</p>
-<div class="tw"><table><thead><tr><th></th><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Такты портов</td><td><code class="cw">AHB1ENR</code></td><td><code class="cw">IOPENR</code></td><td><code class="cw">AHB4ENR</code></td></tr><tr><td>I2C1 на PB8, PB9</td><td>AF4</td><td>AF6</td><td>AF4</td></tr><tr><td>UART</td><td>USART2, PA2, AF7</td><td>USART2, PA2, AF1</td><td>USART3, PD8, AF7</td></tr><tr><td>Такты UART</td><td class="nw">42 МГц</td><td class="nw">64 МГц</td><td class="nw">100 МГц</td></tr><tr><td><code class="cw">BRR</code></td><td>365</td><td>556</td><td>868</td></tr><tr><td>Регистры UART</td><td><code class="cw">SR</code>, <code class="cw">DR</code></td><td><code class="cw">ISR</code>, <code class="cw">TDR</code></td><td><code class="cw">ISR</code>, <code class="cw">TDR</code></td></tr><tr><td>Светодиод</td><td>LD2, PA5</td><td>LD4, PA5</td><td>LD1, PB0</td></tr><tr><td>Кнопка B1 на PC13</td><td>нажата: 0</td><td>нажата: 0</td><td>нажата: 1</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><td></td><th>F446RE</th><th>G071RB</th><th>H743ZI2</th></tr></thead><tbody><tr><td>Такты портов</td><td><code class="cw">AHB1ENR</code></td><td><code class="cw">IOPENR</code></td><td><code class="cw">AHB4ENR</code></td></tr><tr><td>I2C1 на PB8, PB9</td><td>AF4</td><td>AF6</td><td>AF4</td></tr><tr><td>UART</td><td>USART2, PA2, AF7</td><td>USART2, PA2, AF1</td><td>USART3, PD8, AF7</td></tr><tr><td>Такты UART</td><td class="nw">42 МГц</td><td class="nw">64 МГц</td><td class="nw">100 МГц</td></tr><tr><td><code class="cw">BRR</code></td><td>365</td><td>556</td><td>868</td></tr><tr><td>Регистры UART</td><td><code class="cw">SR</code>, <code class="cw">DR</code></td><td><code class="cw">ISR</code>, <code class="cw">TDR</code></td><td><code class="cw">ISR</code>, <code class="cw">TDR</code></td></tr><tr><td>Светодиод</td><td>LD2, PA5</td><td>LD4, PA5</td><td>LD1, PB0</td></tr><tr><td>Кнопка B1 на PC13</td><td>нажата: 0</td><td>нажата: 0</td><td>нажата: 1</td></tr></tbody></table></div>
 <p><strong>H743ZI2</strong> требует ещё один шаг в самом начале: выбрать питание ядра и поднять его напряжение (<code>PWR-&gt;CR3</code>, <code>PWR-&gt;D3CR</code>). Без этого ядро не имеет права работать на 400 МГц.</p>
 <p>Без платы запускайте <code>G071RB.bin</code> на <code>G071RB_BME280.bat</code> и <code>H743ZI2.bin</code> на <code>H743ZI2_BME280.bat</code>. Обе печатают ту же строку.</p>
 <aside class="co co-note"><p class="co-t">К сведению. Почему нельзя просто перенести код</p><p>Имена блоков одинаковые, а регистры внутри разные. HAL скрывает это, и в этом его главная польза. Чем больше у вас разных чипов, тем он нужнее.</p></aside>
@@ -379,8 +380,8 @@ SparkFun. <a href="https://learn.sparkfun.com/tutorials/real-time-clock-module-h
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Что найти?" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?ca9dec33"></script>
-<script src="../assets/recall.js?ca9dec33"></script>
-<script src="../assets/nav.js?ca9dec33"></script>
+<script src="../assets/site.js?785f2948"></script>
+<script src="../assets/recall.js?785f2948"></script>
+<script src="../assets/nav.js?785f2948"></script>
 </body>
 </html>

@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff">
 <title>9.3 Altium с нуля: проект, библиотеки, схема · KURS</title><meta name="description" content="Своя схема платы с STM32F103, проверенная и перенесённая в плату">
 <meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="9.3 Altium с нуля: проект, библиотеки, схема"><meta property="og:description" content="Своя схема платы с STM32F103, проверенная и перенесённая в плату"><meta property="og:url" content="https://antiplagiat.com.by/kurs/m09/3.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg?ca9dec33" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?ca9dec33">
-<link rel="stylesheet" href="../assets/nav.css?ca9dec33">
-<link rel="stylesheet" href="../assets/web.css?ca9dec33">
+<link rel="icon" href="../assets/icon.svg?785f2948" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?785f2948">
+<link rel="stylesheet" href="../assets/nav.css?785f2948">
+<link rel="stylesheet" href="../assets/web.css?785f2948">
 <link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()</script>
 </head>
 <body class="lesson" data-root="../" data-title="9.3 Altium с нуля: проект, библиотеки, схема">
 <a class="skip" href="#main">К содержанию</a>
@@ -359,31 +360,19 @@ VSSA и три VSS соедините с GND. Все четыре, ни одн
 <strong>Повторите.</strong> Нарисуйте схему по шагам и доведите Messages до пустого состояния. Готово, когда ваши цепи совпали с таблицей соединений.
 </li><li>
 <strong>Добавьте светодиод</strong> на PB5 с током 3 мА. Начните с узла 7: он такой же, но вывод другой. Какой нужен резистор?
-</li><li>
+<details class="qa"><summary>Показать решение</summary><div><figure><img alt="Ответы на задания 2 и 3" decoding="async" height="644" loading="lazy" src="../img/307826f29e758f.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 9.3.20.</b> Ответы на задания 2 и 3</figcaption></figure><p>Красный светодиод: (3,3 - 2,0) / 0,003 = 433 Ом, берём 430 или 470 Ом. С вывода PB5 снимите No ERC. На плату этот светодиод добавим в уроке <a href="../m09/5.html">9.5</a>.</p></div></details></li><li>
 <strong>Добавьте делитель</strong>, чтобы измерять 5 В на PA0. Начните с примера 1 из урока <a href="../m09/2.html">9.2</a>, «Измерить батарею 12,6 В». Номиналы посчитайте сами.
-</li><li>
+<details class="qa"><summary>Показать решение</summary><div><figure><img alt="Ответы на задания 2 и 3" decoding="async" height="644" loading="lazy" src="../img/307826f29e758f.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 9.3.20.</b> Ответы на задания 2 и 3</figcaption></figure><p>Например, 10 кОм сверху и 10 кОм снизу: 2,5 В при 5 В. При 5,5 В будет 2,75 В, это всё ещё меньше 3,3 В. Конденсатор 100 нФ поставьте рядом с PA0.</p></div></details></li><li>
 Сравните свой AMS1117 с готовым. Найдите его через <strong>Manufacturer Part Search</strong> и проверьте три вещи: номера выводов, шаг площадок 2,3 мм, какой номер у фланца.
-</li><li>
+<details class="qa"><summary>Показать решение</summary><div><p>1 это земля, 2 выход, 3 вход. У фланца номер 4 или 2: оба варианта встречаются, внутри они соединены.</p></div></details></li><li>
 <strong>Сломайте схему</strong> тремя разными способами с рисунка с ошибками. После каждой поломки запускайте проверку, записывайте сообщение и возвращайте как было.
-</li><li>
+<details class="qa"><summary>Показать решение</summary><div><p>Провод мимо вывода даёт Unconnected Pin, метка в воздухе даёт Floating Net Label, два имени дают multiple names. Пересечение без точки ошибкой само по себе не считается: заметите его только по одинокому выводу или глазами.</p></div></details></li><li>
 Перенесите схему из задания 1 в плату. Должно получиться 27 деталей рядом с контуром 60 × 40 мм. Расставлять их будем в уроке <a href="../m09/4.html">9.4</a>.
-</li><li>
+<details class="qa"><summary>Показать решение</summary><div><p>Деталей меньше 27? Прочитайте кресты в списке изменений: у этих деталей нет посадочного места.</p></div></details></li><li>
 <strong>Найдите ошибки в чужой схеме.</strong> На рис. 9.3.19 плата друга, в ней шесть ошибок. Три найдёт проверка программой, остальные три увидят только ваши глаза. Для каждой запишите, что не так и что случится с платой. Начните с питания: у каждого вывода и порта спросите, куда он ведёт. Номера выводов сверяйте с шагом 3, а узлы с шагом 6.
 </li></ol>
 <p>Задания 2, 3 и 5 делайте в копии: закройте Altium и скопируйте в проводнике всю папку проекта. Тогда плата в следующих уроках совпадёт с нашей.</p>
 <figure><img alt="Задание 7. Схема друга, в ней шесть ошибок" decoding="async" height="1045" loading="lazy" src="../img/19bde5a148f54b.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 9.3.19.</b> Задание 7. Схема друга, в ней шесть ошибок</figcaption></figure></aside>
-<details class="answer"><summary>Ответы</summary><div><figure><img alt="Ответы на задания 2 и 3" decoding="async" height="644" loading="lazy" src="../img/307826f29e758f.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 9.3.20.</b> Ответы на задания 2 и 3</figcaption></figure>
-<ul><li>
-<strong>Задание 2.</strong> Красный светодиод: (3,3 - 2,0) / 0,003 = 433 Ом, берём 430 или 470 Ом. С вывода PB5 снимите No ERC. На плату этот светодиод добавим в уроке <a href="../m09/5.html">9.5</a>.
-</li><li>
-<strong>Задание 3.</strong> Например, 10 кОм сверху и 10 кОм снизу: 2,5 В при 5 В. При 5,5 В будет 2,75 В, это всё ещё меньше 3,3 В. Конденсатор 100 нФ поставьте рядом с PA0.
-</li><li>
-<strong>Задание 4.</strong> 1 это земля, 2 выход, 3 вход. У фланца номер 4 или 2: оба варианта встречаются, внутри они соединены.
-</li><li>
-<strong>Задание 5.</strong> Провод мимо вывода даёт Unconnected Pin, метка в воздухе даёт Floating Net Label, два имени дают multiple names. Пересечение без точки ошибкой само по себе не считается: заметите его только по одинокому выводу или глазами.
-</li><li>
-<strong>Задание 6.</strong> Деталей меньше 27? Прочитайте кресты в списке изменений: у этих деталей нет посадочного места.
-</li></ul></div></details>
 <details class="answer"><summary>Ответ на задание 7</summary><div><p>Номера в таблице те же, что на рисунке.</p>
 <figure><img alt="Ответ на задание 7: где стоят шесть ошибок" decoding="async" height="1045" loading="lazy" src="../img/fb816f225207f0.webp" style="max-width:min(100%,725px)" width="1800"/><figcaption><b>Рис. 9.3.21.</b> Ответ на задание 7: где стоят шесть ошибок</figcaption></figure>
 <div class="tw tcs num" style='--h3:"Что случится: ";--h4:"Кто найдёт: "'><table><thead><tr><th class="thin">№</th><th>Что не так</th><th>Что случится</th><th>Кто найдёт</th></tr></thead><tbody><tr><td>1</td><td>Номера выводов U2: 1 вход, 2 земля, 3 выход. У AMS1117 вывод 1 это земля, 2 выход, 3 вход</td><td>5 В придут на вывод земли, а выход окажется на земле. Стабилизатор не заработает и может сгореть</td><td>Глаза</td></tr><tr><td>2</td><td>Нижний вывод C2 ни к чему не подведён</td><td>Стабилизатор остался без конденсатора на выходе, 3,3 В будет дрожать</td><td>Проверка</td></tr><tr><td>3</td><td>R1 идёт к порту 3.3V, а питание везде называется 3V3</td><td>NRST остался без внешней подтяжки. Внутри МК есть своя, слабая: плата запустится, но от помехи может сброситься</td><td>Проверка</td></tr><tr><td>4</td><td>R2 тянет BOOT0 к 3V3</td><td>МК каждый раз запускает системный загрузчик, а не вашу программу</td><td>Глаза</td></tr><tr><td>5</td><td>На J2 метка SWDI0, с нулём на конце</td><td>Программатор не увидит микроконтроллер</td><td>Проверка</td></tr><tr><td>6</td><td>D1 стоит катодом к питанию</td><td>Светодиод никогда не загорится</td><td>Глаза</td></tr></tbody></table></div>
@@ -411,8 +400,8 @@ VSSA и три VSS соедините с GND. Все четыре, ни одн
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Что найти?" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?ca9dec33"></script>
-<script src="../assets/recall.js?ca9dec33"></script>
-<script src="../assets/nav.js?ca9dec33"></script>
+<script src="../assets/site.js?785f2948"></script>
+<script src="../assets/recall.js?785f2948"></script>
+<script src="../assets/nav.js?785f2948"></script>
 </body>
 </html>

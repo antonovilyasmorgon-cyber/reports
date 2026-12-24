@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff">
 <title>5.Р2 Modbus и FreeRTOS: один код на маленьком G0 и мощном H7 · KURS</title><meta name="description" content="Плата отвечает компьютеру по Modbus, а светодиод на ней включается командой с компьютера">
 <meta property="og:type" content="website"><meta property="og:site_name" content="KURS"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="5.Р2 Modbus и FreeRTOS: один код на маленьком G0 и мощном H7"><meta property="og:description" content="Плата отвечает компьютеру по Modbus, а светодиод на ней включается командой с компьютера"><meta property="og:url" content="https://antiplagiat.com.by/kurs/m05/review-2.html"><meta property="og:image" content="https://antiplagiat.com.by/kurs/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg?ca9dec33" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?ca9dec33">
-<link rel="stylesheet" href="../assets/nav.css?ca9dec33">
-<link rel="stylesheet" href="../assets/web.css?ca9dec33">
+<link rel="icon" href="../assets/icon.svg?785f2948" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?785f2948">
+<link rel="stylesheet" href="../assets/nav.css?785f2948">
+<link rel="stylesheet" href="../assets/web.css?785f2948">
 <link rel="preload" href="../assets/fonts/text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/head.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}</script>
+<script>try{var h=document.documentElement,t=localStorage.getItem('theme'),v=JSON.parse(localStorage.getItem('kurs:view')||'{}');if(t=='dark'||t=='light')h.dataset.theme=t;if(v.size)h.dataset.size=v.size;if(v.font)h.dataset.font=v.font;if(v.code)h.dataset.code=v.code}catch(e){}document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()</script>
 </head>
 <body class="lesson" data-root="../" data-title="5.Р2 Modbus и FreeRTOS: один код на маленьком G0 и мощном H7">
 <a class="skip" href="#main">К содержанию</a>
@@ -106,7 +107,7 @@ git switch -c study 9c022fd"><div class="code-h"><span>Git Bash</span><button cl
 <span class="ps">$ </span><span class="cmd">git sparse-checkout set MODBUS-LIB</span>
 <span class="ps">$ </span><span class="cmd">git switch -c study 9c022fd</span>
 <span class="go">Switched to a new branch 'study'</span></code></pre></div>
-<p><code>--filter</code> и <code>--sparse</code> означают «скачивай файлы, только когда попрошу». Команда <code>sparse-checkout set</code> называет нужную папку. Скачается примерно 1 Мбайт. Последняя команда берёт ту версию, которую мы разбираем.</p>
+<p><code><span class="cw">--filter</span></code> и <code><span class="cw">--sparse</span></code> означают «скачивай файлы, только когда попрошу». Команда <code>sparse-checkout set</code> называет нужную папку. Скачается примерно 1 Мбайт. Последняя команда берёт ту версию, которую мы разбираем.</p>
 <h3 id="shag-2-sozdat-proekt-v-cubemx">Шаг 2. Создать проект в CubeMX<a aria-label="Ссылка на раздел" class="hl" href="#shag-2-sozdat-proekt-v-cubemx">#</a></h3>
 <ol><li>
 ACCESS TO BOARD SELECTOR, NUCLEO-F446RE, Start Project, Yes. Имя проекта <code>modbus_slave</code>, папка <code>D:\STM32</code>. Остальное в Project Manager как в уроке <a href="../m01/4.html">1.4</a>.
@@ -204,7 +205,7 @@ cp MODBUS-LIB/Config/ModbusConfigTemplate.h /d/STM32/modbus_slave/Core/Inc/Modbu
 <p>Для самого Modbus разницы нет: оба чипа большую часть времени спят. H7 нужен, если рядом работают Ethernet, экран с картинками, обработка сигналов или большие буферы. У автора есть и пример Modbus TCP для H743, где те же регистры отдаются по сети.</p>
 <h2 id="8-problemy-kotorye-ya-nashel">8. Проблемы, которые я нашёл<a aria-label="Ссылка на раздел" class="hl" href="#8-problemy-kotorye-ya-nashel">#</a></h2>
 <h3 id="otvet-na-isporchennyy-kadr">Ответ на испорченный кадр<a aria-label="Ссылка на раздел" class="hl" href="#otvet-na-isporchennyy-kadr">#</a></h3>
-<p>Отправьте кадр, в котором контрольная сумма нарочно неверная. Ключ <code>--as-is</code> велит программе не трогать байты. На «<a href="../board.html">Плате на экране</a>» просто вставьте эти восемь байт.</p>
+<p>Отправьте кадр, в котором контрольная сумма нарочно неверная. Ключ <code><span class="cw">--as-is</span></code> велит программе не трогать байты. На «<a href="../board.html">Плате на экране</a>» просто вставьте эти восемь байт.</p>
 <div class="code out"><div class="code-h"><span>Командная строка Windows</span><button class="copy" type="button">Копировать</button></div><pre style="--n:3" tabindex="0"><code>&gt; python modbus_raw.py COM7 "01 03 00 00 00 01 00 00" --as-is
 -&gt; 01 03 00 00 00 01 00 00
 &lt;- 01 83 0D 80 F5</code></pre></div>
@@ -413,8 +414,8 @@ CubeMX: Baud Rate того порта, через который вы разго
 <div class="sd-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Что найти?" aria-label="Что найти" autocomplete="off" spellcheck="false"><button type="button" data-close>Закрыть</button></div>
 <div class="sd-r" aria-live="polite"></div>
 </dialog>
-<script src="../assets/site.js?ca9dec33"></script>
-<script src="../assets/recall.js?ca9dec33"></script>
-<script src="../assets/nav.js?ca9dec33"></script>
+<script src="../assets/site.js?785f2948"></script>
+<script src="../assets/recall.js?785f2948"></script>
+<script src="../assets/nav.js?785f2948"></script>
 </body>
 </html>
